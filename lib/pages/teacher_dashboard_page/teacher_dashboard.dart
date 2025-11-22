@@ -15,12 +15,12 @@ class TeacherDashboardPage extends StatefulWidget {
 class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final state = context.read<AuthBloc>().state;
-      if (state is! AuthSignedInAsTeacher) {
-        context.read<AuthBloc>().add(SignOut());
-      }
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   final state = context.read<AuthBloc>().state;
+    //   if (state is! AuthSignedInAsTeacher) {
+    //     context.read<AuthBloc>().add(SignOut());
+    //   }
+    // });
     super.initState();
   }
 

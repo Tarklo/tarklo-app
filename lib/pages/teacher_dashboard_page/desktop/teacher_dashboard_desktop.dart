@@ -262,21 +262,21 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               ),
                             ),
 
-                            // GestureDetector(
-                            //   onTap: () => context.go('/teacher-dashboard/pdf-generator'),
-                            //   child: WideTile(
-                            //     title: AutoSizeText("PDF Generator", style: GoogleFonts.poppins(fontSize: 46)),
-                            //     subTitle: AutoSizeText(
-                            //       "Generate question paper PDFs",
-                            //       style: GoogleFonts.poppins(fontSize: 16),
-                            //     ),
-                            //     description: AutoSizeText(
-                            //       "Create professional question papers in PDF format with various question types and subjects.",
-                            //       style: GoogleFonts.poppins(fontSize: 16),
-                            //     ),
-                            //     backgroundColor: Colors.blueAccent[100]!,
-                            //   ),
-                            // ),
+                            GestureDetector(
+                              onTap: () => context.go('/lecture-planning'),
+                              child: WideTile(
+                                title: AutoSizeText("Lecture Planning", style: GoogleFonts.poppins(fontSize: 46)),
+                                subTitle: AutoSizeText(
+                                  "Create lecture plans",
+                                  style: GoogleFonts.poppins(fontSize: 16),
+                                ),
+                                description: AutoSizeText(
+                                  "Use AI powered lecture planner to create lecture plans and even presentation for your classes.",
+                                  style: GoogleFonts.poppins(fontSize: 16),
+                                ),
+                                backgroundColor: Colors.blueAccent[100]!,
+                              ),
+                            ),
                           ],
                         ),
                       ],
