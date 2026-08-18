@@ -84,7 +84,6 @@ class _PhoneNumberFormMobileState extends State<PhoneNumberFormMobile> {
               children: [
                 BlocBuilder<PhoneNumberFormCubit, PhoneNumberFormState>(
                   builder: (context, state) {
-                    final phoneState = state as PhoneNumberForm;
                     return TextFormField(
                       controller: _phoneController,
                       // 'enabled' removed; not required in recent Flutter versions

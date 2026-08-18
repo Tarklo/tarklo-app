@@ -94,7 +94,7 @@ class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
                                       padding: const EdgeInsets.all(14.0),
                                       child: ListTile(
                                         title: Text(
-                                          assignment.title ?? 'Untitled',
+                                          assignment.title,
                                           style: GoogleFonts.poppins(
                                             fontSize: 22,
                                             fontWeight: FontWeight.w500,

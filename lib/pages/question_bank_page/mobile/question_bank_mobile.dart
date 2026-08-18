@@ -24,7 +24,9 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
   @override
   void initState() {
     super.initState();
-    context.read<QuestionBankBloc>().add(InitializeQuestionBankPaging(teacherId: _teacherId));
+    context.read<QuestionBankBloc>().add(
+      InitializeQuestionBankPaging(teacherId: _teacherId),
+    );
   }
 
   void _performSearch(String query) {
@@ -33,19 +35,14 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
     });
 
     if (query.isEmpty) {
-      context.read<QuestionBankBloc>().add(InitializeQuestionBankPaging(teacherId: _teacherId));
+      context.read<QuestionBankBloc>().add(
+        InitializeQuestionBankPaging(teacherId: _teacherId),
+      );
     } else {
       context.read<QuestionBankBloc>().add(
-        SearchQuestionBanks(
-          teacherId: _teacherId,
-          searchQuery: query,
-        ),
+        SearchQuestionBanks(teacherId: _teacherId, searchQuery: query),
       );
     }
-  }
-
-  void _navigateToAddQuestionBankPage() {
-    context.go('/add_question_bank');
   }
 
   Future<void> _showCreateQuestionBankDialog() async {
@@ -58,7 +55,9 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
             try {
               await repo.createQuestionBank(name, topic, _teacherId, tags);
               if (context.mounted) {
-                context.read<QuestionBankBloc>().add(InitializeQuestionBankPaging(teacherId: _teacherId));
+                context.read<QuestionBankBloc>().add(
+                  InitializeQuestionBankPaging(teacherId: _teacherId),
+                );
               }
               return true;
             } catch (_) {
@@ -87,12 +86,17 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
           children: [
             DrawerHeader(
               decoration: BoxDecoration(color: Colors.teal),
-              child: Text('Question Banks',
-                  style: GoogleFonts.poppins(fontSize: 24, color: Colors.white)),
+              child: Text(
+                'Question Banks',
+                style: GoogleFonts.poppins(fontSize: 24, color: Colors.white),
+              ),
             ),
             ListTile(
               leading: Icon(Icons.home),
-              title: Text('Dashboard', style: GoogleFonts.poppins(fontSize: 16)),
+              title: Text(
+                'Dashboard',
+                style: GoogleFonts.poppins(fontSize: 16),
+              ),
               onTap: () => context.go('/teacher-dashboard'),
             ),
           ],
@@ -147,57 +151,73 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
           ),
           // Question Banks List
           Expanded(
-            child: BlocBuilder<QuestionBankBloc, PagingState<int, QuestionBank>>(
-              builder: (context, state) => PagedListView<int, QuestionBank>(
-                state: state,
-                fetchNextPage: () {
-                  context.read<QuestionBankBloc>().add(
-                    FetchNextQuestionBankPage(
-                      teacherId: _teacherId,
-                      searchQuery: _currentSearchQuery.isNotEmpty ? _currentSearchQuery : null,
-                    ),
-                  );
-                },
-                builderDelegate: PagedChildBuilderDelegate(
-                  itemBuilder: (context, item, index) => QuestionBankTileMobile(bank: item),
-                  noItemsFoundIndicatorBuilder: (context) => Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.quiz, size: 64, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
-                        Text(
-                          'No question banks found',
-                          style: GoogleFonts.poppins(fontSize: 18, color: Colors.grey[600]),
+            child:
+                BlocBuilder<QuestionBankBloc, PagingState<int, QuestionBank>>(
+                  builder: (context, state) => PagedListView<int, QuestionBank>(
+                    state: state,
+                    fetchNextPage: () {
+                      context.read<QuestionBankBloc>().add(
+                        FetchNextQuestionBankPage(
+                          teacherId: _teacherId,
+                          searchQuery: _currentSearchQuery.isNotEmpty
+                              ? _currentSearchQuery
+                              : null,
                         ),
-                      ],
-                    ),
-                  ),
-                  firstPageErrorIndicatorBuilder: (context) => Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
-                        const SizedBox(height: 16),
-                        Text(
-                          'Error loading question banks',
-                          style: GoogleFonts.poppins(fontSize: 18, color: Colors.red[600]),
+                      );
+                    },
+                    builderDelegate: PagedChildBuilderDelegate(
+                      itemBuilder: (context, item, index) =>
+                          QuestionBankTileMobile(bank: item),
+                      noItemsFoundIndicatorBuilder: (context) => Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.quiz, size: 64, color: Colors.grey[400]),
+                            const SizedBox(height: 16),
+                            Text(
+                              'No question banks found',
+                              style: GoogleFonts.poppins(
+                                fontSize: 18,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 12),
-                        ElevatedButton(
-                          onPressed: () {
-                            context.read<QuestionBankBloc>().add(
-                              InitializeQuestionBankPaging(teacherId: _teacherId),
-                            );
-                          },
-                          child: const Text('Retry'),
+                      ),
+                      firstPageErrorIndicatorBuilder: (context) => Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.error_outline,
+                              size: 64,
+                              color: Colors.red[400],
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Error loading question banks',
+                              style: GoogleFonts.poppins(
+                                fontSize: 18,
+                                color: Colors.red[600],
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            ElevatedButton(
+                              onPressed: () {
+                                context.read<QuestionBankBloc>().add(
+                                  InitializeQuestionBankPaging(
+                                    teacherId: _teacherId,
+                                  ),
+                                );
+                              },
+                              child: const Text('Retry'),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
           ),
         ],
       ),
