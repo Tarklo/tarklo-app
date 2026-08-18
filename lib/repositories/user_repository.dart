@@ -14,10 +14,7 @@ class UserRepository {
 
   Future<LumenUser> createUser({required String name, required String email}) async {
     try {
-      final response = requireSuccess(
-        await _client.post('/users', data: {'name': name, 'email': email}),
-        fallback: 'Failed to create user.',
-      );
+      final response = requireSuccess(await _client.post('/users', data: {'name': name, 'email': email}), fallback: 'Failed to create user.');
       return UserDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating user', error: error, stackTrace: stackTrace);
@@ -27,10 +24,7 @@ class UserRepository {
 
   Future<LumenUser> getUser(String id) async {
     try {
-      final response = requireSuccess(
-        await _client.get('/users/$id'),
-        fallback: 'Failed to fetch user.',
-      );
+      final response = requireSuccess(await _client.get('/users/$id'), fallback: 'Failed to fetch user.');
       return UserDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching user', error: error, stackTrace: stackTrace);
@@ -49,15 +43,8 @@ class UserRepository {
 
   Future<List<LumenUser>> getUsers({String? email, int limit = 10, int offset = 0}) async {
     try {
-      final filters = <String, String>{
-        'limit': limit.toString(),
-        'offset': offset.toString(),
-        if (email != null) 'email': email,
-      };
-      final response = requireSuccess(
-        await _client.get('/users', queryParameters: filters),
-        fallback: 'Failed to fetch users.',
-      );
+      final filters = <String, String>{'limit': limit.toString(), 'offset': offset.toString(), 'email': ?email};
+      final response = requireSuccess(await _client.get('/users', queryParameters: filters), fallback: 'Failed to fetch users.');
       return mapJsonList(response.data, UserDto.fromJson);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching users', error: error, stackTrace: stackTrace);
@@ -67,10 +54,7 @@ class UserRepository {
 
   Future<LumenUser> updateUser(LumenUser user) async {
     try {
-      final response = requireSuccess(
-        await _client.put('/users/${user.id}', data: UserDto.toJson(user)),
-        fallback: 'Failed to update user.',
-      );
+      final response = requireSuccess(await _client.put('/users/${user.id}', data: UserDto.toJson(user)), fallback: 'Failed to update user.');
       return UserDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating user', error: error, stackTrace: stackTrace);

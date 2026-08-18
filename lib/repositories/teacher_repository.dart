@@ -14,10 +14,7 @@ class TeacherRepository {
 
   Future<Teacher> createTeacher({required String name, required String email}) async {
     try {
-      final response = requireSuccess(
-        await _client.post('/teachers', data: {'name': name, 'email': email}),
-        fallback: 'Failed to create teacher.',
-      );
+      final response = requireSuccess(await _client.post('/teachers', data: {'name': name, 'email': email}), fallback: 'Failed to create teacher.');
       return TeacherDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating teacher', error: error, stackTrace: stackTrace);
@@ -27,10 +24,7 @@ class TeacherRepository {
 
   Future<Teacher> getTeacher(String id) async {
     try {
-      final response = requireSuccess(
-        await _client.get('/teachers/$id'),
-        fallback: 'Failed to fetch teacher.',
-      );
+      final response = requireSuccess(await _client.get('/teachers/$id'), fallback: 'Failed to fetch teacher.');
       return TeacherDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching teacher', error: error, stackTrace: stackTrace);
@@ -49,15 +43,8 @@ class TeacherRepository {
 
   Future<List<Teacher>> getTeachers({String? email, int limit = 10, int offset = 0}) async {
     try {
-      final filters = <String, String>{
-        'limit': limit.toString(),
-        'offset': offset.toString(),
-        if (email != null) 'email': email,
-      };
-      final response = requireSuccess(
-        await _client.get('/teachers', queryParameters: filters),
-        fallback: 'Failed to fetch teachers.',
-      );
+      final filters = <String, String>{'limit': limit.toString(), 'offset': offset.toString(), 'email': ?email};
+      final response = requireSuccess(await _client.get('/teachers', queryParameters: filters), fallback: 'Failed to fetch teachers.');
       return mapJsonList(response.data, TeacherDto.fromJson);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching teachers', error: error, stackTrace: stackTrace);
@@ -67,10 +54,7 @@ class TeacherRepository {
 
   Future<Teacher> updateTeacher(String id, Teacher teacher) async {
     try {
-      final response = requireSuccess(
-        await _client.put('/teachers/$id', data: TeacherDto.toJson(teacher)),
-        fallback: 'Failed to update teacher.',
-      );
+      final response = requireSuccess(await _client.put('/teachers/$id', data: TeacherDto.toJson(teacher)), fallback: 'Failed to update teacher.');
       return TeacherDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating teacher', error: error, stackTrace: stackTrace);

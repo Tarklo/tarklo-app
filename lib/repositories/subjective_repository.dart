@@ -14,10 +14,7 @@ class SubjectiveRepository {
 
   Future<Subjective> createSubjective(Subjective subjective) async {
     try {
-      final response = requireSuccess(
-        await _client.post('/subjectives', data: SubjectiveDto.toJson(subjective, forCreation: true)),
-        fallback: 'Failed to create Subjective.',
-      );
+      final response = requireSuccess(await _client.post('/subjectives', data: SubjectiveDto.toJson(subjective, forCreation: true)), fallback: 'Failed to create Subjective.');
       return SubjectiveDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating Subjective', error: error, stackTrace: stackTrace);
@@ -27,15 +24,8 @@ class SubjectiveRepository {
 
   Future<List<Subjective>> getSubjectives({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      final queryParams = {
-        'limit': limit.toString(),
-        'offset': offset.toString(),
-        if (bankId != null) 'bankId': bankId,
-      };
-      final response = requireSuccess(
-        await _client.get('/subjectives', queryParameters: queryParams),
-        fallback: 'Failed to fetch Subjectives.',
-      );
+      final queryParams = {'limit': limit.toString(), 'offset': offset.toString(), 'bankId': ?bankId};
+      final response = requireSuccess(await _client.get('/subjectives', queryParameters: queryParams), fallback: 'Failed to fetch Subjectives.');
       return mapJsonList(response.data, SubjectiveDto.fromJson);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching Subjectives', error: error, stackTrace: stackTrace);
@@ -45,10 +35,7 @@ class SubjectiveRepository {
 
   Future<Subjective> updateSubjective(String id, Subjective subjective) async {
     try {
-      final response = requireSuccess(
-        await _client.put('/subjectives/$id', data: SubjectiveDto.toJson(subjective)),
-        fallback: 'Failed to update Subjective.',
-      );
+      final response = requireSuccess(await _client.put('/subjectives/$id', data: SubjectiveDto.toJson(subjective)), fallback: 'Failed to update Subjective.');
       return SubjectiveDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating Subjective', error: error, stackTrace: stackTrace);
@@ -68,10 +55,7 @@ class SubjectiveRepository {
   Future<List<Subjective>> createBulkSubjectives(List<Subjective> subjectives) async {
     try {
       final response = requireSuccess(
-        await _client.post(
-          '/subjectives/bulk',
-          data: subjectives.map((subjective) => SubjectiveDto.toJson(subjective, forCreation: true)).toList(),
-        ),
+        await _client.post('/subjectives/bulk', data: subjectives.map((subjective) => SubjectiveDto.toJson(subjective, forCreation: true)).toList()),
         fallback: 'Failed to save bulk Subjectives.',
       );
       return mapJsonList(response.data, SubjectiveDto.fromJson);
