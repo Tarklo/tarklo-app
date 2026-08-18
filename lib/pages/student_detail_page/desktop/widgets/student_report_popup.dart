@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
-import '../../../../serializers/agent_serializers/report_card_agent.dart';
 
 class StudentReportPopupDesktop extends StatelessWidget {
   final Student student;
