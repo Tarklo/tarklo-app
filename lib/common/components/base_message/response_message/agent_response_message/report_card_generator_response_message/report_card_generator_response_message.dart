@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../../serializers/agent_serializers/report_card_agent.dart';
+import '../../../../../../dto/agents/report_card_response.dart';
 import '../agent_response_message.dart';
 
 final class ReportCardGeneratorResponseMessage extends StatelessWidget implements AgentResponseMessage {
-  final ReportCardAgentSerializer serializer;
+  final ReportCardResponse response;
 
-  const ReportCardGeneratorResponseMessage({super.key, required this.serializer});
+  const ReportCardGeneratorResponseMessage({super.key, required this.response});
 
   @override
   Widget build(BuildContext context) {
-    final reportCard = serializer.reportCard;
+    final reportCard = response.reportCard;
     return Card(
       color: Colors.white,
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

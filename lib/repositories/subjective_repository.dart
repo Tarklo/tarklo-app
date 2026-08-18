@@ -1,102 +1,83 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+
 import '../constants/app_constants.dart';
+import '../dto/rest/json_helpers.dart';
+import '../dto/rest/subjective_dto.dart';
 import '../models/questions/subjective.dart';
+import 'api_exception.dart';
+import 'dio_helpers.dart';
 
 class SubjectiveRepository {
-  final Dio _client = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
+  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<Response> createSubjective(Subjective subjective) async {
+  Future<Subjective> createSubjective(Subjective subjective) async {
     try {
-      return await _client.post('/subjectives', data: subjective.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating Subjective: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post('/subjectives', data: SubjectiveDto.toJson(subjective, forCreation: true)),
+        fallback: 'Failed to create Subjective.',
       );
-      return dioError.response!;
+      return SubjectiveDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating Subjective', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to create Subjective.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getSubjectives({String? bankId, int limit = 10, int offset = 0}) async {
+  Future<List<Subjective>> getSubjectives({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      Map<String, dynamic> queryParams = {
+      final queryParams = {
         'limit': limit.toString(),
         'offset': offset.toString(),
+        if (bankId != null) 'bankId': bankId,
       };
-      if (bankId != null) {
-        queryParams['bankId'] = bankId;
-      }
-      return await _client.get('/subjectives', queryParameters: queryParams);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching Subjectives: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/subjectives', queryParameters: queryParams),
+        fallback: 'Failed to fetch Subjectives.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, SubjectiveDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching Subjectives', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch Subjectives.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> updateSubjective(String id, Subjective subjective) async {
+  Future<Subjective> updateSubjective(String id, Subjective subjective) async {
     try {
-      return await _client.put('/subjectives/$id', data: subjective.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error updating Subjective: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.put('/subjectives/$id', data: SubjectiveDto.toJson(subjective)),
+        fallback: 'Failed to update Subjective.',
       );
-      return dioError.response!;
+      return SubjectiveDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error updating Subjective', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update Subjective.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> patchSubjective(String id, Map<String, dynamic> updates) async {
+  Future<void> deleteSubjective(String id) async {
     try {
-      return await _client.patch('/subjectives/$id', data: updates);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error patching Subjective: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      requireSuccess(await _client.delete('/subjectives/$id'), fallback: 'Failed to delete Subjective.');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error deleting Subjective', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to delete Subjective.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> deleteSubjective(String id) async {
+  Future<List<Subjective>> createBulkSubjectives(List<Subjective> subjectives) async {
     try {
-      return await _client.delete('/subjectives/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error deleting Subjective: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post(
+          '/subjectives/bulk',
+          data: subjectives.map((subjective) => SubjectiveDto.toJson(subjective, forCreation: true)).toList(),
+        ),
+        fallback: 'Failed to save bulk Subjectives.',
       );
-      return dioError.response!;
-    }
-  }
-
-  Future<Response> createBulkSubjectives(List<Subjective> subjectives) async {
-    try {
-      return await _client.post(
-        '/subjectives/bulk',
-        data: subjectives.map((subjective) => subjective.toJson()).toList(),
-      );
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating bulk Subjectives: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      return mapJsonList(response.data, SubjectiveDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating bulk Subjectives', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to save bulk Subjectives.', statusCode: error.response?.statusCode);
     }
   }
 }

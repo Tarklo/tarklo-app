@@ -16,7 +16,7 @@ final class CustomContextMenuItem extends ContextMenuItem<String> {
   bool get autoHandleFocus => false;
 
   @override
-  Widget builder(BuildContext context, ContextMenuState menuState, [FocusNode? focusNode]) {
+  Widget builder(BuildContext context, ContextMenuState<String> menuState, [FocusNode? focusNode]) {
     return ListTile(
       focusNode: focusNode,
       title: SizedBox(
@@ -24,7 +24,7 @@ final class CustomContextMenuItem extends ContextMenuItem<String> {
         child: Text(label, style: GoogleFonts.poppins()),
       ),
       subtitle: subtitle != null ? Text(subtitle!, style: GoogleFonts.poppins()) : null,
-      onTap: () => handleItemSelection(context),
+      onTap: () => handleItemSelection(context, menuState),
       trailing: Icon(isSubmenuItem ? Icons.arrow_right : null),
       leading: Icon(icon),
       dense: false,

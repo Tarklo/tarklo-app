@@ -1,15 +1,14 @@
-// lib/serializers/rag_agent_serializers/delete_corpus_document_serialzier.dart
-class DeleteCorpusDocumentSerializer {
+class DeleteCorpusDocumentResponse {
   final String documentId;
   final String message;
 
-  DeleteCorpusDocumentSerializer({
+  DeleteCorpusDocumentResponse({
     required this.documentId,
     required this.message,
   });
 
-  factory DeleteCorpusDocumentSerializer.fromJson(Map<String, dynamic> json) {
-    return DeleteCorpusDocumentSerializer(
+  factory DeleteCorpusDocumentResponse.fromJson(Map<String, dynamic> json) {
+    return DeleteCorpusDocumentResponse(
       documentId: json['documentId'],
       message: json['message'],
     );

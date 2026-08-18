@@ -21,34 +21,6 @@ class Subjective {
     required this.difficulty,
   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'bankId': bankId,
-      'question': question,
-      'variableIds': variableIds,
-      'points': points,
-      'idealAnswer': idealAnswer,
-      'gradingCriteria': gradingCriteria,
-      'subject': subject,
-      'difficulty': difficulty,
-    };
-  }
-
-  factory Subjective.fromJson(Map<String, dynamic> json) {
-    return Subjective(
-      id: json['id'],
-      bankId: json['bankId'],
-      question: json['question'],
-      variableIds: List<String>.from(json['variableIds'] ?? []),
-      points: json['points'],
-      idealAnswer: json['idealAnswer'],
-      gradingCriteria: List<String>.from(json['gradingCriteria'] ?? []),
-      subject: json['subject'] ?? '',
-      difficulty: json['difficulty'] ?? '',
-    );
-  }
-
   Subjective copyWith({
     String? id,
     String? bankId,
@@ -72,5 +44,4 @@ class Subjective {
       difficulty: difficulty ?? this.difficulty,
     );
   }
-
 }

@@ -76,15 +76,12 @@ class DocumentBottomSheet extends StatelessWidget {
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: () async {
-                          final FilePickerResult? file = await FilePicker
-                              .platform
-                              .pickFiles(
-                                type: FileType.custom,
-                                allowedExtensions: ['pdf'],
-                              );
+                          final PlatformFile? selectedFile = await FilePicker.pickFile(
+                            type: FileType.custom,
+                            allowedExtensions: ['pdf'],
+                          );
 
-                          if (file != null && file.files.isNotEmpty) {
-                            final PlatformFile selectedFile = file.files.first;
+                          if (selectedFile != null) {
                             if (context.mounted) {
                               context.read<RagDocumentBloc>().add(
                                 AddCorpusDocument(
@@ -301,10 +298,7 @@ class DocumentBottomSheet extends StatelessWidget {
                                         onPressed: () async {
                                           try {
                                             final repo = RagAgentRepository();
-                                            final response = await repo
-                                                .getFileUrl(id: doc.fileId);
-                                            final url =
-                                                response.data['url'] as String?;
+                                            final url = await repo.getFileUrl(id: doc.fileId);
                                             if (url != null) {
                                               final url0 = Uri.parse(url);
                                               if (!await launchUrl(url0)) {

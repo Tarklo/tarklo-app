@@ -1,16 +1,16 @@
-class ReportCardAgentSerializer {
+class ReportCardResponse {
   final ReportCard reportCard;
   final String databaseId;
   final String savedAt;
 
-  ReportCardAgentSerializer({
+  ReportCardResponse({
     required this.reportCard,
     required this.databaseId,
     required this.savedAt,
   });
 
-  factory ReportCardAgentSerializer.fromJson(Map<String, dynamic> json) {
-    return ReportCardAgentSerializer(
+  factory ReportCardResponse.fromJson(Map<String, dynamic> json) {
+    return ReportCardResponse(
       reportCard: ReportCard.fromJson(json['reportCard'] ?? json['report_card']),
       databaseId: json['databaseId'] ?? json['database_id'],
       savedAt: json['savedAt'] ?? json['saved_at'],

@@ -46,14 +46,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       try {
         Map<String, dynamic>? response;
         if (event.account == null) {
-          Logger().d(
-            'No GoogleSignInAccount provided, initiating sign-in flow.',
-          );
+          Logger().d('No GoogleSignInAccount provided, initiating sign-in flow.');
           response = await googleAuthServices.signIn();
         } else {
-          Logger().d(
-            'Using provided GoogleSignInAccount for sign-in. ${event.account}',
-          );
+          Logger().d('Using provided GoogleSignInAccount for sign-in. ${event.account}');
           response = {
             'id': event.account!.id,
             'email': event.account!.email,
@@ -91,12 +87,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
 
       if (user != null) {
-        final checkUserResponse = await userRepository.getAllUsers({
-          "email": user.email!,
-          "limit": "1",
-          "offset": "0",
-        });
-        if (checkUserResponse.data == null) {
+        final users = await userRepository.getUsers(email: user.email, limit: 1, offset: 0);
+        if (users.isEmpty) {
           emit(AuthNotSignedIn());
           return;
         }
@@ -113,131 +105,38 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     on<ChooseTeacherRole>((event, emit) async {
       emit(Loading());
-      // check of teacher exists else create
       try {
-        final response = await teacherRepository.getAllTeachers({
-          "email": event.user.email,
-          "limit": "10",
-          "offset": "0",
-        });
-        Teacher? teacher;
+        final teachers = await teacherRepository.getTeachers(email: event.user.email, limit: 10, offset: 0);
+        final teacher = teachers.isEmpty
+            ? await teacherRepository.createTeacher(name: event.user.name, email: event.user.email)
+            : teachers.first;
 
-        if (response.data == null) {
-          try {
-            final createTeacherResponse = await teacherRepository.createTeacher(
-              {"name": event.user.name, "email": event.user.email},
-            );
-            if (createTeacherResponse.statusCode! >= 200) {
-              teacher = Teacher.fromJson(createTeacherResponse.data);
-            } else {
-              _logger.e(
-                'Failed to create teacher: ${createTeacherResponse.data}',
-              );
-              emit(AuthNotSignedIn());
-              return;
-            }
-          } catch (e) {
-            _logger.e('Error creating teacher: $e');
-            emit(AuthNotSignedIn());
-            return;
-          }
-        } else {
-          teacher = Teacher.fromJson(response.data[0]);
-        }
-
-        // update the user role to teacher
-        try {
-          final updateUserResponse = await userRepository.updateUser(
-            event.user.copyWith(role: 'teacher'),
-          );
-          if (updateUserResponse.statusCode! >= 200) {
-            emit(
-              AuthSignedInAsTeacher(
-                user: event.user.copyWith(role: 'teacher'),
-                teacher: teacher,
-              ),
-            );
-            return;
-          } else {
-            _logger.e('Failed to update user role: ${updateUserResponse.data}');
-            emit(AuthNotSignedIn());
-            return;
-          }
-        } catch (e) {
-          _logger.e('Error choosing teacher role: $e');
-          emit(AuthNotSignedIn());
-          return;
-        }
+        await userRepository.updateUser(event.user.copyWith(role: 'teacher'));
+        emit(AuthSignedInAsTeacher(user: event.user.copyWith(role: 'teacher'), teacher: teacher));
       } catch (e) {
         _logger.e('Error choosing teacher role: $e');
         emit(AuthNotSignedIn());
-        return;
       }
     });
 
     on<ChooseStudentRole>((event, emit) async {
       emit(Loading());
-      // check of student exists else create
       try {
-        final response = await studentRepository.getStudents({
-          "email": event.user.email,
-          "limit": "10",
-          "offset": "0",
-          'extended': 'true',
-        });
-        Student? student;
+        final students = await studentRepository.getStudents(
+          email: event.user.email,
+          limit: 10,
+          offset: 0,
+          extended: true,
+        );
+        final student = students.isEmpty
+            ? await studentRepository.createStudent(name: event.user.name, email: event.user.email)
+            : students.first;
 
-        if (response.data == null) {
-          try {
-            final createStudentResponse = await studentRepository.createStudent(
-              {"name": event.user.name, "email": event.user.email},
-            );
-            if (createStudentResponse.statusCode! >= 200) {
-              student = Student.fromJson(createStudentResponse.data);
-            } else {
-              _logger.e(
-                'Failed to create student: ${createStudentResponse.data}',
-              );
-              emit(AuthNotSignedIn());
-              return;
-            }
-          } catch (e) {
-            _logger.e('Error creating student: $e');
-            emit(AuthNotSignedIn());
-            return;
-          }
-        } else {
-          student = Student.fromJson(response.data[0]);
-        }
-
-        // update the user role to student
-
-        try {
-          final updateUserResponse = await userRepository.updateUser(
-            event.user.copyWith(role: 'student'),
-          );
-          if (updateUserResponse.statusCode! >= 200) {
-            emit(
-              AuthSignedInAsStudent(
-                user: event.user.copyWith(role: 'student'),
-                student: student,
-              ),
-            );
-            return;
-          } else {
-            _logger.e('Failed to update user role: ${updateUserResponse.data}');
-            emit(AuthNotSignedIn());
-            return;
-          }
-        } catch (e) {
-          _logger.e('Error choosing student role: $e');
-          emit(AuthNotSignedIn());
-          return;
-        }
+        await userRepository.updateUser(event.user.copyWith(role: 'student'));
+        emit(AuthSignedInAsStudent(user: event.user.copyWith(role: 'student'), student: student));
       } catch (e) {
         _logger.e('Error choosing student role: $e');
         emit(AuthNotSignedIn());
-        return;
       }
     });
 
@@ -271,30 +170,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           displayName: event.displayName,
         );
 
-        try {
-          final createUserResponse = await userRepository.createUser({
-            "name": response?['displayName'],
-            "email": response?['email'],
-          });
-          if (createUserResponse.statusCode! >= 200) {
-            Logger().d('User created successfully');
-            emit(EmailAccountCreationSuccess(event.email));
-            emit(AuthNotSignedIn());
-            return;
-          } else {
-            _logger.e('Failed to create user: ${createUserResponse.data}');
-            emit(AuthFailure('Failed to create user'));
-            return;
-          }
-        } catch (e) {
-          _logger.e('Error creating user: $e');
-          emit(AuthFailure('Error creating user'));
-          return;
-        }
+        await userRepository.createUser(
+          name: response?['displayName'] ?? event.displayName,
+          email: response?['email'] ?? event.email,
+        );
+        Logger().d('User created successfully');
+        emit(EmailAccountCreationSuccess(event.email));
+        emit(AuthNotSignedIn());
       } catch (e) {
         Logger().e('Email sign up error: $e');
         emit(AuthFailure(e.toString()));
-        return;
       }
     });
 
@@ -315,117 +200,47 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
   }
 
-  /// Helper method to handle user authentication logic for both Google and Email auth
   Future<void> _handleUserAuthentication(
     Map<String, dynamic> response,
     Emitter<AuthState> emit,
   ) async {
-    final checkUserResponse = await userRepository.getAllUsers({
-      "email": response['email'],
-      "limit": "1",
-      "offset": "0",
-    });
+    final users = await userRepository.getUsers(email: response['email'], limit: 1, offset: 0);
+    final photoUrl = response['photoUrl'] as String?;
 
-    LumenUser? lumenUser;
-
-    if (checkUserResponse.data == null) {
-      try {
-        final createUserResponse = await userRepository.createUser({
-          "name": response['displayName'],
-          "email": response['email'],
-        });
-        if (createUserResponse.statusCode! >= 200) {
-          lumenUser = LumenUser.fromJson({
-            ...createUserResponse.data,
-            'photoUrl': response['photoUrl'],
-          });
-        } else {
-          _logger.e('Failed to create user: ${createUserResponse.data}');
-          emit(AuthNotSignedIn());
-          return;
-        }
-      } catch (e) {
-        _logger.e('Error creating user: $e');
-        emit(AuthNotSignedIn());
-        return;
-      }
-    } else {
-      lumenUser = LumenUser.fromJson({
-        ...checkUserResponse.data[0],
-        'photoUrl': response['photoUrl'],
-      });
-    }
+    final LumenUser lumenUser = users.isEmpty
+        ? (await userRepository.createUser(
+            name: response['displayName'],
+            email: response['email'],
+          )).copyWith(photoUrl: photoUrl)
+        : users.first.copyWith(photoUrl: photoUrl);
 
     if (lumenUser.role == null) {
       Logger().w('User role is null for user: ${lumenUser.id}');
       emit(AuthSignedInAsAnonymous(lumenUser));
       return;
     } else if (lumenUser.role == 'teacher') {
-      final checkTeacherResponse = await teacherRepository.getAllTeachers({
-        "email": response['email'],
-        "limit": "10",
-        "offset": "0",
-      });
-      Teacher? teacher;
-
-      if (checkTeacherResponse.data == null) {
-        try {
-          final createTeacherResponse = await teacherRepository.createTeacher({
-            "name": response['displayName'],
-            "email": response['email'],
-          });
-          if (createTeacherResponse.statusCode! >= 200) {
-            teacher = Teacher.fromJson(createTeacherResponse.data);
-          } else {
-            _logger.e(
-              'Failed to create teacher: ${createTeacherResponse.data}',
-            );
-            emit(AuthNotSignedIn());
-            return;
-          }
-        } catch (e) {
-          _logger.e('Error creating teacher: $e');
-          emit(AuthNotSignedIn());
-          return;
-        }
-      } else {
-        teacher = Teacher.fromJson(checkTeacherResponse.data[0]);
-      }
+      final teachers = await teacherRepository.getTeachers(email: response['email'], limit: 10, offset: 0);
+      final teacher = teachers.isEmpty
+          ? await teacherRepository.createTeacher(
+              name: response['displayName'],
+              email: response['email'],
+            )
+          : teachers.first;
       emit(AuthSignedInAsTeacher(user: lumenUser, teacher: teacher));
       return;
     } else if (lumenUser.role == 'student') {
-      final checkStudentResponse = await studentRepository.getStudents({
-        "email": response['email'],
-        "limit": "10",
-        "offset": "0",
-        'extended': 'true',
-      });
-
-      Student? student;
-
-      if (checkStudentResponse.data == null) {
-        try {
-          final createStudentResponse = await studentRepository.createStudent({
-            "name": response['displayName'],
-            "email": response['email'],
-          });
-          if (createStudentResponse.statusCode! >= 200) {
-            student = Student.fromJson(createStudentResponse.data);
-          } else {
-            _logger.e(
-              'Failed to create student: ${createStudentResponse.data}',
-            );
-            emit(AuthNotSignedIn());
-            return;
-          }
-        } catch (e) {
-          _logger.e('Error creating student: $e');
-          emit(AuthNotSignedIn());
-          return;
-        }
-      } else {
-        student = Student.fromJson(checkStudentResponse.data[0]);
-      }
+      final students = await studentRepository.getStudents(
+        email: response['email'],
+        limit: 10,
+        offset: 0,
+        extended: true,
+      );
+      final student = students.isEmpty
+          ? await studentRepository.createStudent(
+              name: response['displayName'],
+              email: response['email'],
+            )
+          : students.first;
       emit(AuthSignedInAsStudent(user: lumenUser, student: student));
       return;
     } else {

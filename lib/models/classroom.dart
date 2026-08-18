@@ -1,3 +1,4 @@
+/// CRUD row for the classrooms table. Nested teachers/assignments live on [ClassroomExtended].
 class Classroom {
   String id;
   String name;
@@ -18,30 +19,4 @@ class Classroom {
     this.classroomCode,
     this.classroomSubject,
   });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'teacherIds': teacherIds,
-      'assignmentIds': assignmentIds,
-      'credits': credits,
-      'tags': tags,
-      'classroomCode': classroomCode,
-      'classroomSubject': classroomSubject,
-    };
-  }
-
-  factory Classroom.fromJson(Map<String, dynamic> json) {
-    return Classroom(
-      id: json['id'],
-      name: json['name'],
-      teacherIds: List<String>.from(json['teacherIds']),
-      assignmentIds: List<String>.from(json['assignmentIds']),
-      credits: json['credits'],
-      tags: json['tags'] != null ? List<String>.from(json['tags']) : null,
-      classroomCode: json['classroomCode'],
-      classroomSubject: json['classroomSubject'],
-    );
-  }
 }

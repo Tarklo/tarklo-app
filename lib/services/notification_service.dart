@@ -22,7 +22,7 @@ class NotificationService {
         InitializationSettings(android: initializationSettingsAndroid);
 
     await _notificationsPlugin.initialize(
-      initializationSettings,
+      settings: initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
         // Handle notification tap - open the file
         if (response.payload != null && response.payload!.isNotEmpty) {
@@ -69,11 +69,11 @@ class NotificationService {
     final message = customMessage ?? 'File saved: $fileName\nTap to open';
 
     await _notificationsPlugin.show(
-      DateTime.now().millisecondsSinceEpoch.remainder(100000),
-      title,
-      message,
-      platformChannelSpecifics,
-      payload: filePath, // Pass file path as payload
+      id: DateTime.now().millisecondsSinceEpoch.remainder(100000),
+      title: title,
+      body: message,
+      notificationDetails: platformChannelSpecifics,
+      payload: filePath,
     );
   }
 
@@ -108,10 +108,10 @@ class NotificationService {
         NotificationDetails(android: androidPlatformChannelSpecifics);
 
     await _notificationsPlugin.show(
-      DateTime.now().millisecondsSinceEpoch.remainder(100000),
-      title,
-      message,
-      platformChannelSpecifics,
+      id: DateTime.now().millisecondsSinceEpoch.remainder(100000),
+      title: title,
+      body: message,
+      notificationDetails: platformChannelSpecifics,
       payload: payload,
     );
   }
@@ -149,16 +149,16 @@ class NotificationService {
         NotificationDetails(android: androidPlatformChannelSpecifics);
 
     await _notificationsPlugin.show(
-      999, // Fixed ID for progress notifications
-      title,
-      message,
-      platformChannelSpecifics,
+      id: 999,
+      title: title,
+      body: message,
+      notificationDetails: platformChannelSpecifics,
     );
   }
 
   /// Cancel a specific notification by ID
   static Future<void> cancelNotification(int id) async {
-    await _notificationsPlugin.cancel(id);
+    await _notificationsPlugin.cancel(id: id);
   }
 
   /// Cancel all notifications

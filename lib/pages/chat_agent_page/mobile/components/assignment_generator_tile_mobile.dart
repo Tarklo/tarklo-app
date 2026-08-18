@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../serializers/agent_serializers/assignment_generator_general_serializer.dart';
+import '../../../../dto/agents/assignment_generator_response.dart';
 
 class AssignmentGeneratorTileMobile extends StatelessWidget {
-  final AssignmentGeneratorSerializer serializer;
+  final AssignmentGeneratorResponse response;
 
-  const AssignmentGeneratorTileMobile({super.key, required this.serializer});
+  const AssignmentGeneratorTileMobile({super.key, required this.response});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            serializer.title,
+            response.title,
             style: GoogleFonts.poppins(
               fontWeight: FontWeight.w600,
               fontSize: 16,
@@ -30,7 +30,7 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
           const SizedBox(height: 8),
           
           Text(
-            serializer.body,
+            response.body,
             style: GoogleFonts.poppins(
               fontSize: 14,
               color: Colors.grey[700],
@@ -43,10 +43,10 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildCountChip('MCQ', serializer.mcqCount, Colors.blue),
-              _buildCountChip('NAT', serializer.natCount, Colors.green),
-              _buildCountChip('MSQ', serializer.msqCount, Colors.orange),
-              _buildCountChip('Subjective', serializer.subjectiveCount, Colors.purple),
+              _buildCountChip('MCQ', response.mcqCount, Colors.blue),
+              _buildCountChip('NAT', response.natCount, Colors.green),
+              _buildCountChip('MSQ', response.msqCount, Colors.orange),
+              _buildCountChip('Subjective', response.subjectiveCount, Colors.purple),
             ],
           ),
           const SizedBox(height: 16),

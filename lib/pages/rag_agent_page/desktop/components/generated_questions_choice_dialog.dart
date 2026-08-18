@@ -2,19 +2,19 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lumen_slate/lib.dart';
 import '../../../../blocs/nat/nat_bloc.dart';
 import '../../../../blocs/subjective/subjective_bloc.dart';
-import '../../../../serializers/rag_agent_serializers/rag_generated_questions_serializer.dart';
+import '../../../../dto/rag/generated_questions_response.dart';
 import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
 
 class GeneratedQuestionsChoiceDialog extends StatefulWidget {
-  final RagGeneratedQuestionsSerializer serializer;
+  final GeneratedQuestionsResponse response;
   final String bankId;
 
   const GeneratedQuestionsChoiceDialog({
     super.key,
-    required this.serializer,
+    required this.response,
     required this.bankId,
   });
 
@@ -33,11 +33,11 @@ class _GeneratedQuestionsChoiceDialogState
   @override
   void initState() {
     super.initState();
-    mcqSelected = List.filled(widget.serializer.mcqs.length, false);
-    msqSelected = List.filled(widget.serializer.msqs.length, false);
-    natSelected = List.filled(widget.serializer.nats.length, false);
+    mcqSelected = List.filled(widget.response.mcqs.length, false);
+    msqSelected = List.filled(widget.response.msqs.length, false);
+    natSelected = List.filled(widget.response.nats.length, false);
     subjectiveSelected = List.filled(
-      widget.serializer.subjectives.length,
+      widget.response.subjectives.length,
       false,
     );
   }
@@ -55,17 +55,17 @@ class _GeneratedQuestionsChoiceDialogState
     final selectedSubjectives = <Subjective>[];
 
     for (int i = 0; i < mcqSelected.length; i++) {
-      if (mcqSelected[i]) selectedMcqs.add(widget.serializer.mcqs[i]);
+      if (mcqSelected[i]) selectedMcqs.add(widget.response.mcqs[i]);
     }
     for (int i = 0; i < msqSelected.length; i++) {
-      if (msqSelected[i]) selectedMsqs.add(widget.serializer.msqs[i]);
+      if (msqSelected[i]) selectedMsqs.add(widget.response.msqs[i]);
     }
     for (int i = 0; i < natSelected.length; i++) {
-      if (natSelected[i]) selectedNats.add(widget.serializer.nats[i]);
+      if (natSelected[i]) selectedNats.add(widget.response.nats[i]);
     }
     for (int i = 0; i < subjectiveSelected.length; i++) {
       if (subjectiveSelected[i]) {
-        selectedSubjectives.add(widget.serializer.subjectives[i]);
+        selectedSubjectives.add(widget.response.subjectives[i]);
       }
     }
 
@@ -116,25 +116,25 @@ class _GeneratedQuestionsChoiceDialogState
                       children: [
                         _buildSection(
                           'MCQs',
-                          widget.serializer.mcqs,
+                          widget.response.mcqs,
                           mcqSelected,
                           (q, i) => _buildMCQTile(q as MCQ, mcqSelected, i),
                         ),
                         _buildSection(
                           'MSQs',
-                          widget.serializer.msqs,
+                          widget.response.msqs,
                           msqSelected,
                           (q, i) => _buildMSQTile(q as MSQ, msqSelected, i),
                         ),
                         _buildSection(
                           'NATs',
-                          widget.serializer.nats,
+                          widget.response.nats,
                           natSelected,
                           (q, i) => _buildNATTile(q as NAT, natSelected, i),
                         ),
                         _buildSection(
                           'Subjectives',
-                          widget.serializer.subjectives,
+                          widget.response.subjectives,
                           subjectiveSelected,
                           (q, i) => _buildSubjectiveTile(q as Subjective, subjectiveSelected, i),
                         ),

@@ -18,19 +18,19 @@ class RagDocumentFailure extends RagDocumentState {
 }
 
 class RagAddCorpusDocumentSuccess extends RagDocumentState {
-  final AddCorpusDocumentSerializer? response;
+  final AddCorpusDocumentResponse? response;
 
   RagAddCorpusDocumentSuccess(this.response);
 }
 
 class RagDeleteCorpusDocumentSuccess extends RagDocumentState {
-  final DeleteCorpusDocumentSerializer? response;
+  final DeleteCorpusDocumentResponse? response;
 
   RagDeleteCorpusDocumentSuccess(this.response);
 }
 
 class RagListCorpusContentSuccess extends RagDocumentState {
-  final ListCorpusContentSerializer? response;
+  final ListCorpusContentResponse? response;
 
   RagListCorpusContentSuccess(this.response);
 }

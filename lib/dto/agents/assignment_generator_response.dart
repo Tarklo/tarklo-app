@@ -1,4 +1,4 @@
-class AssignmentGeneratorSerializer {
+class AssignmentGeneratorResponse {
   final String assignmentId;
   final String title;
   final String body;
@@ -7,7 +7,7 @@ class AssignmentGeneratorSerializer {
   final int msqCount;
   final int subjectiveCount;
 
-  AssignmentGeneratorSerializer({
+  AssignmentGeneratorResponse({
     required this.assignmentId,
     required this.title,
     required this.body,
@@ -17,8 +17,8 @@ class AssignmentGeneratorSerializer {
     required this.subjectiveCount,
   });
 
-  factory AssignmentGeneratorSerializer.fromJson(Map<String, dynamic> json) {
-    return AssignmentGeneratorSerializer(
+  factory AssignmentGeneratorResponse.fromJson(Map<String, dynamic> json) {
+    return AssignmentGeneratorResponse(
       assignmentId: json['assignmentId'] as String,
       title: json['title'] as String,
       body: json['body'] as String,

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../serializers/agent_serializers/assessor_agent_serializer.dart';
+import '../../../../dto/agents/assessor_agent_response.dart';
 
 class AssessorAgentTileMobile extends StatelessWidget {
-  final AssessorAgentSerializer serializer;
+  final AssessorAgentResponse response;
 
-  const AssessorAgentTileMobile({super.key, required this.serializer});
+  const AssessorAgentTileMobile({super.key, required this.response});
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class AssessorAgentTileMobile extends StatelessWidget {
                       style: GoogleFonts.poppins(fontSize: 14),
                     ),
                     Text(
-                      '${serializer.totalPointsAwarded} / ${serializer.totalMaxPoints}',
+                      '${response.totalPointsAwarded} / ${response.totalMaxPoints}',
                       style: GoogleFonts.poppins(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -62,11 +62,11 @@ class AssessorAgentTileMobile extends StatelessWidget {
                       style: GoogleFonts.poppins(fontSize: 14),
                     ),
                     Text(
-                      '${serializer.percentageScore.toStringAsFixed(1)}%',
+                      '${response.percentageScore.toStringAsFixed(1)}%',
                       style: GoogleFonts.poppins(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: _getScoreColor(serializer.percentageScore),
+                        color: _getScoreColor(response.percentageScore),
                       ),
                     ),
                   ],
@@ -76,31 +76,31 @@ class AssessorAgentTileMobile extends StatelessWidget {
           ),
           
           // Results sections
-          if (serializer.mcqResults != null && serializer.mcqResults!.isNotEmpty)
+          if (response.mcqResults != null && response.mcqResults!.isNotEmpty)
             _buildResultSection(
               'MCQ Results',
-              serializer.mcqResults!.length,
+              response.mcqResults!.length,
               Colors.blue,
             ),
             
-          if (serializer.msqResults != null && serializer.msqResults!.isNotEmpty)
+          if (response.msqResults != null && response.msqResults!.isNotEmpty)
             _buildResultSection(
               'MSQ Results',
-              serializer.msqResults!.length,
+              response.msqResults!.length,
               Colors.green,
             ),
             
-          if (serializer.natResults != null && serializer.natResults!.isNotEmpty)
+          if (response.natResults != null && response.natResults!.isNotEmpty)
             _buildResultSection(
               'NAT Results',
-              serializer.natResults!.length,
+              response.natResults!.length,
               Colors.orange,
             ),
             
-          if (serializer.subjectiveResults != null && serializer.subjectiveResults!.isNotEmpty)
+          if (response.subjectiveResults != null && response.subjectiveResults!.isNotEmpty)
             _buildResultSection(
               'Subjective Results',
-              serializer.subjectiveResults!.length,
+              response.subjectiveResults!.length,
               Colors.purple,
             ),
         ],

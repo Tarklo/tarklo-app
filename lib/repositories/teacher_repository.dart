@@ -1,92 +1,80 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+
 import '../constants/app_constants.dart';
+import '../dto/rest/json_helpers.dart';
+import '../dto/rest/teacher_dto.dart';
 import '../models/teacher.dart';
+import 'api_exception.dart';
+import 'dio_helpers.dart';
 
 class TeacherRepository {
-  final Dio _client = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
+  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<Response> createTeacher(Map<String,dynamic> data) async {
+  Future<Teacher> createTeacher({required String name, required String email}) async {
     try {
-      return await _client.post('/teachers', data: data);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating teacher: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post('/teachers', data: {'name': name, 'email': email}),
+        fallback: 'Failed to create teacher.',
       );
-      return dioError.response!;
+      return TeacherDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating teacher', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to create teacher.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getTeacher(String id) async {
+  Future<Teacher> getTeacher(String id) async {
     try {
-      return await _client.get('/teachers/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching teacher: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/teachers/$id'),
+        fallback: 'Failed to fetch teacher.',
       );
-      return dioError.response!;
+      return TeacherDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching teacher', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch teacher.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> deleteTeacher(String id) async {
+  Future<void> deleteTeacher(String id) async {
     try {
-      return await _client.delete('/teachers/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error deleting teacher: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      requireSuccess(await _client.delete('/teachers/$id'), fallback: 'Failed to delete teacher.');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error deleting teacher', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to delete teacher.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getAllTeachers(Map<String, String> filters) async {
+  Future<List<Teacher>> getTeachers({String? email, int limit = 10, int offset = 0}) async {
     try {
-      return await _client.get('/teachers', queryParameters: filters);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching teachers: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final filters = <String, String>{
+        'limit': limit.toString(),
+        'offset': offset.toString(),
+        if (email != null) 'email': email,
+      };
+      final response = requireSuccess(
+        await _client.get('/teachers', queryParameters: filters),
+        fallback: 'Failed to fetch teachers.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, TeacherDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching teachers', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch teachers.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> updateTeacher(String id, Teacher teacher) async {
+  Future<Teacher> updateTeacher(String id, Teacher teacher) async {
     try {
-      return await _client.put('/teachers/$id', data: teacher.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error updating teacher: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.put('/teachers/$id', data: TeacherDto.toJson(teacher)),
+        fallback: 'Failed to update teacher.',
       );
-      return dioError.response!;
-    }
-  }
-
-  Future<Response> patchTeacher(String id, Map<String, dynamic> updates) async {
-    try {
-      return await _client.patch('/teachers/$id', data: updates);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error patching teacher: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      return TeacherDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error updating teacher', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update teacher.', statusCode: error.response?.statusCode);
     }
   }
 }

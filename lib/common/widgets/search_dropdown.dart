@@ -23,22 +23,44 @@ class SearchDropdown extends StatefulWidget {
 }
 
 class _SearchDropdownState extends State<SearchDropdown> {
-  String? selectedValue;
-  final dropdownKey = GlobalKey<DropdownButton2State>();
+  late final ValueNotifier<String?> selectedValueNotifier;
+  late final ValueNotifier<Object?> openDropdownListenable;
   final searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    selectedValueNotifier = ValueNotifier(widget.selectedValue ?? widget.items.first);
+    openDropdownListenable = ValueNotifier(null);
+  }
+
+  @override
+  void didUpdateWidget(SearchDropdown oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selectedValue != oldWidget.selectedValue) {
+      selectedValueNotifier.value = widget.selectedValue ?? widget.items.first;
+    }
+  }
+
+  @override
+  void dispose() {
+    selectedValueNotifier.dispose();
+    openDropdownListenable.dispose();
+    searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return DropdownButtonHideUnderline(
       child: DropdownButton2<String>(
-        key: dropdownKey,
         customButton: Material(
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
           elevation: 2,
           child: InkWell(
             onTap: () {
-              dropdownKey.currentState?.callTap();
+              openDropdownListenable.value = Object();
             },
             borderRadius: BorderRadius.circular(24),
             child: Ink(
@@ -47,11 +69,16 @@ class _SearchDropdownState extends State<SearchDropdown> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 18.0),
                 child: Center(
-                  child: Text(
-                    selectedValue ?? widget.items.first,
-                    style: GoogleFonts.poppins(fontSize: 18, color: Colors.black),
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
+                  child: ValueListenableBuilder<String?>(
+                    valueListenable: selectedValueNotifier,
+                    builder: (context, selectedValue, _) {
+                      return Text(
+                        selectedValue ?? widget.items.first,
+                        style: GoogleFonts.poppins(fontSize: 18, color: Colors.black),
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                      );
+                    },
                   ),
                 ),
               ),
@@ -61,8 +88,9 @@ class _SearchDropdownState extends State<SearchDropdown> {
         isExpanded: true,
         items: widget.items
             .map(
-              (String item) => DropdownMenuItem<String>(
+              (String item) => DropdownItem<String>(
                 value: item,
+                height: 70,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   child: Text(
@@ -77,10 +105,10 @@ class _SearchDropdownState extends State<SearchDropdown> {
         dropdownSearchData: widget.searchEnabled
             ? DropdownSearchData(
                 searchController: searchController,
-                searchInnerWidgetHeight: 50,
-                searchInnerWidget: Container(
+                searchBarWidgetHeight: 50,
+                searchBarWidget: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  height: 78,
+                  height: 50,
                   padding: const EdgeInsets.all(12),
                   child: TextFormField(
                     expands: true,
@@ -101,11 +129,10 @@ class _SearchDropdownState extends State<SearchDropdown> {
                 },
               )
             : null,
-        value: selectedValue,
+        valueListenable: selectedValueNotifier,
+        openDropdownListenable: openDropdownListenable,
         onChanged: (value) {
-          setState(() {
-            selectedValue = value;
-          });
+          selectedValueNotifier.value = value;
           widget.onChanged?.call(value);
         },
         buttonStyleData: ButtonStyleData(
@@ -135,7 +162,7 @@ class _SearchDropdownState extends State<SearchDropdown> {
             thumbVisibility: WidgetStateProperty.all(true),
           ),
         ),
-        menuItemStyleData: MenuItemStyleData(height: 70, padding: EdgeInsets.only(left: 14, right: 14)),
+        menuItemStyleData: const MenuItemStyleData(padding: EdgeInsets.only(left: 14, right: 14)),
       ),
     );
   }

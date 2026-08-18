@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../blocs/rag_agent/rag_agent_bloc.dart';
 import '../../../blocs/rag_document/rag_document_bloc.dart';
-import '../../../serializers/rag_agent_serializers/reg_agent_response.dart';
+import '../../../dto/rag/rag_agent_response.dart';
 import 'components/rag_message_tile_mobile.dart';
 import 'components/document_bottom_sheet.dart';
 

@@ -55,12 +55,15 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
         return CreateBankDialog(
           onCreate: (name, topic, tags) async {
             final repo = context.read<QuestionBankBloc>().repository;
-            final response = await repo.createQuestionBank(name, topic, _teacherId, tags);
-            if (response.statusCode == 200 || response.statusCode == 201) {
-              context.read<QuestionBankBloc>().add(InitializeQuestionBankPaging(teacherId: _teacherId));
+            try {
+              await repo.createQuestionBank(name, topic, _teacherId, tags);
+              if (context.mounted) {
+                context.read<QuestionBankBloc>().add(InitializeQuestionBankPaging(teacherId: _teacherId));
+              }
               return true;
+            } catch (_) {
+              return false;
             }
-            return false;
           },
         );
       },

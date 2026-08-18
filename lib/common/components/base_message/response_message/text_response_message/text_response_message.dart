@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_context_menu/flutter_context_menu.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import '../../../../../serializers/agent_serializers/agent_response.dart';
+import '../../../../../dto/agents/agent_response.dart';
 import '../../../../widgets/context_menu_item.dart';
 import '../response_message.dart';
 
@@ -26,7 +26,7 @@ final class TextResponseMessage extends StatelessWidget implements ResponseMessa
           CustomContextMenuItem(
             label: 'Copy',
             icon: Icons.copy,
-            onSelected: () {
+            onSelected: (_) {
               Clipboard.setData(ClipboardData(text: response.message));
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Message copied to clipboard')));
             },
@@ -34,7 +34,7 @@ final class TextResponseMessage extends StatelessWidget implements ResponseMessa
           CustomContextMenuItem(
             label: 'Response Info',
             icon: Icons.info,
-            onSelected: () {
+            onSelected: (_) {
               showDialog(
                 context: context,
                 builder: (context) => AlertDialog(

@@ -4,7 +4,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lumen_slate/serializers/rag_agent_serializers/reg_agent_response.dart';
+import 'package:lumen_slate/dto/rag/rag_agent_response.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -452,13 +452,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                     try {
                                                       final repo =
                                                           RagAgentRepository();
-                                                      final response =
-                                                          await repo.getFileUrl(
-                                                            id: doc.fileId,
-                                                          );
-                                                      final url =
-                                                          response.data['url']
-                                                              as String?;
+                                                      final url = await repo.getFileUrl(id: doc.fileId);
                                                       if (url != null) {
                                                         final url0 = Uri.parse(
                                                           url,
@@ -594,16 +588,13 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                         ),
                                       ),
                                       onPressed: () async {
-                                        final FilePickerResult? file =
-                                            await FilePicker.platform.pickFiles(
+                                        final PlatformFile? selectedFile =
+                                            await FilePicker.pickFile(
                                               type: FileType.custom,
                                               allowedExtensions: ['pdf'],
                                             );
 
-                                        if (file != null &&
-                                            file.files.isNotEmpty) {
-                                          final PlatformFile selectedFile =
-                                              file.files.first;
+                                        if (selectedFile != null) {
                                           context.read<RagDocumentBloc>().add(
                                             AddCorpusDocument(
                                               corpusName: widget.corpusName,

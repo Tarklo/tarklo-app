@@ -5,6 +5,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
 import '../../../blocs/student_classroom/student_classroom_bloc.dart';
+import '../../../models/classroom.dart';
 
 class StudentDashboardDesktop extends StatefulWidget {
   const StudentDashboardDesktop({super.key});
@@ -72,8 +73,7 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
     );
   }
 
-  Widget _buildClassroomCard(dynamic classroom) {
-    // classroom is a Map<String, dynamic>
+  Widget _buildClassroomCard(Classroom classroom) {
     return SizedBox(
       height: 150,
       width: 300,
@@ -89,12 +89,12 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(classroom['name'] ?? 'Classroom Name', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                Text(classroom.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text(classroom['classroomSubject'] ?? '', style: const TextStyle(fontSize: 14, color: Colors.grey)),
+                Text(classroom.classroomSubject ?? '', style: const TextStyle(fontSize: 14, color: Colors.grey)),
                 const Spacer(),
                 Text(
-                  (classroom['teacherIds'] as List?)?.join(', ') ?? 'TeacherNames',
+                  classroom.teacherIds.join(', '),
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],
@@ -115,9 +115,9 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
         elevation: 1,
       ),
       body: SizedBox(
-        child: BlocBuilder<StudentClassroomBloc, PagingState<int, dynamic>>(
+        child: BlocBuilder<StudentClassroomBloc, PagingState<int, Classroom>>(
           builder: (context, state) {
-            return PagedListView<int, dynamic>(
+            return PagedListView<int, Classroom>(
               state: state,
               fetchNextPage: () {
                 context.read<StudentClassroomBloc>().add(

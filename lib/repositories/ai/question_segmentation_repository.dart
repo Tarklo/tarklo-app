@@ -2,104 +2,72 @@ import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 
 import '../../constants/app_constants.dart';
+import '../../dto/rest/json_helpers.dart';
+import '../api_exception.dart';
+import '../dio_helpers.dart';
 
 class QuestionSegmentationRepository {
-  final Dio _client = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
-  final Dio _backendClient = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
+  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<Response> segmentQuestion(String question) async {
+  Future<List<String>> segmentQuestion(String question) async {
     try {
-      return await _client.post(
-        '/ai/segment-question',
-        data: {
-          'question': question,
-        },
+      final response = requireSuccess(
+        await _client.post('/ai/segment-question', data: {'question': question}),
+        fallback: 'Failed to segment question.',
       );
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error segmenting question: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      final segmentedText = asJsonMap(response.data)['segmentedQuestion']?.toString() ?? '';
+      return segmentedText
+          .split('\n')
+          .where((line) => line.trim().isNotEmpty)
+          .map((line) => line.trim())
+          .toList();
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error segmenting question', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to segment question.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> overrideQuestion(String questionId, String questionType, List<String> segmentedQuestions) async {
+  Future<void> overrideQuestion(String questionId, String questionType, List<String> segmentedQuestions) async {
     try {
-      // Create a multi-part question text
-      String multiPartQuestion = _formatMultiPartQuestion(segmentedQuestions);
-
-      // Use PATCH to update the question
-      String endpoint = '/${questionType.toLowerCase()}s/$questionId';
-      
-      return await _backendClient.patch(
-        endpoint,
-        data: {
-          'question': multiPartQuestion,
-        },
+      requireSuccess(
+        await _client.patch(
+          '/${questionType.toLowerCase()}s/$questionId',
+          data: {'question': _formatMultiPartQuestion(segmentedQuestions)},
+        ),
+        fallback: 'Failed to override question.',
       );
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error overriding question: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error overriding question', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to override question.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> addQuestionWithParts(String questionType, String bankId, List<String> segmentedQuestions, Map<String, dynamic> questionData) async {
+  Future<void> addQuestionWithParts(
+    String questionType,
+    String bankId,
+    List<String> segmentedQuestions,
+    Map<String, dynamic> questionData,
+  ) async {
     try {
-      // Create a multi-part question text
-      String multiPartQuestion = _formatMultiPartQuestion(segmentedQuestions);
-
-      // Create the question data with multi-part question
-      Map<String, dynamic> newQuestionData = Map.from(questionData);
-      newQuestionData['question'] = multiPartQuestion;
-      newQuestionData['bankId'] = bankId;
-
-      // Debug logging
-      _logger.d('Adding question with parts:');
-      _logger.d('Question type: $questionType');
-      _logger.d('Bank ID: $bankId');
-      _logger.d('Multi-part question: $multiPartQuestion');
-      _logger.d('Full request data: $newQuestionData');
-
-      // Use POST to create a new question
-      String endpoint = '/${questionType.toLowerCase()}s';
-      _logger.d('Endpoint: $endpoint');
-      
-      return await _backendClient.post(
-        endpoint,
-        data: newQuestionData,
+      final newQuestionData = Map<String, dynamic>.from(questionData)
+        ..['question'] = _formatMultiPartQuestion(segmentedQuestions)
+        ..['bankId'] = bankId;
+      requireSuccess(
+        await _client.post('/${questionType.toLowerCase()}s', data: newQuestionData),
+        fallback: 'Failed to add question with parts.',
       );
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error adding question with parts: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      if (dioError.response?.data != null) {
-        _logger.e('Error response data: ${dioError.response?.data}');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error adding question with parts', error: error, stackTrace: stackTrace);
+      if (error.response?.data != null) {
+        _logger.e('Error response data: ${error.response?.data}');
       }
-      return dioError.response!;
+      throw ApiException(error.message ?? 'Failed to add question with parts.', statusCode: error.response?.statusCode);
     }
   }
 
   String _formatMultiPartQuestion(List<String> segmentedQuestions) {
-    StringBuffer buffer = StringBuffer();
+    final buffer = StringBuffer();
     for (int i = 0; i < segmentedQuestions.length; i++) {
       buffer.write('${i + 1}. ${segmentedQuestions[i]}');
       if (i < segmentedQuestions.length - 1) {
@@ -108,4 +76,4 @@ class QuestionSegmentationRepository {
     }
     return buffer.toString();
   }
-} 
+}

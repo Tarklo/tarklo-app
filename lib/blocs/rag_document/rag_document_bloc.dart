@@ -1,11 +1,11 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:lumen_slate/serializers/rag_agent_serializers/add_file_payload.dart';
+import 'package:lumen_slate/dto/rag/add_corpus_file_request.dart';
 import '../../repositories/ai/rag_agent_repository.dart';
-import '../../serializers/rag_agent_serializers/add_corpus_document_serializer.dart';
-import '../../serializers/rag_agent_serializers/delete_corpus_document_serializer.dart';
-import '../../serializers/rag_agent_serializers/list_corpus_content_serializer.dart';
+import '../../dto/rag/add_corpus_document_response.dart';
+import '../../dto/rag/delete_corpus_document_response.dart';
+import '../../dto/rag/list_corpus_content_response.dart';
 
 part 'rag_document_event.dart';
 part 'rag_document_state.dart';
@@ -18,7 +18,7 @@ class RagDocumentBloc extends Bloc<RagDocumentEvent, RagDocumentState> {
       emit(RagDocumentAdding());
       try {
         final _ = await ragAgentRepository.addCorpusDocument(
-          AddCorpusFilePayload(corpusName: event.corpusName, file: event.file),
+          AddCorpusFileRequest(corpusName: event.corpusName, file: event.file),
         );
         add(ListCorpusContent(corpusName: event.corpusName));
       } catch (e) {

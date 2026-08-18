@@ -38,7 +38,7 @@ final class TextRequestMessage extends StatelessWidget implements RequestMessage
           CustomContextMenuItem(
             label: 'Copy',
             icon: Icons.copy,
-            onSelected: () {
+            onSelected: (_) {
               Clipboard.setData(ClipboardData(text: content));
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Message copied to clipboard')));
             },

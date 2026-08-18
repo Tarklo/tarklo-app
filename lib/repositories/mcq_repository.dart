@@ -1,102 +1,80 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+
 import '../constants/app_constants.dart';
+import '../dto/rest/json_helpers.dart';
+import '../dto/rest/mcq_dto.dart';
 import '../models/questions/mcq.dart';
+import 'api_exception.dart';
+import 'dio_helpers.dart';
 
 class MCQRepository {
-  final Dio _client = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
+  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<Response> createMCQ(MCQ mcq) async {
+  Future<MCQ> createMCQ(MCQ mcq) async {
     try {
-      return await _client.post('/mcqs', data: mcq.toJson(forCreation: true));
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating MCQ: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post('/mcqs', data: McqDto.toJson(mcq, forCreation: true)),
+        fallback: 'Failed to create MCQ.',
       );
-      return dioError.response!;
+      return McqDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating MCQ', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to create MCQ.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getMCQs({String? bankId, int limit = 10, int offset = 0}) async {
+  Future<List<MCQ>> getMCQs({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      Map<String, dynamic> queryParams = {
+      final queryParams = {
         'limit': limit.toString(),
         'offset': offset.toString(),
+        if (bankId != null) 'bankId': bankId,
       };
-      if (bankId != null) {
-        queryParams['bankId'] = bankId;
-      }
-      return await _client.get('/mcqs', queryParameters: queryParams);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching MCQs: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/mcqs', queryParameters: queryParams),
+        fallback: 'Failed to fetch MCQs.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, McqDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching MCQs', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch MCQs.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> updateMCQ(String id, MCQ mcq) async {
+  Future<MCQ> updateMCQ(String id, MCQ mcq) async {
     try {
-      return await _client.put('/mcqs/$id', data: mcq.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error updating MCQ: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.put('/mcqs/$id', data: McqDto.toJson(mcq)),
+        fallback: 'Failed to update MCQ.',
       );
-      return dioError.response!;
+      return McqDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error updating MCQ', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update MCQ.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> patchMCQ(String id, Map<String, dynamic> updates) async {
+  Future<void> deleteMCQ(String id) async {
     try {
-      return await _client.patch('/mcqs/$id', data: updates);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error patching MCQ: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      requireSuccess(await _client.delete('/mcqs/$id'), fallback: 'Failed to delete MCQ.');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error deleting MCQ', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to delete MCQ.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> deleteMCQ(String id) async {
+  Future<List<MCQ>> createBulkMCQs(List<MCQ> mcqs) async {
     try {
-      return await _client.delete('/mcqs/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error deleting MCQ: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post('/mcqs/bulk', data: mcqs.map((mcq) => McqDto.toJson(mcq, forCreation: true)).toList()),
+        fallback: 'Failed to save bulk MCQs.',
       );
-      return dioError.response!;
-    }
-  }
-
-  Future<Response> createBulkMCQs(List<MCQ> mcqs) async {
-    try {
-      return await _client.post(
-        '/mcqs/bulk',
-        data: mcqs.map((mcq) => mcq.toJson(forCreation: true)).toList(),
-      );
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating bulk MCQs: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      return mapJsonList(response.data, McqDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating bulk MCQs', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to save bulk MCQs.', statusCode: error.response?.statusCode);
     }
   }
 }

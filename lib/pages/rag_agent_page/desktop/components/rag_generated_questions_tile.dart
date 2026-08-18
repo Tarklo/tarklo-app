@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../serializers/rag_agent_serializers/rag_generated_questions_serializer.dart';
+import '../../../../dto/rag/generated_questions_response.dart';
 import 'generated_questions_choice_dialog.dart';
 
 class RagGeneratedQuestionsTile extends StatelessWidget {
-  final RagGeneratedQuestionsSerializer serializer;
+  final GeneratedQuestionsResponse response;
   final String bankId;
 
   const RagGeneratedQuestionsTile({
     super.key,
-    required this.serializer,
+    required this.response,
     required this.bankId,
   });
 
@@ -23,18 +23,18 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Corpus Used: ${serializer.corpusUsed}', style: GoogleFonts.jost(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text('Corpus Used: ${response.corpusUsed}', style: GoogleFonts.jost(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
-            Text('Total Questions Generated: ${serializer.totalQuestionsGenerated}', style: GoogleFonts.jost(fontSize: 14)),
+            Text('Total Questions Generated: ${response.totalQuestionsGenerated}', style: GoogleFonts.jost(fontSize: 14)),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _buildCount('MCQ', serializer.mcqs.length),
-                _buildCount('MSQ', serializer.msqs.length),
-                _buildCount('NAT', serializer.nats.length),
-                _buildCount('Subjective', serializer.subjectives.length),
+                _buildCount('MCQ', response.mcqs.length),
+                _buildCount('MSQ', response.msqs.length),
+                _buildCount('NAT', response.nats.length),
+                _buildCount('Subjective', response.subjectives.length),
               ],
             ),
             const SizedBox(height: 16),
@@ -47,7 +47,7 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
                 await showDialog(
                   context: context,
                   builder: (ctx) => GeneratedQuestionsChoiceDialog(
-                    serializer: serializer,
+                    response: response,
                     bankId: bankId,
                   ),
                 );

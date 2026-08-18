@@ -40,14 +40,12 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
       // Text
       'pdf',
     ];
-    final result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: allowedExtensions,
-      allowMultiple: false,
     );
-    if (result != null && result.files.isNotEmpty) {
-      final file = result.files.first;
-      final ext = file.extension?.toLowerCase();
+    if (file != null) {
+      final ext = file.name.contains('.') ? file.name.split('.').last.toLowerCase() : null;
       if (!allowedExtensions.contains(ext)) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Unsupported file type selected.')));
         return null;

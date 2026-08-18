@@ -2,8 +2,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:lumen_slate/pages/rag_agent_page/desktop/components/rag_generated_questions_tile.dart';
 
-import '../../../../serializers/rag_agent_serializers/rag_generated_questions_serializer.dart';
-import '../../../../serializers/rag_agent_serializers/reg_agent_response.dart';
+import '../../../../dto/rag/generated_questions_response.dart';
+import '../../../../dto/rag/rag_agent_response.dart';
 import 'package:flutter/material.dart';
 
 class RagMessageTile extends StatelessWidget {
@@ -40,7 +40,7 @@ class RagMessageTile extends StatelessWidget {
 
             if (message.data != null)
               RagGeneratedQuestionsTile(
-                serializer: message.data as RagGeneratedQuestionsSerializer,
+                response: message.data as GeneratedQuestionsResponse,
                 bankId: 'd624d970-2bbf-41cc-9ddc-f95358f74cbf',
               ),
 

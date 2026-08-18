@@ -14,14 +14,7 @@ class MCQBloc extends Bloc<MCQEvent, MCQState> {
     on<FetchMCQs>((event, emit) async {
       emit(MCQLoading());
       try {
-        final response = await repository.getMCQs(bankId: event.bankId);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to fetch MCQs.');
-        }
-
-        final mcqs = (response.data as List).map((item) => MCQ.fromJson(item as Map<String, dynamic>)).toList();
-
+        final mcqs = await repository.getMCQs(bankId: event.bankId);
         emit(MCQLoaded(mcqs));
       } catch (e) {
         emit(MCQError(e.toString()));
@@ -30,12 +23,7 @@ class MCQBloc extends Bloc<MCQEvent, MCQState> {
 
     on<CreateMCQ>((event, emit) async {
       try {
-        final response = await repository.createMCQ(event.mcq);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to create MCQ.');
-        }
-
+        await repository.createMCQ(event.mcq);
         add(FetchMCQs(event.mcq.bankId));
       } catch (e) {
         emit(MCQError(e.toString()));
@@ -44,12 +32,7 @@ class MCQBloc extends Bloc<MCQEvent, MCQState> {
 
     on<UpdateMCQ>((event, emit) async {
       try {
-        final response = await repository.updateMCQ(event.id, event.mcq);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to update MCQ.');
-        }
-
+        await repository.updateMCQ(event.id, event.mcq);
         add(FetchMCQs(event.mcq.bankId));
       } catch (e) {
         emit(MCQError(e.toString()));
@@ -58,12 +41,7 @@ class MCQBloc extends Bloc<MCQEvent, MCQState> {
 
     on<DeleteMCQ>((event, emit) async {
       try {
-        final response = await repository.deleteMCQ(event.id);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to delete MCQ.');
-        }
-
+        await repository.deleteMCQ(event.id);
         add(FetchMCQs(event.id));
       } catch (e) {
         emit(MCQError(e.toString()));
@@ -73,14 +51,7 @@ class MCQBloc extends Bloc<MCQEvent, MCQState> {
     on<SaveBulkMCQs>((event, emit) async {
       emit(MCQLoading());
       try {
-        final response = await repository.createBulkMCQs(event.mcqs);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to save bulk MCQs.');
-        }
-
-        final mcqs = (response.data as List).map((item) => MCQ.fromJson(item as Map<String, dynamic>)).toList();
-
+        final mcqs = await repository.createBulkMCQs(event.mcqs);
         emit(MCQLoaded(mcqs));
       } catch (e) {
         emit(MCQError(e.toString()));

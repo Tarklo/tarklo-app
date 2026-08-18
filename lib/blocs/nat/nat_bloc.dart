@@ -15,16 +15,7 @@ class NATBloc extends Bloc<NATEvent, NATState> {
     on<FetchNATs>((event, emit) async {
       emit(NATLoading());
       try {
-        final response = await repository.getNATs(bankId: event.bankId);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to fetch NATs.');
-        }
-
-        final nats = (response.data as List)
-            .map((item) => NAT.fromJson(item as Map<String, dynamic>))
-            .toList();
-
+        final nats = await repository.getNATs(bankId: event.bankId);
         emit(NATLoaded(nats));
       } catch (e) {
         emit(NATError(e.toString()));
@@ -33,12 +24,7 @@ class NATBloc extends Bloc<NATEvent, NATState> {
 
     on<CreateNAT>((event, emit) async {
       try {
-        final response = await repository.createNAT(event.nat);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to create NAT.');
-        }
-
+        await repository.createNAT(event.nat);
         add(FetchNATs(event.nat.bankId));
       } catch (e) {
         emit(NATError(e.toString()));
@@ -47,12 +33,7 @@ class NATBloc extends Bloc<NATEvent, NATState> {
 
     on<UpdateNAT>((event, emit) async {
       try {
-        final response = await repository.updateNAT(event.id, event.nat);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to update NAT.');
-        }
-
+        await repository.updateNAT(event.id, event.nat);
         add(FetchNATs(event.nat.bankId));
       } catch (e) {
         emit(NATError(e.toString()));
@@ -61,12 +42,7 @@ class NATBloc extends Bloc<NATEvent, NATState> {
 
     on<DeleteNAT>((event, emit) async {
       try {
-        final response = await repository.deleteNAT(event.id);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to delete NAT.');
-        }
-
+        await repository.deleteNAT(event.id);
         add(FetchNATs(event.id));
       } catch (e) {
         emit(NATError(e.toString()));
@@ -76,16 +52,7 @@ class NATBloc extends Bloc<NATEvent, NATState> {
     on<SaveBulkNATs>((event, emit) async {
       emit(NATLoading());
       try {
-        final response = await repository.createBulkNATs(event.nats);
-
-        if (response.statusCode! >= 400) {
-          throw StateError(response.data['error'] ?? 'Failed to save bulk NATs.');
-        }
-
-        final nats = (response.data as List)
-            .map((item) => NAT.fromJson(item as Map<String, dynamic>))
-            .toList();
-
+        final nats = await repository.createBulkNATs(event.nats);
         emit(NATLoaded(nats));
       } catch (e) {
         emit(NATError(e.toString()));

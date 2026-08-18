@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../../serializers/agent_serializers/assignment_generator_general_serializer.dart';
+import '../../../../../../dto/agents/assignment_generator_response.dart';
 import '../agent_response_message.dart';
 
 final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget implements AgentResponseMessage {
-  final AssignmentGeneratorSerializer response;
+  final AssignmentGeneratorResponse response;
 
   const AssignmentGeneratorGeneralResponseMessage({super.key, required this.response});
 
