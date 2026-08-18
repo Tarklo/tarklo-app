@@ -10,10 +10,7 @@ import '../../../../repositories/ai/rag_agent_repository.dart';
 class DocumentBottomSheet extends StatelessWidget {
   final String corpusName;
 
-  const DocumentBottomSheet({
-    super.key,
-    required this.corpusName,
-  });
+  const DocumentBottomSheet({super.key, required this.corpusName});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +39,7 @@ class DocumentBottomSheet extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              
+
               // Header
               Padding(
                 padding: const EdgeInsets.all(16),
@@ -70,7 +67,7 @@ class DocumentBottomSheet extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               // Action Buttons
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -79,22 +76,29 @@ class DocumentBottomSheet extends StatelessWidget {
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: () async {
-                          final FilePickerResult? file = await FilePicker.platform.pickFiles(
-                            type: FileType.custom,
-                            allowedExtensions: ['pdf'],
-                          );
+                          final FilePickerResult? file = await FilePicker
+                              .platform
+                              .pickFiles(
+                                type: FileType.custom,
+                                allowedExtensions: ['pdf'],
+                              );
 
                           if (file != null && file.files.isNotEmpty) {
                             final PlatformFile selectedFile = file.files.first;
                             if (context.mounted) {
                               context.read<RagDocumentBloc>().add(
-                                AddCorpusDocument(corpusName: corpusName, file: selectedFile),
+                                AddCorpusDocument(
+                                  corpusName: corpusName,
+                                  file: selectedFile,
+                                ),
                               );
                             }
                           } else {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('No file selected')),
+                                const SnackBar(
+                                  content: Text('No file selected'),
+                                ),
                               );
                             }
                           }
@@ -142,9 +146,9 @@ class DocumentBottomSheet extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: 16),
-              
+
               // Documents List
               Expanded(
                 child: BlocConsumer<RagDocumentBloc, RagDocumentState>(
@@ -159,7 +163,9 @@ class DocumentBottomSheet extends StatelessWidget {
                       );
                     } else if (state is RagDeleteCorpusDocumentSuccess) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Document deleted successfully!')),
+                        const SnackBar(
+                          content: Text('Document deleted successfully!'),
+                        ),
                       );
                       context.read<RagDocumentBloc>().add(
                         ListCorpusContent(corpusName: corpusName),
@@ -230,7 +236,7 @@ class DocumentBottomSheet extends StatelessWidget {
                         controller: scrollController,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         itemCount: docs.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
                         itemBuilder: (context, idx) {
                           final doc = docs[idx];
                           return Container(
@@ -262,7 +268,8 @@ class DocumentBottomSheet extends StatelessWidget {
                                     const SizedBox(width: 12),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             doc.displayName,
@@ -294,39 +301,64 @@ class DocumentBottomSheet extends StatelessWidget {
                                         onPressed: () async {
                                           try {
                                             final repo = RagAgentRepository();
-                                            final response = await repo.getFileUrl(id: doc.fileId);
-                                            final url = response.data['url'] as String?;
+                                            final response = await repo
+                                                .getFileUrl(id: doc.fileId);
+                                            final url =
+                                                response.data['url'] as String?;
                                             if (url != null) {
                                               final url0 = Uri.parse(url);
                                               if (!await launchUrl(url0)) {
-                                                throw Exception('Could not launch $url0');
+                                                throw Exception(
+                                                  'Could not launch $url0',
+                                                );
                                               }
                                             } else {
                                               if (context.mounted) {
-                                                ScaffoldMessenger.of(context).showSnackBar(
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
                                                   const SnackBar(
-                                                    content: Text('No URL found for this document.'),
+                                                    content: Text(
+                                                      'No URL found for this document.',
+                                                    ),
                                                   ),
                                                 );
                                               }
                                             }
                                           } catch (e) {
                                             if (context.mounted) {
-                                              ScaffoldMessenger.of(context).showSnackBar(
-                                                SnackBar(content: Text('Failed to open document: $e')),
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    'Failed to open document: $e',
+                                                  ),
+                                                ),
                                               );
                                             }
                                           }
                                         },
-                                        icon: const Icon(Icons.remove_red_eye, size: 16),
+                                        icon: const Icon(
+                                          Icons.remove_red_eye,
+                                          size: 16,
+                                        ),
                                         label: Text(
                                           'View',
-                                          style: GoogleFonts.poppins(fontSize: 12),
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 12,
+                                          ),
                                         ),
                                         style: OutlinedButton.styleFrom(
                                           foregroundColor: Colors.blue[700],
-                                          side: BorderSide(color: Colors.blue.withValues(alpha: 0.3)),
-                                          padding: const EdgeInsets.symmetric(vertical: 8),
+                                          side: BorderSide(
+                                            color: Colors.blue.withValues(
+                                              alpha: 0.3,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 8,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -339,22 +371,31 @@ class DocumentBottomSheet extends StatelessWidget {
                                             builder: (context) => AlertDialog(
                                               title: Text(
                                                 'Delete Document',
-                                                style: GoogleFonts.poppins(fontSize: 18),
+                                                style: GoogleFonts.poppins(
+                                                  fontSize: 18,
+                                                ),
                                               ),
                                               content: Text(
                                                 'Are you sure you want to delete "${doc.displayName}"?',
-                                                style: GoogleFonts.poppins(fontSize: 14),
+                                                style: GoogleFonts.poppins(
+                                                  fontSize: 14,
+                                                ),
                                               ),
                                               actions: [
                                                 TextButton(
-                                                  onPressed: () => Navigator.of(context).pop(false),
+                                                  onPressed: () => Navigator.of(
+                                                    context,
+                                                  ).pop(false),
                                                   child: Text(
                                                     'Cancel',
-                                                    style: GoogleFonts.poppins(),
+                                                    style:
+                                                        GoogleFonts.poppins(),
                                                   ),
                                                 ),
                                                 TextButton(
-                                                  onPressed: () => Navigator.of(context).pop(true),
+                                                  onPressed: () => Navigator.of(
+                                                    context,
+                                                  ).pop(true),
                                                   child: Text(
                                                     'Delete',
                                                     style: GoogleFonts.poppins(
@@ -367,24 +408,37 @@ class DocumentBottomSheet extends StatelessWidget {
                                           );
                                           if (confirm == true) {
                                             if (context.mounted) {
-                                              context.read<RagDocumentBloc>().add(
-                                                DeleteCorpusDocument(
-                                                  id: doc.fileId,
-                                                  corpusName: corpusName,
-                                                ),
-                                              );
+                                              context
+                                                  .read<RagDocumentBloc>()
+                                                  .add(
+                                                    DeleteCorpusDocument(
+                                                      id: doc.fileId,
+                                                      corpusName: corpusName,
+                                                    ),
+                                                  );
                                             }
                                           }
                                         },
-                                        icon: const Icon(Icons.delete, size: 16),
+                                        icon: const Icon(
+                                          Icons.delete,
+                                          size: 16,
+                                        ),
                                         label: Text(
                                           'Delete',
-                                          style: GoogleFonts.poppins(fontSize: 12),
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 12,
+                                          ),
                                         ),
                                         style: OutlinedButton.styleFrom(
                                           foregroundColor: Colors.red[700],
-                                          side: BorderSide(color: Colors.red.withValues(alpha: 0.3)),
-                                          padding: const EdgeInsets.symmetric(vertical: 8),
+                                          side: BorderSide(
+                                            color: Colors.red.withValues(
+                                              alpha: 0.3,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 8,
+                                          ),
                                         ),
                                       ),
                                     ),

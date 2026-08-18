@@ -1,15 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lumen_slate/lib.dart';
-
 
 class ChatAgentAttachmentsDialog extends StatelessWidget {
   final VoidCallback onClose;
 
-  const ChatAgentAttachmentsDialog({
-    super.key,
-    required this.onClose,
-  });
+  const ChatAgentAttachmentsDialog({super.key, required this.onClose});
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +32,9 @@ class ChatAgentAttachmentsDialog extends StatelessWidget {
                     onClose();
                   },
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ),
       ),
     );

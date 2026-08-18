@@ -3,7 +3,7 @@ import 'desktop/profile_page_desktop.dart';
 import 'mobile/profile_page_mobile.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {

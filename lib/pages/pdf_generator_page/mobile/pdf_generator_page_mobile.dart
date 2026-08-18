@@ -16,14 +16,14 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
   bool _isGenerating = false;
   List<File> _savedPDFs = [];
   String _selectedSubject = 'Mixed';
-  
+
   final List<String> _subjects = [
     'Mixed',
     'Physics',
-    'Chemistry', 
+    'Chemistry',
     'Mathematics',
     'Biology',
-    'History'
+    'History',
   ];
 
   @override
@@ -50,7 +50,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
 
     try {
       File pdfFile;
-      
+
       if (_selectedSubject == 'Mixed') {
         pdfFile = await PdfGeneratorService.generateQuestionPaper(
           title: 'Comprehensive Question Paper',
@@ -61,7 +61,9 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
           subjectiveCount: 3,
         );
       } else {
-        pdfFile = await PdfGeneratorService.generateSubjectQuestionPaper(_selectedSubject);
+        pdfFile = await PdfGeneratorService.generateSubjectQuestionPaper(
+          _selectedSubject,
+        );
       }
 
       await _loadSavedPDFs();
@@ -187,7 +189,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
@@ -373,7 +375,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 2),
                         ),
@@ -417,7 +419,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 2),
                       ),
@@ -460,12 +462,14 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: _savedPDFs.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 8),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 8),
                   itemBuilder: (context, index) {
                     final file = _savedPDFs[index];
                     final fileName = file.path.split('/').last;
                     final fileSize = file.lengthSync();
-                    final formattedSize = '${(fileSize / 1024).toStringAsFixed(1)} KB';
+                    final formattedSize =
+                        '${(fileSize / 1024).toStringAsFixed(1)} KB';
 
                     return Container(
                       decoration: BoxDecoration(
@@ -473,7 +477,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 2),
                           ),
@@ -532,7 +536,11 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                               value: 'copy_path',
                               child: Row(
                                 children: [
-                                  Icon(Icons.copy, size: 18, color: Colors.grey[700]),
+                                  Icon(
+                                    Icons.copy,
+                                    size: 18,
+                                    color: Colors.grey[700],
+                                  ),
                                   const SizedBox(width: 12),
                                   Text(
                                     'Copy Path',
@@ -545,7 +553,11 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                               value: 'delete',
                               child: Row(
                                 children: [
-                                  const Icon(Icons.delete, size: 18, color: Colors.red),
+                                  const Icon(
+                                    Icons.delete,
+                                    size: 18,
+                                    color: Colors.red,
+                                  ),
                                   const SizedBox(width: 12),
                                   Text(
                                     'Delete',
@@ -563,7 +575,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                     );
                   },
                 ),
-              
+
               // Bottom spacing for better scrolling experience
               const SizedBox(height: 24),
             ],

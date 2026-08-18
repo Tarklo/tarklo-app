@@ -86,10 +86,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
       listener: (context, state) {
         if (state is AuthFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red,
-            ),
+            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
           );
         } else if (state is PasswordResetEmailSent) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -106,28 +103,25 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.blue.shade50.withOpacity(0.3),
-            ],
+            colors: [Colors.white, Colors.blue.shade50.withValues(alpha: 0.3)],
           ),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.blue.withOpacity(0.1),
+              color: Colors.blue.withValues(alpha: 0.1),
               spreadRadius: 0,
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
             BoxShadow(
-              color: Colors.grey.withOpacity(0.05),
+              color: Colors.grey.withValues(alpha: 0.05),
               spreadRadius: 0,
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),
           ],
           border: Border.all(
-            color: Colors.blue.withOpacity(0.1),
+            color: Colors.blue.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
@@ -165,8 +159,8 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    _isSignUp 
-                        ? 'Join us today and get started' 
+                    _isSignUp
+                        ? 'Join us today and get started'
                         : 'Sign in to your account',
                     style: GoogleFonts.poppins(
                       fontSize: 14,
@@ -178,7 +172,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                 ],
               ),
               const SizedBox(height: 24),
-              
+
               // Name field (only shown for sign up)
               if (_isSignUp) ...[
                 TextFormField(
@@ -204,11 +198,17 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.blue.shade500, width: 2),
+                      borderSide: BorderSide(
+                        color: Colors.blue.shade500,
+                        width: 2,
+                      ),
                     ),
                     filled: true,
                     fillColor: Colors.grey.shade50,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 16,
+                    ),
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -248,18 +248,25 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue.shade500, width: 2),
+                    borderSide: BorderSide(
+                      color: Colors.blue.shade500,
+                      width: 2,
+                    ),
                   ),
                   filled: true,
                   fillColor: Colors.grey.shade50,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter your email';
                   }
-                  if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                      .hasMatch(value.trim())) {
+                  if (!RegExp(
+                    r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                  ).hasMatch(value.trim())) {
                     return 'Please enter a valid email address';
                   }
                   return null;
@@ -273,7 +280,9 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
                   labelText: 'Password',
-                  hintText: _isSignUp ? 'Create a strong password' : 'Enter your password',
+                  hintText: _isSignUp
+                      ? 'Create a strong password'
+                      : 'Enter your password',
                   prefixIcon: Container(
                     margin: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
@@ -284,7 +293,9 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   ),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                      _obscurePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
                       color: Colors.grey.shade600,
                     ),
                     onPressed: _togglePasswordVisibility,
@@ -299,11 +310,17 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue.shade500, width: 2),
+                    borderSide: BorderSide(
+                      color: Colors.blue.shade500,
+                      width: 2,
+                    ),
                   ),
                   filled: true,
                   fillColor: Colors.grey.shade50,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -326,7 +343,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     height: 52,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: isLoading 
+                        colors: isLoading
                             ? [Colors.grey.shade400, Colors.grey.shade500]
                             : [Colors.blue.shade400, Colors.blue.shade600],
                       ),
@@ -334,7 +351,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                       boxShadow: [
                         if (!isLoading)
                           BoxShadow(
-                            color: Colors.blue.withOpacity(0.3),
+                            color: Colors.blue.withValues(alpha: 0.3),
                             spreadRadius: 0,
                             blurRadius: 8,
                             offset: const Offset(0, 4),
@@ -356,7 +373,9 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                               width: 24,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.5,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
                               ),
                             )
                           : Row(
@@ -390,7 +409,10 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   child: TextButton(
                     onPressed: _sendPasswordResetEmail,
                     style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                     ),
                     child: Text(
                       'Forgot your password?',
@@ -405,7 +427,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
               ],
 
               const SizedBox(height: 16),
-              
+
               // Divider with "or" text
               Row(
                 children: [
@@ -424,12 +446,15 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   Expanded(child: Divider(color: Colors.grey.shade300)),
                 ],
               ),
-              
+
               const SizedBox(height: 16),
-              
+
               // Toggle between sign in and sign up
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 16,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.grey.shade50,
                   borderRadius: BorderRadius.circular(12),
@@ -439,8 +464,8 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      _isSignUp 
-                          ? 'Already have an account? ' 
+                      _isSignUp
+                          ? 'Already have an account? '
                           : "Don't have an account? ",
                       style: GoogleFonts.poppins(
                         color: Colors.grey.shade700,

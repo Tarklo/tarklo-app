@@ -9,16 +9,23 @@ class AssignmentSelectionDialog extends StatefulWidget {
   final void Function(Assignment)? onAssignmentSelected;
   final String teacherId;
 
-  const AssignmentSelectionDialog({super.key, this.onAssignmentSelected, required this.teacherId});
+  const AssignmentSelectionDialog({
+    super.key,
+    this.onAssignmentSelected,
+    required this.teacherId,
+  });
 
   @override
-  State<AssignmentSelectionDialog> createState() => _AssignmentSelectionDialogState();
+  State<AssignmentSelectionDialog> createState() =>
+      _AssignmentSelectionDialogState();
 }
 
 class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
   @override
   void initState() {
-    context.read<AssignmentBloc>().add(InitializeAssignmentPaging(extended: false, teacherId: widget.teacherId));
+    context.read<AssignmentBloc>().add(
+      InitializeAssignmentPaging(extended: false, teacherId: widget.teacherId),
+    );
     super.initState();
   }
 
@@ -28,7 +35,9 @@ class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
       width: AppConstants.desktopScaleWidth,
       child: Dialog(
         backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.0),
+        ),
         child: SizedBox(
           width: 1200,
           height: 800,
@@ -45,50 +54,81 @@ class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
                       child: Text(
                         'Select an Assignment',
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.poppins(fontSize: 64, fontWeight: FontWeight.w400, color: Colors.black),
+                        style: GoogleFonts.poppins(
+                          fontSize: 64,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black,
+                        ),
                       ),
                     ),
                   ),
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.all(20.0),
-                      decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(30)),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[100],
+                        borderRadius: BorderRadius.circular(30),
+                      ),
                       child: BlocBuilder<AssignmentBloc, AssignmentState>(
                         builder: (context, state) {
                           if (state is AssignmentOriginalSuccess) {
                             return PagedListView<int, Assignment>(
                               state: state.pagingState,
                               fetchNextPage: () {
-                                context.read<AssignmentBloc>().add(FetchNextAssignmentPage(teacherId: widget.teacherId));
+                                context.read<AssignmentBloc>().add(
+                                  FetchNextAssignmentPage(
+                                    teacherId: widget.teacherId,
+                                  ),
+                                );
                               },
                               builderDelegate: PagedChildBuilderDelegate(
-                                itemBuilder: (context, assignment, index) => Container(
-                                  margin: const EdgeInsets.symmetric(vertical: 10.0),
-                                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-                                  padding: const EdgeInsets.all(14.0),
-                                  child: ListTile(
-                                    title: Text(
-                                      assignment.title ?? 'Untitled',
-                                      style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w500),
+                                itemBuilder: (context, assignment, index) =>
+                                    Container(
+                                      margin: const EdgeInsets.symmetric(
+                                        vertical: 10.0,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      padding: const EdgeInsets.all(14.0),
+                                      child: ListTile(
+                                        title: Text(
+                                          assignment.title ?? 'Untitled',
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 22,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        subtitle: Text(
+                                          assignment.body,
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        onTap: () {
+                                          if (widget.onAssignmentSelected !=
+                                              null) {
+                                            widget.onAssignmentSelected!(
+                                              assignment,
+                                            );
+                                          }
+                                          context.pop(assignment);
+                                        },
+                                      ),
                                     ),
-                                    subtitle: assignment.body != null
-                                        ? Text(assignment.body, style: GoogleFonts.poppins(fontSize: 16))
-                                        : null,
-                                    onTap: () {
-                                      if (widget.onAssignmentSelected != null) {
-                                        widget.onAssignmentSelected!(assignment);
-                                      }
-                                      context.pop(assignment);
-                                    },
-                                  ),
-                                ),
-                                noItemsFoundIndicatorBuilder: (context) => Center(child: Text('No assignments found')),
+                                noItemsFoundIndicatorBuilder: (context) =>
+                                    Center(child: Text('No assignments found')),
                                 firstPageErrorIndicatorBuilder: (context) =>
-                                    Center(child: Text('Error loading assignments')),
+                                    Center(
+                                      child: Text('Error loading assignments'),
+                                    ),
                               ),
                             );
                           } else if (state is AssignmentFailure) {
-                            return Center(child: Text('Failed to load assignments'));
+                            return Center(
+                              child: Text('Failed to load assignments'),
+                            );
                           } else {
                             return Center(child: CircularProgressIndicator());
                           }

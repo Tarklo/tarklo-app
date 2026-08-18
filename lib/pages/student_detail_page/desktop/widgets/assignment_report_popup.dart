@@ -25,7 +25,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withValues(alpha: 0.2),
               spreadRadius: 5,
               blurRadius: 15,
               offset: const Offset(0, 5),
@@ -43,9 +43,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   topLeft: Radius.circular(20),
                   topRight: Radius.circular(20),
                 ),
-                border: Border(
-                  bottom: BorderSide(color: Colors.grey[200]!),
-                ),
+                border: Border(bottom: BorderSide(color: Colors.grey[200]!)),
               ),
               child: Row(
                 children: [
@@ -104,15 +102,15 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                     // Assignment Overview Section
                     _buildAssignmentOverviewSection(),
                     const SizedBox(height: 32),
-                    
+
                     // Question-wise Performance Section
                     _buildQuestionWisePerformanceSection(),
                     const SizedBox(height: 32),
-                    
+
                     // Performance Analysis Section
                     _buildPerformanceAnalysisSection(),
                     const SizedBox(height: 32),
-                    
+
                     // Recommendations Section
                     _buildRecommendationsSection(),
                   ],
@@ -128,9 +126,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   bottomLeft: Radius.circular(20),
                   bottomRight: Radius.circular(20),
                 ),
-                border: Border(
-                  top: BorderSide(color: Colors.grey[200]!),
-                ),
+                border: Border(top: BorderSide(color: Colors.grey[200]!)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -140,10 +136,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                       // TODO: Implement print functionality
                     },
                     icon: const Icon(Icons.print),
-                    label: Text(
-                      'Print Report',
-                      style: GoogleFonts.poppins(),
-                    ),
+                    label: Text('Print Report', style: GoogleFonts.poppins()),
                   ),
                   const SizedBox(width: 16),
                   ElevatedButton.icon(
@@ -151,10 +144,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                       // TODO: Implement export functionality
                     },
                     icon: const Icon(Icons.file_download),
-                    label: Text(
-                      'Export PDF',
-                      style: GoogleFonts.poppins(),
-                    ),
+                    label: Text('Export PDF', style: GoogleFonts.poppins()),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange[600],
                       foregroundColor: Colors.white,
@@ -254,55 +244,127 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        
+
         // MCQ Section
         _buildQuestionTypeSection(
           'Multiple Choice Questions (MCQ)',
           '8/10 Correct',
           Colors.blue,
           [
-            _buildQuestionRow('Q1', 'Newton\'s First Law', 'Correct', '5/5', Colors.green),
-            _buildQuestionRow('Q2', 'Force and Acceleration', 'Correct', '5/5', Colors.green),
-            _buildQuestionRow('Q3', 'Momentum Conservation', 'Wrong', '0/5', Colors.red),
-            _buildQuestionRow('Q4', 'Work and Energy', 'Correct', '5/5', Colors.green),
-            _buildQuestionRow('Q5', 'Gravitational Force', 'Wrong', '0/5', Colors.red),
+            _buildQuestionRow(
+              'Q1',
+              'Newton\'s First Law',
+              'Correct',
+              '5/5',
+              Colors.green,
+            ),
+            _buildQuestionRow(
+              'Q2',
+              'Force and Acceleration',
+              'Correct',
+              '5/5',
+              Colors.green,
+            ),
+            _buildQuestionRow(
+              'Q3',
+              'Momentum Conservation',
+              'Wrong',
+              '0/5',
+              Colors.red,
+            ),
+            _buildQuestionRow(
+              'Q4',
+              'Work and Energy',
+              'Correct',
+              '5/5',
+              Colors.green,
+            ),
+            _buildQuestionRow(
+              'Q5',
+              'Gravitational Force',
+              'Wrong',
+              '0/5',
+              Colors.red,
+            ),
           ],
         ),
         const SizedBox(height: 20),
-        
+
         // MSQ Section
         _buildQuestionTypeSection(
           'Multiple Select Questions (MSQ)',
           '2/3 Correct',
           Colors.green,
           [
-            _buildQuestionRow('Q6', 'Types of Forces', 'Partial', '3/5', Colors.orange),
-            _buildQuestionRow('Q7', 'Energy Conservation', 'Correct', '5/5', Colors.green),
-            _buildQuestionRow('Q8', 'Motion in 2D', 'Correct', '5/5', Colors.green),
+            _buildQuestionRow(
+              'Q6',
+              'Types of Forces',
+              'Partial',
+              '3/5',
+              Colors.orange,
+            ),
+            _buildQuestionRow(
+              'Q7',
+              'Energy Conservation',
+              'Correct',
+              '5/5',
+              Colors.green,
+            ),
+            _buildQuestionRow(
+              'Q8',
+              'Motion in 2D',
+              'Correct',
+              '5/5',
+              Colors.green,
+            ),
           ],
         ),
         const SizedBox(height: 20),
-        
+
         // NAT Section
         _buildQuestionTypeSection(
           'Numerical Answer Type (NAT)',
           '2/2 Correct',
           Colors.orange,
           [
-            _buildQuestionRow('Q9', 'Calculate Velocity', 'Correct', '10/10', Colors.green),
-            _buildQuestionRow('Q10', 'Find Acceleration', 'Correct', '10/10', Colors.green),
+            _buildQuestionRow(
+              'Q9',
+              'Calculate Velocity',
+              'Correct',
+              '10/10',
+              Colors.green,
+            ),
+            _buildQuestionRow(
+              'Q10',
+              'Find Acceleration',
+              'Correct',
+              '10/10',
+              Colors.green,
+            ),
           ],
         ),
         const SizedBox(height: 20),
-        
+
         // Subjective Section
         _buildQuestionTypeSection(
           'Subjective Questions',
           '1/2 Questions',
           Colors.purple,
           [
-            _buildQuestionRow('Q11', 'Explain Newton\'s Laws', 'Good', '7/10', Colors.green),
-            _buildQuestionRow('Q12', 'Derive Kinematic Equation', 'Needs Improvement', '3/10', Colors.orange),
+            _buildQuestionRow(
+              'Q11',
+              'Explain Newton\'s Laws',
+              'Good',
+              '7/10',
+              Colors.green,
+            ),
+            _buildQuestionRow(
+              'Q12',
+              'Derive Kinematic Equation',
+              'Needs Improvement',
+              '3/10',
+              Colors.orange,
+            ),
           ],
         ),
       ],
@@ -332,7 +394,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   'Strong understanding of basic concepts',
                   'Excellent numerical problem solving',
                   'Good application of formulas',
-                  'Clear explanation in subjective answers'
+                  'Clear explanation in subjective answers',
                 ],
                 Colors.green,
                 Icons.star,
@@ -346,7 +408,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   'Concept of momentum needs practice',
                   'Multiple select questions accuracy',
                   'Mathematical derivations',
-                  'Time management in complex problems'
+                  'Time management in complex problems',
                 ],
                 Colors.orange,
                 Icons.trending_up,
@@ -378,7 +440,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
             'Practice more multiple select questions',
             'Focus on mathematical derivation techniques',
             'Work on step-by-step problem solving approach',
-            'Schedule regular practice sessions for weak areas'
+            'Schedule regular practice sessions for weak areas',
           ],
           Colors.blue,
           Icons.lightbulb,
@@ -402,7 +464,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -417,7 +479,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, color: color, size: 20),
@@ -428,10 +490,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             title,
-            style: GoogleFonts.poppins(
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
+            style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
           ),
           const SizedBox(height: 4),
           Text(
@@ -445,17 +504,19 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: GoogleFonts.poppins(
-              fontSize: 11,
-              color: Colors.grey[500],
-            ),
+            style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[500]),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildQuestionTypeSection(String title, String summary, Color color, List<Widget> questions) {
+  Widget _buildQuestionTypeSection(
+    String title,
+    String summary,
+    Color color,
+    List<Widget> questions,
+  ) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -464,7 +525,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -479,7 +540,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(Icons.quiz, color: color, size: 20),
@@ -516,7 +577,13 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
     );
   }
 
-  Widget _buildQuestionRow(String questionNo, String question, String status, String score, Color statusColor) {
+  Widget _buildQuestionRow(
+    String questionNo,
+    String question,
+    String status,
+    String score,
+    Color statusColor,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -542,17 +609,14 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
           Expanded(
             child: Text(
               question,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: Colors.grey[700],
-              ),
+              style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[700]),
             ),
           ),
           const SizedBox(width: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: statusColor.withOpacity(0.1),
+              color: statusColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -578,7 +642,12 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
     );
   }
 
-  Widget _buildAnalysisCard(String title, List<String> items, Color color, IconData icon) {
+  Widget _buildAnalysisCard(
+    String title,
+    List<String> items,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -587,7 +656,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -612,32 +681,34 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          ...items.map((item) => Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 6,
-                  height: 6,
-                  margin: const EdgeInsets.only(top: 6, right: 8),
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    item,
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      color: Colors.grey[700],
+          ...items.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 6,
+                    height: 6,
+                    margin: const EdgeInsets.only(top: 6, right: 8),
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
                     ),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          )).toList(),
+          ),
         ],
       ),
     );

@@ -70,7 +70,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
             borderRadius: BorderRadius.circular(32.0),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.07),
+                color: Colors.black.withValues(alpha: 0.07),
                 blurRadius: 16,
                 offset: const Offset(0, 8),
               ),
@@ -78,7 +78,10 @@ class _ClassroomTileState extends State<ClassroomTile> {
             border: Border.all(color: Colors.grey[300]!, width: 1.5),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 36.0, vertical: 32.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 36.0,
+              vertical: 32.0,
+            ),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +117,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                               borderRadius: BorderRadius.circular(8.0),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withValues(alpha: 0.1),
                                   blurRadius: 10.0,
                                   offset: const Offset(0, 2),
                                 ),
@@ -222,7 +225,8 @@ class _ClassroomTileState extends State<ClassroomTile> {
                                 ),
                                 actions: [
                                   TextButton(
-                                    onPressed: () => Navigator.of(context).pop(),
+                                    onPressed: () =>
+                                        Navigator.of(context).pop(),
                                     child: const Text('Cancel'),
                                   ),
                                   ElevatedButton(
@@ -245,9 +249,12 @@ class _ClassroomTileState extends State<ClassroomTile> {
                                             .toList(),
                                         classroomCode:
                                             widget.classroom.classroomCode,
-                                        classroomSubject: subjectController.text,
+                                        classroomSubject:
+                                            subjectController.text,
                                       );
-                                      BlocProvider.of<ClassroomBloc>(context).add(
+                                      BlocProvider.of<ClassroomBloc>(
+                                        context,
+                                      ).add(
                                         UpdateClassroom(
                                           id: widget.classroom.id,
                                           classroom: updatedClassroom,
@@ -256,7 +263,9 @@ class _ClassroomTileState extends State<ClassroomTile> {
                                         ),
                                       );
                                       Navigator.of(context).pop();
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
                                         SnackBar(
                                           content: Text(
                                             'Classroom updated successfully',
@@ -287,16 +296,21 @@ class _ClassroomTileState extends State<ClassroomTile> {
                                 ),
                                 actions: [
                                   TextButton(
-                                    onPressed: () => Navigator.of(context).pop(),
+                                    onPressed: () =>
+                                        Navigator.of(context).pop(),
                                     child: const Text('Cancel'),
                                   ),
                                   ElevatedButton(
                                     onPressed: () {
                                       BlocProvider.of<ClassroomBloc>(
                                         context,
-                                      ).add(DeleteClassroom(widget.classroom.id));
+                                      ).add(
+                                        DeleteClassroom(widget.classroom.id),
+                                      );
                                       Navigator.of(context).pop();
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
                                         SnackBar(
                                           content: Text(
                                             'Classroom deleted successfully',
@@ -318,7 +332,11 @@ class _ClassroomTileState extends State<ClassroomTile> {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Icon(Icons.assignment, color: Colors.green[400], size: 24),
+                      Icon(
+                        Icons.assignment,
+                        color: Colors.green[400],
+                        size: 24,
+                      ),
                       const SizedBox(width: 8),
                       Text(
                         'Assignments: ',
@@ -334,7 +352,10 @@ class _ClassroomTileState extends State<ClassroomTile> {
                         decoration: BoxDecoration(
                           color: Colors.green[50],
                           borderRadius: BorderRadius.circular(8.0),
-                          border: Border.all(color: Colors.green[200]!, width: 1),
+                          border: Border.all(
+                            color: Colors.green[200]!,
+                            width: 1,
+                          ),
                         ),
                         child: Center(
                           child: Text(
@@ -354,7 +375,11 @@ class _ClassroomTileState extends State<ClassroomTile> {
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        Icon(Icons.book, color: Colors.deepPurple[400], size: 24),
+                        Icon(
+                          Icons.book,
+                          color: Colors.deepPurple[400],
+                          size: 24,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           'Subject:',

@@ -7,7 +7,6 @@ import 'package:pinput/pinput.dart';
 
 import '../../../cubit/phone_form/phone_number_form_cubit.dart';
 import '../components/country_code_dropdown.dart';
-import '../components/phone_login_unavailable.dart';
 
 class PhoneNumberFormMobile extends StatefulWidget {
   const PhoneNumberFormMobile({super.key});

@@ -1,33 +1,35 @@
 import 'package:flutter/material.dart';
 
 class AboutDesktopPage extends StatelessWidget {
-  const AboutDesktopPage({Key? key}) : super(key: key);
+  const AboutDesktopPage({super.key});
 
   final List<Map<String, String>> faqs = const [
     {
       'question': 'What is LumenSlate?',
-      'answer': 'LumenSlate is an AI-powered platform for teachers, students, and institutions to manage classrooms, assignments, and educational content.'
+      'answer':
+          'LumenSlate is an AI-powered platform for teachers, students, and institutions to manage classrooms, assignments, and educational content.',
     },
     {
       'question': 'Who can use LumenSlate?',
-      'answer': 'Teachers, students, schools, and educational organizations can use LumenSlate to streamline their teaching and learning processes.'
+      'answer':
+          'Teachers, students, schools, and educational organizations can use LumenSlate to streamline their teaching and learning processes.',
     },
     {
       'question': 'How do I get support?',
-      'answer': 'You can reach out to our support team via the contact email below.'
+      'answer':
+          'You can reach out to our support team via the contact email below.',
     },
     {
       'question': 'Can I collaborate with LumenSlate?',
-      'answer': 'Yes! For partnerships and collaborations, contact us at the email below.'
+      'answer':
+          'Yes! For partnerships and collaborations, contact us at the email below.',
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('About'),
-      ),
+      appBar: AppBar(title: const Text('About')),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Center(
@@ -42,15 +44,29 @@ class AboutDesktopPage extends StatelessWidget {
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 24),
-                  ...faqs.map((faq) => ExpansionTile(
-                        title: Text(faq['question']!, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                            child: Text(faq['answer']!, style: const TextStyle(fontSize: 16)),
+                  ...faqs.map(
+                    (faq) => ExpansionTile(
+                      title: Text(
+                        faq['question']!,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18,
+                        ),
+                      ),
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16.0,
+                            vertical: 8.0,
                           ),
-                        ],
-                      )),
+                          child: Text(
+                            faq['answer']!,
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 40),
                   const Divider(),
                   const SizedBox(height: 24),
@@ -78,4 +94,3 @@ class AboutDesktopPage extends StatelessWidget {
     );
   }
 }
-

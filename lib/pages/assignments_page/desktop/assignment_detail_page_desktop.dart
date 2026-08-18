@@ -15,24 +15,30 @@ class AssignmentDetailPageDesktop extends StatefulWidget {
   const AssignmentDetailPageDesktop({super.key, required this.assignmentId});
 
   @override
-  State<AssignmentDetailPageDesktop> createState() => _AssignmentDetailPageDesktopState();
+  State<AssignmentDetailPageDesktop> createState() =>
+      _AssignmentDetailPageDesktopState();
 }
 
-class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDesktop> {
+class _AssignmentDetailPageDesktopState
+    extends State<AssignmentDetailPageDesktop> {
   final String _teacherId = '0692d515-1621-44ea-85e7-a41335858ee2';
-  
+
   @override
   void initState() {
-    context.read<AssignmentBloc>().add(FetchAssignmentById(id: widget.assignmentId, extended: true));
+    context.read<AssignmentBloc>().add(
+      FetchAssignmentById(id: widget.assignmentId, extended: true),
+    );
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      onPopInvokedWithResult: (result, __) {
+      onPopInvokedWithResult: (result, _) {
         if (result) {
-          context.read<AssignmentBloc>().add(InitializeAssignmentPaging(extended: false, teacherId: _teacherId));
+          context.read<AssignmentBloc>().add(
+            InitializeAssignmentPaging(extended: false, teacherId: _teacherId),
+          );
         }
       },
       child: ResponsiveScaledBox(
@@ -43,7 +49,10 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
             builder: (context, state) {
               if (state is AssignmentSingleExtendedSuccess) {
                 return SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 46),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 60,
+                    vertical: 46,
+                  ),
                   child: Column(
                     spacing: 30,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,22 +65,35 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
                             children: [
                               Text(
                                 state.assignment.title,
-                                style: GoogleFonts.poppins(fontSize: 58, fontWeight: FontWeight.w400),
+                                style: GoogleFonts.poppins(
+                                  fontSize: 58,
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ),
                               SizedBox(
                                 height: 70,
                                 width: 240,
                                 child: FilledButton.tonal(
-                                  onPressed: () => _exportAssignment(context, state.assignment),
+                                  onPressed: () => _exportAssignment(
+                                    context,
+                                    state.assignment,
+                                  ),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.green.shade300,
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                    ),
                                   ),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     spacing: 8,
                                     children: [
-                                      Text('Export', style: GoogleFonts.poppins(fontSize: 26)),
+                                      Text(
+                                        'Export',
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 26,
+                                        ),
+                                      ),
                                       const Icon(Icons.file_download, size: 32),
                                     ],
                                   ),
@@ -80,7 +102,10 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
                             ],
                           ),
                           const SizedBox(height: 8),
-                          Text(state.assignment.body, style: GoogleFonts.poppins(fontSize: 22)),
+                          Text(
+                            state.assignment.body,
+                            style: GoogleFonts.poppins(fontSize: 22),
+                          ),
                           const SizedBox(height: 16),
                           Container(
                             padding: const EdgeInsets.all(14),
@@ -90,15 +115,19 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
                             ),
                             child: Text(
                               "Due: ${DateFormat('dd-MM-yyyy').format(state.assignment.dueDate)}",
-                              style: GoogleFonts.poppins(color: Colors.red[400]),
+                              style: GoogleFonts.poppins(
+                                color: Colors.red[400],
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      if (state.assignment.mcqs != null && state.assignment.mcqs!.isNotEmpty)
+                      if (state.assignment.mcqs != null &&
+                          state.assignment.mcqs!.isNotEmpty)
                         _buildQuestionSection(
                           title: "Multiple Choice Questions",
-                          description: "Choose the correct option. Only one answer is correct.",
+                          description:
+                              "Choose the correct option. Only one answer is correct.",
                           backgroundColor: Colors.blue,
                           children: state.assignment.mcqs!
                               .map(
@@ -109,41 +138,65 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
                               )
                               .toList(),
                         ),
-                      if (state.assignment.msqs != null && state.assignment.msqs!.isNotEmpty)
+                      if (state.assignment.msqs != null &&
+                          state.assignment.msqs!.isNotEmpty)
                         _buildQuestionSection(
                           title: "Multiple Select Questions",
-                          description: "Select all correct options. More than one may apply.",
+                          description:
+                              "Select all correct options. More than one may apply.",
                           backgroundColor: Colors.green,
-                          children: state.assignment.msqs!.map((q) => Container(
-                              margin: const EdgeInsets.only(bottom: 40),
-                              child: MSQTile(msq: q, viewOnly: true))).toList(),
+                          children: state.assignment.msqs!
+                              .map(
+                                (q) => Container(
+                                  margin: const EdgeInsets.only(bottom: 40),
+                                  child: MSQTile(msq: q, viewOnly: true),
+                                ),
+                              )
+                              .toList(),
                         ),
-                      if (state.assignment.nats != null && state.assignment.nats!.isNotEmpty)
+                      if (state.assignment.nats != null &&
+                          state.assignment.nats!.isNotEmpty)
                         _buildQuestionSection(
                           title: "Numerical Answer Type",
-                          description: "Type the numerical answer without options.",
+                          description:
+                              "Type the numerical answer without options.",
                           backgroundColor: Colors.orange,
-                          children: state.assignment.nats!.map((q) => Container(
-                              margin: const EdgeInsets.only(bottom: 40),
-                              child: NATTile(nat: q, viewOnly: true))).toList(),
+                          children: state.assignment.nats!
+                              .map(
+                                (q) => Container(
+                                  margin: const EdgeInsets.only(bottom: 40),
+                                  child: NATTile(nat: q, viewOnly: true),
+                                ),
+                              )
+                              .toList(),
                         ),
-                      if (state.assignment.subjectives != null && state.assignment.subjectives!.isNotEmpty)
+                      if (state.assignment.subjectives != null &&
+                          state.assignment.subjectives!.isNotEmpty)
                         _buildQuestionSection(
                           title: "Subjective Questions",
-                          description: "Write descriptive answers in your own words.",
+                          description:
+                              "Write descriptive answers in your own words.",
                           backgroundColor: Colors.purple,
                           children: state.assignment.subjectives!
-                              .map((q) => Container(
-                              margin: const EdgeInsets.only(bottom: 40),
-                              child: SubjectiveTile(subjective: q, viewOnly: true)))
+                              .map(
+                                (q) => Container(
+                                  margin: const EdgeInsets.only(bottom: 40),
+                                  child: SubjectiveTile(
+                                    subjective: q,
+                                    viewOnly: true,
+                                  ),
+                                ),
+                              )
                               .toList(),
                         ),
 
                       /// Comments Section
-                      if (state.assignment.comments != null && state.assignment.comments!.isNotEmpty)
+                      if (state.assignment.comments != null &&
+                          state.assignment.comments!.isNotEmpty)
                         _buildQuestionSection(
                           title: "Comments",
-                          description: "Remarks or feedback related to this assignment.",
+                          description:
+                              "Remarks or feedback related to this assignment.",
                           backgroundColor: Colors.grey,
                           isLast: true,
                           children: state.assignment.comments!.map((comment) {
@@ -158,9 +211,17 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const CircleAvatar(radius: 16, child: Icon(Icons.person, size: 16)),
+                                  const CircleAvatar(
+                                    radius: 16,
+                                    child: Icon(Icons.person, size: 16),
+                                  ),
                                   const SizedBox(width: 12),
-                                  Expanded(child: Text(comment.commentBody, style: GoogleFonts.poppins(fontSize: 14))),
+                                  Expanded(
+                                    child: Text(
+                                      comment.commentBody,
+                                      style: GoogleFonts.poppins(fontSize: 14),
+                                    ),
+                                  ),
                                 ],
                               ),
                             );
@@ -186,7 +247,10 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
     );
   }
 
-  Future<void> _exportAssignment(BuildContext context, AssignmentExtended assignment) async {
+  Future<void> _exportAssignment(
+    BuildContext context,
+    AssignmentExtended assignment,
+  ) async {
     // Show export options dialog
     showDialog(
       context: context,
@@ -231,7 +295,11 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
     );
   }
 
-  Future<void> _performExport(BuildContext context, String format, AssignmentExtended assignment) async {
+  Future<void> _performExport(
+    BuildContext context,
+    String format,
+    AssignmentExtended assignment,
+  ) async {
     try {
       // Show loading indicator
       showDialog(
@@ -242,7 +310,10 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
             children: [
               const CircularProgressIndicator(),
               const SizedBox(width: 16),
-              Text('Exporting assignment as $format...', style: GoogleFonts.poppins()),
+              Text(
+                'Exporting assignment as $format...',
+                style: GoogleFonts.poppins(),
+              ),
             ],
           ),
         ),
@@ -258,16 +329,21 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Assignment "${assignment.title}" exported as $format successfully!'),
+          content: Text(
+            'Assignment "${assignment.title}" exported as $format successfully!',
+          ),
           backgroundColor: Colors.green,
         ),
       );
     } catch (e) {
       Navigator.of(context).pop(); // Close loading dialog
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Failed to export assignment: $e'), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to export assignment: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
   }
 
@@ -292,9 +368,21 @@ class _AssignmentDetailPageDesktopState extends State<AssignmentDetailPageDeskto
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: GoogleFonts.poppins(fontSize: 38, fontWeight: FontWeight.w500)),
+              Text(
+                title,
+                style: GoogleFonts.poppins(
+                  fontSize: 38,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(description, style: GoogleFonts.poppins(fontSize: 26, color: Colors.grey[600])),
+              Text(
+                description,
+                style: GoogleFonts.poppins(
+                  fontSize: 26,
+                  color: Colors.grey[600],
+                ),
+              ),
               const SizedBox(height: 12),
               ...children,
             ],
