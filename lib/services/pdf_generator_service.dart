@@ -4,17 +4,53 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:universal_html/html.dart' as html;
 import 'package:path_provider/path_provider.dart';
-import '../constants/dummy_data/questions/mcq.dart';
-import '../constants/dummy_data/questions/msq.dart';
-import '../constants/dummy_data/questions/nat.dart';
-import '../constants/dummy_data/questions/subjective.dart';
 import '../models/questions/mcq.dart';
 import '../models/questions/msq.dart';
 import '../models/questions/nat.dart';
 import '../models/questions/subjective.dart';
+import '../repositories/mcq_repository.dart';
+import '../repositories/msq_repository.dart';
+import '../repositories/nat_repository.dart';
+import '../repositories/subjective_repository.dart';
 
 class PdfGeneratorService {
   static const String _alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  static final MCQRepository _mcqRepository = MCQRepository();
+  static final MSQRepository _msqRepository = MSQRepository();
+  static final NATRepository _natRepository = NATRepository();
+  static final SubjectiveRepository _subjectiveRepository = SubjectiveRepository();
+
+  static Future<(List<MCQ>, List<MSQ>, List<NAT>, List<Subjective>)> _loadQuestions({String? bankId}) async {
+    final results = await Future.wait([
+      _mcqRepository.getMCQs(bankId: bankId, limit: 500),
+      _msqRepository.getMSQs(bankId: bankId, limit: 500),
+      _natRepository.getNATs(bankId: bankId, limit: 500),
+      _subjectiveRepository.getSubjectives(bankId: bankId, limit: 500),
+    ]);
+    return (
+      results[0] as List<MCQ>,
+      results[1] as List<MSQ>,
+      results[2] as List<NAT>,
+      results[3] as List<Subjective>,
+    );
+  }
+
+  static String? _bankIdForSubject(String subject) {
+    switch (subject.toLowerCase()) {
+      case 'physics':
+        return '201';
+      case 'chemistry':
+        return '202';
+      case 'mathematics':
+        return '203';
+      case 'biology':
+        return '204';
+      case 'history':
+        return '205';
+      default:
+        return null;
+    }
+  }
 
   // Generate a comprehensive question paper PDF
   static Future<File> generateQuestionPaper({
@@ -26,12 +62,11 @@ class PdfGeneratorService {
     int subjectiveCount = 2,
   }) async {
     final pdf = pw.Document();
-
-    // Get sample questions
-    final selectedMCQs = dummyMCQs.take(mcqCount).toList();
-    final selectedMSQs = dummyMSQs.take(msqCount).toList();
-    final selectedNATs = dummyNATs.take(natCount).toList();
-    final selectedSubjectives = dummySubjectives.take(subjectiveCount).toList();
+    final loaded = await _loadQuestions();
+    final selectedMCQs = loaded.$1.take(mcqCount).toList();
+    final selectedMSQs = loaded.$2.take(msqCount).toList();
+    final selectedNATs = loaded.$3.take(natCount).toList();
+    final selectedSubjectives = loaded.$4.take(subjectiveCount).toList();
 
     // Calculate total points
     final totalPoints = selectedMCQs.fold<int>(0, (sum, q) => sum + q.points) +
@@ -123,48 +158,17 @@ class PdfGeneratorService {
 
   // Generate specific subject question paper
   static Future<File> generateSubjectQuestionPaper(String subject) async {
-    List<MCQ> subjectMCQs;
-    List<MSQ> subjectMSQs;
-    List<NAT> subjectNATs;
-    List<Subjective> subjectSubjectives;
-
-    // Filter questions by subject (using bankId as subject identifier)
-    switch (subject.toLowerCase()) {
-      case 'physics':
-        subjectMCQs = dummyMCQs.where((q) => q.bankId == '201').toList();
-        subjectMSQs = dummyMSQs.where((q) => q.bankId == '201').toList();
-        subjectNATs = dummyNATs.where((q) => q.bankId == '201').toList();
-        subjectSubjectives = dummySubjectives.where((q) => q.bankId == '201').toList();
-        break;
-      case 'chemistry':
-        subjectMCQs = dummyMCQs.where((q) => q.bankId == '202').toList();
-        subjectMSQs = dummyMSQs.where((q) => q.bankId == '202').toList();
-        subjectNATs = dummyNATs.where((q) => q.bankId == '202').toList();
-        subjectSubjectives = dummySubjectives.where((q) => q.bankId == '202').toList();
-        break;
-      case 'mathematics':
-        subjectMCQs = dummyMCQs.where((q) => q.bankId == '203').toList();
-        subjectMSQs = dummyMSQs.where((q) => q.bankId == '203').toList();
-        subjectNATs = dummyNATs.where((q) => q.bankId == '203').toList();
-        subjectSubjectives = dummySubjectives.where((q) => q.bankId == '203').toList();
-        break;
-      case 'biology':
-        subjectMCQs = dummyMCQs.where((q) => q.bankId == '204').toList();
-        subjectMSQs = dummyMSQs.where((q) => q.bankId == '204').toList();
-        subjectNATs = dummyNATs.where((q) => q.bankId == '204').toList();
-        subjectSubjectives = dummySubjectives.where((q) => q.bankId == '204').toList();
-        break;
-      case 'history':
-        subjectMCQs = dummyMCQs.where((q) => q.bankId == '205').toList();
-        subjectMSQs = dummyMSQs.where((q) => q.bankId == '205').toList();
-        subjectNATs = dummyNATs.where((q) => q.bankId == '205').toList();
-        subjectSubjectives = dummySubjectives.where((q) => q.bankId == '205').toList();
-        break;
-      default:
-        subjectMCQs = dummyMCQs.take(3).toList();
-        subjectMSQs = dummyMSQs.take(2).toList();
-        subjectNATs = dummyNATs.take(2).toList();
-        subjectSubjectives = dummySubjectives.take(1).toList();
+    final bankId = _bankIdForSubject(subject);
+    final loaded = await _loadQuestions(bankId: bankId);
+    var subjectMCQs = loaded.$1;
+    var subjectMSQs = loaded.$2;
+    var subjectNATs = loaded.$3;
+    var subjectSubjectives = loaded.$4;
+    if (bankId == null) {
+      subjectMCQs = subjectMCQs.take(3).toList();
+      subjectMSQs = subjectMSQs.take(2).toList();
+      subjectNATs = subjectNATs.take(2).toList();
+      subjectSubjectives = subjectSubjectives.take(1).toList();
     }
 
     final pdf = pw.Document();

@@ -1,35 +1,36 @@
 import '../../models/questions/subjective.dart';
+import 'json_helpers.dart';
 
 class SubjectiveDto {
   SubjectiveDto._();
 
   static Subjective fromJson(Map<String, dynamic> json) {
     return Subjective(
-      id: json['id'],
-      bankId: json['bankId'],
-      question: json['question'],
-      variableIds: List<String>.from(json['variableIds'] ?? []),
-      points: json['points'],
-      idealAnswer: json['idealAnswer'],
-      gradingCriteria: List<String>.from(json['gradingCriteria'] ?? []),
-      subject: json['subject'] ?? '',
-      difficulty: json['difficulty'] ?? '',
+      id: jsonString(json['id']),
+      bankId: jsonString(json['bankId']),
+      question: jsonString(json['question']),
+      variableIds: variableIdsFromConfig(json['variableConfig']).isNotEmpty
+          ? variableIdsFromConfig(json['variableConfig'])
+          : jsonStringList(json['variableIds']),
+      points: jsonInt(json['points']),
+      idealAnswer: json['idealAnswer']?.toString(),
+      gradingCriteria: gradingCriteriaFromJson(json['gradingCriteria']),
+      subject: jsonString(json['subject']).isNotEmpty ? jsonString(json['subject']) : subjectFromTags(json['tags']),
+      difficulty: jsonString(json['difficulty']),
     );
   }
 
   static Map<String, dynamic> toJson(Subjective subjective, {bool forCreation = false}) {
     final json = <String, dynamic>{
-      'bankId': subjective.bankId,
       'question': subjective.question,
-      'variableIds': subjective.variableIds,
       'points': subjective.points,
       'idealAnswer': subjective.idealAnswer,
-      'gradingCriteria': subjective.gradingCriteria,
-      'subject': subjective.subject,
+      'gradingCriteria': gradingCriteriaToJson(subjective.gradingCriteria),
       'difficulty': subjective.difficulty,
+      'tags': tagsFromSubject(subjective.subject),
     };
     if (!forCreation) {
-      json['id'] = subjective.id;
+      json['id'] = jsonInt(subjective.id, fallback: 0);
     }
     return json;
   }

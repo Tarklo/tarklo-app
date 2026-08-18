@@ -14,7 +14,10 @@ class NATRepository {
 
   Future<NAT> createNAT(NAT nat) async {
     try {
-      final response = requireSuccess(await _client.post('/nats', data: NatDto.toJson(nat, forCreation: true)), fallback: 'Failed to create NAT.');
+      final response = requireSuccess(
+        await _client.post('/banks/${nat.bankId}/nat', data: NatDto.toJson(nat, forCreation: true)),
+        fallback: 'Failed to create NAT.',
+      );
       return NatDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating NAT', error: error, stackTrace: stackTrace);
@@ -24,9 +27,9 @@ class NATRepository {
 
   Future<List<NAT>> getNATs({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      final queryParams = {'limit': limit.toString(), 'offset': offset.toString(), 'bankId': ?bankId};
-      final response = requireSuccess(await _client.get('/nats', queryParameters: queryParams), fallback: 'Failed to fetch NATs.');
-      return mapJsonList(response.data, NatDto.fromJson);
+      final path = (bankId != null && bankId.isNotEmpty) ? '/banks/$bankId/nat' : '/nat';
+      final response = requireSuccess(await _client.get(path), fallback: 'Failed to fetch NATs.');
+      return pageItems(mapJsonList(response.data, NatDto.fromJson), limit, offset);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching NATs', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to fetch NATs.', statusCode: error.response?.statusCode);
@@ -35,7 +38,7 @@ class NATRepository {
 
   Future<NAT> updateNAT(String id, NAT nat) async {
     try {
-      final response = requireSuccess(await _client.put('/nats/$id', data: NatDto.toJson(nat)), fallback: 'Failed to update NAT.');
+      final response = requireSuccess(await _client.put('/nat/$id', data: NatDto.toJson(nat)), fallback: 'Failed to update NAT.');
       return NatDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating NAT', error: error, stackTrace: stackTrace);
@@ -45,7 +48,7 @@ class NATRepository {
 
   Future<void> deleteNAT(String id) async {
     try {
-      requireSuccess(await _client.delete('/nats/$id'), fallback: 'Failed to delete NAT.');
+      requireSuccess(await _client.delete('/nat/$id'), fallback: 'Failed to delete NAT.');
     } on DioException catch (error, stackTrace) {
       _logger.e('Error deleting NAT', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to delete NAT.', statusCode: error.response?.statusCode);
@@ -53,15 +56,10 @@ class NATRepository {
   }
 
   Future<List<NAT>> createBulkNATs(List<NAT> nats) async {
-    try {
-      final response = requireSuccess(
-        await _client.post('/nats/bulk', data: nats.map((nat) => NatDto.toJson(nat, forCreation: true)).toList()),
-        fallback: 'Failed to save bulk NATs.',
-      );
-      return mapJsonList(response.data, NatDto.fromJson);
-    } on DioException catch (error, stackTrace) {
-      _logger.e('Error creating bulk NATs', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to save bulk NATs.', statusCode: error.response?.statusCode);
+    final created = <NAT>[];
+    for (final nat in nats) {
+      created.add(await createNAT(nat));
     }
+    return created;
   }
 }
