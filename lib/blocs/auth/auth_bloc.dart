@@ -5,16 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
-import 'package:lumen_slate/repositories/user_repository.dart';
 
 import '../../models/lumen_user.dart';
 import '../../models/students.dart';
 import '../../models/teacher.dart';
-import '../../repositories/student_repository.dart';
-import '../../repositories/teacher_repository.dart';
+import '../../repositories/auth_repository.dart';
+import '../../repositories/user_repository.dart';
+import '../../services/auth_session.dart';
 import '../../services/email_auth_services.dart';
 import '../../services/google_auth_services.dart';
 import '../../services/phone_auth_services.dart';
+import '../../dto/rest/user_dto.dart';
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -23,9 +24,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final GoogleAuthService googleAuthServices;
   final PhoneAuth phoneAuthServices;
   final EmailAuthService emailAuthService;
-  final TeacherRepository teacherRepository;
-  final UserRepository userRepository = UserRepository();
-  final StudentRepository studentRepository = StudentRepository();
+  final AuthRepository authRepository;
+  final UserRepository userRepository;
   final _logger = Logger();
   final GoogleSignIn _gs = GoogleSignIn.instance;
 
@@ -33,7 +33,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this.googleAuthServices,
     required this.phoneAuthServices,
     required this.emailAuthService,
-    required this.teacherRepository,
+    required this.authRepository,
+    required this.userRepository,
   }) : super(AuthInitial()) {
     _gs.authenticationEvents.listen((event) {
       if (event is GoogleSignInAuthenticationEventSignIn) {
@@ -64,96 +65,80 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           return;
         }
 
-        await _handleUserAuthentication(response, emit);
+        await _handleGoogleAuthentication(response, emit);
       } catch (e) {
         Logger().e(e);
-        emit(AuthNotSignedIn());
+        emit(AuthFailure(e.toString()));
         return;
       }
     });
 
     on<AuthCheck>((event, emit) async {
-      final userCompleter = Completer<User?>();
+      try {
+        if (AuthSession.instance.hasAccessToken) {
+          final sessionUser = await _loadSessionUser();
+          if (sessionUser != null) {
+            await _emitSignedIn(sessionUser, emit);
+            event.onSuccess?.call();
+            return;
+          }
+        }
+      } catch (e) {
+        _logger.w('Session restore failed: $e');
+      }
 
+      final userCompleter = Completer<User?>();
       googleAuthServices.firebaseUserStream().listen((user) {
         if (user != null && userCompleter.isCompleted == false) {
           userCompleter.complete(user);
         }
       });
 
-      final user = await userCompleter.future.timeout(
-        const Duration(seconds: 2),
-        onTimeout: () => null,
-      );
-
+      final user = await userCompleter.future.timeout(const Duration(seconds: 2), onTimeout: () => null);
       if (user != null) {
-        final users = await userRepository.getUsers(email: user.email, limit: 1, offset: 0);
-        if (users.isEmpty) {
-          emit(AuthNotSignedIn());
-          return;
-        }
-        await _handleUserAuthentication({
+        await _handleGoogleAuthentication({
           'email': user.email,
           'displayName': user.displayName,
           'photoUrl': user.photoURL,
         }, emit);
         event.onSuccess?.call();
-      } else {
-        emit(AuthNotSignedIn());
+        return;
       }
+      emit(AuthNotSignedIn());
     });
 
     on<ChooseTeacherRole>((event, emit) async {
       emit(Loading());
       try {
-        final teachers = await teacherRepository.getTeachers(email: event.user.email, limit: 10, offset: 0);
-        final teacher = teachers.isEmpty
-            ? await teacherRepository.createTeacher(name: event.user.name, email: event.user.email)
-            : teachers.first;
-
-        await userRepository.updateUser(event.user.copyWith(role: 'teacher'));
-        emit(AuthSignedInAsTeacher(user: event.user.copyWith(role: 'teacher'), teacher: teacher));
+        final user = await userRepository.updateUser(event.user, role: 'teacher');
+        await _refreshSession();
+        final teacherUser = await _hydrateUser(user);
+        emit(AuthSignedInAsTeacher(user: teacherUser, teacher: Teacher.fromUser(teacherUser)));
       } catch (e) {
         _logger.e('Error choosing teacher role: $e');
-        emit(AuthNotSignedIn());
+        emit(AuthFailure(e.toString()));
       }
     });
 
     on<ChooseStudentRole>((event, emit) async {
       emit(Loading());
       try {
-        final students = await studentRepository.getStudents(
-          email: event.user.email,
-          limit: 10,
-          offset: 0,
-          extended: true,
-        );
-        final student = students.isEmpty
-            ? await studentRepository.createStudent(name: event.user.name, email: event.user.email)
-            : students.first;
-
-        await userRepository.updateUser(event.user.copyWith(role: 'student'));
-        emit(AuthSignedInAsStudent(user: event.user.copyWith(role: 'student'), student: student));
+        final user = await userRepository.updateUser(event.user, role: 'student');
+        await _refreshSession();
+        final studentUser = await _hydrateUser(user);
+        emit(AuthSignedInAsStudent(user: studentUser, student: Student.fromUser(studentUser)));
       } catch (e) {
         _logger.e('Error choosing student role: $e');
-        emit(AuthNotSignedIn());
+        emit(AuthFailure(e.toString()));
       }
     });
 
     on<AttemptEmailSignIn>((event, emit) async {
       emit(Loading());
       try {
-        Map<String, dynamic>? response = await emailAuthService.signIn(
-          email: event.email,
-          password: event.password,
-        );
-
-        if (response == null) {
-          emit(AuthNotSignedIn());
-          return;
-        }
-
-        await _handleUserAuthentication(response, emit);
+        final session = await authRepository.login(email: event.email, password: event.password);
+        final user = await _hydrateUser(session.user);
+        await _emitSignedIn(user, emit);
       } catch (e) {
         Logger().e('Email sign in error: $e');
         emit(AuthFailure(e.toString()));
@@ -164,15 +149,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AttemptEmailSignUp>((event, emit) async {
       emit(Loading());
       try {
-        Map<String, dynamic>? response = await emailAuthService.signUp(
+        final names = UserDto.splitDisplayName(event.displayName);
+        await authRepository.register(
+          firstName: names.$1,
+          lastName: names.$2,
           email: event.email,
           password: event.password,
-          displayName: event.displayName,
-        );
-
-        await userRepository.createUser(
-          name: response?['displayName'] ?? event.displayName,
-          email: response?['email'] ?? event.email,
         );
         Logger().d('User created successfully');
         emit(EmailAccountCreationSuccess(event.email));
@@ -194,58 +176,57 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
 
     on<SignOut>((event, emit) async {
+      await authRepository.logout();
       await googleAuthServices.signOut();
       await emailAuthService.signOut();
       emit(AuthNotSignedIn());
     });
   }
 
-  Future<void> _handleUserAuthentication(
-    Map<String, dynamic> response,
-    Emitter<AuthState> emit,
-  ) async {
-    final users = await userRepository.getUsers(email: response['email'], limit: 1, offset: 0);
-    final photoUrl = response['photoUrl'] as String?;
+  Future<void> _handleGoogleAuthentication(Map<String, dynamic> response, Emitter<AuthState> emit) async {
+    emit(
+      AuthFailure(
+        'Google sign-in is not linked to the backend yet. Sign in with email and password to manage your account.',
+      ),
+    );
+  }
 
-    final LumenUser lumenUser = users.isEmpty
-        ? (await userRepository.createUser(
-            name: response['displayName'],
-            email: response['email'],
-          )).copyWith(photoUrl: photoUrl)
-        : users.first.copyWith(photoUrl: photoUrl);
+  Future<LumenUser?> _loadSessionUser() async {
+    final me = await authRepository.me();
+    return _hydrateUser(me);
+  }
 
-    if (lumenUser.role == null) {
-      Logger().w('User role is null for user: ${lumenUser.id}');
-      emit(AuthSignedInAsAnonymous(lumenUser));
-      return;
-    } else if (lumenUser.role == 'teacher') {
-      final teachers = await teacherRepository.getTeachers(email: response['email'], limit: 10, offset: 0);
-      final teacher = teachers.isEmpty
-          ? await teacherRepository.createTeacher(
-              name: response['displayName'],
-              email: response['email'],
-            )
-          : teachers.first;
-      emit(AuthSignedInAsTeacher(user: lumenUser, teacher: teacher));
-      return;
-    } else if (lumenUser.role == 'student') {
-      final students = await studentRepository.getStudents(
-        email: response['email'],
-        limit: 10,
-        offset: 0,
-        extended: true,
-      );
-      final student = students.isEmpty
-          ? await studentRepository.createStudent(
-              name: response['displayName'],
-              email: response['email'],
-            )
-          : students.first;
-      emit(AuthSignedInAsStudent(user: lumenUser, student: student));
-      return;
-    } else {
-      emit(AuthNotSignedIn());
+  Future<LumenUser> _hydrateUser(LumenUser user) async {
+    try {
+      return await userRepository.getUser(user.id);
+    } catch (e) {
+      _logger.w('Failed to hydrate user ${user.id}: $e');
+      return user;
+    }
+  }
+
+  Future<void> _refreshSession() async {
+    try {
+      await authRepository.refresh();
+    } catch (e) {
+      _logger.w('Failed to refresh tokens after role change: $e');
+    }
+  }
+
+  Future<void> _emitSignedIn(LumenUser user, Emitter<AuthState> emit) async {
+    if (user.role == null) {
+      Logger().w('User role is null for user: ${user.id}');
+      emit(AuthSignedInAsAnonymous(user));
       return;
     }
+    if (user.isTeacher) {
+      emit(AuthSignedInAsTeacher(user: user, teacher: Teacher.fromUser(user)));
+      return;
+    }
+    if (user.isStudent) {
+      emit(AuthSignedInAsStudent(user: user, student: Student.fromUser(user)));
+      return;
+    }
+    emit(AuthNotSignedIn());
   }
 }

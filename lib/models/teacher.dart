@@ -1,19 +1,22 @@
-class Teacher {
-  final String id;
-  final String name;
-  final String email;
-  final String? phone;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final bool isActive;
+import 'user.dart';
 
-  Teacher({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.isActive,
-  });
+class Teacher {
+  final LumenUser user;
+  final TeacherProfile profile;
+
+  Teacher({required this.user, required this.profile});
+
+  factory Teacher.fromUser(LumenUser user) {
+    return Teacher(user: user, profile: user.teacherProfile ?? TeacherProfile.empty(user.id));
+  }
+
+  String get id => user.id;
+  String get name => user.name;
+  String get email => user.email;
+  String? get phone => user.phoneNumber;
+  DateTime get createdAt => user.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+  DateTime get updatedAt => user.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+  bool get isActive => user.isActive;
+  String? get employeeId => profile.employeeId;
+  List<String> get subjects => profile.subjects;
 }

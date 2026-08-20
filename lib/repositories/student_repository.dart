@@ -1,40 +1,43 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 
-import '../constants/app_constants.dart';
 import '../dto/rest/json_helpers.dart';
 import '../dto/rest/student_dto.dart';
+import '../dto/rest/student_profile_dto.dart';
 import '../models/students.dart';
+import '../models/user.dart';
+import 'api_client.dart';
 import 'api_exception.dart';
 import 'dio_helpers.dart';
+import 'user_repository.dart';
 
 class StudentRepository {
-  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
+  final Dio _client = ApiClient.instance.dio;
   final Logger _logger = Logger();
+  final UserRepository _users;
 
-  Future<Student> createStudent({required String name, required String email}) async {
-    try {
-      final response = requireSuccess(await _client.post('/students', data: {'name': name, 'email': email}), fallback: 'Failed to create student.');
-      return StudentDto.fromJson(asJsonMap(response.data));
-    } on DioException catch (error, stackTrace) {
-      _logger.e('Error creating Student', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to create student.', statusCode: error.response?.statusCode);
-    }
-  }
+  StudentRepository({UserRepository? userRepository}) : _users = userRepository ?? UserRepository();
 
-  Future<List<Student>> getStudents({int limit = 10, int offset = 0, bool extended = false, String? classIds, String? email, String? rollNo, String? searchQuery}) async {
+  Future<List<Student>> getStudents({
+    int limit = 10,
+    int offset = 0,
+    bool extended = false,
+    String? classIds,
+    String? email,
+    String? rollNo,
+    String? searchQuery,
+  }) async {
     try {
-      final filters = <String, String>{
-        'limit': limit.toString(),
-        'offset': offset.toString(),
-        'extended': extended.toString(),
-        if (classIds != null && classIds.isNotEmpty) 'classIds': classIds,
-        'email': ?email,
-        'rollNo': ?rollNo,
-        'q': ?searchQuery,
-      };
-      final response = requireSuccess(await _client.get('/students', queryParameters: filters), fallback: 'Failed to fetch students.');
-      return mapJsonList(response.data, StudentDto.fromJson);
+      final users = await _users.getUsers(
+        role: 'student',
+        email: email,
+        searchQuery: searchQuery,
+        rollNo: rollNo,
+        classIds: classIds,
+        limit: limit,
+        offset: offset,
+      );
+      return users.map(Student.fromUser).toList();
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching Students', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to fetch students.', statusCode: error.response?.statusCode);
@@ -43,8 +46,11 @@ class StudentRepository {
 
   Future<Student> getStudent({required String id}) async {
     try {
-      final response = requireSuccess(await _client.get('/students/$id', queryParameters: {'extended': 'false'}), fallback: 'Failed to fetch student.');
-      return StudentDto.fromJson(asJsonMap(response.data));
+      final user = await _users.getUser(id);
+      if (!user.isStudent) {
+        throw ApiException('User is not a student.', statusCode: 404);
+      }
+      return Student.fromUser(user);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching Student', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to fetch student.', statusCode: error.response?.statusCode);
@@ -53,17 +59,42 @@ class StudentRepository {
 
   Future<Student> updateStudent(String id, Student student) async {
     try {
-      final response = requireSuccess(await _client.put('/students/$id', data: StudentDto.toJson(student)), fallback: 'Failed to update student.');
-      return StudentDto.fromJson(asJsonMap(response.data));
+      await _users.updateUser(student.user);
+      final response = requireSuccess(
+        await _client.put('/users/$id/student-profile', data: StudentDto.toProfileJson(student)),
+        fallback: 'Failed to update student profile.',
+      );
+      final profile = StudentProfileDto.fromJson(asJsonMap(response.data));
+      return Student(user: student.user.copyWith(studentProfile: profile), profile: profile);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating Student', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to update student.', statusCode: error.response?.statusCode);
     }
   }
 
+  Future<StudentProfile> upsertProfile(String userId, {String? rollNo, List<String>? classIds, Map<String, dynamic>? extra}) async {
+    try {
+      final response = requireSuccess(
+        await _client.put(
+          '/users/$userId/student-profile',
+          data: {
+            'rollNo': ?rollNo,
+            'classIds': ?classIds,
+            'extra': ?extra,
+          },
+        ),
+        fallback: 'Failed to update student profile.',
+      );
+      return StudentProfileDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error upserting student profile', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update student profile.', statusCode: error.response?.statusCode);
+    }
+  }
+
   Future<void> deleteStudent(String id) async {
     try {
-      requireSuccess(await _client.delete('/students/$id'), fallback: 'Failed to delete student.');
+      await _users.deleteUser(id);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error deleting Student', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to delete student.', statusCode: error.response?.statusCode);
