@@ -4,13 +4,13 @@ import 'package:go_router/go_router.dart';
 import '../pages/add_question_page/add_question_page.dart';
 import '../pages/assignments_page/assignments.dart';
 import '../pages/assignments_page/each_assignment.dart';
-import '../pages/chat_agent_page/chat_agent_page.dart';
+import '../pages/chat_agent_page/desktop/chat_agent_page.dart';
 import '../pages/classrooms_page/classrooms.dart';
 import '../pages/dashboard_page/dashboard.dart';
 import '../pages/loading_page/loading.dart';
 import '../pages/question_bank_page/question_bank.dart';
 import '../pages/questions_page/questions.dart';
-import '../pages/rag_agent_page/rag_agent_page.dart';
+import '../pages/rag_agent_page/desktop/rag_agent_page.dart';
 import '../pages/sign_in_page/sign_in.dart';
 import '../pages/pdf_generator_page.dart';
 import '../pages/students_page/students.dart';
@@ -96,12 +96,12 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: '/agent',
           pageBuilder: (context, state) =>
-              MaterialPage(child: ChatAgentPage()),
+              MaterialPage(child: ChatAgentPageDesktop()),
         ),
         GoRoute(
           path: '/rag-agent',
           pageBuilder: (context, state) =>
-              MaterialPage(child: RagAgentPage()),
+              MaterialPage(child: RagAgentPageDesktop()),
         ),
       ],
     ),
