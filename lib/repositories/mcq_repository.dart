@@ -14,7 +14,10 @@ class MCQRepository {
 
   Future<MCQ> createMCQ(MCQ mcq) async {
     try {
-      final response = requireSuccess(await _client.post('/mcqs', data: McqDto.toJson(mcq, forCreation: true)), fallback: 'Failed to create MCQ.');
+      final response = requireSuccess(
+        await _client.post('/banks/${mcq.bankId}/mcq', data: McqDto.toJson(mcq, forCreation: true)),
+        fallback: 'Failed to create MCQ.',
+      );
       return McqDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating MCQ', error: error, stackTrace: stackTrace);
@@ -24,9 +27,9 @@ class MCQRepository {
 
   Future<List<MCQ>> getMCQs({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      final queryParams = {'limit': limit.toString(), 'offset': offset.toString(), 'bankId': ?bankId};
-      final response = requireSuccess(await _client.get('/mcqs', queryParameters: queryParams), fallback: 'Failed to fetch MCQs.');
-      return mapJsonList(response.data, McqDto.fromJson);
+      final path = (bankId != null && bankId.isNotEmpty) ? '/banks/$bankId/mcq' : '/mcq';
+      final response = requireSuccess(await _client.get(path), fallback: 'Failed to fetch MCQs.');
+      return pageItems(mapJsonList(response.data, McqDto.fromJson), limit, offset);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching MCQs', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to fetch MCQs.', statusCode: error.response?.statusCode);
@@ -35,7 +38,7 @@ class MCQRepository {
 
   Future<MCQ> updateMCQ(String id, MCQ mcq) async {
     try {
-      final response = requireSuccess(await _client.put('/mcqs/$id', data: McqDto.toJson(mcq)), fallback: 'Failed to update MCQ.');
+      final response = requireSuccess(await _client.put('/mcq/$id', data: McqDto.toJson(mcq)), fallback: 'Failed to update MCQ.');
       return McqDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating MCQ', error: error, stackTrace: stackTrace);
@@ -45,7 +48,7 @@ class MCQRepository {
 
   Future<void> deleteMCQ(String id) async {
     try {
-      requireSuccess(await _client.delete('/mcqs/$id'), fallback: 'Failed to delete MCQ.');
+      requireSuccess(await _client.delete('/mcq/$id'), fallback: 'Failed to delete MCQ.');
     } on DioException catch (error, stackTrace) {
       _logger.e('Error deleting MCQ', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to delete MCQ.', statusCode: error.response?.statusCode);
@@ -53,15 +56,10 @@ class MCQRepository {
   }
 
   Future<List<MCQ>> createBulkMCQs(List<MCQ> mcqs) async {
-    try {
-      final response = requireSuccess(
-        await _client.post('/mcqs/bulk', data: mcqs.map((mcq) => McqDto.toJson(mcq, forCreation: true)).toList()),
-        fallback: 'Failed to save bulk MCQs.',
-      );
-      return mapJsonList(response.data, McqDto.fromJson);
-    } on DioException catch (error, stackTrace) {
-      _logger.e('Error creating bulk MCQs', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to save bulk MCQs.', statusCode: error.response?.statusCode);
+    final created = <MCQ>[];
+    for (final mcq in mcqs) {
+      created.add(await createMCQ(mcq));
     }
+    return created;
   }
 }

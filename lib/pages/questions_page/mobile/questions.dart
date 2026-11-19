@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
-import '../../../constants/dummy_data/questions/mcq.dart';
-import '../../../constants/dummy_data/questions/msq.dart';
-import '../../../constants/dummy_data/questions/nat.dart';
-import '../../../constants/dummy_data/questions/subjective.dart';
 import '../../../models/questions/mcq.dart';
 import '../../../models/questions/msq.dart';
 import '../../../models/questions/nat.dart';
 import '../../../models/questions/subjective.dart';
+import '../../../repositories/mcq_repository.dart';
+import '../../../repositories/msq_repository.dart';
+import '../../../repositories/nat_repository.dart';
+import '../../../repositories/subjective_repository.dart';
 import 'components/context_genenration_dialog.dart';
 import 'components/mcq_variation_dialog.dart';
 import 'components/msq_variation_dialog.dart';
@@ -21,18 +21,52 @@ class QuestionsMobile extends StatefulWidget {
 }
 
 class _QuestionsMobileState extends State<QuestionsMobile> {
-  List<dynamic> allQuestions = [...dummyMCQs, ...dummyMSQs, ...dummyNATs, ...dummySubjectives];
+  final MCQRepository _mcqRepository = MCQRepository();
+  final MSQRepository _msqRepository = MSQRepository();
+  final NATRepository _natRepository = NATRepository();
+  final SubjectiveRepository _subjectiveRepository = SubjectiveRepository();
+
+  List<dynamic> allQuestions = [];
   List<dynamic> filteredQuestions = [];
   String searchQuery = "";
   String searchMode = "Search by question";
   String selectedType = "All";
   double minPoints = 0;
   double maxPoints = 100;
+  bool _loading = true;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
-    filteredQuestions = allQuestions;
+    _loadQuestions();
+  }
+
+  Future<void> _loadQuestions() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final results = await Future.wait([
+        _mcqRepository.getMCQs(limit: 500),
+        _msqRepository.getMSQs(limit: 500),
+        _natRepository.getNATs(limit: 500),
+        _subjectiveRepository.getSubjectives(limit: 500),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        allQuestions = [...results[0], ...results[1], ...results[2], ...results[3]];
+        _loading = false;
+      });
+      _applyFilters();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = error.toString();
+      });
+    }
   }
 
   void _filterQuestions(String query) {
@@ -85,10 +119,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
   }
 
   void _refreshQuestions() {
-    setState(() {
-      allQuestions = [...dummyMCQs, ...dummyMSQs, ...dummyNATs, ...dummySubjectives];
-      _applyFilters();
-    });
+    _loadQuestions();
   }
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -123,7 +154,29 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
       //   onPressed: () => context.go('/add-question'),
       //   child: const Icon(Icons.add),
       // ),
-      body: ListView(
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Could not load questions from the server.',
+                          style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(_error!, style: GoogleFonts.poppins(fontSize: 13), textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        ElevatedButton(onPressed: _loadQuestions, child: const Text('Retry')),
+                      ],
+                    ),
+                  ),
+                )
+              : ListView(
         padding: const EdgeInsets.all(16),
         children: [
           // Search and Filters

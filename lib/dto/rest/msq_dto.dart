@@ -6,34 +6,35 @@ class MsqDto {
 
   static MSQ fromJson(Map<String, dynamic> json) {
     return MSQ(
-      id: json['id'] ?? '',
-      bankId: json['bankId'] ?? '',
-      question: json['question'] ?? '',
-      variableIds: List<String>.from(json['variableIds'] ?? []),
-      points: json['points'] ?? 0,
-      options: List<String>.from(json['options'] ?? []),
-      answerIndices: List<int>.from(json['answerIndices'] ?? []),
+      id: jsonString(json['id']),
+      bankId: jsonString(json['bankId']),
+      question: jsonString(json['question']),
+      variableIds: variableIdsFromConfig(json['variableConfig']).isNotEmpty
+          ? variableIdsFromConfig(json['variableConfig'])
+          : jsonStringList(json['variableIds']),
+      points: jsonInt(json['points']),
+      options: jsonStringList(json['options']),
+      answerIndices: jsonIntList(json['answerIndices']),
       createdAt: parseDateTime(json['createdAt']),
       updatedAt: parseDateTime(json['updatedAt']),
-      isActive: json['isActive'],
-      subject: json['subject'] ?? '',
-      difficulty: json['difficulty'] ?? '',
+      isActive: json['isActive'] as bool?,
+      subject: jsonString(json['subject']).isNotEmpty ? jsonString(json['subject']) : subjectFromTags(json['tags']),
+      difficulty: jsonString(json['difficulty']),
     );
   }
 
   static Map<String, dynamic> toJson(MSQ msq, {bool forCreation = false}) {
     final json = <String, dynamic>{
-      'bankId': msq.bankId,
       'question': msq.question,
-      'variableIds': msq.variableIds,
       'points': msq.points,
       'options': msq.options,
       'answerIndices': msq.answerIndices,
-      'subject': msq.subject,
       'difficulty': msq.difficulty,
+      'tags': tagsFromSubject(msq.subject),
+      if (msq.isActive != null) 'isActive': msq.isActive,
     };
     if (!forCreation) {
-      json['id'] = msq.id;
+      json['id'] = jsonInt(msq.id, fallback: 0);
     }
     return json;
   }

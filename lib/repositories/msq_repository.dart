@@ -14,7 +14,10 @@ class MSQRepository {
 
   Future<MSQ> createMSQ(MSQ msq) async {
     try {
-      final response = requireSuccess(await _client.post('/msqs', data: MsqDto.toJson(msq, forCreation: true)), fallback: 'Failed to create MSQ.');
+      final response = requireSuccess(
+        await _client.post('/banks/${msq.bankId}/msq', data: MsqDto.toJson(msq, forCreation: true)),
+        fallback: 'Failed to create MSQ.',
+      );
       return MsqDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating MSQ', error: error, stackTrace: stackTrace);
@@ -24,9 +27,9 @@ class MSQRepository {
 
   Future<List<MSQ>> getMSQs({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      final queryParams = {'limit': limit.toString(), 'offset': offset.toString(), 'bankId': ?bankId};
-      final response = requireSuccess(await _client.get('/msqs', queryParameters: queryParams), fallback: 'Failed to fetch MSQs.');
-      return mapJsonList(response.data, MsqDto.fromJson);
+      final path = (bankId != null && bankId.isNotEmpty) ? '/banks/$bankId/msq' : '/msq';
+      final response = requireSuccess(await _client.get(path), fallback: 'Failed to fetch MSQs.');
+      return pageItems(mapJsonList(response.data, MsqDto.fromJson), limit, offset);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching MSQs', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to fetch MSQs.', statusCode: error.response?.statusCode);
@@ -35,7 +38,7 @@ class MSQRepository {
 
   Future<MSQ> updateMSQ(String id, MSQ msq) async {
     try {
-      final response = requireSuccess(await _client.put('/msqs/$id', data: MsqDto.toJson(msq)), fallback: 'Failed to update MSQ.');
+      final response = requireSuccess(await _client.put('/msq/$id', data: MsqDto.toJson(msq)), fallback: 'Failed to update MSQ.');
       return MsqDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating MSQ', error: error, stackTrace: stackTrace);
@@ -45,7 +48,7 @@ class MSQRepository {
 
   Future<void> deleteMSQ(String id) async {
     try {
-      requireSuccess(await _client.delete('/msqs/$id'), fallback: 'Failed to delete MSQ.');
+      requireSuccess(await _client.delete('/msq/$id'), fallback: 'Failed to delete MSQ.');
     } on DioException catch (error, stackTrace) {
       _logger.e('Error deleting MSQ', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to delete MSQ.', statusCode: error.response?.statusCode);
@@ -53,15 +56,10 @@ class MSQRepository {
   }
 
   Future<List<MSQ>> createBulkMSQs(List<MSQ> msqs) async {
-    try {
-      final response = requireSuccess(
-        await _client.post('/msqs/bulk', data: msqs.map((msq) => MsqDto.toJson(msq, forCreation: true)).toList()),
-        fallback: 'Failed to save bulk MSQs.',
-      );
-      return mapJsonList(response.data, MsqDto.fromJson);
-    } on DioException catch (error, stackTrace) {
-      _logger.e('Error creating bulk MSQs', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to save bulk MSQs.', statusCode: error.response?.statusCode);
+    final created = <MSQ>[];
+    for (final msq in msqs) {
+      created.add(await createMSQ(msq));
     }
+    return created;
   }
 }

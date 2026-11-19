@@ -51,8 +51,8 @@ class QuestionApiService {
       return updated; // No changes to apply
     }
 
-    final response = await http.patch(
-      Uri.parse('$baseUrl/mcqs/${updated.id}'),
+    final response = await http.put(
+      Uri.parse('$baseUrl/mcq/${updated.id}'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(changes),
     );
@@ -65,9 +65,9 @@ class QuestionApiService {
   }
 
   static Future<void> deleteMCQ(String id) async {
-    final response = await http.delete(Uri.parse('$baseUrl/mcqs/$id'));
+    final response = await http.delete(Uri.parse('$baseUrl/mcq/$id'));
 
-    if (response.statusCode != 200) {
+    if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception('Failed to delete MCQ: ${response.body}');
     }
   }
@@ -96,8 +96,8 @@ class QuestionApiService {
       return updated; // No changes to apply
     }
 
-    final response = await http.patch(
-      Uri.parse('$baseUrl/msqs/${updated.id}'),
+    final response = await http.put(
+      Uri.parse('$baseUrl/msq/${updated.id}'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(changes),
     );
@@ -110,9 +110,9 @@ class QuestionApiService {
   }
 
   static Future<void> deleteMSQ(String id) async {
-    final response = await http.delete(Uri.parse('$baseUrl/msqs/$id'));
+    final response = await http.delete(Uri.parse('$baseUrl/msq/$id'));
 
-    if (response.statusCode != 200) {
+    if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception('Failed to delete MSQ: ${response.body}');
     }
   }
@@ -126,7 +126,7 @@ class QuestionApiService {
       changes['question'] = updated.question;
     }
     if (original.points != updated.points) changes['points'] = updated.points;
-    if (original.answer != updated.answer) changes['answer'] = updated.answer;
+    if (original.answer != updated.answer) changes['answer'] = updated.answer.toString();
     if (original.bankId != updated.bankId) changes['bankId'] = updated.bankId;
     if (!_listEquals(original.variableIds, updated.variableIds)) {
       changes['variableIds'] = updated.variableIds;
@@ -136,8 +136,8 @@ class QuestionApiService {
       return updated; // No changes to apply
     }
 
-    final response = await http.patch(
-      Uri.parse('$baseUrl/nats/${updated.id}'),
+    final response = await http.put(
+      Uri.parse('$baseUrl/nat/${updated.id}'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(changes),
     );
@@ -150,9 +150,9 @@ class QuestionApiService {
   }
 
   static Future<void> deleteNAT(String id) async {
-    final response = await http.delete(Uri.parse('$baseUrl/nats/$id'));
+    final response = await http.delete(Uri.parse('$baseUrl/nat/$id'));
 
-    if (response.statusCode != 200) {
+    if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception('Failed to delete NAT: ${response.body}');
     }
   }
@@ -173,7 +173,7 @@ class QuestionApiService {
       changes['idealAnswer'] = updated.idealAnswer;
     }
     if (!_listEquals(original.gradingCriteria, updated.gradingCriteria)) {
-      changes['gradingCriteria'] = updated.gradingCriteria;
+      changes['gradingCriteria'] = gradingCriteriaToJson(updated.gradingCriteria);
     }
     if (original.bankId != updated.bankId) changes['bankId'] = updated.bankId;
     if (!_listEquals(original.variableIds, updated.variableIds)) {
@@ -184,8 +184,8 @@ class QuestionApiService {
       return updated; // No changes to apply
     }
 
-    final response = await http.patch(
-      Uri.parse('$baseUrl/subjectives/${updated.id}'),
+    final response = await http.put(
+      Uri.parse('$baseUrl/subjective/${updated.id}'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(changes),
     );
@@ -198,9 +198,9 @@ class QuestionApiService {
   }
 
   static Future<void> deleteSubjective(String id) async {
-    final response = await http.delete(Uri.parse('$baseUrl/subjectives/$id'));
+    final response = await http.delete(Uri.parse('$baseUrl/subjective/$id'));
 
-    if (response.statusCode != 200) {
+    if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception('Failed to delete Subjective: ${response.body}');
     }
   }
