@@ -293,6 +293,10 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                           onPressed: () {
                                             setState(() {
                                               _showStage2 = false;
+                                              _showStage3 = false;
+                                              _selectedDuration = null;
+                                              _durationController.clear();
+                                              _stage3Controller.reverse();
                                               _stage2Controller.reverse();
                                             });
                                           },
@@ -358,6 +362,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                           onPressed: () {
                                             setState(() {
                                               _showStage3 = false;
+                                              _selectedDifficulty = null;
                                               _stage3Controller.reverse();
                                             });
                                           },
