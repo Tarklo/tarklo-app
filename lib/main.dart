@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:lumen_slate/blocs/lecture_planning/lecture_planning_bloc.dart';
 import 'package:lumen_slate/blocs/student_classroom/student_classroom_bloc.dart';
 import 'package:lumen_slate/repositories/ai/context_generator.dart';
 import 'package:lumen_slate/repositories/ai/question_segmentation_repository.dart';
@@ -50,7 +51,7 @@ Future<void> main() async {
   try {
     // Initialize Firebase
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    
+
     // Initialize Firebase monitoring services (Crashlytics & Performance)
     await FirebaseMonitoringService.initialize();
 
@@ -63,13 +64,8 @@ Future<void> main() async {
     runApp(const AppInitializer());
   } catch (error, stackTrace) {
     // Record any initialization errors to Crashlytics
-    await FirebaseMonitoringService.recordError(
-      error,
-      stackTrace,
-      reason: 'App initialization failed',
-      fatal: true,
-    );
-    
+    await FirebaseMonitoringService.recordError(error, stackTrace, reason: 'App initialization failed', fatal: true);
+
     // Still try to run the app
     runApp(const AppInitializer());
   }
@@ -204,8 +200,10 @@ class LumenSlate extends StatelessWidget {
           ),
           BlocProvider(create: (context) => StudentBloc(repository: RepositoryProvider.of<StudentRepository>(context))),
           BlocProvider(
-            create: (context) => StudentClassroomBloc(repository: RepositoryProvider.of<StudentClassroomRepository>(context)),
+            create: (context) =>
+                StudentClassroomBloc(repository: RepositoryProvider.of<StudentClassroomRepository>(context)),
           ),
+          BlocProvider(create: (context) => LecturePlanningBloc()),
         ],
         child: MaterialApp.router(
           title: AppConstants.appName,

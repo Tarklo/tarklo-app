@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lumen_slate/pages/lecture_planning/desktop/lecture_planning%20desktop.dart';
 import 'package:lumen_slate/pages/sign_in_page/choose_role_page.dart';
 
 import '../pages/about/about.dart';
@@ -122,6 +123,10 @@ final GoRouter router = GoRouter(
           pageBuilder: (context, state) => MaterialPage(child: RagAgentPage()),
         ),
       ],
+    ),
+    GoRoute(
+      path: '/lecture-planning',
+      pageBuilder: (context, state) => MaterialPage(child: LecturePlanningDesktop()),
     ),
     GoRoute(
       path: '/add-question',
