@@ -1,44 +1,44 @@
 // lib/serializers/rag_agent_serializers/add_corpus_serializer.dart
 class AddCorpusDocumentSerializer {
   final String corpusName;
-  final String displayName;
-  final String fileId;
-  final String gcsObject;
+  final bool documentAdded;
+  final String fileDisplayName;
   final String message;
-  final String ragFileId;
-  final int size;
+  final String operationName;
+  final String sourceUrl;
+  final String status;
 
   AddCorpusDocumentSerializer({
     required this.corpusName,
-    required this.displayName,
-    required this.fileId,
-    required this.gcsObject,
+    required this.documentAdded,
+    required this.fileDisplayName,
     required this.message,
-    required this.ragFileId,
-    required this.size,
+    required this.operationName,
+    required this.sourceUrl,
+    required this.status,
   });
 
   factory AddCorpusDocumentSerializer.fromJson(Map<String, dynamic> json) {
     return AddCorpusDocumentSerializer(
       corpusName: json['corpusName'],
-      displayName: json['displayName'],
-      fileId: json['fileId'],
-      gcsObject: json['gcsObject'],
+      documentAdded: json['documentAdded'],
+      fileDisplayName: json['fileDisplayName'],
       message: json['message'],
-      ragFileId: json['ragFileId'],
-      size: json['size'],
+      operationName: json['operationName'],
+      sourceUrl: json['sourceUrl'],
+      status: json['status'],
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'corpusName': corpusName,
-      'displayName': displayName,
-      'fileId': fileId,
-      'gcsObject': gcsObject,
+      'documentAdded': documentAdded,
+      'fileDisplayName': fileDisplayName,
       'message': message,
-      'ragFileId': ragFileId,
-      'size': size,
+      'operationName': operationName,
+      'sourceUrl': sourceUrl,
+      'status': status,
     };
   }
 }

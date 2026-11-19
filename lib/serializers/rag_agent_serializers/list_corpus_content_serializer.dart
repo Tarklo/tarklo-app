@@ -1,69 +1,78 @@
+// lib/serializers/rag_agent_serializers/list_corpus_content_serializer.dart
 class ListCorpusContentSerializer {
   final String corpusName;
-  final int count;
-  final List<RagFileItem> documents;
+  final String displayName;
+  final List<RagFileItem> files;
+  final int filesCount;
+  final String message;
+  final String status;
 
   ListCorpusContentSerializer({
     required this.corpusName,
-    required this.count,
-    required this.documents,
+    required this.displayName,
+    required this.files,
+    required this.filesCount,
+    required this.message,
+    required this.status,
   });
 
   factory ListCorpusContentSerializer.fromJson(Map<String, dynamic> json) {
     return ListCorpusContentSerializer(
       corpusName: json['corpusName'],
-      count: json['count'],
-      documents: (json['documents'] as List)
+      displayName: json['displayName'],
+      files: (json['files'] as List)
           .map((e) => RagFileItem.fromJson(e))
           .toList(),
+      filesCount: json['filesCount'],
+      message: json['message'],
+      status: json['status'],
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'corpusName': corpusName,
-      'count': count,
-      'documents': documents.map((e) => e.toJson()).toList(),
+      'displayName': displayName,
+      'files': files.map((e) => e.toJson()).toList(),
+      'filesCount': filesCount,
+      'message': message,
+      'status': status,
     };
   }
 }
 
 class RagFileItem {
-  final String fileId;
+  final String createTime;
+  final String description;
   final String displayName;
-  final String contentType;
-  final int size;
-  final String corpusName;
-  final String createdAt;
+  final String name;
+  final String updateTime;
 
   RagFileItem({
-    required this.fileId,
+    required this.createTime,
+    required this.description,
     required this.displayName,
-    required this.contentType,
-    required this.size,
-    required this.corpusName,
-    required this.createdAt,
+    required this.name,
+    required this.updateTime,
   });
 
   factory RagFileItem.fromJson(Map<String, dynamic> json) {
     return RagFileItem(
-      fileId: json['fileId'],
+      createTime: json['createTime'],
+      description: json['description'],
       displayName: json['displayName'],
-      contentType: json['contentType'],
-      size: json['size'],
-      corpusName: json['corpusName'],
-      createdAt: json['createdAt'],
+      name: json['name'],
+      updateTime: json['updateTime'],
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'fileId': fileId,
+      'createTime': createTime,
+      'description': description,
       'displayName': displayName,
-      'contentType': contentType,
-      'size': size,
-      'corpusName': corpusName,
-      'createdAt': createdAt,
+      'name': name,
+      'updateTime': updateTime,
     };
   }
 }
