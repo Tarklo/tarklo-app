@@ -5,10 +5,10 @@ sealed class ChatAgentState {}
 
 final class ChatAgentInitial extends ChatAgentState {}
 
-final class ChatAgentStateUpdated extends ChatAgentState {
-  final PagingState<int, BaseMessage> state;
+final class ChatAgentStateUpdate extends ChatAgentState {
+  final PagingState<int, AgentResponse> state;
 
-  ChatAgentStateUpdated(this.state);
+  ChatAgentStateUpdate(this.state);
 }
 
 final class ChatAgentFailure extends ChatAgentState {

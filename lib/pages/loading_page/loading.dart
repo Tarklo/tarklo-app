@@ -26,20 +26,11 @@ class _LoadingPageState extends State<LoadingPage> {
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) async {
-        if (state is AuthNotSignedIn) {
+        if (state is AuthPending) {
           context.go('/sign-in');
         }
-
-        if (state is AuthSignedInAsTeacher) {
+        if (state is AuthSuccess) {
           context.go('/teacher-dashboard');
-        }
-
-        if (state is AuthSignedInAsStudent) {
-          context.go('/student-dashboard');
-        }
-
-        if (state is AuthSignedInAsAnonymous) {
-          context.go('/choose-role');
         }
       },
       child: const Scaffold(

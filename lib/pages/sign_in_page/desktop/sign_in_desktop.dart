@@ -19,17 +19,8 @@ class SignInDesktop extends StatelessWidget {
       width: AppConstants.desktopScaleWidth,
       child: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-
-          if (state is AuthSignedInAsTeacher) {
+          if (state is AuthSuccess) {
             context.go('/teacher-dashboard');
-          }
-
-          if (state is AuthSignedInAsStudent) {
-            context.go('/student-dashboard');
-          }
-
-          if (state is AuthSignedInAsAnonymous) {
-            context.go('/choose-role');
           }
         },
         child: Scaffold(

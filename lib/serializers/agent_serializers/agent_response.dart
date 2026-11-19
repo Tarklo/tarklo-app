@@ -4,7 +4,7 @@ import 'package:lumen_slate/serializers/agent_serializers/report_card_agent.dart
 import 'assignment_generator_general_serializer.dart';
 import 'assignment_generator_tailored_serializer.dart';
 
-class AIRawResponse {
+class AgentResponse {
   final String message;
   final String teacherId;
   final String agentName;
@@ -16,7 +16,7 @@ class AIRawResponse {
   final String role;
   final String feedback;
 
-  AIRawResponse({
+  AgentResponse({
     required this.message,
     required this.teacherId,
     required this.agentName,
@@ -29,7 +29,7 @@ class AIRawResponse {
     required this.feedback,
   });
 
-  factory AIRawResponse.fromJson(Map<String, dynamic> json) {
+  factory AgentResponse.fromJson(Map<String, dynamic> json) {
     if (json['data'] == null) {
       throw ArgumentError('Data field cannot be null');
     }
@@ -51,7 +51,7 @@ class AIRawResponse {
       throw ArgumentError('Unknown agent name: $agentName');
     }
 
-    return AIRawResponse(
+    return AgentResponse(
       message: json['message'] as String,
       teacherId: json['teacherId'] as String,
       agentName: json['agentName'] as String,

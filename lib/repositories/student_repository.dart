@@ -8,9 +8,9 @@ class StudentRepository {
 
   final Logger _logger = Logger();
 
-  Future<Response> createStudent(Map<String,dynamic> data) async {
+  Future<Response> createStudent(Student student) async {
     try {
-      return await _client.post('/students/', data: data);
+      return await _client.post('/students/', data: student.toJson());
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error creating Student: Status code ${dioError.response?.statusCode}',
@@ -21,9 +21,34 @@ class StudentRepository {
     }
   }
 
-  Future<Response> getStudents(Map<String, String> filters) async {
+  Future<Response> getStudents({
+    int limit = 10,
+    int offset = 0,
+    bool extended = false,
+    String? email,
+    String? rollNo,
+    String? classIds,
+    String? q,
+  }) async {
     try {
-      return await _client.get('/students', queryParameters: filters);
+      Map<String, dynamic> queryParams = {
+        'limit': limit.toString(),
+        'offset': offset.toString(),
+        'extended': extended.toString(),
+      };
+      if (email != null && email.isNotEmpty) {
+        queryParams['email'] = email;
+      }
+      if (rollNo != null && rollNo.isNotEmpty) {
+        queryParams['rollNo'] = rollNo;
+      }
+      if (classIds != null && classIds.isNotEmpty) {
+        queryParams['classIds'] = classIds;
+      }
+      if (q != null && q.isNotEmpty) {
+        queryParams['q'] = q;
+      }
+      return await _client.get('/students', queryParameters: queryParams);
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error fetching Students: Status code ${dioError.response?.statusCode}',
@@ -34,9 +59,15 @@ class StudentRepository {
     }
   }
 
-  Future<Response> getStudent({required String id, bool extended = false}) async {
+  Future<Response> getStudent({
+    required String id,
+    bool extended = false,
+  }) async {
     try {
-      return await _client.get('/students/$id', queryParameters: {'extended': extended.toString()});
+      return await _client.get(
+        '/students/$id',
+        queryParameters: {'extended': extended.toString()},
+      );
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error fetching Student: Status code ${dioError.response?.statusCode}',
