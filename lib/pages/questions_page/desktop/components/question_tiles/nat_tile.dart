@@ -201,21 +201,13 @@ class NATTile extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  color: Colors.white,
+                  color: Colors.grey[100],
                 ),
                 child: Row(
-                  spacing: 20,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TextButton.icon(
+                    IconButton(
                       icon: Icon(Icons.lightbulb_outline_rounded, color: Colors.orange[700]),
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-                        foregroundColor: Colors.orange[700],
-                        backgroundColor: Colors.orange.shade50,
-                        overlayColor: Colors.orange.shade200,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
                       onPressed: () async {
                         await showDialog(
                           context: context,
@@ -226,34 +218,17 @@ class NATTile extends StatelessWidget {
                           ),
                         );
                       },
-                      label: Text(
-                        'Story Generation',
-                        style: GoogleFonts.poppins(fontSize: 16, color: Colors.orange[700]),
-                      ),
+                      iconSize: _iconSize,
                     ),
-                    TextButton.icon(
+                    IconButton(
                       icon: Icon(Icons.mode_edit_outlined, color: Colors.blue[700]),
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-                        foregroundColor: Colors.blue[700],
-                        backgroundColor: Colors.blue.shade50,
-                        overlayColor: Colors.blue.shade200,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
                       onPressed: () => _editQuestion(context),
-                      label: Text('Edit', style: GoogleFonts.poppins(fontSize: 16, color: Colors.blue[700])),
+                      iconSize: _iconSize,
                     ),
-                    TextButton.icon(
+                    IconButton(
                       icon: Icon(Icons.delete_outline_rounded, color: Colors.red[700]),
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-                        foregroundColor: Colors.red[700],
-                        backgroundColor: Colors.red.shade50,
-                        overlayColor: Colors.red.shade200,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
                       onPressed: () => _deleteQuestion(context),
-                      label: Text('Delete', style: GoogleFonts.poppins(fontSize: 16, color: Colors.red[700])),
+                      iconSize: _iconSize,
                     ),
                   ],
                 ),
@@ -264,4 +239,4 @@ class NATTile extends StatelessWidget {
       ),
     );
   }
-}
+} 

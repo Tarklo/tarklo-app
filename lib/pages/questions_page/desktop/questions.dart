@@ -56,18 +56,10 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
         bool matchesPoints = searchMode == "Filter by points"
             ? (question.points >= minPoints && question.points <= maxPoints)
             : true;
-        bool matchesType = selectedType == "All" || _getQuestionTypeName(question) == selectedType;
+        bool matchesType = selectedType == "All" || question.runtimeType.toString() == selectedType;
         return matchesSearch && matchesPoints && matchesType;
       }).toList();
     });
-  }
-
-  String _getQuestionTypeName(dynamic question) {
-    if (question is MCQ) return "MCQ";
-    if (question is MSQ) return "MSQ";
-    if (question is NAT) return "NAT";
-    if (question is Subjective) return "Subjective";
-    return question.runtimeType.toString();
   }
 
   // void _updateSearchMode(String mode) {
@@ -85,10 +77,8 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
   // }
 
   void _updateQuestionType(String type) {
-    setState(() {
-      selectedType = type;
-      _applyFilters();
-    });
+    selectedType = type;
+    _applyFilters();
   }
 
   Widget _buildQuestionTile(dynamic question) {
@@ -191,7 +181,6 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                     child: SearchDropdown(
                                       items: ["All", "MCQ", "MSQ", "NAT", "Subjective"],
                                       selectedValue: selectedType,
-                                      searchEnabled: false,
                                       onChanged: (value) => _updateQuestionType(value!),
                                     ),
                                   ),
