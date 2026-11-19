@@ -9,19 +9,11 @@ class AgentCallRequest {
   final DateTime createdAt;
   final DateTime updatedAt;
 
-  AgentCallRequest({
-    this.file,
-    required this.teacherId,
-    required this.role,
-    required this.message,
-    required this.createdAt,
-    required this.updatedAt,
-  });
+  AgentCallRequest({this.file, required this.teacherId, required this.role, required this.message, required this.createdAt, required this.updatedAt});
 
   Future<FormData> toFormData() async {
     return FormData.fromMap({
-      if (file != null)
-        'file': MultipartFile.fromBytes(await file!.readAsBytes(), filename: file!.name),
+      if (file != null) 'file': MultipartFile.fromBytes(await file!.readAsBytes(), filename: file!.name),
       'teacherId': teacherId,
       'role': role,
       'message': message,

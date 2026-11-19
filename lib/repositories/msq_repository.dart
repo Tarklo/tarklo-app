@@ -14,10 +14,7 @@ class MSQRepository {
 
   Future<MSQ> createMSQ(MSQ msq) async {
     try {
-      final response = requireSuccess(
-        await _client.post('/msqs', data: MsqDto.toJson(msq, forCreation: true)),
-        fallback: 'Failed to create MSQ.',
-      );
+      final response = requireSuccess(await _client.post('/msqs', data: MsqDto.toJson(msq, forCreation: true)), fallback: 'Failed to create MSQ.');
       return MsqDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error creating MSQ', error: error, stackTrace: stackTrace);
@@ -27,15 +24,8 @@ class MSQRepository {
 
   Future<List<MSQ>> getMSQs({String? bankId, int limit = 10, int offset = 0}) async {
     try {
-      final queryParams = {
-        'limit': limit.toString(),
-        'offset': offset.toString(),
-        if (bankId != null) 'bankId': bankId,
-      };
-      final response = requireSuccess(
-        await _client.get('/msqs', queryParameters: queryParams),
-        fallback: 'Failed to fetch MSQs.',
-      );
+      final queryParams = {'limit': limit.toString(), 'offset': offset.toString(), 'bankId': ?bankId};
+      final response = requireSuccess(await _client.get('/msqs', queryParameters: queryParams), fallback: 'Failed to fetch MSQs.');
       return mapJsonList(response.data, MsqDto.fromJson);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching MSQs', error: error, stackTrace: stackTrace);
@@ -45,10 +35,7 @@ class MSQRepository {
 
   Future<MSQ> updateMSQ(String id, MSQ msq) async {
     try {
-      final response = requireSuccess(
-        await _client.put('/msqs/$id', data: MsqDto.toJson(msq)),
-        fallback: 'Failed to update MSQ.',
-      );
+      final response = requireSuccess(await _client.put('/msqs/$id', data: MsqDto.toJson(msq)), fallback: 'Failed to update MSQ.');
       return MsqDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error updating MSQ', error: error, stackTrace: stackTrace);
