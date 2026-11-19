@@ -1,41 +1,22 @@
 part of 'classroom_bloc.dart';
 
 @immutable
-abstract class ClassroomState {}
+sealed class ClassroomState {}
 
-class ClassroomInitial extends ClassroomState {}
+final class ClassroomInitial extends ClassroomState {}
 
-class ClassroomOriginalSuccess extends ClassroomState {
-  final PagingState<int, Classroom> pagingState;
+class ClassroomLoading extends ClassroomState {}
 
-  ClassroomOriginalSuccess(this.pagingState);
+class ClassroomLoadSuccess extends ClassroomState {
+  final List<Classroom> classrooms;
+
+  ClassroomLoadSuccess({
+    required this.classrooms,
+  });
 }
 
-class ClassroomExtendedSuccess extends ClassroomState {
-  final PagingState<int, ClassroomExtended> pagingState;
+class ClassroomLoadFailure extends ClassroomState {
+  final String error;
 
-  ClassroomExtendedSuccess(this.pagingState);
-}
-
-class ClassroomFailure extends ClassroomState {
-  final Object error;
-  ClassroomFailure(this.error);
-}
-
-// States for fetching a single classroom
-class ClassroomSingleLoading extends ClassroomState {}
-
-class ClassroomSingleOriginalSuccess extends ClassroomState {
-  final Classroom classroom;
-  ClassroomSingleOriginalSuccess(this.classroom);
-}
-
-class ClassroomSingleExtendedSuccess extends ClassroomState {
-  final ClassroomExtended classroom;
-  ClassroomSingleExtendedSuccess(this.classroom);
-}
-
-class ClassroomSingleFailure extends ClassroomState {
-  final Object error;
-  ClassroomSingleFailure(this.error);
+  ClassroomLoadFailure(this.error);
 }

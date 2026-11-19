@@ -3,32 +3,20 @@ part of 'classroom_bloc.dart';
 @immutable
 sealed class ClassroomEvent {}
 
-final class FetchNextClassroomPage extends ClassroomEvent {
+class LoadClassrooms extends ClassroomEvent {
   final String teacherId;
-  final int pageSize;
-  final bool extended;
+  final int limit;
+  final int offset;
 
-  FetchNextClassroomPage({
+  LoadClassrooms({
     required this.teacherId,
-    this.pageSize = 10,
-    this.extended = false,
+    this.limit = 10,
+    this.offset = 0,
   });
 }
 
-class InitializeClassroomPaging extends ClassroomEvent {
-  final bool extended;
+class RefreshClassrooms extends ClassroomEvent {
+  final String teacherId;
 
-  InitializeClassroomPaging({
-    this.extended = false,
-  });
-}
-
-class FetchClassroomById extends ClassroomEvent {
-  final String id;
-  final bool extended;
-
-  FetchClassroomById({
-    required this.id,
-    this.extended = false,
-  });
+  RefreshClassrooms({required this.teacherId});
 }
