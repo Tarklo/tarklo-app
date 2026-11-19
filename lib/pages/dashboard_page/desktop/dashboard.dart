@@ -27,7 +27,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           context.go('/teacher-dashboard');
         },
         child: ResponsiveScaledBox(
-          width: AppConstants.desktopScaleWidth,
+          width: 1920,
           child: Scaffold(
             backgroundColor: Colors.white,
             floatingActionButtonLocation: ExpandableFab.location,
