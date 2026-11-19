@@ -17,7 +17,7 @@ class VariationRepository {
   Future<Response> generateMCQVariations(MCQ mcq) async {
     try {
       return await _client.post(
-        '/ai/generate-mcq',
+        '/ai/generate-mcq-variations',
         data: {
           'question': mcq.question,
           'options': mcq.options,
@@ -37,7 +37,7 @@ class VariationRepository {
   Future<Response> generateMSQVariations(MSQ msq) async {
     try {
       return await _client.post(
-        '/ai/generate-msq',
+        '/generate-msq-variations',
         data: {
           'question': msq.question,
           'options': msq.options,
