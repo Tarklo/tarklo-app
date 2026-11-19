@@ -1,21 +1,21 @@
-class Student {
-  String id;
-  String name;
-  String email;
-  String? rollNo;
-  List<String> classIds;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  bool? isActive;
+import 'user.dart';
 
-  Student({
-    required this.id,
-    required this.name,
-    required this.email,
-    this.rollNo,
-    required this.classIds,
-    this.createdAt,
-    this.updatedAt,
-    this.isActive,
-  });
+class Student {
+  final LumenUser user;
+  final StudentProfile profile;
+
+  Student({required this.user, required this.profile});
+
+  factory Student.fromUser(LumenUser user) {
+    return Student(user: user, profile: user.studentProfile ?? StudentProfile.empty(user.id));
+  }
+
+  String get id => user.id;
+  String get name => user.name;
+  String get email => user.email;
+  String? get rollNo => profile.rollNo;
+  List<String> get classIds => profile.classIds;
+  DateTime? get createdAt => user.createdAt;
+  DateTime? get updatedAt => user.updatedAt;
+  bool? get isActive => user.isActive;
 }
