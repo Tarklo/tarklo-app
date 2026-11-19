@@ -19,7 +19,7 @@ class WideTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 700,
-      height: 350,
+      height: 300,
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(15),
