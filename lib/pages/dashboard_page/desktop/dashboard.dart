@@ -23,7 +23,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
         }
       },
       child: PopScope(
-        onPopInvokedWithResult: (_, _) {
+        onPopInvokedWithResult: (_, __) {
           context.go('/teacher-dashboard');
         },
         child: ResponsiveScaledBox(

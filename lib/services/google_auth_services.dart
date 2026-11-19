@@ -45,6 +45,5 @@ class GoogleAuth{
     _logger.i("User signed out successfully.");
   }
 
-  Stream<User?> userListener() => _auth.authStateChanges();
-  User? get currentUser => _auth.currentUser;
+  Stream<User?> getCurrentUser() => FirebaseAuth.instance.authStateChanges();
 }
