@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+import 'package:lumen_slate/models/lumen_user.dart';
 import '../constants/app_constants.dart';
-import '../models/teacher.dart';
 
 class UserRepository {
   final Dio _client = Dio(
@@ -14,7 +14,7 @@ class UserRepository {
 
   Future<Response> createUser(Map<String,dynamic> data) async {
     try {
-      return await _client.post('/users/', data: data);
+      return await _client.post('/users', data: data);
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error creating user: Status code ${dioError.response?.statusCode}',
@@ -53,7 +53,7 @@ class UserRepository {
 
   Future<Response> getAllUsers(Map<String, String> filters) async {
     try {
-      return await _client.get('/users/', queryParameters: filters);
+      return await _client.get('/users', queryParameters: filters);
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error fetching users: Status code ${dioError.response?.statusCode}',
@@ -64,9 +64,9 @@ class UserRepository {
     }
   }
 
-  Future<Response> updateTeacher(String id, Teacher teacher) async {
+  Future<Response> updateUser(LumenUser user) async {
     try {
-      return await _client.put('/users/$id', data: teacher.toJson());
+      return await _client.put('/users/${user.id}', data: user.toJson());
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error updating teacher: Status code ${dioError.response?.statusCode}',
