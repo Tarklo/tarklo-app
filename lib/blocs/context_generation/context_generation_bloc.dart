@@ -1,7 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:dio/dio.dart';
-import 'package:logger/logger.dart';
 import '../../../../constants/dummy_data/questions/mcq.dart';
 import '../../../../constants/dummy_data/questions/msq.dart';
 import '../../../../constants/dummy_data/questions/nat.dart';
@@ -16,10 +14,7 @@ class ContextGeneratorBloc extends Bloc<ContextGeneratorEvent, ContextGeneratorS
 
   ContextGeneratorBloc(this.aiRepository) : super(ContextGeneratorInitial()) {
     on<GenerateContext>(_onGenerateContext);
-    on<ContextGeneratorReset>(_onContextGeneratorReset);
     on<SaveQuestion>(_onSaveQuestion);
-    on<OverrideQuestionWithContext>(_onOverrideQuestionWithContext);
-    on<SaveAsNewQuestionWithContext>(_onSaveAsNewQuestionWithContext);
   }
 
   Future<void> _onGenerateContext(
@@ -33,13 +28,6 @@ class ContextGeneratorBloc extends Bloc<ContextGeneratorEvent, ContextGeneratorS
     } catch (e) {
       emit(ContextGeneratorFailure(e.toString()));
     }
-  }
-
-  Future<void> _onContextGeneratorReset(
-    ContextGeneratorReset event,
-    Emitter<ContextGeneratorState> emit,
-  ) async {
-    emit(ContextGeneratorInitial());
   }
 
   Future<void> _onSaveQuestion(
@@ -78,61 +66,6 @@ class ContextGeneratorBloc extends Bloc<ContextGeneratorEvent, ContextGeneratorS
       emit(ContextGeneratorSuccess('Question updated successfully'));
     } catch (e) {
       emit(ContextGeneratorFailure(e.toString()));
-    }
-  }
-
-  Future<void> _onOverrideQuestionWithContext(
-    OverrideQuestionWithContext event,
-    Emitter<ContextGeneratorState> emit,
-  ) async {
-    emit(ContextOverrideLoading());
-    try {
-      final Response response = await aiRepository.overrideQuestionWithContext(
-        event.questionId,
-        event.questionType,
-        event.contextualizedQuestion,
-      );
-
-      if (response.statusCode! >= 400) {
-        throw StateError(response.data['error'] ?? 'An error occurred while overriding the question.');
-      }
-
-      emit(ContextOverrideSuccess('Question successfully overridden with context.'));
-    } on StateError catch (e) {
-      emit(ContextOverrideFailure(e.message));
-    } on DioException catch (e) {
-      emit(ContextOverrideFailure("Network error: ${e.message}"));
-    } catch (e) {
-      Logger().e('Error overriding question with context: $e');
-      emit(ContextOverrideFailure("Unexpected error: $e"));
-    }
-  }
-
-  Future<void> _onSaveAsNewQuestionWithContext(
-    SaveAsNewQuestionWithContext event,
-    Emitter<ContextGeneratorState> emit,
-  ) async {
-    emit(ContextSaveAsNewLoading());
-    try {
-      final Response response = await aiRepository.saveAsNewQuestionWithContext(
-        event.questionType,
-        event.bankId,
-        event.contextualizedQuestion,
-        event.questionData,
-      );
-
-      if (response.statusCode! >= 400) {
-        throw StateError(response.data['error'] ?? 'An error occurred while saving the new question.');
-      }
-
-      emit(ContextSaveAsNewSuccess('New question with context successfully saved.'));
-    } on StateError catch (e) {
-      emit(ContextSaveAsNewFailure(e.message));
-    } on DioException catch (e) {
-      emit(ContextSaveAsNewFailure("Network error: ${e.message}"));
-    } catch (e) {
-      Logger().e('Error saving new question with context: $e');
-      emit(ContextSaveAsNewFailure("Unexpected error: $e"));
     }
   }
 }
