@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:go_router/go_router.dart';
 
 class ClassroomCardMobile extends StatelessWidget {
   final dynamic classroom;
@@ -22,7 +21,8 @@ class ClassroomCardMobile extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        context.go('/teacher-dashboard/classrooms/${classroom.id}/students');
+        // Navigator.pushNamed(context, '/classroom/${classroom.id}');
+        /// TODO: Implement navigation to classroom details
       },
       child: Card(
         shape: RoundedRectangleBorder(

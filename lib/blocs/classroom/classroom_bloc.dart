@@ -32,10 +32,8 @@ class ClassroomBloc extends Bloc<ClassroomEvent, ClassroomState> {
 
           if (response.statusCode == 200) {
             final List<ClassroomExtended> classrooms = [];
-            if (response.data != null) {
-              for (var item in response.data) {
-                classrooms.add(ClassroomExtended.fromJson(item));
-              }
+            for (var item in response.data) {
+              classrooms.add(ClassroomExtended.fromJson(item));
             }
             final isLastPage = classrooms.length < event.pageSize;
 
@@ -73,10 +71,8 @@ class ClassroomBloc extends Bloc<ClassroomEvent, ClassroomState> {
 
           if (response.statusCode == 200) {
             final List<Classroom> classrooms = [];
-            if (response.data != null) {
-              for (var item in response.data) {
-                classrooms.add(Classroom.fromJson(item));
-              }
+            for (var item in response.data) {
+              classrooms.add(Classroom.fromJson(item));
             }
             final isLastPage = classrooms.length < event.pageSize;
 
