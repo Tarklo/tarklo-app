@@ -1,13 +1,10 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/serializers/agent_serializers/agent_response.dart';
+import '../../models/chat_message.dart';
 import '../../repositories/ai/agent_repository.dart';
-import '../../serializers/agent_serializers/agent_payload.dart';
 
 part 'chat_agent_event.dart';
-
 part 'chat_agent_state.dart';
 
 class ChatAgentBloc extends Bloc<ChatAgentEvent, ChatAgentState> {
@@ -15,31 +12,30 @@ class ChatAgentBloc extends Bloc<ChatAgentEvent, ChatAgentState> {
 
   ChatAgentBloc({required this.repository}) : super(ChatAgentInitial()) {
     on<CallAgent>((event, emit) async {
-      PagingState<int, AgentResponse> pagingState;
+      PagingState<int, ChatMessage> pagingState;
       if (state is ChatAgentSuccess) {
         pagingState = (state as ChatAgentSuccess).state;
       } else {
-        pagingState = PagingState<int, AgentResponse>();
+        pagingState = PagingState<int, ChatMessage>();
       }
 
       // Create user message
-      final userMessage = AgentResponse(
+      final userMessage = ChatMessage(
+        id: UniqueKey().toString(),
         message: event.messageString,
         data: null,
         agentName: 'user',
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
-        teacherId: event.teacherId,
-        sessionId: '',
-        responseTime: 0,
-        role: 'user',
-        feedback: 'neutral',
       );
 
       // Append the user message to the last page or create a new page if none exist
-      final List<List<AgentResponse>> updatedPages = List.from(pagingState.pages ?? []);
+      final List<List<ChatMessage>> updatedPages = List.from(pagingState.pages ?? []);
       if (updatedPages.isNotEmpty) {
-        updatedPages[updatedPages.length - 1] = [userMessage, ...updatedPages.last];
+        updatedPages[updatedPages.length - 1] = [
+          userMessage,
+          ...updatedPages.last,
+        ];
       } else {
         updatedPages.add([userMessage]);
       }
@@ -47,22 +43,17 @@ class ChatAgentBloc extends Bloc<ChatAgentEvent, ChatAgentState> {
       emit(ChatAgentSuccess(pagingState.copyWith(pages: updatedPages, isLoading: true, error: null)));
 
       try {
-        final response = await repository.callAgent(
-          payload: AgentPayload(
-            teacherId: event.teacherId,
-            message: event.messageString,
-            file: event.file,
-            role: 'user',
-            createdAt: DateTime.now(),
-            updatedAt: DateTime.now(),
-          ),
-        );
+        final response = await repository.callAgent(teacherId: event.teacherId, message: event.messageString);
         if (response != null && response.statusCode == 200) {
-          final AgentResponse agentMessage = AgentResponse.fromJson(response.data);
+          final ChatMessage agentMessage = ChatMessage.fromJson(response.data);
+
           // Append the agent reply to the last page
-          final List<List<AgentResponse>> replyPages = List.from(updatedPages);
+          final List<List<ChatMessage>> replyPages = List.from(updatedPages);
           if (replyPages.isNotEmpty) {
-            replyPages[replyPages.length - 1] = [agentMessage, ...replyPages.last];
+            replyPages[replyPages.length - 1] = [
+              agentMessage,
+              ...replyPages.last,
+            ];
           } else {
             replyPages.add([agentMessage]);
           }
@@ -77,11 +68,11 @@ class ChatAgentBloc extends Bloc<ChatAgentEvent, ChatAgentState> {
     });
 
     on<FetchAgentChatHistory>((event, emit) async {
-      PagingState<int, AgentResponse> pagingState;
+      PagingState<int, ChatMessage> pagingState;
       if (state is ChatAgentSuccess) {
         pagingState = (state as ChatAgentSuccess).state;
       } else {
-        pagingState = PagingState<int, AgentResponse>();
+        pagingState = PagingState<int, ChatMessage>();
       }
 
       if (pagingState.isLoading || !pagingState.hasNextPage) return;
@@ -97,7 +88,7 @@ class ChatAgentBloc extends Bloc<ChatAgentEvent, ChatAgentState> {
         );
         if (response != null && response.statusCode == 200) {
           final List data = response.data;
-          final messages = data.map((e) => AgentResponse.fromJson(e)).toList().cast<AgentResponse>();
+          final messages = data.map((e) => ChatMessage.fromJson(e)).toList().cast<ChatMessage>();
           final isLastPage = messages.length < event.pageSize;
 
           final newPagingState = pagingState.copyWith(

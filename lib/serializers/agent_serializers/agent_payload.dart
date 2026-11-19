@@ -20,8 +20,7 @@ class AgentPayload {
 
   FormData toFormData() {
     return FormData.fromMap({
-      if (file != null)
-        'file': MultipartFile.fromBytes(file!.bytes!, filename: file!.name),
+      'file': file != null ? MultipartFile.fromBytes(file!.bytes!, filename: file!.name) : null,
       'teacherId': teacherId,
       'role': role,
       'message': message,
