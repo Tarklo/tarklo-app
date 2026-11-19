@@ -2,11 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
-import 'package:lumen_slate/blocs/student_classroom/student_classroom_bloc.dart';
 import 'package:lumen_slate/repositories/ai/context_generator.dart';
 import 'package:lumen_slate/repositories/ai/question_segmentation_repository.dart';
 import 'package:lumen_slate/repositories/ai/variation_generator.dart';
-import 'package:lumen_slate/repositories/student_classroom_repository.dart';
 import 'package:lumen_slate/router/router.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
@@ -41,6 +39,7 @@ import 'repositories/subjective_repository.dart';
 import 'repositories/teacher_repository.dart';
 import 'services/google_auth_services.dart';
 import 'services/phone_auth_services.dart';
+import 'services/email_auth_services.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -65,6 +64,7 @@ class LumenSlate extends StatelessWidget {
           create: (context) => GoogleAuthService()..initialize(clientId: AppConstants.googleSingInClientId),
         ),
         RepositoryProvider(create: (context) => PhoneAuth()),
+        RepositoryProvider(create: (context) => EmailAuthService()),
         RepositoryProvider(create: (context) => AIRepository()),
         RepositoryProvider(create: (context) => VariationRepository()),
         RepositoryProvider(create: (context) => QuestionSegmentationRepository()),
@@ -79,7 +79,6 @@ class LumenSlate extends StatelessWidget {
         RepositoryProvider(create: (context) => AssignmentRepository()),
         RepositoryProvider(create: (context) => RagAgentRepository()),
         RepositoryProvider(create: (context) => StudentRepository()),
-        RepositoryProvider(create: (context) => StudentClassroomRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -88,6 +87,7 @@ class LumenSlate extends StatelessWidget {
               googleAuthServices: RepositoryProvider.of<GoogleAuthService>(context),
               teacherRepository: RepositoryProvider.of<TeacherRepository>(context),
               phoneAuthServices: RepositoryProvider.of<PhoneAuth>(context),
+              emailAuthService: RepositoryProvider.of<EmailAuthService>(context),
             ),
           ),
           BlocProvider(create: (context) => PhoneNumberFormCubit()),
@@ -134,9 +134,6 @@ class LumenSlate extends StatelessWidget {
                 RagDocumentBloc(ragAgentRepository: RepositoryProvider.of<RagAgentRepository>(context)),
           ),
           BlocProvider(create: (context) => StudentBloc(repository: RepositoryProvider.of<StudentRepository>(context))),
-          BlocProvider(
-            create: (context) => StudentClassroomBloc(repository: RepositoryProvider.of<StudentClassroomRepository>(context)),
-          ),
         ],
         child: MaterialApp.router(
           title: AppConstants.appName,
