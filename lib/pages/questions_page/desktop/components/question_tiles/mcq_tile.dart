@@ -13,7 +13,6 @@ import '../mcq_variation_dialog.dart';
 class MCQTile extends StatelessWidget {
   final MCQ mcq;
   final bool viewOnly;
-  final double _iconSize = 23;
 
   const MCQTile({super.key, required this.mcq, this.viewOnly = false});
 
@@ -210,10 +209,10 @@ class MCQTile extends StatelessWidget {
                             ),
                           );
                         },
-                        iconSize: _iconSize,
+                        iconSize: 21,
                       ),
                       IconButton(
-                        icon: Icon(Icons.account_tree_outlined, color: Colors.blue[700]),
+                        icon: Icon(Icons.account_tree, color: Colors.blue[700]),
                         onPressed: () async {
                           await showDialog(
                             context: context,
@@ -227,17 +226,17 @@ class MCQTile extends StatelessWidget {
                             ),
                           );
                         },
-                        iconSize: _iconSize,
+                        iconSize: 21,
                       ),
                       IconButton(
-                        icon: Icon(Icons.edit_outlined, color: Colors.purple),
+                        icon: Icon(Icons.edit, color: Colors.blue[700]),
                         onPressed: () => _editQuestion(context),
-                        iconSize: _iconSize,
+                        iconSize: 21,
                       ),
                       IconButton(
-                        icon: Icon(Icons.delete_outline_rounded, color: Colors.red[700]),
+                        icon: Icon(Icons.delete, color: Colors.red[700]),
                         onPressed: () => _deleteQuestion(context),
-                        iconSize: _iconSize,
+                        iconSize: 21,
                       ),
                     ],
                   ),
