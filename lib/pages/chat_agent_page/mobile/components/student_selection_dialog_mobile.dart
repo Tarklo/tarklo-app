@@ -82,7 +82,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                                 color: Colors.grey[600],
                               ),
                             ),
-                            if (student.rollNo != null)
+                            if (student.rollNo.isNotEmpty)
                               Text(
                                 'Roll No: ${student.rollNo}',
                                 style: GoogleFonts.poppins(

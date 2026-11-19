@@ -10,10 +10,7 @@ class ClassroomRepository {
 
   Future<Response> createClassroom(Classroom classroom) async {
     try {
-      // Ensure teacherIds is sent as a list
-      final data = classroom.toJson();
-      data['teacherIds'] = classroom.teacherIds;
-      return await _client.post('/classrooms', data: data);
+      return await _client.post('/classrooms', data: classroom.toJson());
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error creating Classroom: Status code ${dioError.response?.statusCode}',
@@ -25,14 +22,13 @@ class ClassroomRepository {
   }
 
   Future<Response> getClassrooms({
-    required List<String> teacherIds,
+    required String teacherId,
     int limit = 10,
     int offset = 0,
     bool extended = false,
   }) async {
     try {
       Map<String, dynamic> queryParams = {
-        'teacherIds': teacherIds,
         'limit': limit.toString(),
         'offset': offset.toString(),
         'extended': extended.toString()
@@ -63,9 +59,7 @@ class ClassroomRepository {
 
   Future<Response> updateClassroom(String id, Classroom classroom) async {
     try {
-      final data = classroom.toJson();
-      data['teacherIds'] = classroom.teacherIds;
-      return await _client.put('/classrooms/$id', data: data);
+      return await _client.put('/classrooms/$id', data: classroom.toJson());
     } on DioException catch (dioError, stackTrace) {
       _logger.e(
         'Error updating Classroom: Status code ${dioError.response?.statusCode}',
