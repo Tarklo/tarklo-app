@@ -1,32 +1,44 @@
 // lib/serializers/rag_agent_serializers/add_corpus_serializer.dart
 class AddCorpusDocumentSerializer {
+  final String corpusName;
+  final String displayName;
   final String fileId;
-  final String status;
+  final String gcsObject;
   final String message;
-  final String responseTime;
+  final String ragFileId;
+  final int size;
 
   AddCorpusDocumentSerializer({
+    required this.corpusName,
+    required this.displayName,
     required this.fileId,
-    required this.status,
+    required this.gcsObject,
     required this.message,
-    required this.responseTime,
+    required this.ragFileId,
+    required this.size,
   });
 
   factory AddCorpusDocumentSerializer.fromJson(Map<String, dynamic> json) {
     return AddCorpusDocumentSerializer(
+      corpusName: json['corpusName'],
+      displayName: json['displayName'],
       fileId: json['fileId'],
-      status: json['status'],
+      gcsObject: json['gcsObject'],
       message: json['message'],
-      responseTime: json['responseTime'],
+      ragFileId: json['ragFileId'],
+      size: json['size'],
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'corpusName': corpusName,
+      'displayName': displayName,
       'fileId': fileId,
-      'status': status,
+      'gcsObject': gcsObject,
       'message': message,
-      'responseTime': responseTime,
+      'ragFileId': ragFileId,
+      'size': size,
     };
   }
 }
