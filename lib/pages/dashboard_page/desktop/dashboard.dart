@@ -109,14 +109,9 @@ class TeacherDashboardDesktop extends StatelessWidget {
                         BlocBuilder<AuthBloc, AuthState>(
                           builder: (context, state) {
                             if (state is AuthSignedInAsTeacher && state.user.photoUrl != null) {
-                              return GestureDetector(
-                                onTap: () {
-                                  context.go('/profile');
-                                },
-                                child: CircleAvatar(
-                                  radius: 30,
-                                  child: ClipOval(child: Image.network(state.user.photoUrl ?? '')),
-                                ),
+                              return CircleAvatar(
+                                radius: 30,
+                                child: ClipOval(child: Image.network(state.user.photoUrl ?? '')),
                               );
                             }
                             return SizedBox.shrink();
