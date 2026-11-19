@@ -18,7 +18,7 @@ class AppConstants {
         return 'http://localhost:8080/api/v1';
       }
     } else {
-      return 'http://34.31.238.121/api/v1';
+      return 'https://lumenslate-backend-656295791473.asia-south1.run.app/api/v1';
     }
   }
 
