@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:logger/logger.dart';
@@ -34,48 +33,22 @@ class QuestionsBloc extends Bloc<QuestionsEvent, QuestionsState> {
   Future<void> _onLoadQuestions(LoadQuestions event, Emitter<QuestionsState> emit) async {
     emit(QuestionsLoading());
     try {
-      List<dynamic> allQuestions = [];
+      final results = await Future.wait([
+        mcqRepository.getMCQs(bankId: event.bankId, limit: event.limit, offset: event.offset),
+        msqRepository.getMSQs(bankId: event.bankId, limit: event.limit, offset: event.offset),
+        natRepository.getNATs(bankId: event.bankId, limit: event.limit, offset: event.offset),
+        subjectiveRepository.getSubjectives(bankId: event.bankId, limit: event.limit, offset: event.offset),
+      ]);
 
-      // Load MCQs
-      final mcqResponse = await mcqRepository.getMCQs(bankId: event.bankId, limit: event.limit, offset: event.offset);
-      if (mcqResponse.statusCode! < 400) {
-        final mcqList = (mcqResponse.data as List).map((item) => MCQ.fromJson(item as Map<String, dynamic>)).toList();
-        allQuestions.addAll(mcqList);
-      }
-
-      // Load MSQs
-      final msqResponse = await msqRepository.getMSQs(bankId: event.bankId, limit: event.limit, offset: event.offset);
-      if (msqResponse.statusCode! < 400) {
-        final msqList = (msqResponse.data as List).map((item) => MSQ.fromJson(item as Map<String, dynamic>)).toList();
-        allQuestions.addAll(msqList);
-      }
-
-      // Load NATs
-      final natResponse = await natRepository.getNATs(bankId: event.bankId, limit: event.limit, offset: event.offset);
-      if (natResponse.statusCode! < 400) {
-        final natList = (natResponse.data as List).map((item) => NAT.fromJson(item as Map<String, dynamic>)).toList();
-        allQuestions.addAll(natList);
-      }
-
-      // Load Subjectives
-      final subjectiveResponse = await subjectiveRepository.getSubjectives(
-        bankId: event.bankId,
-        limit: event.limit,
-        offset: event.offset,
-      );
-      if (subjectiveResponse.statusCode! < 400) {
-        final subjectiveList = (subjectiveResponse.data as List)
-            .map((item) => Subjective.fromJson(item as Map<String, dynamic>))
-            .toList();
-        allQuestions.addAll(subjectiveList);
-      }
-
-      emit(QuestionsLoaded(allQuestions));
-    } on DioException catch (e) {
-      emit(QuestionsFailure("Network error: ${e.message}"));
+      emit(QuestionsLoaded([
+        ...results[0] as List<MCQ>,
+        ...results[1] as List<MSQ>,
+        ...results[2] as List<NAT>,
+        ...results[3] as List<Subjective>,
+      ]));
     } catch (e) {
       Logger().e('Error loading questions: $e');
-      emit(QuestionsFailure("Unexpected error: $e"));
+      emit(QuestionsFailure(e.toString()));
     }
   }
 

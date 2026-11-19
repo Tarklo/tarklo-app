@@ -1,19 +1,18 @@
-// lib/serializers/rag_agent_serializers/list_corpora_serializer.dart
-class ListCorporaSerializer {
+class ListCorporaResponse {
   final List<RagCorpusItem> corpora;
   final int corporaCount;
   final String message;
   final String status;
 
-  ListCorporaSerializer({
+  ListCorporaResponse({
     required this.corpora,
     required this.corporaCount,
     required this.message,
     required this.status,
   });
 
-  factory ListCorporaSerializer.fromJson(Map<String, dynamic> json) {
-    return ListCorporaSerializer(
+  factory ListCorporaResponse.fromJson(Map<String, dynamic> json) {
+    return ListCorporaResponse(
       corpora: (json['corpora'] as List)
           .map((e) => RagCorpusItem.fromJson(e))
           .toList(),

@@ -27,43 +27,6 @@ class MSQ {
     required this.difficulty,
   });
 
-  Map<String, dynamic> toJson({bool forCreation = false}) {
-    Map<String, dynamic> json = {
-      'bankId': bankId,
-      'question': question,
-      'variableIds': variableIds,
-      'points': points,
-      'options': options,
-      'answerIndices': answerIndices,
-      'subject': subject,
-      'difficulty': difficulty,
-    };
-    
-    // Only include id if not for creation (backend generates its own IDs)
-    if (!forCreation) {
-      json['id'] = id;
-    }
-    
-    return json;
-  }
-
-  factory MSQ.fromJson(Map<String, dynamic> json) {
-    return MSQ(
-      id: json['id'] ?? '',
-      bankId: json['bankId'] ?? '',
-      question: json['question'] ?? '',
-      variableIds: List<String>.from(json['variableIds'] ?? []),
-      points: json['points'] ?? 0,
-      options: List<String>.from(json['options'] ?? []),
-      answerIndices: List<int>.from(json['answerIndices'] ?? []),
-      createdAt: json['createdAt'] != null ? DateTime.tryParse(json['createdAt']) : null,
-      updatedAt: json['updatedAt'] != null ? DateTime.tryParse(json['updatedAt']) : null,
-      isActive: json['isActive'],
-      subject: json['subject'] ?? '',
-      difficulty: json['difficulty'] ?? '',
-    );
-  }
-
   MSQ copyWith({
     String? id,
     String? bankId,

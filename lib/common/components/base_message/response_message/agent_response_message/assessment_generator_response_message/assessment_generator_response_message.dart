@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../../serializers/agent_serializers/assessor_agent_serializer.dart';
+import '../../../../../../dto/agents/assessor_agent_response.dart';
 import '../agent_response_message.dart';
 
 final class AssessmentGeneratorResponseMessage extends StatelessWidget implements AgentResponseMessage {
-  final AssessorAgentSerializer serializer;
+  final AssessorAgentResponse response;
 
-  const AssessmentGeneratorResponseMessage({super.key, required this.serializer});
+  const AssessmentGeneratorResponseMessage({super.key, required this.response});
 
   @override
   Widget build(BuildContext context) {
@@ -21,45 +21,45 @@ final class AssessmentGeneratorResponseMessage extends StatelessWidget implement
             Text('Assessment Summary', style: GoogleFonts.jost(fontWeight: FontWeight.bold, fontSize: 18)),
             const SizedBox(height: 8),
             Text(
-              'Total Points: ${serializer.totalPointsAwarded} / ${serializer.totalMaxPoints}',
+              'Total Points: ${response.totalPointsAwarded} / ${response.totalMaxPoints}',
               style: GoogleFonts.jost(fontSize: 14),
             ),
             Text(
-              'Percentage Score: ${serializer.percentageScore.toStringAsFixed(2)}%',
+              'Percentage Score: ${response.percentageScore.toStringAsFixed(2)}%',
               style: GoogleFonts.jost(fontSize: 14),
             ),
             const SizedBox(height: 12),
-            if (serializer.mcqResults != null && serializer.mcqResults!.isNotEmpty)
+            if (response.mcqResults != null && response.mcqResults!.isNotEmpty)
               _buildSection(
                 'MCQ Results',
-                serializer.mcqResults!.asMap().entries.map((entry) {
+                response.mcqResults!.asMap().entries.map((entry) {
                   final i = entry.key;
                   final e = entry.value;
                   return 'Q: ${i + 1} | Your Ans: ${e.studentAnswer} | Correct: ${e.correctAnswer} | Points: ${e.pointsAwarded}/${e.maxPoints} | ${e.isCorrect ? "Correct" : "Wrong"}';
                 }).toList(),
               ),
-            if (serializer.msqResults != null && serializer.msqResults!.isNotEmpty)
+            if (response.msqResults != null && response.msqResults!.isNotEmpty)
               _buildSection(
                 'MSQ Results',
-                serializer.msqResults!.asMap().entries.map((entry) {
+                response.msqResults!.asMap().entries.map((entry) {
                   final i = entry.key;
                   final e = entry.value;
                   return 'Q: ${i + 1} | Your Ans: ${e.studentAnswers.join(",")} | Correct: ${e.correctAnswers.join(",")} | Points: ${e.pointsAwarded}/${e.maxPoints} | ${e.isCorrect ? "Correct" : "Wrong"}';
                 }).toList(),
               ),
-            if (serializer.natResults != null && serializer.natResults!.isNotEmpty)
+            if (response.natResults != null && response.natResults!.isNotEmpty)
               _buildSection(
                 'NAT Results',
-                serializer.natResults!.asMap().entries.map((entry) {
+                response.natResults!.asMap().entries.map((entry) {
                   final i = entry.key;
                   final e = entry.value;
                   return 'Q: ${i + 1} | Your Ans: ${e.studentAnswer} | Correct: ${e.correctAnswer} | Points: ${e.pointsAwarded}/${e.maxPoints} | ${e.isCorrect ? "Correct" : "Wrong"}';
                 }).toList(),
               ),
-            if (serializer.subjectiveResults != null && serializer.subjectiveResults!.isNotEmpty)
+            if (response.subjectiveResults != null && response.subjectiveResults!.isNotEmpty)
               _buildSection(
                 'Subjective Results',
-                serializer.subjectiveResults!.asMap().entries.map((entry) {
+                response.subjectiveResults!.asMap().entries.map((entry) {
                   final i = entry.key;
                   final e = entry.value;
                   return 'Q: ${i + 1} | Points: ${e.pointsAwarded}/${e.maxPoints}\nFeedback: ${e.assessmentFeedback}';

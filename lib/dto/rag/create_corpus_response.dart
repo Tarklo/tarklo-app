@@ -1,11 +1,11 @@
-class CreateCorpusSerializer {
+class CreateCorpusResponse {
   final bool corpusCreated;
   final String corpusName;
   final String displayName;
   final String message;
   final String status;
 
-  CreateCorpusSerializer({
+  CreateCorpusResponse({
     required this.corpusCreated,
     required this.corpusName,
     required this.displayName,
@@ -13,8 +13,8 @@ class CreateCorpusSerializer {
     required this.status,
   });
 
-  factory CreateCorpusSerializer.fromJson(Map<String, dynamic> json) {
-    return CreateCorpusSerializer(
+  factory CreateCorpusResponse.fromJson(Map<String, dynamic> json) {
+    return CreateCorpusResponse(
       corpusCreated: json['corpusCreated'],
       corpusName: json['corpusName'],
       displayName: json['displayName'],

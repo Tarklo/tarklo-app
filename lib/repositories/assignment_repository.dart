@@ -1,108 +1,127 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+
 import '../constants/app_constants.dart';
+import '../dto/rest/assignment_dto.dart';
+import '../dto/rest/assignment_extended_dto.dart';
+import '../dto/rest/json_helpers.dart';
 import '../models/assignments.dart';
+import '../models/extended/assignment_extended.dart';
+import 'api_exception.dart';
+import 'dio_helpers.dart';
 
 class AssignmentRepository {
-  final Dio _client = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
+  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<Response> createAssignment(Assignment assignment) async {
+  Future<Assignment> createAssignment(Assignment assignment) async {
     try {
-      return await _client.post('/assignments/', data: assignment.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating Assignment: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post('/assignments/', data: AssignmentDto.toJson(assignment)),
+        fallback: 'Failed to create assignment.',
       );
-      return dioError.response!;
+      return AssignmentDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating Assignment', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to create assignment.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getAssignments({
+  Future<List<Assignment>> getAssignments({
     required String teacherId,
     int limit = 10,
     int offset = 0,
-    bool extended = false,
     String? searchQuery,
   }) async {
     try {
-      Map<String, dynamic> queryParams = {
+      final queryParams = {
+        'teacherId': teacherId,
         'limit': limit.toString(),
         'offset': offset.toString(),
-        'extended': extended.toString(),
+        'extended': 'false',
+        if (searchQuery != null && searchQuery.isNotEmpty) 'q': searchQuery,
       };
-      
-      if (searchQuery != null && searchQuery.isNotEmpty) {
-        queryParams['q'] = searchQuery;
-      }
-      
-      return await _client.get('/assignments/', queryParameters: queryParams);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching Assignments: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/assignments/', queryParameters: queryParams),
+        fallback: 'Failed to fetch assignments.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, AssignmentDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching Assignments', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch assignments.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getAssignment({required String id, bool extended = false}) async {
+  Future<List<AssignmentExtended>> getExtendedAssignments({
+    required String teacherId,
+    int limit = 10,
+    int offset = 0,
+    String? searchQuery,
+  }) async {
     try {
-      return await _client.get('/assignments/$id', queryParameters: {'extended': extended.toString()});
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching Assignment: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final queryParams = {
+        'teacherId': teacherId,
+        'limit': limit.toString(),
+        'offset': offset.toString(),
+        'extended': 'true',
+        if (searchQuery != null && searchQuery.isNotEmpty) 'q': searchQuery,
+      };
+      final response = requireSuccess(
+        await _client.get('/assignments/', queryParameters: queryParams),
+        fallback: 'Failed to fetch assignments.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, AssignmentExtendedDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching extended Assignments', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch assignments.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> updateAssignment(String id, Assignment assignment) async {
+  Future<Assignment> getAssignment({required String id}) async {
     try {
-      return await _client.put('/assignments/$id', data: assignment.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error updating Assignment: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/assignments/$id', queryParameters: {'extended': 'false'}),
+        fallback: 'Failed to fetch assignment.',
       );
-      return dioError.response!;
+      return AssignmentDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching Assignment', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch assignment.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> patchAssignment(String id, Map<String, dynamic> updates) async {
+  Future<AssignmentExtended> getExtendedAssignment({required String id}) async {
     try {
-      return await _client.patch('/assignments/$id', data: updates);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error patching Assignment: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/assignments/$id', queryParameters: {'extended': 'true'}),
+        fallback: 'Failed to fetch assignment.',
       );
-      return dioError.response!;
+      return AssignmentExtendedDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching extended Assignment', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch assignment.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> deleteAssignment(String id) async {
+  Future<Assignment> updateAssignment(String id, Assignment assignment) async {
     try {
-      return await _client.delete('/assignments/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error deleting Assignment: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.put('/assignments/$id', data: AssignmentDto.toJson(assignment)),
+        fallback: 'Failed to update assignment.',
       );
-      return dioError.response!;
+      return AssignmentDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error updating Assignment', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update assignment.', statusCode: error.response?.statusCode);
+    }
+  }
+
+  Future<void> deleteAssignment(String id) async {
+    try {
+      requireSuccess(await _client.delete('/assignments/$id'), fallback: 'Failed to delete assignment.');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error deleting Assignment', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to delete assignment.', statusCode: error.response?.statusCode);
     }
   }
 }

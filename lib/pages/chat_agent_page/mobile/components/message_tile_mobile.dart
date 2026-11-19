@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import '../../../../serializers/agent_serializers/agent_response.dart';
-import '../../../../serializers/agent_serializers/assignment_generator_general_serializer.dart';
-import '../../../../serializers/agent_serializers/assessor_agent_serializer.dart';
+import '../../../../dto/agents/agent_response.dart';
+import '../../../../dto/agents/assignment_generator_response.dart';
+import '../../../../dto/agents/assessor_agent_response.dart';
 import 'assignment_generator_tile_mobile.dart';
 import 'assessor_agent_tile_mobile.dart';
 
@@ -85,7 +85,7 @@ class MessageTileMobile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: AssignmentGeneratorTileMobile(
-                        serializer: AssignmentGeneratorSerializer(
+                        response: AssignmentGeneratorResponse(
                           assignmentId: message.data.assignmentId,
                           title: message.data.title,
                           body: message.data.body,
@@ -101,7 +101,7 @@ class MessageTileMobile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: AssessorAgentTileMobile(
-                        serializer: AssessorAgentSerializer.fromJson(message.data.toJson()),
+                        response: message.data as AssessorAgentResponse,
                       ),
                     ),
 

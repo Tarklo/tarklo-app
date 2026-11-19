@@ -1,19 +1,19 @@
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 
-class AddCorpusFilePayload {
+class AddCorpusFileRequest {
   final String corpusName;
   final PlatformFile file;
 
-  AddCorpusFilePayload({
+  AddCorpusFileRequest({
     required this.corpusName,
     required this.file,
   });
 
-  FormData toFormData() {
+  Future<FormData> toFormData() async {
     return FormData.fromMap({
       'corpusName': corpusName,
-      'file': MultipartFile.fromBytes(file.bytes!, filename: file.name),
+      'file': MultipartFile.fromBytes(await file.readAsBytes(), filename: file.name),
     });
   }
 }

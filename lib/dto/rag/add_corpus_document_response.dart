@@ -1,19 +1,18 @@
-// lib/serializers/rag_agent_serializers/add_corpus_serializer.dart
-class AddCorpusDocumentSerializer {
+class AddCorpusDocumentResponse {
   final String fileId;
   final String status;
   final String message;
   final String responseTime;
 
-  AddCorpusDocumentSerializer({
+  AddCorpusDocumentResponse({
     required this.fileId,
     required this.status,
     required this.message,
     required this.responseTime,
   });
 
-  factory AddCorpusDocumentSerializer.fromJson(Map<String, dynamic> json) {
-    return AddCorpusDocumentSerializer(
+  factory AddCorpusDocumentResponse.fromJson(Map<String, dynamic> json) {
+    return AddCorpusDocumentResponse(
       fileId: json['fileId'],
       status: json['status'],
       message: json['message'],

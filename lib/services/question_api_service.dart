@@ -3,6 +3,11 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../constants/app_constants.dart';
+import '../dto/rest/json_helpers.dart';
+import '../dto/rest/mcq_dto.dart';
+import '../dto/rest/msq_dto.dart';
+import '../dto/rest/nat_dto.dart';
+import '../dto/rest/subjective_dto.dart';
 import '../models/questions/mcq.dart';
 import '../models/questions/msq.dart';
 import '../models/questions/nat.dart';
@@ -53,7 +58,7 @@ class QuestionApiService {
     );
 
     if (response.statusCode == 200) {
-      return MCQ.fromJson(jsonDecode(response.body));
+      return McqDto.fromJson(asJsonMap(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to update MCQ: ${response.body}');
     }
@@ -98,7 +103,7 @@ class QuestionApiService {
     );
 
     if (response.statusCode == 200) {
-      return MSQ.fromJson(jsonDecode(response.body));
+      return MsqDto.fromJson(asJsonMap(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to update MSQ: ${response.body}');
     }
@@ -138,7 +143,7 @@ class QuestionApiService {
     );
 
     if (response.statusCode == 200) {
-      return NAT.fromJson(jsonDecode(response.body));
+      return NatDto.fromJson(asJsonMap(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to update NAT: ${response.body}');
     }
@@ -186,7 +191,7 @@ class QuestionApiService {
     );
 
     if (response.statusCode == 200) {
-      return Subjective.fromJson(jsonDecode(response.body));
+      return SubjectiveDto.fromJson(asJsonMap(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to update Subjective: ${response.body}');
     }

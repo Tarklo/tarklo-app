@@ -1,8 +1,8 @@
-import 'package:lumen_slate/serializers/agent_serializers/assessor_agent_serializer.dart';
-import 'package:lumen_slate/serializers/agent_serializers/report_card_agent.dart';
+import 'package:lumen_slate/dto/agents/assessor_agent_response.dart';
+import 'package:lumen_slate/dto/agents/report_card_response.dart';
 
-import 'assignment_generator_general_serializer.dart';
-import 'assignment_generator_tailored_serializer.dart';
+import 'assignment_generator_response.dart';
+import 'assignment_generator_tailored_response.dart';
 
 class AIRawResponse {
   final String message;
@@ -38,13 +38,13 @@ class AIRawResponse {
     final dynamic data;
 
     if (agentName == 'assignment_generator_general') {
-      data = AssignmentGeneratorSerializer.fromJson(dataMap);
+      data = AssignmentGeneratorResponse.fromJson(dataMap);
     } else if (agentName == 'assignment_generator_tailored') {
-      data = AssignmentGeneratorTailoredSerializer.fromJson(dataMap);
+      data = AssignmentGeneratorTailoredResponse.fromJson(dataMap);
     } else if (agentName == 'assessor_agent') {
-      data = AssessorAgentSerializer.fromJson(dataMap);
+      data = AssessorAgentResponse.fromJson(dataMap);
     } else if (agentName == 'report_card_generator') {
-      data = ReportCardAgentSerializer.fromJson(dataMap);
+      data = ReportCardResponse.fromJson(dataMap);
     } else if (agentName == 'general_chat_agent') {
       data = {};
     } else {

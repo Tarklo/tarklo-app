@@ -1,4 +1,4 @@
-import 'package:lumen_slate/serializers/rag_agent_serializers/rag_generated_questions_serializer.dart';
+import 'package:lumen_slate/dto/rag/generated_questions_response.dart';
 
 class RagAgentResponse {
   final String message;
@@ -31,7 +31,7 @@ class RagAgentResponse {
     dynamic data = dataMap;
 
     if (dataMap != null && dataMap.isNotEmpty) {
-      data = RagGeneratedQuestionsSerializer.fromJson(dataMap);
+      data = GeneratedQuestionsResponse.fromJson(dataMap);
     }
 
     return RagAgentResponse(

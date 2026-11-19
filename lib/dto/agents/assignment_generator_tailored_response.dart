@@ -1,6 +1,6 @@
 
 
-class AssignmentGeneratorTailoredSerializer {
+class AssignmentGeneratorTailoredResponse {
   final String assignmentId;
   final String title;
   final String body;
@@ -9,7 +9,7 @@ class AssignmentGeneratorTailoredSerializer {
   final int msqCount;
   final int subjectiveCount;
 
-  AssignmentGeneratorTailoredSerializer({
+  AssignmentGeneratorTailoredResponse({
     required this.assignmentId,
     required this.title,
     required this.body,
@@ -19,8 +19,8 @@ class AssignmentGeneratorTailoredSerializer {
     required this.subjectiveCount,
   });
 
-  factory AssignmentGeneratorTailoredSerializer.fromJson(Map<String, dynamic> json) {
-    return AssignmentGeneratorTailoredSerializer(
+  factory AssignmentGeneratorTailoredResponse.fromJson(Map<String, dynamic> json) {
+    return AssignmentGeneratorTailoredResponse(
       assignmentId: json['assignmentId'] as String,
       title: json['title'] as String,
       body: json['body'] as String,

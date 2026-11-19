@@ -18,30 +18,4 @@ class Student {
     this.updatedAt,
     this.isActive,
   });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'email': email,
-      'rollNo': rollNo,
-      'classIds': classIds,
-      'createdAt': createdAt?.toIso8601String(),
-      'updatedAt': updatedAt?.toIso8601String(),
-      'isActive': isActive,
-    };
-  }
-
-  factory Student.fromJson(Map<String, dynamic> json) {
-    return Student(
-      id: json['id'],
-      name: json['name'],
-      email: json['email'],
-      rollNo: json['rollNo'],
-      classIds: List<String>.from(json['classIds']),
-      createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
-      updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : null,
-      isActive: json['isActive'],
-    );
-  }
 }

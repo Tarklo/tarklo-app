@@ -1,4 +1,4 @@
-class AssessorAgentSerializer {
+class AssessorAgentResponse {
   final String id;
   final String assignmentId;
   final String studentId;
@@ -12,7 +12,7 @@ class AssessorAgentSerializer {
   final String createdAt;
   final String updatedAt;
 
-  AssessorAgentSerializer({
+  AssessorAgentResponse({
     required this.id,
     required this.assignmentId,
     required this.studentId,
@@ -27,8 +27,8 @@ class AssessorAgentSerializer {
     required this.updatedAt,
   });
 
-  factory AssessorAgentSerializer.fromJson(Map<String, dynamic> json) {
-    return AssessorAgentSerializer(
+  factory AssessorAgentResponse.fromJson(Map<String, dynamic> json) {
+    return AssessorAgentResponse(
       id: json['id'],
       assignmentId: json['assignmentId'],
       studentId: json['studentId'],

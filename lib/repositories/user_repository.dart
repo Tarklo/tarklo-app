@@ -1,92 +1,80 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 import 'package:lumen_slate/models/lumen_user.dart';
+
 import '../constants/app_constants.dart';
+import '../dto/rest/json_helpers.dart';
+import '../dto/rest/user_dto.dart';
+import 'api_exception.dart';
+import 'dio_helpers.dart';
 
 class UserRepository {
-  final Dio _client = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.backendDomain,
-    ),
-  );
-
+  final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<Response> createUser(Map<String,dynamic> data) async {
+  Future<LumenUser> createUser({required String name, required String email}) async {
     try {
-      return await _client.post('/users', data: data);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating user: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.post('/users', data: {'name': name, 'email': email}),
+        fallback: 'Failed to create user.',
       );
-      return dioError.response!;
+      return UserDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating user', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to create user.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getUser(String id) async {
+  Future<LumenUser> getUser(String id) async {
     try {
-      return await _client.get('/users/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching user: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/users/$id'),
+        fallback: 'Failed to fetch user.',
       );
-      return dioError.response!;
+      return UserDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching user', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch user.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> deleteUser(String id) async {
+  Future<void> deleteUser(String id) async {
     try {
-      return await _client.delete('/users/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error deleting user: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      requireSuccess(await _client.delete('/users/$id'), fallback: 'Failed to delete user.');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error deleting user', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to delete user.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getAllUsers(Map<String, String> filters) async {
+  Future<List<LumenUser>> getUsers({String? email, int limit = 10, int offset = 0}) async {
     try {
-      return await _client.get('/users', queryParameters: filters);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching users: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final filters = <String, String>{
+        'limit': limit.toString(),
+        'offset': offset.toString(),
+        if (email != null) 'email': email,
+      };
+      final response = requireSuccess(
+        await _client.get('/users', queryParameters: filters),
+        fallback: 'Failed to fetch users.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, UserDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching users', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch users.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> updateUser(LumenUser user) async {
+  Future<LumenUser> updateUser(LumenUser user) async {
     try {
-      return await _client.put('/users/${user.id}', data: user.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error updating teacher: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.put('/users/${user.id}', data: UserDto.toJson(user)),
+        fallback: 'Failed to update user.',
       );
-      return dioError.response!;
-    }
-  }
-
-  Future<Response> patchUser(String id, Map<String, dynamic> updates) async {
-    try {
-      return await _client.patch('/users/$id', data: updates);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error patching user: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      return UserDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error updating user', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update user.', statusCode: error.response?.statusCode);
     }
   }
 }

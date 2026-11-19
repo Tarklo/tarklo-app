@@ -14,26 +14,4 @@ class Posts {
     required this.userId,
     required this.commentIds,
   });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'title': title,
-      'body': body,
-      'attachments': attachments,
-      'userId': userId,
-      'commentIds': commentIds,
-    };
-  }
-
-  factory Posts.fromJson(Map<String, dynamic> json) {
-    return Posts(
-      id: json['id'],
-      title: json['title'],
-      body: json['body'],
-      attachments: json['attachments'],
-      userId: json['userId'],
-      commentIds: json['commentIds'],
-    );
-  }
 }

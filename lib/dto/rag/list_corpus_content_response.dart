@@ -1,4 +1,4 @@
-class ListCorpusContentSerializer {
+class ListCorpusContentResponse {
   final String corpusName;
   final int databaseCount;
   final int ragEngineCount;
@@ -6,7 +6,7 @@ class ListCorpusContentSerializer {
   final String status;
   final List<RagFileItem> documents;
 
-  ListCorpusContentSerializer({
+  ListCorpusContentResponse({
     required this.corpusName,
     required this.databaseCount,
     required this.ragEngineCount,
@@ -15,8 +15,8 @@ class ListCorpusContentSerializer {
     required this.documents,
   });
 
-  factory ListCorpusContentSerializer.fromJson(Map<String, dynamic> json) {
-    return ListCorpusContentSerializer(
+  factory ListCorpusContentResponse.fromJson(Map<String, dynamic> json) {
+    return ListCorpusContentResponse(
       corpusName: json['corpusName'],
       databaseCount: json['databaseCount'],
       ragEngineCount: json['ragEngineCount'],

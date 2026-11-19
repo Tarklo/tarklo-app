@@ -1,3 +1,4 @@
+/// CRUD row for the assignments table. Nested questions live on [AssignmentExtended].
 class Assignment {
   String id;
   String title;
@@ -24,36 +25,4 @@ class Assignment {
     this.natIds,
     this.subjectiveIds,
   });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'title': title,
-      'body': body,
-      'dueDate': dueDate,
-      'createdAt': createdAt,
-      'points': points,
-      'commentIds': commentIds,
-      'mcqIds': mcqIds,
-      'msqIds': msqIds,
-      'natIds': natIds,
-      'subjectiveIds': subjectiveIds,
-    };
-  }
-
-  factory Assignment.fromJson(Map<String, dynamic> json) {
-    return Assignment(
-      id: json['id'],
-      title: json['title'],
-      body: json['body'],
-      dueDate: DateTime.parse(json['dueDate']),
-      createdAt: DateTime.parse(json['createdAt']),
-      points: json['points'],
-      commentIds: (json['commentIds'] as List?)?.map((e) => e.toString()).toList(),
-      mcqIds: (json['mcqIds'] as List?)?.map((e) => e.toString()).toList(),
-      msqIds: (json['msqIds'] as List?)?.map((e) => e.toString()).toList(),
-      natIds: (json['natIds'] as List?)?.map((e) => e.toString()).toList(),
-      subjectiveIds: (json['subjectiveIds'] as List?)?.map((e) => e.toString()).toList(),
-    );
-  }
 }

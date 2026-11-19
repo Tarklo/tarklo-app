@@ -1,105 +1,89 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+
 import '../constants/app_constants.dart';
+import '../dto/rest/json_helpers.dart';
+import '../dto/rest/question_bank_dto.dart';
 import '../models/question_bank.dart';
+import 'api_exception.dart';
+import 'dio_helpers.dart';
 
 class QuestionBankRepository {
   final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
-
   final Logger _logger = Logger();
 
-  Future<Response> createQuestionBank(String name, String topic, String teacherId, List<String> tags) async {
+  Future<QuestionBank> createQuestionBank(String name, String topic, String teacherId, List<String> tags) async {
     try {
-      return await _client.post(
-        '/question-banks',
-        data: {'name': name, 'topic': topic, 'teacherId': teacherId, 'tags': tags},
+      final response = requireSuccess(
+        await _client.post(
+          '/question-banks',
+          data: {'name': name, 'topic': topic, 'teacherId': teacherId, 'tags': tags},
+        ),
+        fallback: 'Failed to create question bank.',
       );
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error creating Question Bank: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      return QuestionBankDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error creating Question Bank', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to create question bank.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getQuestionBanks({
+  Future<List<QuestionBank>> getQuestionBanks({
     required String teacherId,
     int limit = 10,
     int offset = 0,
     String? searchQuery,
   }) async {
     try {
-      Map<String, dynamic> queryParams = {
+      final queryParams = {
         'limit': limit.toString(),
         'offset': offset.toString(),
         'teacherId': teacherId,
+        if (searchQuery != null && searchQuery.isNotEmpty) 'q': searchQuery,
       };
-
-      if (searchQuery != null && searchQuery.isNotEmpty) {
-        queryParams['q'] = searchQuery;
-      }
-      return await _client.get('/question-banks', queryParameters: queryParams);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching Question Banks: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/question-banks', queryParameters: queryParams),
+        fallback: 'Failed to fetch question banks.',
       );
-      return dioError.response!;
+      return mapJsonList(response.data, QuestionBankDto.fromJson);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching Question Banks', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch question banks.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> getQuestionBank(String id) async {
+  Future<QuestionBank> getQuestionBank(String id) async {
     try {
-      return await _client.get('/question-banks/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error fetching Question Bank: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.get('/question-banks/$id'),
+        fallback: 'Failed to fetch question bank.',
       );
-      return dioError.response!;
+      return QuestionBankDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error fetching Question Bank', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to fetch question bank.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> updateQuestionBank(String id, QuestionBank questionBank) async {
+  Future<QuestionBank> updateQuestionBank(String id, QuestionBank questionBank) async {
     try {
-      return await _client.put('/question-banks/$id', data: questionBank.toJson());
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error updating Question Bank: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
+      final response = requireSuccess(
+        await _client.put('/question-banks/$id', data: QuestionBankDto.toJson(questionBank)),
+        fallback: 'Failed to update question bank.',
       );
-      return dioError.response!;
+      return QuestionBankDto.fromJson(asJsonMap(response.data));
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error updating Question Bank', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to update question bank.', statusCode: error.response?.statusCode);
     }
   }
 
-  Future<Response> patchQuestionBank(String id, Map<String, dynamic> updates) async {
+  Future<void> deleteQuestionBank(String id) async {
     try {
-      return await _client.patch('/question-banks/$id', data: updates);
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error patching Question Bank: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
-    }
-  }
-
-  Future<Response> deleteQuestionBank(String id) async {
-    try {
-      return await _client.delete('/question-banks/$id');
-    } on DioException catch (dioError, stackTrace) {
-      _logger.e(
-        'Error deleting Question Bank: Status code ${dioError.response?.statusCode}',
-        error: dioError,
-        stackTrace: stackTrace,
-      );
-      return dioError.response!;
+      requireSuccess(await _client.delete('/question-banks/$id'), fallback: 'Failed to delete question bank.');
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error deleting Question Bank', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to delete question bank.', statusCode: error.response?.statusCode);
     }
   }
 }
