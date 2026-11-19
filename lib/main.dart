@@ -127,7 +127,11 @@ class LumenSlate extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider(
-          create: (context) => GoogleAuthService()..initialize(clientId: AppConstants.googleSingInClientId),
+          create: (context) => GoogleAuthService()
+            ..initialize(
+              clientId: AppConstants.googleSignInClientId,
+              serverClientId: AppConstants.googleServerClientId,
+            ),
         ),
         RepositoryProvider(create: (context) => PhoneAuth()),
         RepositoryProvider(create: (context) => EmailAuthService()),

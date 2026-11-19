@@ -80,12 +80,18 @@ https://flutter.dev/docs/get-started/install
 # Install dependencies
 flutter pub get
 
-# Run the app locally
-flutter run -d chrome
+# Copy env example and set your Google Web OAuth client ID
+cp .env.example .env
+
+# Run the app locally (pass Google client IDs as dart-defines)
+flutter run -d chrome --dart-define-from-file=.env
 
 # Build for production
-flutter build web
-````
+flutter build web --dart-define-from-file=.env
+```
+
+`GOOGLE_WEB_CLIENT_ID` must match a client ID in the gin server `GOOGLE_CLIENT_IDS` list. Create a Web OAuth client in Google Cloud Console, then add your Flutter origin (for local: `http://localhost:<port>`) under Authorized JavaScript origins. Android also needs an Android OAuth client (package name + SHA-1), but still uses the **Web** client ID as `serverClientId`.
+
 
 ---
 

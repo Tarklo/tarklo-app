@@ -62,19 +62,36 @@ class AuthRepository {
         await _client.post('/auth/login', data: {'email': email, 'password': password}),
         fallback: 'Failed to sign in.',
       );
-      final data = asJsonMap(response.data);
-      final result = AuthSessionResult(
-        user: UserDto.fromJson(asJsonMap(data['user'])),
-        accessToken: jsonString(data['accessToken']),
-        refreshToken: jsonString(data['refreshToken']),
-        expiresIn: jsonInt(data['expiresIn']),
-      );
-      AuthSession.instance.setTokens(accessToken: result.accessToken, refreshToken: result.refreshToken);
-      return result;
+      return _storeSession(response);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error signing in', error: error, stackTrace: stackTrace);
       throw ApiException(error.message ?? 'Failed to sign in.', statusCode: error.response?.statusCode);
     }
+  }
+
+  Future<AuthSessionResult> loginWithGoogle(String idToken) async {
+    try {
+      final response = requireSuccess(
+        await _client.post('/auth/google', data: {'idToken': idToken}),
+        fallback: 'Failed to sign in with Google.',
+      );
+      return _storeSession(response);
+    } on DioException catch (error, stackTrace) {
+      _logger.e('Error signing in with Google', error: error, stackTrace: stackTrace);
+      throw ApiException(error.message ?? 'Failed to sign in with Google.', statusCode: error.response?.statusCode);
+    }
+  }
+
+  AuthSessionResult _storeSession(Response response) {
+    final data = asJsonMap(response.data);
+    final result = AuthSessionResult(
+      user: UserDto.fromJson(asJsonMap(data['user'])),
+      accessToken: jsonString(data['accessToken']),
+      refreshToken: jsonString(data['refreshToken']),
+      expiresIn: jsonInt(data['expiresIn']),
+    );
+    AuthSession.instance.setTokens(accessToken: result.accessToken, refreshToken: result.refreshToken);
+    return result;
   }
 
   Future<void> refresh() async {

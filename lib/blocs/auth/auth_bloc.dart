@@ -1,6 +1,3 @@
-import 'dart:async';
-
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -43,33 +40,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
 
     on<AttemptGoogleSignIn>((event, emit) async {
+      if (state is Loading) {
+        return;
+      }
       emit(Loading());
       try {
-        Map<String, dynamic>? response;
-        if (event.account == null) {
-          Logger().d('No GoogleSignInAccount provided, initiating sign-in flow.');
-          response = await googleAuthServices.signIn();
-        } else {
-          Logger().d('Using provided GoogleSignInAccount for sign-in. ${event.account}');
-          response = {
-            'id': event.account!.id,
-            'email': event.account!.email,
-            'displayName': event.account!.displayName,
-            'photoUrl': event.account!.photoUrl,
-          };
-        }
-
-        Logger().d('Google Sign-In response: $response');
-        if (response == null) {
-          emit(AuthNotSignedIn());
+        final idToken = await _idTokenFromGoogle(event.account);
+        if (idToken == null || idToken.isEmpty) {
+          emit(AuthFailure('Google sign-in did not return an ID token.'));
           return;
         }
 
-        await _handleGoogleAuthentication(response, emit);
+        final session = await authRepository.loginWithGoogle(idToken);
+        final user = await _hydrateUser(session.user);
+        await _emitSignedIn(user, emit);
       } catch (e) {
-        Logger().e(e);
+        _logger.e(e);
         emit(AuthFailure(e.toString()));
-        return;
       }
     });
 
@@ -77,32 +64,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       try {
         if (AuthSession.instance.hasAccessToken) {
           final sessionUser = await _loadSessionUser();
-          if (sessionUser != null) {
-            await _emitSignedIn(sessionUser, emit);
-            event.onSuccess?.call();
-            return;
-          }
+          await _emitSignedIn(sessionUser, emit);
+          event.onSuccess?.call();
+          return;
         }
       } catch (e) {
         _logger.w('Session restore failed: $e');
-      }
-
-      final userCompleter = Completer<User?>();
-      googleAuthServices.firebaseUserStream().listen((user) {
-        if (user != null && userCompleter.isCompleted == false) {
-          userCompleter.complete(user);
-        }
-      });
-
-      final user = await userCompleter.future.timeout(const Duration(seconds: 2), onTimeout: () => null);
-      if (user != null) {
-        await _handleGoogleAuthentication({
-          'email': user.email,
-          'displayName': user.displayName,
-          'photoUrl': user.photoURL,
-        }, emit);
-        event.onSuccess?.call();
-        return;
       }
       emit(AuthNotSignedIn());
     });
@@ -142,7 +109,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       } catch (e) {
         Logger().e('Email sign in error: $e');
         emit(AuthFailure(e.toString()));
-        return;
       }
     });
 
@@ -183,15 +149,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
   }
 
-  Future<void> _handleGoogleAuthentication(Map<String, dynamic> response, Emitter<AuthState> emit) async {
-    emit(
-      AuthFailure(
-        'Google sign-in is not linked to the backend yet. Sign in with email and password to manage your account.',
-      ),
-    );
+  Future<String?> _idTokenFromGoogle(GoogleSignInAccount? account) async {
+    if (account != null) {
+      final token = account.authentication.idToken;
+      if (token != null && token.isNotEmpty) {
+        return token;
+      }
+    }
+    final result = await googleAuthServices.signIn();
+    return result?.idToken;
   }
 
-  Future<LumenUser?> _loadSessionUser() async {
+  Future<LumenUser> _loadSessionUser() async {
     final me = await authRepository.me();
     return _hydrateUser(me);
   }

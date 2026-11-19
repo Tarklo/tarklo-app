@@ -22,7 +22,18 @@ class AppConstants {
     }
   }
 
-  static const String googleSingInClientId = '287658179545-n2d1dj5t0pgokuk37kob063uk0j76ehm.apps.googleusercontent.com';
+  static const String googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+  static const String googleClientId = String.fromEnvironment('GOOGLE_CLIENT_ID');
+
+  static String get googleSignInClientId {
+    if (googleClientId.isNotEmpty) return googleClientId;
+    return googleWebClientId;
+  }
+
+  static String get googleServerClientId {
+    if (googleWebClientId.isNotEmpty) return googleWebClientId;
+    return googleSignInClientId;
+  }
 
   static Duration otpTimeOutDuration = const Duration(minutes: 2);
 }
