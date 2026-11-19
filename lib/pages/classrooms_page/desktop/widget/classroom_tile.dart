@@ -31,9 +31,6 @@ class _ClassroomTileState extends State<ClassroomTile> {
 
   @override
   Widget build(BuildContext context) {
-    int maxLines = 1;
-    double fontSize = 46.0;
-
     return MouseRegion(
       opaque: false,
       onEnter: (event) {
