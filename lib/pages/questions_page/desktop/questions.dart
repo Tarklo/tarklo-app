@@ -1,7 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_framework/responsive_framework.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -58,7 +57,9 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
         bool matchesPoints = searchMode == "Filter by points"
             ? (question.points >= minPoints && question.points <= maxPoints)
             : true;
-        bool matchesType = selectedType == "All" || _getQuestionTypeName(question) == selectedType;
+        bool matchesType =
+            selectedType == "All" ||
+            _getQuestionTypeName(question) == selectedType;
         return matchesSearch && matchesPoints && matchesType;
       }).toList();
     });
@@ -126,14 +127,19 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                   filteredQuestions = state.questions;
                 });
               } else if (state is QuestionsFailure) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text('Error loading questions: ${state.error}')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Error loading questions: ${state.error}'),
+                  ),
+                );
               }
             },
             child: SingleChildScrollView(
               child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 100, vertical: 50),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 100,
+                  vertical: 50,
+                ),
                 child: Column(
                   children: [
                     Align(
@@ -152,7 +158,10 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                           flex: 5,
                           child: Container(
                             padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(30)),
+                            decoration: BoxDecoration(
+                              color: Colors.grey[100],
+                              borderRadius: BorderRadius.circular(30),
+                            ),
                             child: Column(
                               children: [
                                 Row(
@@ -163,13 +172,21 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                       child: SearchBar(
                                         onChanged: _filterQuestions,
                                         leading: Padding(
-                                          padding: const EdgeInsets.only(left: 12.0),
+                                          padding: const EdgeInsets.only(
+                                            left: 12.0,
+                                          ),
                                           child: const Icon(Icons.search),
                                         ),
-                                        backgroundColor: WidgetStateProperty.all(Colors.white),
+                                        backgroundColor:
+                                            WidgetStateProperty.all(
+                                              Colors.white,
+                                            ),
                                         hintText: "Search question",
                                         hintStyle: WidgetStateProperty.all(
-                                          GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+                                          GoogleFonts.poppins(
+                                            fontSize: 16,
+                                            color: Colors.black,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -193,10 +210,17 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                       width: 150,
                                       height: 60,
                                       child: SearchDropdown(
-                                        items: ["All", "MCQ", "MSQ", "NAT", "Subjective"],
+                                        items: [
+                                          "All",
+                                          "MCQ",
+                                          "MSQ",
+                                          "NAT",
+                                          "Subjective",
+                                        ],
                                         selectedValue: selectedType,
                                         searchEnabled: false,
-                                        onChanged: (value) => _updateQuestionType(value!),
+                                        onChanged: (value) =>
+                                            _updateQuestionType(value!),
                                       ),
                                     ),
                                   ],
@@ -209,7 +233,8 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                         height: 600,
                                         child: Center(
                                           child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
                                             children: [
                                               CircularProgressIndicator(),
                                               const SizedBox(height: 16),
@@ -227,7 +252,10 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                         child: Center(
                                           child: Text(
                                             'No questions found in this question bank.',
-                                            style: GoogleFonts.poppins(fontSize: 22, color: Colors.grey[600]),
+                                            style: GoogleFonts.poppins(
+                                              fontSize: 22,
+                                              color: Colors.grey[600],
+                                            ),
                                           ),
                                         ),
                                       );
@@ -238,10 +266,12 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                       child: ListView.separated(
                                         itemCount: filteredQuestions.length,
                                         itemBuilder: (context, index) {
-                                          final question = filteredQuestions[index];
+                                          final question =
+                                              filteredQuestions[index];
                                           return _buildQuestionTile(question);
                                         },
-                                        separatorBuilder: (context, index) => const SizedBox(height: 20),
+                                        separatorBuilder: (context, index) =>
+                                            const SizedBox(height: 20),
                                       ),
                                     );
                                   },

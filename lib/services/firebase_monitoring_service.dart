@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 /// Service for managing Firebase Crashlytics and Performance Monitoring
 class FirebaseMonitoringService {
   static const String _tag = 'FirebaseMonitoringService';
-  
+
   static FirebaseCrashlytics? _crashlytics;
   static FirebasePerformance? _performance;
   static bool _initialized = false;
@@ -20,7 +20,9 @@ class FirebaseMonitoringService {
       // Only initialize in release/production builds
       if (kDebugMode) {
         if (kDebugMode) {
-          print('$_tag: Skipping Firebase monitoring initialization in debug mode');
+          print(
+            '$_tag: Skipping Firebase monitoring initialization in debug mode',
+          );
         }
         _initialized = true;
         return;
@@ -28,7 +30,7 @@ class FirebaseMonitoringService {
 
       // Initialize Crashlytics
       _crashlytics = FirebaseCrashlytics.instance;
-      
+
       // Initialize Performance Monitoring
       _performance = FirebasePerformance.instance;
 
@@ -61,8 +63,14 @@ class FirebaseMonitoringService {
 
       // Set up custom keys for better debugging
       await _crashlytics!.setCustomKey('platform', Platform.operatingSystem);
-      await _crashlytics!.setCustomKey('app_version', '0.0.12+2'); // Should match pubspec.yaml
-      await _crashlytics!.setCustomKey('build_mode', kDebugMode ? 'debug' : 'release');
+      await _crashlytics!.setCustomKey(
+        'app_version',
+        '0.0.12+2',
+      ); // Should match pubspec.yaml
+      await _crashlytics!.setCustomKey(
+        'build_mode',
+        kDebugMode ? 'debug' : 'release',
+      );
 
       if (kDebugMode) {
         print('$_tag: Crashlytics configured successfully');
@@ -110,7 +118,9 @@ class FirebaseMonitoringService {
 
     if (_crashlytics == null) {
       if (kDebugMode) {
-        print('$_tag: Crashlytics not initialized, cannot record error: $exception');
+        print(
+          '$_tag: Crashlytics not initialized, cannot record error: $exception',
+        );
       }
       return;
     }
@@ -146,7 +156,9 @@ class FirebaseMonitoringService {
 
     if (_crashlytics == null) {
       if (kDebugMode) {
-        print('$_tag: Crashlytics not initialized, cannot log message: $message');
+        print(
+          '$_tag: Crashlytics not initialized, cannot log message: $message',
+        );
       }
       return;
     }
@@ -210,7 +222,9 @@ class FirebaseMonitoringService {
 
     if (_performance == null) {
       if (kDebugMode) {
-        print('$_tag: Performance monitoring not initialized, cannot create trace: $traceName');
+        print(
+          '$_tag: Performance monitoring not initialized, cannot create trace: $traceName',
+        );
       }
       return null;
     }
@@ -233,7 +247,9 @@ class FirebaseMonitoringService {
   static HttpMetric? newHttpMetric(String url, HttpMethod httpMethod) {
     if (_performance == null) {
       if (kDebugMode) {
-        print('$_tag: Performance monitoring not initialized, cannot create HTTP metric: $url');
+        print(
+          '$_tag: Performance monitoring not initialized, cannot create HTTP metric: $url',
+        );
       }
       return null;
     }
@@ -259,7 +275,7 @@ class FirebaseMonitoringService {
     Map<String, String>? attributes,
   }) async {
     final trace = newTrace(traceName);
-    
+
     if (trace == null) {
       // If performance monitoring is not available, just execute the function
       return await function();
@@ -294,7 +310,11 @@ class FirebaseMonitoringService {
       } catch (_) {}
 
       // Record the error
-      await recordError(e, stackTrace, reason: 'Error in performance trace: $traceName');
+      await recordError(
+        e,
+        stackTrace,
+        reason: 'Error in performance trace: $traceName',
+      );
 
       if (kDebugMode) {
         print('$_tag: Error in performance trace $traceName: $e');
@@ -305,12 +325,15 @@ class FirebaseMonitoringService {
   }
 
   /// Log app-specific events
-  static Future<void> logAppEvent(String event, {Map<String, String>? parameters}) async {
+  static Future<void> logAppEvent(
+    String event, {
+    Map<String, String>? parameters,
+  }) async {
     try {
-      final message = parameters != null 
+      final message = parameters != null
           ? '$event: ${parameters.entries.map((e) => '${e.key}=${e.value}').join(', ')}'
           : event;
-      
+
       await log(message);
 
       if (kDebugMode) {
@@ -324,35 +347,47 @@ class FirebaseMonitoringService {
   }
 
   /// Log authentication events
-  static Future<void> logAuthEvent(String event, {String? userId, String? method}) async {
+  static Future<void> logAuthEvent(
+    String event, {
+    String? userId,
+    String? method,
+  }) async {
     final parameters = <String, String>{
       'event_type': 'authentication',
-      if (userId != null) 'user_id': userId,
-      if (method != null) 'auth_method': method,
+      'user_id': ?userId,
+      'auth_method': ?method,
     };
 
     await logAppEvent(event, parameters: parameters);
   }
 
   /// Log export/download events
-  static Future<void> logExportEvent(String exportType, {String? fileName, bool success = true}) async {
+  static Future<void> logExportEvent(
+    String exportType, {
+    String? fileName,
+    bool success = true,
+  }) async {
     final parameters = <String, String>{
       'event_type': 'export',
       'export_type': exportType,
       'success': success.toString(),
-      if (fileName != null) 'file_name': fileName,
+      'file_name': ?fileName,
     };
 
     await logAppEvent('file_export', parameters: parameters);
   }
 
   /// Log API-related events
-  static Future<void> logApiEvent(String endpoint, {int? statusCode, String? method}) async {
+  static Future<void> logApiEvent(
+    String endpoint, {
+    int? statusCode,
+    String? method,
+  }) async {
     final parameters = <String, String>{
       'event_type': 'api_call',
       'endpoint': endpoint,
       if (statusCode != null) 'status_code': statusCode.toString(),
-      if (method != null) 'method': method,
+      'method': ?method,
     };
 
     await logAppEvent('api_call', parameters: parameters);

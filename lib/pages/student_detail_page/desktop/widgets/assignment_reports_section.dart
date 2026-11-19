@@ -55,7 +55,10 @@ class AssignmentReportsSection extends StatelessWidget {
                     child: ListView(
                       children: [
                         InkWell(
-                          onTap: () => _showAssignmentReport(context, 'Physics Assignment #1'),
+                          onTap: () => _showAssignmentReport(
+                            context,
+                            'Physics Assignment #1',
+                          ),
                           child: _buildAssignmentCard(
                             title: 'Physics Assignment #1',
                             score: '85/100',
@@ -66,7 +69,8 @@ class AssignmentReportsSection extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         InkWell(
-                          onTap: () => _showAssignmentReport(context, 'Math Quiz #3'),
+                          onTap: () =>
+                              _showAssignmentReport(context, 'Math Quiz #3'),
                           child: _buildAssignmentCard(
                             title: 'Math Quiz #3',
                             score: '92/100',
@@ -77,7 +81,10 @@ class AssignmentReportsSection extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         InkWell(
-                          onTap: () => _showAssignmentReport(context, 'Chemistry Lab Report'),
+                          onTap: () => _showAssignmentReport(
+                            context,
+                            'Chemistry Lab Report',
+                          ),
                           child: _buildAssignmentCard(
                             title: 'Chemistry Lab Report',
                             score: '78/100',
@@ -152,7 +159,7 @@ class AssignmentReportsSection extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -177,7 +184,7 @@ class AssignmentReportsSection extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
+                  color: statusColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -225,7 +232,7 @@ class AssignmentReportsSection extends StatelessWidget {
       builder: (BuildContext context) {
         return Dialog(
           insetPadding: const EdgeInsets.all(40),
-          child: Container(
+          child: SizedBox(
             width: MediaQuery.of(context).size.width * 0.8,
             height: MediaQuery.of(context).size.height * 0.9,
             child: AssignmentReportPopupDesktop(

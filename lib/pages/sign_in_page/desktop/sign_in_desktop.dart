@@ -19,7 +19,6 @@ class SignInDesktop extends StatelessWidget {
       width: AppConstants.desktopScaleWidth,
       child: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-
           if (state is AuthSignedInAsTeacher) {
             context.go('/teacher-dashboard');
           }
@@ -50,7 +49,10 @@ class SignInDesktop extends StatelessWidget {
                         ),
                         Text(
                           AppConstants.appName,
-                          style: GoogleFonts.jost(fontSize: 145, fontWeight: FontWeight.w400),
+                          style: GoogleFonts.jost(
+                            fontSize: 145,
+                            fontWeight: FontWeight.w400,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -65,32 +67,40 @@ class SignInDesktop extends StatelessWidget {
                     const SizedBox(height: 50),
                     Expanded(
                       child: Center(
-                        child: BlocBuilder<PhoneNumberFormCubit, PhoneNumberFormState>(
-                          builder: (context, state) {
-                            return Container(
-                              width: 750,
-                              constraints: const BoxConstraints(
-                                minHeight: 550,
-                                maxHeight: 800,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.grey.withOpacity(0.5),
-                                    spreadRadius: 5,
-                                    blurRadius: 7,
-                                    offset: const Offset(0, 3),
+                        child:
+                            BlocBuilder<
+                              PhoneNumberFormCubit,
+                              PhoneNumberFormState
+                            >(
+                              builder: (context, state) {
+                                return Container(
+                                  width: 750,
+                                  constraints: const BoxConstraints(
+                                    minHeight: 550,
+                                    maxHeight: 800,
                                   ),
-                                ],
-                              ),
-                              child: (state as PhoneNumberForm).isPhoneInputOpen
-                                  ? const PhoneNumberFormDesktop()
-                                  : const SignInOptionsDesktop(),
-                            );
-                          },
-                        ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(20),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.grey.withValues(
+                                          alpha: 0.5,
+                                        ),
+                                        spreadRadius: 5,
+                                        blurRadius: 7,
+                                        offset: const Offset(0, 3),
+                                      ),
+                                    ],
+                                  ),
+                                  child:
+                                      (state as PhoneNumberForm)
+                                          .isPhoneInputOpen
+                                      ? const PhoneNumberFormDesktop()
+                                      : const SignInOptionsDesktop(),
+                                );
+                              },
+                            ),
                       ),
                     ),
                   ],

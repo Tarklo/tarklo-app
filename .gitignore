@@ -61,6 +61,7 @@ local.properties
 # Sensitive configuration
 google-services.json.backup
 firebase-adminsdk-*.json
+.firebase/
 
 # Temporary files
 *.tmp

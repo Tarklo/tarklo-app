@@ -37,10 +37,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             ),
             Text(
               student.name,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: Colors.grey[600],
-              ),
+              style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
             ),
           ],
         ),
@@ -89,19 +86,19 @@ class StudentReportPopupMobile extends StatelessWidget {
             // Student Info Card
             _buildStudentInfoCard(),
             const SizedBox(height: 24),
-            
+
             // Overall Performance Section
             _buildOverallPerformanceSection(),
             const SizedBox(height: 24),
-            
+
             // Subject Performance Section
             _buildSubjectPerformanceSection(),
             const SizedBox(height: 24),
-            
+
             // Recent Assignments Section
             _buildRecentAssignmentsSection(),
             const SizedBox(height: 24),
-            
+
             // Insights and Recommendations Section
             _buildInsightsSection(),
             const SizedBox(height: 24),
@@ -281,13 +278,33 @@ class StudentReportPopupMobile extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _buildAssignmentTile('Physics Assignment #1', '85/100', 'Jan 15, 2025', Colors.green),
+              _buildAssignmentTile(
+                'Physics Assignment #1',
+                '85/100',
+                'Jan 15, 2025',
+                Colors.green,
+              ),
               const Divider(height: 1),
-              _buildAssignmentTile('Math Quiz #3', '92/100', 'Jan 12, 2025', Colors.green),
+              _buildAssignmentTile(
+                'Math Quiz #3',
+                '92/100',
+                'Jan 12, 2025',
+                Colors.green,
+              ),
               const Divider(height: 1),
-              _buildAssignmentTile('Chemistry Lab Report', '78/100', 'Jan 10, 2025', Colors.green),
+              _buildAssignmentTile(
+                'Chemistry Lab Report',
+                '78/100',
+                'Jan 10, 2025',
+                Colors.green,
+              ),
               const Divider(height: 1),
-              _buildAssignmentTile('Biology Assignment #2', 'Pending', 'Due: Jan 20, 2025', Colors.orange),
+              _buildAssignmentTile(
+                'Biology Assignment #2',
+                'Pending',
+                'Due: Jan 20, 2025',
+                Colors.orange,
+              ),
             ],
           ),
         ),
@@ -314,7 +331,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Excellent problem-solving skills',
             'Strong mathematical foundation',
             'Consistent assignment submission',
-            'Active class participation'
+            'Active class participation',
           ],
           Colors.green,
           Icons.star,
@@ -326,7 +343,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Time management in exams',
             'Physics conceptual understanding',
             'Lab report writing skills',
-            'Group collaboration'
+            'Group collaboration',
           ],
           Colors.orange,
           Icons.trending_up,
@@ -338,7 +355,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Practice more physics problems',
             'Join study groups for chemistry',
             'Use time management techniques',
-            'Seek help during office hours'
+            'Seek help during office hours',
           ],
           Colors.blue,
           Icons.lightbulb,
@@ -362,7 +379,7 @@ class StudentReportPopupMobile extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -377,7 +394,7 @@ class StudentReportPopupMobile extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Icon(icon, color: color, size: 20),
@@ -388,10 +405,7 @@ class StudentReportPopupMobile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             title,
-            style: GoogleFonts.poppins(
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
+            style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
           ),
           const SizedBox(height: 2),
           Text(
@@ -405,10 +419,7 @@ class StudentReportPopupMobile extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: GoogleFonts.poppins(
-              fontSize: 10,
-              color: Colors.grey[500],
-            ),
+            style: GoogleFonts.poppins(fontSize: 10, color: Colors.grey[500]),
           ),
         ],
       ),
@@ -450,27 +461,26 @@ class StudentReportPopupMobile extends StatelessWidget {
     );
   }
 
-  Widget _buildAssignmentTile(String title, String score, String date, Color statusColor) {
+  Widget _buildAssignmentTile(
+    String title,
+    String score,
+    String date,
+    Color statusColor,
+  ) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       title: Text(
         title,
-        style: GoogleFonts.poppins(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
+        style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500),
       ),
       subtitle: Text(
         date,
-        style: GoogleFonts.poppins(
-          fontSize: 12,
-          color: Colors.grey[600],
-        ),
+        style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
       ),
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-          color: statusColor.withOpacity(0.1),
+          color: statusColor.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
@@ -485,7 +495,12 @@ class StudentReportPopupMobile extends StatelessWidget {
     );
   }
 
-  Widget _buildInsightCard(String title, List<String> items, Color color, IconData icon) {
+  Widget _buildInsightCard(
+    String title,
+    List<String> items,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -494,7 +509,7 @@ class StudentReportPopupMobile extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -519,32 +534,34 @@ class StudentReportPopupMobile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          ...items.map((item) => Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 4,
-                  height: 4,
-                  margin: const EdgeInsets.only(top: 6, right: 8),
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    item,
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: Colors.grey[700],
+          ...items.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 4,
+                    height: 4,
+                    margin: const EdgeInsets.only(top: 6, right: 8),
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
                     ),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          )).toList(),
+          ),
         ],
       ),
     );

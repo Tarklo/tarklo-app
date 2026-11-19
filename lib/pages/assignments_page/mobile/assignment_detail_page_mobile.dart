@@ -33,7 +33,7 @@ class _AssignmentDetailPageMobileState
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      onPopInvokedWithResult: (result, __) {
+      onPopInvokedWithResult: (result, _) {
         if (result) {
           context.read<AssignmentBloc>().add(
             InitializeAssignmentPaging(extended: false, teacherId: _teacherId),

@@ -48,7 +48,10 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
               children: [
                 // Recent Assignments List
                 GestureDetector(
-                  onTap: () => _navigateToAssignmentReport(context, 'Physics Assignment #1'),
+                  onTap: () => _navigateToAssignmentReport(
+                    context,
+                    'Physics Assignment #1',
+                  ),
                   child: _buildAssignmentCard(
                     title: 'Physics Assignment #1',
                     score: '85/100',
@@ -59,7 +62,8 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 GestureDetector(
-                  onTap: () => _navigateToAssignmentReport(context, 'Math Quiz #3'),
+                  onTap: () =>
+                      _navigateToAssignmentReport(context, 'Math Quiz #3'),
                   child: _buildAssignmentCard(
                     title: 'Math Quiz #3',
                     score: '92/100',
@@ -70,7 +74,10 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 GestureDetector(
-                  onTap: () => _navigateToAssignmentReport(context, 'Chemistry Lab Report'),
+                  onTap: () => _navigateToAssignmentReport(
+                    context,
+                    'Chemistry Lab Report',
+                  ),
                   child: _buildAssignmentCard(
                     title: 'Chemistry Lab Report',
                     score: '78/100',
@@ -133,7 +140,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -158,7 +165,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
+                  color: statusColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -199,7 +206,10 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
     );
   }
 
-  void _navigateToAssignmentReport(BuildContext context, String assignmentTitle) {
+  void _navigateToAssignmentReport(
+    BuildContext context,
+    String assignmentTitle,
+  ) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) => AssignmentReportPopupMobile(

@@ -1,7 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -100,14 +99,19 @@ class TeacherDashboardDesktop extends StatelessWidget {
                       Spacer(),
                       BlocBuilder<AuthBloc, AuthState>(
                         builder: (context, state) {
-                          if (state is AuthSignedInAsTeacher && state.user.photoUrl != null) {
+                          if (state is AuthSignedInAsTeacher &&
+                              state.user.photoUrl != null) {
                             return GestureDetector(
                               onTap: () {
                                 context.go('/profile');
                               },
                               child: CircleAvatar(
                                 radius: 30,
-                                child: ClipOval(child: Image.network(state.user.photoUrl ?? '')),
+                                child: ClipOval(
+                                  child: Image.network(
+                                    state.user.photoUrl ?? '',
+                                  ),
+                                ),
                               ),
                             );
                           }
@@ -121,7 +125,10 @@ class TeacherDashboardDesktop extends StatelessWidget {
                           onPressed: () {
                             context.read<AuthBloc>().add(SignOut());
                           },
-                          child: Text('Logout', style: GoogleFonts.poppins(fontSize: 24)),
+                          child: Text(
+                            'Logout',
+                            style: GoogleFonts.poppins(fontSize: 24),
+                          ),
                         ),
                       ),
                     ],
@@ -135,13 +142,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             GestureDetector(
-                              onTap: () => context.go('/teacher-dashboard/agent'),
+                              onTap: () =>
+                                  context.go('/teacher-dashboard/agent'),
                               child: Container(
                                 width: 700,
                                 height: 350,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(15),
-                                  border: Border.all(color: Colors.black, width: 3),
+                                  border: Border.all(
+                                    color: Colors.black,
+                                    width: 3,
+                                  ),
                                 ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -151,7 +162,10 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                       tag: 'agent',
                                       child: Text(
                                         'Lumen Agent',
-                                        style: GoogleFonts.poppins(fontSize: 46, color: Colors.black),
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 46,
+                                          color: Colors.black,
+                                        ),
                                       ),
                                     ),
                                     Container(
@@ -159,12 +173,18 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                       child: TextField(
                                         enabled: false,
                                         maxLines: 3,
-                                        style: GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 16,
+                                          color: Colors.black,
+                                        ),
                                         decoration: InputDecoration(
                                           border: OutlineInputBorder(),
                                           hintText:
                                               'You can use Lumen Agent to generate assignments, grade them and more.',
-                                          hintStyle: GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+                                          hintStyle: GoogleFonts.poppins(
+                                            fontSize: 16,
+                                            color: Colors.black,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -177,7 +197,10 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                 context.go('/teacher-dashboard/question-banks');
                               },
                               child: WideTile(
-                                title: AutoSizeText("Question Banks", style: GoogleFonts.poppins(fontSize: 46)),
+                                title: AutoSizeText(
+                                  "Question Banks",
+                                  style: GoogleFonts.poppins(fontSize: 46),
+                                ),
                                 subTitle: AutoSizeText(
                                   "Manage your questions banks",
                                   style: GoogleFonts.poppins(fontSize: 16),
@@ -211,7 +234,8 @@ class TeacherDashboardDesktop extends StatelessWidget {
                             //   ),
                             // ),
                             GestureDetector(
-                              onTap: () => context.go('/teacher-dashboard/rag-agent'),
+                              onTap: () =>
+                                  context.go('/teacher-dashboard/rag-agent'),
                               child: WideTile(
                                 title: AutoSizeText(
                                   "Knowledge Based Generation",
@@ -229,10 +253,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               ),
                             ),
                             GestureDetector(
-                              onTap: () => context.go('/teacher-dashboard/classrooms'),
+                              onTap: () =>
+                                  context.go('/teacher-dashboard/classrooms'),
                               child: WideTile(
-                                title: AutoSizeText("Classrooms", style: GoogleFonts.poppins(fontSize: 46)),
-                                subTitle: AutoSizeText("Manage classrooms", style: GoogleFonts.poppins(fontSize: 16)),
+                                title: AutoSizeText(
+                                  "Classrooms",
+                                  style: GoogleFonts.poppins(fontSize: 46),
+                                ),
+                                subTitle: AutoSizeText(
+                                  "Manage classrooms",
+                                  style: GoogleFonts.poppins(fontSize: 16),
+                                ),
                                 description: AutoSizeText(
                                   "Manager your classrooms, add students, teachers, and assign subjects to them.",
                                   style: GoogleFonts.poppins(fontSize: 16),
@@ -247,9 +278,13 @@ class TeacherDashboardDesktop extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             GestureDetector(
-                              onTap: () => context.go('/teacher-dashboard/assignments'),
+                              onTap: () =>
+                                  context.go('/teacher-dashboard/assignments'),
                               child: WideTile(
-                                title: AutoSizeText("Assignments", style: GoogleFonts.poppins(fontSize: 46)),
+                                title: AutoSizeText(
+                                  "Assignments",
+                                  style: GoogleFonts.poppins(fontSize: 46),
+                                ),
                                 subTitle: AutoSizeText(
                                   "Create and export assignments",
                                   style: GoogleFonts.poppins(fontSize: 16),
@@ -265,7 +300,10 @@ class TeacherDashboardDesktop extends StatelessWidget {
                             GestureDetector(
                               onTap: () => context.go('/lecture-planning'),
                               child: WideTile(
-                                title: AutoSizeText("Lecture Planning", style: GoogleFonts.poppins(fontSize: 46)),
+                                title: AutoSizeText(
+                                  "Lecture Planning",
+                                  style: GoogleFonts.poppins(fontSize: 46),
+                                ),
                                 subTitle: AutoSizeText(
                                   "Create lecture plans",
                                   style: GoogleFonts.poppins(fontSize: 16),

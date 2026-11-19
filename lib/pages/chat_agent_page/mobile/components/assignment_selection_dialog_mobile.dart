@@ -78,17 +78,15 @@ class _AssignmentSelectionDialogMobileState
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        subtitle: assignment.body != null
-                            ? Text(
-                                assignment.body,
-                                style: GoogleFonts.poppins(
-                                  fontSize: 14,
-                                  color: Colors.grey[600],
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              )
-                            : null,
+                        subtitle: Text(
+                          assignment.body,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () {
                           if (widget.onAssignmentSelected != null) {

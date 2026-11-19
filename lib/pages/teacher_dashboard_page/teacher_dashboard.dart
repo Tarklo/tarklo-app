@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:responsive_framework/responsive_framework.dart';
-import '../../blocs/auth/auth_bloc.dart';
 import 'desktop/teacher_dashboard_desktop.dart';
 import 'mobile/teacher_dashboard_mobile.dart';
 
