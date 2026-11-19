@@ -1,17 +1,16 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lumen_slate/serializers/agent_serializers/agent_response.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:file_picker/file_picker.dart';
 
 import '../../../blocs/chat_agent/chat_agent_bloc.dart';
+import '../../../models/chat_message.dart';
 import 'components/message_tile.dart';
 
 class ChatAgentPageDesktop extends StatefulWidget {
-  /// TODO - Replace with actual teacher ID
   final String teacherId = '0692d515-1621-44ea-85e7-a41335858ee2';
 
   const ChatAgentPageDesktop({super.key});
@@ -62,13 +61,17 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
       final file = result.files.first;
       final ext = file.extension?.toLowerCase();
       if (!allowedExtensions.contains(ext)) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Unsupported file type selected.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Unsupported file type selected.')),
+        );
         return;
       }
       setState(() {
         _selectedFile = file;
       });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Selected: ${file.name}')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Selected: ${file.name}')),
+      );
     }
   }
 
@@ -85,15 +88,8 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
               children: [
                 Align(
                   alignment: Alignment.topLeft,
-                  child: Hero(
-                    tag: 'agent',
-                    child: AutoSizeText(
-                      "Agent",
-                      maxLines: 2,
-                      minFontSize: 80,
-                      style: GoogleFonts.poppins(fontSize: 80, color: Colors.black),
-                    ),
-                  ),
+                  child: Hero(tag: 'agent',
+                  child: AutoSizeText("Agent", maxLines: 2, minFontSize: 80, style: GoogleFonts.poppins(fontSize: 80, color: Colors.black))),
                 ),
                 const SizedBox(height: 50),
 
@@ -108,7 +104,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                         child: BlocBuilder<ChatAgentBloc, ChatAgentState>(
                           builder: (context, state) {
                             if (state is ChatAgentSuccess) {
-                              return PagedListView<int, AgentResponse>(
+                              return PagedListView<int, ChatMessage>(
                                 state: state.state,
                                 reverse: true,
                                 fetchNextPage: () {
@@ -118,12 +114,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                 },
                                 builderDelegate: PagedChildBuilderDelegate(
                                   itemBuilder: (context, item, index) => MessageTile(message: item),
-                                  noItemsFoundIndicatorBuilder: (context) => Center(
-                                    child: Text(
-                                      'Start Your Chat',
-                                      style: GoogleFonts.poppins(fontSize: 38, color: Colors.grey[500]),
-                                    ),
-                                  ),
+                                  noItemsFoundIndicatorBuilder: (context) => Center(child: Text('No messages')),
                                   firstPageErrorIndicatorBuilder: (context) =>
                                       Center(child: Text('Error loading messages')),
                                 ),
@@ -166,49 +157,24 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                       Padding(
                         padding: const EdgeInsets.only(top: 16.0),
                         child: Row(
-                          spacing: 15,
                           children: [
                             Expanded(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(30),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.grey.withValues(alpha: 0.4),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
+                              child: TextField(
+                                controller: _textController,
+                                decoration: const InputDecoration(
+                                  hintText: 'Type your message...',
+                                  border: OutlineInputBorder(),
                                 ),
-                                child: TextField(
-                                  controller: _textController,
-                                  style: GoogleFonts.poppins(fontSize: 16, color: Colors.black87),
-                                  decoration: const InputDecoration(
-                                    contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 20),
-                                    fillColor: Colors.white,
-                                    filled: true,
-                                    hintText: 'Type your message...',
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.all(Radius.circular(30)),
-                                      borderSide: BorderSide.none,
-                                    ),
-                                  ),
-                                  onSubmitted: (_) => _sendMessage(context),
-                                ),
+                                onSubmitted: (_) => _sendMessage(context),
                               ),
                             ),
                             IconButton(
-                              padding: const EdgeInsets.all(20.0),
-                              style: IconButton.styleFrom(backgroundColor: Colors.blue[100], shape: CircleBorder()),
-                              icon: const Icon(Icons.attach_file, color: Colors.blue),
+                              icon: const Icon(Icons.attach_file),
                               tooltip: 'Attach file',
                               onPressed: _pickSupportedFile,
                             ),
                             IconButton(
-                              padding: const EdgeInsets.all(20.0),
-                              style: IconButton.styleFrom(backgroundColor: Colors.green[100], shape: CircleBorder()),
-                              icon: const Icon(Icons.send, color: Colors.green),
+                              icon: const Icon(Icons.send),
                               onPressed: () => _sendMessage(context),
                             ),
                           ],

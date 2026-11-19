@@ -1,12 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/serializers/rag_agent_serializers/reg_agent_response.dart';
+import '../../models/chat_message.dart';
 import '../../repositories/ai/rag_agent_repository.dart';
-import '../../serializers/rag_agent_serializers/rag_agent_payload.dart';
 
 part 'rag_agent_event.dart';
-
 part 'rag_agent_state.dart';
 
 class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
@@ -14,29 +12,23 @@ class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
 
   RagAgentBloc({required this.repository}) : super(RagAgentInitial()) {
     on<CallRagAgent>((event, emit) async {
-      PagingState<int, RagAgentResponse> pagingState;
+      PagingState<int, ChatMessage> pagingState;
       if (state is RagAgentSuccess) {
         pagingState = (state as RagAgentSuccess).state;
       } else {
-        pagingState = PagingState<int, RagAgentResponse>();
+        pagingState = PagingState<int, ChatMessage>();
       }
 
-      final userMessage = RagAgentResponse(
+      final userMessage = ChatMessage(
+        id: UniqueKey().toString(),
         message: event.messageString,
         data: null,
         agentName: 'user',
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
-        teacherId: event.teacherId,
-        sessionId: '',
-        responseTime: 0,
-        role: 'user',
-        feedback: 'neutral',
       );
 
-      final List<List<RagAgentResponse>> updatedPages = List.from(
-        pagingState.pages ?? [],
-      );
+      final List<List<ChatMessage>> updatedPages = List.from(pagingState.pages ?? []);
       if (updatedPages.isNotEmpty) {
         updatedPages[updatedPages.length - 1] = [
           userMessage,
@@ -46,37 +38,17 @@ class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
         updatedPages.add([userMessage]);
       }
 
-      emit(
-        RagAgentSuccess(
-          pagingState.copyWith(
-            pages: updatedPages,
-            isLoading: true,
-            error: null,
-          ),
-        ),
-      );
+      emit(RagAgentSuccess(pagingState.copyWith(pages: updatedPages, isLoading: true, error: null)));
 
       try {
         final response = await repository.callRagAgent(
-          payload: RAGAgentPayload(
-            message: event.messageString,
-
-            /// TODO: Hardcoded data
-            teacherId: 'my_test_corpus',
-            role: 'user',
-            file: event.file ?? '',
-            createdAt: DateTime.now(),
-            updatedAt: DateTime.now(),
-          ),
+          teacherId: event.teacherId,
+          message: event.messageString,
         );
         if (response != null && response.statusCode == 200) {
-          final RagAgentResponse agentMessage = RagAgentResponse.fromJson(
-            response.data,
-          );
+          final ChatMessage agentMessage = ChatMessage.fromJson(response.data);
 
-          final List<List<RagAgentResponse>> replyPages = List.from(
-            updatedPages,
-          );
+          final List<List<ChatMessage>> replyPages = List.from(updatedPages);
           if (replyPages.isNotEmpty) {
             replyPages[replyPages.length - 1] = [
               agentMessage,
@@ -86,11 +58,7 @@ class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
             replyPages.add([agentMessage]);
           }
 
-          emit(
-            RagAgentSuccess(
-              pagingState.copyWith(pages: replyPages, isLoading: false),
-            ),
-          );
+          emit(RagAgentSuccess(pagingState.copyWith(pages: replyPages, isLoading: false)));
         } else {
           emit(RagAgentFailure('Failed to get agent response'));
         }
@@ -100,11 +68,11 @@ class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
     });
 
     on<FetchRagAgentChatHistory>((event, emit) async {
-      PagingState<int, RagAgentResponse> pagingState;
+      PagingState<int, ChatMessage> pagingState;
       if (state is RagAgentSuccess) {
         pagingState = (state as RagAgentSuccess).state;
       } else {
-        pagingState = PagingState<int, RagAgentResponse>();
+        pagingState = PagingState<int, ChatMessage>();
       }
 
       if (pagingState.isLoading || !pagingState.hasNextPage) return;
@@ -112,9 +80,7 @@ class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
       emit(RagAgentSuccess(pagingState.copyWith(isLoading: true, error: null)));
 
       try {
-        final int nextOffset =
-            (pagingState.keys?.last ?? 0) +
-            (pagingState.pages?.lastOrNull?.length ?? 0);
+        final int nextOffset = (pagingState.keys?.last ?? 0) + (pagingState.pages?.lastOrNull?.length ?? 0);
         final response = await repository.fetchRagChatHistory(
           teacherId: event.teacherId,
           limit: event.pageSize,
@@ -122,10 +88,7 @@ class RagAgentBloc extends Bloc<RagAgentEvent, RagAgentState> {
         );
         if (response != null && response.statusCode == 200) {
           final List data = response.data;
-          final messages = data
-              .map((e) => RagAgentResponse.fromJson(e))
-              .toList()
-              .cast<RagAgentResponse>();
+          final messages = data.map((e) => ChatMessage.fromJson(e)).toList().cast<ChatMessage>();
           final isLastPage = messages.length < event.pageSize;
 
           final newPagingState = pagingState.copyWith(
