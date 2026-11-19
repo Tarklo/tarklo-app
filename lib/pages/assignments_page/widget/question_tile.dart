@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class QuestionTileMobile extends StatelessWidget {
+class QuestionTile extends StatelessWidget {
   final String question;
   final List<String>? options;
   final int? points;
 
-  const QuestionTileMobile({
+  const QuestionTile({
     super.key,
     required this.question,
     this.options,
