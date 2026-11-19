@@ -6,7 +6,7 @@ import '../../constants/app_constants.dart';
 class QuestionSegmentationRepository {
   final Dio _client = Dio(
     BaseOptions(
-      baseUrl: AppConstants.backendDomain,
+      baseUrl: AppConstants.microserviceDomain,
     ),
   );
 
@@ -21,7 +21,7 @@ class QuestionSegmentationRepository {
   Future<Response> segmentQuestion(String question) async {
     try {
       return await _client.post(
-        '/ai/segment-question',
+        '/segment-question',
         data: {
           'question': question,
         },
