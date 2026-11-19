@@ -14,10 +14,10 @@ import '../pages/questions_page/questions.dart';
 import '../pages/rag_agent_page/rag_agent_page.dart';
 import '../pages/sign_in_page/sign_in_page.dart';
 import '../pages/pdf_generator_page/pdf_generator_page.dart';
-import '../pages/student_dashboard_page/desktop/student_dashboard_desktop.dart';
 import '../pages/students_page/students.dart';
 import '../pages/student_detail_page/student_detail.dart';
 import '../pages/teacher_dashboard_page/teacher_dashboard.dart';
+import '../pages/sign_in_page/mobile/email_sign_in_page.dart';
 
 final GoRouter router = GoRouter(
   routes: [
@@ -30,6 +30,10 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => const MaterialPage(child: SignInPage()),
     ),
     GoRoute(
+      path: '/sign-in/email',
+      pageBuilder: (context, state) => const MaterialPage(child: EmailSignInFormMobile()),
+    ),
+    GoRoute(
       path: '/profile',
       pageBuilder: (context, state) => MaterialPage(child: ProfilePage()),
     ),
@@ -39,7 +43,7 @@ final GoRouter router = GoRouter(
     ),
     GoRoute(
       path: '/student-dashboard',
-      pageBuilder: (context, state) => MaterialPage(child: StudentDashboardDesktop()),
+      pageBuilder: (context, state) => MaterialPage(child: Placeholder()),
     ),
     GoRoute(
       path: '/teacher-dashboard',
