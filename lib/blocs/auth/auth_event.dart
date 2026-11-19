@@ -3,11 +3,7 @@ part of 'auth_bloc.dart';
 @immutable
 sealed class AuthEvent {}
 
-class AttemptGoogleSignIn extends AuthEvent {
-  final GoogleSignInAccount? account;
-
-  AttemptGoogleSignIn({this.account});
-}
+class GoogleSignIn extends AuthEvent {}
 
 class OTPSignIn extends AuthEvent {
   final String countryCode;
@@ -40,25 +36,4 @@ class OTPVerify extends AuthEvent {
   final String otp;
 
   OTPVerify({required this.otp});
-}
-
-class AttemptEmailSignIn extends AuthEvent {
-  final String email;
-  final String password;
-
-  AttemptEmailSignIn({required this.email, required this.password});
-}
-
-class AttemptEmailSignUp extends AuthEvent {
-  final String email;
-  final String password;
-  final String displayName;
-
-  AttemptEmailSignUp({required this.email, required this.password, required this.displayName});
-}
-
-class SendPasswordResetEmail extends AuthEvent {
-  final String email;
-
-  SendPasswordResetEmail({required this.email});
 }

@@ -69,10 +69,7 @@ class SignInDesktop extends StatelessWidget {
                           builder: (context, state) {
                             return Container(
                               width: 750,
-                              constraints: const BoxConstraints(
-                                minHeight: 550,
-                                maxHeight: 800,
-                              ),
+                              height: 550,
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(20),

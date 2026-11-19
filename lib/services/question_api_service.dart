@@ -9,7 +9,7 @@ import '../models/questions/nat.dart';
 import '../models/questions/subjective.dart';
 
 class QuestionApiService {
-  static final String baseUrl =
+  static const String baseUrl =
       AppConstants.backendDomain; // Update with your server URL
 
   // Helper function to compare lists
