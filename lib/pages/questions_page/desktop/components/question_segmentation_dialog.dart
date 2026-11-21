@@ -1,4 +1,4 @@
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 
 import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';

@@ -43,7 +43,7 @@ android {
         versionName = flutter.versionName
         
         // App metadata
-        resValue("string", "app_name", "LumenSlate")
+        resValue("string", "app_name", "Tarklo")
     }
 
     signingConfigs {
@@ -63,7 +63,7 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             
             // Debug app name
-            resValue("string", "app_name", "LumenSlate Debug")
+            resValue("string", "app_name", "Tarklo Debug")
             
             // Disable Firebase monitoring in debug builds
             manifestPlaceholders["crashlyticsCollectionEnabled"] = false
@@ -82,7 +82,7 @@ android {
             }
             
             // Production app name
-            resValue("string", "app_name", "LumenSlate")
+            resValue("string", "app_name", "Tarklo")
             
             // Enable Firebase monitoring in release builds
             manifestPlaceholders["crashlyticsCollectionEnabled"] = true

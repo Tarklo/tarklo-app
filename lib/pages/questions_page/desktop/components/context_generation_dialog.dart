@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 
 import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';

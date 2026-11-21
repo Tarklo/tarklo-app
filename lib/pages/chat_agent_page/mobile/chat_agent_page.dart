@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lumen_slate/common/components/base_message/base_message.dart';
+import 'package:tarklo/common/components/base_message/base_message.dart';
 
 import '../../../blocs/chat_agent/chat_agent_bloc.dart';
 import '../../../models/assignments.dart';

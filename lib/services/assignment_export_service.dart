@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:lumen_slate/models/extended/assignment_extended.dart';
-import 'package:lumen_slate/services/firebase_monitoring_service.dart';
-import 'package:lumen_slate/services/notification_service.dart';
-import 'package:lumen_slate/services/permission_service.dart';
+import 'package:tarklo/models/extended/assignment_extended.dart';
+import 'package:tarklo/services/firebase_monitoring_service.dart';
+import 'package:tarklo/services/notification_service.dart';
+import 'package:tarklo/services/permission_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -50,7 +50,7 @@ class AssignmentExportService {
               child: pw.Transform.rotate(
                 angle: -0.7, // ~-40 degrees, diagonal
                 child: pw.Text(
-                  'LUMEN SLATE',
+                  'TARKLO',
                   textAlign: pw.TextAlign.center,
                   maxLines: 1,
                   softWrap: false,

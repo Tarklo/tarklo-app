@@ -2,7 +2,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 class AppConstants {
-  static const String appName = 'Lumen Slate';
+  static const String appName = 'Tarklo';
   static const double desktopScaleWidth = 1960;
   static const double mobileScaleWidth = 450;
 

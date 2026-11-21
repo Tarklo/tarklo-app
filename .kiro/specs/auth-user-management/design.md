@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Authentication & User Management system builds upon the existing Firebase Auth foundation to provide comprehensive user authentication, role-based access control, and profile management for LumenSlate. The system supports Google OAuth and phone authentication with persistent sessions, automatic role assignment, and secure token management.
+The Authentication & User Management system builds upon the existing Firebase Auth foundation to provide comprehensive user authentication, role-based access control, and profile management for Tarklo. The system supports Google OAuth and phone authentication with persistent sessions, automatic role assignment, and secure token management.
 
 ## Architecture
 

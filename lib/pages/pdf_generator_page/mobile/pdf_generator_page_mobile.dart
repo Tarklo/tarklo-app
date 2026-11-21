@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 import '../../../services/pdf_generator_service.dart';
 
 class PdfGeneratorPageMobile extends StatefulWidget {

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The Authentication & User Management feature provides secure user authentication and role-based access control for the LumenSlate platform. This system enables users to sign in using Google or phone authentication, maintains persistent sessions, and manages user profiles with appropriate role-based permissions for teachers and students.
+The Authentication & User Management feature provides secure user authentication and role-based access control for the Tarklo platform. This system enables users to sign in using Google or phone authentication, maintains persistent sessions, and manages user profiles with appropriate role-based permissions for teachers and students.
 
 ## Requirements
 

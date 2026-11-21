@@ -261,7 +261,7 @@ class PdfGeneratorService {
       crossAxisAlignment: pw.CrossAxisAlignment.center,
       children: [
         pw.Text(
-          "LUMEN SLATE",
+          "TARKLO",
           style: pw.TextStyle(
             fontSize: 24,
             fontWeight: pw.FontWeight.bold,

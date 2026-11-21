@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 import '../../../../blocs/student/student_bloc.dart';
 import '../../../../models/students.dart';
 

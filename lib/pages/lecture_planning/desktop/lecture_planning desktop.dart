@@ -1,6 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 
 import '../../../blocs/lecture_planning/lecture_planning_bloc.dart';
 

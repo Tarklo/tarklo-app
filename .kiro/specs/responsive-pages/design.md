@@ -2,7 +2,7 @@
 
 ## Overview
 
-This design document outlines the comprehensive responsive design system for all pages in the LumenSlate Flutter web application. The current implementation has partial responsive support with desktop/mobile folders for most pages, but lacks consistent tablet support and standardized responsive patterns. This design will establish a unified responsive architecture that ensures optimal user experience across all device types.
+This design document outlines the comprehensive responsive design system for all pages in the Tarklo Flutter web application. The current implementation has partial responsive support with desktop/mobile folders for most pages, but lacks consistent tablet support and standardized responsive patterns. This design will establish a unified responsive architecture that ensures optimal user experience across all device types.
 
 The design leverages the existing `responsive_framework` package with defined breakpoints (Mobile: 0-450px, Tablet: 451-800px, Desktop: 801-1920px) and builds upon the current desktop/mobile folder structure to include comprehensive tablet support.
 

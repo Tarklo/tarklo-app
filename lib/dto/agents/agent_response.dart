@@ -1,5 +1,5 @@
-import 'package:lumen_slate/dto/agents/assessor_agent_response.dart';
-import 'package:lumen_slate/dto/agents/report_card_response.dart';
+import 'package:tarklo/dto/agents/assessor_agent_response.dart';
+import 'package:tarklo/dto/agents/report_card_response.dart';
 
 import 'assignment_generator_response.dart';
 import 'assignment_generator_tailored_response.dart';

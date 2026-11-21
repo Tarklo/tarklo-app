@@ -1,10 +1,10 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:lumen_slate/lib.dart';
-import 'package:lumen_slate/models/extended/assignment_extended.dart';
-import 'package:lumen_slate/pages/questions_page/desktop/components/question_tiles/mcq_tile.dart';
-import 'package:lumen_slate/pages/questions_page/desktop/components/question_tiles/msq_tile.dart';
-import 'package:lumen_slate/pages/questions_page/desktop/components/question_tiles/nat_tile.dart';
+import 'package:tarklo/lib.dart';
+import 'package:tarklo/models/extended/assignment_extended.dart';
+import 'package:tarklo/pages/questions_page/desktop/components/question_tiles/mcq_tile.dart';
+import 'package:tarklo/pages/questions_page/desktop/components/question_tiles/msq_tile.dart';
+import 'package:tarklo/pages/questions_page/desktop/components/question_tiles/nat_tile.dart';
 import '../../../blocs/assignment/assignment_bloc.dart';
 import '../../../services/assignment_export_service.dart';
 import '../../questions_page/desktop/components/question_tiles/subjective_tile.dart';

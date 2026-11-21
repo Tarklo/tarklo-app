@@ -43,7 +43,7 @@ class SignInDesktop extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(
-                          'assets/lumenslate_no_background_616x616.png',
+                          'assets/tarklo_no_background_616x616.png',
                           width: 250,
                           height: 250,
                         ),

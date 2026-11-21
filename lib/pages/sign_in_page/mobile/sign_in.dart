@@ -54,7 +54,7 @@ class SignInPageMobile extends StatelessWidget {
                       child: Column(
                         children: [
                           // If you have a logo asset, uncomment below:
-                          Image.asset('assets/lumenslate_no_background_616x616.png', width: 100, height: 100),
+                          Image.asset('assets/tarklo_no_background_616x616.png', width: 100, height: 100),
                           // Icon(Icons.flash_on, color: Colors.teal, size: 72),
                           const SizedBox(height: 12),
                           Text(

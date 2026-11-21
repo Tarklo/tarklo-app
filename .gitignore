@@ -50,7 +50,7 @@ app.*.map.json
 # FVM Version Cache
 .fvm/
 
-# LumenSlate Signing Keys & Sensitive Files
+# Tarklo Signing Keys & Sensitive Files
 android/key.properties
 keys/
 *.keystore

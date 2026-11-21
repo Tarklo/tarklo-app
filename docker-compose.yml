@@ -13,8 +13,8 @@ services:
       retries: 3
 
     networks:
-      - lumenslate-network
+      - tarklo-network
 
 networks:
-  lumenslate-network:
+  tarklo-network:
     external: true

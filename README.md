@@ -1,4 +1,4 @@
-# LumenSlate
+# Tarklo
 
 > *AI-powered Teaching Assistant for Educators*  
 > Lighten Teachers’ Loads with Smart, Agent-Driven Workflows — Because Teaching Is More Than
@@ -24,7 +24,7 @@
 
 ## 🧾 About the Project
 
-**LumenSlate** is an AI-first assistant for classrooms and coaching centres.  
+**Tarklo** is an AI-first assistant for classrooms and coaching centres.  
 It evaluates MCQ, MSQ, NAT, and Subjective answers, and generates constructive feedback—completely
 automated.
 

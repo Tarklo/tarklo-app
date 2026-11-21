@@ -1,4 +1,4 @@
-import 'package:lumen_slate/dto/rag/generated_questions_response.dart';
+import 'package:tarklo/dto/rag/generated_questions_response.dart';
 
 class RagAgentResponse {
   final String message;

@@ -5,14 +5,14 @@ class AboutMobilePage extends StatelessWidget {
 
   final List<Map<String, String>> faqs = const [
     {
-      'question': 'What is LumenSlate?',
+      'question': 'What is Tarklo?',
       'answer':
-          'LumenSlate is an AI-powered platform for teachers, students, and institutions to manage classrooms, assignments, and educational content.',
+          'Tarklo is an AI-powered platform for teachers, students, and institutions to manage classrooms, assignments, and educational content.',
     },
     {
-      'question': 'Who can use LumenSlate?',
+      'question': 'Who can use Tarklo?',
       'answer':
-          'Teachers, students, schools, and educational organizations can use LumenSlate to streamline their teaching and learning processes.',
+          'Teachers, students, schools, and educational organizations can use Tarklo to streamline their teaching and learning processes.',
     },
     {
       'question': 'How do I get support?',
@@ -20,7 +20,7 @@ class AboutMobilePage extends StatelessWidget {
           'You can reach out to our support team via the contact email below.',
     },
     {
-      'question': 'Can I collaborate with LumenSlate?',
+      'question': 'Can I collaborate with Tarklo?',
       'answer':
           'Yes! For partnerships and collaborations, contact us at the email below.',
     },

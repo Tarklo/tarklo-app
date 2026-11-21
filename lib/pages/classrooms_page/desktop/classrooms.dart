@@ -2,8 +2,8 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/lib.dart';
-import 'package:lumen_slate/pages/classrooms_page/desktop/widget/classroom_tile.dart';
+import 'package:tarklo/lib.dart';
+import 'package:tarklo/pages/classrooms_page/desktop/widget/classroom_tile.dart';
 
 import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/classroom.dart';

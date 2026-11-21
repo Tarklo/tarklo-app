@@ -4,24 +4,24 @@ export 'package:flutter/material.dart';
 export 'common/widgets/global_repo_bloc_provider.dart';
 export 'package:responsive_framework/responsive_framework.dart';
 export 'package:flutter_web_plugins/url_strategy.dart';
-export 'package:lumen_slate/router/router.dart';
+export 'package:tarklo/router/router.dart';
 export 'constants/app_constants.dart';
 export 'firebase_options.dart';
 
 // Services
 
-export 'package:lumen_slate/services/google_auth_services.dart';
-export 'package:lumen_slate/services/phone_auth_services.dart';
+export 'package:tarklo/services/google_auth_services.dart';
+export 'package:tarklo/services/phone_auth_services.dart';
 
 // Repositories
-export 'package:lumen_slate/repositories/ai/context_generator.dart';
-export 'package:lumen_slate/repositories/ai/variation_generator.dart';
-export 'package:lumen_slate/repositories/ai/question_segmentation_repository.dart';
-export 'package:lumen_slate/repositories/mcq_repository.dart';
-export 'package:lumen_slate/repositories/msq_repository.dart';
-export 'package:lumen_slate/repositories/nat_repository.dart';
-export 'package:lumen_slate/repositories/subjective_repository.dart';
-export 'package:lumen_slate/repositories/teacher_repository.dart';
+export 'package:tarklo/repositories/ai/context_generator.dart';
+export 'package:tarklo/repositories/ai/variation_generator.dart';
+export 'package:tarklo/repositories/ai/question_segmentation_repository.dart';
+export 'package:tarklo/repositories/mcq_repository.dart';
+export 'package:tarklo/repositories/msq_repository.dart';
+export 'package:tarklo/repositories/nat_repository.dart';
+export 'package:tarklo/repositories/subjective_repository.dart';
+export 'package:tarklo/repositories/teacher_repository.dart';
 
 // Blocs
 export 'blocs/auth/auth_bloc.dart';

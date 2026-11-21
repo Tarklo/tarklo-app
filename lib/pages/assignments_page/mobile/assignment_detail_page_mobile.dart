@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:lumen_slate/lib.dart';
-import 'package:lumen_slate/models/extended/assignment_extended.dart';
+import 'package:tarklo/lib.dart';
+import 'package:tarklo/models/extended/assignment_extended.dart';
 
 import '../../../blocs/assignment/assignment_bloc.dart';
 import '../../../services/assignment_export_service.dart';

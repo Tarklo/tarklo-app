@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/dto/rag/rag_agent_response.dart';
+import 'package:tarklo/dto/rag/rag_agent_response.dart';
 import '../../repositories/ai/rag_agent_repository.dart';
 import '../../dto/rag/rag_agent_request.dart';
 

@@ -1,6 +1,6 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:lumen_slate/pages/rag_agent_page/desktop/components/rag_generated_questions_tile.dart';
+import 'package:tarklo/pages/rag_agent_page/desktop/components/rag_generated_questions_tile.dart';
 
 import '../../../../dto/rag/generated_questions_response.dart';
 import '../../../../dto/rag/rag_agent_response.dart';

@@ -1,7 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 import '../../../blocs/assignment/assignment_bloc.dart';
 import 'widgets/assignment_tile_desktop.dart';
 import '../../../models/assignments.dart';

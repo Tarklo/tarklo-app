@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 
 class ChatAgentAttachmentsDialog extends StatelessWidget {
   final VoidCallback onClose;

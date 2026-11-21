@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lumen_slate/pages/lecture_planning/desktop/lecture_planning%20desktop.dart';
-import 'package:lumen_slate/pages/sign_in_page/choose_role_page.dart';
+import 'package:tarklo/pages/lecture_planning/desktop/lecture_planning%20desktop.dart';
+import 'package:tarklo/pages/sign_in_page/choose_role_page.dart';
 
 import '../pages/about/about.dart';
 import '../pages/add_question_page/add_question_page.dart';

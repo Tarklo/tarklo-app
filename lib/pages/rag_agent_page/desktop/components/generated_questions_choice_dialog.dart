@@ -1,5 +1,5 @@
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lumen_slate/lib.dart';
+import 'package:tarklo/lib.dart';
 import '../../../../blocs/nat/nat_bloc.dart';
 import '../../../../blocs/subjective/subjective_bloc.dart';
 import '../../../../dto/rag/generated_questions_response.dart';

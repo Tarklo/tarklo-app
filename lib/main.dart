@@ -2,14 +2,14 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
-import 'package:lumen_slate/blocs/lecture_planning/lecture_planning_bloc.dart';
-import 'package:lumen_slate/blocs/student_classroom/student_classroom_bloc.dart';
-import 'package:lumen_slate/repositories/ai/context_generator.dart';
-import 'package:lumen_slate/repositories/ai/question_segmentation_repository.dart';
-import 'package:lumen_slate/repositories/ai/variation_generator.dart';
-import 'package:lumen_slate/repositories/student_classroom_repository.dart';
-import 'package:lumen_slate/router/router.dart';
-import 'package:lumen_slate/services/firebase_monitoring_service.dart';
+import 'package:tarklo/blocs/lecture_planning/lecture_planning_bloc.dart';
+import 'package:tarklo/blocs/student_classroom/student_classroom_bloc.dart';
+import 'package:tarklo/repositories/ai/context_generator.dart';
+import 'package:tarklo/repositories/ai/question_segmentation_repository.dart';
+import 'package:tarklo/repositories/ai/variation_generator.dart';
+import 'package:tarklo/repositories/student_classroom_repository.dart';
+import 'package:tarklo/router/router.dart';
+import 'package:tarklo/services/firebase_monitoring_service.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 import 'blocs/assignment/assignment_bloc.dart';
@@ -108,19 +108,19 @@ class _AppInitializerState extends State<AppInitializer> {
           body: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [CircularProgressIndicator(), SizedBox(height: 16), Text('Initializing LumenSlate...')],
+              children: [CircularProgressIndicator(), SizedBox(height: 16), Text('Initializing Tarklo...')],
             ),
           ),
         ),
       );
     }
 
-    return const LumenSlate();
+    return const Tarklo();
   }
 }
 
-class LumenSlate extends StatelessWidget {
-  const LumenSlate({super.key});
+class Tarklo extends StatelessWidget {
+  const Tarklo({super.key});
 
   @override
   Widget build(BuildContext context) {

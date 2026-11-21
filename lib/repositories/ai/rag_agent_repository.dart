@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
-import 'package:lumen_slate/constants/app_constants.dart';
-import 'package:lumen_slate/dto/rag/add_corpus_file_request.dart';
+import 'package:tarklo/constants/app_constants.dart';
+import 'package:tarklo/dto/rag/add_corpus_file_request.dart';
 
 import '../../dto/rag/add_corpus_document_response.dart';
 import '../../dto/rag/delete_corpus_document_response.dart';

@@ -1,4 +1,4 @@
-name: lumen_slate
+name: tarklo
 description: "AI that works for teachers"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -127,4 +127,4 @@ flutter:
   assets:
     - assets/google.svg
     - assets/phone_sms.svg
-    - assets/lumenslate_no_background_616x616.png
+    - assets/tarklo_no_background_616x616.png

@@ -1,4 +1,4 @@
-# LumenSlate ProGuard Rules
+# Tarklo ProGuard Rules
 
 # Keep Flutter wrapper
 -keep class io.flutter.app.** { *; }
@@ -14,8 +14,8 @@
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 
-# LumenSlate specific
--keep class com.lumenslate.** { *; }
+# Tarklo specific
+-keep class com.tarklo.** { *; }
 -keep class com.harentortoise.lumenslate.** { *; }
 
 # Gson (if used)

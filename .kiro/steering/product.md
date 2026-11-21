@@ -1,6 +1,6 @@
-# LumenSlate Product Overview
+# Tarklo Product Overview
 
-LumenSlate is an AI-powered teaching assistant designed to lighten teachers' workloads through intelligent automation. The platform focuses on automated assessment and feedback generation for educational content.
+Tarklo is an AI-powered teaching assistant designed to lighten teachers' workloads through intelligent automation. The platform focuses on automated assessment and feedback generation for educational content.
 
 ## Core Purpose
 - **Primary Goal**: Automate grading and feedback for various question types (MCQ, MSQ, NAT, Subjective)

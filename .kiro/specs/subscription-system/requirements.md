@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The subscription system feature will integrate RevenueCat for cross-platform subscription management in the LumenSlate Flutter app. This system will provide multiple subscription tiers with usage-based limits, handle purchase flows, validate entitlements, and enforce plan restrictions. The feature aims to monetize the AI-powered teaching assistant platform while providing clear value propositions for different user segments.
+The subscription system feature will integrate RevenueCat for cross-platform subscription management in the Tarklo Flutter app. This system will provide multiple subscription tiers with usage-based limits, handle purchase flows, validate entitlements, and enforce plan restrictions. The feature aims to monetize the AI-powered teaching assistant platform while providing clear value propositions for different user segments.
 
 ## Requirements
 

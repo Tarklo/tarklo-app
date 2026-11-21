@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:lumen_slate/pages/classrooms_page/mobile/widget/classroom_card.dart';
+import 'package:tarklo/pages/classrooms_page/mobile/widget/classroom_card.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
 import '../../../blocs/classroom/classroom_bloc.dart';

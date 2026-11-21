@@ -1,7 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:lumen_slate/dto/rag/add_corpus_file_request.dart';
+import 'package:tarklo/dto/rag/add_corpus_file_request.dart';
 import '../../repositories/ai/rag_agent_repository.dart';
 import '../../dto/rag/add_corpus_document_response.dart';
 import '../../dto/rag/delete_corpus_document_response.dart';

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
-import 'package:lumen_slate/constants/app_constants.dart';
+import 'package:tarklo/constants/app_constants.dart';
 
 import '../../dto/agents/agent_call_request.dart';
 import '../../dto/agents/agent_response.dart';
