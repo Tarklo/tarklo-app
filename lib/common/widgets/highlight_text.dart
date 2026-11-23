@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:logger/logger.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class HighlightAbleText extends StatelessWidget {
   final String text;
@@ -10,7 +11,7 @@ class HighlightAbleText extends StatelessWidget {
     super.key,
     required this.text,
     required this.highlights,
-    this.defaultTextStyle = const TextStyle(color: Colors.black),
+    this.defaultTextStyle = const TextStyle(color: Tk.ink),
   });
 
   @override

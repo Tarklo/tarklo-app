@@ -18,15 +18,15 @@ final class AssessmentGeneratorResponseMessage extends StatelessWidget implement
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Assessment Summary', style: GoogleFonts.jost(fontWeight: FontWeight.bold, fontSize: 18)),
+            Text('Assessment Summary', style: GoogleFonts.lexend(fontWeight: FontWeight.bold, fontSize: 18)),
             const SizedBox(height: 8),
             Text(
               'Total Points: ${response.totalPointsAwarded} / ${response.totalMaxPoints}',
-              style: GoogleFonts.jost(fontSize: 14),
+              style: GoogleFonts.lexend(fontSize: 14),
             ),
             Text(
               'Percentage Score: ${response.percentageScore.toStringAsFixed(2)}%',
-              style: GoogleFonts.jost(fontSize: 14),
+              style: GoogleFonts.lexend(fontSize: 14),
             ),
             const SizedBox(height: 12),
             if (response.mcqResults != null && response.mcqResults!.isNotEmpty)
@@ -77,12 +77,12 @@ final class AssessmentGeneratorResponseMessage extends StatelessWidget implement
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: GoogleFonts.jost(fontWeight: FontWeight.w600, fontSize: 16)),
+          Text(title, style: GoogleFonts.lexend(fontWeight: FontWeight.w600, fontSize: 16)),
           const SizedBox(height: 4),
           ...items.map(
             (e) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 2.0),
-              child: Text(e, style: GoogleFonts.jost(fontSize: 13)),
+              child: Text(e, style: GoogleFonts.lexend(fontSize: 13)),
             ),
           ),
         ],

@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../../../dto/agents/agent_response.dart';
 import '../../../../widgets/context_menu_item.dart';
 import '../response_message.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 final class TextResponseMessage extends StatelessWidget implements ResponseMessage {
   final AIRawResponse response;
@@ -51,25 +52,25 @@ final class TextResponseMessage extends StatelessWidget implements ResponseMessa
         padding: const EdgeInsets.symmetric(vertical: 8),
         boxDecoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(color: Colors.grey.shade300),
+          border: Border.all(color: Tk.rule),
           borderRadius: BorderRadius.circular(8),
         ),
       ),
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: Colors.green[100], borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: Tk.mintSoft, borderRadius: BorderRadius.circular(12)),
         child: Column(
           spacing: 4,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               "Lumen Agent",
-              style: GoogleFonts.jost(fontWeight: FontWeight.w700, color: Colors.grey[700]),
+              style: GoogleFonts.lexend(fontWeight: FontWeight.w700, color: Tk.inkMuted),
             ),
-            Text(response.message, style: GoogleFonts.jost(fontSize: 14, color: Colors.black87)),
+            Text(response.message, style: GoogleFonts.lexend(fontSize: 14, color: Tk.ink)),
 
-            Text(_formatTime(response.createdAt), style: TextStyle(fontSize: 10, color: Colors.grey[600])),
+            Text(_formatTime(response.createdAt), style: TextStyle(fontSize: 10, color: Tk.inkMuted)),
           ],
         ),
       ),

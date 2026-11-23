@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../dto/agents/assignment_generator_response.dart';
 import '../agent_response_message.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget implements AgentResponseMessage {
   final AssignmentGeneratorResponse response;
@@ -20,8 +21,8 @@ final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget im
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 12,
           children: [
-            Text(response.title, style: GoogleFonts.jost(fontWeight: FontWeight.bold, fontSize: 18)),
-            Text(response.body, style: GoogleFonts.jost(fontSize: 14)),
+            Text(response.title, style: GoogleFonts.lexend(fontWeight: FontWeight.bold, fontSize: 18)),
+            Text(response.body, style: GoogleFonts.lexend(fontSize: 14)),
             Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +37,7 @@ final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget im
             FilledButton.tonal(
               style: FilledButton.styleFrom(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Colors.blue[100],
+                backgroundColor: Tk.cobaltSoft,
               ),
               onPressed: () {
                 // context.go('/assignments/${response.assignmentId}');
@@ -46,8 +47,8 @@ final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget im
                 mainAxisSize: MainAxisSize.min,
                 spacing: 8,
                 children: [
-                  Text('Go to Assignments', style: GoogleFonts.jost(fontSize: 14)),
-                  Icon(Icons.arrow_forward, size: 16, color: Colors.blue[800]),
+                  Text('Go to Assignments', style: GoogleFonts.lexend(fontSize: 14)),
+                  Icon(Icons.arrow_forward, size: 16, color: Tk.cobaltStrong),
                 ],
               ),
             ),
@@ -60,7 +61,7 @@ final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget im
   Widget _buildCount(String label, int count) {
     return Chip(
       elevation: 0,
-      backgroundColor: Colors.grey.shade200,
+      backgroundColor: Tk.rule,
       shape: RoundedRectangleBorder(
         side: BorderSide(color: Colors.transparent, width: 0),
         borderRadius: BorderRadius.circular(8),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class HighlightTextEditingController extends TextEditingController {
   final List<Range> highlightRanges;
@@ -51,7 +52,7 @@ class HighlightTextEditingController extends TextEditingController {
         alignment: PlaceholderAlignment.middle,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.yellow,
+            color: Tk.marigold,
             borderRadius: BorderRadius.circular(8.0),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),

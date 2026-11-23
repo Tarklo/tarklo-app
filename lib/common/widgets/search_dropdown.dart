@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class SearchDropdown extends StatefulWidget {
   const SearchDropdown({
@@ -74,7 +75,7 @@ class _SearchDropdownState extends State<SearchDropdown> {
                     builder: (context, selectedValue, _) {
                       return Text(
                         selectedValue ?? widget.items.first,
-                        style: GoogleFonts.poppins(fontSize: 18, color: Colors.black),
+                        style: GoogleFonts.lexend(fontSize: 18, color: Tk.ink),
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                       );
@@ -95,7 +96,7 @@ class _SearchDropdownState extends State<SearchDropdown> {
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   child: Text(
                     item,
-                    style: GoogleFonts.poppins(fontSize: 21, color: Colors.black),
+                    style: GoogleFonts.lexend(fontSize: 21, color: Tk.ink),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -114,12 +115,12 @@ class _SearchDropdownState extends State<SearchDropdown> {
                     expands: true,
                     maxLines: null,
                     controller: searchController,
-                    style: GoogleFonts.jost(fontSize: 18, color: Colors.black),
+                    style: GoogleFonts.lexend(fontSize: 18, color: Tk.ink),
                     decoration: InputDecoration(
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       hintText: 'Search for an item...',
-                      hintStyle: GoogleFonts.jost(fontSize: 18, color: Colors.black54),
+                      hintStyle: GoogleFonts.lexend(fontSize: 18, color: Tk.inkMuted),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                     ),
                   ),
@@ -141,16 +142,16 @@ class _SearchDropdownState extends State<SearchDropdown> {
           padding: const EdgeInsets.only(left: 14, right: 14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: Colors.black26),
-            color: Colors.redAccent,
+            border: Border.all(color: Tk.rule),
+            color: Tk.danger,
           ),
           elevation: 2,
         ),
         iconStyleData: const IconStyleData(
           icon: Icon(Icons.arrow_forward_ios_outlined),
           iconSize: 14,
-          iconEnabledColor: Colors.yellow,
-          iconDisabledColor: Colors.grey,
+          iconEnabledColor: Tk.marigold,
+          iconDisabledColor: Tk.inkMuted,
         ),
         dropdownStyleData: DropdownStyleData(
           maxHeight: 500,

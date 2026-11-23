@@ -21,9 +21,9 @@ final class CustomContextMenuItem extends ContextMenuItem<String> {
       focusNode: focusNode,
       title: SizedBox(
         width: double.maxFinite,
-        child: Text(label, style: GoogleFonts.poppins()),
+        child: Text(label, style: GoogleFonts.lexend()),
       ),
-      subtitle: subtitle != null ? Text(subtitle!, style: GoogleFonts.poppins()) : null,
+      subtitle: subtitle != null ? Text(subtitle!, style: GoogleFonts.lexend()) : null,
       onTap: () => handleItemSelection(context, menuState),
       trailing: Icon(isSubmenuItem ? Icons.arrow_right : null),
       leading: Icon(icon),
