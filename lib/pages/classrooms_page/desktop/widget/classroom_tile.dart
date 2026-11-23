@@ -6,6 +6,7 @@ import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:tarklo/models/classroom.dart';
 
 import '../../../../blocs/classroom/classroom_bloc.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ClassroomTile extends StatefulWidget {
   final Classroom classroom;
@@ -52,7 +53,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
         },
         style: FilledButton.styleFrom(
           backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
+          foregroundColor: Tk.ink,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32.0),
           ),
@@ -67,12 +68,12 @@ class _ClassroomTileState extends State<ClassroomTile> {
             borderRadius: BorderRadius.circular(32.0),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.07),
+                color: Tk.ink.withValues(alpha: 0.07),
                 blurRadius: 16,
                 offset: const Offset(0, 8),
               ),
             ],
-            border: Border.all(color: Colors.grey[300]!, width: 1.5),
+            border: Border.all(color: Tk.rule, width: 1.5),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(
@@ -87,10 +88,10 @@ class _ClassroomTileState extends State<ClassroomTile> {
                     builder: (context, size) {
                       TextSpan span = TextSpan(
                         text: widget.classroom.name,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.bricolageGrotesque(
                           fontSize: 38,
                           fontWeight: FontWeight.bold,
-                          color: Colors.blueGrey[900],
+                          color: Tk.ink,
                         ),
                       );
                       TextPainter tp = TextPainter(
@@ -114,7 +115,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                               borderRadius: BorderRadius.circular(8.0),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.1),
+                                  color: Tk.ink.withValues(alpha: 0.1),
                                   blurRadius: 10.0,
                                   offset: const Offset(0, 2),
                                 ),
@@ -122,7 +123,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                             ),
                             child: Text(
                               widget.classroom.name,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.bricolageGrotesque(
                                 fontSize: 26,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -132,10 +133,10 @@ class _ClassroomTileState extends State<ClassroomTile> {
                             widget.classroom.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.bricolageGrotesque(
                               fontSize: 38,
                               fontWeight: FontWeight.bold,
-                              color: Colors.blueGrey[900],
+                              color: Tk.ink,
                             ),
                           ),
                         );
@@ -144,10 +145,10 @@ class _ClassroomTileState extends State<ClassroomTile> {
                           widget.classroom.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.bricolageGrotesque(
                             fontSize: 38,
                             fontWeight: FontWeight.bold,
-                            color: Colors.blueGrey[900],
+                            color: Tk.ink,
                           ),
                         );
                       }
@@ -156,19 +157,19 @@ class _ClassroomTileState extends State<ClassroomTile> {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      Icon(Icons.person, color: Colors.blueGrey[400], size: 28),
+                      Icon(Icons.person, color: Tk.ruleStrong, size: 28),
                       const SizedBox(width: 8),
                       Text(
                         'Teachers: ${widget.classroom.teacherIds.length}',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.bricolageGrotesque(
                           fontSize: 22,
-                          color: Colors.blueGrey[700],
+                          color: Tk.inkMuted,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       const Spacer(),
                       IconButton(
-                        icon: const Icon(Icons.edit, color: Colors.blue),
+                        icon: const Icon(Icons.edit, color: Tk.cobalt),
                         tooltip: 'Edit Classroom',
                         onPressed: () async {
                           final nameController = TextEditingController(
@@ -280,7 +281,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                         },
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: const Icon(Icons.delete, color: Tk.danger),
                         tooltip: 'Delete Classroom',
                         onPressed: () {
                           showDialog(
@@ -331,15 +332,15 @@ class _ClassroomTileState extends State<ClassroomTile> {
                     children: [
                       Icon(
                         Icons.assignment,
-                        color: Colors.green[400],
+                        color: Tk.mintInk,
                         size: 24,
                       ),
                       const SizedBox(width: 8),
                       Text(
                         'Assignments: ',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 18,
-                          color: Colors.green[700],
+                          color: Tk.mintInk,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -347,19 +348,19 @@ class _ClassroomTileState extends State<ClassroomTile> {
                         width: 32,
                         height: 32,
                         decoration: BoxDecoration(
-                          color: Colors.green[50],
+                          color: Tk.mintSoft,
                           borderRadius: BorderRadius.circular(8.0),
                           border: Border.all(
-                            color: Colors.green[200]!,
+                            color: Tk.mintSoft,
                             width: 1,
                           ),
                         ),
                         child: Center(
                           child: Text(
                             widget.classroom.assignmentIds.length.toString(),
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
-                              color: Colors.green[900],
+                              color: Tk.mintInk,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -374,15 +375,15 @@ class _ClassroomTileState extends State<ClassroomTile> {
                       children: [
                         Icon(
                           Icons.book,
-                          color: Colors.deepPurple[400],
+                          color: Tk.cobalt,
                           size: 24,
                         ),
                         const SizedBox(width: 8),
                         Text(
                           'Subject:',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 18,
-                            color: Colors.deepPurple[700],
+                            color: Tk.cobalt,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -390,9 +391,9 @@ class _ClassroomTileState extends State<ClassroomTile> {
                         Flexible(
                           child: Text(
                             widget.classroom.classroomSubject!,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 18,
-                              color: Colors.deepPurple[900],
+                              color: Tk.cobaltStrong,
                               fontWeight: FontWeight.w400,
                             ),
                             overflow: TextOverflow.ellipsis,
@@ -406,13 +407,13 @@ class _ClassroomTileState extends State<ClassroomTile> {
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        Icon(Icons.code, color: Colors.orange[400], size: 24),
+                        Icon(Icons.code, color: Tk.coralInk, size: 24),
                         const SizedBox(width: 8),
                         Text(
                           'Classroom Code:',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 18,
-                            color: Colors.orange[700],
+                            color: Tk.coralInk,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -420,9 +421,9 @@ class _ClassroomTileState extends State<ClassroomTile> {
                         Flexible(
                           child: Text(
                             widget.classroom.classroomCode!,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 18,
-                              color: Colors.orange[900],
+                              color: Tk.coralInk,
                               fontWeight: FontWeight.w400,
                             ),
                             overflow: TextOverflow.ellipsis,

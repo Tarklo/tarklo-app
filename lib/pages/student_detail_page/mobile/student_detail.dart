@@ -6,6 +6,7 @@ import '../../../blocs/student/student_bloc.dart';
 import '../../../models/students.dart';
 import 'widgets/performance_reports_section.dart';
 import 'widgets/assignment_reports_section.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentDetailPageMobile extends StatefulWidget {
   final String studentId;
@@ -41,7 +42,7 @@ class _StudentDetailPageMobileState extends State<StudentDetailPageMobile> {
         );
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -59,10 +60,10 @@ class _StudentDetailPageMobileState extends State<StudentDetailPageMobile> {
           },
           child: Text(
             _student != null ? _student!.name : 'Loading...',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: Tk.ink,
             ),
           ),
         ),
@@ -97,22 +98,22 @@ class _StudentDetailPageMobileState extends State<StudentDetailPageMobile> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red[400],
+                    color: Tk.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'Failed to load student details',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 18,
-                      color: Colors.red[400],
+                      color: Tk.danger,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     state.error.toString(),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 14,
-                      color: Colors.grey[600],
+                      color: Tk.inkMuted,
                     ),
                     textAlign: TextAlign.center,
                   ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tarklo/models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentTile extends StatelessWidget {
   final Student student;
@@ -18,7 +19,7 @@ class StudentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      tileColor: Colors.grey[100],
+      tileColor: Tk.paperSunk,
       contentPadding: const EdgeInsets.all(12.0),
       leading: Padding(
         padding: const EdgeInsets.only(left: 8.0),
@@ -28,7 +29,7 @@ class StudentTile extends StatelessWidget {
               Colors.primaries[index % Colors.primaries.length][400],
           child: Text(
             student.name.isNotEmpty ? student.name[0].toUpperCase() : 'S',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 18,
               fontWeight: FontWeight.w600,
               color: Colors.white,
@@ -41,7 +42,7 @@ class StudentTile extends StatelessWidget {
         padding: const EdgeInsets.only(left: 8.0),
         child: Text(
           student.name,
-          style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600),
+          style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w600),
         ),
       ),
       subtitle: Padding(
@@ -52,12 +53,12 @@ class StudentTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Roll No: ${student.rollNo}',
-              style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[700]),
+              style: GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
             ),
             const SizedBox(height: 2),
             Text(
               student.email,
-              style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
+              style: GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
             ),
           ],
         ),

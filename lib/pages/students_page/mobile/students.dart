@@ -8,6 +8,7 @@ import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/students.dart';
 import '../../../models/classroom.dart';
 import 'widget/student_card.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentsPageMobile extends StatefulWidget {
   final String classroomId;
@@ -91,17 +92,17 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: Colors.teal),
+              decoration: BoxDecoration(color: Tk.mintInk),
               child: Text(
                 'Students',
-                style: GoogleFonts.poppins(fontSize: 24, color: Colors.white),
+                style: GoogleFonts.bricolageGrotesque(fontSize: 24, color: Colors.white),
               ),
             ),
             ListTile(
               leading: Icon(Icons.dashboard),
               title: Text(
                 'Dashboard',
-                style: GoogleFonts.poppins(fontSize: 16),
+                style: GoogleFonts.lexend(fontSize: 16),
               ),
               onTap: () => context.go('/teacher-dashboard'),
             ),
@@ -109,7 +110,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               leading: Icon(Icons.class_),
               title: Text(
                 'Classrooms',
-                style: GoogleFonts.poppins(fontSize: 16),
+                style: GoogleFonts.lexend(fontSize: 16),
               ),
               onTap: () => context.go('/teacher-dashboard/classrooms'),
             ),
@@ -117,7 +118,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               leading: Icon(Icons.assignment),
               title: Text(
                 'Assignments',
-                style: GoogleFonts.poppins(fontSize: 16),
+                style: GoogleFonts.lexend(fontSize: 16),
               ),
               onTap: () => context.go('/teacher-dashboard/assignments'),
             ),
@@ -137,7 +138,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
             _classroom != null
                 ? "Students in ${_classroom!.name}"
                 : "Loading...",
-            style: GoogleFonts.poppins(),
+            style: GoogleFonts.lexend(),
           ),
         ),
         leading: IconButton(
@@ -171,7 +172,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               backgroundColor: WidgetStateProperty.all(Colors.white),
               hintText: "Search students by name, email, or roll number",
               hintStyle: WidgetStateProperty.all(
-                GoogleFonts.poppins(fontSize: 14, color: Colors.black54),
+                GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
               ),
               onSubmitted: (value) => _performSearch(),
               trailing: [

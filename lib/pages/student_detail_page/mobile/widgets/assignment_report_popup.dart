@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentReportPopupMobile extends StatelessWidget {
   final Student student;
@@ -15,9 +16,9 @@ class AssignmentReportPopupMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Tk.paper,
       appBar: AppBar(
-        backgroundColor: Colors.orange[50],
+        backgroundColor: Tk.coralSoft,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -28,15 +29,15 @@ class AssignmentReportPopupMobile extends StatelessWidget {
           children: [
             Text(
               'Assignment Report',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Colors.grey[800],
+                color: Tk.ink,
               ),
             ),
             Text(
               'Physics Assignment #1',
-              style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
+              style: GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
             ),
           ],
         ),
@@ -59,7 +60,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                   children: [
                     const Icon(Icons.print, size: 20),
                     const SizedBox(width: 8),
-                    Text('Print Report', style: GoogleFonts.poppins()),
+                    Text('Print Report', style: GoogleFonts.lexend()),
                   ],
                 ),
               ),
@@ -69,7 +70,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                   children: [
                     const Icon(Icons.file_download, size: 20),
                     const SizedBox(width: 8),
-                    Text('Export PDF', style: GoogleFonts.poppins()),
+                    Text('Export PDF', style: GoogleFonts.lexend()),
                   ],
                 ),
               ),
@@ -111,21 +112,21 @@ class AssignmentReportPopupMobile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.orange[50],
+        color: Tk.coralSoft,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.orange[100]!),
+        border: Border.all(color: Tk.coralSoft),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 25,
-            backgroundColor: Colors.orange[100],
+            backgroundColor: Tk.coralSoft,
             child: Text(
               student.name.isNotEmpty ? student.name[0].toUpperCase() : 'S',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Colors.orange[800],
+                color: Tk.coralInk,
               ),
             ),
           ),
@@ -136,25 +137,25 @@ class AssignmentReportPopupMobile extends StatelessWidget {
               children: [
                 Text(
                   student.name,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey[800],
+                    color: Tk.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Roll No: ${student.rollNo}',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
-                    color: Colors.grey[600],
+                    color: Tk.inkMuted,
                   ),
                 ),
                 Text(
                   student.email,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: Tk.inkMuted,
                   ),
                 ),
               ],
@@ -171,10 +172,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Assignment Overview',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
@@ -191,28 +192,28 @@ class AssignmentReportPopupMobile extends StatelessWidget {
               value: '85/100',
               subtitle: '85% - Grade A',
               icon: Icons.grade,
-              color: Colors.green,
+              color: Tk.mintInk,
             ),
             _buildOverviewCard(
               title: 'Time Taken',
               value: '45 min',
               subtitle: 'Out of 60 min',
               icon: Icons.timer,
-              color: Colors.blue,
+              color: Tk.cobalt,
             ),
             _buildOverviewCard(
               title: 'Submission',
               value: 'Jan 15',
               subtitle: '2025 at 2:30 PM',
               icon: Icons.calendar_today,
-              color: Colors.purple,
+              color: Tk.cobalt,
             ),
             _buildOverviewCard(
               title: 'Class Rank',
               value: '#3',
               subtitle: 'Out of 45',
               icon: Icons.emoji_events,
-              color: Colors.orange,
+              color: Tk.coralInk,
             ),
           ],
         ),
@@ -226,10 +227,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Question-wise Performance',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
@@ -238,42 +239,42 @@ class AssignmentReportPopupMobile extends StatelessWidget {
         _buildQuestionTypeSection(
           'Multiple Choice Questions (MCQ)',
           '8/10 Correct',
-          Colors.blue,
+          Tk.cobalt,
           [
             _buildQuestionTile(
               'Q1',
               'Newton\'s First Law',
               'Correct',
               '5/5',
-              Colors.green,
+              Tk.mintInk,
             ),
             _buildQuestionTile(
               'Q2',
               'Force and Acceleration',
               'Correct',
               '5/5',
-              Colors.green,
+              Tk.mintInk,
             ),
             _buildQuestionTile(
               'Q3',
               'Momentum Conservation',
               'Wrong',
               '0/5',
-              Colors.red,
+              Tk.danger,
             ),
             _buildQuestionTile(
               'Q4',
               'Work and Energy',
               'Correct',
               '5/5',
-              Colors.green,
+              Tk.mintInk,
             ),
             _buildQuestionTile(
               'Q5',
               'Gravitational Force',
               'Wrong',
               '0/5',
-              Colors.red,
+              Tk.danger,
             ),
           ],
         ),
@@ -283,28 +284,28 @@ class AssignmentReportPopupMobile extends StatelessWidget {
         _buildQuestionTypeSection(
           'Multiple Select Questions (MSQ)',
           '2/3 Correct',
-          Colors.green,
+          Tk.mintInk,
           [
             _buildQuestionTile(
               'Q6',
               'Types of Forces',
               'Partial',
               '3/5',
-              Colors.orange,
+              Tk.coralInk,
             ),
             _buildQuestionTile(
               'Q7',
               'Energy Conservation',
               'Correct',
               '5/5',
-              Colors.green,
+              Tk.mintInk,
             ),
             _buildQuestionTile(
               'Q8',
               'Motion in 2D',
               'Correct',
               '5/5',
-              Colors.green,
+              Tk.mintInk,
             ),
           ],
         ),
@@ -314,21 +315,21 @@ class AssignmentReportPopupMobile extends StatelessWidget {
         _buildQuestionTypeSection(
           'Numerical Answer Type (NAT)',
           '2/2 Correct',
-          Colors.orange,
+          Tk.coralInk,
           [
             _buildQuestionTile(
               'Q9',
               'Calculate Velocity',
               'Correct',
               '10/10',
-              Colors.green,
+              Tk.mintInk,
             ),
             _buildQuestionTile(
               'Q10',
               'Find Acceleration',
               'Correct',
               '10/10',
-              Colors.green,
+              Tk.mintInk,
             ),
           ],
         ),
@@ -338,21 +339,21 @@ class AssignmentReportPopupMobile extends StatelessWidget {
         _buildQuestionTypeSection(
           'Subjective Questions',
           '1/2 Questions',
-          Colors.purple,
+          Tk.cobalt,
           [
             _buildQuestionTile(
               'Q11',
               'Explain Newton\'s Laws',
               'Good',
               '7/10',
-              Colors.green,
+              Tk.mintInk,
             ),
             _buildQuestionTile(
               'Q12',
               'Derive Kinematic Equation',
               'Needs Work',
               '3/10',
-              Colors.orange,
+              Tk.coralInk,
             ),
           ],
         ),
@@ -366,10 +367,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Performance Analysis',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
@@ -381,7 +382,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             'Good application of formulas',
             'Clear explanation in subjective answers',
           ],
-          Colors.green,
+          Tk.mintInk,
           Icons.star,
         ),
         const SizedBox(height: 16),
@@ -393,7 +394,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             'Mathematical derivations',
             'Time management in complex problems',
           ],
-          Colors.orange,
+          Tk.coralInk,
           Icons.trending_up,
         ),
       ],
@@ -406,10 +407,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Recommendations',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
@@ -422,7 +423,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             'Work on step-by-step problem solving',
             'Schedule regular practice sessions',
           ],
-          Colors.blue,
+          Tk.cobalt,
           Icons.lightbulb,
         ),
       ],
@@ -441,10 +442,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -470,21 +471,21 @@ class AssignmentReportPopupMobile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             title,
-            style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600]),
+            style: GoogleFonts.lexend(fontSize: 11, color: Tk.inkMuted),
           ),
           const SizedBox(height: 2),
           Text(
             value,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Colors.grey[800],
+              color: Tk.ink,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: GoogleFonts.poppins(fontSize: 10, color: Colors.grey[500]),
+            style: GoogleFonts.lexend(fontSize: 10, color: Tk.inkMuted),
           ),
         ],
       ),
@@ -501,10 +502,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -533,17 +534,17 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Colors.grey[800],
+                          color: Tk.ink,
                         ),
                       ),
                       Text(
                         summary,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 12,
-                          color: Colors.grey[600],
+                          color: Tk.inkMuted,
                         ),
                       ),
                     ],
@@ -572,9 +573,9 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Tk.paperSunk,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Row(
         children: [
@@ -584,12 +585,12 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.grey[300]!),
+              border: Border.all(color: Tk.rule),
             ),
             child: Center(
               child: Text(
                 questionNo,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                 ),
@@ -603,9 +604,9 @@ class AssignmentReportPopupMobile extends StatelessWidget {
               children: [
                 Text(
                   question,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 13,
-                    color: Colors.grey[700],
+                    color: Tk.inkMuted,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -622,7 +623,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                       ),
                       child: Text(
                         status,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
                           color: statusColor,
@@ -632,7 +633,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                     const Spacer(),
                     Text(
                       score,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: statusColor,
@@ -659,10 +660,10 @@ class AssignmentReportPopupMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -678,7 +679,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -705,9 +706,9 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                   Expanded(
                     child: Text(
                       item,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 12,
-                        color: Colors.grey[700],
+                        color: Tk.inkMuted,
                       ),
                     ),
                   ),

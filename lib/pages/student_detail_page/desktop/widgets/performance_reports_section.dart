@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'student_report_popup.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class PerformanceReportsSection extends StatelessWidget {
   final Student student;
@@ -17,9 +18,9 @@ class PerformanceReportsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Tk.paperSunk,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,7 +30,7 @@ class PerformanceReportsSection extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.blue[50],
+              color: Tk.cobaltSoft,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(16),
                 topRight: Radius.circular(16),
@@ -37,10 +38,10 @@ class PerformanceReportsSection extends StatelessWidget {
             ),
             child: Text(
               'Performance Reports',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.bricolageGrotesque(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
-                color: Colors.blue[800],
+                color: Tk.cobaltStrong,
               ),
             ),
           ),
@@ -56,7 +57,7 @@ class PerformanceReportsSection extends StatelessWidget {
                       title: 'Overall Score',
                       value: '85%',
                       subtitle: 'Excellent Performance',
-                      color: Colors.green,
+                      color: Tk.mintInk,
                       icon: Icons.trending_up,
                     ),
                     const SizedBox(height: 16),
@@ -65,7 +66,7 @@ class PerformanceReportsSection extends StatelessWidget {
                       title: 'Assignments Completed',
                       value: '12/15',
                       subtitle: '3 pending assignments',
-                      color: Colors.orange,
+                      color: Tk.coralInk,
                       icon: Icons.assignment_turned_in,
                     ),
                     const SizedBox(height: 16),
@@ -74,7 +75,7 @@ class PerformanceReportsSection extends StatelessWidget {
                       title: 'Average Score',
                       value: '78/100',
                       subtitle: 'Above class average',
-                      color: Colors.blue,
+                      color: Tk.cobalt,
                       icon: Icons.analytics,
                     ),
                     const SizedBox(height: 24),
@@ -95,7 +96,7 @@ class PerformanceReportsSection extends StatelessWidget {
                             icon: const Icon(Icons.visibility),
                             label: Text(
                               'View',
-                              style: GoogleFonts.poppins(fontSize: 14),
+                              style: GoogleFonts.lexend(fontSize: 14),
                             ),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -114,10 +115,10 @@ class PerformanceReportsSection extends StatelessWidget {
                             icon: const Icon(Icons.file_download),
                             label: Text(
                               'Export',
-                              style: GoogleFonts.poppins(fontSize: 14),
+                              style: GoogleFonts.lexend(fontSize: 14),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue[600],
+                              backgroundColor: Tk.cobalt,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
@@ -151,10 +152,10 @@ class PerformanceReportsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -178,26 +179,26 @@ class PerformanceReportsSection extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
-                    color: Colors.grey[600],
+                    color: Tk.inkMuted,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   value,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: Tk.ink,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
-                    color: Colors.grey[500],
+                    color: Tk.inkMuted,
                   ),
                 ),
               ],

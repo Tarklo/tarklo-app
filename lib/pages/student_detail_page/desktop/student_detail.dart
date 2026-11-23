@@ -5,6 +5,7 @@ import '../../../blocs/student/student_bloc.dart';
 import '../../../models/students.dart';
 import 'widgets/performance_reports_section.dart';
 import 'widgets/assignment_reports_section.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentDetailPageDesktop extends StatefulWidget {
   final String studentId;
@@ -46,7 +47,7 @@ class _StudentDetailPageDesktopState extends State<StudentDetailPageDesktop> {
         );
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         body: Container(
           margin: const EdgeInsets.symmetric(horizontal: 100, vertical: 50),
           child: Column(
@@ -66,7 +67,7 @@ class _StudentDetailPageDesktopState extends State<StudentDetailPageDesktop> {
                       },
                       child: Text(
                         _student != null ? _student!.name : 'Loading...',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.bricolageGrotesque(
                           fontSize: 36,
                           fontWeight: FontWeight.w600,
                         ),
@@ -109,22 +110,22 @@ class _StudentDetailPageDesktopState extends State<StudentDetailPageDesktop> {
                             Icon(
                               Icons.error_outline,
                               size: 64,
-                              color: Colors.red[400],
+                              color: Tk.danger,
                             ),
                             const SizedBox(height: 16),
                             Text(
                               'Failed to load student details',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 18,
-                                color: Colors.red[400],
+                                color: Tk.danger,
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               state.error.toString(),
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 14,
-                                color: Colors.grey[600],
+                                color: Tk.inkMuted,
                               ),
                               textAlign: TextAlign.center,
                             ),

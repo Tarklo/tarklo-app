@@ -7,6 +7,7 @@ import 'package:tarklo/pages/classrooms_page/desktop/widget/classroom_tile.dart'
 
 import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/classroom.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ClassroomsPageDesktop extends StatefulWidget {
   const ClassroomsPageDesktop({super.key});
@@ -70,7 +71,7 @@ class _ClassroomsPageDesktopState extends State<ClassroomsPageDesktop> {
           child: PopScope(
             onPopInvokedWithResult: (result, object) {},
             child: Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: Tk.paper,
               floatingActionButton: FloatingActionButton(
                 onPressed: () async {
                   await showDialog(
@@ -196,7 +197,7 @@ class _ClassroomsPageDesktopState extends State<ClassroomsPageDesktop> {
                         "Classrooms",
                         maxLines: 2,
                         minFontSize: 80,
-                        style: GoogleFonts.poppins(fontSize: 80),
+                        style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                       ),
                     ),
                     const SizedBox(height: 50),

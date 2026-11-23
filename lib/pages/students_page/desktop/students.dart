@@ -8,6 +8,7 @@ import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/students.dart';
 import '../../../models/classroom.dart';
 import 'widget/student_tile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentsPageDesktop extends StatefulWidget {
   final String classroomId;
@@ -85,7 +86,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                   const SizedBox(width: 12),
                   Text(
                     'Advanced Filters',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.bricolageGrotesque(
                       fontSize: 24,
                       fontWeight: FontWeight.w600,
                     ),
@@ -100,7 +101,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
               const SizedBox(height: 24),
               Text(
                 'Filter by Email',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),
@@ -112,13 +113,13 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                   hintText: 'Enter email address',
                   prefixIcon: const Icon(Icons.email),
                   border: const OutlineInputBorder(),
-                  hintStyle: GoogleFonts.poppins(fontSize: 14),
+                  hintStyle: GoogleFonts.lexend(fontSize: 14),
                 ),
               ),
               const SizedBox(height: 16),
               Text(
                 'Filter by Roll Number',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),
@@ -130,7 +131,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                   hintText: 'Enter roll number',
                   prefixIcon: const Icon(Icons.numbers),
                   border: const OutlineInputBorder(),
-                  hintStyle: GoogleFonts.poppins(fontSize: 14),
+                  hintStyle: GoogleFonts.lexend(fontSize: 14),
                 ),
               ),
               const SizedBox(height: 24),
@@ -154,12 +155,12 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.grey[300],
-                        foregroundColor: Colors.black87,
+                        backgroundColor: Tk.rule,
+                        foregroundColor: Tk.ink,
                       ),
                       child: Text(
                         'Clear Filters',
-                        style: GoogleFonts.poppins(),
+                        style: GoogleFonts.lexend(),
                       ),
                     ),
                   ),
@@ -189,12 +190,12 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
+                        backgroundColor: Tk.cobalt,
                         foregroundColor: Colors.white,
                       ),
                       child: Text(
                         'Apply Filters',
-                        style: GoogleFonts.poppins(),
+                        style: GoogleFonts.lexend(),
                       ),
                     ),
                   ),
@@ -232,7 +233,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
         );
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         body: Container(
           margin: const EdgeInsets.symmetric(horizontal: 100, vertical: 50),
           child: Column(
@@ -258,15 +259,15 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                                 : "Loading Classroom...",
                             maxLines: 2,
                             minFontSize: 80,
-                            style: GoogleFonts.poppins(fontSize: 80),
+                            style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                           ),
                           AutoSizeText(
                             "Browse and manage students in this classroom",
                             maxLines: 1,
                             minFontSize: 24,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.bricolageGrotesque(
                               fontSize: 24,
-                              color: Colors.black54,
+                              color: Tk.inkMuted,
                             ),
                           ),
                         ],
@@ -290,9 +291,9 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                       hintText:
                           "Search students by name, email, or roll number",
                       hintStyle: WidgetStateProperty.all(
-                        GoogleFonts.poppins(
+                        GoogleFonts.lexend(
                           fontSize: 16,
-                          color: Colors.black54,
+                          color: Tk.inkMuted,
                         ),
                       ),
                       onSubmitted: (value) => _performSearch(),

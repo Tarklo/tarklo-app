@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tarklo/models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentCardMobile extends StatelessWidget {
   final Student student;
@@ -37,7 +38,7 @@ class StudentCardMobile extends StatelessWidget {
                 backgroundColor: Colors.primaries[index % Colors.primaries.length][400],
                 child: Text(
                   student.name.isNotEmpty ? student.name[0].toUpperCase() : 'S',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -51,7 +52,7 @@ class StudentCardMobile extends StatelessWidget {
                   children: [
                     Text(
                       student.name,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
                       ),
@@ -60,17 +61,17 @@ class StudentCardMobile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Roll No: ${student.rollNo}',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
-                        color: Colors.grey[600],
+                        color: Tk.inkMuted,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       student.email,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
-                        color: Colors.grey[600],
+                        color: Tk.inkMuted,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -79,14 +80,14 @@ class StudentCardMobile extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: student.isActive! ? Colors.green[100] : Colors.red[100],
+                          color: student.isActive! ? Tk.mintSoft : Tk.dangerSoft,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           student.isActive! ? 'Active' : 'Inactive',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 12,
-                            color: student.isActive! ? Colors.green[800] : Colors.red[800],
+                            color: student.isActive! ? Tk.mintInk : Tk.danger,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -94,7 +95,7 @@ class StudentCardMobile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Colors.grey),
+              const Icon(Icons.chevron_right, color: Tk.inkMuted),
             ],
           ),
         ),

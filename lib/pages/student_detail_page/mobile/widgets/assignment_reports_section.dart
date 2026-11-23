@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'assignment_report_popup.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentReportsSectionMobile extends StatelessWidget {
   final Student student;
@@ -26,7 +27,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.orange[50],
+              color: Tk.coralSoft,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(16),
                 topRight: Radius.circular(16),
@@ -34,10 +35,10 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
             ),
             child: Text(
               'Assignment Reports',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
-                color: Colors.orange[800],
+                color: Tk.coralInk,
               ),
             ),
           ),
@@ -57,7 +58,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                     score: '85/100',
                     date: 'Jan 15, 2025',
                     status: 'Completed',
-                    statusColor: Colors.green,
+                    statusColor: Tk.mintInk,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -69,7 +70,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                     score: '92/100',
                     date: 'Jan 12, 2025',
                     status: 'Completed',
-                    statusColor: Colors.green,
+                    statusColor: Tk.mintInk,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -83,7 +84,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                     score: '78/100',
                     date: 'Jan 10, 2025',
                     status: 'Completed',
-                    statusColor: Colors.green,
+                    statusColor: Tk.mintInk,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -92,7 +93,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                   score: '--',
                   date: 'Due: Jan 20, 2025',
                   status: 'Pending',
-                  statusColor: Colors.orange,
+                  statusColor: Tk.coralInk,
                 ),
                 const SizedBox(height: 20),
                 // View All Button
@@ -105,10 +106,10 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                     icon: const Icon(Icons.list_alt, size: 20),
                     label: Text(
                       'View All Assignments',
-                      style: GoogleFonts.poppins(fontSize: 14),
+                      style: GoogleFonts.lexend(fontSize: 14),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange[600],
+                      backgroundColor: Tk.coralInk,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
@@ -137,10 +138,10 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -156,7 +157,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -170,7 +171,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                 ),
                 child: Text(
                   status,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 11,
                     color: statusColor,
                     fontWeight: FontWeight.w500,
@@ -185,18 +186,18 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
             children: [
               Text(
                 date,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 12,
-                  color: Colors.grey[600],
+                  color: Tk.inkMuted,
                 ),
               ),
               if (score != '--')
                 Text(
                   'Score: $score',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.blue[600],
+                    color: Tk.cobalt,
                   ),
                 ),
             ],

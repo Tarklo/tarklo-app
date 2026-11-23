@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentReportPopupMobile extends StatelessWidget {
   final Student student;
@@ -15,9 +16,9 @@ class StudentReportPopupMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Tk.paper,
       appBar: AppBar(
-        backgroundColor: Colors.blue[50],
+        backgroundColor: Tk.cobaltSoft,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -28,15 +29,15 @@ class StudentReportPopupMobile extends StatelessWidget {
           children: [
             Text(
               'Performance Report',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Colors.grey[800],
+                color: Tk.ink,
               ),
             ),
             Text(
               student.name,
-              style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
+              style: GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
             ),
           ],
         ),
@@ -59,7 +60,7 @@ class StudentReportPopupMobile extends StatelessWidget {
                   children: [
                     const Icon(Icons.print, size: 20),
                     const SizedBox(width: 8),
-                    Text('Print Report', style: GoogleFonts.poppins()),
+                    Text('Print Report', style: GoogleFonts.lexend()),
                   ],
                 ),
               ),
@@ -69,7 +70,7 @@ class StudentReportPopupMobile extends StatelessWidget {
                   children: [
                     const Icon(Icons.file_download, size: 20),
                     const SizedBox(width: 8),
-                    Text('Export PDF', style: GoogleFonts.poppins()),
+                    Text('Export PDF', style: GoogleFonts.lexend()),
                   ],
                 ),
               ),
@@ -111,21 +112,21 @@ class StudentReportPopupMobile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.blue[50],
+        color: Tk.cobaltSoft,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.blue[100]!),
+        border: Border.all(color: Tk.cobaltSoft),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 25,
-            backgroundColor: Colors.blue[100],
+            backgroundColor: Tk.cobaltSoft,
             child: Text(
               student.name.isNotEmpty ? student.name[0].toUpperCase() : 'S',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Colors.blue[800],
+                color: Tk.cobaltStrong,
               ),
             ),
           ),
@@ -136,25 +137,25 @@ class StudentReportPopupMobile extends StatelessWidget {
               children: [
                 Text(
                   student.name,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey[800],
+                    color: Tk.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Roll No: ${student.rollNo}',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
-                    color: Colors.grey[600],
+                    color: Tk.inkMuted,
                   ),
                 ),
                 Text(
                   student.email,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: Tk.inkMuted,
                   ),
                 ),
               ],
@@ -171,10 +172,10 @@ class StudentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Overall Performance',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
@@ -191,28 +192,28 @@ class StudentReportPopupMobile extends StatelessWidget {
               value: '85%',
               subtitle: 'Excellent',
               icon: Icons.trending_up,
-              color: Colors.green,
+              color: Tk.mintInk,
             ),
             _buildPerformanceCard(
               title: 'Assignments',
               value: '12/15',
               subtitle: '3 pending',
               icon: Icons.assignment_turned_in,
-              color: Colors.orange,
+              color: Tk.coralInk,
             ),
             _buildPerformanceCard(
               title: 'Class Rank',
               value: '#3',
               subtitle: 'Out of 45',
               icon: Icons.emoji_events,
-              color: Colors.purple,
+              color: Tk.cobalt,
             ),
             _buildPerformanceCard(
               title: 'Attendance',
               value: '92%',
               subtitle: 'Above avg',
               icon: Icons.calendar_today,
-              color: Colors.blue,
+              color: Tk.cobalt,
             ),
           ],
         ),
@@ -226,29 +227,29 @@ class StudentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Subject Performance',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.grey[50],
+            color: Tk.paperSunk,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey[200]!),
+            border: Border.all(color: Tk.rule),
           ),
           child: Column(
             children: [
-              _buildSubjectRow('Mathematics', 92, Colors.blue),
+              _buildSubjectRow('Mathematics', 92, Tk.cobalt),
               const SizedBox(height: 16),
-              _buildSubjectRow('Physics', 85, Colors.green),
+              _buildSubjectRow('Physics', 85, Tk.mintInk),
               const SizedBox(height: 16),
-              _buildSubjectRow('Chemistry', 78, Colors.orange),
+              _buildSubjectRow('Chemistry', 78, Tk.coralInk),
               const SizedBox(height: 16),
-              _buildSubjectRow('Biology', 88, Colors.purple),
+              _buildSubjectRow('Biology', 88, Tk.cobalt),
             ],
           ),
         ),
@@ -262,18 +263,18 @@ class StudentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Recent Assignments',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
         Container(
           decoration: BoxDecoration(
-            color: Colors.grey[50],
+            color: Tk.paperSunk,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey[200]!),
+            border: Border.all(color: Tk.rule),
           ),
           child: Column(
             children: [
@@ -281,28 +282,28 @@ class StudentReportPopupMobile extends StatelessWidget {
                 'Physics Assignment #1',
                 '85/100',
                 'Jan 15, 2025',
-                Colors.green,
+                Tk.mintInk,
               ),
               const Divider(height: 1),
               _buildAssignmentTile(
                 'Math Quiz #3',
                 '92/100',
                 'Jan 12, 2025',
-                Colors.green,
+                Tk.mintInk,
               ),
               const Divider(height: 1),
               _buildAssignmentTile(
                 'Chemistry Lab Report',
                 '78/100',
                 'Jan 10, 2025',
-                Colors.green,
+                Tk.mintInk,
               ),
               const Divider(height: 1),
               _buildAssignmentTile(
                 'Biology Assignment #2',
                 'Pending',
                 'Due: Jan 20, 2025',
-                Colors.orange,
+                Tk.coralInk,
               ),
             ],
           ),
@@ -317,10 +318,10 @@ class StudentReportPopupMobile extends StatelessWidget {
       children: [
         Text(
           'Insights & Recommendations',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 16),
@@ -332,7 +333,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Consistent assignment submission',
             'Active class participation',
           ],
-          Colors.green,
+          Tk.mintInk,
           Icons.star,
         ),
         const SizedBox(height: 16),
@@ -344,7 +345,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Lab report writing skills',
             'Group collaboration',
           ],
-          Colors.orange,
+          Tk.coralInk,
           Icons.trending_up,
         ),
         const SizedBox(height: 16),
@@ -356,7 +357,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Use time management techniques',
             'Seek help during office hours',
           ],
-          Colors.blue,
+          Tk.cobalt,
           Icons.lightbulb,
         ),
       ],
@@ -375,10 +376,10 @@ class StudentReportPopupMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -404,21 +405,21 @@ class StudentReportPopupMobile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             title,
-            style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
+            style: GoogleFonts.lexend(fontSize: 12, color: Tk.inkMuted),
           ),
           const SizedBox(height: 2),
           Text(
             value,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Colors.grey[800],
+              color: Tk.ink,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: GoogleFonts.poppins(fontSize: 10, color: Colors.grey[500]),
+            style: GoogleFonts.lexend(fontSize: 10, color: Tk.inkMuted),
           ),
         ],
       ),
@@ -434,14 +435,14 @@ class StudentReportPopupMobile extends StatelessWidget {
           children: [
             Text(
               subject,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
             ),
             Text(
               '$score%',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
                 color: color,
@@ -452,7 +453,7 @@ class StudentReportPopupMobile extends StatelessWidget {
         const SizedBox(height: 8),
         LinearProgressIndicator(
           value: score / 100,
-          backgroundColor: Colors.grey[200],
+          backgroundColor: Tk.rule,
           valueColor: AlwaysStoppedAnimation<Color>(color),
           minHeight: 6,
         ),
@@ -470,11 +471,11 @@ class StudentReportPopupMobile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       title: Text(
         title,
-        style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500),
+        style: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w500),
       ),
       subtitle: Text(
         date,
-        style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
+        style: GoogleFonts.lexend(fontSize: 12, color: Tk.inkMuted),
       ),
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -484,7 +485,7 @@ class StudentReportPopupMobile extends StatelessWidget {
         ),
         child: Text(
           score,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 12,
             fontWeight: FontWeight.w500,
             color: statusColor,
@@ -505,10 +506,10 @@ class StudentReportPopupMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Tk.inkMuted.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -524,7 +525,7 @@ class StudentReportPopupMobile extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -551,9 +552,9 @@ class StudentReportPopupMobile extends StatelessWidget {
                   Expanded(
                     child: Text(
                       item,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 12,
-                        color: Colors.grey[700],
+                        color: Tk.inkMuted,
                       ),
                     ),
                   ),

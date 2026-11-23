@@ -8,6 +8,7 @@ import 'package:tarklo/pages/classrooms_page/mobile/widget/classroom_card.dart';
 import '../../../blocs/auth/auth_bloc.dart';
 import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/classroom.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ClassroomsPageMobile extends StatefulWidget {
   const ClassroomsPageMobile({super.key});
@@ -56,10 +57,10 @@ class _ClassroomsPageMobileState extends State<ClassroomsPageMobile> {
                 padding: EdgeInsets.zero,
                 children: [
                   DrawerHeader(
-                    decoration: BoxDecoration(color: Colors.teal),
+                    decoration: BoxDecoration(color: Tk.mintInk),
                     child: Text(
                       'Classrooms',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.bricolageGrotesque(
                         fontSize: 24,
                         color: Colors.white,
                       ),
@@ -69,7 +70,7 @@ class _ClassroomsPageMobileState extends State<ClassroomsPageMobile> {
                     leading: Icon(Icons.home),
                     title: Text(
                       'Dashboard',
-                      style: GoogleFonts.poppins(fontSize: 16),
+                      style: GoogleFonts.lexend(fontSize: 16),
                     ),
                     onTap: () => context.go('/teacher-dashboard'),
                   ),
@@ -77,7 +78,7 @@ class _ClassroomsPageMobileState extends State<ClassroomsPageMobile> {
               ),
             ),
             appBar: AppBar(
-              title: Text("Your Classrooms", style: GoogleFonts.poppins()),
+              title: Text("Your Classrooms", style: GoogleFonts.lexend()),
               leading: IconButton(
                 icon: const Icon(Icons.menu),
                 onPressed: () => _scaffoldKey.currentState?.openDrawer(),

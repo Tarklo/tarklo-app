@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ClassroomCardMobile extends StatelessWidget {
   final dynamic classroom;
@@ -45,7 +46,7 @@ class ClassroomCardMobile extends StatelessWidget {
                 children: [
                   Text(
                     classroom.name,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -54,7 +55,7 @@ class ClassroomCardMobile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     classroom.id,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 14,
                       color: Colors.white70,
                     ),
@@ -63,7 +64,7 @@ class ClassroomCardMobile extends StatelessWidget {
                   if (teacherNames.isNotEmpty)
                     Text(
                       "Teachers: ${teacherNames.join(", ")}",
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
                         color: Colors.white70,
                       ),
@@ -81,10 +82,10 @@ class ClassroomCardMobile extends StatelessWidget {
                 children: [
                   Text(
                     "Assignments",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      color: Tk.ink,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -106,7 +107,7 @@ class ClassroomCardMobile extends StatelessWidget {
                                 children: [
                                   Text(
                                     assignment.title,
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.lexend(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -116,17 +117,17 @@ class ClassroomCardMobile extends StatelessWidget {
                                     assignment.body,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.lexend(
                                       fontSize: 13,
-                                      color: Colors.grey[700],
+                                      color: Tk.inkMuted,
                                     ),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
                                     "Deadline: ${assignment.dueDate.toLocal().toString().split(' ')[0]}",
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.lexend(
                                       fontSize: 13,
-                                      color: Colors.red[400],
+                                      color: Tk.danger,
                                     ),
                                   ),
                                   const Divider(),
@@ -140,9 +141,9 @@ class ClassroomCardMobile extends StatelessWidget {
                   else
                     Text(
                       "No assignments_page",
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
-                        color: Colors.grey[600],
+                        color: Tk.inkMuted,
                       ),
                     ),
                   const SizedBox(height: 8),
