@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'desktop/profile_page_desktop.dart';
 import 'mobile/profile_page_mobile.dart';
 

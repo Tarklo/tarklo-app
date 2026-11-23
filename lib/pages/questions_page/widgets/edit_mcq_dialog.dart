@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/mcq.dart';
 
@@ -206,89 +206,97 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                 ),
               ),
               const SizedBox(height: 12),
-              ...optionControllers.asMap().entries.map((entry) {
-                int index = entry.key;
-                TextEditingController controller = entry.value;
+              RadioGroup<int>(
+                groupValue: selectedAnswerIndex,
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      selectedAnswerIndex = value;
+                    });
+                  }
+                },
+                child: Column(
+                  children: [
+                    ...optionControllers.asMap().entries.map((entry) {
+                      int index = entry.key;
+                      TextEditingController controller = entry.value;
 
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 14),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: selectedAnswerIndex == index ? Colors.teal : Colors.grey.shade300,
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                    color: selectedAnswerIndex == index ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
-                  ),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(10),
-                    onTap: () {
-                      setState(() {
-                        selectedAnswerIndex = index;
-                      });
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-                      child: Row(
-                        children: [
-                          Radio<int>(
-                            value: index,
-                            groupValue: selectedAnswerIndex,
-                            onChanged: (value) {
-                              setState(() {
-                                selectedAnswerIndex = value!;
-                              });
-                            },
-                            activeColor: Colors.teal,
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 14),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: selectedAnswerIndex == index ? Colors.teal : Colors.grey.shade300,
+                            width: 2,
                           ),
-                          Container(
-                            width: 30,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: selectedAnswerIndex == index
-                                  ? Colors.green[100]
-                                  : Colors.grey[200],
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Center(
-                              child: Text(
-                                String.fromCharCode(65 + index),
-                                style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.bold,
-                                  color: selectedAnswerIndex == index
-                                      ? Colors.green[800]
-                                      : Colors.grey[600],
+                          borderRadius: BorderRadius.circular(10),
+                          color: selectedAnswerIndex == index ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
+                        ),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () {
+                            setState(() {
+                              selectedAnswerIndex = index;
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                            child: Row(
+                              children: [
+                                Radio<int>(
+                                  value: index,
+                                  activeColor: Colors.teal,
                                 ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: TextField(
-                              controller: controller,
-                              decoration: InputDecoration(
-                                hintText: 'Option ${String.fromCharCode(65 + index)}',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
+                                Container(
+                                  width: 30,
+                                  height: 30,
+                                  decoration: BoxDecoration(
+                                    color: selectedAnswerIndex == index
+                                        ? Colors.green[100]
+                                        : Colors.grey[200],
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      String.fromCharCode(65 + index),
+                                      style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.bold,
+                                        color: selectedAnswerIndex == index
+                                            ? Colors.green[800]
+                                            : Colors.grey[600],
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                                contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                              ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: TextField(
+                                    controller: controller,
+                                    decoration: InputDecoration(
+                                      hintText: 'Option ${String.fromCharCode(65 + index)}',
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                                    ),
+                                  ),
+                                ),
+                                if (optionControllers.length > 2)
+                                  IconButton(
+                                    onPressed: () => _removeOption(index),
+                                    icon: const Icon(
+                                      Icons.delete,
+                                      color: Colors.red,
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          if (optionControllers.length > 2)
-                            IconButton(
-                              onPressed: () => _removeOption(index),
-                              icon: const Icon(
-                                Icons.delete,
-                                color: Colors.red,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              }),
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
 
               // Action buttons
               const SizedBox(height: 24),

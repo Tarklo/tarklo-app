@@ -1,6 +1,6 @@
 export 'package:firebase_core/firebase_core.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
-export 'package:flutter/material.dart';
+export 'package:material_ui/material_ui.dart';
 export 'common/widgets/global_repo_bloc_provider.dart';
 export 'package:responsive_framework/responsive_framework.dart';
 export 'package:flutter_web_plugins/url_strategy.dart';

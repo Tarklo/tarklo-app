@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../dto/rag/generated_questions_response.dart';
 import 'generated_questions_choice_dialog.dart';

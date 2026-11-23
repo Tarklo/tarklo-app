@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tarklo/pages/lecture_planning/desktop/lecture_planning%20desktop.dart';
 import 'package:tarklo/pages/sign_in_page/choose_role_page.dart';

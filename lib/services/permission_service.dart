@@ -31,7 +31,7 @@ class PermissionService {
       // Android 13+ (API 33+) doesn't need WRITE_EXTERNAL_STORAGE for Downloads folder
       if (androidInfo.version.sdkInt >= 33) {
         if (kDebugMode) {
-          print('$_tag: Android 13+ detected, storage permission not required');
+          debugPrint('$_tag: Android 13+ detected, storage permission not required');
         }
         return true;
       }
@@ -41,13 +41,13 @@ class PermissionService {
       final isGranted = status.isGranted;
 
       if (kDebugMode) {
-        print('$_tag: Storage permission ${isGranted ? 'granted' : 'denied'}');
+        debugPrint('$_tag: Storage permission ${isGranted ? 'granted' : 'denied'}');
       }
 
       return isGranted;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error requesting storage permission: $e');
+        debugPrint('$_tag: Error requesting storage permission: $e');
       }
       return false;
     }
@@ -69,7 +69,7 @@ class PermissionService {
       return await permission_handler.Permission.storage.status;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error checking storage permission status: $e');
+        debugPrint('$_tag: Error checking storage permission status: $e');
       }
       return permission_handler.PermissionStatus.denied;
     }
@@ -83,13 +83,13 @@ class PermissionService {
       final isGranted = status.isGranted;
 
       if (kDebugMode) {
-        print('$_tag: Notification permission ${isGranted ? 'granted' : 'denied'}');
+        debugPrint('$_tag: Notification permission ${isGranted ? 'granted' : 'denied'}');
       }
 
       return isGranted;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error requesting notification permission: $e');
+        debugPrint('$_tag: Error requesting notification permission: $e');
       }
       return false;
     }
@@ -101,7 +101,7 @@ class PermissionService {
       return await permission_handler.Permission.notification.status;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error checking notification permission status: $e');
+        debugPrint('$_tag: Error checking notification permission status: $e');
       }
       return permission_handler.PermissionStatus.denied;
     }
@@ -131,16 +131,16 @@ class PermissionService {
       final allGranted = statuses.values.every((status) => status.isGranted);
 
       if (kDebugMode) {
-        print('$_tag: Media permissions ${allGranted ? 'granted' : 'denied'}');
+        debugPrint('$_tag: Media permissions ${allGranted ? 'granted' : 'denied'}');
         statuses.forEach((permission, status) {
-          print('$_tag: ${permission.toString()} - ${status.toString()}');
+          debugPrint('$_tag: ${permission.toString()} - ${status.toString()}');
         });
       }
 
       return allGranted;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error requesting media permissions: $e');
+        debugPrint('$_tag: Error requesting media permissions: $e');
       }
       return false;
     }
@@ -173,7 +173,7 @@ class PermissionService {
       };
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error checking media permissions status: $e');
+        debugPrint('$_tag: Error checking media permissions status: $e');
       }
       return {
         permission_handler.Permission.photos: permission_handler.PermissionStatus.denied,
@@ -187,14 +187,14 @@ class PermissionService {
   static Future<bool> requestFileDownloadPermissions() async {
     try {
       if (kDebugMode) {
-        print('$_tag: Requesting file download permissions...');
+        debugPrint('$_tag: Requesting file download permissions...');
       }
 
       // Storage permission (for Android 12 and below)
       final storageGranted = await requestStoragePermission();
       if (!storageGranted) {
         if (kDebugMode) {
-          print('$_tag: Storage permission required but not granted');
+          debugPrint('$_tag: Storage permission required but not granted');
         }
         return false;
       }
@@ -203,7 +203,7 @@ class PermissionService {
       final mediaGranted = await requestMediaPermissions();
       if (!mediaGranted) {
         if (kDebugMode) {
-          print('$_tag: Media permissions required but not granted');
+          debugPrint('$_tag: Media permissions required but not granted');
         }
         // Don't fail for media permissions as they're not strictly required for downloads
         // but log the issue
@@ -213,18 +213,18 @@ class PermissionService {
       final notificationGranted = await requestNotificationPermission();
       if (!notificationGranted) {
         if (kDebugMode) {
-          print('$_tag: Notification permission not granted (optional)');
+          debugPrint('$_tag: Notification permission not granted (optional)');
         }
       }
 
       if (kDebugMode) {
-        print('$_tag: File download permissions setup completed');
+        debugPrint('$_tag: File download permissions setup completed');
       }
 
       return storageGranted; // Only require storage permission as essential
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error requesting file download permissions: $e');
+        debugPrint('$_tag: Error requesting file download permissions: $e');
       }
       return false;
     }
@@ -237,7 +237,7 @@ class PermissionService {
       return storageStatus.isGranted;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error checking file download permissions: $e');
+        debugPrint('$_tag: Error checking file download permissions: $e');
       }
       return false;
     }
@@ -249,7 +249,7 @@ class PermissionService {
       return await permission_handler.openAppSettings();
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error opening app settings: $e');
+        debugPrint('$_tag: Error opening app settings: $e');
       }
       return false;
     }
@@ -270,7 +270,7 @@ class PermissionService {
       return results;
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error getting all permissions status: $e');
+        debugPrint('$_tag: Error getting all permissions status: $e');
       }
       return {};
     }
@@ -283,7 +283,7 @@ class PermissionService {
       return await hasFileDownloadPermissions();
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error checking minimal permissions: $e');
+        debugPrint('$_tag: Error checking minimal permissions: $e');
       }
       return false;
     }
@@ -327,7 +327,7 @@ class PermissionService {
       );
     } catch (e) {
       if (kDebugMode) {
-        print('$_tag: Error requesting permissions with rationale: $e');
+        debugPrint('$_tag: Error requesting permissions with rationale: $e');
       }
       return PermissionRequestResult(
         results: {},

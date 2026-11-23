@@ -1,5 +1,5 @@
 import 'package:flutter_context_menu/flutter_context_menu.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 final class CustomContextMenuItem extends ContextMenuItem<String> {

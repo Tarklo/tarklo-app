@@ -4,7 +4,7 @@ import 'package:tarklo/pages/rag_agent_page/desktop/components/rag_generated_que
 
 import '../../../../dto/rag/generated_questions_response.dart';
 import '../../../../dto/rag/rag_agent_response.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RagMessageTile extends StatelessWidget {
   final RagAgentResponse message;

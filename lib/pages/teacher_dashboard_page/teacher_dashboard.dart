@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'desktop/teacher_dashboard_desktop.dart';
 import 'mobile/teacher_dashboard_mobile.dart';
