@@ -9,6 +9,7 @@ import 'package:tarklo/pages/chat_agent_page/desktop/components/assignment_selec
 
 import '../../../../models/students.dart';
 import '../../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AttachmentPopUp extends StatefulWidget {
   final GlobalKey<CustomPopupState> popupKey;
@@ -80,15 +81,15 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
                   context.pop();
                 },
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.blue[100],
+                  backgroundColor: Tk.cobaltSoft,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                 ),
                 child: Column(
                   spacing: 20,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.file_copy, size: 50, color: Colors.blue[800]),
-                    Text('File', style: GoogleFonts.poppins(fontSize: 36, color: Colors.blue[800])),
+                    Icon(Icons.file_copy, size: 50, color: Tk.cobaltStrong),
+                    Text('File', style: GoogleFonts.bricolageGrotesque(fontSize: 36, color: Tk.cobaltStrong)),
                   ],
                 ),
               ),
@@ -104,7 +105,7 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
                   widget.onStudentSelected(result);
                 },
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.green[100],
+                  backgroundColor: Tk.mintSoft,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                   minimumSize: const Size(270, 270),
                 ),
@@ -112,8 +113,8 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
                   spacing: 20,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.school_outlined, size: 50, color: Colors.green[800]),
-                    Text('Student', style: GoogleFonts.poppins(fontSize: 36, color: Colors.green[800])),
+                    Icon(Icons.school_outlined, size: 50, color: Tk.mintInk),
+                    Text('Student', style: GoogleFonts.bricolageGrotesque(fontSize: 36, color: Tk.mintInk)),
                   ],
                 ),
               ),
@@ -134,7 +135,7 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
                   widget.onAssignmentSelected(result);
                 },
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.orange[100],
+                  backgroundColor: Tk.coralSoft,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                   minimumSize: const Size(270, 270),
                 ),
@@ -142,8 +143,8 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
                   spacing: 20,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.assignment_add, size: 50, color: Colors.orange[800]),
-                    Text('Assignment', style: GoogleFonts.poppins(fontSize: 36, color: Colors.orange[800])),
+                    Icon(Icons.assignment_add, size: 50, color: Tk.coralInk),
+                    Text('Assignment', style: GoogleFonts.bricolageGrotesque(fontSize: 36, color: Tk.coralInk)),
                   ],
                 ),
               ),
@@ -153,8 +154,8 @@ class _AttachmentPopUpState extends State<AttachmentPopUp> {
       ),
       child: IconButton(
         padding: const EdgeInsets.all(20.0),
-        style: IconButton.styleFrom(backgroundColor: Colors.blue[100], shape: CircleBorder()),
-        icon: const Icon(Icons.attach_file, color: Colors.blue),
+        style: IconButton.styleFrom(backgroundColor: Tk.cobaltSoft, shape: CircleBorder()),
+        icon: const Icon(Icons.attach_file, color: Tk.cobalt),
         tooltip: 'Attach file',
         onPressed: () {
           widget.popupKey.currentState?.show();

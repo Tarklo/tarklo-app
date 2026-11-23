@@ -9,6 +9,7 @@ import '../../../blocs/rag_document/rag_document_bloc.dart';
 import '../../../dto/rag/rag_agent_response.dart';
 import 'components/rag_message_tile_mobile.dart';
 import 'components/document_bottom_sheet.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class RagAgentPageMobile extends StatefulWidget {
   /// TODO: Replace with actual teacher ID
@@ -78,25 +79,25 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
       },
       child: Scaffold(
         key: _scaffoldKey,
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         appBar: AppBar(
           backgroundColor: Colors.white,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            icon: const Icon(Icons.arrow_back, color: Tk.ink),
             onPressed: () => context.go('/teacher-dashboard'),
           ),
           title: Text(
             'Knowledge Based Generation',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: Tk.ink,
             ),
           ),
           actions: [
             IconButton(
-              icon: const Icon(Icons.folder_open, color: Colors.blue),
+              icon: const Icon(Icons.folder_open, color: Tk.cobalt),
               onPressed: _showDocumentBottomSheet,
               tooltip: 'Manage Documents',
             ),
@@ -133,22 +134,22 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                                 Icon(
                                   Icons.chat_bubble_outline,
                                   size: 64,
-                                  color: Colors.grey[400],
+                                  color: Tk.ruleStrong,
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
                                   'Start Your Chat',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.bricolageGrotesque(
                                     fontSize: 24,
-                                    color: Colors.grey[500],
+                                    color: Tk.inkMuted,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
                                   'Ask questions based on your documents',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.lexend(
                                     fontSize: 16,
-                                    color: Colors.grey[400],
+                                    color: Tk.ruleStrong,
                                   ),
                                 ),
                               ],
@@ -161,14 +162,14 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                                 const Icon(
                                   Icons.error_outline,
                                   size: 64,
-                                  color: Colors.red,
+                                  color: Tk.danger,
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
                                   'Error loading messages',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.lexend(
                                     fontSize: 18,
-                                    color: Colors.red,
+                                    color: Tk.danger,
                                   ),
                                 ),
                               ],
@@ -184,14 +185,14 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                             const Icon(
                               Icons.error_outline,
                               size: 64,
-                              color: Colors.red,
+                              color: Tk.danger,
                             ),
                             const SizedBox(height: 16),
                             Text(
                               state.message,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 18,
-                                color: Colors.red,
+                                color: Tk.danger,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -211,7 +212,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withValues(alpha: 0.1),
+                    color: Tk.inkMuted.withValues(alpha: 0.1),
                     blurRadius: 4,
                     offset: const Offset(0, -2),
                   ),
@@ -223,9 +224,9 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                     // Attachment Button
                     IconButton(
                       onPressed: _showDocumentBottomSheet,
-                      icon: const Icon(Icons.attach_file, color: Colors.blue),
+                      icon: const Icon(Icons.attach_file, color: Tk.cobalt),
                       style: IconButton.styleFrom(
-                        backgroundColor: Colors.blue.withValues(alpha: 0.1),
+                        backgroundColor: Tk.cobalt.withValues(alpha: 0.1),
                         shape: const CircleBorder(),
                       ),
                     ),
@@ -234,16 +235,16 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                     Expanded(
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.grey[100],
+                          color: Tk.paperSunk,
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: TextField(
                           controller: _textController,
-                          style: GoogleFonts.poppins(fontSize: 16),
+                          style: GoogleFonts.lexend(fontSize: 16),
                           decoration: InputDecoration(
                             hintText: 'Ask about your documents...',
-                            hintStyle: GoogleFonts.poppins(
-                              color: Colors.grey[500],
+                            hintStyle: GoogleFonts.lexend(
+                              color: Tk.inkMuted,
                             ),
                             border: InputBorder.none,
                             contentPadding: const EdgeInsets.symmetric(
@@ -278,8 +279,8 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                               : const Icon(Icons.send, color: Colors.white),
                           style: IconButton.styleFrom(
                             backgroundColor: isLoading 
-                                ? Colors.grey 
-                                : Colors.green,
+                                ? Tk.inkMuted 
+                                : Tk.mintInk,
                             shape: const CircleBorder(),
                           ),
                         );

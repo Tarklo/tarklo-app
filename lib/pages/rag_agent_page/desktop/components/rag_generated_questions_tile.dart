@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../dto/rag/generated_questions_response.dart';
 import 'generated_questions_choice_dialog.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class RagGeneratedQuestionsTile extends StatelessWidget {
   final GeneratedQuestionsResponse response;
@@ -23,9 +24,9 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Corpus Used: ${response.corpusUsed}', style: GoogleFonts.jost(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text('Corpus Used: ${response.corpusUsed}', style: GoogleFonts.lexend(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
-            Text('Total Questions Generated: ${response.totalQuestionsGenerated}', style: GoogleFonts.jost(fontSize: 14)),
+            Text('Total Questions Generated: ${response.totalQuestionsGenerated}', style: GoogleFonts.lexend(fontSize: 14)),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
@@ -41,7 +42,7 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
             FilledButton.tonal(
               style: FilledButton.styleFrom(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Colors.blue[100],
+                backgroundColor: Tk.cobaltSoft,
               ),
               onPressed: () async {
                 await showDialog(
@@ -55,9 +56,9 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Select & Save Questions', style: GoogleFonts.jost(fontSize: 14)),
+                  Text('Select & Save Questions', style: GoogleFonts.lexend(fontSize: 14)),
                   const SizedBox(width: 8),
-                  Icon(Icons.save, size: 16, color: Colors.blue[800]),
+                  Icon(Icons.save, size: 16, color: Tk.cobaltStrong),
                 ],
               ),
             ),
@@ -70,7 +71,7 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
   Widget _buildCount(String label, int count) {
     return Chip(
       elevation: 0,
-      backgroundColor: Colors.grey.shade200,
+      backgroundColor: Tk.rule,
       shape: RoundedRectangleBorder(
         side: BorderSide(color: Colors.transparent, width: 0),
         borderRadius: BorderRadius.circular(8),

@@ -6,6 +6,7 @@ import '../../../../dto/agents/assignment_generator_response.dart';
 import '../../../../dto/agents/assessor_agent_response.dart';
 import 'assignment_generator_tile_mobile.dart';
 import 'assessor_agent_tile_mobile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MessageTileMobile extends StatelessWidget {
   final AIRawResponse message;
@@ -31,11 +32,11 @@ class MessageTileMobile extends StatelessWidget {
           if (!isUser) ...[
             CircleAvatar(
               radius: 16,
-              backgroundColor: Colors.green[100],
+              backgroundColor: Tk.mintSoft,
               child: Icon(
                 Icons.smart_toy,
                 size: 16,
-                color: Colors.green[800],
+                color: Tk.mintInk,
               ),
             ),
             const SizedBox(width: 8),
@@ -48,7 +49,7 @@ class MessageTileMobile extends StatelessWidget {
               ),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: isUser ? Colors.blue[100] : Colors.grey[100],
+                color: isUser ? Tk.cobaltSoft : Tk.paperSunk,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
                   topRight: const Radius.circular(16),
@@ -62,10 +63,10 @@ class MessageTileMobile extends StatelessWidget {
                   if (!isUser)
                     Text(
                       'Lumen Agent',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
-                        color: Colors.grey[700],
+                        color: Tk.inkMuted,
                       ),
                     ),
                   
@@ -73,9 +74,9 @@ class MessageTileMobile extends StatelessWidget {
                   
                   Text(
                     message.message,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 14,
-                      color: Colors.black87,
+                      color: Tk.ink,
                     ),
                   ),
 
@@ -109,9 +110,9 @@ class MessageTileMobile extends StatelessWidget {
                   
                   Text(
                     _formatTime(message.createdAt),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 10,
-                      color: Colors.grey[600],
+                      color: Tk.inkMuted,
                     ),
                   ),
                 ],
@@ -123,11 +124,11 @@ class MessageTileMobile extends StatelessWidget {
             const SizedBox(width: 8),
             CircleAvatar(
               radius: 16,
-              backgroundColor: Colors.blue[100],
+              backgroundColor: Tk.cobaltSoft,
               child: Icon(
                 Icons.person,
                 size: 16,
-                color: Colors.blue[800],
+                color: Tk.cobaltStrong,
               ),
             ),
           ],

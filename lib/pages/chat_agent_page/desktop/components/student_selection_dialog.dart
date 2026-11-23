@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tarklo/lib.dart';
 import '../../../../blocs/student/student_bloc.dart';
 import '../../../../models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentSelectionDialog extends StatefulWidget {
   final void Function(Student)? onStudentSelected;
@@ -44,14 +45,14 @@ class _StudentSelectionDialogState extends State<StudentSelectionDialog> {
                       child: Text(
                         'Select a Student',
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.poppins(fontSize: 106, fontWeight: FontWeight.w400, color: Colors.black),
+                        style: GoogleFonts.bricolageGrotesque(fontSize: 106, fontWeight: FontWeight.w400, color: Tk.ink),
                       ),
                     ),
                   ),
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.all(20.0),
-                      decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(30)),
+                      decoration: BoxDecoration(color: Tk.paperSunk, borderRadius: BorderRadius.circular(30)),
                       child: BlocBuilder<StudentBloc, StudentState>(
                         builder: (context, state) {
                           if (state is StudentOriginalSuccess) {
@@ -66,8 +67,8 @@ class _StudentSelectionDialogState extends State<StudentSelectionDialog> {
                                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
                                   padding: const EdgeInsets.all(14.0),
                                   child: ListTile(
-                                    title: Text(student.name, style: GoogleFonts.poppins(fontSize: 24)),
-                                    subtitle: Text(student.email, style: GoogleFonts.poppins(fontSize: 18)),
+                                    title: Text(student.name, style: GoogleFonts.bricolageGrotesque(fontSize: 24)),
+                                    subtitle: Text(student.email, style: GoogleFonts.lexend(fontSize: 18)),
                                     onTap: () {
                                       if (widget.onStudentSelected != null) {
                                         widget.onStudentSelected!(student);

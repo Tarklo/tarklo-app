@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../dto/agents/assignment_generator_response.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentGeneratorTileMobile extends StatelessWidget {
   final AssignmentGeneratorResponse response;
@@ -15,14 +16,14 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[300]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             response.title,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontWeight: FontWeight.w600,
               fontSize: 16,
             ),
@@ -31,9 +32,9 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
           
           Text(
             response.body,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 14,
-              color: Colors.grey[700],
+              color: Tk.inkMuted,
             ),
           ),
           const SizedBox(height: 12),
@@ -43,10 +44,10 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildCountChip('MCQ', response.mcqCount, Colors.blue),
-              _buildCountChip('NAT', response.natCount, Colors.green),
-              _buildCountChip('MSQ', response.msqCount, Colors.orange),
-              _buildCountChip('Subjective', response.subjectiveCount, Colors.purple),
+              _buildCountChip('MCQ', response.mcqCount, Tk.cobalt),
+              _buildCountChip('NAT', response.natCount, Tk.mintInk),
+              _buildCountChip('MSQ', response.msqCount, Tk.coralInk),
+              _buildCountChip('Subjective', response.subjectiveCount, Tk.cobalt),
             ],
           ),
           const SizedBox(height: 16),
@@ -61,11 +62,11 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
               icon: const Icon(Icons.assignment, size: 18),
               label: Text(
                 'View Assignments',
-                style: GoogleFonts.poppins(fontSize: 14),
+                style: GoogleFonts.lexend(fontSize: 14),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue[50],
-                foregroundColor: Colors.blue[800],
+                backgroundColor: Tk.cobaltSoft,
+                foregroundColor: Tk.cobaltStrong,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
@@ -91,7 +92,7 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 12,
               color: color,
               fontWeight: FontWeight.w500,
@@ -100,7 +101,7 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             count.toString(),
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 12,
               color: color,
               fontWeight: FontWeight.w600,

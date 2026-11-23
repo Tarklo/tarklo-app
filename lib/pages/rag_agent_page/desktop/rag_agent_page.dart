@@ -15,6 +15,7 @@ import '../../../blocs/rag_document/rag_document_bloc.dart';
 import '../../../constants/app_constants.dart';
 import '../../../repositories/ai/rag_agent_repository.dart';
 import 'components/rag_message_tile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class RagAgentPageDesktop extends StatefulWidget {
   /// TODO: Replace with actual teacher ID
@@ -34,10 +35,10 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
   Timer? _refreshTimer;
 
   final Map<String, (Color, Color)> _statusColors = {
-    'completed': (Colors.green.shade100, Colors.green.shade700),
-    'error': (Colors.red.shade100, Colors.red.shade700),
-    'pending': (Colors.blue.shade100, Colors.blue.shade700),
-    'failed': (Colors.grey.shade100, Colors.grey.shade700),
+    'completed': (Tk.mintSoft, Tk.mintInk),
+    'error': (Tk.dangerSoft, Tk.danger),
+    'pending': (Tk.cobaltSoft, Tk.cobalt),
+    'failed': (Tk.paperSunk, Tk.inkMuted),
   };
 
   @override
@@ -86,7 +87,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
     return ResponsiveScaledBox(
       width: AppConstants.desktopScaleWidth,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         body: SingleChildScrollView(
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 100, vertical: 50),
@@ -100,9 +101,9 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                       "Knowledge Based Generation",
                       maxLines: 2,
                       minFontSize: 80,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.bricolageGrotesque(
                         fontSize: 80,
-                        color: Colors.black,
+                        color: Tk.ink,
                       ),
                     ),
                   ),
@@ -116,7 +117,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                       child: Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: Colors.grey[100],
+                          color: Tk.paperSunk,
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: Column(
@@ -149,9 +150,9 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                 (context) => Center(
                                                   child: Text(
                                                     'Start Your Chat',
-                                                    style: GoogleFonts.poppins(
+                                                    style: GoogleFonts.bricolageGrotesque(
                                                       fontSize: 38,
-                                                      color: Colors.grey[500],
+                                                      color: Tk.inkMuted,
                                                     ),
                                                   ),
                                                 ),
@@ -185,7 +186,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                         borderRadius: BorderRadius.circular(30),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: Colors.grey.withValues(
+                                            color: Tk.inkMuted.withValues(
                                               alpha: 0.4,
                                             ),
                                             blurRadius: 10,
@@ -195,9 +196,9 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                       ),
                                       child: TextField(
                                         controller: _textController,
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.lexend(
                                           fontSize: 16,
-                                          color: Colors.black87,
+                                          color: Tk.ink,
                                         ),
                                         decoration: const InputDecoration(
                                           contentPadding: EdgeInsets.symmetric(
@@ -222,10 +223,10 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                   // IconButton(
                                   //   padding: const EdgeInsets.all(20.0),
                                   //   style: IconButton.styleFrom(
-                                  //     backgroundColor: Colors.blue[100],
+                                  //     backgroundColor: Tk.cobaltSoft,
                                   //     shape: const CircleBorder(),
                                   //   ),
-                                  //   icon: const Icon(Icons.attach_file, color: Colors.blue),
+                                  //   icon: const Icon(Icons.attach_file, color: Tk.cobalt),
                                   //   tooltip: 'Attach PDF URL',
                                   //   onPressed: _showFileUrlDialog,
                                   // ),
@@ -234,7 +235,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                       return IconButton(
                                         padding: const EdgeInsets.all(20.0),
                                         style: IconButton.styleFrom(
-                                          backgroundColor: Colors.green[100],
+                                          backgroundColor: Tk.mintSoft,
                                           shape: CircleBorder(),
                                         ),
                                         icon:
@@ -246,14 +247,14 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                   height: 24,
                                                   child:
                                                       CircularProgressIndicator(
-                                                        color: Colors.green,
+                                                        color: Tk.mintInk,
                                                         strokeWidth: 1.7,
                                                       ),
                                                 ),
                                               )
                                             : const Icon(
                                                 Icons.send,
-                                                color: Colors.green,
+                                                color: Tk.mintInk,
                                               ),
                                         onPressed:
                                             (state is! RagAgentStateUpdate ||
@@ -275,7 +276,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                       child: Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: Colors.grey[100],
+                          color: Tk.paperSunk,
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: SizedBox(
@@ -287,18 +288,18 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                 "Documents",
                                 maxLines: 2,
                                 minFontSize: 40,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.bricolageGrotesque(
                                   fontSize: 40,
-                                  color: Colors.black,
+                                  color: Tk.ink,
                                 ),
                               ),
                               const SizedBox(height: 20),
                               AutoSizeText(
                                 "This is a RAG Agent that can answer questions based on the provided context.",
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontSize: 20,
-                                  color: Colors.black54,
+                                  color: Tk.inkMuted,
                                 ),
                               ),
                               const SizedBox(height: 20),
@@ -369,7 +370,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                   BorderRadius.circular(12),
                                               boxShadow: [
                                                 BoxShadow(
-                                                  color: Colors.grey.withValues(
+                                                  color: Tk.inkMuted.withValues(
                                                     alpha: 0.2,
                                                   ),
                                                   blurRadius: 5,
@@ -382,7 +383,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                               children: [
                                                 const Icon(
                                                   Icons.insert_drive_file,
-                                                  color: Colors.blue,
+                                                  color: Tk.cobalt,
                                                 ),
                                                 Expanded(
                                                   child: Column(
@@ -404,7 +405,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                             .ellipsis,
                                                         style: const TextStyle(
                                                           fontSize: 12,
-                                                          color: Colors.grey,
+                                                          color: Tk.inkMuted,
                                                         ),
                                                       ),
                                                     ],
@@ -413,13 +414,13 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                 Chip(
                                                   label: Text(
                                                     doc.status,
-                                                    style: GoogleFonts.poppins(
+                                                    style: GoogleFonts.lexend(
                                                       fontSize: 12,
                                                       color:
                                                           _statusColors[doc
                                                                   .status]
                                                               ?.$2 ??
-                                                          Colors.black,
+                                                          Tk.ink,
                                                     ),
                                                   ),
                                                   backgroundColor:
@@ -440,12 +441,12 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                   ),
                                                   style: IconButton.styleFrom(
                                                     backgroundColor:
-                                                        Colors.blue[100],
+                                                        Tk.cobaltSoft,
                                                     shape: const CircleBorder(),
                                                   ),
                                                   icon: const Icon(
                                                     Icons.remove_red_eye,
-                                                    color: Colors.blue,
+                                                    color: Tk.cobalt,
                                                   ),
                                                   tooltip: 'View Document',
                                                   onPressed: () async {
@@ -494,12 +495,12 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                   ),
                                                   style: IconButton.styleFrom(
                                                     backgroundColor:
-                                                        Colors.red[100],
+                                                        Tk.dangerSoft,
                                                     shape: const CircleBorder(),
                                                   ),
                                                   icon: const Icon(
                                                     Icons.delete,
-                                                    color: Colors.red,
+                                                    color: Tk.danger,
                                                   ),
                                                   tooltip: 'Delete Document',
                                                   onPressed: () async {
@@ -531,7 +532,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                               'Delete',
                                                               style: TextStyle(
                                                                 color:
-                                                                    Colors.red,
+                                                                    Tk.danger,
                                                               ),
                                                             ),
                                                           ),
@@ -575,8 +576,8 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                     padding: const EdgeInsets.only(top: 12.0),
                                     child: FilledButton.tonal(
                                       style: FilledButton.styleFrom(
-                                        backgroundColor: Colors.orange[100],
-                                        foregroundColor: Colors.black,
+                                        backgroundColor: Tk.coralSoft,
+                                        foregroundColor: Tk.ink,
                                         padding: const EdgeInsets.symmetric(
                                           vertical: 20,
                                           horizontal: 24,
@@ -617,13 +618,13 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                         children: [
                                           Icon(
                                             Icons.add,
-                                            color: Colors.orange.shade700,
+                                            color: Tk.coralInk,
                                           ),
                                           Text(
                                             'Add Documents',
-                                            style: GoogleFonts.poppins(
+                                            style: GoogleFonts.lexend(
                                               fontSize: 16,
-                                              color: Colors.orange.shade700,
+                                              color: Tk.coralInk,
                                             ),
                                           ),
                                         ],
@@ -634,8 +635,8 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                     padding: const EdgeInsets.only(top: 12.0),
                                     child: FilledButton.tonal(
                                       style: FilledButton.styleFrom(
-                                        backgroundColor: Colors.blue[100],
-                                        foregroundColor: Colors.black,
+                                        backgroundColor: Tk.cobaltSoft,
+                                        foregroundColor: Tk.ink,
                                         padding: const EdgeInsets.symmetric(
                                           vertical: 20,
                                           horizontal: 24,
@@ -661,13 +662,13 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                         children: [
                                           const Icon(
                                             Icons.refresh,
-                                            color: Colors.blue,
+                                            color: Tk.cobalt,
                                           ),
                                           Text(
                                             'Refresh Documents',
-                                            style: GoogleFonts.poppins(
+                                            style: GoogleFonts.lexend(
                                               fontSize: 16,
-                                              color: Colors.blue,
+                                              color: Tk.cobalt,
                                             ),
                                           ),
                                         ],

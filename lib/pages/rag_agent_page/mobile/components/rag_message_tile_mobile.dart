@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:tarklo/pages/rag_agent_page/desktop/components/rag_generated_questions_tile.dart';
 import '../../../../dto/rag/generated_questions_response.dart';
 import '../../../../dto/rag/rag_agent_response.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class RagMessageTileMobile extends StatelessWidget {
   final RagAgentResponse message;
@@ -31,13 +32,13 @@ class RagMessageTileMobile extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: Colors.green[100],
+                color: Tk.mintSoft,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.smart_toy,
                 size: 20,
-                color: Colors.green[700],
+                color: Tk.mintInk,
               ),
             ),
             const SizedBox(width: 8),
@@ -56,8 +57,8 @@ class RagMessageTileMobile extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: isUser 
-                        ? Colors.blue[100] 
-                        : Colors.green[50],
+                        ? Tk.cobaltSoft 
+                        : Tk.mintSoft,
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(16),
                       topRight: const Radius.circular(16),
@@ -70,8 +71,8 @@ class RagMessageTileMobile extends StatelessWidget {
                     ),
                     border: Border.all(
                       color: isUser 
-                          ? Colors.blue.withValues(alpha: 0.2)
-                          : Colors.green.withValues(alpha: 0.2),
+                          ? Tk.cobalt.withValues(alpha: 0.2)
+                          : Tk.mintInk.withValues(alpha: 0.2),
                       width: 1,
                     ),
                   ),
@@ -81,12 +82,12 @@ class RagMessageTileMobile extends StatelessWidget {
                       // Agent Name
                       Text(
                         isUser ? 'You' : 'RAG Agent',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontWeight: FontWeight.w600,
                           fontSize: 12,
                           color: isUser 
-                              ? Colors.blue[700]
-                              : Colors.green[700],
+                              ? Tk.cobalt
+                              : Tk.mintInk,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -94,9 +95,9 @@ class RagMessageTileMobile extends StatelessWidget {
                       // Message Content
                       Text(
                         message.message,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 14,
-                          color: Colors.black87,
+                          color: Tk.ink,
                           height: 1.4,
                         ),
                       ),
@@ -118,9 +119,9 @@ class RagMessageTileMobile extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 4, left: 8, right: 8),
                   child: Text(
                     _formatTime(message.createdAt),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 10,
-                      color: Colors.grey[600],
+                      color: Tk.inkMuted,
                     ),
                   ),
                 ),
@@ -134,13 +135,13 @@ class RagMessageTileMobile extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: Colors.blue[100],
+                color: Tk.cobaltSoft,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.person,
                 size: 20,
-                color: Colors.blue[700],
+                color: Tk.cobalt,
               ),
             ),
           ],

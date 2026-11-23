@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../dto/agents/assessor_agent_response.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssessorAgentTileMobile extends StatelessWidget {
   final AssessorAgentResponse response;
@@ -14,14 +15,14 @@ class AssessorAgentTileMobile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[300]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Assessment Summary',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontWeight: FontWeight.w600,
               fontSize: 16,
             ),
@@ -32,7 +33,7 @@ class AssessorAgentTileMobile extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.blue[50],
+              color: Tk.cobaltSoft,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -42,11 +43,11 @@ class AssessorAgentTileMobile extends StatelessWidget {
                   children: [
                     Text(
                       'Total Points:',
-                      style: GoogleFonts.poppins(fontSize: 14),
+                      style: GoogleFonts.lexend(fontSize: 14),
                     ),
                     Text(
                       '${response.totalPointsAwarded} / ${response.totalMaxPoints}',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -59,11 +60,11 @@ class AssessorAgentTileMobile extends StatelessWidget {
                   children: [
                     Text(
                       'Percentage:',
-                      style: GoogleFonts.poppins(fontSize: 14),
+                      style: GoogleFonts.lexend(fontSize: 14),
                     ),
                     Text(
                       '${response.percentageScore.toStringAsFixed(1)}%',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: _getScoreColor(response.percentageScore),
@@ -80,28 +81,28 @@ class AssessorAgentTileMobile extends StatelessWidget {
             _buildResultSection(
               'MCQ Results',
               response.mcqResults!.length,
-              Colors.blue,
+              Tk.cobalt,
             ),
             
           if (response.msqResults != null && response.msqResults!.isNotEmpty)
             _buildResultSection(
               'MSQ Results',
               response.msqResults!.length,
-              Colors.green,
+              Tk.mintInk,
             ),
             
           if (response.natResults != null && response.natResults!.isNotEmpty)
             _buildResultSection(
               'NAT Results',
               response.natResults!.length,
-              Colors.orange,
+              Tk.coralInk,
             ),
             
           if (response.subjectiveResults != null && response.subjectiveResults!.isNotEmpty)
             _buildResultSection(
               'Subjective Results',
               response.subjectiveResults!.length,
-              Colors.purple,
+              Tk.cobalt,
             ),
         ],
       ),
@@ -131,7 +132,7 @@ class AssessorAgentTileMobile extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
@@ -139,9 +140,9 @@ class AssessorAgentTileMobile extends StatelessWidget {
             ),
             Text(
               '$count questions',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 12,
-                color: Colors.grey[600],
+                color: Tk.inkMuted,
               ),
             ),
           ],
@@ -151,8 +152,8 @@ class AssessorAgentTileMobile extends StatelessWidget {
   }
 
   Color _getScoreColor(double percentage) {
-    if (percentage >= 80) return Colors.green;
-    if (percentage >= 60) return Colors.orange;
-    return Colors.red;
+    if (percentage >= 80) return Tk.mintInk;
+    if (percentage >= 60) return Tk.coralInk;
+    return Tk.danger;
   }
 }

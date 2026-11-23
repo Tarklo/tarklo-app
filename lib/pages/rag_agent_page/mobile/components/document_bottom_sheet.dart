@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../blocs/rag_document/rag_document_bloc.dart';
 import '../../../../repositories/ai/rag_agent_repository.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class DocumentBottomSheet extends StatelessWidget {
   final String corpusName;
@@ -35,7 +36,7 @@ class DocumentBottomSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: Tk.rule,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -45,14 +46,14 @@ class DocumentBottomSheet extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    Icon(Icons.folder_open, color: Colors.blue[700]),
+                    Icon(Icons.folder_open, color: Tk.cobalt),
                     const SizedBox(width: 8),
                     Text(
                       'Document Management',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: Tk.ink,
                       ),
                     ),
                     const Spacer(),
@@ -60,7 +61,7 @@ class DocumentBottomSheet extends StatelessWidget {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(Icons.close),
                       style: IconButton.styleFrom(
-                        backgroundColor: Colors.grey[100],
+                        backgroundColor: Tk.paperSunk,
                         shape: const CircleBorder(),
                       ),
                     ),
@@ -103,11 +104,11 @@ class DocumentBottomSheet extends StatelessWidget {
                         icon: const Icon(Icons.add, size: 20),
                         label: Text(
                           'Add PDF',
-                          style: GoogleFonts.poppins(fontSize: 14),
+                          style: GoogleFonts.lexend(fontSize: 14),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.orange[100],
-                          foregroundColor: Colors.orange[700],
+                          backgroundColor: Tk.coralSoft,
+                          foregroundColor: Tk.coralInk,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
@@ -127,11 +128,11 @@ class DocumentBottomSheet extends StatelessWidget {
                         icon: const Icon(Icons.refresh, size: 20),
                         label: Text(
                           'Refresh',
-                          style: GoogleFonts.poppins(fontSize: 14),
+                          style: GoogleFonts.lexend(fontSize: 14),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue[100],
-                          foregroundColor: Colors.blue[700],
+                          backgroundColor: Tk.cobaltSoft,
+                          foregroundColor: Tk.cobalt,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
@@ -182,14 +183,14 @@ class DocumentBottomSheet extends StatelessWidget {
                             Icon(
                               Icons.error_outline,
                               size: 48,
-                              color: Colors.red[400],
+                              color: Tk.danger,
                             ),
                             const SizedBox(height: 16),
                             Text(
                               state.message,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 16,
-                                color: Colors.red[600],
+                                color: Tk.danger,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -206,22 +207,22 @@ class DocumentBottomSheet extends StatelessWidget {
                               Icon(
                                 Icons.description_outlined,
                                 size: 48,
-                                color: Colors.grey[400],
+                                color: Tk.ruleStrong,
                               ),
                               const SizedBox(height: 16),
                               Text(
                                 'No documents found',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontSize: 18,
-                                  color: Colors.grey[600],
+                                  color: Tk.inkMuted,
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
                                 'Add your first PDF document to get started',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontSize: 14,
-                                  color: Colors.grey[500],
+                                  color: Tk.inkMuted,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -239,10 +240,10 @@ class DocumentBottomSheet extends StatelessWidget {
                           return Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: Colors.grey[50],
+                              color: Tk.paperSunk,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: Colors.grey.withValues(alpha: 0.2),
+                                color: Tk.inkMuted.withValues(alpha: 0.2),
                               ),
                             ),
                             child: Column(
@@ -253,12 +254,12 @@ class DocumentBottomSheet extends StatelessWidget {
                                     Container(
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
-                                        color: Colors.red[100],
+                                        color: Tk.dangerSoft,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Icon(
                                         Icons.picture_as_pdf,
-                                        color: Colors.red[700],
+                                        color: Tk.danger,
                                         size: 20,
                                       ),
                                     ),
@@ -270,18 +271,18 @@ class DocumentBottomSheet extends StatelessWidget {
                                         children: [
                                           Text(
                                             doc.displayName,
-                                            style: GoogleFonts.poppins(
+                                            style: GoogleFonts.lexend(
                                               fontSize: 14,
                                               fontWeight: FontWeight.w500,
-                                              color: Colors.black87,
+                                              color: Tk.ink,
                                             ),
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                           Text(
                                             'Uploaded: ${DateTime.parse(doc.createdAt).toLocal().toString().split('.')[0]}',
-                                            style: GoogleFonts.poppins(
+                                            style: GoogleFonts.lexend(
                                               fontSize: 12,
-                                              color: Colors.grey[600],
+                                              color: Tk.inkMuted,
                                             ),
                                             overflow: TextOverflow.ellipsis,
                                           ),
@@ -339,14 +340,14 @@ class DocumentBottomSheet extends StatelessWidget {
                                         ),
                                         label: Text(
                                           'View',
-                                          style: GoogleFonts.poppins(
+                                          style: GoogleFonts.lexend(
                                             fontSize: 12,
                                           ),
                                         ),
                                         style: OutlinedButton.styleFrom(
-                                          foregroundColor: Colors.blue[700],
+                                          foregroundColor: Tk.cobalt,
                                           side: BorderSide(
-                                            color: Colors.blue.withValues(
+                                            color: Tk.cobalt.withValues(
                                               alpha: 0.3,
                                             ),
                                           ),
@@ -365,13 +366,13 @@ class DocumentBottomSheet extends StatelessWidget {
                                             builder: (context) => AlertDialog(
                                               title: Text(
                                                 'Delete Document',
-                                                style: GoogleFonts.poppins(
+                                                style: GoogleFonts.lexend(
                                                   fontSize: 18,
                                                 ),
                                               ),
                                               content: Text(
                                                 'Are you sure you want to delete "${doc.displayName}"?',
-                                                style: GoogleFonts.poppins(
+                                                style: GoogleFonts.lexend(
                                                   fontSize: 14,
                                                 ),
                                               ),
@@ -383,7 +384,7 @@ class DocumentBottomSheet extends StatelessWidget {
                                                   child: Text(
                                                     'Cancel',
                                                     style:
-                                                        GoogleFonts.poppins(),
+                                                        GoogleFonts.lexend(),
                                                   ),
                                                 ),
                                                 TextButton(
@@ -392,8 +393,8 @@ class DocumentBottomSheet extends StatelessWidget {
                                                   ).pop(true),
                                                   child: Text(
                                                     'Delete',
-                                                    style: GoogleFonts.poppins(
-                                                      color: Colors.red,
+                                                    style: GoogleFonts.lexend(
+                                                      color: Tk.danger,
                                                     ),
                                                   ),
                                                 ),
@@ -419,14 +420,14 @@ class DocumentBottomSheet extends StatelessWidget {
                                         ),
                                         label: Text(
                                           'Delete',
-                                          style: GoogleFonts.poppins(
+                                          style: GoogleFonts.lexend(
                                             fontSize: 12,
                                           ),
                                         ),
                                         style: OutlinedButton.styleFrom(
-                                          foregroundColor: Colors.red[700],
+                                          foregroundColor: Tk.danger,
                                           side: BorderSide(
-                                            color: Colors.red.withValues(
+                                            color: Tk.danger.withValues(
                                               alpha: 0.3,
                                             ),
                                           ),

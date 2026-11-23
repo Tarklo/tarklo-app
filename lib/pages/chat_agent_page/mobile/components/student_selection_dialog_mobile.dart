@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../blocs/student/student_bloc.dart';
 import '../../../../models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentSelectionDialogMobile extends StatefulWidget {
   final void Function(Student)? onStudentSelected;
@@ -29,7 +30,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
         appBar: AppBar(
           title: Text(
             'Select Student',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 18,
               fontWeight: FontWeight.w600,
             ),
@@ -56,18 +57,18 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                       margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: Colors.green[100],
+                          backgroundColor: Tk.mintSoft,
                           child: Text(
                             student.name.isNotEmpty ? student.name[0].toUpperCase() : 'S',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontWeight: FontWeight.w600,
-                              color: Colors.green[800],
+                              color: Tk.mintInk,
                             ),
                           ),
                         ),
                         title: Text(
                           student.name,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                           ),
@@ -77,17 +78,17 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                           children: [
                             Text(
                               student.email,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 14,
-                                color: Colors.grey[600],
+                                color: Tk.inkMuted,
                               ),
                             ),
                             if (student.rollNo != null)
                               Text(
                                 'Roll No: ${student.rollNo}',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontSize: 12,
-                                  color: Colors.grey[500],
+                                  color: Tk.inkMuted,
                                 ),
                               ),
                           ],
@@ -108,14 +109,14 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                           Icon(
                             Icons.school_outlined,
                             size: 64,
-                            color: Colors.grey[400],
+                            color: Tk.ruleStrong,
                           ),
                           const SizedBox(height: 16),
                           Text(
                             'No students found',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
-                              color: Colors.grey[600],
+                              color: Tk.inkMuted,
                             ),
                           ),
                         ],
@@ -128,14 +129,14 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                           Icon(
                             Icons.error_outline,
                             size: 64,
-                            color: Colors.red[400],
+                            color: Tk.danger,
                           ),
                           const SizedBox(height: 16),
                           Text(
                             'Error loading students',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
-                              color: Colors.red[600],
+                              color: Tk.danger,
                             ),
                           ),
                         ],
@@ -151,14 +152,14 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                       Icon(
                         Icons.error_outline,
                         size: 64,
-                        color: Colors.red[400],
+                        color: Tk.danger,
                       ),
                       const SizedBox(height: 16),
                       Text(
                         'Failed to load students',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 16,
-                          color: Colors.red[600],
+                          color: Tk.danger,
                         ),
                       ),
                     ],

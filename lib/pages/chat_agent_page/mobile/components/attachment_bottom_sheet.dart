@@ -6,6 +6,7 @@ import '../../../../models/students.dart';
 import '../../../../models/assignments.dart';
 import 'student_selection_dialog_mobile.dart';
 import 'assignment_selection_dialog_mobile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AttachmentBottomSheet extends StatelessWidget {
   final Function(PlatformFile) onFileSelected;
@@ -74,7 +75,7 @@ class AttachmentBottomSheet extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: Tk.rule,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -86,7 +87,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                 children: [
                   Text(
                     'Add Attachment',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
                     ),
@@ -98,7 +99,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                     icon: Icons.file_copy,
                     title: 'File',
                     subtitle: 'Attach a document, image, or audio file',
-                    color: Colors.blue,
+                    color: Tk.cobalt,
                     onTap: () async {
                       context.pop();
                       final file = await _pickSupportedFile(context);
@@ -115,7 +116,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                     icon: Icons.school_outlined,
                     title: 'Student',
                     subtitle: 'Select a student for context',
-                    color: Colors.green,
+                    color: Tk.mintInk,
                     onTap: () async {
                       context.pop();
                       final student = await showDialog<Student?>(
@@ -135,7 +136,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                     icon: Icons.assignment,
                     title: 'Assignment',
                     subtitle: 'Select an assignment for context',
-                    color: Colors.orange,
+                    color: Tk.coralInk,
                     onTap: () async {
                       context.pop();
                       final assignment = await showDialog<Assignment?>(
@@ -171,7 +172,7 @@ class AttachmentBottomSheet extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey[300]!),
+          border: Border.all(color: Tk.rule),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
@@ -195,7 +196,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -203,9 +204,9 @@ class AttachmentBottomSheet extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 14,
-                      color: Colors.grey[600],
+                      color: Tk.inkMuted,
                     ),
                   ),
                 ],
@@ -213,7 +214,7 @@ class AttachmentBottomSheet extends StatelessWidget {
             ),
             Icon(
               Icons.chevron_right,
-              color: Colors.grey[400],
+              color: Tk.ruleStrong,
             ),
           ],
         ),

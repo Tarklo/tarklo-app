@@ -13,6 +13,7 @@ import '../../../blocs/chat_agent/chat_agent_bloc.dart';
 import '../../../constants/app_constants.dart';
 import '../../../models/assignments.dart';
 import '../../../models/students.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ChatAgentPageDesktop extends StatefulWidget {
   /// TODO - Replace with actual teacher ID
@@ -79,7 +80,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
     return ResponsiveScaledBox(
       width: AppConstants.desktopScaleWidth,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         body: SingleChildScrollView(
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 100, vertical: 50),
@@ -93,7 +94,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                       "Lumen Agent",
                       maxLines: 2,
                       minFontSize: 80,
-                      style: GoogleFonts.poppins(fontSize: 80, color: Colors.black),
+                      style: GoogleFonts.bricolageGrotesque(fontSize: 80, color: Tk.ink),
                     ),
                   ),
                 ),
@@ -101,7 +102,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
 
                 Container(
                   padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(30)),
+                  decoration: BoxDecoration(color: Tk.paperSunk, borderRadius: BorderRadius.circular(30)),
                   child: Column(
                     spacing: 14,
                     children: [
@@ -126,7 +127,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                   noItemsFoundIndicatorBuilder: (context) => Center(
                                     child: Text(
                                       'Start Your Chat',
-                                      style: GoogleFonts.poppins(fontSize: 38, color: Colors.grey[500]),
+                                      style: GoogleFonts.bricolageGrotesque(fontSize: 38, color: Tk.inkMuted),
                                     ),
                                   ),
                                   firstPageErrorIndicatorBuilder: (context) =>
@@ -143,23 +144,23 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
 
                       if (_selectedFile != null)
                         Container(
-                          decoration: BoxDecoration(color: Colors.blue[50], borderRadius: BorderRadius.circular(30)),
+                          decoration: BoxDecoration(color: Tk.cobaltSoft, borderRadius: BorderRadius.circular(30)),
                           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 21),
                           child: Row(
                             spacing: 20,
                             children: [
-                              const Icon(Icons.file_copy, color: Colors.blue),
+                              const Icon(Icons.file_copy, color: Tk.cobalt),
                               Expanded(
                                 child: Text(
                                   _selectedFile!.name,
-                                  style: GoogleFonts.jost(fontSize: 16, color: Colors.blue[800]),
+                                  style: GoogleFonts.lexend(fontSize: 16, color: Tk.cobaltStrong),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.close, color: Colors.blue),
+                                icon: const Icon(Icons.close, color: Tk.cobalt),
                                 style: IconButton.styleFrom(
-                                  backgroundColor: Colors.blue.shade100,
+                                  backgroundColor: Tk.cobaltSoft,
                                   shape: CircleBorder(),
                                 ),
                                 tooltip: 'Unselect file',
@@ -175,23 +176,23 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
 
                       if (_selectedStudent != null)
                         Container(
-                          decoration: BoxDecoration(color: Colors.green[50], borderRadius: BorderRadius.circular(30)),
+                          decoration: BoxDecoration(color: Tk.mintSoft, borderRadius: BorderRadius.circular(30)),
                           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 21),
                           child: Row(
                             spacing: 20,
                             children: [
-                              const Icon(Icons.school_outlined, color: Colors.green),
+                              const Icon(Icons.school_outlined, color: Tk.mintInk),
                               Expanded(
                                 child: Text(
                                   _selectedStudent!.name,
-                                  style: GoogleFonts.jost(fontSize: 16, color: Colors.green[800]),
+                                  style: GoogleFonts.lexend(fontSize: 16, color: Tk.mintInk),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.close, color: Colors.green),
+                                icon: const Icon(Icons.close, color: Tk.mintInk),
                                 style: IconButton.styleFrom(
-                                  backgroundColor: Colors.green.shade100,
+                                  backgroundColor: Tk.mintSoft,
                                   shape: CircleBorder(),
                                 ),
                                 tooltip: 'Unselect student',
@@ -207,23 +208,23 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
 
                       if (_selectedAssignment != null)
                         Container(
-                          decoration: BoxDecoration(color: Colors.orange[50], borderRadius: BorderRadius.circular(30)),
+                          decoration: BoxDecoration(color: Tk.coralSoft, borderRadius: BorderRadius.circular(30)),
                           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 21),
                           child: Row(
                             spacing: 20,
                             children: [
-                              const Icon(Icons.assignment_outlined, color: Colors.orange),
+                              const Icon(Icons.assignment_outlined, color: Tk.coralInk),
                               Expanded(
                                 child: Text(
                                   _selectedAssignment!.title,
-                                  style: GoogleFonts.jost(fontSize: 16, color: Colors.orange[800]),
+                                  style: GoogleFonts.lexend(fontSize: 16, color: Tk.coralInk),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.close, color: Colors.orange),
+                                icon: const Icon(Icons.close, color: Tk.coralInk),
                                 style: IconButton.styleFrom(
-                                  backgroundColor: Colors.orange.shade100,
+                                  backgroundColor: Tk.coralSoft,
                                   shape: CircleBorder(),
                                 ),
                                 tooltip: 'Unselect assignment',
@@ -249,7 +250,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                   borderRadius: BorderRadius.circular(30),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.grey.withValues(alpha: 0.4),
+                                      color: Tk.inkMuted.withValues(alpha: 0.4),
                                       blurRadius: 10,
                                       offset: const Offset(0, 4),
                                     ),
@@ -257,7 +258,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                 ),
                                 child: TextField(
                                   controller: _textController,
-                                  style: GoogleFonts.poppins(fontSize: 16, color: Colors.black87),
+                                  style: GoogleFonts.lexend(fontSize: 16, color: Tk.ink),
                                   decoration: const InputDecoration(
                                     contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 20),
                                     fillColor: Colors.white,
@@ -296,7 +297,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                 return IconButton(
                                   padding: const EdgeInsets.all(20.0),
                                   style: IconButton.styleFrom(
-                                    backgroundColor: Colors.green[100],
+                                    backgroundColor: Tk.mintSoft,
                                     shape: CircleBorder(),
                                   ),
                                   icon: (state is ChatAgentStateUpdated && state.state.isLoading)
@@ -304,10 +305,10 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                           child: SizedBox(
                                             width: 24,
                                             height: 24,
-                                            child: CircularProgressIndicator(color: Colors.green, strokeWidth: 1.7),
+                                            child: CircularProgressIndicator(color: Tk.mintInk, strokeWidth: 1.7),
                                           ),
                                         )
-                                      : const Icon(Icons.send, color: Colors.green),
+                                      : const Icon(Icons.send, color: Tk.mintInk),
                                   onPressed: (state is! ChatAgentStateUpdated || (state.state.isLoading))
                                       ? () {}
                                       : () => _sendMessage(context),

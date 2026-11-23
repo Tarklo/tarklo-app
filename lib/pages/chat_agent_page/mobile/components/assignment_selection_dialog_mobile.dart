@@ -6,6 +6,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../blocs/assignment/assignment_bloc.dart';
 import '../../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentSelectionDialogMobile extends StatefulWidget {
   final void Function(Assignment)? onAssignmentSelected;
@@ -36,7 +37,7 @@ class _AssignmentSelectionDialogMobileState
         appBar: AppBar(
           title: Text(
             'Select Assignment',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 18,
               fontWeight: FontWeight.w600,
             ),
@@ -65,24 +66,24 @@ class _AssignmentSelectionDialogMobileState
                       margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: Colors.orange[100],
+                          backgroundColor: Tk.coralSoft,
                           child: Icon(
                             Icons.assignment,
-                            color: Colors.orange[800],
+                            color: Tk.coralInk,
                           ),
                         ),
                         title: Text(
                           assignment.title,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                         subtitle: Text(
                           assignment.body,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 14,
-                            color: Colors.grey[600],
+                            color: Tk.inkMuted,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -103,14 +104,14 @@ class _AssignmentSelectionDialogMobileState
                           Icon(
                             Icons.assignment_outlined,
                             size: 64,
-                            color: Colors.grey[400],
+                            color: Tk.ruleStrong,
                           ),
                           const SizedBox(height: 16),
                           Text(
                             'No assignments found',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
-                              color: Colors.grey[600],
+                              color: Tk.inkMuted,
                             ),
                           ),
                         ],
@@ -123,14 +124,14 @@ class _AssignmentSelectionDialogMobileState
                           Icon(
                             Icons.error_outline,
                             size: 64,
-                            color: Colors.red[400],
+                            color: Tk.danger,
                           ),
                           const SizedBox(height: 16),
                           Text(
                             'Error loading assignments',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
-                              color: Colors.red[600],
+                              color: Tk.danger,
                             ),
                           ),
                         ],
@@ -146,14 +147,14 @@ class _AssignmentSelectionDialogMobileState
                       Icon(
                         Icons.error_outline,
                         size: 64,
-                        color: Colors.red[400],
+                        color: Tk.danger,
                       ),
                       const SizedBox(height: 16),
                       Text(
                         'Failed to load assignments',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 16,
-                          color: Colors.red[600],
+                          color: Tk.danger,
                         ),
                       ),
                     ],

@@ -10,6 +10,7 @@ import '../../../blocs/chat_agent/chat_agent_bloc.dart';
 import '../../../models/assignments.dart';
 import '../../../models/students.dart';
 import 'components/attachment_bottom_sheet.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ChatAgentPageMobile extends StatefulWidget {
   /// TODO - Replace with actual teacher ID
@@ -129,11 +130,11 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
       },
       child: Scaffold(
         key: _scaffoldKey,
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         appBar: AppBar(
           title: Text(
             "Lumen Agent",
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
             ),
@@ -170,14 +171,14 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                                     Icon(
                                       Icons.chat_bubble_outline,
                                       size: 64,
-                                      color: Colors.grey[400],
+                                      color: Tk.ruleStrong,
                                     ),
                                     const SizedBox(height: 16),
                                     Text(
                                       'Start a conversation with Lumen Agent',
-                                      style: GoogleFonts.poppins(
+                                      style: GoogleFonts.lexend(
                                         fontSize: 16,
-                                        color: Colors.grey[600],
+                                        color: Tk.inkMuted,
                                       ),
                                     ),
                                   ],
@@ -187,8 +188,8 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                                   Center(
                                     child: Text(
                                       'Error loading messages',
-                                      style: GoogleFonts.poppins(
-                                        color: Colors.red,
+                                      style: GoogleFonts.lexend(
+                                        color: Tk.danger,
                                       ),
                                     ),
                                   ),
@@ -198,7 +199,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                       return Center(
                         child: Text(
                           state.message,
-                          style: GoogleFonts.poppins(color: Colors.red),
+                          style: GoogleFonts.lexend(color: Tk.danger),
                         ),
                       );
                     }
@@ -216,7 +217,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.grey[100],
+                  color: Tk.paperSunk,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -226,21 +227,21 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                       _buildAttachmentChip(
                         icon: Icons.file_copy,
                         label: _selectedFile!.name,
-                        color: Colors.blue,
+                        color: Tk.cobalt,
                         onRemove: () => _clearAttachment('file'),
                       ),
                     if (_selectedStudent != null)
                       _buildAttachmentChip(
                         icon: Icons.school_outlined,
                         label: _selectedStudent!.name,
-                        color: Colors.green,
+                        color: Tk.mintInk,
                         onRemove: () => _clearAttachment('student'),
                       ),
                     if (_selectedAssignment != null)
                       _buildAttachmentChip(
                         icon: Icons.assignment,
                         label: _selectedAssignment!.title,
-                        color: Colors.orange,
+                        color: Tk.coralInk,
                         onRemove: () => _clearAttachment('assignment'),
                       ),
                   ],
@@ -254,7 +255,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
+                    color: Tk.ink.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, -2),
                   ),
@@ -268,7 +269,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                       onPressed: _showAttachmentBottomSheet,
                       icon: const Icon(Icons.attach_file),
                       style: IconButton.styleFrom(
-                        backgroundColor: Colors.grey[100],
+                        backgroundColor: Tk.paperSunk,
                         padding: const EdgeInsets.all(12),
                       ),
                     ),
@@ -282,24 +283,24 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                         textInputAction: TextInputAction.newline,
                         decoration: InputDecoration(
                           hintText: 'Type your message...',
-                          hintStyle: GoogleFonts.poppins(
+                          hintStyle: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.grey[500],
+                            color: Tk.inkMuted,
                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(24),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: Tk.rule),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(24),
-                            borderSide: const BorderSide(color: Colors.blue),
+                            borderSide: const BorderSide(color: Tk.cobalt),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 12,
                           ),
                         ),
-                        style: GoogleFonts.poppins(fontSize: 16),
+                        style: GoogleFonts.lexend(fontSize: 16),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -324,7 +325,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                                 )
                               : const Icon(Icons.send),
                           style: IconButton.styleFrom(
-                            backgroundColor: Colors.blue,
+                            backgroundColor: Tk.cobalt,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.all(12),
                           ),
@@ -353,7 +354,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
         avatar: Icon(icon, size: 16, color: color),
         label: Text(
           label,
-          style: GoogleFonts.poppins(fontSize: 12),
+          style: GoogleFonts.lexend(fontSize: 12),
           overflow: TextOverflow.ellipsis,
         ),
         deleteIcon: const Icon(Icons.close, size: 16),

@@ -5,6 +5,7 @@ import 'package:tarklo/pages/rag_agent_page/desktop/components/rag_generated_que
 import '../../../../dto/rag/generated_questions_response.dart';
 import '../../../../dto/rag/rag_agent_response.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class RagMessageTile extends StatelessWidget {
   final RagAgentResponse message;
@@ -25,7 +26,7 @@ class RagMessageTile extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: message.agentName == 'user' ? Colors.blue[100] : Colors.green[100],
+          color: message.agentName == 'user' ? Tk.cobaltSoft : Tk.mintSoft,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -34,9 +35,9 @@ class RagMessageTile extends StatelessWidget {
           children: [
             Text(
               message.agentName == 'user' ? 'User' : 'RAG Agent',
-              style: GoogleFonts.jost(fontWeight: FontWeight.w700, color: Colors.grey[700]),
+              style: GoogleFonts.lexend(fontWeight: FontWeight.w700, color: Tk.inkMuted),
             ),
-            Text(message.message, style: GoogleFonts.jost(fontSize: 14, color: Colors.black87)),
+            Text(message.message, style: GoogleFonts.lexend(fontSize: 14, color: Tk.ink)),
 
             if (message.data != null)
               RagGeneratedQuestionsTile(
@@ -44,7 +45,7 @@ class RagMessageTile extends StatelessWidget {
                 bankId: 'd624d970-2bbf-41cc-9ddc-f95358f74cbf',
               ),
 
-            Text(_formatTime(message.createdAt), style: TextStyle(fontSize: 10, color: Colors.grey[600])),
+            Text(_formatTime(message.createdAt), style: TextStyle(fontSize: 10, color: Tk.inkMuted)),
           ],
         ),
       ),

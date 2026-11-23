@@ -7,6 +7,7 @@ import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class GeneratedQuestionsChoiceDialog extends StatefulWidget {
   final GeneratedQuestionsResponse response;
@@ -103,10 +104,10 @@ class _GeneratedQuestionsChoiceDialogState
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Select Generated Questions', style: GoogleFonts.jost(fontSize: 56, fontWeight: FontWeight.w400)),
+                Text('Select Generated Questions', style: GoogleFonts.bricolageGrotesque(fontSize: 56, fontWeight: FontWeight.w400)),
                 Text(
                   'Select which generated questions you want to save to your bank.',
-                  style: GoogleFonts.jost(fontSize: 20, fontWeight: FontWeight.w300),
+                  style: GoogleFonts.lexend(fontSize: 20, fontWeight: FontWeight.w300),
                 ),
                 const SizedBox(height: 20),
                 Expanded(
@@ -149,14 +150,14 @@ class _GeneratedQuestionsChoiceDialogState
                     ElevatedButton(
                       onPressed: () => Navigator.of(context).pop(),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.redAccent.shade200,
+                        backgroundColor: Tk.dangerSoft,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                       ),
                       child: Text(
                         'Close',
-                        style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                        style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                       ),
                     ),
                     SizedBox(width: 16),
@@ -164,11 +165,11 @@ class _GeneratedQuestionsChoiceDialogState
                       icon: Icon(Icons.save),
                       label: Text(
                         'Save Selected',
-                        style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                        style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                       ),
                       onPressed: _saveSelectedQuestions,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.teal.shade300,
+                        backgroundColor: Tk.mintInk,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -196,7 +197,7 @@ class _GeneratedQuestionsChoiceDialogState
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 22),
+          style: GoogleFonts.bricolageGrotesque(fontWeight: FontWeight.bold, fontSize: 22),
         ),
         const SizedBox(height: 10),
         ...List.generate(questions.length, (i) => tileBuilder(questions[i], i)),
@@ -210,9 +211,9 @@ class _GeneratedQuestionsChoiceDialogState
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        border: Border.all(color: isSelected ? Colors.teal : Colors.grey, width: 2),
+        border: Border.all(color: isSelected ? Tk.mintInk : Tk.inkMuted, width: 2),
         borderRadius: BorderRadius.circular(10),
-        color: isSelected ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
+        color: isSelected ? Tk.mintInk.withValues(alpha: 0.08) : Colors.white,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -224,7 +225,7 @@ class _GeneratedQuestionsChoiceDialogState
             children: [
               Text(
                 'Q. ${mcq.question}',
-                style: GoogleFonts.jost(fontSize: 18, fontWeight: FontWeight.w500),
+                style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               SizedBox(height: 10),
               GridView.builder(
@@ -243,8 +244,8 @@ class _GeneratedQuestionsChoiceDialogState
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
                       color: (index == mcq.answerIndex)
-                          ? Colors.green.shade100
-                          : Colors.grey.shade200,
+                          ? Tk.mintSoft
+                          : Tk.rule,
                     ),
                     child: Center(
                       child: Text(
@@ -260,10 +261,10 @@ class _GeneratedQuestionsChoiceDialogState
                 alignment: Alignment.centerRight,
                 child: Text(
                   isSelected ? "Selected" : "Tap to select",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: isSelected ? Colors.teal : Colors.grey,
+                    color: isSelected ? Tk.mintInk : Tk.inkMuted,
                   ),
                 ),
               ),
@@ -279,9 +280,9 @@ class _GeneratedQuestionsChoiceDialogState
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        border: Border.all(color: isSelected ? Colors.teal : Colors.grey, width: 2),
+        border: Border.all(color: isSelected ? Tk.mintInk : Tk.inkMuted, width: 2),
         borderRadius: BorderRadius.circular(10),
-        color: isSelected ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
+        color: isSelected ? Tk.mintInk.withValues(alpha: 0.08) : Colors.white,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -293,7 +294,7 @@ class _GeneratedQuestionsChoiceDialogState
             children: [
               Text(
                 'Q. ${msq.question}',
-                style: GoogleFonts.jost(fontSize: 18, fontWeight: FontWeight.w500),
+                style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               SizedBox(height: 10),
               GridView.builder(
@@ -313,8 +314,8 @@ class _GeneratedQuestionsChoiceDialogState
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
                       color: isAnswer
-                          ? Colors.green.shade100
-                          : Colors.grey.shade200,
+                          ? Tk.mintSoft
+                          : Tk.rule,
                     ),
                     child: Center(
                       child: Text(
@@ -330,10 +331,10 @@ class _GeneratedQuestionsChoiceDialogState
                 alignment: Alignment.centerRight,
                 child: Text(
                   isSelected ? "Selected" : "Tap to select",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: isSelected ? Colors.teal : Colors.grey,
+                    color: isSelected ? Tk.mintInk : Tk.inkMuted,
                   ),
                 ),
               ),
@@ -349,9 +350,9 @@ class _GeneratedQuestionsChoiceDialogState
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        border: Border.all(color: isSelected ? Colors.teal : Colors.grey, width: 2),
+        border: Border.all(color: isSelected ? Tk.mintInk : Tk.inkMuted, width: 2),
         borderRadius: BorderRadius.circular(10),
-        color: isSelected ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
+        color: isSelected ? Tk.mintInk.withValues(alpha: 0.08) : Colors.white,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -363,22 +364,22 @@ class _GeneratedQuestionsChoiceDialogState
             children: [
               Text(
                 'Q. ${nat.question}',
-                style: GoogleFonts.jost(fontSize: 18, fontWeight: FontWeight.w500),
+                style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               SizedBox(height: 10),
               Text(
                 'Answer: ${nat.answer}',
-                style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400, color: Colors.blueGrey),
+                style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400, color: Tk.inkMuted),
               ),
               SizedBox(height: 12),
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   isSelected ? "Selected" : "Tap to select",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: isSelected ? Colors.teal : Colors.grey,
+                    color: isSelected ? Tk.mintInk : Tk.inkMuted,
                   ),
                 ),
               ),
@@ -394,9 +395,9 @@ class _GeneratedQuestionsChoiceDialogState
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        border: Border.all(color: isSelected ? Colors.teal : Colors.grey, width: 2),
+        border: Border.all(color: isSelected ? Tk.mintInk : Tk.inkMuted, width: 2),
         borderRadius: BorderRadius.circular(10),
-        color: isSelected ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
+        color: isSelected ? Tk.mintInk.withValues(alpha: 0.08) : Colors.white,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -408,22 +409,22 @@ class _GeneratedQuestionsChoiceDialogState
             children: [
               Text(
                 'Q. ${subj.question}',
-                style: GoogleFonts.jost(fontSize: 18, fontWeight: FontWeight.w500),
+                style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               // SizedBox(height: 10),
               // Text(
               //   'Expected Answer: ${subj.answer}',
-              //   style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400, color: Colors.blueGrey),
+              //   style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400, color: Tk.inkMuted),
               // ),
               SizedBox(height: 12),
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   isSelected ? "Selected" : "Tap to select",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: isSelected ? Colors.teal : Colors.grey,
+                    color: isSelected ? Tk.mintInk : Tk.inkMuted,
                   ),
                 ),
               ),

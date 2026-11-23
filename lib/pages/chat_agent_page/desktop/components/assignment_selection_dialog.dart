@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tarklo/lib.dart';
 import '../../../../blocs/assignment/assignment_bloc.dart';
 import '../../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentSelectionDialog extends StatefulWidget {
   final void Function(Assignment)? onAssignmentSelected;
@@ -54,10 +55,10 @@ class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
                       child: Text(
                         'Select an Assignment',
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.bricolageGrotesque(
                           fontSize: 64,
                           fontWeight: FontWeight.w400,
-                          color: Colors.black,
+                          color: Tk.ink,
                         ),
                       ),
                     ),
@@ -66,7 +67,7 @@ class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
                     child: Container(
                       padding: const EdgeInsets.all(20.0),
                       decoration: BoxDecoration(
-                        color: Colors.grey[100],
+                        color: Tk.paperSunk,
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: BlocBuilder<AssignmentBloc, AssignmentState>(
@@ -95,14 +96,14 @@ class _AssignmentSelectionDialogState extends State<AssignmentSelectionDialog> {
                                       child: ListTile(
                                         title: Text(
                                           assignment.title,
-                                          style: GoogleFonts.poppins(
+                                          style: GoogleFonts.bricolageGrotesque(
                                             fontSize: 22,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                         subtitle: Text(
                                           assignment.body,
-                                          style: GoogleFonts.poppins(
+                                          style: GoogleFonts.lexend(
                                             fontSize: 16,
                                           ),
                                         ),
