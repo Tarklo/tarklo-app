@@ -4,6 +4,7 @@ import 'package:tarklo/lib.dart';
 import '../../../blocs/assignment/assignment_bloc.dart';
 import 'widgets/assignment_tile_mobile.dart';
 import '../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentsPageMobile extends StatefulWidget {
   const AssignmentsPageMobile({super.key});
@@ -48,17 +49,17 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Tk.paperSunk,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
         title: Text(
           "Assignments",
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.bricolageGrotesque(
             fontSize: 24,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: Tk.ink,
           ),
         ),
         centerTitle: false,
@@ -67,13 +68,13 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             onPressed: () {
               // TODO: Add filter functionality
             },
-            icon: Icon(Icons.filter_list, color: Colors.grey[700]),
+            icon: Icon(Icons.filter_list, color: Tk.inkMuted),
           ),
           IconButton(
             onPressed: () {
               // TODO: Add sort functionality
             },
-            icon: Icon(Icons.sort, color: Colors.grey[700]),
+            icon: Icon(Icons.sort, color: Tk.inkMuted),
           ),
         ],
       ),
@@ -81,7 +82,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
       //   onPressed: () {
       //     // TODO: Add create assignment functionality
       //   },
-      //   backgroundColor: Colors.orange[600],
+      //   backgroundColor: Tk.coralInk,
       //   foregroundColor: Colors.white,
       //   child: const Icon(Icons.add),
       // ),
@@ -119,7 +120,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Tk.inkMuted.withOpacity(0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -130,11 +131,11 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         controller: _searchController,
         decoration: InputDecoration(
           hintText: "Search assignments...",
-          hintStyle: GoogleFonts.poppins(
+          hintStyle: GoogleFonts.lexend(
             fontSize: 16,
-            color: Colors.grey[500],
+            color: Tk.inkMuted,
           ),
-          prefixIcon: Icon(Icons.search, color: Colors.grey[500]),
+          prefixIcon: Icon(Icons.search, color: Tk.inkMuted),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(
                   onPressed: () {
@@ -144,7 +145,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
                     });
                     _performSearch('');
                   },
-                  icon: Icon(Icons.clear, color: Colors.grey[500]),
+                  icon: Icon(Icons.clear, color: Tk.inkMuted),
                 )
               : null,
           border: InputBorder.none,
@@ -168,7 +169,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Tk.inkMuted.withOpacity(0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -182,7 +183,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
               icon: Icons.assignment_outlined,
               label: 'Total',
               value: '24',
-              color: Colors.blue,
+              color: Tk.cobalt,
             ),
           ),
           const SizedBox(width: 16),
@@ -191,7 +192,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
               icon: Icons.schedule,
               label: 'Due Soon',
               value: '3',
-              color: Colors.orange,
+              color: Tk.coralInk,
             ),
           ),
           const SizedBox(width: 16),
@@ -200,7 +201,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
               icon: Icons.check_circle_outline,
               label: 'Completed',
               value: '18',
-              color: Colors.green,
+              color: Tk.mintInk,
             ),
           ),
         ],
@@ -227,18 +228,18 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         const SizedBox(height: 8),
         Text(
           value,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            color: Tk.ink,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: Tk.inkMuted,
           ),
         ),
       ],
@@ -286,23 +287,23 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
           Icon(
             Icons.assignment_outlined,
             size: 80,
-            color: Colors.grey[400],
+            color: Tk.ruleStrong,
           ),
           const SizedBox(height: 16),
           Text(
             'No assignments found',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.grey[600],
+              color: Tk.inkMuted,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'Create your first assignment to get started',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 14,
-              color: Colors.grey[500],
+              color: Tk.inkMuted,
             ),
             textAlign: TextAlign.center,
           ),
@@ -314,10 +315,10 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             icon: const Icon(Icons.add),
             label: Text(
               'Create Assignment',
-              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+              style: GoogleFonts.lexend(fontWeight: FontWeight.w600),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.orange[600],
+              backgroundColor: Tk.coralInk,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               shape: RoundedRectangleBorder(
@@ -338,23 +339,23 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
           Icon(
             Icons.error_outline,
             size: 80,
-            color: Colors.red[400],
+            color: Tk.danger,
           ),
           const SizedBox(height: 16),
           Text(
             'Something went wrong',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.red[600],
+              color: Tk.danger,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'Unable to load assignments. Please try again.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 14,
-              color: Colors.grey[600],
+              color: Tk.inkMuted,
             ),
             textAlign: TextAlign.center,
           ),
@@ -366,10 +367,10 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             icon: const Icon(Icons.refresh),
             label: Text(
               'Try Again',
-              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+              style: GoogleFonts.lexend(fontWeight: FontWeight.w600),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.orange[600],
+              backgroundColor: Tk.coralInk,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               shape: RoundedRectangleBorder(
@@ -388,14 +389,14 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.orange[600]!),
+            valueColor: AlwaysStoppedAnimation<Color>(Tk.coralInk),
           ),
           const SizedBox(height: 16),
           Text(
             'Loading assignments...',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 16,
-              color: Colors.grey[600],
+              color: Tk.inkMuted,
             ),
           ),
         ],
@@ -408,7 +409,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
       padding: const EdgeInsets.all(16),
       alignment: Alignment.center,
       child: CircularProgressIndicator(
-        valueColor: AlwaysStoppedAnimation<Color>(Colors.orange[600]!),
+        valueColor: AlwaysStoppedAnimation<Color>(Tk.coralInk),
       ),
     );
   }

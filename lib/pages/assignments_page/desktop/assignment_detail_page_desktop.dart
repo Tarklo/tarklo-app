@@ -8,6 +8,7 @@ import 'package:tarklo/pages/questions_page/desktop/components/question_tiles/na
 import '../../../blocs/assignment/assignment_bloc.dart';
 import '../../../services/assignment_export_service.dart';
 import '../../questions_page/desktop/components/question_tiles/subjective_tile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentDetailPageDesktop extends StatefulWidget {
   final String assignmentId;
@@ -44,7 +45,7 @@ class _AssignmentDetailPageDesktopState
       child: ResponsiveScaledBox(
         width: AppConstants.desktopScaleWidth,
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Tk.paper,
           body: BlocBuilder<AssignmentBloc, AssignmentState>(
             builder: (context, state) {
               if (state is AssignmentSingleExtendedSuccess) {
@@ -65,7 +66,7 @@ class _AssignmentDetailPageDesktopState
                             children: [
                               Text(
                                 state.assignment.title,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.bricolageGrotesque(
                                   fontSize: 58,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -79,7 +80,7 @@ class _AssignmentDetailPageDesktopState
                                     state.assignment,
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.green.shade300,
+                                    backgroundColor: Tk.mintInk,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(18),
                                     ),
@@ -90,7 +91,7 @@ class _AssignmentDetailPageDesktopState
                                     children: [
                                       Text(
                                         'Export',
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.bricolageGrotesque(
                                           fontSize: 26,
                                         ),
                                       ),
@@ -104,19 +105,19 @@ class _AssignmentDetailPageDesktopState
                           const SizedBox(height: 8),
                           Text(
                             state.assignment.body,
-                            style: GoogleFonts.poppins(fontSize: 22),
+                            style: GoogleFonts.bricolageGrotesque(fontSize: 22),
                           ),
                           const SizedBox(height: 16),
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: Colors.black),
+                              border: Border.all(color: Tk.ink),
                             ),
                             child: Text(
                               "Due: ${DateFormat('dd-MM-yyyy').format(state.assignment.dueDate)}",
-                              style: GoogleFonts.poppins(
-                                color: Colors.red[400],
+                              style: GoogleFonts.lexend(
+                                color: Tk.danger,
                               ),
                             ),
                           ),
@@ -128,7 +129,7 @@ class _AssignmentDetailPageDesktopState
                           title: "Multiple Choice Questions",
                           description:
                               "Choose the correct option. Only one answer is correct.",
-                          backgroundColor: Colors.blue,
+                          backgroundColor: Tk.cobalt,
                           children: state.assignment.mcqs!
                               .map(
                                 (q) => Container(
@@ -144,7 +145,7 @@ class _AssignmentDetailPageDesktopState
                           title: "Multiple Select Questions",
                           description:
                               "Select all correct options. More than one may apply.",
-                          backgroundColor: Colors.green,
+                          backgroundColor: Tk.mintInk,
                           children: state.assignment.msqs!
                               .map(
                                 (q) => Container(
@@ -160,7 +161,7 @@ class _AssignmentDetailPageDesktopState
                           title: "Numerical Answer Type",
                           description:
                               "Type the numerical answer without options.",
-                          backgroundColor: Colors.orange,
+                          backgroundColor: Tk.coralInk,
                           children: state.assignment.nats!
                               .map(
                                 (q) => Container(
@@ -176,7 +177,7 @@ class _AssignmentDetailPageDesktopState
                           title: "Subjective Questions",
                           description:
                               "Write descriptive answers in your own words.",
-                          backgroundColor: Colors.purple,
+                          backgroundColor: Tk.cobalt,
                           children: state.assignment.subjectives!
                               .map(
                                 (q) => Container(
@@ -197,16 +198,16 @@ class _AssignmentDetailPageDesktopState
                           title: "Comments",
                           description:
                               "Remarks or feedback related to this assignment.",
-                          backgroundColor: Colors.grey,
+                          backgroundColor: Tk.inkMuted,
                           isLast: true,
                           children: state.assignment.comments!.map((comment) {
                             return Container(
                               margin: const EdgeInsets.only(bottom: 12),
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: Colors.grey[100],
+                                color: Tk.paperSunk,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: Colors.grey[300]!),
+                                border: Border.all(color: Tk.rule),
                               ),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +220,7 @@ class _AssignmentDetailPageDesktopState
                                   Expanded(
                                     child: Text(
                                       comment.commentBody,
-                                      style: GoogleFonts.poppins(fontSize: 14),
+                                      style: GoogleFonts.lexend(fontSize: 14),
                                     ),
                                   ),
                                 ],
@@ -234,7 +235,7 @@ class _AssignmentDetailPageDesktopState
                 return Center(
                   child: Text(
                     'Failed to load assignment: ${state.error}',
-                    style: GoogleFonts.poppins(color: Colors.red),
+                    style: GoogleFonts.lexend(color: Tk.danger),
                   ),
                 );
               } else {
@@ -255,8 +256,8 @@ class _AssignmentDetailPageDesktopState
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Export Assignment', style: GoogleFonts.poppins()),
-        content: Text('Choose export format:', style: GoogleFonts.poppins()),
+        title: Text('Export Assignment', style: GoogleFonts.lexend()),
+        content: Text('Choose export format:', style: GoogleFonts.lexend()),
         actions: [
           TextButton(
             onPressed: () {
@@ -266,9 +267,9 @@ class _AssignmentDetailPageDesktopState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.picture_as_pdf, color: Colors.red),
+                const Icon(Icons.picture_as_pdf, color: Tk.danger),
                 const SizedBox(width: 8),
-                Text('PDF', style: GoogleFonts.poppins()),
+                Text('PDF', style: GoogleFonts.lexend()),
               ],
             ),
           ),
@@ -280,15 +281,15 @@ class _AssignmentDetailPageDesktopState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.table_chart, color: Colors.green),
+                const Icon(Icons.table_chart, color: Tk.mintInk),
                 const SizedBox(width: 8),
-                Text('CSV', style: GoogleFonts.poppins()),
+                Text('CSV', style: GoogleFonts.lexend()),
               ],
             ),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: GoogleFonts.poppins()),
+            child: Text('Cancel', style: GoogleFonts.lexend()),
           ),
         ],
       ),
@@ -312,7 +313,7 @@ class _AssignmentDetailPageDesktopState
               const SizedBox(width: 16),
               Text(
                 'Exporting assignment as $format...',
-                style: GoogleFonts.poppins(),
+                style: GoogleFonts.lexend(),
               ),
             ],
           ),
@@ -332,7 +333,7 @@ class _AssignmentDetailPageDesktopState
           content: Text(
             'Assignment "${assignment.title}" exported as $format successfully!',
           ),
-          backgroundColor: Colors.green,
+          backgroundColor: Tk.mintInk,
         ),
       );
     } catch (e) {
@@ -341,7 +342,7 @@ class _AssignmentDetailPageDesktopState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to export assignment: $e'),
-          backgroundColor: Colors.red,
+          backgroundColor: Tk.danger,
         ),
       );
     }
@@ -370,7 +371,7 @@ class _AssignmentDetailPageDesktopState
             children: [
               Text(
                 title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.bricolageGrotesque(
                   fontSize: 38,
                   fontWeight: FontWeight.w500,
                 ),
@@ -378,9 +379,9 @@ class _AssignmentDetailPageDesktopState
               const SizedBox(height: 4),
               Text(
                 description,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.bricolageGrotesque(
                   fontSize: 26,
-                  color: Colors.grey[600],
+                  color: Tk.inkMuted,
                 ),
               ),
               const SizedBox(height: 12),

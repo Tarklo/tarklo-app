@@ -7,6 +7,7 @@ import 'package:tarklo/models/extended/assignment_extended.dart';
 
 import '../../../blocs/assignment/assignment_bloc.dart';
 import '../../../services/assignment_export_service.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentDetailPageMobile extends StatefulWidget {
   final String assignmentId;
@@ -41,17 +42,17 @@ class _AssignmentDetailPageMobileState
         }
       },
       child: Scaffold(
-        backgroundColor: Colors.grey[50],
+        backgroundColor: Tk.paperSunk,
         appBar: AppBar(
           backgroundColor: Colors.white,
           elevation: 0,
           scrolledUnderElevation: 0,
           title: Text(
             'Assignment Details',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.black87,
+              color: Tk.ink,
             ),
           ),
           actions: [
@@ -71,7 +72,7 @@ class _AssignmentDetailPageMobileState
                     children: [
                       const Icon(Icons.file_download, size: 20),
                       const SizedBox(width: 8),
-                      Text('Export', style: GoogleFonts.poppins()),
+                      Text('Export', style: GoogleFonts.lexend()),
                     ],
                   ),
                 ),
@@ -95,7 +96,7 @@ class _AssignmentDetailPageMobileState
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.grey.withOpacity(0.1),
+                            color: Tk.inkMuted.withOpacity(0.1),
                             spreadRadius: 1,
                             blurRadius: 4,
                             offset: const Offset(0, 2),
@@ -107,18 +108,18 @@ class _AssignmentDetailPageMobileState
                         children: [
                           Text(
                             state.assignment.title,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.bricolageGrotesque(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: Tk.ink,
                             ),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             state.assignment.body,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
-                              color: Colors.grey[700],
+                              color: Tk.inkMuted,
                               height: 1.4,
                             ),
                           ),
@@ -129,9 +130,9 @@ class _AssignmentDetailPageMobileState
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.red[50],
+                              color: Tk.dangerSoft,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.red[200]!),
+                              border: Border.all(color: Tk.dangerSoft),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -139,14 +140,14 @@ class _AssignmentDetailPageMobileState
                                 Icon(
                                   Icons.schedule,
                                   size: 16,
-                                  color: Colors.red[600],
+                                  color: Tk.danger,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
                                   "Due: ${DateFormat('dd-MM-yyyy').format(state.assignment.dueDate)}",
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.lexend(
                                     fontSize: 14,
-                                    color: Colors.red[600],
+                                    color: Tk.danger,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
@@ -165,7 +166,7 @@ class _AssignmentDetailPageMobileState
                       _buildQuestionSection(
                         title: "Multiple Choice Questions",
                         description: "Choose the correct option",
-                        backgroundColor: Colors.blue,
+                        backgroundColor: Tk.cobalt,
                         children: state.assignment.mcqs!
                             .map((q) => _buildMobileMCQTile(q))
                             .toList(),
@@ -175,7 +176,7 @@ class _AssignmentDetailPageMobileState
                       _buildQuestionSection(
                         title: "Multiple Select Questions",
                         description: "Select all correct options",
-                        backgroundColor: Colors.green,
+                        backgroundColor: Tk.mintInk,
                         children: state.assignment.msqs!
                             .map((q) => _buildMobileMSQTile(q))
                             .toList(),
@@ -185,7 +186,7 @@ class _AssignmentDetailPageMobileState
                       _buildQuestionSection(
                         title: "Numerical Answer Type",
                         description: "Type the numerical answer",
-                        backgroundColor: Colors.orange,
+                        backgroundColor: Tk.coralInk,
                         children: state.assignment.nats!
                             .map((q) => _buildMobileNATTile(q))
                             .toList(),
@@ -195,7 +196,7 @@ class _AssignmentDetailPageMobileState
                       _buildQuestionSection(
                         title: "Subjective Questions",
                         description: "Write descriptive answers",
-                        backgroundColor: Colors.purple,
+                        backgroundColor: Tk.cobalt,
                         children: state.assignment.subjectives!
                             .map((q) => _buildMobileSubjectiveTile(q))
                             .toList(),
@@ -207,22 +208,22 @@ class _AssignmentDetailPageMobileState
                       _buildQuestionSection(
                         title: "Comments",
                         description: "Remarks and feedback",
-                        backgroundColor: Colors.grey,
+                        backgroundColor: Tk.inkMuted,
                         children: state.assignment.comments!.map((comment) {
                           return Container(
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: Colors.grey[100],
+                              color: Tk.paperSunk,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.grey[300]!),
+                              border: Border.all(color: Tk.rule),
                             ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 CircleAvatar(
                                   radius: 12,
-                                  backgroundColor: Colors.grey[400],
+                                  backgroundColor: Tk.ruleStrong,
                                   child: const Icon(
                                     Icons.person,
                                     size: 14,
@@ -233,7 +234,7 @@ class _AssignmentDetailPageMobileState
                                 Expanded(
                                   child: Text(
                                     comment.commentBody,
-                                    style: GoogleFonts.poppins(fontSize: 14),
+                                    style: GoogleFonts.lexend(fontSize: 14),
                                   ),
                                 ),
                               ],
@@ -249,21 +250,21 @@ class _AssignmentDetailPageMobileState
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
+                    Icon(Icons.error_outline, size: 64, color: Tk.danger),
                     const SizedBox(height: 16),
                     Text(
                       'Failed to load assignment',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 18,
-                        color: Colors.red[600],
+                        color: Tk.danger,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       state.error.toString(),
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
-                        color: Colors.grey[600],
+                        color: Tk.inkMuted,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -299,8 +300,8 @@ class _AssignmentDetailPageMobileState
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Export Assignment', style: GoogleFonts.poppins()),
-        content: Text('Choose export format:', style: GoogleFonts.poppins()),
+        title: Text('Export Assignment', style: GoogleFonts.lexend()),
+        content: Text('Choose export format:', style: GoogleFonts.lexend()),
         actions: [
           TextButton(
             onPressed: () {
@@ -310,9 +311,9 @@ class _AssignmentDetailPageMobileState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.picture_as_pdf, color: Colors.red),
+                const Icon(Icons.picture_as_pdf, color: Tk.danger),
                 const SizedBox(width: 8),
-                Text('PDF', style: GoogleFonts.poppins()),
+                Text('PDF', style: GoogleFonts.lexend()),
               ],
             ),
           ),
@@ -324,15 +325,15 @@ class _AssignmentDetailPageMobileState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.table_chart, color: Colors.green),
+                const Icon(Icons.table_chart, color: Tk.mintInk),
                 const SizedBox(width: 8),
-                Text('CSV', style: GoogleFonts.poppins()),
+                Text('CSV', style: GoogleFonts.lexend()),
               ],
             ),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: GoogleFonts.poppins()),
+            child: Text('Cancel', style: GoogleFonts.lexend()),
           ),
         ],
       ),
@@ -361,7 +362,7 @@ class _AssignmentDetailPageMobileState
               Expanded(
                 child: Text(
                   'Exporting assignment as $format...',
-                  style: GoogleFonts.poppins(),
+                  style: GoogleFonts.lexend(),
                 ),
               ),
             ],
@@ -398,7 +399,7 @@ class _AssignmentDetailPageMobileState
               ),
             ],
           ),
-          backgroundColor: Colors.green,
+          backgroundColor: Tk.mintInk,
           duration: const Duration(seconds: 5),
         ),
       );
@@ -408,7 +409,7 @@ class _AssignmentDetailPageMobileState
       scaffoldMessenger.showSnackBar(
         SnackBar(
           content: Text('Failed to export assignment: $e'),
-          backgroundColor: Colors.red,
+          backgroundColor: Tk.danger,
           duration: const Duration(seconds: 5),
         ),
       );
@@ -428,7 +429,7 @@ class _AssignmentDetailPageMobileState
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Tk.inkMuted.withOpacity(0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -453,7 +454,7 @@ class _AssignmentDetailPageMobileState
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                     color: backgroundColor,
@@ -462,9 +463,9 @@ class _AssignmentDetailPageMobileState
                 const SizedBox(height: 4),
                 Text(
                   description,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
-                    color: Colors.grey[600],
+                    color: Tk.inkMuted,
                   ),
                 ),
               ],
@@ -484,9 +485,9 @@ class _AssignmentDetailPageMobileState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Tk.paperSunk,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -497,15 +498,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.blue[100],
+                  color: Tk.cobaltSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'MCQ',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.blue[700],
+                    color: Tk.cobalt,
                   ),
                 ),
               ),
@@ -513,15 +514,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.orange[100],
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '${mcq.points} pts',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.orange[700],
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -532,10 +533,10 @@ class _AssignmentDetailPageMobileState
           // Question text
           Text(
             mcq.question,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Colors.black87,
+              color: Tk.ink,
               height: 1.4,
             ),
           ),
@@ -553,7 +554,7 @@ class _AssignmentDetailPageMobileState
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: Colors.grey[300]!),
+                  border: Border.all(color: Tk.rule),
                 ),
                 child: Row(
                   children: [
@@ -562,16 +563,16 @@ class _AssignmentDetailPageMobileState
                       height: 24,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.grey[200],
-                        border: Border.all(color: Colors.grey[400]!),
+                        color: Tk.rule,
+                        border: Border.all(color: Tk.ruleStrong),
                       ),
                       child: Center(
                         child: Text(
                           String.fromCharCode(65 + index), // A, B, C, D
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Colors.grey[700],
+                            color: Tk.inkMuted,
                           ),
                         ),
                       ),
@@ -580,9 +581,9 @@ class _AssignmentDetailPageMobileState
                     Expanded(
                       child: Text(
                         option,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 14,
-                          color: Colors.black87,
+                          color: Tk.ink,
                           height: 1.3,
                         ),
                       ),
@@ -602,9 +603,9 @@ class _AssignmentDetailPageMobileState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Tk.paperSunk,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -615,15 +616,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.green[100],
+                  color: Tk.mintSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'MSQ',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.green[700],
+                    color: Tk.mintInk,
                   ),
                 ),
               ),
@@ -631,15 +632,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.orange[100],
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '${msq.points} pts',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.orange[700],
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -650,10 +651,10 @@ class _AssignmentDetailPageMobileState
           // Question text
           Text(
             msq.question,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Colors.black87,
+              color: Tk.ink,
               height: 1.4,
             ),
           ),
@@ -663,16 +664,16 @@ class _AssignmentDetailPageMobileState
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: Colors.amber[50],
+              color: Tk.marigoldSoft,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(color: Colors.amber[200]!),
+              border: Border.all(color: Tk.marigoldSoft),
             ),
             child: Text(
               'Multiple answers possible',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
-                color: Colors.amber[700],
+                color: Tk.marigoldInk,
               ),
             ),
           ),
@@ -690,7 +691,7 @@ class _AssignmentDetailPageMobileState
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: Colors.grey[300]!),
+                  border: Border.all(color: Tk.rule),
                 ),
                 child: Row(
                   children: [
@@ -699,16 +700,16 @@ class _AssignmentDetailPageMobileState
                       height: 24,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4),
-                        color: Colors.grey[200],
-                        border: Border.all(color: Colors.grey[400]!),
+                        color: Tk.rule,
+                        border: Border.all(color: Tk.ruleStrong),
                       ),
                       child: Center(
                         child: Text(
                           String.fromCharCode(65 + index), // A, B, C, D
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Colors.grey[700],
+                            color: Tk.inkMuted,
                           ),
                         ),
                       ),
@@ -717,9 +718,9 @@ class _AssignmentDetailPageMobileState
                     Expanded(
                       child: Text(
                         option,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 14,
-                          color: Colors.black87,
+                          color: Tk.ink,
                           height: 1.3,
                         ),
                       ),
@@ -739,9 +740,9 @@ class _AssignmentDetailPageMobileState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Tk.paperSunk,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -752,15 +753,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.orange[100],
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'NAT',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.orange[700],
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -768,15 +769,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.orange[100],
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '${nat.points} pts',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.orange[700],
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -787,10 +788,10 @@ class _AssignmentDetailPageMobileState
           // Question text
           Text(
             nat.question,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Colors.black87,
+              color: Tk.ink,
               height: 1.4,
             ),
           ),
@@ -800,16 +801,16 @@ class _AssignmentDetailPageMobileState
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: Colors.blue[50],
+              color: Tk.cobaltSoft,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(color: Colors.blue[200]!),
+              border: Border.all(color: Tk.cobaltSoft),
             ),
             child: Text(
               'Enter numerical answer',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
-                color: Colors.blue[700],
+                color: Tk.cobalt,
               ),
             ),
           ),
@@ -822,31 +823,31 @@ class _AssignmentDetailPageMobileState
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.grey[300]!),
+              border: Border.all(color: Tk.rule),
             ),
             child: Row(
               children: [
                 Text(
                   'Answer: ',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: Colors.grey[700],
+                    color: Tk.inkMuted,
                   ),
                 ),
                 Expanded(
                   child: Container(
                     height: 32,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey[400]!),
+                      border: Border.all(color: Tk.ruleStrong),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Center(
                       child: Text(
                         '___________',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 14,
-                          color: Colors.grey[500],
+                          color: Tk.inkMuted,
                         ),
                       ),
                     ),
@@ -865,9 +866,9 @@ class _AssignmentDetailPageMobileState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Tk.paperSunk,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Tk.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -878,15 +879,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.purple[100],
+                  color: Tk.cobaltSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'Subjective',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.purple[700],
+                    color: Tk.cobalt,
                   ),
                 ),
               ),
@@ -894,15 +895,15 @@ class _AssignmentDetailPageMobileState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.orange[100],
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '${subjective.points} pts',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.orange[700],
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -913,10 +914,10 @@ class _AssignmentDetailPageMobileState
           // Question text
           Text(
             subjective.question,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Colors.black87,
+              color: Tk.ink,
               height: 1.4,
             ),
           ),
@@ -929,17 +930,17 @@ class _AssignmentDetailPageMobileState
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.grey[300]!),
+              border: Border.all(color: Tk.rule),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Write your answer:',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.grey[700],
+                    color: Tk.inkMuted,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -947,16 +948,16 @@ class _AssignmentDetailPageMobileState
                   width: double.infinity,
                   height: 80,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey[400]!),
+                    border: Border.all(color: Tk.ruleStrong),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: Text(
                       '...',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
-                        color: Colors.grey[500],
+                        color: Tk.inkMuted,
                       ),
                     ),
                   ),

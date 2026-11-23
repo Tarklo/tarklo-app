@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentTileMobile extends StatelessWidget {
   final Assignment assignment;
@@ -23,7 +24,7 @@ class AssignmentTileMobile extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         elevation: 2,
-        shadowColor: Colors.grey.withValues(alpha: 0.1),
+        shadowColor: Tk.inkMuted.withValues(alpha: 0.1),
         child: InkWell(
           onTap: () {
             context.go('/teacher-dashboard/assignments/${assignment.id}');
@@ -44,10 +45,10 @@ class AssignmentTileMobile extends StatelessWidget {
                         children: [
                           Text(
                             assignment.title,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                              color: Tk.ink,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -55,9 +56,9 @@ class AssignmentTileMobile extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             assignment.body,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 14,
-                              color: Colors.grey[600],
+                              color: Tk.inkMuted,
                               height: 1.4,
                             ),
                             maxLines: 2,
@@ -79,7 +80,7 @@ class AssignmentTileMobile extends StatelessWidget {
                       ),
                       child: Text(
                         _getStatusText(),
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: _getStatusColor(),
@@ -101,21 +102,21 @@ class AssignmentTileMobile extends StatelessWidget {
                           Icons.schedule,
                           size: 16,
                           color: isOverdue
-                              ? Colors.red[600]
+                              ? Tk.danger
                               : (isDueSoon
-                                    ? Colors.orange[600]
-                                    : Colors.grey[500]),
+                                    ? Tk.coralInk
+                                    : Tk.inkMuted),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           'Due $dueDate',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 12,
                             color: isOverdue
-                                ? Colors.red[600]
+                                ? Tk.danger
                                 : (isDueSoon
-                                      ? Colors.orange[600]
-                                      : Colors.grey[600]),
+                                      ? Tk.coralInk
+                                      : Tk.inkMuted),
                             fontWeight: isOverdue || isDueSoon
                                 ? FontWeight.w600
                                 : FontWeight.normal,
@@ -129,13 +130,13 @@ class AssignmentTileMobile extends StatelessWidget {
                     // Points
                     Row(
                       children: [
-                        Icon(Icons.stars, size: 16, color: Colors.amber[600]),
+                        Icon(Icons.stars, size: 16, color: Tk.marigoldInk),
                         const SizedBox(width: 4),
                         Text(
                           '${assignment.points} pts',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 12,
-                            color: Colors.grey[700],
+                            color: Tk.inkMuted,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -148,7 +149,7 @@ class AssignmentTileMobile extends StatelessWidget {
                     Icon(
                       Icons.arrow_forward_ios,
                       size: 14,
-                      color: Colors.grey[400],
+                      color: Tk.ruleStrong,
                     ),
                   ],
                 ),
@@ -165,11 +166,11 @@ class AssignmentTileMobile extends StatelessWidget {
     final daysUntilDue = assignment.dueDate.difference(now).inDays;
 
     if (assignment.dueDate.isBefore(now)) {
-      return Colors.red[600]!;
+      return Tk.danger;
     } else if (daysUntilDue <= 3) {
-      return Colors.orange[600]!;
+      return Tk.coralInk;
     } else {
-      return Colors.green[600]!;
+      return Tk.mintInk;
     }
   }
 

@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentTileDesktop extends StatelessWidget {
   final Assignment assignment;
@@ -36,12 +37,12 @@ class AssignmentTileDesktop extends StatelessWidget {
                       children: [
                         Text(
                           assignment.title,
-                          style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           assignment.body,
-                          style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[700]),
+                          style: GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
                         ),
                       ],
                     ),
@@ -50,25 +51,25 @@ class AssignmentTileDesktop extends StatelessWidget {
                   Icon(
                     Icons.arrow_forward_ios,
                     size: 16,
-                    color: Colors.grey[400],
+                    color: Tk.ruleStrong,
                   ),
                 ],
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Icon(Icons.calendar_today, size: 16, color: Colors.red[400]),
+                  Icon(Icons.calendar_today, size: 16, color: Tk.danger),
                   const SizedBox(width: 6),
                   Text(
                     "Due: ${DateFormat('dd-MM-yyyy').format(assignment.dueDate)}",
-                    style: GoogleFonts.poppins(fontSize: 13, color: Colors.red[400]),
+                    style: GoogleFonts.lexend(fontSize: 13, color: Tk.danger),
                   ),
                   const Spacer(),
-                  Icon(Icons.star, size: 16, color: Colors.orange[400]),
+                  Icon(Icons.star, size: 16, color: Tk.coralInk),
                   const SizedBox(width: 4),
                   Text(
                     "${assignment.points} pts",
-                    style: GoogleFonts.poppins(fontSize: 13, color: Colors.black87),
+                    style: GoogleFonts.lexend(fontSize: 13, color: Tk.ink),
                   ),
                 ],
               ),

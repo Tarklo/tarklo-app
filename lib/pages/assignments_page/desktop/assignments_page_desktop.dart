@@ -5,6 +5,7 @@ import 'package:tarklo/lib.dart';
 import '../../../blocs/assignment/assignment_bloc.dart';
 import 'widgets/assignment_tile_desktop.dart';
 import '../../../models/assignments.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AssignmentsPageDesktop extends StatefulWidget {
   const AssignmentsPageDesktop({super.key});
@@ -44,12 +45,12 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
     return ResponsiveScaledBox(
       width: AppConstants.desktopScaleWidth,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         // floatingActionButton: FloatingActionButton(
         //   onPressed: () {
         //     // TODO: Add create assignment functionality
         //   },
-        //   backgroundColor: Colors.orange[600],
+        //   backgroundColor: Tk.coralInk,
         //   foregroundColor: Colors.white,
         //   child: const Icon(Icons.add),
         // ),
@@ -64,7 +65,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                     "Assignments",
                     maxLines: 2,
                     minFontSize: 80,
-                    style: GoogleFonts.poppins(fontSize: 80),
+                    style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                   ),
                 ),
                 const SizedBox(height: 50),
@@ -72,7 +73,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.grey[100], 
+                    color: Tk.paperSunk, 
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Column(
@@ -95,7 +96,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                               backgroundColor: WidgetStateProperty.all(Colors.white),
                               hintText: "Search assignments",
                               hintStyle: WidgetStateProperty.all(
-                                GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+                                GoogleFonts.lexend(fontSize: 16, color: Tk.ink),
                               ),
                               trailing: _currentSearchQuery.isNotEmpty ? [
                                 IconButton(
@@ -136,11 +137,11 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.assignment, size: 64, color: Colors.grey[400]),
+                                        Icon(Icons.assignment, size: 64, color: Tk.ruleStrong),
                                         const SizedBox(height: 16),
                                         Text(
                                           'No assignments found',
-                                          style: GoogleFonts.poppins(fontSize: 18, color: Colors.grey[600]),
+                                          style: GoogleFonts.lexend(fontSize: 18, color: Tk.inkMuted),
                                         ),
                                       ],
                                     ),
@@ -149,11 +150,11 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
+                                        Icon(Icons.error_outline, size: 64, color: Tk.danger),
                                         const SizedBox(height: 16),
                                         Text(
                                           'Error loading assignments',
-                                          style: GoogleFonts.poppins(fontSize: 18, color: Colors.red[600]),
+                                          style: GoogleFonts.lexend(fontSize: 18, color: Tk.danger),
                                         ),
                                         const SizedBox(height: 12),
                                         ElevatedButton(
@@ -174,11 +175,11 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
+                                    Icon(Icons.error_outline, size: 64, color: Tk.danger),
                                     const SizedBox(height: 16),
                                     Text(
                                       'Error: ${state.error}',
-                                      style: GoogleFonts.poppins(fontSize: 16, color: Colors.red[600]),
+                                      style: GoogleFonts.lexend(fontSize: 16, color: Tk.danger),
                                       textAlign: TextAlign.center,
                                     ),
                                     const SizedBox(height: 12),
@@ -196,7 +197,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                             } else {
                               return Center(
                                 child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.orange[600]!),
+                                  valueColor: AlwaysStoppedAnimation<Color>(Tk.coralInk),
                                 ),
                               );
                             }

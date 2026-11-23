@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionTileDesktop extends StatelessWidget {
   final String question;
@@ -28,7 +29,7 @@ class QuestionTileDesktop extends StatelessWidget {
                 Expanded(
                   child: Text(
                     question,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontWeight: FontWeight.bold,
                       fontSize: 15,
                     ),
@@ -37,9 +38,9 @@ class QuestionTileDesktop extends StatelessWidget {
                 if (points != null)
                   Text(
                     '$points pts',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 13,
-                      color: Colors.orange[400],
+                      color: Tk.coralInk,
                     ),
                   ),
               ],
@@ -49,7 +50,7 @@ class QuestionTileDesktop extends StatelessWidget {
               ...options!.asMap().entries.map(
                     (entry) => Text(
                   '${String.fromCharCode(97 + entry.key)}) ${entry.value}',
-                  style: GoogleFonts.poppins(fontSize: 14),
+                  style: GoogleFonts.lexend(fontSize: 14),
                 ),
               ),
             ]
