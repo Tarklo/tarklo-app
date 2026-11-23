@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:tarklo/lib.dart';
 import '../../../services/pdf_generator_service.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class PdfGeneratorPageMobile extends StatefulWidget {
   const PdfGeneratorPageMobile({super.key});
@@ -91,7 +92,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: isError ? Colors.red : Colors.green,
+        backgroundColor: isError ? Tk.danger : Tk.mintInk,
         duration: const Duration(seconds: 4),
         behavior: SnackBarBehavior.floating,
         action: SnackBarAction(
@@ -111,25 +112,25 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
       builder: (context) => AlertDialog(
         title: Text(
           'Delete PDF',
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+          style: GoogleFonts.lexend(fontWeight: FontWeight.w600),
         ),
         content: Text(
           'Are you sure you want to delete ${file.path.split('/').last}?',
-          style: GoogleFonts.poppins(),
+          style: GoogleFonts.lexend(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
             child: Text(
               'Cancel',
-              style: GoogleFonts.poppins(color: Colors.grey),
+              style: GoogleFonts.lexend(color: Tk.inkMuted),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(
               'Delete',
-              style: GoogleFonts.poppins(color: Colors.red),
+              style: GoogleFonts.lexend(color: Tk.danger),
             ),
           ),
         ],
@@ -155,17 +156,17 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Tk.paperSunk,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
         title: Text(
           'PDF Generator',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.lexend(
             fontSize: 20,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: Tk.ink,
           ),
         ),
         centerTitle: false,
@@ -189,7 +190,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
+                      color: Tk.ink.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
@@ -200,10 +201,10 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                   children: [
                     Text(
                       'Generate Question Paper',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: Tk.ink,
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -211,10 +212,10 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                     // Subject Selection
                     Text(
                       'Select Subject:',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
-                        color: Colors.black87,
+                        color: Tk.ink,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -222,7 +223,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: Tk.rule),
                         color: Colors.white,
                       ),
                       child: DropdownButtonFormField<String>(
@@ -239,7 +240,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                             value: subject,
                             child: Text(
                               subject,
-                              style: GoogleFonts.poppins(fontSize: 14),
+                              style: GoogleFonts.lexend(fontSize: 14),
                             ),
                           );
                         }).toList(),
@@ -274,13 +275,13 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                             : const Icon(Icons.picture_as_pdf, size: 20),
                         label: Text(
                           _isGenerating ? 'Generating...' : 'Generate PDF',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue,
+                          backgroundColor: Tk.cobalt,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -296,9 +297,9 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.blue.shade50,
+                        color: Tk.cobaltSoft,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.blue.shade200),
+                        border: Border.all(color: Tk.cobaltSoft),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,15 +309,15 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                               Icon(
                                 Icons.info_outline,
                                 size: 16,
-                                color: Colors.blue.shade600,
+                                color: Tk.cobalt,
                               ),
                               const SizedBox(width: 8),
                               Text(
                                 'What will be generated:',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 14,
-                                  color: Colors.blue.shade800,
+                                  color: Tk.cobaltStrong,
                                 ),
                               ),
                             ],
@@ -326,9 +327,9 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                             _selectedSubject == 'Mixed'
                                 ? '• Multiple Choice Questions (8)\n• Multiple Select Questions (4)\n• Numerical Answer Type (4)\n• Subjective Questions (3)\n• Professional formatting with instructions'
                                 : '• Subject-specific questions\n• Multiple question types\n• Proper answer spaces\n• Professional formatting',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 12,
-                              color: Colors.blue.shade700,
+                              color: Tk.cobalt,
                               height: 1.4,
                             ),
                           ),
@@ -348,18 +349,18 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                   children: [
                     Text(
                       'Saved Question Papers',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: Tk.ink,
                       ),
                     ),
                     if (_savedPDFs.isNotEmpty)
                       Text(
                         '${_savedPDFs.length} file${_savedPDFs.length != 1 ? 's' : ''}',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 14,
-                          color: Colors.grey.shade600,
+                          color: Tk.inkMuted,
                         ),
                       ),
                   ],
@@ -375,7 +376,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
+                          color: Tk.ink.withValues(alpha: 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 2),
                         ),
@@ -386,23 +387,23 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                         Icon(
                           Icons.folder_open,
                           size: 48,
-                          color: Colors.grey.shade400,
+                          color: Tk.ruleStrong,
                         ),
                         const SizedBox(height: 16),
                         Text(
                           'No PDFs generated yet',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
-                            color: Colors.grey.shade600,
+                            color: Tk.inkMuted,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           'Generate your first question paper above',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 13,
-                            color: Colors.grey.shade500,
+                            color: Tk.inkMuted,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -419,7 +420,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: Tk.ink.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 2),
                       ),
@@ -430,23 +431,23 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                       Icon(
                         Icons.info_outline,
                         size: 48,
-                        color: Colors.blue.shade400,
+                        color: Tk.cobalt,
                       ),
                       const SizedBox(height: 16),
                       Text(
                         'Web Version Info',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Colors.blue.shade600,
+                          color: Tk.cobalt,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         'PDFs will be automatically downloaded to your default downloads folder when generated.',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 13,
-                          color: Colors.grey.shade600,
+                          color: Tk.inkMuted,
                           height: 1.4,
                         ),
                         textAlign: TextAlign.center,
@@ -477,7 +478,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
+                            color: Tk.ink.withValues(alpha: 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 2),
                           ),
@@ -491,21 +492,21 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                         leading: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.red.shade50,
+                            color: Tk.dangerSoft,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.picture_as_pdf,
-                            color: Colors.red.shade600,
+                            color: Tk.danger,
                             size: 24,
                           ),
                         ),
                         title: Text(
                           fileName,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: Colors.black87,
+                            color: Tk.ink,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -514,9 +515,9 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                           padding: const EdgeInsets.only(top: 4),
                           child: Text(
                             'Size: $formattedSize',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.lexend(
                               fontSize: 12,
-                              color: Colors.grey.shade600,
+                              color: Tk.inkMuted,
                             ),
                           ),
                         ),
@@ -539,12 +540,12 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                                   Icon(
                                     Icons.copy,
                                     size: 18,
-                                    color: Colors.grey[700],
+                                    color: Tk.inkMuted,
                                   ),
                                   const SizedBox(width: 12),
                                   Text(
                                     'Copy Path',
-                                    style: GoogleFonts.poppins(fontSize: 14),
+                                    style: GoogleFonts.lexend(fontSize: 14),
                                   ),
                                 ],
                               ),
@@ -556,14 +557,14 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                                   const Icon(
                                     Icons.delete,
                                     size: 18,
-                                    color: Colors.red,
+                                    color: Tk.danger,
                                   ),
                                   const SizedBox(width: 12),
                                   Text(
                                     'Delete',
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.lexend(
                                       fontSize: 14,
-                                      color: Colors.red,
+                                      color: Tk.danger,
                                     ),
                                   ),
                                 ],

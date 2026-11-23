@@ -6,6 +6,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../blocs/auth/auth_bloc.dart';
 import '../../../blocs/student_classroom/student_classroom_bloc.dart';
 import '../../../models/classroom.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class StudentDashboardDesktop extends StatefulWidget {
   const StudentDashboardDesktop({super.key});
@@ -91,11 +92,11 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
               children: [
                 Text(classroom.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text(classroom.classroomSubject ?? '', style: const TextStyle(fontSize: 14, color: Colors.grey)),
+                Text(classroom.classroomSubject ?? '', style: const TextStyle(fontSize: 14, color: Tk.inkMuted)),
                 const Spacer(),
                 Text(
                   classroom.teacherIds.join(', '),
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  style: const TextStyle(fontSize: 12, color: Tk.inkMuted),
                 ),
               ],
             ),
@@ -111,7 +112,7 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
       appBar: AppBar(
         title: const Text('My Classes'),
         backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        foregroundColor: Tk.ink,
         elevation: 1,
       ),
       body: SizedBox(
@@ -132,9 +133,9 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline, size: 64, color: Colors.red),
+                      const Icon(Icons.error_outline, size: 64, color: Tk.danger),
                       const SizedBox(height: 16),
-                      const Text('Failed to load classes', style: TextStyle(fontSize: 18, color: Colors.red)),
+                      const Text('Failed to load classes', style: TextStyle(fontSize: 18, color: Tk.danger)),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: () {
@@ -156,7 +157,7 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
         onPressed: _showJoinClassDialog,
         icon: const Icon(Icons.add),
         label: const Text('Join class'),
-        backgroundColor: Colors.blue,
+        backgroundColor: Tk.cobalt,
       ),
     );
   }

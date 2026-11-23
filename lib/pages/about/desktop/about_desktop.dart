@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AboutDesktopPage extends StatelessWidget {
   const AboutDesktopPage({super.key});
@@ -77,11 +78,11 @@ class AboutDesktopPage extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: const [
-                      Icon(Icons.email, color: Colors.teal, size: 28),
+                      Icon(Icons.email, color: Tk.mintInk, size: 28),
                       SizedBox(width: 12),
                       SelectableText(
                         'partnership.hareandtortoise@gmail.com',
-                        style: TextStyle(fontSize: 18, color: Colors.teal),
+                        style: TextStyle(fontSize: 18, color: Tk.mintInk),
                       ),
                     ],
                   ),

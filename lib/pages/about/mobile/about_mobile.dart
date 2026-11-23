@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AboutMobilePage extends StatelessWidget {
   const AboutMobilePage({super.key});
@@ -68,11 +69,11 @@ class AboutMobilePage extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: const [
-                    Icon(Icons.email, color: Colors.teal),
+                    Icon(Icons.email, color: Tk.mintInk),
                     SizedBox(width: 8),
                     SelectableText(
                       'partnership.hareandtortoise@gmail.com',
-                      style: TextStyle(fontSize: 16, color: Colors.teal),
+                      style: TextStyle(fontSize: 16, color: Tk.mintInk),
                     ),
                   ],
                 ),

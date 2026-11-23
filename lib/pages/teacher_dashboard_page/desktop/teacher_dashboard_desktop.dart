@@ -7,6 +7,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../../../../constants/app_constants.dart';
 import '../../../blocs/auth/auth_bloc.dart';
 import '../mobile/widgets/wide_tile_mobile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class TeacherDashboardDesktop extends StatelessWidget {
   const TeacherDashboardDesktop({super.key});
@@ -20,7 +21,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
       child: ResponsiveScaledBox(
         width: AppConstants.desktopScaleWidth,
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Tk.paper,
           // floatingActionButtonLocation: ExpandableFab.location,
           // floatingActionButton: Container(
           //   margin: const EdgeInsets.only(bottom: 20, right: 28),
@@ -29,16 +30,16 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //     childrenAnimation: ExpandableFabAnimation.none,
           //     type: ExpandableFabType.up,
           //     openButtonBuilder: RotateFloatingActionButtonBuilder(
-          //       child: Icon(Icons.dashboard, color: Colors.black),
+          //       child: Icon(Icons.dashboard, color: Tk.ink),
           //       fabSize: ExpandableFabSize.regular,
-          //       foregroundColor: Colors.blue,
+          //       foregroundColor: Tk.cobalt,
           //       backgroundColor: Colors.white,
           //       shape: CircleBorder(),
           //     ),
           //     closeButtonBuilder: DefaultFloatingActionButtonBuilder(
           //       child: const Icon(Icons.close),
           //       fabSize: ExpandableFabSize.small,
-          //       foregroundColor: Colors.red,
+          //       foregroundColor: Tk.danger,
           //       backgroundColor: Colors.white,
           //       shape: CircleBorder(),
           //     ),
@@ -49,7 +50,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //           children: [
           //             const Icon(Icons.add),
           //             const SizedBox(width: 10),
-          //             Text('Add Question', style: GoogleFonts.jost(fontSize: 18)),
+          //             Text('Add Question', style: GoogleFonts.lexend(fontSize: 18)),
           //           ],
           //         ),
           //         onPressed: () => context.go('/add-question'),
@@ -60,7 +61,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //       //     children: [
           //       //       const Icon(Icons.book_rounded),
           //       //       const SizedBox(width: 10),
-          //       //       Text('Create Assignment', style: GoogleFonts.jost(fontSize: 18)),
+          //       //       Text('Create Assignment', style: GoogleFonts.lexend(fontSize: 18)),
           //       //     ],
           //       //   ),
           //       //   onPressed: () {},
@@ -71,7 +72,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //       //     children: [
           //       //       const Icon(Icons.business_center_rounded),
           //       //       const SizedBox(width: 10),
-          //       //       Text('Add Question Bank', style: GoogleFonts.jost(fontSize: 18)),
+          //       //       Text('Add Question Bank', style: GoogleFonts.lexend(fontSize: 18)),
           //       //     ],
           //       //   ),
           //       //   onPressed: () {},
@@ -93,7 +94,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
                           AppConstants.appName,
                           maxLines: 2,
                           minFontSize: 80,
-                          style: GoogleFonts.poppins(fontSize: 80),
+                          style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                         ),
                       ),
                       Spacer(),
@@ -127,7 +128,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
                           },
                           child: Text(
                             'Logout',
-                            style: GoogleFonts.poppins(fontSize: 24),
+                            style: GoogleFonts.bricolageGrotesque(fontSize: 24),
                           ),
                         ),
                       ),
@@ -150,7 +151,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(15),
                                   border: Border.all(
-                                    color: Colors.black,
+                                    color: Tk.ink,
                                     width: 3,
                                   ),
                                 ),
@@ -162,9 +163,9 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                       tag: 'agent',
                                       child: Text(
                                         'Lumen Agent',
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.bricolageGrotesque(
                                           fontSize: 46,
-                                          color: Colors.black,
+                                          color: Tk.ink,
                                         ),
                                       ),
                                     ),
@@ -173,17 +174,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                       child: TextField(
                                         enabled: false,
                                         maxLines: 3,
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.lexend(
                                           fontSize: 16,
-                                          color: Colors.black,
+                                          color: Tk.ink,
                                         ),
                                         decoration: InputDecoration(
                                           border: OutlineInputBorder(),
                                           hintText:
                                               'You can use Lumen Agent to generate assignments, grade them and more.',
-                                          hintStyle: GoogleFonts.poppins(
+                                          hintStyle: GoogleFonts.lexend(
                                             fontSize: 16,
-                                            color: Colors.black,
+                                            color: Tk.ink,
                                           ),
                                         ),
                                       ),
@@ -199,17 +200,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               child: WideTile(
                                 title: AutoSizeText(
                                   "Question Banks",
-                                  style: GoogleFonts.poppins(fontSize: 46),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 46),
                                 ),
                                 subTitle: AutoSizeText(
                                   "Manage your questions banks",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
                                 description: AutoSizeText(
                                   "Questions banks serve as a repository for all of your subjects whether organized by class, subjects, difficulties etc.",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
-                                backgroundColor: Colors.redAccent[100]!,
+                                backgroundColor: Tk.dangerSoft,
                               ),
                             ),
                           ],
@@ -221,16 +222,16 @@ class TeacherDashboardDesktop extends StatelessWidget {
                             // GestureDetector(
                             //   onTap: () => context.go('/teacher-dashboard/questions'),
                             //   child: WideTile(
-                            //     title: AutoSizeText("Questions", style: GoogleFonts.poppins(fontSize: 46)),
+                            //     title: AutoSizeText("Questions", style: GoogleFonts.bricolageGrotesque(fontSize: 46)),
                             //     subTitle: AutoSizeText(
                             //       "Browse all questions",
-                            //       style: GoogleFonts.poppins(fontSize: 16),
+                            //       style: GoogleFonts.lexend(fontSize: 16),
                             //     ),
                             //     description: AutoSizeText(
                             //       "A special question entry powered by AI to help you create questions faster.",
-                            //       style: GoogleFonts.poppins(fontSize: 16),
+                            //       style: GoogleFonts.lexend(fontSize: 16),
                             //     ),
-                            //     backgroundColor: Colors.deepPurpleAccent[100]!,
+                            //     backgroundColor: Tk.cobaltSoft,
                             //   ),
                             // ),
                             GestureDetector(
@@ -239,17 +240,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               child: WideTile(
                                 title: AutoSizeText(
                                   "Knowledge Based Generation",
-                                  style: GoogleFonts.poppins(fontSize: 46),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 46),
                                 ),
                                 subTitle: AutoSizeText(
                                   "Generate questions",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
                                 description: AutoSizeText(
                                   "Generate questions based on your knowledge base like curriculum, syllabus etc. using AI.",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
-                                backgroundColor: Colors.lightBlueAccent[100]!,
+                                backgroundColor: Tk.cobaltSoft,
                               ),
                             ),
                             GestureDetector(
@@ -258,17 +259,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               child: WideTile(
                                 title: AutoSizeText(
                                   "Classrooms",
-                                  style: GoogleFonts.poppins(fontSize: 46),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 46),
                                 ),
                                 subTitle: AutoSizeText(
                                   "Manage classrooms",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
                                 description: AutoSizeText(
                                   "Manager your classrooms, add students, teachers, and assign subjects to them.",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
-                                backgroundColor: Colors.orangeAccent[100]!,
+                                backgroundColor: Tk.coralSoft,
                               ),
                             ),
                           ],
@@ -283,17 +284,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               child: WideTile(
                                 title: AutoSizeText(
                                   "Assignments",
-                                  style: GoogleFonts.poppins(fontSize: 46),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 46),
                                 ),
                                 subTitle: AutoSizeText(
                                   "Create and export assignments",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
                                 description: AutoSizeText(
                                   "Use AI powered assignment creator to create randomized assignments.",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
-                                backgroundColor: Colors.greenAccent[200]!,
+                                backgroundColor: Tk.mintSoft,
                               ),
                             ),
 
@@ -302,17 +303,17 @@ class TeacherDashboardDesktop extends StatelessWidget {
                               child: WideTile(
                                 title: AutoSizeText(
                                   "Lecture Planning",
-                                  style: GoogleFonts.poppins(fontSize: 46),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 46),
                                 ),
                                 subTitle: AutoSizeText(
                                   "Create lecture plans",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
                                 description: AutoSizeText(
                                   "Use AI powered lecture planner to create lecture plans and even presentation for your classes.",
-                                  style: GoogleFonts.poppins(fontSize: 16),
+                                  style: GoogleFonts.lexend(fontSize: 16),
                                 ),
-                                backgroundColor: Colors.blueAccent[100]!,
+                                backgroundColor: Tk.cobaltSoft,
                               ),
                             ),
                           ],

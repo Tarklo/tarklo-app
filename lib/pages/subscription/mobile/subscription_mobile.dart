@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class SubscriptionMobile extends StatelessWidget {
   const SubscriptionMobile({super.key});
@@ -109,13 +110,13 @@ class SubscriptionMobile extends StatelessWidget {
   Color _planColor(int index) {
     switch (index) {
       case 0:
-        return Colors.grey.shade200;
+        return Tk.rule;
       case 1:
-        return Colors.blue.shade50;
+        return Tk.cobaltSoft;
       case 2:
-        return Colors.purple.shade50;
+        return Tk.cobaltSoft;
       case 3:
-        return Colors.orange.shade50;
+        return Tk.coralSoft;
       default:
         return Colors.white;
     }
@@ -139,7 +140,7 @@ class SubscriptionMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: Tk.paperSunk,
       body: Column(
         children: [
           Container(
@@ -147,7 +148,7 @@ class SubscriptionMobile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF6A5AE0), Color(0xFF4FC3F7)],
+                colors: [Tk.cobalt, Tk.cobalt],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -199,14 +200,14 @@ class SubscriptionMobile extends StatelessWidget {
                           children: [
                             CircleAvatar(
                               backgroundColor: Colors.white,
-                              child: Icon(_planIcon(index), color: Colors.deepPurple, size: 28),
+                              child: Icon(_planIcon(index), color: Tk.cobalt, size: 28),
                             ),
                             const SizedBox(width: 12),
                             Text(
                               plan['title']!,
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.deepPurple,
+                                    color: Tk.cobalt,
                                   ),
                             ),
                             const Spacer(),
@@ -214,7 +215,7 @@ class SubscriptionMobile extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: Colors.deepPurple,
+                                  color: Tk.cobalt,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Text(
@@ -229,11 +230,11 @@ class SubscriptionMobile extends StatelessWidget {
                           plan['price']!,
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.black87,
+                                color: Tk.ink,
                               ),
                         ),
                         const SizedBox(height: 16),
-                        Divider(height: 1, color: Colors.deepPurple.shade100),
+                        Divider(height: 1, color: Tk.cobaltSoft),
                         const SizedBox(height: 10),
                         ...features.map(
                           (feature) => Padding(
@@ -243,12 +244,12 @@ class SubscriptionMobile extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     feature['label']!,
-                                    style: const TextStyle(fontSize: 14, color: Colors.black87),
+                                    style: const TextStyle(fontSize: 14, color: Tk.ink),
                                   ),
                                 ),
                                 Text(
                                   plan[feature['key']] ?? '—',
-                                  style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14, color: Colors.deepPurple),
+                                  style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14, color: Tk.cobalt),
                                 ),
                               ],
                             ),
@@ -260,7 +261,7 @@ class SubscriptionMobile extends StatelessWidget {
                             width: double.infinity,
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.deepPurple,
+                                backgroundColor: Tk.cobalt,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
                               onPressed: () {
@@ -277,8 +278,8 @@ class SubscriptionMobile extends StatelessWidget {
                             width: double.infinity,
                             child: OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.deepPurple,
-                                side: const BorderSide(color: Colors.deepPurple),
+                                foregroundColor: Tk.cobalt,
+                                side: const BorderSide(color: Tk.cobalt),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
                               icon: const Icon(Icons.email_outlined),

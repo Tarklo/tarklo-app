@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ProfilePageDesktop extends StatelessWidget {
   const ProfilePageDesktop({super.key});
@@ -11,18 +12,18 @@ class ProfilePageDesktop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Tk.paper,
       body: SizedBox(
         width: double.infinity,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Profile', style: GoogleFonts.poppins(fontSize: 42, fontWeight: FontWeight.w500, color: Colors.black)),
+            Text('Profile', style: GoogleFonts.bricolageGrotesque(fontSize: 42, fontWeight: FontWeight.w500, color: Tk.ink)),
             BlocBuilder<AuthBloc, AuthState>(
               builder: (context, state) {
                 if (state is AuthSignedInAsTeacher) {
                   return Card(
-                    color: Colors.grey.shade100,
+                    color: Tk.paperSunk,
                     elevation: 4,
                     margin: const EdgeInsets.all(32),
                     child: Padding(
