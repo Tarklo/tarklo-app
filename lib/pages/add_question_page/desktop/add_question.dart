@@ -6,6 +6,7 @@ import 'package:logger/logger.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import '../../../../../common/widgets/highlight_text.dart';
 import '../../../common/widgets/search_dropdown.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AddQuestionDesktop extends StatefulWidget {
   const AddQuestionDesktop({super.key});
@@ -25,8 +26,8 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
     HighlightSegment(
       start: 0,
       end: 7,
-      style: GoogleFonts.poppins(fontSize: 21, color: Colors.white),
-      highlightColor: Colors.blue,
+      style: GoogleFonts.lexend(fontSize: 21, color: Colors.white),
+      highlightColor: Tk.cobalt,
       onTap: () {
         Logger().i('Tapped on "Flutter"');
       },
@@ -34,8 +35,8 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
     HighlightSegment(
       start: 19,
       end: 28,
-      style: GoogleFonts.poppins(fontSize: 21, color: Colors.white),
-      highlightColor: Colors.red,
+      style: GoogleFonts.lexend(fontSize: 21, color: Colors.white),
+      highlightColor: Tk.danger,
       onTap: () {
         Logger().i('Tapped on "supports"');
       },
@@ -43,8 +44,8 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
     HighlightSegment(
       start: 33,
       end: 40,
-      style: GoogleFonts.poppins(fontSize: 21, color: Colors.white),
-      highlightColor: Colors.green,
+      style: GoogleFonts.lexend(fontSize: 21, color: Colors.white),
+      highlightColor: Tk.mintInk,
       onTap: () {
         Logger().i('Tapped on "Android"');
       },
@@ -85,7 +86,7 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                     'Add Question',
                     maxLines: 2,
                     minFontSize: 80,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.bricolageGrotesque(
                       fontSize: 80,
                     ),
                   ),
@@ -101,7 +102,7 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                         margin: const EdgeInsets.only(right: 50),
                         padding: const EdgeInsets.all(40),
                         decoration: BoxDecoration(
-                          color: Colors.grey[200],
+                          color: Tk.rule,
                           borderRadius: BorderRadius.circular(50),
                         ),
                         child: Column(
@@ -111,7 +112,7 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                               children: [
                                 Text(
                                   'Q.',
-                                  style: GoogleFonts.jost(fontSize: 32),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 32),
                                 ),
                                 SizedBox(width: 20),
                                 Expanded(
@@ -133,7 +134,7 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                                           contentPadding: const EdgeInsets.all(30),
                                         ),
                                         maxLines: 8,
-                                        style: GoogleFonts.poppins(fontSize: 21),
+                                        style: GoogleFonts.lexend(fontSize: 21),
                                       ),
                                       SizedBox(height: 30),
                                       Container(
@@ -149,7 +150,7 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                                           child: HighlightAbleText(
                                             text: _questionController.text,
                                             highlights: highlights,
-                                            defaultTextStyle: GoogleFonts.poppins(fontSize: 21),
+                                            defaultTextStyle: GoogleFonts.lexend(fontSize: 21),
                                           ),
                                         ),
                                       ),
@@ -169,14 +170,14 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                         margin: const EdgeInsets.only(left: 50),
                         padding: const EdgeInsets.all(40),
                         decoration: BoxDecoration(
-                          color: Colors.grey[200],
+                          color: Tk.rule,
                           borderRadius: BorderRadius.circular(50),
                         ),
                         child: Column(
                           children: [
                             Text(
                               'Choose Question Bank',
-                              style: GoogleFonts.jost(fontSize: 32),
+                              style: GoogleFonts.bricolageGrotesque(fontSize: 32),
                             ),
                             SizedBox(height: 30),
                             SearchDropdown(
@@ -187,7 +188,7 @@ class _AddQuestionDesktopState extends State<AddQuestionDesktop> {
                             SizedBox(height: 30),
                             Text(
                               'Variables',
-                              style: GoogleFonts.jost(fontSize: 32),
+                              style: GoogleFonts.bricolageGrotesque(fontSize: 32),
                             ),
                           ],
                         ),

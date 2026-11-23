@@ -9,6 +9,7 @@ import '../../../widgets/edit_subjective_dialog.dart';
 
 import '../context_generation_dialog.dart';
 import '../question_segmentation_dialog.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class SubjectiveTile extends StatelessWidget {
   final Subjective subjective;
@@ -26,7 +27,7 @@ class SubjectiveTile extends StatelessWidget {
       onPressed: viewOnly ? null : () {},
       style: FilledButton.styleFrom(
         backgroundColor: Colors.white,
-        foregroundColor: Colors.black12,
+        foregroundColor: Tk.rule,
         disabledBackgroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -42,12 +43,12 @@ class SubjectiveTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   subjective.question,
-                  style: GoogleFonts.poppins(fontSize: 24, color: Colors.black),
+                  style: GoogleFonts.bricolageGrotesque(fontSize: 24, color: Tk.ink),
                 ),
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade100,
+                  color: Tk.cobaltSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 padding: const EdgeInsets.symmetric(
@@ -56,9 +57,9 @@ class SubjectiveTile extends StatelessWidget {
                 ),
                 child: Text(
                   'Subjective',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 16,
-                    color: Colors.blue.shade800,
+                    color: Tk.cobaltStrong,
                   ),
                 ),
               ),
@@ -68,14 +69,14 @@ class SubjectiveTile extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.orange.shade100,
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   '${subjective.points} Points',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 18,
-                    color: Colors.orange.shade800,
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -98,16 +99,16 @@ class SubjectiveTile extends StatelessWidget {
                       TextButton.icon(
                         icon: Icon(
                           Icons.lightbulb_outline_rounded,
-                          color: Colors.orange[700],
+                          color: Tk.coralInk,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.orange[700],
-                          backgroundColor: Colors.orange.shade50,
-                          overlayColor: Colors.orange.shade200,
+                          foregroundColor: Tk.coralInk,
+                          backgroundColor: Tk.coralSoft,
+                          overlayColor: Tk.coralSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -124,25 +125,25 @@ class SubjectiveTile extends StatelessWidget {
                         },
                         label: Text(
                           'Story Generation',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.orange[700],
+                            color: Tk.coralInk,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.auto_fix_high_outlined,
-                          color: Colors.green[700],
+                          color: Tk.mintInk,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.green[700],
-                          backgroundColor: Colors.green.shade50,
-                          overlayColor: Colors.green.shade200,
+                          foregroundColor: Tk.mintInk,
+                          backgroundColor: Tk.mintSoft,
+                          overlayColor: Tk.mintSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -159,25 +160,25 @@ class SubjectiveTile extends StatelessWidget {
                         },
                         label: Text(
                           'Segment',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.green[700],
+                            color: Tk.mintInk,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.edit_outlined,
-                          color: Colors.blue[700],
+                          color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.blue[700],
-                          backgroundColor: Colors.blue.shade50,
-                          overlayColor: Colors.blue.shade200,
+                          foregroundColor: Tk.cobalt,
+                          backgroundColor: Tk.cobaltSoft,
+                          overlayColor: Tk.cobaltSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -206,7 +207,7 @@ class SubjectiveTile extends StatelessWidget {
                                     content: Text(
                                       'Subjective question updated successfully',
                                     ),
-                                    backgroundColor: Colors.green,
+                                    backgroundColor: Tk.mintInk,
                                   ),
                                 );
                               }
@@ -217,7 +218,7 @@ class SubjectiveTile extends StatelessWidget {
                                     content: Text(
                                       'Failed to update question: $e',
                                     ),
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: Tk.danger,
                                   ),
                                 );
                               }
@@ -226,25 +227,25 @@ class SubjectiveTile extends StatelessWidget {
                         },
                         label: Text(
                           'Edit',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.blue[700],
+                            color: Tk.cobalt,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.delete_outline_rounded,
-                          color: Colors.red[700],
+                          color: Tk.danger,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.red[700],
-                          backgroundColor: Colors.red.shade50,
-                          overlayColor: Colors.red.shade200,
+                          foregroundColor: Tk.danger,
+                          backgroundColor: Tk.dangerSoft,
+                          overlayColor: Tk.dangerSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -268,7 +269,7 @@ class SubjectiveTile extends StatelessWidget {
                                       Navigator.of(context).pop(true),
                                   child: Text(
                                     'Delete',
-                                    style: TextStyle(color: Colors.red),
+                                    style: TextStyle(color: Tk.danger),
                                   ),
                                 ),
                               ],
@@ -289,7 +290,7 @@ class SubjectiveTile extends StatelessWidget {
                                     content: Text(
                                       'Subjective question deleted successfully',
                                     ),
-                                    backgroundColor: Colors.green,
+                                    backgroundColor: Tk.mintInk,
                                   ),
                                 );
                               }
@@ -300,7 +301,7 @@ class SubjectiveTile extends StatelessWidget {
                                     content: Text(
                                       'Failed to delete question: $e',
                                     ),
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: Tk.danger,
                                   ),
                                 );
                               }
@@ -309,9 +310,9 @@ class SubjectiveTile extends StatelessWidget {
                         },
                         label: Text(
                           'Delete',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.red[700],
+                            color: Tk.danger,
                           ),
                         ),
                       ),

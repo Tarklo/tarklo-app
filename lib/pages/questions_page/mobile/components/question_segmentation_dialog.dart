@@ -7,6 +7,7 @@ import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionSegmentationDialog extends StatefulWidget {
   final dynamic questionObject;
@@ -153,16 +154,16 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey),
+                  border: Border.all(color: Tk.inkMuted),
                   borderRadius: BorderRadius.circular(8),
-                  color: Colors.grey[50],
+                  color: Tk.paperSunk,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Original Question:',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey[700]),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Tk.inkMuted),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -186,23 +187,23 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                       );
                     } else if (state is QuestionOverrideSuccess) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.message), backgroundColor: Colors.green),
+                        SnackBar(content: Text(state.message), backgroundColor: Tk.mintInk),
                       );
                       context.read<QuestionsBloc>().add(const LoadQuestions());
                       Navigator.of(context).pop();
                     } else if (state is QuestionOverrideFailure) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Override failed: ${state.error}'), backgroundColor: Colors.red),
+                        SnackBar(content: Text('Override failed: ${state.error}'), backgroundColor: Tk.danger),
                       );
                     } else if (state is AddQuestionSuccess) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.message), backgroundColor: Colors.green),
+                        SnackBar(content: Text(state.message), backgroundColor: Tk.mintInk),
                       );
                       context.read<QuestionsBloc>().add(const LoadQuestions());
                       Navigator.of(context).pop();
                     } else if (state is AddQuestionFailure) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Add question failed: ${state.error}'), backgroundColor: Colors.red),
+                        SnackBar(content: Text('Add question failed: ${state.error}'), backgroundColor: Tk.danger),
                       );
                     }
                   },
@@ -260,9 +261,9 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                                   margin: const EdgeInsets.only(bottom: 8),
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.blue[200]!),
+                                    border: Border.all(color: Tk.cobaltSoft),
                                     borderRadius: BorderRadius.circular(6),
-                                    color: Colors.blue[50],
+                                    color: Tk.cobaltSoft,
                                   ),
                                   child: Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +272,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                                         width: 20,
                                         height: 20,
                                         decoration: BoxDecoration(
-                                          color: Colors.blue,
+                                          color: Tk.cobalt,
                                           borderRadius: BorderRadius.circular(10),
                                         ),
                                         child: Center(
@@ -300,18 +301,18 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                       return Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey[300]!),
+                          border: Border.all(color: Tk.rule),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.quiz, size: 40, color: Colors.grey[400]),
+                            Icon(Icons.quiz, size: 40, color: Tk.ruleStrong),
                             const SizedBox(height: 8),
                             Text(
                               'Tap "Segment Question" to break this question into smaller parts',
                               textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                              style: TextStyle(color: Tk.inkMuted, fontSize: 12),
                             ),
                           ],
                         ),
@@ -332,7 +333,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                           icon: Icon(Icons.auto_fix_high, size: 18),
                           label: Text('Segment Question', style: TextStyle(fontSize: 14)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
+                            backgroundColor: Tk.cobalt,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(vertical: 12),
                           ),
@@ -352,7 +353,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                             icon: Icon(Icons.edit, size: 16),
                             label: Text('Override', style: TextStyle(fontSize: 12)),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.orange,
+                              backgroundColor: Tk.coralInk,
                               foregroundColor: Colors.white,
                               padding: EdgeInsets.symmetric(vertical: 10),
                             ),
@@ -365,7 +366,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                             icon: Icon(Icons.add, size: 16),
                             label: Text('Add New', style: TextStyle(fontSize: 12)),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.green,
+                              backgroundColor: Tk.mintInk,
                               foregroundColor: Colors.white,
                               padding: EdgeInsets.symmetric(vertical: 10),
                             ),
@@ -383,7 +384,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                         child: ElevatedButton(
                           onPressed: () => Navigator.of(context).pop(),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.grey,
+                            backgroundColor: Tk.inkMuted,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(vertical: 12),
                           ),

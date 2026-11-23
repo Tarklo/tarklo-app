@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/msq.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class EditMSQDialog extends StatefulWidget {
   final MSQ msq;
@@ -116,11 +117,11 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
             // Header
             Row(
               children: [
-                Icon(Icons.checklist, color: Colors.green[600]),
+                Icon(Icons.checklist, color: Tk.mintInk),
                 const SizedBox(width: 12),
                 Text(
                   'Edit MSQ Question',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -143,7 +144,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                     // Question field
                     Text(
                       'Question',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -170,7 +171,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                             children: [
                               Text(
                                 'Points',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -202,7 +203,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                     // Options
                     Text(
                       'Options (Select all correct answers)',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -211,15 +212,15 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.green.shade50,
+                        color: Tk.mintSoft,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.green.shade200),
+                        border: Border.all(color: Tk.mintSoft),
                       ),
                       child: Text(
                         'Note: This is a Multiple Select Question - multiple options can be correct.',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 12,
-                          color: Colors.green.shade700,
+                          color: Tk.mintInk,
                         ),
                       ),
                     ),
@@ -252,8 +253,8 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                               height: 30,
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? Colors.green[100]
-                                    : Colors.grey[200],
+                                    ? Tk.mintSoft
+                                    : Tk.rule,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Center(
@@ -261,11 +262,11 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                                   String.fromCharCode(
                                     65 + index,
                                   ), // A, B, C, D...
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.lexend(
                                     fontWeight: FontWeight.bold,
                                     color: isSelected
-                                        ? Colors.green[800]
-                                        : Colors.grey[600],
+                                        ? Tk.mintInk
+                                        : Tk.inkMuted,
                                   ),
                                 ),
                               ),
@@ -290,7 +291,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                                 onPressed: () => _removeOption(index),
                                 icon: const Icon(
                                   Icons.delete,
-                                  color: Colors.red,
+                                  color: Tk.danger,
                                 ),
                               ),
                           ],
@@ -304,19 +305,19 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.blue.shade50,
+                          color: Tk.cobaltSoft,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.blue.shade200),
+                          border: Border.all(color: Tk.cobaltSoft),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               'Selected Correct Answers:',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
-                                color: Colors.blue.shade800,
+                                color: Tk.cobaltStrong,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -326,11 +327,11 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                                 return Chip(
                                   label: Text(
                                     String.fromCharCode(65 + index),
-                                    style: GoogleFonts.poppins(fontSize: 12),
+                                    style: GoogleFonts.lexend(fontSize: 12),
                                   ),
-                                  backgroundColor: Colors.green.shade100,
+                                  backgroundColor: Tk.mintSoft,
                                   side: BorderSide(
-                                    color: Colors.green.shade300,
+                                    color: Tk.mintInk,
                                   ),
                                 );
                               }).toList(),
@@ -351,14 +352,14 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: Text('Cancel', style: GoogleFonts.poppins()),
+                  child: Text('Cancel', style: GoogleFonts.lexend()),
                 ),
                 const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: _isValid()
                       ? () => Navigator.of(context).pop(_buildUpdatedMSQ())
                       : null,
-                  child: Text('Save Changes', style: GoogleFonts.poppins()),
+                  child: Text('Save Changes', style: GoogleFonts.lexend()),
                 ),
               ],
             ),

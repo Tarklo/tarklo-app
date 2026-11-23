@@ -10,6 +10,7 @@ import '../../../widgets/edit_msq_dialog.dart';
 
 import '../context_generation_dialog.dart';
 import '../msq_variation_dialog.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MSQTile extends StatelessWidget {
   final MSQ msq;
@@ -23,7 +24,7 @@ class MSQTile extends StatelessWidget {
       onPressed: viewOnly ? null : () {},
       style: FilledButton.styleFrom(
         backgroundColor: Colors.white,
-        foregroundColor: Colors.black12,
+        foregroundColor: Tk.rule,
         disabledBackgroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -39,12 +40,12 @@ class MSQTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   msq.question,
-                  style: GoogleFonts.poppins(fontSize: 24, color: Colors.black),
+                  style: GoogleFonts.bricolageGrotesque(fontSize: 24, color: Tk.ink),
                 ),
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade100,
+                  color: Tk.cobaltSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 padding: const EdgeInsets.symmetric(
@@ -53,9 +54,9 @@ class MSQTile extends StatelessWidget {
                 ),
                 child: Text(
                   'MSQ',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 16,
-                    color: Colors.blue.shade800,
+                    color: Tk.cobaltStrong,
                   ),
                 ),
               ),
@@ -65,14 +66,14 @@ class MSQTile extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.orange.shade100,
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   '${msq.points} Points',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 18,
-                    color: Colors.orange.shade800,
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -95,13 +96,13 @@ class MSQTile extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   color: (msq.answerIndices.contains(index) && !viewOnly)
-                      ? Colors.greenAccent.shade100
-                      : Colors.grey[100],
+                      ? Tk.mintSoft
+                      : Tk.paperSunk,
                 ),
                 child: Text(
                   msq.options[index],
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.poppins(fontSize: 18, color: Colors.black),
+                  style: GoogleFonts.lexend(fontSize: 18, color: Tk.ink),
                 ),
               );
             },
@@ -123,16 +124,16 @@ class MSQTile extends StatelessWidget {
                       TextButton.icon(
                         icon: Icon(
                           Icons.lightbulb_outline_rounded,
-                          color: Colors.orange[700],
+                          color: Tk.coralInk,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.orange[700],
-                          backgroundColor: Colors.orange.shade50,
-                          overlayColor: Colors.orange.shade200,
+                          foregroundColor: Tk.coralInk,
+                          backgroundColor: Tk.coralSoft,
+                          overlayColor: Tk.coralSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -149,25 +150,25 @@ class MSQTile extends StatelessWidget {
                         },
                         label: Text(
                           'Story Generation',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.orange[700],
+                            color: Tk.coralInk,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.account_tree_outlined,
-                          color: Colors.blue[700],
+                          color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.blue[700],
-                          backgroundColor: Colors.blue.shade50,
-                          overlayColor: Colors.blue.shade200,
+                          foregroundColor: Tk.cobalt,
+                          backgroundColor: Tk.cobaltSoft,
+                          overlayColor: Tk.cobaltSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -189,25 +190,25 @@ class MSQTile extends StatelessWidget {
                         },
                         label: Text(
                           'Variations',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.blue[700],
+                            color: Tk.cobalt,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.edit_outlined,
-                          color: Colors.purple[700],
+                          color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.purple[700],
-                          backgroundColor: Colors.purple.shade50,
-                          overlayColor: Colors.purple.shade200,
+                          foregroundColor: Tk.cobalt,
+                          backgroundColor: Tk.cobaltSoft,
+                          overlayColor: Tk.cobaltSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -231,7 +232,7 @@ class MSQTile extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text('MSQ updated successfully'),
-                                    backgroundColor: Colors.green,
+                                    backgroundColor: Tk.mintInk,
                                   ),
                                 );
                               }
@@ -240,7 +241,7 @@ class MSQTile extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text('Failed to update MSQ: $e'),
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: Tk.danger,
                                   ),
                                 );
                               }
@@ -249,25 +250,25 @@ class MSQTile extends StatelessWidget {
                         },
                         label: Text(
                           'Edit',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.purple[700],
+                            color: Tk.cobalt,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.delete_outline_rounded,
-                          color: Colors.red[700],
+                          color: Tk.danger,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.red[700],
-                          backgroundColor: Colors.red.shade50,
-                          overlayColor: Colors.red.shade200,
+                          foregroundColor: Tk.danger,
+                          backgroundColor: Tk.dangerSoft,
+                          overlayColor: Tk.dangerSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -291,7 +292,7 @@ class MSQTile extends StatelessWidget {
                                       Navigator.of(context).pop(true),
                                   child: Text(
                                     'Delete',
-                                    style: TextStyle(color: Colors.red),
+                                    style: TextStyle(color: Tk.danger),
                                   ),
                                 ),
                               ],
@@ -308,7 +309,7 @@ class MSQTile extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text('MSQ deleted successfully'),
-                                    backgroundColor: Colors.green,
+                                    backgroundColor: Tk.mintInk,
                                   ),
                                 );
                               }
@@ -317,7 +318,7 @@ class MSQTile extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text('Failed to delete MSQ: $e'),
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: Tk.danger,
                                   ),
                                 );
                               }
@@ -326,9 +327,9 @@ class MSQTile extends StatelessWidget {
                         },
                         label: Text(
                           'Delete',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.red[700],
+                            color: Tk.danger,
                           ),
                         ),
                       ),

@@ -5,6 +5,7 @@ import '../../../../blocs/msq/msq_bloc.dart';
 import '../../../../blocs/msq_variation_generation/msq_variation_bloc.dart';
 import '../../../../blocs/questions/questions_bloc.dart';
 import '../../../../models/questions/msq.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MSQVariationDialogMobile extends StatefulWidget {
   final MSQ msq;
@@ -37,14 +38,14 @@ class _MSQVariationDialogMobileState extends State<MSQVariationDialogMobile> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('MSQ variants saved successfully'),
-              backgroundColor: Colors.green,
+              backgroundColor: Tk.mintInk,
             ),
           );
         } else if (state is MSQError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Error: ${state.message}'),
-              backgroundColor: Colors.red,
+              backgroundColor: Tk.danger,
             ),
           );
         }

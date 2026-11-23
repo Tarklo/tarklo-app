@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class CreateBankDialog extends StatefulWidget {
   final Future<bool> Function(String name, String topic, List<String> tags) onCreate;
@@ -36,15 +37,15 @@ class _CreateBankDialogState extends State<CreateBankDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Create Question Bank', style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w700)),
+              Text('Create Question Bank', style: GoogleFonts.bricolageGrotesque(fontSize: 22, fontWeight: FontWeight.w700)),
               const SizedBox(height: 18),
               TextField(
                 controller: nameController,
                 decoration: InputDecoration(
                   labelText: 'Name',
-                  labelStyle: GoogleFonts.poppins(fontWeight: FontWeight.w500),
+                  labelStyle: GoogleFonts.lexend(fontWeight: FontWeight.w500),
                   filled: true,
-                  fillColor: Colors.grey[100],
+                  fillColor: Tk.paperSunk,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 ),
@@ -54,9 +55,9 @@ class _CreateBankDialogState extends State<CreateBankDialog> {
                 controller: topicController,
                 decoration: InputDecoration(
                   labelText: 'Topic',
-                  labelStyle: GoogleFonts.poppins(fontWeight: FontWeight.w500),
+                  labelStyle: GoogleFonts.lexend(fontWeight: FontWeight.w500),
                   filled: true,
-                  fillColor: Colors.grey[100],
+                  fillColor: Tk.paperSunk,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 ),
@@ -66,16 +67,16 @@ class _CreateBankDialogState extends State<CreateBankDialog> {
                 controller: tagsController,
                 decoration: InputDecoration(
                   labelText: 'Tags (comma separated)',
-                  labelStyle: GoogleFonts.poppins(fontWeight: FontWeight.w500),
+                  labelStyle: GoogleFonts.lexend(fontWeight: FontWeight.w500),
                   filled: true,
-                  fillColor: Colors.grey[100],
+                  fillColor: Tk.paperSunk,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 ),
               ),
               if (errorMessage != null) ...[
                 const SizedBox(height: 12),
-                Text(errorMessage!, style: GoogleFonts.poppins(color: Colors.red, fontSize: 14)),
+                Text(errorMessage!, style: GoogleFonts.lexend(color: Tk.danger, fontSize: 14)),
               ],
               const SizedBox(height: 22),
               Row(
@@ -83,12 +84,12 @@ class _CreateBankDialogState extends State<CreateBankDialog> {
                 children: [
                   TextButton(
                     onPressed: isLoading ? null : () => Navigator.of(context).pop(),
-                    child: Text('Cancel', style: GoogleFonts.poppins(fontWeight: FontWeight.w500)),
+                    child: Text('Cancel', style: GoogleFonts.lexend(fontWeight: FontWeight.w500)),
                   ),
                   const SizedBox(width: 8),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.teal,
+                      backgroundColor: Tk.mintInk,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                     ),
@@ -113,7 +114,7 @@ class _CreateBankDialogState extends State<CreateBankDialog> {
                           },
                     child: isLoading
                         ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : Text('Create', style: GoogleFonts.poppins(fontWeight: FontWeight.w600, color: Colors.white)),
+                        : Text('Create', style: GoogleFonts.lexend(fontWeight: FontWeight.w600, color: Colors.white)),
                   ),
                 ],
               ),

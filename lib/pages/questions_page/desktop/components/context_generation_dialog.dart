@@ -6,6 +6,7 @@ import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ContextGenerationDialog extends StatefulWidget {
   final dynamic questionObject;
@@ -32,7 +33,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
       if (_keywords.length >= 5) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('You can add at most 5 keywords.'), backgroundColor: Colors.red));
+        ).showSnackBar(SnackBar(content: Text('You can add at most 5 keywords.'), backgroundColor: Tk.danger));
         return;
       }
       setState(() {
@@ -164,31 +165,31 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Story Generation', style: GoogleFonts.jost(fontSize: 56, fontWeight: FontWeight.w400)),
+                  Text('Story Generation', style: GoogleFonts.bricolageGrotesque(fontSize: 56, fontWeight: FontWeight.w400)),
                   Text(
                     'Generate a story around your question',
-                    style: GoogleFonts.jost(fontSize: 20, fontWeight: FontWeight.w300),
+                    style: GoogleFonts.lexend(fontSize: 20, fontWeight: FontWeight.w300),
                   ),
                   const SizedBox(height: 20),
-                  Text('Original Question', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w400)),
+                  Text('Original Question', style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w400)),
                   SizedBox(height: 10),
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
+                      border: Border.all(color: Tk.inkMuted),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
                       _getQuestionText(),
-                      style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w400),
+                      style: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w400),
                     ),
                   ),
                   const SizedBox(height: 20),
-                  Text('Keywords (Optional)', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w400)),
+                  Text('Keywords (Optional)', style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w400)),
                   const SizedBox(height: 4),
                   Text(
                     'Keywords can be added to help AI generate more targeted Stories around a question',
-                    style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
+                    style: GoogleFonts.lexend(fontSize: 14, color: Tk.inkMuted),
                   ),
                   const SizedBox(height: 16),
                   Form(
@@ -200,7 +201,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                         controller: _keywordController,
                         decoration: InputDecoration(
                           labelText: 'Enter keyword',
-                          labelStyle: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w400),
+                          labelStyle: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w400),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                           suffixIcon: IconButton(
                             icon: Icon(Icons.add),
@@ -235,22 +236,22 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                             : (state as ContextSaveAsNewSuccess).message;
                         ScaffoldMessenger.of(
                           context,
-                        ).showSnackBar(SnackBar(content: Text(message), backgroundColor: Colors.green));
+                        ).showSnackBar(SnackBar(content: Text(message), backgroundColor: Tk.mintInk));
                         context.read<QuestionsBloc>().add(const LoadQuestions());
                         context.pop();
                       } else if (state is ContextOverwriteFailure) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Override failed: ${state.error}'), backgroundColor: Colors.red),
+                          SnackBar(content: Text('Override failed: ${state.error}'), backgroundColor: Tk.danger),
                         );
                       }
                       if (state is ContextSaveAsNewFailure) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Save failed: ${state.error}'), backgroundColor: Colors.red),
+                          SnackBar(content: Text('Save failed: ${state.error}'), backgroundColor: Tk.danger),
                         );
                       } else if (state is ContextGeneratorFailure) {
                         ScaffoldMessenger.of(
                           context,
-                        ).showSnackBar(SnackBar(content: Text('Error: ${state.error}'), backgroundColor: Colors.red));
+                        ).showSnackBar(SnackBar(content: Text('Error: ${state.error}'), backgroundColor: Tk.danger));
                       }
                     },
                     builder: (context, state) {
@@ -261,13 +262,13 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                           children: [
                             Text(
                               'New Generated Question',
-                              style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w400),
+                              style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w400),
                             ),
                             const SizedBox(height: 10),
                             Container(
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey),
+                                border: Border.all(color: Tk.inkMuted),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: TextFormField(
@@ -276,13 +277,13 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                 decoration: InputDecoration(
                                   border: InputBorder.none,
                                   hintText: 'Generated context will appear here...',
-                                  hintStyle: GoogleFonts.poppins(
+                                  hintStyle: GoogleFonts.lexend(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
-                                    color: Colors.grey[600],
+                                    color: Tk.inkMuted,
                                   ),
                                 ),
-                                style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w400),
+                                style: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w400),
                               ),
                             ),
                           ],
@@ -310,12 +311,12 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                       ElevatedButton(
                         onPressed: () => context.pop(),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.redAccent.shade200,
+                          backgroundColor: Tk.dangerSoft,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                         ),
-                        child: Text('Close', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400)),
+                        child: Text('Close', style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400)),
                       ),
 
                       SizedBox(width: 16),
@@ -334,10 +335,10 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                     ),
                               label: Text(
                                 'Generate Story',
-                                style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.green.shade400,
+                                backgroundColor: Tk.mintInk,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -353,10 +354,10 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                   icon: Icon(Icons.refresh_rounded),
                                   label: Text(
                                     'Re-generate Story',
-                                    style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                    style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.blue.shade400,
+                                    backgroundColor: Tk.cobalt,
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -383,10 +384,10 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                   icon: Icon(Icons.edit),
                                   label: Text(
                                     'Overwrite Question',
-                                    style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                    style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.orangeAccent,
+                                    backgroundColor: Tk.coralInk,
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -395,7 +396,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                 ElevatedButton.icon(
                                   onPressed: (state is !ContextSaveAsNewLoading) ?  _saveAsNewQuestion : null,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.green,
+                                    backgroundColor: Tk.mintInk,
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -403,7 +404,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                   icon: Icon(Icons.add),
                                   label: Text(
                                     'Save as New',
-                                    style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                    style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                   ),
                                 ),
                               ],

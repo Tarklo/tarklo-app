@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/question_bank.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionBankTileMobile extends StatelessWidget {
   final QuestionBank bank;
@@ -13,14 +14,14 @@ class QuestionBankTileMobile extends StatelessWidget {
   Widget build(BuildContext context) {
     final random = Random();
     final List<Color> colors = [
-      Colors.red,
-      Colors.blue,
-      Colors.green,
-      Colors.orange,
-      Colors.purple,
-      Colors.cyan,
-      Colors.indigo,
-      Colors.pink,
+      Tk.danger,
+      Tk.cobalt,
+      Tk.mintInk,
+      Tk.coralInk,
+      Tk.cobalt,
+      Tk.cobalt,
+      Tk.cobalt,
+      Tk.danger,
     ];
 
     List<Color> chipColors = [];
@@ -37,7 +38,7 @@ class QuestionBankTileMobile extends StatelessWidget {
       child: FilledButton.tonal(
         style: FilledButton.styleFrom(
           backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
+          foregroundColor: Tk.ink,
           padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 18),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -53,12 +54,12 @@ class QuestionBankTileMobile extends StatelessWidget {
             children: [
               Text(
                 bank.name,
-                style: GoogleFonts.poppins(fontSize: 21, fontWeight: FontWeight.w600),
+                style: GoogleFonts.lexend(fontSize: 21, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 6),
               Text(
                 'Topic: ${bank.topic}',
-                style: GoogleFonts.poppins(fontSize: 15, color: Colors.grey[700]),
+                style: GoogleFonts.lexend(fontSize: 15, color: Tk.inkMuted),
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -66,7 +67,7 @@ class QuestionBankTileMobile extends StatelessWidget {
                 children: [
                   for (int i = 0; i < bank.tags.length; i++)
                     Chip(
-                      label: Text(bank.tags[i], style: GoogleFonts.poppins(fontSize: 12, color: Colors.white)),
+                      label: Text(bank.tags[i], style: GoogleFonts.lexend(fontSize: 12, color: Colors.white)),
                       backgroundColor: chipColors[i],
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                     ),

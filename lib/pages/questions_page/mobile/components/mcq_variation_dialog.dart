@@ -5,6 +5,7 @@ import '../../../../blocs/mcq/mcq_bloc.dart';
 import '../../../../blocs/mcq_variation_generation/mcq_variation_bloc.dart';
 import '../../../../blocs/questions/questions_bloc.dart';
 import '../../../../models/questions/mcq.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MCQVariationDialogMobile extends StatefulWidget {
   final MCQ mcq;
@@ -37,14 +38,14 @@ class _MCQVariationDialogMobileState extends State<MCQVariationDialogMobile> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('MCQ variants saved successfully'),
-              backgroundColor: Colors.green,
+              backgroundColor: Tk.mintInk,
             ),
           );
         } else if (state is MCQError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Error: ${state.message}'),
-              backgroundColor: Colors.red,
+              backgroundColor: Tk.danger,
             ),
           );
         }

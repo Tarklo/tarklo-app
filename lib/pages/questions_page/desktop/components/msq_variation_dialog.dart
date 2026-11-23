@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/lib.dart';
 
 import '../../../../models/questions/msq.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MSQVariationDialog extends StatefulWidget {
   final MSQ msq;
@@ -35,11 +36,11 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
           context.pop();
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text('MSQ variants saved successfully'), backgroundColor: Colors.green));
+          ).showSnackBar(SnackBar(content: Text('MSQ variants saved successfully'), backgroundColor: Tk.mintInk));
         } else if (state is MSQError) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text('Error: ${state.message}'), backgroundColor: Colors.red));
+          ).showSnackBar(SnackBar(content: Text('Error: ${state.message}'), backgroundColor: Tk.danger));
         }
       },
       child: ResponsiveScaledBox(
@@ -59,23 +60,23 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Generate MSQ Variations', style: GoogleFonts.jost(fontSize: 56, fontWeight: FontWeight.w400)),
+                    Text('Generate MSQ Variations', style: GoogleFonts.bricolageGrotesque(fontSize: 56, fontWeight: FontWeight.w400)),
                     Text(
                       'Generate cousin variation of the original question below',
-                      style: GoogleFonts.jost(fontSize: 20, fontWeight: FontWeight.w300),
+                      style: GoogleFonts.lexend(fontSize: 20, fontWeight: FontWeight.w300),
                     ),
                     const SizedBox(height: 20),
-                    Text('Original Question', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w400)),
+                    Text('Original Question', style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w400)),
                     SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey),
+                        border: Border.all(color: Tk.inkMuted),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         widget.msq.question,
-                        style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w400),
+                        style: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w400),
                       ),
                     ),
                     SizedBox(height: 20),
@@ -96,9 +97,9 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                               Container(
                                 margin: EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
-                                  border: Border.all(color: isSelected ? Colors.teal : Colors.grey, width: 2),
+                                  border: Border.all(color: isSelected ? Tk.mintInk : Tk.inkMuted, width: 2),
                                   borderRadius: BorderRadius.circular(10),
-                                  color: isSelected ? Colors.teal.withOpacity(0.08) : Colors.white,
+                                  color: isSelected ? Tk.mintInk.withOpacity(0.08) : Colors.white,
                                 ),
                                 child: InkWell(
                                   borderRadius: BorderRadius.circular(10),
@@ -110,7 +111,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                       children: [
                                         Text(
                                           'Q. ${variation.question}',
-                                          style: GoogleFonts.jost(fontSize: 18, fontWeight: FontWeight.w500),
+                                          style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
                                         ),
                                         SizedBox(height: 10),
                                         GridView.builder(
@@ -130,8 +131,8 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                               decoration: BoxDecoration(
                                                 borderRadius: BorderRadius.circular(8),
                                                 color: isAnswer
-                                                    ? Colors.green.shade100
-                                                    : Colors.grey.shade200,
+                                                    ? Tk.mintSoft
+                                                    : Tk.rule,
                                               ),
                                               child: Center(
                                                 child: Text(
@@ -147,10 +148,10 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                           alignment: Alignment.centerRight,
                                           child: Text(
                                             isSelected ? "Selected" : "Tap to select",
-                                            style: GoogleFonts.poppins(
+                                            style: GoogleFonts.lexend(
                                               fontSize: 14,
                                               fontWeight: FontWeight.w500,
-                                              color: isSelected ? Colors.teal : Colors.grey,
+                                              color: isSelected ? Tk.mintInk : Tk.inkMuted,
                                             ),
                                           ),
                                         ),
@@ -167,7 +168,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                             children: [
                               Text(
                                 'Generated Variants (Select to save)',
-                                style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w400),
+                                style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w400),
                               ),
                               SizedBox(height: 10),
                               SizedBox(
@@ -192,14 +193,14 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                               ElevatedButton(
                                 onPressed: () => context.pop(),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.redAccent.shade200,
+                                  backgroundColor: Tk.dangerSoft,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                 ),
                                 child: Text(
                                   'Close',
-                                  style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                  style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                 ),
                               ),
                               SizedBox(width: 16),
@@ -210,7 +211,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                       }
                                     : null,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.teal.shade300,
+                                  backgroundColor: Tk.mintInk,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -224,7 +225,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                       ),
                                 label: Text(
                                   'Generate Variations',
-                                  style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                  style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                 ),
                               ),
                               const SizedBox(height: 20),
@@ -239,14 +240,14 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                               ElevatedButton(
                                 onPressed: () => context.pop(),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.redAccent.shade200,
+                                  backgroundColor: Tk.dangerSoft,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                 ),
                                 child: Text(
                                   'Close',
-                                  style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                  style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                 ),
                               ),
                               SizedBox(width: 16),
@@ -257,7 +258,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                   context.read<MSQVariationBloc>().add(GenerateMSQVariations(widget.msq));
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.blue.shade300,
+                                  backgroundColor: Tk.cobalt,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -265,7 +266,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                 icon: Icon(Icons.refresh),
                                 label: Text(
                                   'Regenerate Variations',
-                                  style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                  style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                 ),
                               ),
 
@@ -282,7 +283,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                       }
                                     : null,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.teal.shade300,
+                                  backgroundColor: Tk.mintInk,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -290,7 +291,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                                 icon: Icon(Icons.save),
                                 label: Text(
                                   'Save Variations',
-                                  style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                                  style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                                 ),
                               ),
                             ],

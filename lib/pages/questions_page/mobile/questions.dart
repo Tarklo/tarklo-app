@@ -12,6 +12,7 @@ import '../../../repositories/subjective_repository.dart';
 import 'components/context_genenration_dialog.dart';
 import 'components/mcq_variation_dialog.dart';
 import 'components/msq_variation_dialog.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionsMobile extends StatefulWidget {
   const QuestionsMobile({super.key});
@@ -132,7 +133,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
         child: ListView(
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.teal),
+              decoration: BoxDecoration(color: Tk.mintInk),
               child: Text('Questions', style: TextStyle(fontSize: 24, color: Colors.white)),
             ),
             ListTile(
@@ -144,7 +145,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
         ),
       ),
       appBar: AppBar(
-        title: Text('Questions', style: GoogleFonts.poppins()),
+        title: Text('Questions', style: GoogleFonts.lexend()),
         leading: IconButton(
           icon: const Icon(Icons.menu),
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
@@ -165,11 +166,11 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                       children: [
                         Text(
                           'Could not load questions from the server.',
-                          style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
+                          style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w600),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
-                        Text(_error!, style: GoogleFonts.poppins(fontSize: 13), textAlign: TextAlign.center),
+                        Text(_error!, style: GoogleFonts.lexend(fontSize: 13), textAlign: TextAlign.center),
                         const SizedBox(height: 16),
                         ElevatedButton(onPressed: _loadQuestions, child: const Text('Retry')),
                       ],
@@ -187,7 +188,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                   onChanged: _filterQuestions,
                   decoration: InputDecoration(
                     hintText: 'Search questions_page...',
-                    prefixIcon: Icon(Icons.search, color: Colors.teal[700]),
+                    prefixIcon: Icon(Icons.search, color: Tk.mintInk),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
@@ -195,7 +196,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
               const SizedBox(width: 10),
               PopupMenuButton<String>(
                 onSelected: _updateSearchMode,
-                icon: Icon(Icons.filter_list, color: Colors.teal[700]),
+                icon: Icon(Icons.filter_list, color: Tk.mintInk),
                 itemBuilder: (_) => [
                   const PopupMenuItem(value: "Search by question", child: Text("Search by question")),
                   const PopupMenuItem(value: "Filter by points", child: Text("Filter by points")),
@@ -221,7 +222,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Points Range:', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600)),
+                    Text('Points Range:', style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w600)),
                     const SizedBox(height: 10),
                     Row(
                       children: [
@@ -275,17 +276,17 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                   children: [
                     Text(
                       question.question,
-                      style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
+                      style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
-                    Text("Type: ${question.runtimeType}", style: GoogleFonts.poppins(fontSize: 14)),
-                    Text("Points: ${question.points}", style: GoogleFonts.poppins(fontSize: 14)),
+                    Text("Type: ${question.runtimeType}", style: GoogleFonts.lexend(fontSize: 14)),
+                    Text("Points: ${question.points}", style: GoogleFonts.lexend(fontSize: 14)),
                     if (question is MCQ || question is MSQ) ...[
                       const SizedBox(height: 6),
-                      Text("Options:", style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500)),
+                      Text("Options:", style: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w500)),
                       ...question.options.asMap().entries.map((entry) => Text(
                           "${String.fromCharCode(97 + entry.key as int)}) ${entry.value}",
-                          style: GoogleFonts.poppins(fontSize: 14))),
+                          style: GoogleFonts.lexend(fontSize: 14))),
                     ],
                     const SizedBox(height: 12),
                     Row(
@@ -295,8 +296,8 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                             icon: const Icon(Icons.lightbulb_outline),
                             label: const Text('Context'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.orange.shade100,
-                              foregroundColor: Colors.orange.shade800,
+                              backgroundColor: Tk.coralSoft,
+                              foregroundColor: Tk.coralInk,
                             ),
                             onPressed: () async {
                               await showDialog(
@@ -318,8 +319,8 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                               icon: const Icon(Icons.account_tree),
                               label: const Text('Variations'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.blue.shade100,
-                                foregroundColor: Colors.blue.shade800,
+                                backgroundColor: Tk.cobaltSoft,
+                                foregroundColor: Tk.cobaltStrong,
                               ),
                               onPressed: () async {
                                 await showDialog(
@@ -336,8 +337,8 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                               icon: const Icon(Icons.account_tree),
                               label: const Text('Variations'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.blue.shade100,
-                                foregroundColor: Colors.blue.shade800,
+                                backgroundColor: Tk.cobaltSoft,
+                                foregroundColor: Tk.cobaltStrong,
                               ),
                               onPressed: () async {
                                 await showDialog(

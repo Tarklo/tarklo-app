@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/mcq.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class EditMCQDialog extends StatefulWidget {
   final MCQ mcq;
@@ -111,7 +112,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                 children: [
                   Text(
                     'Edit MCQ Question',
-                    style: GoogleFonts.jost(
+                    style: GoogleFonts.bricolageGrotesque(
                       fontSize: 56,
                       fontWeight: FontWeight.w400,
                     ),
@@ -126,14 +127,14 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
               const SizedBox(height: 10),
               Text(
                 'Update the question and its options below.',
-                style: GoogleFonts.jost(fontSize: 18, fontWeight: FontWeight.w300),
+                style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w300),
               ),
               const SizedBox(height: 24),
 
               // Question field
               Text(
                 'Question',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
                 ),
@@ -161,7 +162,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                       children: [
                         Text(
                           'Points',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
                           ),
@@ -187,7 +188,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                     icon: const Icon(Icons.add),
                     label: const Text('Add Option'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.teal.shade300,
+                      backgroundColor: Tk.mintInk,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
@@ -200,7 +201,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
               // Options
               Text(
                 'Options (Select the correct answer)',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.lexend(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
                 ),
@@ -225,11 +226,11 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                         margin: const EdgeInsets.only(bottom: 14),
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: selectedAnswerIndex == index ? Colors.teal : Colors.grey.shade300,
+                            color: selectedAnswerIndex == index ? Tk.mintInk : Tk.rule,
                             width: 2,
                           ),
                           borderRadius: BorderRadius.circular(10),
-                          color: selectedAnswerIndex == index ? Colors.teal.withValues(alpha: 0.08) : Colors.white,
+                          color: selectedAnswerIndex == index ? Tk.mintInk.withValues(alpha: 0.08) : Colors.white,
                         ),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(10),
@@ -244,25 +245,25 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                               children: [
                                 Radio<int>(
                                   value: index,
-                                  activeColor: Colors.teal,
+                                  activeColor: Tk.mintInk,
                                 ),
                                 Container(
                                   width: 30,
                                   height: 30,
                                   decoration: BoxDecoration(
                                     color: selectedAnswerIndex == index
-                                        ? Colors.green[100]
-                                        : Colors.grey[200],
+                                        ? Tk.mintSoft
+                                        : Tk.rule,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Center(
                                     child: Text(
                                       String.fromCharCode(65 + index),
-                                      style: GoogleFonts.poppins(
+                                      style: GoogleFonts.lexend(
                                         fontWeight: FontWeight.bold,
                                         color: selectedAnswerIndex == index
-                                            ? Colors.green[800]
-                                            : Colors.grey[600],
+                                            ? Tk.mintInk
+                                            : Tk.inkMuted,
                                       ),
                                     ),
                                   ),
@@ -285,7 +286,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                                     onPressed: () => _removeOption(index),
                                     icon: const Icon(
                                       Icons.delete,
-                                      color: Colors.red,
+                                      color: Tk.danger,
                                     ),
                                   ),
                               ],
@@ -306,14 +307,14 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                   ElevatedButton(
                     onPressed: () => Navigator.of(context).pop(),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.redAccent.shade200,
+                      backgroundColor: Tk.dangerSoft,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                     ),
                     child: Text(
                       'Cancel',
-                      style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                      style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -322,7 +323,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                         ? () => Navigator.of(context).pop(_buildUpdatedMCQ())
                         : null,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.teal.shade300,
+                      backgroundColor: Tk.mintInk,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -330,7 +331,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                     icon: const Icon(Icons.save),
                     label: Text(
                       'Save Changes',
-                      style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w400),
+                      style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
                     ),
                   ),
                 ],

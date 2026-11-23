@@ -9,6 +9,7 @@ import '../../../blocs/question_bank/question_bank_bloc.dart';
 import '../../../constants/app_constants.dart';
 import '../../../models/question_bank.dart';
 import 'components/question_bank_tile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionBankPageDesktop extends StatefulWidget {
   const QuestionBankPageDesktop({super.key});
@@ -59,7 +60,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
     return ResponsiveScaledBox(
       width: AppConstants.desktopScaleWidth,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Tk.paper,
         // floatingActionButton: FloatingActionButton(
         //   onPressed: () => context.go('/add_question_bank'),
         //   child: Icon(Icons.add),
@@ -75,7 +76,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                     "Question Banks",
                     maxLines: 2,
                     minFontSize: 80,
-                    style: GoogleFonts.poppins(fontSize: 80),
+                    style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                   ),
                 ),
                 const SizedBox(height: 50),
@@ -88,7 +89,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                       flex: 5,
                       child: Container(
                         padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(30)),
+                        decoration: BoxDecoration(color: Tk.paperSunk, borderRadius: BorderRadius.circular(30)),
                         child: Column(
                           children: [
                             // Search Bar
@@ -107,7 +108,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                                     backgroundColor: WidgetStateProperty.all(Colors.white),
                                     hintText: "Search question banks",
                                     hintStyle: WidgetStateProperty.all(
-                                      GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+                                      GoogleFonts.lexend(fontSize: 16, color: Tk.ink),
                                     ),
                                     trailing: _currentSearchQuery.isNotEmpty ? [
                                       IconButton(
@@ -148,11 +149,11 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                                       child: Column(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
-                                          Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
+                                          Icon(Icons.error_outline, size: 64, color: Tk.danger),
                                           const SizedBox(height: 16),
                                           Text(
                                             'Error loading question banks',
-                                            style: GoogleFonts.poppins(fontSize: 18, color: Colors.red[600]),
+                                            style: GoogleFonts.lexend(fontSize: 18, color: Tk.danger),
                                           ),
                                           const SizedBox(height: 12),
                                           ElevatedButton(
@@ -182,14 +183,14 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                       child: Container(
                         height: 700,
                         padding: const EdgeInsets.all(40),
-                        decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(20)),
+                        decoration: BoxDecoration(color: Tk.paperSunk, borderRadius: BorderRadius.circular(20)),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text('Info Card', style: GoogleFonts.jost(fontSize: 42, fontWeight: FontWeight.w400)),
+                            Text('Info Card', style: GoogleFonts.bricolageGrotesque(fontSize: 42, fontWeight: FontWeight.w400)),
                             // You may want to update this to show total from API
                             SizedBox(height: 20),
-                            Text('Total Banks: 6', style: GoogleFonts.jost(fontSize: 24, fontWeight: FontWeight.w400)),
+                            Text('Total Banks: 6', style: GoogleFonts.bricolageGrotesque(fontSize: 24, fontWeight: FontWeight.w400)),
                           ],
                         ),
                       ),

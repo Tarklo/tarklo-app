@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/subjective.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class EditSubjectiveDialog extends StatefulWidget {
   final Subjective subjective;
@@ -102,11 +103,11 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
             // Header
             Row(
               children: [
-                Icon(Icons.assignment, color: Colors.purple[600]),
+                Icon(Icons.assignment, color: Tk.cobalt),
                 const SizedBox(width: 12),
                 Text(
                   'Edit Subjective Question',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -129,7 +130,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                     // Question field
                     Text(
                       'Question',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -156,7 +157,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                             children: [
                               Text(
                                 'Points',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.lexend(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -188,7 +189,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                     // Ideal Answer field
                     Text(
                       'Ideal Answer (Optional)',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -209,7 +210,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                     // Grading Criteria
                     Text(
                       'Grading Criteria',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.lexend(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -218,15 +219,15 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.purple.shade50,
+                        color: Tk.cobaltSoft,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.purple.shade200),
+                        border: Border.all(color: Tk.cobaltSoft),
                       ),
                       child: Text(
                         'Define the key points or criteria used for evaluating student answers.',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 12,
-                          color: Colors.purple.shade700,
+                          color: Tk.cobalt,
                         ),
                       ),
                     ),
@@ -244,15 +245,15 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                               width: 30,
                               height: 30,
                               decoration: BoxDecoration(
-                                color: Colors.purple[100],
+                                color: Tk.cobaltSoft,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Center(
                                 child: Text(
                                   '${index + 1}',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.lexend(
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.purple[800],
+                                    color: Tk.cobaltStrong,
                                   ),
                                 ),
                               ),
@@ -277,7 +278,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                                 onPressed: () => _removeCriteria(index),
                                 icon: const Icon(
                                   Icons.delete,
-                                  color: Colors.red,
+                                  color: Tk.danger,
                                 ),
                               ),
                           ],
@@ -296,7 +297,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: Text('Cancel', style: GoogleFonts.poppins()),
+                  child: Text('Cancel', style: GoogleFonts.lexend()),
                 ),
                 const SizedBox(width: 12),
                 ElevatedButton(
@@ -304,7 +305,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                       ? () =>
                             Navigator.of(context).pop(_buildUpdatedSubjective())
                       : null,
-                  child: Text('Save Changes', style: GoogleFonts.poppins()),
+                  child: Text('Save Changes', style: GoogleFonts.lexend()),
                 ),
               ],
             ),

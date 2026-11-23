@@ -16,6 +16,7 @@ import 'components/question_tiles/mcq_tile.dart';
 import 'components/question_tiles/msq_tile.dart';
 import 'components/question_tiles/nat_tile.dart';
 import 'components/question_tiles/subjective_tile.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionsDesktop extends StatefulWidget {
   final String? bankId;
@@ -114,7 +115,7 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
       child: PopScope(
         onPopInvokedWithResult: (result, object) {},
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Tk.paper,
           // floatingActionButton: FloatingActionButton(
           //   onPressed: () => context.go('/add-question'),
           //   child: Icon(Icons.add),
@@ -148,7 +149,7 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                         "Questions",
                         maxLines: 2,
                         minFontSize: 80,
-                        style: GoogleFonts.poppins(fontSize: 80),
+                        style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                       ),
                     ),
                     const SizedBox(height: 50),
@@ -159,7 +160,7 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                           child: Container(
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: Colors.grey[100],
+                              color: Tk.paperSunk,
                               borderRadius: BorderRadius.circular(30),
                             ),
                             child: Column(
@@ -183,9 +184,9 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                             ),
                                         hintText: "Search question",
                                         hintStyle: WidgetStateProperty.all(
-                                          GoogleFonts.poppins(
+                                          GoogleFonts.lexend(
                                             fontSize: 16,
-                                            color: Colors.black,
+                                            color: Tk.ink,
                                           ),
                                         ),
                                       ),
@@ -197,10 +198,10 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                     //     alignment: Alignment.center,
                                     //     backgroundColor: WidgetStateProperty.all(Colors.white),
                                     //     elevation: WidgetStateProperty.all(5),
-                                    //     shadowColor: WidgetStateProperty.all(Colors.grey[300]),
+                                    //     shadowColor: WidgetStateProperty.all(Tk.rule),
                                     //   ),
                                     //   onSelected: _updateSearchMode,
-                                    //   icon: Icon(Icons.filter_list, color: Colors.teal[700]),
+                                    //   icon: Icon(Icons.filter_list, color: Tk.mintInk),
                                     //   itemBuilder: (context) => [
                                     //     PopupMenuItem(value: "Search by question", child: Text("Search by question")),
                                     //     PopupMenuItem(value: "Filter by points", child: Text("Filter by points")),
@@ -252,9 +253,9 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                         child: Center(
                                           child: Text(
                                             'No questions found in this question bank.',
-                                            style: GoogleFonts.poppins(
+                                            style: GoogleFonts.bricolageGrotesque(
                                               fontSize: 22,
-                                              color: Colors.grey[600],
+                                              color: Tk.inkMuted,
                                             ),
                                           ),
                                         ),

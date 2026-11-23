@@ -7,6 +7,7 @@ import '../../../../models/questions/mcq.dart';
 import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ContextGenerationDialogMobile extends StatefulWidget {
   final dynamic questionObject;
@@ -168,7 +169,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey),
+                border: Border.all(color: Tk.inkMuted),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -218,29 +219,29 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                     });
                   } else if (state is ContextOverwriteSuccess) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(state.message), backgroundColor: Colors.green),
+                      SnackBar(content: Text(state.message), backgroundColor: Tk.mintInk),
                     );
                     // Refresh questions list
                     context.read<QuestionsBloc>().add(const LoadQuestions());
                     Navigator.of(context).pop();
                   } else if (state is ContextOverwriteFailure) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Override failed: ${state.error}'), backgroundColor: Colors.red),
+                      SnackBar(content: Text('Override failed: ${state.error}'), backgroundColor: Tk.danger),
                     );
                   } else if (state is ContextSaveAsNewSuccess) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(state.message), backgroundColor: Colors.green),
+                      SnackBar(content: Text(state.message), backgroundColor: Tk.mintInk),
                     );
                     // Refresh questions list
                     context.read<QuestionsBloc>().add(const LoadQuestions());
                     Navigator.of(context).pop();
                   } else if (state is ContextSaveAsNewFailure) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Save failed: ${state.error}'), backgroundColor: Colors.red),
+                      SnackBar(content: Text('Save failed: ${state.error}'), backgroundColor: Tk.danger),
                     );
                   } else if (state is ContextGeneratorFailure) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Error: ${state.error}'), backgroundColor: Colors.red),
+                      SnackBar(content: Text('Error: ${state.error}'), backgroundColor: Tk.danger),
                     );
                   }
                 },
@@ -299,18 +300,18 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                     return Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey[300]!),
+                        border: Border.all(color: Tk.rule),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.lightbulb_outline, size: 40, color: Colors.grey[400]),
+                          Icon(Icons.lightbulb_outline, size: 40, color: Tk.ruleStrong),
                           const SizedBox(height: 8),
                           Text(
                             'Add keywords and tap "Generate Context"',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                            style: TextStyle(color: Tk.inkMuted, fontSize: 12),
                           ),
                         ],
                       ),
@@ -331,7 +332,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                         icon: Icon(Icons.lightbulb_outline, size: 18),
                         label: Text('Generate Context', style: TextStyle(fontSize: 14)),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue,
+                          backgroundColor: Tk.cobalt,
                           foregroundColor: Colors.white,
                           padding: EdgeInsets.symmetric(vertical: 12),
                         ),
@@ -351,7 +352,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                           icon: Icon(Icons.edit, size: 16),
                           label: Text('Override', style: TextStyle(fontSize: 12)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orange,
+                            backgroundColor: Tk.coralInk,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(vertical: 10),
                           ),
@@ -364,7 +365,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                           icon: Icon(Icons.add, size: 16),
                           label: Text('Save as New', style: TextStyle(fontSize: 12)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
+                            backgroundColor: Tk.mintInk,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(vertical: 10),
                           ),
@@ -382,7 +383,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                       child: ElevatedButton(
                         onPressed: () => Navigator.of(context).pop(),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey,
+                          backgroundColor: Tk.inkMuted,
                           foregroundColor: Colors.white,
                           padding: EdgeInsets.symmetric(vertical: 10),
                         ),

@@ -9,6 +9,7 @@ import '../../../widgets/edit_mcq_dialog.dart';
 
 import '../context_generation_dialog.dart';
 import '../mcq_variation_dialog.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MCQTile extends StatelessWidget {
   final MCQ mcq;
@@ -35,7 +36,7 @@ class MCQTile extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 12),
-                Text('Updating question...', style: GoogleFonts.poppins()),
+                Text('Updating question...', style: GoogleFonts.lexend()),
               ],
             ),
             duration: const Duration(seconds: 2),
@@ -52,9 +53,9 @@ class MCQTile extends StatelessWidget {
           SnackBar(
             content: Text(
               'Question updated successfully!',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.lexend(),
             ),
-            backgroundColor: Colors.green,
+            backgroundColor: Tk.mintInk,
           ),
         );
       } catch (e) {
@@ -63,9 +64,9 @@ class MCQTile extends StatelessWidget {
           SnackBar(
             content: Text(
               'Failed to update question: $e',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.lexend(),
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: Tk.danger,
           ),
         );
       }
@@ -76,22 +77,22 @@ class MCQTile extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete Question', style: GoogleFonts.poppins()),
+        title: Text('Delete Question', style: GoogleFonts.lexend()),
         content: Text(
           'Are you sure you want to delete this question? This action cannot be undone.',
-          style: GoogleFonts.poppins(),
+          style: GoogleFonts.lexend(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text('Cancel', style: GoogleFonts.poppins()),
+            child: Text('Cancel', style: GoogleFonts.lexend()),
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(backgroundColor: Tk.danger),
             child: Text(
               'Delete',
-              style: GoogleFonts.poppins(color: Colors.white),
+              style: GoogleFonts.lexend(color: Colors.white),
             ),
           ),
         ],
@@ -111,7 +112,7 @@ class MCQTile extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 12),
-                Text('Deleting question...', style: GoogleFonts.poppins()),
+                Text('Deleting question...', style: GoogleFonts.lexend()),
               ],
             ),
             duration: const Duration(seconds: 2),
@@ -128,9 +129,9 @@ class MCQTile extends StatelessWidget {
           SnackBar(
             content: Text(
               'Question deleted successfully!',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.lexend(),
             ),
-            backgroundColor: Colors.green,
+            backgroundColor: Tk.mintInk,
           ),
         );
       } catch (e) {
@@ -139,9 +140,9 @@ class MCQTile extends StatelessWidget {
           SnackBar(
             content: Text(
               'Failed to delete question: $e',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.lexend(),
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: Tk.danger,
           ),
         );
       }
@@ -154,7 +155,7 @@ class MCQTile extends StatelessWidget {
       onPressed: viewOnly ? null : () {},
       style: FilledButton.styleFrom(
         backgroundColor: Colors.white,
-        foregroundColor: Colors.black12,
+        foregroundColor: Tk.rule,
         disabledBackgroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -170,12 +171,12 @@ class MCQTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   mcq.question,
-                  style: GoogleFonts.poppins(fontSize: 24, color: Colors.black),
+                  style: GoogleFonts.bricolageGrotesque(fontSize: 24, color: Tk.ink),
                 ),
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade100,
+                  color: Tk.cobaltSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 padding: const EdgeInsets.symmetric(
@@ -184,9 +185,9 @@ class MCQTile extends StatelessWidget {
                 ),
                 child: Text(
                   'MCQ',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 16,
-                    color: Colors.blue.shade800,
+                    color: Tk.cobaltStrong,
                   ),
                 ),
               ),
@@ -196,14 +197,14 @@ class MCQTile extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.orange.shade100,
+                  color: Tk.coralSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   '${mcq.points} Points',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 18,
-                    color: Colors.orange.shade800,
+                    color: Tk.coralInk,
                   ),
                 ),
               ),
@@ -226,13 +227,13 @@ class MCQTile extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   color: (mcq.answerIndex == index && !viewOnly)
-                      ? Colors.greenAccent.shade100
-                      : Colors.grey[100],
+                      ? Tk.mintSoft
+                      : Tk.paperSunk,
                 ),
                 child: Text(
                   mcq.options[index],
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.poppins(fontSize: 18, color: Colors.black),
+                  style: GoogleFonts.lexend(fontSize: 18, color: Tk.ink),
                 ),
               );
             },
@@ -254,16 +255,16 @@ class MCQTile extends StatelessWidget {
                       TextButton.icon(
                         icon: Icon(
                           Icons.lightbulb_outline_rounded,
-                          color: Colors.orange[700],
+                          color: Tk.coralInk,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.orange[700],
-                          backgroundColor: Colors.orange.shade50,
-                          overlayColor: Colors.orange.shade200,
+                          foregroundColor: Tk.coralInk,
+                          backgroundColor: Tk.coralSoft,
+                          overlayColor: Tk.coralSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -280,25 +281,25 @@ class MCQTile extends StatelessWidget {
                         },
                         label: Text(
                           'Story Generation',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.orange[700],
+                            color: Tk.coralInk,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.account_tree_outlined,
-                          color: Colors.blue[700],
+                          color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.blue[700],
-                          backgroundColor: Colors.blue.shade50,
-                          overlayColor: Colors.blue.shade200,
+                          foregroundColor: Tk.cobalt,
+                          backgroundColor: Tk.cobaltSoft,
+                          overlayColor: Tk.cobaltSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -320,25 +321,25 @@ class MCQTile extends StatelessWidget {
                         },
                         label: Text(
                           'Variations',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.blue[700],
+                            color: Tk.cobalt,
                           ),
                         ),
                       ),
                       TextButton.icon(
                         icon: Icon(
                           Icons.edit_outlined,
-                          color: Colors.purple[700],
+                          color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.purple[700],
-                          backgroundColor: Colors.purple.shade50,
-                          overlayColor: Colors.purple.shade200,
+                          foregroundColor: Tk.cobalt,
+                          backgroundColor: Tk.cobaltSoft,
+                          overlayColor: Tk.cobaltSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -346,9 +347,9 @@ class MCQTile extends StatelessWidget {
                         onPressed: () => _editQuestion(context),
                         label: Text(
                           'Edit',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.purple[700],
+                            color: Tk.cobalt,
                           ),
                         ),
                       ),
@@ -356,16 +357,16 @@ class MCQTile extends StatelessWidget {
                       TextButton.icon(
                         icon: Icon(
                           Icons.delete_outline_rounded,
-                          color: Colors.red[700],
+                          color: Tk.danger,
                         ),
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 18,
                           ),
-                          foregroundColor: Colors.red[700],
-                          backgroundColor: Colors.red.shade50,
-                          overlayColor: Colors.red.shade200,
+                          foregroundColor: Tk.danger,
+                          backgroundColor: Tk.dangerSoft,
+                          overlayColor: Tk.dangerSoft,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -373,9 +374,9 @@ class MCQTile extends StatelessWidget {
                         onPressed: () => _deleteQuestion(context),
                         label: Text(
                           'Delete',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.lexend(
                             fontSize: 16,
-                            color: Colors.red[700],
+                            color: Tk.danger,
                           ),
                         ),
                       ),

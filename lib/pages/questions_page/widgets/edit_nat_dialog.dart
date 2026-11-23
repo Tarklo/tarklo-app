@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/nat.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class EditNATDialog extends StatefulWidget {
   final NAT nat;
@@ -64,11 +65,11 @@ class _EditNATDialogState extends State<EditNATDialog> {
             // Header
             Row(
               children: [
-                Icon(Icons.numbers, color: Colors.orange[600]),
+                Icon(Icons.numbers, color: Tk.coralInk),
                 const SizedBox(width: 12),
                 Text(
                   'Edit NAT Question',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.lexend(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -85,7 +86,7 @@ class _EditNATDialogState extends State<EditNATDialog> {
             // Question field
             Text(
               'Question',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),
@@ -112,7 +113,7 @@ class _EditNATDialogState extends State<EditNATDialog> {
                     children: [
                       Text(
                         'Points',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
                         ),
@@ -138,7 +139,7 @@ class _EditNATDialogState extends State<EditNATDialog> {
                     children: [
                       Text(
                         'Correct Answer',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.lexend(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
                         ),
@@ -167,14 +168,14 @@ class _EditNATDialogState extends State<EditNATDialog> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: Text('Cancel', style: GoogleFonts.poppins()),
+                  child: Text('Cancel', style: GoogleFonts.lexend()),
                 ),
                 const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: _isValid()
                       ? () => Navigator.of(context).pop(_buildUpdatedNAT())
                       : null,
-                  child: Text('Save Changes', style: GoogleFonts.poppins()),
+                  child: Text('Save Changes', style: GoogleFonts.lexend()),
                 ),
               ],
             ),

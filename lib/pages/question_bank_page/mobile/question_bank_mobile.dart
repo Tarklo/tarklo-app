@@ -7,6 +7,7 @@ import '../../../blocs/question_bank/question_bank_bloc.dart';
 import '../../../models/question_bank.dart';
 import 'components/question_bank_tile_mobile.dart';
 import 'components/create_bank_dialog.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class QuestionBankPageMobile extends StatefulWidget {
   const QuestionBankPageMobile({super.key});
@@ -79,23 +80,23 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: Colors.white,
+      backgroundColor: Tk.paper,
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: Colors.teal),
+              decoration: BoxDecoration(color: Tk.mintInk),
               child: Text(
                 'Question Banks',
-                style: GoogleFonts.poppins(fontSize: 24, color: Colors.white),
+                style: GoogleFonts.bricolageGrotesque(fontSize: 24, color: Colors.white),
               ),
             ),
             ListTile(
               leading: Icon(Icons.home),
               title: Text(
                 'Dashboard',
-                style: GoogleFonts.poppins(fontSize: 16),
+                style: GoogleFonts.lexend(fontSize: 16),
               ),
               onTap: () => context.go('/teacher-dashboard'),
             ),
@@ -104,7 +105,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
       ),
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text('Question Banks', style: GoogleFonts.poppins(fontSize: 20)),
+        title: Text('Question Banks', style: GoogleFonts.lexend(fontSize: 20)),
         leading: IconButton(
           icon: const Icon(Icons.menu),
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
@@ -131,7 +132,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
               backgroundColor: WidgetStateProperty.all(Colors.white),
               hintText: "Search question banks",
               hintStyle: WidgetStateProperty.all(
-                GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+                GoogleFonts.lexend(fontSize: 16, color: Tk.ink),
               ),
               trailing: _currentSearchQuery.isNotEmpty
                   ? [
@@ -172,13 +173,13 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.quiz, size: 64, color: Colors.grey[400]),
+                            Icon(Icons.quiz, size: 64, color: Tk.ruleStrong),
                             const SizedBox(height: 16),
                             Text(
                               'No question banks found',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 18,
-                                color: Colors.grey[600],
+                                color: Tk.inkMuted,
                               ),
                             ),
                           ],
@@ -191,14 +192,14 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
                             Icon(
                               Icons.error_outline,
                               size: 64,
-                              color: Colors.red[400],
+                              color: Tk.danger,
                             ),
                             const SizedBox(height: 16),
                             Text(
                               'Error loading question banks',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.lexend(
                                 fontSize: 18,
-                                color: Colors.red[600],
+                                color: Tk.danger,
                               ),
                             ),
                             const SizedBox(height: 12),

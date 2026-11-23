@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:logger/logger.dart';
 import '../../../../../common/widgets/highlight_text.dart';
 import '../../../common/widgets/search_dropdown.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class AddQuestionMobile extends StatefulWidget {
   const AddQuestionMobile({super.key});
@@ -21,8 +22,8 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
     HighlightSegment(
       start: 0,
       end: 7,
-      style: GoogleFonts.poppins(fontSize: 18, color: Colors.white),
-      highlightColor: Colors.blue,
+      style: GoogleFonts.lexend(fontSize: 18, color: Colors.white),
+      highlightColor: Tk.cobalt,
       onTap: () {
         Logger().i('Tapped on "Flutter"');
       },
@@ -30,8 +31,8 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
     HighlightSegment(
       start: 19,
       end: 28,
-      style: GoogleFonts.poppins(fontSize: 18, color: Colors.white),
-      highlightColor: Colors.red,
+      style: GoogleFonts.lexend(fontSize: 18, color: Colors.white),
+      highlightColor: Tk.danger,
       onTap: () {
         Logger().i('Tapped on "supports"');
       },
@@ -39,8 +40,8 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
     HighlightSegment(
       start: 33,
       end: 40,
-      style: GoogleFonts.poppins(fontSize: 18, color: Colors.white),
-      highlightColor: Colors.green,
+      style: GoogleFonts.lexend(fontSize: 18, color: Colors.white),
+      highlightColor: Tk.mintInk,
       onTap: () {
         Logger().i('Tapped on "Android"');
       },
@@ -65,7 +66,7 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Question', style: GoogleFonts.poppins(fontSize: 20)),
+        title: Text('Add Question', style: GoogleFonts.lexend(fontSize: 20)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -78,7 +79,7 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
                 'Add Question',
                 maxLines: 1,
                 minFontSize: 32,
-                style: GoogleFonts.poppins(fontSize: 40),
+                style: GoogleFonts.bricolageGrotesque(fontSize: 40),
               ),
             ),
             const SizedBox(height: 20),
@@ -86,7 +87,7 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Choose Question Bank', style: GoogleFonts.jost(fontSize: 22)),
+                Text('Choose Question Bank', style: GoogleFonts.bricolageGrotesque(fontSize: 22)),
                 const SizedBox(height: 12),
                 SearchDropdown(
                   items: ['Bank 1', 'Bank 2', 'Bank 3', 'Bank 4'],
@@ -100,14 +101,14 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: Tk.rule,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 children: [
                   Row(
                     children: [
-                      Text('Q.', style: GoogleFonts.jost(fontSize: 28)),
+                      Text('Q.', style: GoogleFonts.bricolageGrotesque(fontSize: 28)),
                       const SizedBox(width: 12),
                       Expanded(
                         child: TextFormField(
@@ -124,7 +125,7 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
                             contentPadding: const EdgeInsets.all(20),
                           ),
                           maxLines: 6,
-                          style: GoogleFonts.poppins(fontSize: 18),
+                          style: GoogleFonts.lexend(fontSize: 18),
                         ),
                       ),
                     ],
@@ -143,7 +144,7 @@ class _AddQuestionMobileState extends State<AddQuestionMobile> {
                       child: HighlightAbleText(
                         text: _questionController.text,
                         highlights: highlights,
-                        defaultTextStyle: GoogleFonts.poppins(fontSize: 18),
+                        defaultTextStyle: GoogleFonts.lexend(fontSize: 18),
                       ),
                     ),
                   ),
