@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/lib.dart';
 
 import '../../../blocs/lecture_planning/lecture_planning_bloc.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class LecturePlanningDesktop extends StatefulWidget {
   const LecturePlanningDesktop({super.key});
@@ -147,7 +148,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
       child: ResponsiveScaledBox(
         width: AppConstants.desktopScaleWidth,
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Tk.paper,
           body: SingleChildScrollView(
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 100, vertical: 50),
@@ -160,7 +161,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                       "Lecture Planning",
                       maxLines: 2,
                       minFontSize: 80,
-                      style: GoogleFonts.poppins(fontSize: 80),
+                      style: GoogleFonts.bricolageGrotesque(fontSize: 80),
                     ),
                   ),
                   const SizedBox(height: 50),
@@ -179,14 +180,14 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                               children: [
                                 Text(
                                   'Create a new lecture plan',
-                                  style: GoogleFonts.jost(fontSize: 36, fontWeight: FontWeight.w500),
+                                  style: GoogleFonts.bricolageGrotesque(fontSize: 36, fontWeight: FontWeight.w500),
                                 ),
                                 const SizedBox(height: 18),
 
                                 // Stage 1 - Topic & Description
                                 Text(
                                   'Stage 1: Topic & description',
-                                  style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w500),
+                                  style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
                                 ),
                                 const SizedBox(height: 16),
                                 TextField(
@@ -216,18 +217,18 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                   children: [
                                     ElevatedButton(
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.teal.shade300,
+                                        backgroundColor: Tk.mintInk,
                                         foregroundColor: Colors.white,
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                       ),
                                       onPressed: _submitStage1,
-                                      child: Text('Continue', style: GoogleFonts.poppins()),
+                                      child: Text('Continue', style: GoogleFonts.lexend()),
                                     ),
                                     const SizedBox(width: 12),
                                     ElevatedButton(
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.redAccent.shade200,
+                                        backgroundColor: Tk.dangerSoft,
                                         foregroundColor: Colors.white,
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -243,7 +244,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                         _topicController.clear();
                                         _descriptionController.clear();
                                       },
-                                      child: Text('Clear', style: GoogleFonts.poppins()),
+                                      child: Text('Clear', style: GoogleFonts.lexend()),
                                     ),
                                   ],
                                 ),
@@ -266,7 +267,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                           children: [
                                             Text(
                                               'Stage 2: Duration',
-                                              style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w500),
+                                              style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
                                             ),
                                             const SizedBox(height: 8),
                                             Wrap(
@@ -301,18 +302,18 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                               children: [
                                                 ElevatedButton(
                                                   style: ElevatedButton.styleFrom(
-                                                    backgroundColor: Colors.teal.shade300,
+                                                    backgroundColor: Tk.mintInk,
                                                     foregroundColor: Colors.white,
                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                                   ),
                                                   onPressed: (_selectedDuration == null) ? null : _submitStage2,
-                                                  child: Text('Continue', style: GoogleFonts.poppins()),
+                                                  child: Text('Continue', style: GoogleFonts.lexend()),
                                                 ),
                                                 const SizedBox(width: 12),
                                                 ElevatedButton(
                                                   style: ElevatedButton.styleFrom(
-                                                    backgroundColor: Colors.redAccent.shade200,
+                                                    backgroundColor: Tk.dangerSoft,
                                                     foregroundColor: Colors.white,
                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -327,7 +328,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                                       _stage2Controller.reverse();
                                                     });
                                                   },
-                                                  child: Text('Back', style: GoogleFonts.poppins()),
+                                                  child: Text('Back', style: GoogleFonts.lexend()),
                                                 ),
                                               ],
                                             ),
@@ -354,7 +355,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                           children: [
                                             Text(
                                               'Stage 3: Target difficulty',
-                                              style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w500),
+                                              style: GoogleFonts.lexend(fontSize: 18, fontWeight: FontWeight.w500),
                                             ),
                                             const SizedBox(height: 8),
                                             Wrap(
@@ -370,18 +371,18 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                               children: [
                                                 ElevatedButton(
                                                   style: ElevatedButton.styleFrom(
-                                                    backgroundColor: Colors.teal.shade300,
+                                                    backgroundColor: Tk.mintInk,
                                                     foregroundColor: Colors.white,
                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                                   ),
                                                   onPressed: (_selectedDifficulty == null) ? null : _submitStage3,
-                                                  child: Text('Finish', style: GoogleFonts.poppins()),
+                                                  child: Text('Finish', style: GoogleFonts.lexend()),
                                                 ),
                                                 const SizedBox(width: 12),
                                                 ElevatedButton(
                                                   style: ElevatedButton.styleFrom(
-                                                    backgroundColor: Colors.redAccent.shade200,
+                                                    backgroundColor: Tk.dangerSoft,
                                                     foregroundColor: Colors.white,
                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
@@ -393,7 +394,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                                                       _stage3Controller.reverse();
                                                     });
                                                   },
-                                                  child: Text('Back', style: GoogleFonts.poppins()),
+                                                  child: Text('Back', style: GoogleFonts.lexend()),
                                                 ),
                                               ],
                                             ),
@@ -408,7 +409,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
                           ),
                         ),
                       ),
-                      Expanded(child: Container(color: Colors.red,))
+                      Expanded(child: Container(color: Tk.danger,))
                     ],
                   ),
                 ],
@@ -423,7 +424,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
   Widget _durationOption(String label) {
     final selected = _selectedDuration == label;
     return ChoiceChip(
-      label: Text(label, style: GoogleFonts.poppins()),
+      label: Text(label, style: GoogleFonts.lexend()),
       selected: selected,
       onSelected: (v) {
         setState(() {
@@ -439,7 +440,7 @@ class _LecturePlanningDesktopState extends State<LecturePlanningDesktop> with Ti
   Widget _difficultyChip(String label) {
     final selected = _selectedDifficulty == label;
     return ChoiceChip(
-      label: Text(label, style: GoogleFonts.poppins()),
+      label: Text(label, style: GoogleFonts.lexend()),
       selected: selected,
       onSelected: (v) {
         setState(() {
