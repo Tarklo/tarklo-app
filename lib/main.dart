@@ -9,6 +9,7 @@ import 'package:tarklo/repositories/ai/question_segmentation_repository.dart';
 import 'package:tarklo/repositories/ai/variation_generator.dart';
 import 'package:tarklo/repositories/student_classroom_repository.dart';
 import 'package:tarklo/router/router.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 import 'package:tarklo/services/firebase_monitoring_service.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
@@ -217,7 +218,10 @@ class Tarklo extends StatelessWidget {
         child: MaterialApp.router(
           title: AppConstants.appName,
           debugShowCheckedModeBanner: false,
-          theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple), useMaterial3: true),
+          theme: TarkloTheme.day,
+          darkTheme: TarkloTheme.evening,
+          // Screens still carry light-tuned colours; switch to ThemeMode.system once they read context.tk.
+          themeMode: ThemeMode.light,
           routerConfig: router,
           builder: (context, child) => BlocListener<AuthBloc, AuthState>(
             listenWhen: (previous, current) => previous != AuthNotSignedIn || current != EmailAccountCreationSuccess,
