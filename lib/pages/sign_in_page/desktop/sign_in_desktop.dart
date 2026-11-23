@@ -9,6 +9,8 @@ import '../../../constants/app_constants.dart';
 import '../../../cubit/phone_form/phone_number_form_cubit.dart';
 import '../components/phone_number_form.dart';
 import '../components/sign_in_options.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class SignInDesktop extends StatelessWidget {
   const SignInDesktop({super.key});
@@ -32,7 +34,7 @@ class SignInDesktop extends StatelessWidget {
           }
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Tk.paper,
           body: Row(
             children: [
               Expanded(
@@ -42,17 +44,11 @@ class SignInDesktop extends StatelessWidget {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(
-                          'assets/tarklo_no_background_616x616.png',
-                          width: 250,
-                          height: 250,
-                        ),
+                        SvgPicture.asset(TkAssets.lockup, width: 420, semanticsLabel: AppConstants.appName),
+                        const SizedBox(height: 24),
                         Text(
-                          AppConstants.appName,
-                          style: GoogleFonts.jost(
-                            fontSize: 145,
-                            fontWeight: FontWeight.w400,
-                          ),
+                          'Teaching is more than paperwork.',
+                          style: GoogleFonts.lexend(fontSize: 18, color: Tk.inkMuted),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -84,7 +80,7 @@ class SignInDesktop extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(20),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.grey.withValues(
+                                        color: Tk.inkMuted.withValues(
                                           alpha: 0.5,
                                         ),
                                         spreadRadius: 5,

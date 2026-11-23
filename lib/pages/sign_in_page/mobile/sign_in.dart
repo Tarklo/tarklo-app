@@ -11,6 +11,8 @@ import '../../../constants/app_constants.dart';
 import '../../../cubit/phone_form/phone_number_form_cubit.dart';
 import 'phone_number_form_mobile.dart';
 import 'sign_in_options_mobile.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class SignInPageMobile extends StatelessWidget {
   const SignInPageMobile({super.key});
@@ -53,19 +55,7 @@ class SignInPageMobile extends StatelessWidget {
                       margin: const EdgeInsets.only(top: 12, bottom: 12),
                       child: Column(
                         children: [
-                          // If you have a logo asset, uncomment below:
-                          Image.asset('assets/tarklo_no_background_616x616.png', width: 100, height: 100),
-                          // Icon(Icons.flash_on, color: Colors.teal, size: 72),
-                          const SizedBox(height: 12),
-                          Text(
-                            AppConstants.appName,
-                            style: GoogleFonts.jost(
-                              fontSize: 44,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 1.2,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
+                          SvgPicture.asset(TkAssets.lockup, height: 56, semanticsLabel: AppConstants.appName),
                         ],
                       ),
                     ),
@@ -105,7 +95,7 @@ class SignInPageMobile extends StatelessWidget {
                     ),
                     const SizedBox(height: 36),
                     // Divider(
-                    //   color: Colors.grey[300],
+                    //   color: Tk.rule,
                     //   thickness: 1.2,
                     //   indent: 60,
                     //   endIndent: 60,
@@ -149,18 +139,18 @@ class TermsAndPrivacyText extends StatelessWidget {
     return RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.lexend(
           fontSize: 14,
-          color: Colors.grey[700],
+          color: Tk.inkMuted,
           height: 1.5,
         ),
         children: [
           const TextSpan(text: 'By signing in, you agree to our '),
           TextSpan(
             text: 'Terms of Service',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 14,
-              color: Colors.teal,
+              color: Tk.mintInk,
               fontWeight: FontWeight.w600,
               decoration: TextDecoration.underline,
             ),
@@ -170,9 +160,9 @@ class TermsAndPrivacyText extends StatelessWidget {
           const TextSpan(text: ' and '),
           TextSpan(
             text: 'Privacy Policy.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.lexend(
               fontSize: 14,
-              color: Colors.teal,
+              color: Tk.mintInk,
               fontWeight: FontWeight.w600,
               decoration: TextDecoration.underline,
             ),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../widgets/google_sign_in_control.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class SignInOptionsMobile extends StatelessWidget {
   const SignInOptionsMobile({super.key});
@@ -14,7 +15,7 @@ class SignInOptionsMobile extends StatelessWidget {
       children: [
         Text(
           'Sign In',
-          style: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w600),
+          style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 32),
         const GoogleSignInControl(height: 48, iconSize: 24, fontSize: 18),
@@ -33,12 +34,12 @@ class SignInOptionsMobile extends StatelessWidget {
               const Icon(
                 Icons.email,
                 size: 24,
-                color: Colors.black,
+                color: Tk.ink,
               ),
               const SizedBox(width: 8),
               Text(
                 'Email',
-                style: GoogleFonts.jost(fontSize: 18, color: Colors.black),
+                style: GoogleFonts.lexend(fontSize: 18, color: Tk.ink),
               ),
             ],
           ),

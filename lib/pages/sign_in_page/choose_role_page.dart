@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class ChooseRolePage extends StatelessWidget {
   const ChooseRolePage({super.key});
@@ -25,7 +26,7 @@ class ChooseRolePage extends StatelessWidget {
       },
       builder: (context, state) {
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Tk.paper,
           body: Center(
             child: Container(
               width: 900,
@@ -35,7 +36,7 @@ class ChooseRolePage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withValues(alpha: 0.5),
+                    color: Tk.inkMuted.withValues(alpha: 0.5),
                     spreadRadius: 5,
                     blurRadius: 7,
                     offset: const Offset(0, 3),
@@ -52,7 +53,7 @@ class ChooseRolePage extends StatelessWidget {
                       },
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.white,
-                        foregroundColor: Colors.black,
+                        foregroundColor: Tk.ink,
                         shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(20),
@@ -67,16 +68,16 @@ class ChooseRolePage extends StatelessWidget {
                           Container(
                             width: 200,
                             height: 200,
-                            decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+                            decoration: BoxDecoration(color: Tk.ink, borderRadius: BorderRadius.circular(8)),
                             child: Icon(Icons.person, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
-                          Text('Teacher', style: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w400)),
+                          Text('Teacher', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
                         ],
                       ),
                     ),
                   ),
-                  Container(width: 1, height: 800, color: Colors.grey.withValues(alpha: 0.5)),
+                  Container(width: 1, height: 800, color: Tk.inkMuted.withValues(alpha: 0.5)),
                   Expanded(
                     child: FilledButton.tonal(
                       onPressed: () {
@@ -84,7 +85,7 @@ class ChooseRolePage extends StatelessWidget {
                       },
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.white,
-                        foregroundColor: Colors.black,
+                        foregroundColor: Tk.ink,
                         shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.only(
                             topRight: Radius.circular(20),
@@ -99,11 +100,11 @@ class ChooseRolePage extends StatelessWidget {
                           Container(
                             width: 200,
                             height: 200,
-                            decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+                            decoration: BoxDecoration(color: Tk.ink, borderRadius: BorderRadius.circular(8)),
                             child: Icon(Icons.school, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
-                          Text('Student', style: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w400)),
+                          Text('Student', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
                         ],
                       ),
                     ),

@@ -84,11 +84,11 @@ class _CountryCodeDropdownState extends State<CountryCodeDropdown> {
             height: 70,
             child: Row(
               children: [
-                Text(country.emoji, style: GoogleFonts.poppins(fontSize: 30)),
+                Text(country.emoji, style: GoogleFonts.bricolageGrotesque(fontSize: 30)),
                 const SizedBox(width: 8),
-                Text(country.code, style: GoogleFonts.poppins(fontSize: 22)),
+                Text(country.code, style: GoogleFonts.bricolageGrotesque(fontSize: 22)),
                 const SizedBox(width: 8),
-                Text('(${country.countryName})', style: GoogleFonts.poppins(fontSize: 22)),
+                Text('(${country.countryName})', style: GoogleFonts.bricolageGrotesque(fontSize: 22)),
               ],
             ),
           );
@@ -132,7 +132,7 @@ class _CountryCodeDropdownState extends State<CountryCodeDropdown> {
             padding: const EdgeInsets.all(10),
             child: TextFormField(
               controller: _searchController,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.lexend(
                 fontSize: 16,
               ),
               decoration: InputDecoration(

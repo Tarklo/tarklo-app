@@ -20,11 +20,11 @@ class PhoneLoginUnavailable extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Developer's Notice", style: GoogleFonts.poppins(fontSize: 36)),
+                  Text("Developer's Notice", style: GoogleFonts.bricolageGrotesque(fontSize: 36)),
                   const SizedBox(height: 20),
                   Text(
                     'We regret to inform that we have exhausted our resources for SMS apis that we were using to send OTP via SMS. Please use Google Auth Instead. We apologize for the inconvenience caused',
-                    style: GoogleFonts.poppins(fontSize: 18),
+                    style: GoogleFonts.lexend(fontSize: 18),
                   ),
                 ],
               ),

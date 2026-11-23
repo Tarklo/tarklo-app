@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class EmailSignInForm extends StatefulWidget {
   const EmailSignInForm({super.key});
@@ -69,7 +70,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter your email address first'),
-          backgroundColor: Colors.red,
+          backgroundColor: Tk.danger,
         ),
       );
       return;
@@ -86,13 +87,13 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
       listener: (context, state) {
         if (state is AuthFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+            SnackBar(content: Text(state.message), backgroundColor: Tk.danger),
           );
         } else if (state is PasswordResetEmailSent) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Password reset email sent to ${state.email}'),
-              backgroundColor: Colors.green,
+              backgroundColor: Tk.mintInk,
             ),
           );
         }
@@ -103,25 +104,25 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Colors.white, Colors.blue.shade50.withValues(alpha: 0.3)],
+            colors: [Colors.white, Tk.cobaltSoft.withValues(alpha: 0.3)],
           ),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.blue.withValues(alpha: 0.1),
+              color: Tk.cobalt.withValues(alpha: 0.1),
               spreadRadius: 0,
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
             BoxShadow(
-              color: Colors.grey.withValues(alpha: 0.05),
+              color: Tk.inkMuted.withValues(alpha: 0.05),
               spreadRadius: 0,
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),
           ],
           border: Border.all(
-            color: Colors.blue.withValues(alpha: 0.1),
+            color: Tk.cobalt.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
@@ -137,7 +138,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [Colors.blue.shade400, Colors.blue.shade600],
+                        colors: [Tk.cobalt, Tk.cobalt],
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -150,10 +151,10 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   const SizedBox(height: 16),
                   Text(
                     _isSignUp ? 'Create Account' : 'Welcome Back',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.bricolageGrotesque(
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
-                      color: Colors.grey.shade800,
+                      color: Tk.ink,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -162,10 +163,10 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     _isSignUp
                         ? 'Join us today and get started'
                         : 'Sign in to your account',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.lexend(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
-                      color: Colors.grey.shade600,
+                      color: Tk.inkMuted,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -183,28 +184,28 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     prefixIcon: Container(
                       margin: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.blue.shade50,
+                        color: Tk.cobaltSoft,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(Icons.person, color: Colors.blue.shade600),
+                      child: Icon(Icons.person, color: Tk.cobalt),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.grey.shade300),
+                      borderSide: BorderSide(color: Tk.rule),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.grey.shade300),
+                      borderSide: BorderSide(color: Tk.rule),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(
-                        color: Colors.blue.shade500,
+                        color: Tk.cobalt,
                         width: 2,
                       ),
                     ),
                     filled: true,
-                    fillColor: Colors.grey.shade50,
+                    fillColor: Tk.paperSunk,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 16,
@@ -233,28 +234,28 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   prefixIcon: Container(
                     margin: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
+                      color: Tk.cobaltSoft,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(Icons.email, color: Colors.blue.shade600),
+                    child: Icon(Icons.email, color: Tk.cobalt),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: Tk.rule),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: Tk.rule),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: Colors.blue.shade500,
+                      color: Tk.cobalt,
                       width: 2,
                     ),
                   ),
                   filled: true,
-                  fillColor: Colors.grey.shade50,
+                  fillColor: Tk.paperSunk,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 16,
@@ -286,37 +287,37 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   prefixIcon: Container(
                     margin: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
+                      color: Tk.cobaltSoft,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(Icons.lock, color: Colors.blue.shade600),
+                    child: Icon(Icons.lock, color: Tk.cobalt),
                   ),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
-                      color: Colors.grey.shade600,
+                      color: Tk.inkMuted,
                     ),
                     onPressed: _togglePasswordVisibility,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: Tk.rule),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: Tk.rule),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: Colors.blue.shade500,
+                      color: Tk.cobalt,
                       width: 2,
                     ),
                   ),
                   filled: true,
-                  fillColor: Colors.grey.shade50,
+                  fillColor: Tk.paperSunk,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 16,
@@ -344,14 +345,14 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: isLoading
-                            ? [Colors.grey.shade400, Colors.grey.shade500]
-                            : [Colors.blue.shade400, Colors.blue.shade600],
+                            ? [Tk.ruleStrong, Tk.inkMuted]
+                            : [Tk.cobalt, Tk.cobalt],
                       ),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         if (!isLoading)
                           BoxShadow(
-                            color: Colors.blue.withValues(alpha: 0.3),
+                            color: Tk.cobalt.withValues(alpha: 0.3),
                             spreadRadius: 0,
                             blurRadius: 8,
                             offset: const Offset(0, 4),
@@ -389,7 +390,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                                 const SizedBox(width: 8),
                                 Text(
                                   _isSignUp ? 'Create Account' : 'Sign In',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.lexend(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,
@@ -416,8 +417,8 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                     ),
                     child: Text(
                       'Forgot your password?',
-                      style: GoogleFonts.poppins(
-                        color: Colors.blue.shade600,
+                      style: GoogleFonts.lexend(
+                        color: Tk.cobalt,
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
                       ),
@@ -431,19 +432,19 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
               // Divider with "or" text
               Row(
                 children: [
-                  Expanded(child: Divider(color: Colors.grey.shade300)),
+                  Expanded(child: Divider(color: Tk.rule)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       'or',
-                      style: GoogleFonts.poppins(
-                        color: Colors.grey.shade600,
+                      style: GoogleFonts.lexend(
+                        color: Tk.inkMuted,
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
-                  Expanded(child: Divider(color: Colors.grey.shade300)),
+                  Expanded(child: Divider(color: Tk.rule)),
                 ],
               ),
 
@@ -456,9 +457,9 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                   horizontal: 16,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade50,
+                  color: Tk.paperSunk,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade200),
+                  border: Border.all(color: Tk.rule),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -467,8 +468,8 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                       _isSignUp
                           ? 'Already have an account? '
                           : "Don't have an account? ",
-                      style: GoogleFonts.poppins(
-                        color: Colors.grey.shade700,
+                      style: GoogleFonts.lexend(
+                        color: Tk.inkMuted,
                         fontSize: 14,
                       ),
                     ),
@@ -476,8 +477,8 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                       onTap: _toggleSignUpMode,
                       child: Text(
                         _isSignUp ? 'Sign In' : 'Sign Up',
-                        style: GoogleFonts.poppins(
-                          color: Colors.blue.shade600,
+                        style: GoogleFonts.lexend(
+                          color: Tk.cobalt,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                         ),

@@ -71,7 +71,7 @@ class _PhoneNumberFormDesktopState extends State<PhoneNumberFormDesktop> {
               },
             ),
           ),
-          Text('Phone Sign In', style: GoogleFonts.poppins(fontSize: 46, fontWeight: FontWeight.w400)),
+          Text('Phone Sign In', style: GoogleFonts.bricolageGrotesque(fontSize: 46, fontWeight: FontWeight.w400)),
           const SizedBox(height: 50),
           Form(
             key: _formKey,
@@ -97,7 +97,7 @@ class _PhoneNumberFormDesktopState extends State<PhoneNumberFormDesktop> {
                       ],
                       decoration: InputDecoration(
                         labelText: 'Phone Number',
-                        labelStyle: GoogleFonts.poppins(fontSize: 20),
+                        labelStyle: GoogleFonts.lexend(fontSize: 20),
                         border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
                         constraints: const BoxConstraints(maxWidth: 400),
                         contentPadding: const EdgeInsets.symmetric(vertical: 20),
@@ -137,14 +137,14 @@ class _PhoneNumberFormDesktopState extends State<PhoneNumberFormDesktop> {
                       style: ButtonStyle(
                         minimumSize: WidgetStateProperty.all(const Size(100, 50)),
                       ),
-                      child: Text('Send OTP', style: GoogleFonts.poppins(fontSize: 20)),
+                      child: Text('Send OTP', style: GoogleFonts.lexend(fontSize: 20)),
                     ),
                   if (state.isOTPSent) ...[
                     const SizedBox(height: 20),
-                    Text('Please enter the OTP sent to your phone', style: GoogleFonts.poppins(fontSize: 22)),
+                    Text('Please enter the OTP sent to your phone', style: GoogleFonts.bricolageGrotesque(fontSize: 22)),
                     const SizedBox(height: 10),
                     Text('OTP will expire in ${_isVerifyButtonEnabled ? _start : 0} seconds',
-                        style: GoogleFonts.poppins(fontSize: 16)),
+                        style: GoogleFonts.lexend(fontSize: 16)),
                     const SizedBox(height: 40),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 500),
@@ -164,7 +164,7 @@ class _PhoneNumberFormDesktopState extends State<PhoneNumberFormDesktop> {
                           style: ButtonStyle(
                             minimumSize: WidgetStateProperty.all(const Size(100, 50)),
                           ),
-                          child: Text('Resend OTP', style: GoogleFonts.poppins(fontSize: 20)),
+                          child: Text('Resend OTP', style: GoogleFonts.lexend(fontSize: 20)),
                         ),
                         const SizedBox(width: 40),
                         FilledButton.tonal(
@@ -174,7 +174,7 @@ class _PhoneNumberFormDesktopState extends State<PhoneNumberFormDesktop> {
                           ),
                           child: Text(
                             'Verify OTP',
-                            style: GoogleFonts.poppins(fontSize: 20),
+                            style: GoogleFonts.lexend(fontSize: 20),
                           ),
                         ),
                       ],

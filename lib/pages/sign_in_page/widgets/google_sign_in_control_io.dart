@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
+import 'package:tarklo/theme/tarklo_theme.dart';
 
 class GoogleSignInControl extends StatelessWidget {
   final double height;
@@ -32,7 +33,7 @@ class GoogleSignInControl extends StatelessWidget {
         children: [
           SvgPicture.asset('assets/google.svg', width: iconSize),
           const SizedBox(width: 10),
-          Text('Google', style: GoogleFonts.jost(fontSize: fontSize, color: Colors.black)),
+          Text('Google', style: GoogleFonts.lexend(fontSize: fontSize, color: Tk.ink)),
           const SizedBox(width: 15),
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {
@@ -42,7 +43,7 @@ class GoogleSignInControl extends StatelessWidget {
                   height: iconSize,
                   child: const CircularProgressIndicator(
                     strokeWidth: 3,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                    valueColor: AlwaysStoppedAnimation<Color>(Tk.ink),
                   ),
                 );
               }

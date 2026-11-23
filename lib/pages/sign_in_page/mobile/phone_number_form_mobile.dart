@@ -72,7 +72,7 @@ class _PhoneNumberFormMobileState extends State<PhoneNumberFormMobile> {
           ),
           Text(
             'Phone Sign In',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.bricolageGrotesque(
               fontSize: 24,
               fontWeight: FontWeight.w600,
             ),
@@ -102,7 +102,7 @@ class _PhoneNumberFormMobileState extends State<PhoneNumberFormMobile> {
                       ],
                       decoration: InputDecoration(
                         labelText: 'Phone Number',
-                        labelStyle: GoogleFonts.poppins(fontSize: 16),
+                        labelStyle: GoogleFonts.lexend(fontSize: 16),
                         prefixIcon: CountryCodeDropdown(
                           selectedCountryCode: _selectedCountryCode,
                           onChanged: (String? code) {
@@ -128,7 +128,7 @@ class _PhoneNumberFormMobileState extends State<PhoneNumberFormMobile> {
                           const SizedBox(height: 16),
                           Text(
                             'Resend OTP in $_start s',
-                            style: GoogleFonts.poppins(fontSize: 14),
+                            style: GoogleFonts.lexend(fontSize: 14),
                           ),
                         ],
                       );
