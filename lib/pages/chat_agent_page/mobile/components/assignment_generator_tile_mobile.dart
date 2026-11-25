@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../dto/agents/assignment_generator_response.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentGeneratorTileMobile extends StatelessWidget {
   final AssignmentGeneratorResponse response;
@@ -59,7 +60,7 @@ class AssignmentGeneratorTileMobile extends StatelessWidget {
               onPressed: () {
                 context.go('/teacher-dashboard/assignments/');
               },
-              icon: const Icon(Icons.assignment, size: 18),
+              icon: const Icon(LucideIcons.fileText, size: 18),
               label: Text(
                 'View Assignments',
                 style: GoogleFonts.lexend(fontSize: 14),

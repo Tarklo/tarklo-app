@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../models/assignments.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentTileDesktop extends StatelessWidget {
   final Assignment assignment;
@@ -49,7 +50,7 @@ class AssignmentTileDesktop extends StatelessWidget {
                   ),
                   // Action buttons could go here in future
                   Icon(
-                    Icons.arrow_forward_ios,
+                    LucideIcons.chevronRight,
                     size: 16,
                     color: Tk.ruleStrong,
                   ),
@@ -58,14 +59,14 @@ class AssignmentTileDesktop extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Icon(Icons.calendar_today, size: 16, color: Tk.danger),
+                  Icon(LucideIcons.calendar, size: 16, color: Tk.danger),
                   const SizedBox(width: 6),
                   Text(
                     "Due: ${DateFormat('dd-MM-yyyy').format(assignment.dueDate)}",
                     style: GoogleFonts.lexend(fontSize: 13, color: Tk.danger),
                   ),
                   const Spacer(),
-                  Icon(Icons.star, size: 16, color: Tk.coralInk),
+                  Icon(LucideIcons.star, size: 16, color: Tk.coralInk),
                   const SizedBox(width: 4),
                   Text(
                     "${assignment.points} pts",

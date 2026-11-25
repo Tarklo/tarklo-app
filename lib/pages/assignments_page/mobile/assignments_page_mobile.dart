@@ -5,6 +5,7 @@ import '../../../blocs/assignment/assignment_bloc.dart';
 import 'widgets/assignment_tile_mobile.dart';
 import '../../../models/assignments.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentsPageMobile extends StatefulWidget {
   const AssignmentsPageMobile({super.key});
@@ -68,13 +69,13 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             onPressed: () {
               // TODO: Add filter functionality
             },
-            icon: Icon(Icons.filter_list, color: Tk.inkMuted),
+            icon: Icon(LucideIcons.listFilter, color: Tk.inkMuted),
           ),
           IconButton(
             onPressed: () {
               // TODO: Add sort functionality
             },
-            icon: Icon(Icons.sort, color: Tk.inkMuted),
+            icon: Icon(LucideIcons.arrowUpDown, color: Tk.inkMuted),
           ),
         ],
       ),
@@ -84,7 +85,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
       //   },
       //   backgroundColor: Tk.coralInk,
       //   foregroundColor: Colors.white,
-      //   child: const Icon(Icons.add),
+      //   child: const Icon(LucideIcons.plus),
       // ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -135,7 +136,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             fontSize: 16,
             color: Tk.inkMuted,
           ),
-          prefixIcon: Icon(Icons.search, color: Tk.inkMuted),
+          prefixIcon: Icon(LucideIcons.search, color: Tk.inkMuted),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(
                   onPressed: () {
@@ -145,7 +146,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
                     });
                     _performSearch('');
                   },
-                  icon: Icon(Icons.clear, color: Tk.inkMuted),
+                  icon: Icon(LucideIcons.x, color: Tk.inkMuted),
                 )
               : null,
           border: InputBorder.none,
@@ -180,7 +181,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         children: [
           Expanded(
             child: _buildStatItem(
-              icon: Icons.assignment_outlined,
+              icon: LucideIcons.fileText,
               label: 'Total',
               value: '24',
               color: Tk.cobalt,
@@ -189,7 +190,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
           const SizedBox(width: 16),
           Expanded(
             child: _buildStatItem(
-              icon: Icons.schedule,
+              icon: LucideIcons.clock,
               label: 'Due Soon',
               value: '3',
               color: Tk.coralInk,
@@ -198,7 +199,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
           const SizedBox(width: 16),
           Expanded(
             child: _buildStatItem(
-              icon: Icons.check_circle_outline,
+              icon: LucideIcons.circleCheck,
               label: 'Completed',
               value: '18',
               color: Tk.mintInk,
@@ -285,7 +286,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            Icons.assignment_outlined,
+            LucideIcons.fileText,
             size: 80,
             color: Tk.ruleStrong,
           ),
@@ -312,7 +313,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             onPressed: () {
               // TODO: Navigate to create assignment
             },
-            icon: const Icon(Icons.add),
+            icon: const Icon(LucideIcons.plus),
             label: Text(
               'Create Assignment',
               style: GoogleFonts.lexend(fontWeight: FontWeight.w600),
@@ -337,7 +338,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            Icons.error_outline,
+            LucideIcons.circleAlert,
             size: 80,
             color: Tk.danger,
           ),
@@ -364,7 +365,7 @@ class _AssignmentsPageMobileState extends State<AssignmentsPageMobile> {
             onPressed: () {
               context.read<AssignmentBloc>().add(InitializeAssignmentPaging(extended: false, teacherId: _teacherId));
             },
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(LucideIcons.refreshCw),
             label: Text(
               'Try Again',
               style: GoogleFonts.lexend(fontWeight: FontWeight.w600),

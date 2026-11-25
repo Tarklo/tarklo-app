@@ -6,6 +6,7 @@ import '../../../models/students.dart';
 import 'widgets/performance_reports_section.dart';
 import 'widgets/assignment_reports_section.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentDetailPageDesktop extends StatefulWidget {
   final String studentId;
@@ -108,7 +109,7 @@ class _StudentDetailPageDesktopState extends State<StudentDetailPageDesktop> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.error_outline,
+                              LucideIcons.circleAlert,
                               size: 64,
                               color: Tk.danger,
                             ),

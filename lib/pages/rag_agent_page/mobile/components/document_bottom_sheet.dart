@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../blocs/rag_document/rag_document_bloc.dart';
 import '../../../../repositories/ai/rag_agent_repository.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DocumentBottomSheet extends StatelessWidget {
   final String corpusName;
@@ -46,7 +47,7 @@ class DocumentBottomSheet extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    Icon(Icons.folder_open, color: Tk.cobalt),
+                    Icon(LucideIcons.folderOpen, color: Tk.cobalt),
                     const SizedBox(width: 8),
                     Text(
                       'Document Management',
@@ -59,7 +60,7 @@ class DocumentBottomSheet extends StatelessWidget {
                     const Spacer(),
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(LucideIcons.x),
                       style: IconButton.styleFrom(
                         backgroundColor: Tk.paperSunk,
                         shape: const CircleBorder(),
@@ -101,7 +102,7 @@ class DocumentBottomSheet extends StatelessWidget {
                             }
                           }
                         },
-                        icon: const Icon(Icons.add, size: 20),
+                        icon: const Icon(LucideIcons.plus, size: 20),
                         label: Text(
                           'Add PDF',
                           style: GoogleFonts.lexend(fontSize: 14),
@@ -125,7 +126,7 @@ class DocumentBottomSheet extends StatelessWidget {
                             ListCorpusContent(corpusName: corpusName),
                           );
                         },
-                        icon: const Icon(Icons.refresh, size: 20),
+                        icon: const Icon(LucideIcons.refreshCw, size: 20),
                         label: Text(
                           'Refresh',
                           style: GoogleFonts.lexend(fontSize: 14),
@@ -181,7 +182,7 @@ class DocumentBottomSheet extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.error_outline,
+                              LucideIcons.circleAlert,
                               size: 48,
                               color: Tk.danger,
                             ),
@@ -205,7 +206,7 @@ class DocumentBottomSheet extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(
-                                Icons.description_outlined,
+                                LucideIcons.fileText,
                                 size: 48,
                                 color: Tk.ruleStrong,
                               ),
@@ -258,7 +259,7 @@ class DocumentBottomSheet extends StatelessWidget {
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Icon(
-                                        Icons.picture_as_pdf,
+                                        LucideIcons.fileText,
                                         color: Tk.danger,
                                         size: 20,
                                       ),
@@ -335,7 +336,7 @@ class DocumentBottomSheet extends StatelessWidget {
                                           }
                                         },
                                         icon: const Icon(
-                                          Icons.remove_red_eye,
+                                          LucideIcons.eye,
                                           size: 16,
                                         ),
                                         label: Text(
@@ -415,7 +416,7 @@ class DocumentBottomSheet extends StatelessWidget {
                                           }
                                         },
                                         icon: const Icon(
-                                          Icons.delete,
+                                          LucideIcons.trash2,
                                           size: 16,
                                         ),
                                         label: Text(

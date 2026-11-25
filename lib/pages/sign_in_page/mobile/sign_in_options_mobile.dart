@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../widgets/google_sign_in_control.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SignInOptionsMobile extends StatelessWidget {
   const SignInOptionsMobile({super.key});
@@ -32,7 +33,7 @@ class SignInOptionsMobile extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(
-                Icons.email,
+                LucideIcons.mail,
                 size: 24,
                 color: Tk.ink,
               ),

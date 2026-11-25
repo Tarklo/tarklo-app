@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tarklo/models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentCardMobile extends StatelessWidget {
   final Student student;
@@ -95,7 +96,7 @@ class StudentCardMobile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Tk.inkMuted),
+              const Icon(LucideIcons.chevronRight, color: Tk.inkMuted),
             ],
           ),
         ),

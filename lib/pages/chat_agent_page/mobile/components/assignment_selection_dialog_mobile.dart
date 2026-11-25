@@ -7,6 +7,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../blocs/assignment/assignment_bloc.dart';
 import '../../../../models/assignments.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentSelectionDialogMobile extends StatefulWidget {
   final void Function(Assignment)? onAssignmentSelected;
@@ -43,7 +44,7 @@ class _AssignmentSelectionDialogMobileState
             ),
           ),
           leading: IconButton(
-            icon: const Icon(Icons.close),
+            icon: const Icon(LucideIcons.x),
             onPressed: () => context.pop(),
           ),
           backgroundColor: Colors.white,
@@ -68,7 +69,7 @@ class _AssignmentSelectionDialogMobileState
                         leading: CircleAvatar(
                           backgroundColor: Tk.coralSoft,
                           child: Icon(
-                            Icons.assignment,
+                            LucideIcons.fileText,
                             color: Tk.coralInk,
                           ),
                         ),
@@ -88,7 +89,7 @@ class _AssignmentSelectionDialogMobileState
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const Icon(LucideIcons.chevronRight),
                         onTap: () {
                           if (widget.onAssignmentSelected != null) {
                             widget.onAssignmentSelected!(assignment);
@@ -102,7 +103,7 @@ class _AssignmentSelectionDialogMobileState
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            Icons.assignment_outlined,
+                            LucideIcons.fileText,
                             size: 64,
                             color: Tk.ruleStrong,
                           ),
@@ -122,7 +123,7 @@ class _AssignmentSelectionDialogMobileState
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            Icons.error_outline,
+                            LucideIcons.circleAlert,
                             size: 64,
                             color: Tk.danger,
                           ),
@@ -145,7 +146,7 @@ class _AssignmentSelectionDialogMobileState
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        Icons.error_outline,
+                        LucideIcons.circleAlert,
                         size: 64,
                         color: Tk.danger,
                       ),

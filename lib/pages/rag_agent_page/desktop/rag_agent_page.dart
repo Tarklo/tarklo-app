@@ -16,6 +16,7 @@ import '../../../constants/app_constants.dart';
 import '../../../repositories/ai/rag_agent_repository.dart';
 import 'components/rag_message_tile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class RagAgentPageDesktop extends StatefulWidget {
   /// TODO: Replace with actual teacher ID
@@ -226,7 +227,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                   //     backgroundColor: Tk.cobaltSoft,
                                   //     shape: const CircleBorder(),
                                   //   ),
-                                  //   icon: const Icon(Icons.attach_file, color: Tk.cobalt),
+                                  //   icon: const Icon(LucideIcons.paperclip, color: Tk.cobalt),
                                   //   tooltip: 'Attach PDF URL',
                                   //   onPressed: _showFileUrlDialog,
                                   // ),
@@ -253,7 +254,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                 ),
                                               )
                                             : const Icon(
-                                                Icons.send,
+                                                LucideIcons.send,
                                                 color: Tk.mintInk,
                                               ),
                                         onPressed:
@@ -382,7 +383,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                               spacing: 12,
                                               children: [
                                                 const Icon(
-                                                  Icons.insert_drive_file,
+                                                  LucideIcons.file,
                                                   color: Tk.cobalt,
                                                 ),
                                                 Expanded(
@@ -445,7 +446,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                     shape: const CircleBorder(),
                                                   ),
                                                   icon: const Icon(
-                                                    Icons.remove_red_eye,
+                                                    LucideIcons.eye,
                                                     color: Tk.cobalt,
                                                   ),
                                                   tooltip: 'View Document',
@@ -499,7 +500,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                                     shape: const CircleBorder(),
                                                   ),
                                                   icon: const Icon(
-                                                    Icons.delete,
+                                                    LucideIcons.trash2,
                                                     color: Tk.danger,
                                                   ),
                                                   tooltip: 'Delete Document',
@@ -617,7 +618,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Icon(
-                                            Icons.add,
+                                            LucideIcons.plus,
                                             color: Tk.coralInk,
                                           ),
                                           Text(
@@ -661,7 +662,7 @@ class _RagAgentPageDesktopState extends State<RagAgentPageDesktop> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           const Icon(
-                                            Icons.refresh,
+                                            LucideIcons.refreshCw,
                                             color: Tk.cobalt,
                                           ),
                                           Text(

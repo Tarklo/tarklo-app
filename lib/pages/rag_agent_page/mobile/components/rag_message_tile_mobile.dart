@@ -5,6 +5,7 @@ import 'package:tarklo/pages/rag_agent_page/desktop/components/rag_generated_que
 import '../../../../dto/rag/generated_questions_response.dart';
 import '../../../../dto/rag/rag_agent_response.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class RagMessageTileMobile extends StatelessWidget {
   final RagAgentResponse message;
@@ -36,7 +37,7 @@ class RagMessageTileMobile extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.smart_toy,
+                LucideIcons.sparkle,
                 size: 20,
                 color: Tk.mintInk,
               ),
@@ -139,7 +140,7 @@ class RagMessageTileMobile extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.person,
+                LucideIcons.userRound,
                 size: 20,
                 color: Tk.cobalt,
               ),

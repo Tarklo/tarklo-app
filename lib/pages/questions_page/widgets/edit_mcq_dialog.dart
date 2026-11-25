@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/mcq.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EditMCQDialog extends StatefulWidget {
   final MCQ mcq;
@@ -120,7 +121,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                   const Spacer(),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(LucideIcons.x),
                   ),
                 ],
               ),
@@ -185,7 +186,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                   const SizedBox(width: 20),
                   ElevatedButton.icon(
                     onPressed: _addOption,
-                    icon: const Icon(Icons.add),
+                    icon: const Icon(LucideIcons.plus),
                     label: const Text('Add Option'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Tk.mintInk,
@@ -285,7 +286,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                                   IconButton(
                                     onPressed: () => _removeOption(index),
                                     icon: const Icon(
-                                      Icons.delete,
+                                      LucideIcons.trash2,
                                       color: Tk.danger,
                                     ),
                                   ),
@@ -328,7 +329,7 @@ class _EditMCQDialogState extends State<EditMCQDialog> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                     ),
-                    icon: const Icon(Icons.save),
+                    icon: const Icon(LucideIcons.save),
                     label: Text(
                       'Save Changes',
                       style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),

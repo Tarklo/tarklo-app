@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ClassroomCardMobile extends StatelessWidget {
   final dynamic classroom;
@@ -150,9 +151,9 @@ class ClassroomCardMobile extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: const [
-                      Icon(Icons.show_chart, size: 20),
+                      Icon(LucideIcons.chartLine, size: 20),
                       SizedBox(width: 10),
-                      Icon(Icons.folder_open, size: 20),
+                      Icon(LucideIcons.folderOpen, size: 20),
                     ],
                   ),
                 ],

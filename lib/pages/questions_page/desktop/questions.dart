@@ -17,6 +17,7 @@ import 'components/question_tiles/msq_tile.dart';
 import 'components/question_tiles/nat_tile.dart';
 import 'components/question_tiles/subjective_tile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class QuestionsDesktop extends StatefulWidget {
   final String? bankId;
@@ -118,7 +119,7 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
           backgroundColor: Tk.paper,
           // floatingActionButton: FloatingActionButton(
           //   onPressed: () => context.go('/add-question'),
-          //   child: Icon(Icons.add),
+          //   child: Icon(LucideIcons.plus),
           // ),
           body: BlocListener<QuestionsBloc, QuestionsState>(
             listener: (context, state) {
@@ -176,7 +177,7 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                           padding: const EdgeInsets.only(
                                             left: 12.0,
                                           ),
-                                          child: const Icon(Icons.search),
+                                          child: const Icon(LucideIcons.search),
                                         ),
                                         backgroundColor:
                                             WidgetStateProperty.all(
@@ -201,7 +202,7 @@ class QuestionsDesktopState extends State<QuestionsDesktop> {
                                     //     shadowColor: WidgetStateProperty.all(Tk.rule),
                                     //   ),
                                     //   onSelected: _updateSearchMode,
-                                    //   icon: Icon(Icons.filter_list, color: Tk.mintInk),
+                                    //   icon: Icon(LucideIcons.listFilter, color: Tk.mintInk),
                                     //   itemBuilder: (context) => [
                                     //     PopupMenuItem(value: "Search by question", child: Text("Search by question")),
                                     //     PopupMenuItem(value: "Filter by points", child: Text("Filter by points")),

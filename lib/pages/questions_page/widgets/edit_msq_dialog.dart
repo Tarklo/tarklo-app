@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/msq.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EditMSQDialog extends StatefulWidget {
   final MSQ msq;
@@ -117,7 +118,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
             // Header
             Row(
               children: [
-                Icon(Icons.checklist, color: Tk.mintInk),
+                Icon(LucideIcons.listChecks, color: Tk.mintInk),
                 const SizedBox(width: 12),
                 Text(
                   'Edit MSQ Question',
@@ -129,7 +130,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                 const Spacer(),
                 IconButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(LucideIcons.x),
                 ),
               ],
             ),
@@ -193,7 +194,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                         const SizedBox(width: 20),
                         ElevatedButton.icon(
                           onPressed: _addOption,
-                          icon: const Icon(Icons.add),
+                          icon: const Icon(LucideIcons.plus),
                           label: const Text('Add Option'),
                         ),
                       ],
@@ -290,7 +291,7 @@ class _EditMSQDialogState extends State<EditMSQDialog> {
                               IconButton(
                                 onPressed: () => _removeOption(index),
                                 icon: const Icon(
-                                  Icons.delete,
+                                  LucideIcons.trash2,
                                   color: Tk.danger,
                                 ),
                               ),

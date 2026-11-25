@@ -8,6 +8,7 @@ import 'package:tarklo/models/extended/assignment_extended.dart';
 import '../../../blocs/assignment/assignment_bloc.dart';
 import '../../../services/assignment_export_service.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentDetailPageMobile extends StatefulWidget {
   final String assignmentId;
@@ -70,7 +71,7 @@ class _AssignmentDetailPageMobileState
                   value: 'export',
                   child: Row(
                     children: [
-                      const Icon(Icons.file_download, size: 20),
+                      const Icon(LucideIcons.download, size: 20),
                       const SizedBox(width: 8),
                       Text('Export', style: GoogleFonts.lexend()),
                     ],
@@ -138,7 +139,7 @@ class _AssignmentDetailPageMobileState
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.schedule,
+                                  LucideIcons.clock,
                                   size: 16,
                                   color: Tk.danger,
                                 ),
@@ -225,7 +226,7 @@ class _AssignmentDetailPageMobileState
                                   radius: 12,
                                   backgroundColor: Tk.ruleStrong,
                                   child: const Icon(
-                                    Icons.person,
+                                    LucideIcons.userRound,
                                     size: 14,
                                     color: Colors.white,
                                   ),
@@ -250,7 +251,7 @@ class _AssignmentDetailPageMobileState
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.error_outline, size: 64, color: Tk.danger),
+                    Icon(LucideIcons.circleAlert, size: 64, color: Tk.danger),
                     const SizedBox(height: 16),
                     Text(
                       'Failed to load assignment',
@@ -311,7 +312,7 @@ class _AssignmentDetailPageMobileState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.picture_as_pdf, color: Tk.danger),
+                const Icon(LucideIcons.fileText, color: Tk.danger),
                 const SizedBox(width: 8),
                 Text('PDF', style: GoogleFonts.lexend()),
               ],
@@ -325,7 +326,7 @@ class _AssignmentDetailPageMobileState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.table_chart, color: Tk.mintInk),
+                const Icon(LucideIcons.table, color: Tk.mintInk),
                 const SizedBox(width: 8),
                 Text('CSV', style: GoogleFonts.lexend()),
               ],

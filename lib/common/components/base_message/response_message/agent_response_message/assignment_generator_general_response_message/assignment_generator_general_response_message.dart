@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../dto/agents/assignment_generator_response.dart';
 import '../agent_response_message.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget implements AgentResponseMessage {
   final AssignmentGeneratorResponse response;
@@ -48,7 +49,7 @@ final class AssignmentGeneratorGeneralResponseMessage extends StatelessWidget im
                 spacing: 8,
                 children: [
                   Text('Go to Assignments', style: GoogleFonts.lexend(fontSize: 14)),
-                  Icon(Icons.arrow_forward, size: 16, color: Tk.cobaltStrong),
+                  Icon(LucideIcons.arrowRight, size: 16, color: Tk.cobaltStrong),
                 ],
               ),
             ),

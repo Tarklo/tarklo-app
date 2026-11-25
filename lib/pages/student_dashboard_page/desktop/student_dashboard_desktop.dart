@@ -7,6 +7,7 @@ import '../../../blocs/auth/auth_bloc.dart';
 import '../../../blocs/student_classroom/student_classroom_bloc.dart';
 import '../../../models/classroom.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentDashboardDesktop extends StatefulWidget {
   const StudentDashboardDesktop({super.key});
@@ -133,7 +134,7 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline, size: 64, color: Tk.danger),
+                      const Icon(LucideIcons.circleAlert, size: 64, color: Tk.danger),
                       const SizedBox(height: 16),
                       const Text('Failed to load classes', style: TextStyle(fontSize: 18, color: Tk.danger)),
                       const SizedBox(height: 12),
@@ -155,7 +156,7 @@ class _StudentDashboardDesktopState extends State<StudentDashboardDesktop> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showJoinClassDialog,
-        icon: const Icon(Icons.add),
+        icon: const Icon(LucideIcons.plus),
         label: const Text('Join class'),
         backgroundColor: Tk.cobalt,
       ),

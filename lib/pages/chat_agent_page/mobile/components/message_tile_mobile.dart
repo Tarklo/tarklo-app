@@ -7,6 +7,7 @@ import '../../../../dto/agents/assessor_agent_response.dart';
 import 'assignment_generator_tile_mobile.dart';
 import 'assessor_agent_tile_mobile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MessageTileMobile extends StatelessWidget {
   final AIRawResponse message;
@@ -34,7 +35,7 @@ class MessageTileMobile extends StatelessWidget {
               radius: 16,
               backgroundColor: Tk.mintSoft,
               child: Icon(
-                Icons.smart_toy,
+                LucideIcons.sparkle,
                 size: 16,
                 color: Tk.mintInk,
               ),
@@ -126,7 +127,7 @@ class MessageTileMobile extends StatelessWidget {
               radius: 16,
               backgroundColor: Tk.cobaltSoft,
               child: Icon(
-                Icons.person,
+                LucideIcons.userRound,
                 size: 16,
                 color: Tk.cobaltStrong,
               ),

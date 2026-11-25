@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EmailSignInForm extends StatefulWidget {
   const EmailSignInForm({super.key});
@@ -143,7 +144,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
-                      _isSignUp ? Icons.person_add : Icons.email,
+                      _isSignUp ? LucideIcons.userRoundPlus : LucideIcons.mail,
                       color: Colors.white,
                       size: 28,
                     ),
@@ -187,7 +188,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                         color: Tk.cobaltSoft,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(Icons.person, color: Tk.cobalt),
+                      child: Icon(LucideIcons.userRound, color: Tk.cobalt),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -237,7 +238,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                       color: Tk.cobaltSoft,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(Icons.email, color: Tk.cobalt),
+                    child: Icon(LucideIcons.mail, color: Tk.cobalt),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -290,13 +291,13 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                       color: Tk.cobaltSoft,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(Icons.lock, color: Tk.cobalt),
+                    child: Icon(LucideIcons.lockKeyhole, color: Tk.cobalt),
                   ),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
+                          ? LucideIcons.eye
+                          : LucideIcons.eyeOff,
                       color: Tk.inkMuted,
                     ),
                     onPressed: _togglePasswordVisibility,
@@ -383,7 +384,7 @@ class _EmailSignInFormState extends State<EmailSignInForm> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  _isSignUp ? Icons.person_add : Icons.login,
+                                  _isSignUp ? LucideIcons.userRoundPlus : LucideIcons.logIn,
                                   color: Colors.white,
                                   size: 20,
                                 ),

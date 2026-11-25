@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../models/assignments.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentTileMobile extends StatelessWidget {
   final Assignment assignment;
@@ -99,7 +100,7 @@ class AssignmentTileMobile extends StatelessWidget {
                     Row(
                       children: [
                         Icon(
-                          Icons.schedule,
+                          LucideIcons.clock,
                           size: 16,
                           color: isOverdue
                               ? Tk.danger
@@ -130,7 +131,7 @@ class AssignmentTileMobile extends StatelessWidget {
                     // Points
                     Row(
                       children: [
-                        Icon(Icons.stars, size: 16, color: Tk.marigoldInk),
+                        Icon(LucideIcons.star, size: 16, color: Tk.marigoldInk),
                         const SizedBox(width: 4),
                         Text(
                           '${assignment.points} pts',
@@ -147,7 +148,7 @@ class AssignmentTileMobile extends StatelessWidget {
 
                     // Arrow Icon
                     Icon(
-                      Icons.arrow_forward_ios,
+                      LucideIcons.chevronRight,
                       size: 14,
                       color: Tk.ruleStrong,
                     ),

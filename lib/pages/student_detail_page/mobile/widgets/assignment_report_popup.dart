@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentReportPopupMobile extends StatelessWidget {
   final Student student;
@@ -22,7 +23,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(LucideIcons.arrowLeft),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +59,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                 value: 'print',
                 child: Row(
                   children: [
-                    const Icon(Icons.print, size: 20),
+                    const Icon(LucideIcons.printer, size: 20),
                     const SizedBox(width: 8),
                     Text('Print Report', style: GoogleFonts.lexend()),
                   ],
@@ -68,7 +69,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
                 value: 'export',
                 child: Row(
                   children: [
-                    const Icon(Icons.file_download, size: 20),
+                    const Icon(LucideIcons.download, size: 20),
                     const SizedBox(width: 8),
                     Text('Export PDF', style: GoogleFonts.lexend()),
                   ],
@@ -191,28 +192,28 @@ class AssignmentReportPopupMobile extends StatelessWidget {
               title: 'Total Score',
               value: '85/100',
               subtitle: '85% - Grade A',
-              icon: Icons.grade,
+              icon: LucideIcons.star,
               color: Tk.mintInk,
             ),
             _buildOverviewCard(
               title: 'Time Taken',
               value: '45 min',
               subtitle: 'Out of 60 min',
-              icon: Icons.timer,
+              icon: LucideIcons.timer,
               color: Tk.cobalt,
             ),
             _buildOverviewCard(
               title: 'Submission',
               value: 'Jan 15',
               subtitle: '2025 at 2:30 PM',
-              icon: Icons.calendar_today,
+              icon: LucideIcons.calendar,
               color: Tk.cobalt,
             ),
             _buildOverviewCard(
               title: 'Class Rank',
               value: '#3',
               subtitle: 'Out of 45',
-              icon: Icons.emoji_events,
+              icon: LucideIcons.trophy,
               color: Tk.coralInk,
             ),
           ],
@@ -383,7 +384,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             'Clear explanation in subjective answers',
           ],
           Tk.mintInk,
-          Icons.star,
+          LucideIcons.star,
         ),
         const SizedBox(height: 16),
         _buildAnalysisCard(
@@ -395,7 +396,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             'Time management in complex problems',
           ],
           Tk.coralInk,
-          Icons.trending_up,
+          LucideIcons.trendingUp,
         ),
       ],
     );
@@ -424,7 +425,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             'Schedule regular practice sessions',
           ],
           Tk.cobalt,
-          Icons.lightbulb,
+          LucideIcons.lightbulb,
         ),
       ],
     );
@@ -526,7 +527,7 @@ class AssignmentReportPopupMobile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.quiz, color: color, size: 20),
+                Icon(LucideIcons.fileQuestionMark, color: color, size: 20),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

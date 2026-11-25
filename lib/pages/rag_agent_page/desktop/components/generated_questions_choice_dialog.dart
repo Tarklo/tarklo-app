@@ -8,6 +8,7 @@ import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class GeneratedQuestionsChoiceDialog extends StatefulWidget {
   final GeneratedQuestionsResponse response;
@@ -162,7 +163,7 @@ class _GeneratedQuestionsChoiceDialogState
                     ),
                     SizedBox(width: 16),
                     ElevatedButton.icon(
-                      icon: Icon(Icons.save),
+                      icon: Icon(LucideIcons.save),
                       label: Text(
                         'Save Selected',
                         style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),

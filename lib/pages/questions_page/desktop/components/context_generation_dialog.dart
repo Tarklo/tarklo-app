@@ -7,6 +7,7 @@ import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ContextGenerationDialog extends StatefulWidget {
   final dynamic questionObject;
@@ -204,7 +205,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                           labelStyle: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w400),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                           suffixIcon: IconButton(
-                            icon: Icon(Icons.add),
+                            icon: Icon(LucideIcons.plus),
                             onPressed: () => _addKeyword(_keywordController.text.trim()),
                           ),
                         ),
@@ -327,7 +328,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                             return ElevatedButton.icon(
                               onPressed: (state is !ContextGeneratorLoading) ? _generateContext : null,
                               icon: (state is ContextGeneratorInitial)
-                                  ? Icon(Icons.lightbulb_outline_rounded)
+                                  ? Icon(LucideIcons.lightbulb)
                                   : CircularProgressIndicator(
                                       color: Colors.white,
                                       strokeWidth: 2,
@@ -351,7 +352,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                               children: [
                                 ElevatedButton.icon(
                                   onPressed: _generateContext,
-                                  icon: Icon(Icons.refresh_rounded),
+                                  icon: Icon(LucideIcons.refreshCw),
                                   label: Text(
                                     'Re-generate Story',
                                     style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
@@ -381,7 +382,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                               children: [
                                 ElevatedButton.icon(
                                   onPressed: (state is !ContextOverwriteLoading) ? _overrideQuestion : null,
-                                  icon: Icon(Icons.edit),
+                                  icon: Icon(LucideIcons.penLine),
                                   label: Text(
                                     'Overwrite Question',
                                     style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
@@ -401,7 +402,7 @@ class ContextGenerationDialogState extends State<ContextGenerationDialog> {
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                   ),
-                                  icon: Icon(Icons.add),
+                                  icon: Icon(LucideIcons.plus),
                                   label: Text(
                                     'Save as New',
                                     style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),

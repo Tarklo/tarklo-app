@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../../widgets/context_menu_item.dart';
 import '../request_message.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 final class TextRequestMessage extends StatelessWidget implements RequestMessage {
   final String content;
@@ -38,7 +39,7 @@ final class TextRequestMessage extends StatelessWidget implements RequestMessage
         entries: [
           CustomContextMenuItem(
             label: 'Copy',
-            icon: Icons.copy,
+            icon: LucideIcons.copy,
             onSelected: (_) {
               Clipboard.setData(ClipboardData(text: content));
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Message copied to clipboard')));

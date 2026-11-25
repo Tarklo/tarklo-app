@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ProfilePageMobile extends StatelessWidget {
   const ProfilePageMobile({super.key});
@@ -25,10 +26,10 @@ class ProfilePageMobile extends StatelessWidget {
                         ? ClipOval(
                             child: Image.network(
                               state.user.photoUrl!,
-                              errorBuilder: (context, error, stackTrace) => const Icon(Icons.person, size: 50),
+                              errorBuilder: (context, error, stackTrace) => const Icon(LucideIcons.userRound, size: 50),
                             ),
                           )
-                        : const Icon(Icons.person, size: 50),
+                        : const Icon(LucideIcons.userRound, size: 50),
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -42,7 +43,7 @@ class ProfilePageMobile extends StatelessWidget {
                   Text(state.user.email, style: const TextStyle(fontSize: 16)),
                   const Spacer(),
                   ElevatedButton.icon(
-                    icon: const Icon(Icons.logout),
+                    icon: const Icon(LucideIcons.logOut),
                     label: const Text('Sign Out'),
                     onPressed: () {
                       context.read<AuthBloc>().add(SignOut());

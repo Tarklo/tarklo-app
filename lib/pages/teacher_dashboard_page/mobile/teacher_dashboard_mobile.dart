@@ -7,6 +7,7 @@ import '../../../blocs/auth/auth_bloc.dart';
 import '../../../constants/app_constants.dart';
 import '../desktop/widgets/wide_tile_desktop.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class TeacherDashboardMobile extends StatelessWidget {
   TeacherDashboardMobile({super.key});
@@ -29,7 +30,7 @@ class TeacherDashboardMobile extends StatelessWidget {
               ),
             ),
             ListTile(
-              leading: Icon(Icons.logout),
+              leading: Icon(LucideIcons.logOut),
               title: Text('Logout', style: GoogleFonts.lexend(fontSize: 16)),
               onTap: () {
                 Navigator.pop(context);
@@ -37,7 +38,7 @@ class TeacherDashboardMobile extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: Icon(Icons.subscriptions),
+              leading: Icon(LucideIcons.creditCard),
               title: Text(
                 'Subscription',
                 style: GoogleFonts.lexend(fontSize: 16),
@@ -48,7 +49,7 @@ class TeacherDashboardMobile extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: Icon(Icons.info_outline),
+              leading: Icon(LucideIcons.info),
               title: Text('About', style: GoogleFonts.lexend(fontSize: 16)),
               onTap: () {
                 Navigator.pop(context);
@@ -64,7 +65,7 @@ class TeacherDashboardMobile extends StatelessWidget {
           style: GoogleFonts.lexend(fontSize: 20),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.menu),
+          icon: const Icon(LucideIcons.menu),
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
         ),
       ),
@@ -74,13 +75,13 @@ class TeacherDashboardMobile extends StatelessWidget {
       //   childrenAnimation: ExpandableFabAnimation.none,
       //   type: ExpandableFabType.up,
       //   openButtonBuilder: RotateFloatingActionButtonBuilder(
-      //     child: Icon(Icons.dashboard, color: Tk.mintInk),
+      //     child: Icon(LucideIcons.layoutDashboard, color: Tk.mintInk),
       //     foregroundColor: Tk.cobalt,
       //     backgroundColor: Colors.white,
       //     shape: const CircleBorder(),
       //   ),
       //   closeButtonBuilder: DefaultFloatingActionButtonBuilder(
-      //     child: Icon(Icons.close),
+      //     child: Icon(LucideIcons.x),
       //     fabSize: ExpandableFabSize.small,
       //     foregroundColor: Tk.danger,
       //     backgroundColor: Colors.white,
@@ -89,18 +90,18 @@ class TeacherDashboardMobile extends StatelessWidget {
       //   children: [
       //     FloatingActionButton.extended(
       //       heroTag: null,
-      //       label: const Row(children: [Icon(Icons.add), SizedBox(width: 10), Text('Add Question')]),
+      //       label: const Row(children: [Icon(LucideIcons.plus), SizedBox(width: 10), Text('Add Question')]),
       //       onPressed: () => context.go('/add-question'),
       //     ),
       //     FloatingActionButton.extended(
       //       heroTag: null,
-      //       label: const Row(children: [Icon(Icons.book_rounded), SizedBox(width: 10), Text('Create Assignment')]),
+      //       label: const Row(children: [Icon(LucideIcons.bookOpen), SizedBox(width: 10), Text('Create Assignment')]),
       //       onPressed: () {},
       //     ),
       //     FloatingActionButton.extended(
       //       heroTag: null,
       //       label: const Row(
-      //         children: [Icon(Icons.business_center_rounded), SizedBox(width: 10), Text('Add Question Bank')],
+      //         children: [Icon(LucideIcons.briefcase), SizedBox(width: 10), Text('Add Question Bank')],
       //       ),
       //       onPressed: () {},
       //     ),

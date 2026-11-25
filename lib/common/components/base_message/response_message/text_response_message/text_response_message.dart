@@ -7,6 +7,7 @@ import '../../../../../dto/agents/agent_response.dart';
 import '../../../../widgets/context_menu_item.dart';
 import '../response_message.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 final class TextResponseMessage extends StatelessWidget implements ResponseMessage {
   final AIRawResponse response;
@@ -26,7 +27,7 @@ final class TextResponseMessage extends StatelessWidget implements ResponseMessa
         entries: [
           CustomContextMenuItem(
             label: 'Copy',
-            icon: Icons.copy,
+            icon: LucideIcons.copy,
             onSelected: (_) {
               Clipboard.setData(ClipboardData(text: response.message));
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Message copied to clipboard')));
@@ -34,7 +35,7 @@ final class TextResponseMessage extends StatelessWidget implements ResponseMessa
           ),
           CustomContextMenuItem(
             label: 'Response Info',
-            icon: Icons.info,
+            icon: LucideIcons.info,
             onSelected: (_) {
               showDialog(
                 context: context,

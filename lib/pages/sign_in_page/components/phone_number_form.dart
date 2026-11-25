@@ -9,6 +9,7 @@ import 'package:pinput/pinput.dart';
 import '../../../cubit/phone_form/phone_number_form_cubit.dart';
 import 'country_code_dropdown.dart';
 import 'phone_login_unavailable.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PhoneNumberFormDesktop extends StatefulWidget {
   const PhoneNumberFormDesktop({super.key});
@@ -62,7 +63,7 @@ class _PhoneNumberFormDesktopState extends State<PhoneNumberFormDesktop> {
           Container(
             alignment: Alignment.centerLeft,
             child: IconButton(
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(LucideIcons.arrowLeft),
               onPressed: () {
                 context.read<PhoneNumberFormCubit>().togglePhoneInput();
                 if ((context.read<PhoneNumberFormCubit>().state as PhoneNumberForm).isOTPSent) {

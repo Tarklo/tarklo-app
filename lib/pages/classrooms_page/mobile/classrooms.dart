@@ -9,6 +9,7 @@ import '../../../blocs/auth/auth_bloc.dart';
 import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/classroom.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ClassroomsPageMobile extends StatefulWidget {
   const ClassroomsPageMobile({super.key});
@@ -67,7 +68,7 @@ class _ClassroomsPageMobileState extends State<ClassroomsPageMobile> {
                     ),
                   ),
                   ListTile(
-                    leading: Icon(Icons.home),
+                    leading: Icon(LucideIcons.house),
                     title: Text(
                       'Dashboard',
                       style: GoogleFonts.lexend(fontSize: 16),
@@ -80,7 +81,7 @@ class _ClassroomsPageMobileState extends State<ClassroomsPageMobile> {
             appBar: AppBar(
               title: Text("Your Classrooms", style: GoogleFonts.lexend()),
               leading: IconButton(
-                icon: const Icon(Icons.menu),
+                icon: const Icon(LucideIcons.menu),
                 onPressed: () => _scaffoldKey.currentState?.openDrawer(),
               ),
             ),
@@ -180,7 +181,7 @@ class _ClassroomsPageMobileState extends State<ClassroomsPageMobile> {
                   },
                 );
               },
-              child: const Icon(Icons.add),
+              child: const Icon(LucideIcons.plus),
             ),
             body: Builder(
               builder: (_) {

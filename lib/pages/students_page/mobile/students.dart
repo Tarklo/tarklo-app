@@ -9,6 +9,7 @@ import '../../../models/students.dart';
 import '../../../models/classroom.dart';
 import 'widget/student_card.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentsPageMobile extends StatefulWidget {
   final String classroomId;
@@ -99,7 +100,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               ),
             ),
             ListTile(
-              leading: Icon(Icons.dashboard),
+              leading: Icon(LucideIcons.layoutDashboard),
               title: Text(
                 'Dashboard',
                 style: GoogleFonts.lexend(fontSize: 16),
@@ -107,7 +108,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               onTap: () => context.go('/teacher-dashboard'),
             ),
             ListTile(
-              leading: Icon(Icons.class_),
+              leading: Icon(LucideIcons.usersRound),
               title: Text(
                 'Classrooms',
                 style: GoogleFonts.lexend(fontSize: 16),
@@ -115,7 +116,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               onTap: () => context.go('/teacher-dashboard/classrooms'),
             ),
             ListTile(
-              leading: Icon(Icons.assignment),
+              leading: Icon(LucideIcons.fileText),
               title: Text(
                 'Assignments',
                 style: GoogleFonts.lexend(fontSize: 16),
@@ -142,12 +143,12 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
           ),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => context.pop(),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.menu),
+            icon: const Icon(LucideIcons.menu),
             onPressed: () => _scaffoldKey.currentState?.openDrawer(),
           ),
         ],
@@ -156,7 +157,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
         onPressed: () {
           // TODO: Navigate to add student page
         },
-        child: const Icon(Icons.person_add),
+        child: const Icon(LucideIcons.userRoundPlus),
       ),
       body: Column(
         children: [
@@ -167,7 +168,7 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               controller: _searchController,
               leading: const Padding(
                 padding: EdgeInsets.all(8.0),
-                child: Icon(Icons.search),
+                child: Icon(LucideIcons.search),
               ),
               backgroundColor: WidgetStateProperty.all(Colors.white),
               hintText: "Search students by name, email, or roll number",
@@ -178,12 +179,12 @@ class _StudentsPageMobileState extends State<StudentsPageMobile> {
               trailing: [
                 if (_currentSearchQuery.isNotEmpty)
                   IconButton(
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(LucideIcons.x),
                     onPressed: _clearSearch,
                     tooltip: 'Clear search',
                   ),
                 IconButton(
-                  icon: const Icon(Icons.search),
+                  icon: const Icon(LucideIcons.search),
                   onPressed: _performSearch,
                   tooltip: 'Search',
                 ),

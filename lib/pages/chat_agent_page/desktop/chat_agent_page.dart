@@ -14,6 +14,7 @@ import '../../../constants/app_constants.dart';
 import '../../../models/assignments.dart';
 import '../../../models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ChatAgentPageDesktop extends StatefulWidget {
   /// TODO - Replace with actual teacher ID
@@ -149,7 +150,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                           child: Row(
                             spacing: 20,
                             children: [
-                              const Icon(Icons.file_copy, color: Tk.cobalt),
+                              const Icon(LucideIcons.copy, color: Tk.cobalt),
                               Expanded(
                                 child: Text(
                                   _selectedFile!.name,
@@ -158,7 +159,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.close, color: Tk.cobalt),
+                                icon: const Icon(LucideIcons.x, color: Tk.cobalt),
                                 style: IconButton.styleFrom(
                                   backgroundColor: Tk.cobaltSoft,
                                   shape: CircleBorder(),
@@ -181,7 +182,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                           child: Row(
                             spacing: 20,
                             children: [
-                              const Icon(Icons.school_outlined, color: Tk.mintInk),
+                              const Icon(LucideIcons.graduationCap, color: Tk.mintInk),
                               Expanded(
                                 child: Text(
                                   _selectedStudent!.name,
@@ -190,7 +191,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.close, color: Tk.mintInk),
+                                icon: const Icon(LucideIcons.x, color: Tk.mintInk),
                                 style: IconButton.styleFrom(
                                   backgroundColor: Tk.mintSoft,
                                   shape: CircleBorder(),
@@ -213,7 +214,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                           child: Row(
                             spacing: 20,
                             children: [
-                              const Icon(Icons.assignment_outlined, color: Tk.coralInk),
+                              const Icon(LucideIcons.fileText, color: Tk.coralInk),
                               Expanded(
                                 child: Text(
                                   _selectedAssignment!.title,
@@ -222,7 +223,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.close, color: Tk.coralInk),
+                                icon: const Icon(LucideIcons.x, color: Tk.coralInk),
                                 style: IconButton.styleFrom(
                                   backgroundColor: Tk.coralSoft,
                                   shape: CircleBorder(),
@@ -308,7 +309,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                                             child: CircularProgressIndicator(color: Tk.mintInk, strokeWidth: 1.7),
                                           ),
                                         )
-                                      : const Icon(Icons.send, color: Tk.mintInk),
+                                      : const Icon(LucideIcons.send, color: Tk.mintInk),
                                   onPressed: (state is! ChatAgentStateUpdated || (state.state.isLoading))
                                       ? () {}
                                       : () => _sendMessage(context),

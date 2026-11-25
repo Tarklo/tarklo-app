@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentReportPopupDesktop extends StatelessWidget {
   final Student student;
@@ -91,7 +92,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                   // Close Button
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(LucideIcons.x),
                     iconSize: 28,
                     color: Tk.inkMuted,
                   ),
@@ -141,7 +142,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                     onPressed: () {
                       // TODO: Implement print functionality
                     },
-                    icon: const Icon(Icons.print),
+                    icon: const Icon(LucideIcons.printer),
                     label: Text('Print Report', style: GoogleFonts.lexend()),
                   ),
                   const SizedBox(width: 16),
@@ -149,7 +150,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                     onPressed: () {
                       // TODO: Implement export functionality
                     },
-                    icon: const Icon(Icons.file_download),
+                    icon: const Icon(LucideIcons.download),
                     label: Text('Export PDF', style: GoogleFonts.lexend()),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Tk.cobalt,
@@ -185,7 +186,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                 title: 'Overall Score',
                 value: '85%',
                 subtitle: 'Excellent Performance',
-                icon: Icons.trending_up,
+                icon: LucideIcons.trendingUp,
                 color: Tk.mintInk,
               ),
             ),
@@ -195,7 +196,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                 title: 'Assignments Completed',
                 value: '12/15',
                 subtitle: '3 pending assignments',
-                icon: Icons.assignment_turned_in,
+                icon: LucideIcons.clipboardCheck,
                 color: Tk.coralInk,
               ),
             ),
@@ -205,7 +206,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                 title: 'Class Rank',
                 value: '#3',
                 subtitle: 'Out of 45 students',
-                icon: Icons.emoji_events,
+                icon: LucideIcons.trophy,
                 color: Tk.cobalt,
               ),
             ),
@@ -215,7 +216,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                 title: 'Attendance',
                 value: '92%',
                 subtitle: 'Above average',
-                icon: Icons.calendar_today,
+                icon: LucideIcons.calendar,
                 color: Tk.cobalt,
               ),
             ),
@@ -343,7 +344,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                   'Active class participation',
                 ],
                 Tk.mintInk,
-                Icons.star,
+                LucideIcons.star,
               ),
             ),
             const SizedBox(width: 16),
@@ -357,7 +358,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                   'Group collaboration',
                 ],
                 Tk.coralInk,
-                Icons.trending_up,
+                LucideIcons.trendingUp,
               ),
             ),
             const SizedBox(width: 16),
@@ -371,7 +372,7 @@ class StudentReportPopupDesktop extends StatelessWidget {
                   'Seek help during office hours',
                 ],
                 Tk.cobalt,
-                Icons.lightbulb,
+                LucideIcons.lightbulb,
               ),
             ),
           ],

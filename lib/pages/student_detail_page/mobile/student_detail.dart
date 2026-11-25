@@ -7,6 +7,7 @@ import '../../../models/students.dart';
 import 'widgets/performance_reports_section.dart';
 import 'widgets/assignment_reports_section.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentDetailPageMobile extends StatefulWidget {
   final String studentId;
@@ -47,7 +48,7 @@ class _StudentDetailPageMobileState extends State<StudentDetailPageMobile> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => context.pop(),
         ),
         title: BlocListener<StudentBloc, StudentState>(
@@ -96,7 +97,7 @@ class _StudentDetailPageMobileState extends State<StudentDetailPageMobile> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.error_outline,
+                    LucideIcons.circleAlert,
                     size: 64,
                     color: Tk.danger,
                   ),

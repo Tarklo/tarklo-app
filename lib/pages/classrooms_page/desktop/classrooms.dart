@@ -8,6 +8,7 @@ import 'package:tarklo/pages/classrooms_page/desktop/widget/classroom_tile.dart'
 import '../../../blocs/classroom/classroom_bloc.dart';
 import '../../../models/classroom.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ClassroomsPageDesktop extends StatefulWidget {
   const ClassroomsPageDesktop({super.key});
@@ -182,7 +183,7 @@ class _ClassroomsPageDesktopState extends State<ClassroomsPageDesktop> {
                     },
                   );
                 },
-                child: const Icon(Icons.add),
+                child: const Icon(LucideIcons.plus),
               ),
               body: Container(
                 margin: const EdgeInsets.symmetric(

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:tarklo/lib.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ChatAgentAttachmentsDialog extends StatelessWidget {
   final VoidCallback onClose;
@@ -24,7 +25,7 @@ class ChatAgentAttachmentsDialog extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8.0),
                 child: ListTile(
-                  leading: Icon(Icons.attach_file, color: Tk.cobalt),
+                  leading: Icon(LucideIcons.paperclip, color: Tk.cobalt),
                   title: Text('File Attachment'),
                   subtitle: Text('Click to attach a file'),
                   onTap: () {

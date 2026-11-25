@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentReportPopupMobile extends StatelessWidget {
   final Student student;
@@ -22,7 +23,7 @@ class StudentReportPopupMobile extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(LucideIcons.arrowLeft),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +59,7 @@ class StudentReportPopupMobile extends StatelessWidget {
                 value: 'print',
                 child: Row(
                   children: [
-                    const Icon(Icons.print, size: 20),
+                    const Icon(LucideIcons.printer, size: 20),
                     const SizedBox(width: 8),
                     Text('Print Report', style: GoogleFonts.lexend()),
                   ],
@@ -68,7 +69,7 @@ class StudentReportPopupMobile extends StatelessWidget {
                 value: 'export',
                 child: Row(
                   children: [
-                    const Icon(Icons.file_download, size: 20),
+                    const Icon(LucideIcons.download, size: 20),
                     const SizedBox(width: 8),
                     Text('Export PDF', style: GoogleFonts.lexend()),
                   ],
@@ -191,28 +192,28 @@ class StudentReportPopupMobile extends StatelessWidget {
               title: 'Overall Score',
               value: '85%',
               subtitle: 'Excellent',
-              icon: Icons.trending_up,
+              icon: LucideIcons.trendingUp,
               color: Tk.mintInk,
             ),
             _buildPerformanceCard(
               title: 'Assignments',
               value: '12/15',
               subtitle: '3 pending',
-              icon: Icons.assignment_turned_in,
+              icon: LucideIcons.clipboardCheck,
               color: Tk.coralInk,
             ),
             _buildPerformanceCard(
               title: 'Class Rank',
               value: '#3',
               subtitle: 'Out of 45',
-              icon: Icons.emoji_events,
+              icon: LucideIcons.trophy,
               color: Tk.cobalt,
             ),
             _buildPerformanceCard(
               title: 'Attendance',
               value: '92%',
               subtitle: 'Above avg',
-              icon: Icons.calendar_today,
+              icon: LucideIcons.calendar,
               color: Tk.cobalt,
             ),
           ],
@@ -334,7 +335,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Active class participation',
           ],
           Tk.mintInk,
-          Icons.star,
+          LucideIcons.star,
         ),
         const SizedBox(height: 16),
         _buildInsightCard(
@@ -346,7 +347,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Group collaboration',
           ],
           Tk.coralInk,
-          Icons.trending_up,
+          LucideIcons.trendingUp,
         ),
         const SizedBox(height: 16),
         _buildInsightCard(
@@ -358,7 +359,7 @@ class StudentReportPopupMobile extends StatelessWidget {
             'Seek help during office hours',
           ],
           Tk.cobalt,
-          Icons.lightbulb,
+          LucideIcons.lightbulb,
         ),
       ],
     );

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:tarklo/lib.dart';
 import '../../../services/pdf_generator_service.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PdfGeneratorPageDesktop extends StatefulWidget {
   const PdfGeneratorPageDesktop({super.key});
@@ -227,7 +228,7 @@ class _PdfGeneratorPageDesktopState extends State<PdfGeneratorPageDesktop> {
                                     ),
                                   ),
                                 )
-                              : const Icon(Icons.picture_as_pdf),
+                              : const Icon(LucideIcons.fileText),
                           label: Text(
                             _isGenerating ? 'Generating...' : 'Generate PDF',
                             style: GoogleFonts.lexend(
@@ -300,7 +301,7 @@ class _PdfGeneratorPageDesktopState extends State<PdfGeneratorPageDesktop> {
                       child: Column(
                         children: [
                           Icon(
-                            Icons.folder_open,
+                            LucideIcons.folderOpen,
                             size: 48,
                             color: Tk.ruleStrong,
                           ),
@@ -332,7 +333,7 @@ class _PdfGeneratorPageDesktopState extends State<PdfGeneratorPageDesktop> {
                     child: Column(
                       children: [
                         Icon(
-                          Icons.info_outline,
+                          LucideIcons.info,
                           size: 48,
                           color: Tk.cobalt,
                         ),
@@ -376,7 +377,7 @@ class _PdfGeneratorPageDesktopState extends State<PdfGeneratorPageDesktop> {
                     return Card(
                       child: ListTile(
                         leading: const Icon(
-                          Icons.picture_as_pdf,
+                          LucideIcons.fileText,
                           color: Tk.danger,
                           size: 32,
                         ),
@@ -409,7 +410,7 @@ class _PdfGeneratorPageDesktopState extends State<PdfGeneratorPageDesktop> {
                             const PopupMenuItem(
                               value: 'copy_path',
                               child: ListTile(
-                                leading: Icon(Icons.copy),
+                                leading: Icon(LucideIcons.copy),
                                 title: Text('Copy Path'),
                                 dense: true,
                               ),
@@ -417,7 +418,7 @@ class _PdfGeneratorPageDesktopState extends State<PdfGeneratorPageDesktop> {
                             const PopupMenuItem(
                               value: 'delete',
                               child: ListTile(
-                                leading: Icon(Icons.delete, color: Tk.danger),
+                                leading: Icon(LucideIcons.trash2, color: Tk.danger),
                                 title: Text('Delete'),
                                 dense: true,
                               ),

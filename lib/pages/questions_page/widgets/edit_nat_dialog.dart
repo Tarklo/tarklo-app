@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/nat.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EditNATDialog extends StatefulWidget {
   final NAT nat;
@@ -65,7 +66,7 @@ class _EditNATDialogState extends State<EditNATDialog> {
             // Header
             Row(
               children: [
-                Icon(Icons.numbers, color: Tk.coralInk),
+                Icon(LucideIcons.hash, color: Tk.coralInk),
                 const SizedBox(width: 12),
                 Text(
                   'Edit NAT Question',
@@ -77,7 +78,7 @@ class _EditNATDialogState extends State<EditNATDialog> {
                 const Spacer(),
                 IconButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(LucideIcons.x),
                 ),
               ],
             ),

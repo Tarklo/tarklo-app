@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'student_report_popup.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PerformanceReportsSection extends StatelessWidget {
   final Student student;
@@ -58,7 +59,7 @@ class PerformanceReportsSection extends StatelessWidget {
                       value: '85%',
                       subtitle: 'Excellent Performance',
                       color: Tk.mintInk,
-                      icon: Icons.trending_up,
+                      icon: LucideIcons.trendingUp,
                     ),
                     const SizedBox(height: 16),
                     // Assignments Completed
@@ -67,7 +68,7 @@ class PerformanceReportsSection extends StatelessWidget {
                       value: '12/15',
                       subtitle: '3 pending assignments',
                       color: Tk.coralInk,
-                      icon: Icons.assignment_turned_in,
+                      icon: LucideIcons.clipboardCheck,
                     ),
                     const SizedBox(height: 16),
                     // Average Score
@@ -76,7 +77,7 @@ class PerformanceReportsSection extends StatelessWidget {
                       value: '78/100',
                       subtitle: 'Above class average',
                       color: Tk.cobalt,
-                      icon: Icons.analytics,
+                      icon: LucideIcons.chartColumn,
                     ),
                     const SizedBox(height: 24),
                     // View/Export Buttons
@@ -93,7 +94,7 @@ class PerformanceReportsSection extends StatelessWidget {
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.visibility),
+                            icon: const Icon(LucideIcons.eye),
                             label: Text(
                               'View',
                               style: GoogleFonts.lexend(fontSize: 14),
@@ -112,7 +113,7 @@ class PerformanceReportsSection extends StatelessWidget {
                             onPressed: () {
                               // TODO: Implement export report
                             },
-                            icon: const Icon(Icons.file_download),
+                            icon: const Icon(LucideIcons.download),
                             label: Text(
                               'Export',
                               style: GoogleFonts.lexend(fontSize: 14),

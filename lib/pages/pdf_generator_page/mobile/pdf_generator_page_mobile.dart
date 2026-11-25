@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:tarklo/lib.dart';
 import '../../../services/pdf_generator_service.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PdfGeneratorPageMobile extends StatefulWidget {
   const PdfGeneratorPageMobile({super.key});
@@ -272,7 +273,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                                   ),
                                 ),
                               )
-                            : const Icon(Icons.picture_as_pdf, size: 20),
+                            : const Icon(LucideIcons.fileText, size: 20),
                         label: Text(
                           _isGenerating ? 'Generating...' : 'Generate PDF',
                           style: GoogleFonts.lexend(
@@ -307,7 +308,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                           Row(
                             children: [
                               Icon(
-                                Icons.info_outline,
+                                LucideIcons.info,
                                 size: 16,
                                 color: Tk.cobalt,
                               ),
@@ -385,7 +386,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                     child: Column(
                       children: [
                         Icon(
-                          Icons.folder_open,
+                          LucideIcons.folderOpen,
                           size: 48,
                           color: Tk.ruleStrong,
                         ),
@@ -429,7 +430,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                   child: Column(
                     children: [
                       Icon(
-                        Icons.info_outline,
+                        LucideIcons.info,
                         size: 48,
                         color: Tk.cobalt,
                       ),
@@ -496,7 +497,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
-                            Icons.picture_as_pdf,
+                            LucideIcons.fileText,
                             color: Tk.danger,
                             size: 24,
                           ),
@@ -538,7 +539,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                               child: Row(
                                 children: [
                                   Icon(
-                                    Icons.copy,
+                                    LucideIcons.copy,
                                     size: 18,
                                     color: Tk.inkMuted,
                                   ),
@@ -555,7 +556,7 @@ class _PdfGeneratorPageMobileState extends State<PdfGeneratorPageMobile> {
                               child: Row(
                                 children: [
                                   const Icon(
-                                    Icons.delete,
+                                    LucideIcons.trash2,
                                     size: 18,
                                     color: Tk.danger,
                                   ),

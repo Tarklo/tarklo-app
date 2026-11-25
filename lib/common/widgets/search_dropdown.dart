@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SearchDropdown extends StatefulWidget {
   const SearchDropdown({
@@ -148,7 +149,7 @@ class _SearchDropdownState extends State<SearchDropdown> {
           elevation: 2,
         ),
         iconStyleData: const IconStyleData(
-          icon: Icon(Icons.arrow_forward_ios_outlined),
+          icon: Icon(LucideIcons.chevronRight),
           iconSize: 14,
           iconEnabledColor: Tk.marigold,
           iconDisabledColor: Tk.inkMuted,

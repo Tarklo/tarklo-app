@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../dto/rag/generated_questions_response.dart';
 import 'generated_questions_choice_dialog.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class RagGeneratedQuestionsTile extends StatelessWidget {
   final GeneratedQuestionsResponse response;
@@ -58,7 +59,7 @@ class RagGeneratedQuestionsTile extends StatelessWidget {
                 children: [
                   Text('Select & Save Questions', style: GoogleFonts.lexend(fontSize: 14)),
                   const SizedBox(width: 8),
-                  Icon(Icons.save, size: 16, color: Tk.cobaltStrong),
+                  Icon(LucideIcons.save, size: 16, color: Tk.cobaltStrong),
                 ],
               ),
             ),

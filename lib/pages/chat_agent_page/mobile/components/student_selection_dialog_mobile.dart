@@ -6,6 +6,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../blocs/student/student_bloc.dart';
 import '../../../../models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentSelectionDialogMobile extends StatefulWidget {
   final void Function(Student)? onStudentSelected;
@@ -36,7 +37,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
             ),
           ),
           leading: IconButton(
-            icon: const Icon(Icons.close),
+            icon: const Icon(LucideIcons.x),
             onPressed: () => context.pop(),
           ),
           backgroundColor: Colors.white,
@@ -93,7 +94,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                               ),
                           ],
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const Icon(LucideIcons.chevronRight),
                         onTap: () {
                           if (widget.onStudentSelected != null) {
                             widget.onStudentSelected!(student);
@@ -107,7 +108,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            Icons.school_outlined,
+                            LucideIcons.graduationCap,
                             size: 64,
                             color: Tk.ruleStrong,
                           ),
@@ -127,7 +128,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            Icons.error_outline,
+                            LucideIcons.circleAlert,
                             size: 64,
                             color: Tk.danger,
                           ),
@@ -150,7 +151,7 @@ class _StudentSelectionDialogMobileState extends State<StudentSelectionDialogMob
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        Icons.error_outline,
+                        LucideIcons.circleAlert,
                         size: 64,
                         color: Tk.danger,
                       ),

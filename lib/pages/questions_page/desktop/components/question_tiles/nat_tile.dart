@@ -7,6 +7,7 @@ import '../../../../../services/question_api_service.dart';
 import '../../../widgets/edit_nat_dialog.dart';
 import '../context_generation_dialog.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class NATTile extends StatelessWidget {
   final NAT nat;
@@ -239,7 +240,7 @@ class NATTile extends StatelessWidget {
                     children: [
                       TextButton.icon(
                         icon: Icon(
-                          Icons.lightbulb_outline_rounded,
+                          LucideIcons.lightbulb,
                           color: Tk.coralInk,
                         ),
                         style: TextButton.styleFrom(
@@ -274,7 +275,7 @@ class NATTile extends StatelessWidget {
                       ),
                       TextButton.icon(
                         icon: Icon(
-                          Icons.mode_edit_outlined,
+                          LucideIcons.penLine,
                           color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
@@ -300,7 +301,7 @@ class NATTile extends StatelessWidget {
                       ),
                       TextButton.icon(
                         icon: Icon(
-                          Icons.delete_outline_rounded,
+                          LucideIcons.trash2,
                           color: Tk.danger,
                         ),
                         style: TextButton.styleFrom(

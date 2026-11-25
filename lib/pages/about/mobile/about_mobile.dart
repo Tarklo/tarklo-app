@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AboutMobilePage extends StatelessWidget {
   const AboutMobilePage({super.key});
@@ -69,7 +70,7 @@ class AboutMobilePage extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: const [
-                    Icon(Icons.email, color: Tk.mintInk),
+                    Icon(LucideIcons.mail, color: Tk.mintInk),
                     SizedBox(width: 8),
                     SelectableText(
                       'partnership.hareandtortoise@gmail.com',

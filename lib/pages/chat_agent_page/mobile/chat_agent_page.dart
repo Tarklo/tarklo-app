@@ -11,6 +11,7 @@ import '../../../models/assignments.dart';
 import '../../../models/students.dart';
 import 'components/attachment_bottom_sheet.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ChatAgentPageMobile extends StatefulWidget {
   /// TODO - Replace with actual teacher ID
@@ -142,7 +143,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
           backgroundColor: Colors.white,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(LucideIcons.arrowLeft),
             onPressed: () => context.pop(),
           ),
         ),
@@ -169,7 +170,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(
-                                      Icons.chat_bubble_outline,
+                                      LucideIcons.messageCircle,
                                       size: 64,
                                       color: Tk.ruleStrong,
                                     ),
@@ -225,21 +226,21 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                   children: [
                     if (_selectedFile != null)
                       _buildAttachmentChip(
-                        icon: Icons.file_copy,
+                        icon: LucideIcons.copy,
                         label: _selectedFile!.name,
                         color: Tk.cobalt,
                         onRemove: () => _clearAttachment('file'),
                       ),
                     if (_selectedStudent != null)
                       _buildAttachmentChip(
-                        icon: Icons.school_outlined,
+                        icon: LucideIcons.graduationCap,
                         label: _selectedStudent!.name,
                         color: Tk.mintInk,
                         onRemove: () => _clearAttachment('student'),
                       ),
                     if (_selectedAssignment != null)
                       _buildAttachmentChip(
-                        icon: Icons.assignment,
+                        icon: LucideIcons.fileText,
                         label: _selectedAssignment!.title,
                         color: Tk.coralInk,
                         onRemove: () => _clearAttachment('assignment'),
@@ -267,7 +268,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                     // Attachment button
                     IconButton(
                       onPressed: _showAttachmentBottomSheet,
-                      icon: const Icon(Icons.attach_file),
+                      icon: const Icon(LucideIcons.paperclip),
                       style: IconButton.styleFrom(
                         backgroundColor: Tk.paperSunk,
                         padding: const EdgeInsets.all(12),
@@ -323,7 +324,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Icon(Icons.send),
+                              : const Icon(LucideIcons.send),
                           style: IconButton.styleFrom(
                             backgroundColor: Tk.cobalt,
                             foregroundColor: Colors.white,
@@ -357,7 +358,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
           style: GoogleFonts.lexend(fontSize: 12),
           overflow: TextOverflow.ellipsis,
         ),
-        deleteIcon: const Icon(Icons.close, size: 16),
+        deleteIcon: const Icon(LucideIcons.x, size: 16),
         onDeleted: onRemove,
         backgroundColor: color.withValues(alpha: 0.1),
         deleteIconColor: color,

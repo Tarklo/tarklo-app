@@ -1,6 +1,7 @@
 import 'package:flutter_context_menu/flutter_context_menu.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 final class CustomContextMenuItem extends ContextMenuItem<String> {
   final String label;
@@ -25,7 +26,7 @@ final class CustomContextMenuItem extends ContextMenuItem<String> {
       ),
       subtitle: subtitle != null ? Text(subtitle!, style: GoogleFonts.lexend()) : null,
       onTap: () => handleItemSelection(context, menuState),
-      trailing: Icon(isSubmenuItem ? Icons.arrow_right : null),
+      trailing: Icon(isSubmenuItem ? LucideIcons.chevronRight : null),
       leading: Icon(icon),
       dense: false,
       selected: menuState.isOpened(this),

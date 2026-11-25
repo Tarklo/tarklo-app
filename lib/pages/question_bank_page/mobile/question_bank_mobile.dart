@@ -8,6 +8,7 @@ import '../../../models/question_bank.dart';
 import 'components/question_bank_tile_mobile.dart';
 import 'components/create_bank_dialog.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class QuestionBankPageMobile extends StatefulWidget {
   const QuestionBankPageMobile({super.key});
@@ -93,7 +94,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
               ),
             ),
             ListTile(
-              leading: Icon(Icons.home),
+              leading: Icon(LucideIcons.house),
               title: Text(
                 'Dashboard',
                 style: GoogleFonts.lexend(fontSize: 16),
@@ -107,13 +108,13 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
         backgroundColor: Colors.white,
         title: Text('Question Banks', style: GoogleFonts.lexend(fontSize: 20)),
         leading: IconButton(
-          icon: const Icon(Icons.menu),
+          icon: const Icon(LucideIcons.menu),
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _showCreateQuestionBankDialog,
-        child: const Icon(Icons.add),
+        child: const Icon(LucideIcons.plus),
       ),
       body: Column(
         children: [
@@ -127,7 +128,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
               },
               leading: const Padding(
                 padding: EdgeInsets.only(left: 12.0),
-                child: Icon(Icons.search),
+                child: Icon(LucideIcons.search),
               ),
               backgroundColor: WidgetStateProperty.all(Colors.white),
               hintText: "Search question banks",
@@ -137,7 +138,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
               trailing: _currentSearchQuery.isNotEmpty
                   ? [
                       IconButton(
-                        icon: const Icon(Icons.clear),
+                        icon: const Icon(LucideIcons.x),
                         onPressed: () {
                           setState(() {
                             _currentSearchQuery = '';
@@ -173,7 +174,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.quiz, size: 64, color: Tk.ruleStrong),
+                            Icon(LucideIcons.fileQuestionMark, size: 64, color: Tk.ruleStrong),
                             const SizedBox(height: 16),
                             Text(
                               'No question banks found',
@@ -190,7 +191,7 @@ class _QuestionBankPageMobileState extends State<QuestionBankPageMobile> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.error_outline,
+                              LucideIcons.circleAlert,
                               size: 64,
                               color: Tk.danger,
                             ),

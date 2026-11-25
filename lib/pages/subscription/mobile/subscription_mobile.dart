@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SubscriptionMobile extends StatelessWidget {
   const SubscriptionMobile({super.key});
@@ -125,15 +126,15 @@ class SubscriptionMobile extends StatelessWidget {
   IconData _planIcon(int index) {
     switch (index) {
       case 0:
-        return Icons.person_outline;
+        return LucideIcons.userRound;
       case 1:
-        return Icons.school_outlined;
+        return LucideIcons.graduationCap;
       case 2:
-        return Icons.groups_outlined;
+        return LucideIcons.usersRound;
       case 3:
-        return Icons.business_outlined;
+        return LucideIcons.building2;
       default:
-        return Icons.star_outline;
+        return LucideIcons.star;
     }
   }
 
@@ -282,7 +283,7 @@ class SubscriptionMobile extends StatelessWidget {
                                 side: const BorderSide(color: Tk.cobalt),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
-                              icon: const Icon(Icons.email_outlined),
+                              icon: const Icon(LucideIcons.mail),
                               label: const Text('Contact Us'),
                               onPressed: () async {
                                 final Uri emailLaunchUri = Uri(

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentReportPopupDesktop extends StatelessWidget {
   final Student student;
@@ -53,7 +54,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                     radius: 30,
                     backgroundColor: Tk.coralSoft,
                     child: Icon(
-                      Icons.assignment,
+                      LucideIcons.fileText,
                       size: 32,
                       color: Tk.coralInk,
                     ),
@@ -86,7 +87,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   // Close Button
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(LucideIcons.x),
                     iconSize: 28,
                     color: Tk.inkMuted,
                   ),
@@ -136,7 +137,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                     onPressed: () {
                       // TODO: Implement print functionality
                     },
-                    icon: const Icon(Icons.print),
+                    icon: const Icon(LucideIcons.printer),
                     label: Text('Print Report', style: GoogleFonts.lexend()),
                   ),
                   const SizedBox(width: 16),
@@ -144,7 +145,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                     onPressed: () {
                       // TODO: Implement export functionality
                     },
-                    icon: const Icon(Icons.file_download),
+                    icon: const Icon(LucideIcons.download),
                     label: Text('Export PDF', style: GoogleFonts.lexend()),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Tk.coralInk,
@@ -189,7 +190,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                       title: 'Total Score',
                       value: '85/100',
                       subtitle: '85% - Grade A',
-                      icon: Icons.grade,
+                      icon: LucideIcons.star,
                       color: Tk.mintInk,
                     ),
                   ),
@@ -199,7 +200,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                       title: 'Time Taken',
                       value: '45 min',
                       subtitle: 'Out of 60 min',
-                      icon: Icons.timer,
+                      icon: LucideIcons.timer,
                       color: Tk.cobalt,
                     ),
                   ),
@@ -209,7 +210,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                       title: 'Submission Date',
                       value: 'Jan 15',
                       subtitle: '2025 at 2:30 PM',
-                      icon: Icons.calendar_today,
+                      icon: LucideIcons.calendar,
                       color: Tk.cobalt,
                     ),
                   ),
@@ -219,7 +220,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                       title: 'Class Rank',
                       value: '#3',
                       subtitle: 'Out of 45 students',
-                      icon: Icons.emoji_events,
+                      icon: LucideIcons.trophy,
                       color: Tk.coralInk,
                     ),
                   ),
@@ -398,7 +399,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   'Clear explanation in subjective answers',
                 ],
                 Tk.mintInk,
-                Icons.star,
+                LucideIcons.star,
               ),
             ),
             const SizedBox(width: 16),
@@ -412,7 +413,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   'Time management in complex problems',
                 ],
                 Tk.coralInk,
-                Icons.trending_up,
+                LucideIcons.trendingUp,
               ),
             ),
           ],
@@ -444,7 +445,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
             'Schedule regular practice sessions for weak areas',
           ],
           Tk.cobalt,
-          Icons.lightbulb,
+          LucideIcons.lightbulb,
         ),
       ],
     );
@@ -544,7 +545,7 @@ class AssignmentReportPopupDesktop extends StatelessWidget {
                   color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(Icons.quiz, color: color, size: 20),
+                child: Icon(LucideIcons.fileQuestionMark, color: color, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(

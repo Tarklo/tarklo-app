@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../models/questions/subjective.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class EditSubjectiveDialog extends StatefulWidget {
   final Subjective subjective;
@@ -103,7 +104,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
             // Header
             Row(
               children: [
-                Icon(Icons.assignment, color: Tk.cobalt),
+                Icon(LucideIcons.fileText, color: Tk.cobalt),
                 const SizedBox(width: 12),
                 Text(
                   'Edit Subjective Question',
@@ -115,7 +116,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                 const Spacer(),
                 IconButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(LucideIcons.x),
                 ),
               ],
             ),
@@ -179,7 +180,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                         const SizedBox(width: 20),
                         ElevatedButton.icon(
                           onPressed: _addCriteria,
-                          icon: const Icon(Icons.add),
+                          icon: const Icon(LucideIcons.plus),
                           label: const Text('Add Criteria'),
                         ),
                       ],
@@ -277,7 +278,7 @@ class _EditSubjectiveDialogState extends State<EditSubjectiveDialog> {
                               IconButton(
                                 onPressed: () => _removeCriteria(index),
                                 icon: const Icon(
-                                  Icons.delete,
+                                  LucideIcons.trash2,
                                   color: Tk.danger,
                                 ),
                               ),

@@ -7,6 +7,7 @@ import '../../../../models/assignments.dart';
 import 'student_selection_dialog_mobile.dart';
 import 'assignment_selection_dialog_mobile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AttachmentBottomSheet extends StatelessWidget {
   final Function(PlatformFile) onFileSelected;
@@ -96,7 +97,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                   
                   // File attachment
                   _buildAttachmentOption(
-                    icon: Icons.file_copy,
+                    icon: LucideIcons.copy,
                     title: 'File',
                     subtitle: 'Attach a document, image, or audio file',
                     color: Tk.cobalt,
@@ -113,7 +114,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                   
                   // Student attachment
                   _buildAttachmentOption(
-                    icon: Icons.school_outlined,
+                    icon: LucideIcons.graduationCap,
                     title: 'Student',
                     subtitle: 'Select a student for context',
                     color: Tk.mintInk,
@@ -133,7 +134,7 @@ class AttachmentBottomSheet extends StatelessWidget {
                   
                   // Assignment attachment
                   _buildAttachmentOption(
-                    icon: Icons.assignment,
+                    icon: LucideIcons.fileText,
                     title: 'Assignment',
                     subtitle: 'Select an assignment for context',
                     color: Tk.coralInk,
@@ -213,7 +214,7 @@ class AttachmentBottomSheet extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.chevron_right,
+              LucideIcons.chevronRight,
               color: Tk.ruleStrong,
             ),
           ],

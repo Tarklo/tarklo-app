@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../widgets/google_sign_in_control.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class SignInOptionsDesktop extends StatelessWidget {
   const SignInOptionsDesktop({super.key});
@@ -48,7 +49,7 @@ class SignInOptionsDesktop extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Icon(
-                        Icons.email,
+                        LucideIcons.mail,
                         size: 35,
                         color: Tk.ink,
                       ),

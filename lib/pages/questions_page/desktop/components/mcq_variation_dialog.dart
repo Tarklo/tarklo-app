@@ -4,6 +4,7 @@ import 'package:tarklo/lib.dart';
 
 import '../../../../models/questions/mcq.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MCQVariationDialog extends StatefulWidget {
   final MCQ mcq;
@@ -216,7 +217,7 @@ class MCQVariationDialogState extends State<MCQVariationDialog> {
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                 ),
                                 icon: (state is MCQVariationInitial)
-                                    ? Icon(Icons.account_tree_outlined)
+                                    ? Icon(LucideIcons.network)
                                     : CircularProgressIndicator(
                                         color: Colors.white,
                                         strokeWidth: 2,
@@ -262,7 +263,7 @@ class MCQVariationDialogState extends State<MCQVariationDialog> {
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                 ),
-                                icon: Icon(Icons.refresh),
+                                icon: Icon(LucideIcons.refreshCw),
                                 label: Text(
                                   'Regenerate Variations',
                                   style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),
@@ -287,7 +288,7 @@ class MCQVariationDialogState extends State<MCQVariationDialog> {
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                                 ),
-                                icon: Icon(Icons.save),
+                                icon: Icon(LucideIcons.save),
                                 label: Text(
                                   'Save Variations',
                                   style: GoogleFonts.lexend(fontSize: 16, fontWeight: FontWeight.w400),

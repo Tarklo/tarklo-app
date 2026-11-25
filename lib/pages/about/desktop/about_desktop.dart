@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AboutDesktopPage extends StatelessWidget {
   const AboutDesktopPage({super.key});
@@ -78,7 +79,7 @@ class AboutDesktopPage extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: const [
-                      Icon(Icons.email, color: Tk.mintInk, size: 28),
+                      Icon(LucideIcons.mail, color: Tk.mintInk, size: 28),
                       SizedBox(width: 12),
                       SelectableText(
                         'partnership.hareandtortoise@gmail.com',

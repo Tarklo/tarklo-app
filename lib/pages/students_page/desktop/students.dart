@@ -9,6 +9,7 @@ import '../../../models/students.dart';
 import '../../../models/classroom.dart';
 import 'widget/student_tile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class StudentsPageDesktop extends StatefulWidget {
   final String classroomId;
@@ -82,7 +83,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.tune, size: 28),
+                  const Icon(LucideIcons.slidersHorizontal, size: 28),
                   const SizedBox(width: 12),
                   Text(
                     'Advanced Filters',
@@ -93,7 +94,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(LucideIcons.x),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -111,7 +112,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                 controller: emailController,
                 decoration: InputDecoration(
                   hintText: 'Enter email address',
-                  prefixIcon: const Icon(Icons.email),
+                  prefixIcon: const Icon(LucideIcons.mail),
                   border: const OutlineInputBorder(),
                   hintStyle: GoogleFonts.lexend(fontSize: 14),
                 ),
@@ -129,7 +130,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                 controller: rollNoController,
                 decoration: InputDecoration(
                   hintText: 'Enter roll number',
-                  prefixIcon: const Icon(Icons.numbers),
+                  prefixIcon: const Icon(LucideIcons.hash),
                   border: const OutlineInputBorder(),
                   hintStyle: GoogleFonts.lexend(fontSize: 14),
                 ),
@@ -285,7 +286,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                       controller: _searchController,
                       leading: const Padding(
                         padding: EdgeInsets.all(12.0),
-                        child: Icon(Icons.search),
+                        child: Icon(LucideIcons.search),
                       ),
                       backgroundColor: WidgetStateProperty.all(Colors.white),
                       hintText:
@@ -300,17 +301,17 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                       trailing: [
                         if (_currentSearchQuery.isNotEmpty)
                           IconButton(
-                            icon: const Icon(Icons.clear),
+                            icon: const Icon(LucideIcons.x),
                             onPressed: _clearSearch,
                             tooltip: 'Clear search',
                           ),
                         IconButton(
-                          icon: const Icon(Icons.search),
+                          icon: const Icon(LucideIcons.search),
                           onPressed: _performSearch,
                           tooltip: 'Search',
                         ),
                         PopupMenuButton<String>(
-                          icon: const Icon(Icons.filter_list),
+                          icon: const Icon(LucideIcons.listFilter),
                           tooltip: 'Advanced filters',
                           onSelected: (value) {
                             _showAdvancedFiltersDialog();
@@ -320,7 +321,7 @@ class _StudentsPageDesktopState extends State<StudentsPageDesktop> {
                               value: 'filters',
                               child: Row(
                                 children: [
-                                  Icon(Icons.tune),
+                                  Icon(LucideIcons.slidersHorizontal),
                                   SizedBox(width: 8),
                                   Text('Advanced Filters'),
                                 ],

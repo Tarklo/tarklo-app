@@ -13,6 +13,7 @@ import 'components/context_genenration_dialog.dart';
 import 'components/mcq_variation_dialog.dart';
 import 'components/msq_variation_dialog.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class QuestionsMobile extends StatefulWidget {
   const QuestionsMobile({super.key});
@@ -137,7 +138,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
               child: Text('Questions', style: TextStyle(fontSize: 24, color: Colors.white)),
             ),
             ListTile(
-              leading: Icon(Icons.home),
+              leading: Icon(LucideIcons.house),
               title: Text('Dashboard'),
               onTap: () => context.go('/teacher-dashboard'),
             ),
@@ -147,13 +148,13 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
       appBar: AppBar(
         title: Text('Questions', style: GoogleFonts.lexend()),
         leading: IconButton(
-          icon: const Icon(Icons.menu),
+          icon: const Icon(LucideIcons.menu),
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
         ),
       ),
       // floatingActionButton: FloatingActionButton(
       //   onPressed: () => context.go('/add-question'),
-      //   child: const Icon(Icons.add),
+      //   child: const Icon(LucideIcons.plus),
       // ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -188,7 +189,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                   onChanged: _filterQuestions,
                   decoration: InputDecoration(
                     hintText: 'Search questions_page...',
-                    prefixIcon: Icon(Icons.search, color: Tk.mintInk),
+                    prefixIcon: Icon(LucideIcons.search, color: Tk.mintInk),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
@@ -196,7 +197,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
               const SizedBox(width: 10),
               PopupMenuButton<String>(
                 onSelected: _updateSearchMode,
-                icon: Icon(Icons.filter_list, color: Tk.mintInk),
+                icon: Icon(LucideIcons.listFilter, color: Tk.mintInk),
                 itemBuilder: (_) => [
                   const PopupMenuItem(value: "Search by question", child: Text("Search by question")),
                   const PopupMenuItem(value: "Filter by points", child: Text("Filter by points")),
@@ -293,7 +294,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                       children: [
                         Expanded(
                           child: ElevatedButton.icon(
-                            icon: const Icon(Icons.lightbulb_outline),
+                            icon: const Icon(LucideIcons.lightbulb),
                             label: const Text('Context'),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Tk.coralSoft,
@@ -316,7 +317,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                         if (question is MCQ)
                           Expanded(
                             child: ElevatedButton.icon(
-                              icon: const Icon(Icons.account_tree),
+                              icon: const Icon(LucideIcons.network),
                               label: const Text('Variations'),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Tk.cobaltSoft,
@@ -334,7 +335,7 @@ class _QuestionsMobileState extends State<QuestionsMobile> {
                         if (question is MSQ)
                           Expanded(
                             child: ElevatedButton.icon(
-                              icon: const Icon(Icons.account_tree),
+                              icon: const Icon(LucideIcons.network),
                               label: const Text('Variations'),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Tk.cobaltSoft,

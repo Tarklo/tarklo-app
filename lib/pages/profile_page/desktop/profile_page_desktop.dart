@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ProfilePageDesktop extends StatelessWidget {
   const ProfilePageDesktop({super.key});
@@ -34,7 +35,7 @@ class ProfilePageDesktop extends StatelessWidget {
                           CircleAvatar(
                             radius: 50,
                             child: state.user.photoUrl == null
-                                ? const Icon(Icons.person, size: 60)
+                                ? const Icon(LucideIcons.userRound, size: 60)
                                 : ClipOval(child: Image.network(state.user.photoUrl!, fit: BoxFit.fill)),
                           ),
                           const SizedBox(height: 24),
@@ -43,7 +44,7 @@ class ProfilePageDesktop extends StatelessWidget {
                           Text(state.user.email, style: const TextStyle(fontSize: 18)),
                           const SizedBox(height: 32),
                           ElevatedButton.icon(
-                            icon: const Icon(Icons.logout),
+                            icon: const Icon(LucideIcons.logOut),
                             label: const Text('Sign Out'),
                             onPressed: () {
                               context.read<AuthBloc>().add(SignOut());

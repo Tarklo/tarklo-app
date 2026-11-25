@@ -5,6 +5,7 @@ import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class QuestionSegmentationDialog extends StatefulWidget {
   final dynamic questionObject;
@@ -297,7 +298,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.quiz, size: 48, color: Tk.ruleStrong),
+                              Icon(LucideIcons.fileQuestionMark, size: 48, color: Tk.ruleStrong),
                               const SizedBox(height: 10),
                               Text(
                                 'Click "Segment Question" to break this question into smaller parts',
@@ -320,7 +321,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                       children: [
                         ElevatedButton.icon(
                           onPressed: _segmentQuestion,
-                          icon: Icon(Icons.auto_fix_high),
+                          icon: Icon(LucideIcons.wandSparkles),
                           label: Text('Segment Question'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Tk.cobalt,
@@ -338,7 +339,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                         children: [
                           ElevatedButton.icon(
                             onPressed: _overrideQuestion,
-                            icon: Icon(Icons.edit),
+                            icon: Icon(LucideIcons.penLine),
                             label: Text('Override Question'),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Tk.coralInk,
@@ -348,7 +349,7 @@ class QuestionSegmentationDialogState extends State<QuestionSegmentationDialog> 
                           ),
                           ElevatedButton.icon(
                             onPressed: _addQuestion,
-                            icon: Icon(Icons.add),
+                            icon: Icon(LucideIcons.plus),
                             label: Text('Add Question'),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Tk.mintInk,

@@ -8,6 +8,7 @@ import '../../../../models/questions/msq.dart';
 import '../../../../models/questions/nat.dart';
 import '../../../../models/questions/subjective.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ContextGenerationDialogMobile extends StatefulWidget {
   final dynamic questionObject;
@@ -186,7 +187,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                   labelText: 'Enter keyword',
                   border: OutlineInputBorder(),
                   suffixIcon: IconButton(
-                    icon: Icon(Icons.add),
+                    icon: Icon(LucideIcons.plus),
                     onPressed: () => _addKeyword(_keywordController.text),
                   ),
                 ),
@@ -306,7 +307,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.lightbulb_outline, size: 40, color: Tk.ruleStrong),
+                          Icon(LucideIcons.lightbulb, size: 40, color: Tk.ruleStrong),
                           const SizedBox(height: 8),
                           Text(
                             'Add keywords and tap "Generate Context"',
@@ -329,7 +330,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: _generateContext,
-                        icon: Icon(Icons.lightbulb_outline, size: 18),
+                        icon: Icon(LucideIcons.lightbulb, size: 18),
                         label: Text('Generate Context', style: TextStyle(fontSize: 14)),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Tk.cobalt,
@@ -349,7 +350,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                       Expanded(
                         child: ElevatedButton.icon(
                           onPressed: _overrideQuestion,
-                          icon: Icon(Icons.edit, size: 16),
+                          icon: Icon(LucideIcons.penLine, size: 16),
                           label: Text('Override', style: TextStyle(fontSize: 12)),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Tk.coralInk,
@@ -362,7 +363,7 @@ class _ContextGenerationDialogMobileState extends State<ContextGenerationDialogM
                       Expanded(
                         child: ElevatedButton.icon(
                           onPressed: _saveAsNewQuestion,
-                          icon: Icon(Icons.add, size: 16),
+                          icon: Icon(LucideIcons.plus, size: 16),
                           label: Text('Save as New', style: TextStyle(fontSize: 12)),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Tk.mintInk,

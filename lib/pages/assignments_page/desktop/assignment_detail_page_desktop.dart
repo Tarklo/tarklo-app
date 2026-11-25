@@ -9,6 +9,7 @@ import '../../../blocs/assignment/assignment_bloc.dart';
 import '../../../services/assignment_export_service.dart';
 import '../../questions_page/desktop/components/question_tiles/subjective_tile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentDetailPageDesktop extends StatefulWidget {
   final String assignmentId;
@@ -95,7 +96,7 @@ class _AssignmentDetailPageDesktopState
                                           fontSize: 26,
                                         ),
                                       ),
-                                      const Icon(Icons.file_download, size: 32),
+                                      const Icon(LucideIcons.download, size: 32),
                                     ],
                                   ),
                                 ),
@@ -214,7 +215,7 @@ class _AssignmentDetailPageDesktopState
                                 children: [
                                   const CircleAvatar(
                                     radius: 16,
-                                    child: Icon(Icons.person, size: 16),
+                                    child: Icon(LucideIcons.userRound, size: 16),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
@@ -267,7 +268,7 @@ class _AssignmentDetailPageDesktopState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.picture_as_pdf, color: Tk.danger),
+                const Icon(LucideIcons.fileText, color: Tk.danger),
                 const SizedBox(width: 8),
                 Text('PDF', style: GoogleFonts.lexend()),
               ],
@@ -281,7 +282,7 @@ class _AssignmentDetailPageDesktopState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.table_chart, color: Tk.mintInk),
+                const Icon(LucideIcons.table, color: Tk.mintInk),
                 const SizedBox(width: 8),
                 Text('CSV', style: GoogleFonts.lexend()),
               ],

@@ -30,14 +30,14 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //     childrenAnimation: ExpandableFabAnimation.none,
           //     type: ExpandableFabType.up,
           //     openButtonBuilder: RotateFloatingActionButtonBuilder(
-          //       child: Icon(Icons.dashboard, color: Tk.ink),
+          //       child: Icon(LucideIcons.layoutDashboard, color: Tk.ink),
           //       fabSize: ExpandableFabSize.regular,
           //       foregroundColor: Tk.cobalt,
           //       backgroundColor: Colors.white,
           //       shape: CircleBorder(),
           //     ),
           //     closeButtonBuilder: DefaultFloatingActionButtonBuilder(
-          //       child: const Icon(Icons.close),
+          //       child: const Icon(LucideIcons.x),
           //       fabSize: ExpandableFabSize.small,
           //       foregroundColor: Tk.danger,
           //       backgroundColor: Colors.white,
@@ -48,7 +48,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //         heroTag: null,
           //         label: Row(
           //           children: [
-          //             const Icon(Icons.add),
+          //             const Icon(LucideIcons.plus),
           //             const SizedBox(width: 10),
           //             Text('Add Question', style: GoogleFonts.lexend(fontSize: 18)),
           //           ],
@@ -59,7 +59,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //       //   heroTag: null,
           //       //   label: Row(
           //       //     children: [
-          //       //       const Icon(Icons.book_rounded),
+          //       //       const Icon(LucideIcons.bookOpen),
           //       //       const SizedBox(width: 10),
           //       //       Text('Create Assignment', style: GoogleFonts.lexend(fontSize: 18)),
           //       //     ],
@@ -70,7 +70,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
           //       //   heroTag: null,
           //       //   label: Row(
           //       //     children: [
-          //       //       const Icon(Icons.business_center_rounded),
+          //       //       const Icon(LucideIcons.briefcase),
           //       //       const SizedBox(width: 10),
           //       //       Text('Add Question Bank', style: GoogleFonts.lexend(fontSize: 18)),
           //       //     ],

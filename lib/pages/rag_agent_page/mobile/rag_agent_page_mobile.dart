@@ -10,6 +10,7 @@ import '../../../dto/rag/rag_agent_response.dart';
 import 'components/rag_message_tile_mobile.dart';
 import 'components/document_bottom_sheet.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class RagAgentPageMobile extends StatefulWidget {
   /// TODO: Replace with actual teacher ID
@@ -84,7 +85,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
           backgroundColor: Colors.white,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Tk.ink),
+            icon: const Icon(LucideIcons.arrowLeft, color: Tk.ink),
             onPressed: () => context.go('/teacher-dashboard'),
           ),
           title: Text(
@@ -97,7 +98,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
           ),
           actions: [
             IconButton(
-              icon: const Icon(Icons.folder_open, color: Tk.cobalt),
+              icon: const Icon(LucideIcons.folderOpen, color: Tk.cobalt),
               onPressed: _showDocumentBottomSheet,
               tooltip: 'Manage Documents',
             ),
@@ -132,7 +133,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  Icons.chat_bubble_outline,
+                                  LucideIcons.messageCircle,
                                   size: 64,
                                   color: Tk.ruleStrong,
                                 ),
@@ -160,7 +161,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 const Icon(
-                                  Icons.error_outline,
+                                  LucideIcons.circleAlert,
                                   size: 64,
                                   color: Tk.danger,
                                 ),
@@ -183,7 +184,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const Icon(
-                              Icons.error_outline,
+                              LucideIcons.circleAlert,
                               size: 64,
                               color: Tk.danger,
                             ),
@@ -224,7 +225,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                     // Attachment Button
                     IconButton(
                       onPressed: _showDocumentBottomSheet,
-                      icon: const Icon(Icons.attach_file, color: Tk.cobalt),
+                      icon: const Icon(LucideIcons.paperclip, color: Tk.cobalt),
                       style: IconButton.styleFrom(
                         backgroundColor: Tk.cobalt.withValues(alpha: 0.1),
                         shape: const CircleBorder(),
@@ -276,7 +277,7 @@ class _RagAgentPageMobileState extends State<RagAgentPageMobile> {
                                     color: Colors.white,
                                   ),
                                 )
-                              : const Icon(Icons.send, color: Colors.white),
+                              : const Icon(LucideIcons.send, color: Colors.white),
                           style: IconButton.styleFrom(
                             backgroundColor: isLoading 
                                 ? Tk.inkMuted 

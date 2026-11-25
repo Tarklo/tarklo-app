@@ -7,6 +7,7 @@ import 'package:tarklo/models/classroom.dart';
 
 import '../../../../blocs/classroom/classroom_bloc.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ClassroomTile extends StatefulWidget {
   final Classroom classroom;
@@ -157,7 +158,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      Icon(Icons.person, color: Tk.ruleStrong, size: 28),
+                      Icon(LucideIcons.userRound, color: Tk.ruleStrong, size: 28),
                       const SizedBox(width: 8),
                       Text(
                         'Teachers: ${widget.classroom.teacherIds.length}',
@@ -169,7 +170,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                       ),
                       const Spacer(),
                       IconButton(
-                        icon: const Icon(Icons.edit, color: Tk.cobalt),
+                        icon: const Icon(LucideIcons.penLine, color: Tk.cobalt),
                         tooltip: 'Edit Classroom',
                         onPressed: () async {
                           final nameController = TextEditingController(
@@ -281,7 +282,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                         },
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Tk.danger),
+                        icon: const Icon(LucideIcons.trash2, color: Tk.danger),
                         tooltip: 'Delete Classroom',
                         onPressed: () {
                           showDialog(
@@ -331,7 +332,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                   Row(
                     children: [
                       Icon(
-                        Icons.assignment,
+                        LucideIcons.fileText,
                         color: Tk.mintInk,
                         size: 24,
                       ),
@@ -374,7 +375,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                     Row(
                       children: [
                         Icon(
-                          Icons.book,
+                          LucideIcons.bookOpen,
                           color: Tk.cobalt,
                           size: 24,
                         ),
@@ -407,7 +408,7 @@ class _ClassroomTileState extends State<ClassroomTile> {
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        Icon(Icons.code, color: Tk.coralInk, size: 24),
+                        Icon(LucideIcons.code, color: Tk.coralInk, size: 24),
                         const SizedBox(width: 8),
                         Text(
                           'Classroom Code:',

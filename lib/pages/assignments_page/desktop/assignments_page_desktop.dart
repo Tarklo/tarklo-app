@@ -6,6 +6,7 @@ import '../../../blocs/assignment/assignment_bloc.dart';
 import 'widgets/assignment_tile_desktop.dart';
 import '../../../models/assignments.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentsPageDesktop extends StatefulWidget {
   const AssignmentsPageDesktop({super.key});
@@ -52,7 +53,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
         //   },
         //   backgroundColor: Tk.coralInk,
         //   foregroundColor: Colors.white,
-        //   child: const Icon(Icons.add),
+        //   child: const Icon(LucideIcons.plus),
         // ),
         body: SingleChildScrollView(
           child: Container(
@@ -91,7 +92,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                               },
                               leading: const Padding(
                                 padding: EdgeInsets.only(left: 12.0),
-                                child: Icon(Icons.search),
+                                child: Icon(LucideIcons.search),
                               ),
                               backgroundColor: WidgetStateProperty.all(Colors.white),
                               hintText: "Search assignments",
@@ -100,7 +101,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                               ),
                               trailing: _currentSearchQuery.isNotEmpty ? [
                                 IconButton(
-                                  icon: const Icon(Icons.clear),
+                                  icon: const Icon(LucideIcons.x),
                                   onPressed: () {
                                     setState(() {
                                       _currentSearchQuery = '';
@@ -137,7 +138,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.assignment, size: 64, color: Tk.ruleStrong),
+                                        Icon(LucideIcons.fileText, size: 64, color: Tk.ruleStrong),
                                         const SizedBox(height: 16),
                                         Text(
                                           'No assignments found',
@@ -150,7 +151,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.error_outline, size: 64, color: Tk.danger),
+                                        Icon(LucideIcons.circleAlert, size: 64, color: Tk.danger),
                                         const SizedBox(height: 16),
                                         Text(
                                           'Error loading assignments',
@@ -175,7 +176,7 @@ class _AssignmentsPageDesktopState extends State<AssignmentsPageDesktop> {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.error_outline, size: 64, color: Tk.danger),
+                                    Icon(LucideIcons.circleAlert, size: 64, color: Tk.danger),
                                     const SizedBox(height: 16),
                                     Text(
                                       'Error: ${state.error}',

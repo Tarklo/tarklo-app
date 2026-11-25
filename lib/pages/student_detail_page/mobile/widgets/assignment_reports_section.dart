@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../models/students.dart';
 import 'assignment_report_popup.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AssignmentReportsSectionMobile extends StatelessWidget {
   final Student student;
@@ -103,7 +104,7 @@ class AssignmentReportsSectionMobile extends StatelessWidget {
                     onPressed: () {
                       // TODO: Navigate to detailed assignment history
                     },
-                    icon: const Icon(Icons.list_alt, size: 20),
+                    icon: const Icon(LucideIcons.list, size: 20),
                     label: Text(
                       'View All Assignments',
                       style: GoogleFonts.lexend(fontSize: 14),

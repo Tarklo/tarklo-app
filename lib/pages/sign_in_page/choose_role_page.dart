@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ChooseRolePage extends StatelessWidget {
   const ChooseRolePage({super.key});
@@ -69,7 +70,7 @@ class ChooseRolePage extends StatelessWidget {
                             width: 200,
                             height: 200,
                             decoration: BoxDecoration(color: Tk.ink, borderRadius: BorderRadius.circular(8)),
-                            child: Icon(Icons.person, size: 100, color: Colors.white),
+                            child: Icon(LucideIcons.userRound, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
                           Text('Teacher', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
@@ -101,7 +102,7 @@ class ChooseRolePage extends StatelessWidget {
                             width: 200,
                             height: 200,
                             decoration: BoxDecoration(color: Tk.ink, borderRadius: BorderRadius.circular(8)),
-                            child: Icon(Icons.school, size: 100, color: Colors.white),
+                            child: Icon(LucideIcons.graduationCap, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
                           Text('Student', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),

@@ -10,6 +10,7 @@ import '../../../widgets/edit_mcq_dialog.dart';
 import '../context_generation_dialog.dart';
 import '../mcq_variation_dialog.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MCQTile extends StatelessWidget {
   final MCQ mcq;
@@ -254,7 +255,7 @@ class MCQTile extends StatelessWidget {
                     children: [
                       TextButton.icon(
                         icon: Icon(
-                          Icons.lightbulb_outline_rounded,
+                          LucideIcons.lightbulb,
                           color: Tk.coralInk,
                         ),
                         style: TextButton.styleFrom(
@@ -289,7 +290,7 @@ class MCQTile extends StatelessWidget {
                       ),
                       TextButton.icon(
                         icon: Icon(
-                          Icons.account_tree_outlined,
+                          LucideIcons.network,
                           color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
@@ -329,7 +330,7 @@ class MCQTile extends StatelessWidget {
                       ),
                       TextButton.icon(
                         icon: Icon(
-                          Icons.edit_outlined,
+                          LucideIcons.penLine,
                           color: Tk.cobalt,
                         ),
                         style: TextButton.styleFrom(
@@ -356,7 +357,7 @@ class MCQTile extends StatelessWidget {
 
                       TextButton.icon(
                         icon: Icon(
-                          Icons.delete_outline_rounded,
+                          LucideIcons.trash2,
                           color: Tk.danger,
                         ),
                         style: TextButton.styleFrom(

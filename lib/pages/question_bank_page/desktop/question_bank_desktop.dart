@@ -10,6 +10,7 @@ import '../../../constants/app_constants.dart';
 import '../../../models/question_bank.dart';
 import 'components/question_bank_tile.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class QuestionBankPageDesktop extends StatefulWidget {
   const QuestionBankPageDesktop({super.key});
@@ -63,7 +64,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
         backgroundColor: Tk.paper,
         // floatingActionButton: FloatingActionButton(
         //   onPressed: () => context.go('/add_question_bank'),
-        //   child: Icon(Icons.add),
+        //   child: Icon(LucideIcons.plus),
         // ),
         body: SingleChildScrollView(
           child: Container(
@@ -103,7 +104,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                                     },
                                     leading: const Padding(
                                       padding: EdgeInsets.only(left: 12.0),
-                                      child: Icon(Icons.search),
+                                      child: Icon(LucideIcons.search),
                                     ),
                                     backgroundColor: WidgetStateProperty.all(Colors.white),
                                     hintText: "Search question banks",
@@ -112,7 +113,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                                     ),
                                     trailing: _currentSearchQuery.isNotEmpty ? [
                                       IconButton(
-                                        icon: const Icon(Icons.clear),
+                                        icon: const Icon(LucideIcons.x),
                                         onPressed: () {
                                           setState(() {
                                             _currentSearchQuery = '';
@@ -149,7 +150,7 @@ class QuestionBankPageDesktopState extends State<QuestionBankPageDesktop> {
                                       child: Column(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
-                                          Icon(Icons.error_outline, size: 64, color: Tk.danger),
+                                          Icon(LucideIcons.circleAlert, size: 64, color: Tk.danger),
                                           const SizedBox(height: 16),
                                           Text(
                                             'Error loading question banks',
