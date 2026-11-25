@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../models/questions/msq.dart';
+import '../../../../models/questions/variation_spec.dart';
 import '../../../../repositories/ai/variation_generator.dart';
 
 part 'msq_variation_event.dart';
@@ -22,7 +23,7 @@ class MSQVariationBloc extends Bloc<MSQVariationEvent, MSQVariationState> {
   ) async {
     emit(MSQVariationLoading());
     try {
-      final variations = await msqVariationRepository.generateMSQVariations(event.msq);
+      final variations = await msqVariationRepository.generateMSQVariations(event.msq, spec: event.spec);
       emit(MSQVariationSuccess(variations));
     } catch (e) {
       Logger().e('Error generating MSQ variations: $e');

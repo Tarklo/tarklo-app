@@ -10,11 +10,12 @@ sealed class MSQVariationEvent extends Equatable {
 
 class GenerateMSQVariations extends MSQVariationEvent {
   final MSQ msq;
+  final VariationSpec spec;
 
-  const GenerateMSQVariations(this.msq);
+  const GenerateMSQVariations(this.msq, {this.spec = const VariationSpec()});
 
   @override
-  List<Object> get props => [msq];
+  List<Object> get props => [msq, spec];
 }
 
 class MSQVariationReset extends MSQVariationEvent {

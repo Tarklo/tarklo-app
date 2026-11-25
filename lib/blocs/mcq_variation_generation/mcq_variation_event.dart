@@ -9,11 +9,12 @@ abstract class MCQVariationEvent extends Equatable {
 
 class GenerateMCQVariations extends MCQVariationEvent {
   final MCQ mcq;
+  final VariationSpec spec;
 
-  const GenerateMCQVariations(this.mcq);
+  const GenerateMCQVariations(this.mcq, {this.spec = const VariationSpec()});
 
   @override
-  List<Object> get props => [mcq];
+  List<Object> get props => [mcq, spec];
 }
 
 class MCQVariationReset extends MCQVariationEvent {

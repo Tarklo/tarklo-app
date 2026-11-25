@@ -8,6 +8,7 @@ import '../../dto/rest/mcq_dto.dart';
 import '../../dto/rest/msq_dto.dart';
 import '../../models/questions/mcq.dart';
 import '../../models/questions/msq.dart';
+import '../../models/questions/variation_spec.dart';
 import '../api_exception.dart';
 import '../dio_helpers.dart';
 
@@ -15,7 +16,7 @@ class VariationRepository {
   final Dio _client = Dio(BaseOptions(baseUrl: AppConstants.backendDomain));
   final Logger _logger = Logger();
 
-  Future<List<MCQ>> generateMCQVariations(MCQ mcq) async {
+  Future<List<MCQ>> generateMCQVariations(MCQ mcq, {VariationSpec spec = const VariationSpec()}) async {
     try {
       final response = requireSuccess(
         await _client.post(
@@ -24,6 +25,7 @@ class VariationRepository {
             'question': mcq.question,
             'options': mcq.options,
             'answerIndex': mcq.answerIndex,
+            'variationSpec': spec.toJson(),
           },
         ),
         fallback: 'Failed to generate MCQ variations.',
@@ -43,7 +45,7 @@ class VariationRepository {
     }
   }
 
-  Future<List<MSQ>> generateMSQVariations(MSQ msq) async {
+  Future<List<MSQ>> generateMSQVariations(MSQ msq, {VariationSpec spec = const VariationSpec()}) async {
     try {
       final response = requireSuccess(
         await _client.post(
@@ -52,6 +54,7 @@ class VariationRepository {
             'question': msq.question,
             'options': msq.options,
             'answerIndices': msq.answerIndices,
+            'variationSpec': spec.toJson(),
           },
         ),
         fallback: 'Failed to generate MSQ variations.',
