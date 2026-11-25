@@ -91,7 +91,7 @@ class _ChatAgentPageDesktopState extends State<ChatAgentPageDesktop> {
                   child: Hero(
                     tag: 'agent',
                     child: AutoSizeText(
-                      "Lumen Agent",
+                      "Zuro",
                       maxLines: 2,
                       minFontSize: 80,
                       style: GoogleFonts.bricolageGrotesque(fontSize: 80, color: Tk.ink),

@@ -110,7 +110,7 @@ class SubscriptionDesktop extends StatelessWidget {
             ),
             DataRow(
               cells: [
-                DataCell(Text('AI Agent Usage (Lumen Agent Uses)')),
+                DataCell(Text('Zuro usage (teacher AI)')),
                 DataCell(Text('10 uses/day')),
                 DataCell(Text('100 uses/month')),
                 DataCell(Text('250 uses/month')),

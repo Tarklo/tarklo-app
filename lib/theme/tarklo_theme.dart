@@ -6,7 +6,7 @@
 //
 //   cobalt   – the student's pen and the one action colour
 //   coral    – the teacher's pen (feedback, marks, attention)
-//   marigold – Lumen, the highlighter
+//   marigold – the AI voice: Zuro (teacher) and Pilo (student)
 //   mint     – the tick (done, present, correct)
 //
 // Bright pens (coral, marigold, mint) are FILLS with dark `on…` text on top.
@@ -203,6 +203,18 @@ abstract final class TkAssets {
   static const wordmark = 'assets/brand/tarklo-wordmark.svg';
   static const wordmarkEvening = 'assets/brand/tarklo-wordmark-evening.svg';
 }
+
+/// Zuro (teacher's AI) and Pilo (student's AI). Use the Evening variant on dark grounds.
+abstract final class TkMascots {
+  static String zuro(ZuroMood mood, {bool evening = false}) =>
+      'assets/brand/mascots/zuro-${mood.name}${evening ? '-evening' : ''}.svg';
+  static String pilo(PiloMood mood, {bool evening = false}) =>
+      'assets/brand/mascots/pilo-${mood.name}${evening ? '-evening' : ''}.svg';
+}
+
+enum ZuroMood { ready, working, done }
+
+enum PiloMood { hello, thinking, proud }
 
 /// The three type families.
 abstract final class TkType {

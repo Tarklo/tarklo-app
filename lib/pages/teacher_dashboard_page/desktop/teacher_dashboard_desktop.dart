@@ -162,7 +162,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                     Hero(
                                       tag: 'agent',
                                       child: Text(
-                                        'Lumen Agent',
+                                        'Zuro',
                                         style: GoogleFonts.bricolageGrotesque(
                                           fontSize: 46,
                                           color: Tk.ink,
@@ -181,7 +181,7 @@ class TeacherDashboardDesktop extends StatelessWidget {
                                         decoration: InputDecoration(
                                           border: OutlineInputBorder(),
                                           hintText:
-                                              'You can use Lumen Agent to generate assignments, grade them and more.',
+                                              'Ask Zuro to build assignments, grade them and more.',
                                           hintStyle: GoogleFonts.lexend(
                                             fontSize: 16,
                                             color: Tk.ink,

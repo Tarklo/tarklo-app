@@ -3,7 +3,7 @@ import 'package:logger/logger.dart';
 
 import '../dto/rest/json_helpers.dart';
 import '../dto/rest/user_dto.dart';
-import '../models/lumen_user.dart';
+import '../models/tarklo_user.dart';
 import 'api_client.dart';
 import 'api_exception.dart';
 import 'dio_helpers.dart';
@@ -12,7 +12,7 @@ class UserRepository {
   final Dio _client = ApiClient.instance.dio;
   final Logger _logger = Logger();
 
-  Future<LumenUser> createUser({
+  Future<TarkloUser> createUser({
     required String firstName,
     required String lastName,
     required String email,
@@ -43,7 +43,7 @@ class UserRepository {
     }
   }
 
-  Future<LumenUser> getUser(String id) async {
+  Future<TarkloUser> getUser(String id) async {
     try {
       final response = requireSuccess(await _client.get('/users/$id'), fallback: 'Failed to fetch user.');
       return UserDto.fromJson(asJsonMap(response.data));
@@ -62,7 +62,7 @@ class UserRepository {
     }
   }
 
-  Future<List<LumenUser>> getUsers({
+  Future<List<TarkloUser>> getUsers({
     String? email,
     String? role,
     String? searchQuery,
@@ -89,7 +89,7 @@ class UserRepository {
     }
   }
 
-  Future<LumenUser> updateUser(LumenUser user, {String? role}) async {
+  Future<TarkloUser> updateUser(TarkloUser user, {String? role}) async {
     try {
       final payload = UserDto.toUpdateJson(user);
       if (role != null) {

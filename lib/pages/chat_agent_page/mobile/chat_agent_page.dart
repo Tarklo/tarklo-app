@@ -133,7 +133,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
         backgroundColor: Tk.paper,
         appBar: AppBar(
           title: Text(
-            "Lumen Agent",
+            "Zuro",
             style: GoogleFonts.lexend(
               fontSize: 20,
               fontWeight: FontWeight.w600,
@@ -175,7 +175,7 @@ class _ChatAgentPageMobileState extends State<ChatAgentPageMobile> {
                                     ),
                                     const SizedBox(height: 16),
                                     Text(
-                                      'Start a conversation with Lumen Agent',
+                                      'Start a conversation with Zuro',
                                       style: GoogleFonts.lexend(
                                         fontSize: 16,
                                         color: Tk.inkMuted,

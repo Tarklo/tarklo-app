@@ -17,13 +17,13 @@ class OTPSignIn extends AuthEvent {
 }
 
 class ChooseTeacherRole extends AuthEvent {
-  final LumenUser user;
+  final TarkloUser user;
 
   ChooseTeacherRole({required this.user});
 }
 
 class ChooseStudentRole extends AuthEvent {
-  final LumenUser user;
+  final TarkloUser user;
 
   ChooseStudentRole({required this.user});
 }

@@ -62,7 +62,7 @@ class MessageTileMobile extends StatelessWidget {
                 children: [
                   if (!isUser)
                     Text(
-                      'Lumen Agent',
+                      'Zuro',
                       style: GoogleFonts.lexend(
                         fontWeight: FontWeight.w600,
                         fontSize: 12,

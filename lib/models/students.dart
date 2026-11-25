@@ -1,12 +1,12 @@
 import 'user.dart';
 
 class Student {
-  final LumenUser user;
+  final TarkloUser user;
   final StudentProfile profile;
 
   Student({required this.user, required this.profile});
 
-  factory Student.fromUser(LumenUser user) {
+  factory Student.fromUser(TarkloUser user) {
     return Student(user: user, profile: user.studentProfile ?? StudentProfile.empty(user.id));
   }
 

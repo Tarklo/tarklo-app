@@ -65,7 +65,7 @@ final class TextResponseMessage extends StatelessWidget implements ResponseMessa
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Lumen Agent",
+              "Zuro",
               style: GoogleFonts.lexend(fontWeight: FontWeight.w700, color: Tk.inkMuted),
             ),
             Text(response.message, style: GoogleFonts.lexend(fontSize: 14, color: Tk.ink)),

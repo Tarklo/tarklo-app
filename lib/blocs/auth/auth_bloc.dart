@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
 
-import '../../models/lumen_user.dart';
+import '../../models/tarklo_user.dart';
 import '../../models/students.dart';
 import '../../models/teacher.dart';
 import '../../repositories/auth_repository.dart';
@@ -160,12 +160,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     return result?.idToken;
   }
 
-  Future<LumenUser> _loadSessionUser() async {
+  Future<TarkloUser> _loadSessionUser() async {
     final me = await authRepository.me();
     return _hydrateUser(me);
   }
 
-  Future<LumenUser> _hydrateUser(LumenUser user) async {
+  Future<TarkloUser> _hydrateUser(TarkloUser user) async {
     try {
       return await userRepository.getUser(user.id);
     } catch (e) {
@@ -182,7 +182,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _emitSignedIn(LumenUser user, Emitter<AuthState> emit) async {
+  Future<void> _emitSignedIn(TarkloUser user, Emitter<AuthState> emit) async {
     if (user.role == null) {
       Logger().w('User role is null for user: ${user.id}');
       emit(AuthSignedInAsAnonymous(user));
