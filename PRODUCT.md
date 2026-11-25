@@ -104,12 +104,16 @@ A teacher creates classrooms, adds students, and runs the class from one place. 
 
 Banks are the library. A teacher keeps them by class, subject, or difficulty, and pulls from them when a paper is due. A saved question is a template, so the educator carries the burden of input once. After that, variants can be generated without limit.
 
-The teacher controls the degree of variation in full:
+The teacher switches on any mix of these, per question and per paper:
 
-- **Wording.** The situation, the phrasing, and the options change. The underlying problem stays put. Useful when the class should meet the same task in a fresh voice.
-- **Variables.** The numbers, names, quantities, and other values inside the problem change. The structure of the question holds, and the working changes with the values. Useful when two students should be unable to copy a result even if they glance sideways.
+- **Values.** The numbers, names, and quantities inside the problem change. The structure holds, and the working changes with the values. This is the one Tarklo can do without an AI call at all: a template plus a seed, with the answer computed exactly. Useful when two students should be unable to copy a result even if they glance sideways.
+- **Wording.** The situation and the phrasing change. The underlying problem stays put. Useful when the class should meet the same task in a fresh voice.
+- **Language.** The question is translated, not just reworded. The skill being tested does not change.
+- **Format.** The question moves to a different kind — an MCQ becomes a NAT, say. The skill holds, but the two papers are no longer equally easy, so this is a deliberate choice the teacher makes, not a default.
 
-Both degrees test the same skill. The teacher decides, per question and per paper, how far to go. Context can still be refreshed around a template, and a long question can still be split into smaller parts.
+Every switch still tests the same skill as the original. A question that tests a *different* skill — area of a square becomes the perimeter of a triangle — is not a variant. Tarklo treats that as a related question instead: useful for building out a bank, but never offered as a fair, interchangeable swap the way a variant is.
+
+The teacher decides, per question and per paper, how far to go. Context can still be refreshed around a template, and a long question can still be split into smaller parts.
 
 Questions are of four kinds:
 
