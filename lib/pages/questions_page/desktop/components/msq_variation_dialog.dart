@@ -2,7 +2,9 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/lib.dart';
 
+import '../../../../common/widgets/variation_options_panel.dart';
 import '../../../../models/questions/msq.dart';
+import '../../../../models/questions/variation_spec.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MSQVariationDialog extends StatefulWidget {
@@ -16,6 +18,7 @@ class MSQVariationDialog extends StatefulWidget {
 
 class MSQVariationDialogState extends State<MSQVariationDialog> {
   final List<MSQ> _selectedVariations = [];
+  VariationSpec _spec = const VariationSpec();
 
   void _toggleSelection(MSQ variation) {
     setState(() {
@@ -78,6 +81,11 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                         widget.msq.question,
                         style: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w400),
                       ),
+                    ),
+                    SizedBox(height: 20),
+                    VariationOptionsPanel(
+                      spec: _spec,
+                      onChanged: (spec) => setState(() => _spec = spec),
                     ),
                     SizedBox(height: 20),
 
@@ -207,7 +215,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                               ElevatedButton.icon(
                                 onPressed: (state is! MSQVariationLoading)
                                     ? () {
-                                        context.read<MSQVariationBloc>().add(GenerateMSQVariations(widget.msq));
+                                        context.read<MSQVariationBloc>().add(GenerateMSQVariations(widget.msq, spec: _spec));
                                       }
                                     : null,
                                 style: ElevatedButton.styleFrom(
@@ -255,7 +263,7 @@ class MSQVariationDialogState extends State<MSQVariationDialog> {
                               // Regenerate Variations Button
                               ElevatedButton.icon(
                                 onPressed: () {
-                                  context.read<MSQVariationBloc>().add(GenerateMSQVariations(widget.msq));
+                                  context.read<MSQVariationBloc>().add(GenerateMSQVariations(widget.msq, spec: _spec));
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Tk.cobalt,

@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../blocs/mcq/mcq_bloc.dart';
 import '../../../../blocs/mcq_variation_generation/mcq_variation_bloc.dart';
 import '../../../../blocs/questions/questions_bloc.dart';
+import '../../../../common/widgets/variation_options_panel.dart';
 import '../../../../models/questions/mcq.dart';
+import '../../../../models/questions/variation_spec.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
 
 class MCQVariationDialogMobile extends StatefulWidget {
@@ -18,6 +20,7 @@ class MCQVariationDialogMobile extends StatefulWidget {
 
 class _MCQVariationDialogMobileState extends State<MCQVariationDialogMobile> {
   final List<MCQ> _selectedVariations = [];
+  VariationSpec _spec = const VariationSpec();
 
   void _toggleSelection(MCQ variation) {
     setState(() {
@@ -107,10 +110,15 @@ class _MCQVariationDialogMobileState extends State<MCQVariationDialogMobile> {
                 return Column(
                   children: [
                     const Text('Tap to generate variations'),
+                    const SizedBox(height: 16),
+                    VariationOptionsPanel(
+                      spec: _spec,
+                      onChanged: (spec) => setState(() => _spec = spec),
+                    ),
                     const SizedBox(height: 10),
                     ElevatedButton(
                       onPressed: () {
-                        context.read<MCQVariationBloc>().add(GenerateMCQVariations(widget.mcq));
+                        context.read<MCQVariationBloc>().add(GenerateMCQVariations(widget.mcq, spec: _spec));
                       },
                       child: const Text('Generate'),
                     ),
