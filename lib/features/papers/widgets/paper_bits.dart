@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
 import '../../../ui/ui.dart';
+import '../state/print_logic.dart';
 
 /// Ready (mint, with a tick) or Draft.
 class PaperStatusPill extends StatelessWidget {
@@ -162,10 +163,57 @@ class _DashedBorder extends CustomPainter {
   bool shouldRepaint(covariant _DashedBorder old) => old.color != color || old.radius != radius;
 }
 
-/// "MCQ · Medium · 2 marks · Ohm's law".
+/// "MCQ · Medium · 2 marks · Ohm's law"; a group: "Group · 3 parts · Medium · 6 marks · Ohm's law".
 String questionMeta(QuestionSummary q, {String? tail}) => [
   TkQuestionTypes.label(q.type.wire),
+  partsLabel(q),
   if (q.difficulty != Difficulty.none) q.difficulty.label,
   tkMarksLabel(q.points),
   tail ?? q.bankName,
 ].where((s) => s.isNotEmpty).join(' · ');
+
+/// A group's parts under its row: "(a) Find the potential difference… · Numerical · 2 marks".
+class GroupParts extends StatelessWidget {
+  const GroupParts({super.key, required this.group, this.top = 6});
+
+  final QuestionSummary group;
+  final double top;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    if (!group.isGroup || group.children.isEmpty) return const SizedBox.shrink();
+    final style = TkType.sans(fontSize: 12.5, color: tk.ink).copyWith(height: 18 / 12.5);
+    final muted = TkType.sans(fontSize: 12, color: tk.inkMuted);
+    return Container(
+      margin: EdgeInsets.only(top: top),
+      padding: const EdgeInsets.only(left: 10),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: tk.rule, width: 2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, c) in group.children.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 3),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '(${partLetter(i)}) ',
+                      style: TkType.mono(fontSize: 12, color: tk.inkMuted),
+                    ),
+                    TextSpan(text: listText(c), style: style),
+                    TextSpan(text: ' · ${TkQuestionTypes.label(c.type.wire)} · ${tkMarksLabel(c.points)}', style: muted),
+                  ],
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

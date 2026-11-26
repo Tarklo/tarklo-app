@@ -3,6 +3,7 @@
 //
 // Marigold belongs to the AIs only. Zuro never appears on student screens.
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -99,7 +100,7 @@ enum MascotState {
 /// Zuro, acting out a [MascotState] with the static SVGs: a 220ms squash-and-blink hand-off
 /// on every change, then a loop that starts from the neutral pose. Reduced motion: no loops
 /// and no squash, only a 200ms cross-fade.
-class ZuroMascot extends StatefulWidget {
+class ZuroMascot extends StatelessWidget {
   const ZuroMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
 
   final MascotState state;
@@ -109,12 +110,79 @@ class ZuroMascot extends StatefulWidget {
   final bool disc;
 
   @override
-  State<ZuroMascot> createState() => _ZuroMascotState();
+  Widget build(BuildContext context) => _Mascot(
+    state: state,
+    size: size,
+    label: 'Zuro',
+    disc: disc ? context.tk.marigold : null,
+    asset: (s, evening) => TkMascots.zuro(switch (s) {
+      MascotState.ready || MascotState.waiting => ZuroMood.ready,
+      MascotState.processing || MascotState.working => ZuroMood.working,
+      MascotState.done => ZuroMood.done,
+    }, evening: evening),
+    loop: const {
+      MascotState.ready: Duration(milliseconds: 2800),
+      MascotState.waiting: Duration(milliseconds: 3200),
+      MascotState.processing: Duration(milliseconds: 1600),
+      MascotState.working: Duration(milliseconds: 360),
+    },
+  );
 }
 
-class _ZuroMascotState extends State<ZuroMascot> with TickerProviderStateMixin {
+/// Pilo, the student's AI, with the same five states: bobs and waves when ready, tilts while
+/// waiting or thinking, bounces while working (at most 6s, then it slows to the thinking pace),
+/// hops once when done. Pilo stays on marigold-soft; never show `done` for a wrong answer.
+class PiloMascot extends StatelessWidget {
+  const PiloMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
+
+  final MascotState state;
+  final double size;
+
+  /// Sits on a marigold-soft disc (chat avatars).
+  final bool disc;
+
+  @override
+  Widget build(BuildContext context) => _Mascot(
+    state: state,
+    size: size,
+    label: 'Pilo',
+    disc: disc ? context.tk.marigoldSoft : null,
+    workingLimit: const Duration(seconds: 6),
+    asset: (s, evening) => TkMascots.pilo(switch (s) {
+      MascotState.ready || MascotState.waiting => PiloMood.hello,
+      MascotState.processing || MascotState.working => PiloMood.thinking,
+      MascotState.done => PiloMood.proud,
+    }, evening: evening),
+    loop: const {
+      MascotState.ready: Duration(milliseconds: 2600),
+      MascotState.waiting: Duration(milliseconds: 3200),
+      MascotState.processing: Duration(milliseconds: 1600),
+      MascotState.working: Duration(milliseconds: 500),
+    },
+  );
+}
+
+class _Mascot extends StatefulWidget {
+  const _Mascot({required this.state, required this.size, required this.label, required this.asset, required this.loop, this.disc, this.workingLimit});
+
+  final MascotState state;
+  final double size;
+  final String label;
+  final String Function(MascotState state, bool evening) asset;
+  final Map<MascotState, Duration> loop;
+  final Color? disc;
+
+  /// After this long in `working`, the loop slows to the `processing` pace.
+  final Duration? workingLimit;
+
+  @override
+  State<_Mascot> createState() => _MascotState();
+}
+
+class _MascotState extends State<_Mascot> with TickerProviderStateMixin {
   late final AnimationController _loop = AnimationController(vsync: this);
   late final AnimationController _handoff = AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
+  Timer? _slowDown;
 
   @override
   void didChangeDependencies() {
@@ -123,7 +191,7 @@ class _ZuroMascotState extends State<ZuroMascot> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(covariant ZuroMascot oldWidget) {
+  void didUpdateWidget(covariant _Mascot oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.state != widget.state) {
       if (!TkMotion.reduced(context)) _handoff.forward(from: 0);
@@ -132,54 +200,51 @@ class _ZuroMascotState extends State<ZuroMascot> with TickerProviderStateMixin {
   }
 
   void _startLoop() {
+    _slowDown?.cancel();
     _loop.stop();
-    if (TkMotion.reduced(context) || widget.state == MascotState.done) {
+    final d = widget.loop[widget.state];
+    if (TkMotion.reduced(context) || d == null) {
       _loop.value = 0;
       return;
     }
-    _loop.duration = switch (widget.state) {
-      MascotState.ready => const Duration(milliseconds: 2800),
-      MascotState.waiting => const Duration(milliseconds: 3200),
-      MascotState.processing => const Duration(milliseconds: 1600),
-      MascotState.working => const Duration(milliseconds: 360),
-      MascotState.done => const Duration(milliseconds: 1600),
-    };
+    _loop.duration = d;
     _loop.repeat();
+    final limit = widget.workingLimit;
+    if (widget.state == MascotState.working && limit != null) {
+      _slowDown = Timer(limit, () {
+        if (!mounted) return;
+        _loop.duration = widget.loop[MascotState.processing] ?? d;
+        _loop.repeat();
+      });
+    }
   }
 
   @override
   void dispose() {
+    _slowDown?.cancel();
     _loop.dispose();
     _handoff.dispose();
     super.dispose();
   }
 
-  String _asset(bool evening) {
-    final mood = switch (widget.state) {
-      MascotState.ready || MascotState.waiting => ZuroMood.ready,
-      MascotState.processing || MascotState.working => ZuroMood.working,
-      MascotState.done => ZuroMood.done,
-    };
-    return TkMascots.zuro(mood, evening: evening);
-  }
-
   @override
   Widget build(BuildContext context) {
     final evening = Theme.of(context).brightness == Brightness.dark;
-    final asset = _asset(evening);
+    final asset = widget.asset(widget.state, evening);
+    final size = widget.size;
     final img = AnimatedSwitcher(
       duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-      child: SvgPicture.asset(asset, key: ValueKey(asset), width: widget.size, height: widget.size, semanticsLabel: 'Zuro'),
+      child: SvgPicture.asset(asset, key: ValueKey(asset), width: size, height: size, semanticsLabel: widget.label),
     );
     final animated = AnimatedBuilder(
       animation: Listenable.merge([_loop, _handoff]),
       builder: (context, child) {
         final t = _loop.value * 2 * math.pi;
         final (dx, dy, rot) = switch (widget.state) {
-          MascotState.ready => (0.0, math.sin(t) * widget.size * .04, 0.0),
+          MascotState.ready => (0.0, math.sin(t) * size * .04, 0.0),
           MascotState.waiting => (0.0, 0.0, math.sin(t) * .05),
-          MascotState.processing => (0.0, math.sin(t) * widget.size * .05, math.sin(t / 2) * .03),
-          MascotState.working => (math.sin(t) * widget.size * .015, math.cos(t) * widget.size * .015, .12),
+          MascotState.processing => (0.0, math.sin(t) * size * .05, math.sin(t / 2) * .03),
+          MascotState.working => (math.sin(t) * size * .015, math.cos(t) * size * .015, .12),
           MascotState.done => (0.0, 0.0, 0.0),
         };
         // Squash from the feet: 1.06 × 0.92 at the middle of the hand-off.
@@ -194,12 +259,12 @@ class _ZuroMascotState extends State<ZuroMascot> with TickerProviderStateMixin {
       },
       child: img,
     );
-    if (!widget.disc) return animated;
+    if (widget.disc == null) return animated;
     return Container(
-      width: widget.size + 8,
-      height: widget.size + 8,
+      width: size + 8,
+      height: size + 8,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: context.tk.marigold, shape: BoxShape.circle),
+      decoration: BoxDecoration(color: widget.disc, shape: BoxShape.circle),
       child: animated,
     );
   }
@@ -223,6 +288,40 @@ class ZuroNotConnected extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const TkSparkDisc(size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The student-side counterpart: Pilo's features that need the AI service say so plainly, on
+/// marigold-soft with a marigold-ink spark. Never fake Pilo's hints.
+class PiloNotConnected extends StatelessWidget {
+  const PiloNotConnected({super.key, this.message = "Pilo isn't connected yet. Your teacher can still help: ask them from Doubts.", this.compact = false});
+
+  final String message;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Container(
+      padding: EdgeInsets.all(compact ? 10 : 14),
+      decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(TkSize.radiusSm)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 22,
+            height: 22,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
+            child: TkSpark(size: 14, color: tk.marigoldInk),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),

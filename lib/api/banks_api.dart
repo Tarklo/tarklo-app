@@ -24,14 +24,17 @@ class BanksApi {
   /// Deletes the bank and every question in it.
   Future<void> deleteBank(int bankId) => deleteJson(_dio, '/banks/$bankId');
 
-  /// Questions across the caller's banks. [q] is a case-insensitive substring of the text; default sort is recent.
-  Future<List<QuestionSummary>> listQuestions({int? bankId, QuestionType? type, Difficulty? difficulty, String? q, QuestionSort? sort}) => getJson(
+  /// Top-level items across the caller's banks: questions not in a group, plus one `group` summary per group
+  /// (with its children). [type] `ItemType.group` lists only groups. [q] is a case-insensitive substring of the
+  /// text; default sort is recent.
+  Future<List<QuestionSummary>> listQuestions({int? bankId, ItemType? type, Difficulty? difficulty, String? q, QuestionSort? sort}) => getJson(
     _dio,
     '/questions',
     query: {'bankId': bankId, 'type': type?.wire, 'difficulty': difficulty?.wire, 'q': q, 'sort': sort?.wire},
     parse: (data) => readList(data, QuestionSummary.fromJson),
   );
 
+  /// Group refs are allowed; moving a group moves its children.
   Future<void> moveQuestions(List<QuestionRef> refs, {required int toBankId}) => postNoContent(
     _dio,
     '/questions/move',
@@ -41,6 +44,7 @@ class BanksApi {
     },
   );
 
+  /// Group refs are allowed; deleting a group deletes its children.
   Future<void> deleteQuestions(List<QuestionRef> refs) => postNoContent(
     _dio,
     '/questions/delete',
@@ -48,4 +52,31 @@ class BanksApi {
       'refs': [for (final ref in refs) ref.toJson()],
     },
   );
+
+  // ---- Groups ----
+
+  /// The caller's groups, or only [bankId]'s.
+  Future<List<QuestionGroup>> listGroups({int? bankId}) => getJson(_dio, '/groups', query: {'bankId': bankId}, parse: (data) => readList(data, QuestionGroup.fromJson));
+
+  Future<QuestionGroup> createGroup(int bankId, NewGroupInput input) => postJson(_dio, '/banks/$bankId/groups', body: input.toJson(), parse: _group);
+
+  Future<QuestionGroup> getGroup(int groupId) => getJson(_dio, '/groups/$groupId', parse: _group);
+
+  Future<QuestionGroup> updateGroup(int groupId, GroupPatch patch) => putJson(_dio, '/groups/$groupId', body: patch.toJson(), parse: _group);
+
+  /// Deletes the group and its children.
+  Future<void> deleteGroup(int groupId) => deleteJson(_dio, '/groups/$groupId');
+
+  /// Sets the group's parts in order (positions 1..n). Questions left out leave the group; all must be in the
+  /// group's bank. Returns the updated group, or null if the server answers without a body.
+  Future<QuestionGroup?> setGroupChildren(int groupId, List<QuestionRef> children) => putJson(
+    _dio,
+    '/groups/$groupId/children',
+    body: {
+      'children': [for (final ref in children) ref.toJson()],
+    },
+    parse: (data) => data is Map ? QuestionGroup.fromJson(asJson(data)) : null,
+  );
+
+  static QuestionGroup _group(dynamic data) => QuestionGroup.fromJson(asJson(data));
 }

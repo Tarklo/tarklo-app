@@ -4,7 +4,8 @@ import 'package:tarklo/api/models/classes.dart';
 import 'package:tarklo/api/models/json.dart';
 import 'package:tarklo/repositories/api_client.dart';
 
-/// Classes, students, co-teachers, the class stream (posts and comments), the marks grid and sessions.
+/// Classes, students, co-teachers, the class stream (posts and comments), the marks grid, sessions,
+/// attendance, materials and membership.
 class ClassesApi {
   ClassesApi({Dio? dio}) : _dio = dio ?? ApiClient.instance.dio;
 
@@ -70,6 +71,67 @@ class ClassesApi {
   );
 
   Future<void> deleteSession(int sessionId) => deleteJson(_dio, '/sessions/$sessionId');
+
+  // ---- Attendance ----
+
+  /// One date's register (server default: today in the teacher's timezone).
+  Future<AttendanceSheet> getAttendance(int classId, {DateTime? date}) =>
+      getJson(_dio, '/classes/$classId/attendance', query: {'date': date == null ? null : writeDate(date)}, parse: _attendance);
+
+  /// Dates with a session or any record, plus today, newest first (server default limit 5).
+  Future<List<AttendanceDay>> attendanceDays(int classId, {int? limit}) =>
+      getJson(_dio, '/classes/$classId/attendance/days', query: {'limit': limit}, parse: (data) => readList(data, AttendanceDay.fromJson));
+
+  /// Teachers only. [allPresent] marks every student still unmarked on [date] present.
+  Future<AttendanceSheet> saveAttendance(int classId, {required DateTime date, List<AttendanceRecordInput> records = const [], bool? allPresent}) => putJson(
+    _dio,
+    '/classes/$classId/attendance',
+    body: {
+      'date': writeDate(date),
+      'records': [for (final r in records) r.toJson()],
+      'allPresent': ?allPresent,
+    },
+    parse: _attendance,
+  );
+
+  /// Student: their own records (server default: the last 30 days).
+  Future<List<StudentAttendance>> myAttendance({DateTime? from, DateTime? to}) => getJson(
+    _dio,
+    '/me/attendance',
+    query: {'from': from == null ? null : writeDate(from), 'to': to == null ? null : writeDate(to)},
+    parse: (data) => readList(data, StudentAttendance.fromJson),
+  );
+
+  // ---- Materials ----
+
+  /// Teachers and members.
+  Future<List<ClassMaterial>> listMaterials(int classId) => getJson(_dio, '/classes/$classId/materials', parse: (data) => readList(data, ClassMaterial.fromJson));
+
+  /// Teachers. Video and link need [url] (http or https); a file needs [uploadId].
+  Future<ClassMaterial> createMaterial(int classId, {required String title, required MaterialKind kind, String? url, int? uploadId}) => postJson(
+    _dio,
+    '/classes/$classId/materials',
+    body: {'title': title, 'kind': kind.wire, 'url': ?url, 'uploadId': ?uploadId},
+    parse: (data) => ClassMaterial.fromJson(asJson(data)),
+  );
+
+  Future<void> deleteMaterial(int materialId) => deleteJson(_dio, '/materials/$materialId');
+
+  // ---- People and membership ----
+
+  /// Members see first names only; teachers get the same shape.
+  Future<ClassPeople> people(int classId) => getJson(_dio, '/classes/$classId/people', parse: (data) => ClassPeople.fromJson(asJson(data)));
+
+  /// Student: preview a class before joining. 404 when no class has [code].
+  Future<ClassPreview> lookupByCode(String code) => getJson(_dio, '/classes/lookup', query: {'code': code}, parse: (data) => ClassPreview.fromJson(asJson(data)));
+
+  /// Student: mute or unmute this class's notifications.
+  Future<void> setMuted(int classId, bool muted) => putNoContent(_dio, '/classes/$classId/membership', body: {'muted': muted});
+
+  /// Student leaves the class; their submissions stay.
+  Future<void> leaveClass(int classId) => deleteJson(_dio, '/classes/$classId/membership');
+
+  static AttendanceSheet _attendance(dynamic data) => AttendanceSheet.fromJson(asJson(data));
 
   static ClassSummary _classSummary(dynamic data) => ClassSummary.fromJson(asJson(data));
 

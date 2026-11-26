@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
 
+import 'answer_logic.dart';
 import 'classes_logic.dart';
 import 'load_status.dart';
 
@@ -10,7 +11,8 @@ import 'load_status.dart';
 class AnswerDraft {
   const AnswerDraft({this.score, this.criteria = const {}, this.feedback = '', this.scoreTouched = false});
 
-  factory AnswerDraft.of(MarkingAnswer a) => AnswerDraft(score: a.score, criteria: a.criteriaMet.toSet(), feedback: a.feedback, scoreTouched: a.score != null);
+  /// What the server has; an unmarked answer with an auto-marked part starts from that part.
+  factory AnswerDraft.of(MarkingAnswer a) => AnswerDraft(score: startingScore(a), criteria: a.criteriaMet.toSet(), feedback: a.feedback, scoreTouched: a.score != null);
 
   final double? score;
   final Set<int> criteria;
@@ -70,10 +72,19 @@ class MarkingState {
 
   List<MarkingAnswer> get selectedAnswers => answers.where((a) => a.questionId == selectedQuestionId).toList();
 
-  /// Written answers still waiting for a mark.
-  int get writtenPending => questions.where((q) => q.type == QuestionType.subjective).fold(0, (n, q) => n + q.pending);
+  /// One student's answers, by question.
+  Map<int, MarkingAnswer> answersOf(String studentId) => {
+    for (final a in answers)
+      if (a.student.id == studentId) a.questionId: a,
+  };
 
-  int get writtenTotal => questions.where((q) => q.type == QuestionType.subjective).fold(0, (n, q) => n + q.total);
+  /// "Q1", "Q3a", … by question id.
+  Map<int, String> get labels => questionLabels(questions);
+
+  /// Answers the teacher marks (written, or keeping method marks) still waiting for a mark.
+  int get toMarkPending => questions.where(teacherMarks).fold(0, (n, q) => n + q.pending);
+
+  int get toMarkTotal => questions.where(teacherMarks).fold(0, (n, q) => n + q.total);
 
   AnswerDraft draftFor(MarkingAnswer a) => drafts[a.answerId] ?? AnswerDraft.of(a);
 
@@ -124,16 +135,17 @@ class MarkingCubit extends Cubit<MarkingState> {
     }
   }
 
-  /// The first written question with answers waiting, else the first written one, else the first.
+  /// The first question the teacher marks with answers waiting, else any with answers waiting, else
+  /// the first the teacher marks, else the first.
   static MarkingQuestion? pickQuestion(List<MarkingQuestion> questions) {
     for (final q in questions) {
-      if (q.type == QuestionType.subjective && q.pending > 0) return q;
+      if (teacherMarks(q) && q.pending > 0) return q;
     }
     for (final q in questions) {
       if (q.pending > 0) return q;
     }
     for (final q in questions) {
-      if (q.type == QuestionType.subjective) return q;
+      if (teacherMarks(q)) return q;
     }
     return questions.isEmpty ? null : questions.first;
   }
@@ -170,20 +182,7 @@ class MarkingCubit extends Cubit<MarkingState> {
       final wasMarked = _answer(a.answerId)?.isMarked ?? a.isMarked;
       final questions = [
         for (final q in state.questions)
-          if (q.questionId == saved.questionId && !wasMarked)
-            MarkingQuestion(
-              questionId: q.questionId,
-              position: q.position,
-              type: q.type,
-              text: q.text,
-              points: q.points,
-              criteria: q.criteria,
-              idealAnswer: q.idealAnswer,
-              pending: (q.pending - 1).clamp(0, q.total),
-              total: q.total,
-            )
-          else
-            q,
+          if (q.questionId == saved.questionId && !wasMarked) withPending(q, (q.pending - 1).clamp(0, q.total)) else q,
       ];
       emit(
         state.copyWith(
@@ -221,6 +220,9 @@ class MarkingCubit extends Cubit<MarkingState> {
     final next = change(state.draftFor(a));
     emit(state.copyWith(drafts: {...state.drafts, a.answerId: next}, saveErrors: {...state.saveErrors}..remove(a.answerId)));
   }
+
+  /// [q] with a new [pending] count, every other field kept.
+  static MarkingQuestion withPending(MarkingQuestion q, int pending) => MarkingQuestion.fromJson({...q.toJson(), 'pending': pending});
 
   MarkingQuestion? _question(int id) {
     for (final q in state.questions) {

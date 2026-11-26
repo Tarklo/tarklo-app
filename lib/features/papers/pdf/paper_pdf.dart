@@ -10,12 +10,14 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../../api/api.dart';
 import '../../../theme/tarklo_theme.dart';
 import '../state/paper_logic.dart';
+import '../state/print_logic.dart';
 
 PdfColor _pen(Color c) => PdfColor.fromInt(c.toARGB32());
 
 final _ink = _pen(Tk.ink);
 final _muted = _pen(Tk.inkMuted);
 final _line = _pen(Tk.ruleStrong);
+final _rule = _pen(Tk.rule);
 final _key = _pen(Tk.cobalt);
 
 /// The built-in PDF fonts only cover Latin-1. Swap the symbols that question papers use most
@@ -113,40 +115,37 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
     ),
   );
 
-  pw.Widget question(int n, QuestionSummary q) {
-    final opts = printedOptions(q, setB: setB);
-    return pw.Padding(
-      padding: const pw.EdgeInsets.only(bottom: 9),
-      child: pw.Row(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          pw.SizedBox(width: 22, child: _t('$n.')),
-          pw.Expanded(
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                _t(q.text),
-                if (q.type == QuestionType.msq) _t('Choose every correct option.', size: 9, color: _muted),
-                if (opts.options.isNotEmpty)
-                  pw.Padding(
-                    padding: const pw.EdgeInsets.only(top: 3),
-                    child: pw.Wrap(
-                      spacing: 12,
-                      runSpacing: 2,
-                      children: [for (var i = 0; i < opts.options.length; i++) pw.SizedBox(width: 205, child: _t('(${optionLetter(i)}) ${opts.options[i]}', size: 10.5))],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          pw.SizedBox(
-            width: 30,
-            child: _t('[${q.points}]', size: 10, color: _muted, align: pw.TextAlign.right),
-          ),
-        ],
+  pw.Widget numbered(String label, double labelWidth, int points, List<pw.Widget> body, {double size = 11}) => pw.Row(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      pw.SizedBox(
+        width: labelWidth,
+        child: _t(label, size: size),
       ),
-    );
-  }
+      pw.Expanded(
+        child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: body),
+      ),
+      pw.SizedBox(
+        width: 30,
+        child: _t('[$points]', size: 10, color: _muted, align: pw.TextAlign.right),
+      ),
+    ],
+  );
+
+  /// A question as one block; a group as its stimulus, then one block per part, so a long
+  /// group can run on to the next page.
+  List<pw.Widget> question(int n, QuestionSummary q) => [
+    pw.Padding(
+      padding: pw.EdgeInsets.only(bottom: q.isGroup ? 2 : 9),
+      child: numbered('$n.', 22, q.points, _studentBody(q, setB: setB)),
+    ),
+    if (q.isGroup)
+      for (final (i, c) in q.children.indexed)
+        pw.Padding(
+          padding: pw.EdgeInsets.only(left: 22, bottom: i == q.children.length - 1 ? 9 : 4),
+          child: numbered('(${partLetter(i)})', 20, c.points, _studentBody(c, setB: setB)),
+        ),
+  ];
 
   final subtitle = [if (paper.classLabel.isNotEmpty) 'Class ${paper.classLabel}', if (paper.subject.isNotEmpty) paper.subject].join(' · ');
 
@@ -205,7 +204,7 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
   for (final s in sections) {
     body.add(heading(s.note.isEmpty ? s.name : '${s.name} · ${s.note}', '${sectionMarks(s)}'));
     for (final q in s.items) {
-      body.add(question(++n, q));
+      body.addAll(question(++n, q));
     }
   }
 
@@ -227,26 +226,16 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
         body.add(
           pw.Padding(
             padding: const pw.EdgeInsets.only(bottom: 6),
-            child: pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.SizedBox(width: 22, child: _t('$k.')),
-                pw.Expanded(
-                  child: pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      _t(answerText(q, setB: setB), bold: true, color: _key),
-                      if (q.type == QuestionType.subjective && (q.idealAnswer ?? '').trim().isNotEmpty)
-                        for (final c in q.criteria) _t('- $c', size: 10, color: _muted),
-                    ],
-                  ),
-                ),
-                pw.SizedBox(
-                  width: 30,
-                  child: _t('[${q.points}]', size: 10, color: _muted, align: pw.TextAlign.right),
-                ),
-              ],
-            ),
+            child: numbered('$k.', 22, q.points, [
+              if (q.isGroup)
+                for (final (i, c) in q.children.indexed)
+                  pw.Padding(
+                    padding: const pw.EdgeInsets.only(bottom: 2),
+                    child: numbered('(${partLetter(i)})', 20, c.points, _keyBody(c, setB: setB)),
+                  )
+              else
+                ..._keyBody(q, setB: setB),
+            ]),
           ),
         );
       }
@@ -256,3 +245,124 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
   doc.addPage(pw.MultiPage(pageFormat: PdfPageFormat.a4, margin: const pw.EdgeInsets.fromLTRB(48, 44, 48, 36), footer: footer, build: (_) => body));
   return doc.save();
 }
+
+/// A question as students get it: text, options, blanks, tables, sequences, group parts, and a
+/// ruled working box when it asks for working.
+List<pw.Widget> _studentBody(QuestionSummary q, {required bool setB}) {
+  switch (q.type) {
+    case GroupItemType.group:
+      final heading = groupHeading(q);
+      return [
+        pw.Container(
+          width: double.infinity,
+          margin: const pw.EdgeInsets.only(bottom: 3),
+          padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          decoration: pw.BoxDecoration(
+            border: pw.Border.all(color: _line, width: .8),
+            borderRadius: pw.BorderRadius.circular(3),
+          ),
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [if (heading.isNotEmpty) _t(heading, bold: true), if (q.stimulus.trim().isNotEmpty) _t(q.stimulus.trim())],
+          ),
+        ),
+      ];
+    case QuestionType.fillBlank:
+      return [_t(gappedText(q.text)), if (asksForWorking(q)) _workingBox()];
+    case QuestionType.match:
+      return [_t(q.text), if (isMatrix(q)) _t('Matrix match: a row can match more than one item.', size: 9, color: _muted), _matchTable(q), if (asksForWorking(q)) _workingBox()];
+    case QuestionType.ordering:
+      return [
+        _t(q.text),
+        pw.Padding(
+          padding: const pw.EdgeInsets.only(top: 3),
+          child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [for (final t in printedItems(q)) _t(t, size: 10.5)]),
+        ),
+        pw.Padding(padding: const pw.EdgeInsets.only(top: 3), child: _t(sequenceLine, size: 10.5)),
+        if (asksForWorking(q)) _workingBox(),
+      ];
+    case QuestionType.mcq:
+    case QuestionType.msq:
+      final opts = printedOptions(q, setB: setB);
+      return [
+        _t(q.text),
+        if (q.type == QuestionType.msq) _t('Choose every correct option.', size: 9, color: _muted),
+        if (opts.options.isNotEmpty)
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 3),
+            child: pw.Wrap(
+              spacing: 12,
+              runSpacing: 2,
+              children: [for (var i = 0; i < opts.options.length; i++) pw.SizedBox(width: 205, child: _t('(${optionLetter(i)}) ${opts.options[i]}', size: 10.5))],
+            ),
+          ),
+        if (asksForWorking(q)) _workingBox(),
+      ];
+    case QuestionType.nat:
+    case QuestionType.subjective:
+      return [_t(q.text), if (asksForWorking(q)) _workingBox()];
+  }
+}
+
+/// A question's entry on the answer-key page.
+List<pw.Widget> _keyBody(QuestionSummary q, {required bool setB}) {
+  if (q.type == QuestionType.fillBlank) {
+    // The sentence with each answer in place.
+    return [
+      pw.RichText(
+        text: pw.TextSpan(
+          style: pw.TextStyle(fontSize: 11, color: _muted, lineSpacing: 2),
+          children: [
+            for (final p in blankPieces(q.text))
+              p.blank == null
+                  ? pw.TextSpan(text: pdfSafe(p.text))
+                  : pw.TextSpan(
+                      text: pdfSafe(blankAnswer(q, p.blank!)),
+                      style: pw.TextStyle(color: _key, fontWeight: pw.FontWeight.bold),
+                    ),
+          ],
+        ),
+      ),
+    ];
+  }
+  return [
+    _t(answerText(q, setB: setB), bold: true, color: _key),
+    if (q.type == QuestionType.subjective && (q.idealAnswer ?? '').trim().isNotEmpty)
+      for (final c in q.criteria) _t('- $c', size: 10, color: _muted),
+  ];
+}
+
+pw.Widget _matchTable(QuestionSummary q) {
+  pw.Widget cell(String text, {bool head = false}) => pw.Padding(
+    padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+    child: _t(text, size: 10.5, bold: head),
+  );
+  return pw.Padding(
+    padding: const pw.EdgeInsets.symmetric(vertical: 4),
+    child: pw.Table(
+      border: pw.TableBorder.all(color: _line, width: .8),
+      children: [
+        pw.TableRow(children: [cell('List I', head: true), cell('List II', head: true)]),
+        for (final r in matchRows(q)) pw.TableRow(children: [cell(r.left), cell(r.right)]),
+      ],
+    ),
+  );
+}
+
+/// A ruled box for the student's working.
+pw.Widget _workingBox() => pw.Container(
+  width: double.infinity,
+  margin: const pw.EdgeInsets.only(top: 5),
+  padding: const pw.EdgeInsets.fromLTRB(8, 3, 8, 8),
+  decoration: pw.BoxDecoration(
+    border: pw.Border.all(color: _line, width: .8),
+    borderRadius: pw.BorderRadius.circular(3),
+  ),
+  child: pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+    children: [
+      _t(workingLabel, size: 8.5, color: _muted),
+      for (var i = 0; i < 4; i++) ...[pw.SizedBox(height: 16), pw.Container(height: .6, color: _rule)],
+    ],
+  ),
+);

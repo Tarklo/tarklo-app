@@ -141,7 +141,7 @@ class _Summary extends StatelessWidget {
     final names = state.pickedClassNames;
     final muted = TkType.sans(fontSize: 14, color: tk.inkMuted);
     final mono = TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink);
-    final n = d.questions.length;
+    final n = d.questionCount;
     final due = d.dueAt;
     return Text.rich(
       TextSpan(

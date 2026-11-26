@@ -1,5 +1,7 @@
+import 'package:tarklo/api/models/assignments.dart';
 import 'package:tarklo/api/models/classes.dart';
 import 'package:tarklo/api/models/common.dart';
+import 'package:tarklo/api/models/doubts.dart';
 import 'package:tarklo/api/models/json.dart';
 
 // Percent values (pct) are 0–100 with one decimal, or null when there is no data.
@@ -115,11 +117,13 @@ class TypeAverages {
   final double? nat;
   final double? subjective;
 
+  /// Null for types the report doesn't break out (fill_blank, match, ordering).
   double? of(QuestionType type) => switch (type) {
     QuestionType.mcq => mcq,
     QuestionType.msq => msq,
     QuestionType.nat => nat,
     QuestionType.subjective => subjective,
+    QuestionType.fillBlank || QuestionType.match || QuestionType.ordering => null,
   };
 
   Json toJson() => {'mcq': mcq, 'msq': msq, 'nat': nat, 'subjective': subjective};
@@ -581,6 +585,26 @@ class HomeCounts {
   Json toJson() => {'classes': classes, 'students': students, 'toMark': toMark};
 }
 
+/// Open doubts on the teacher home.
+class HomeDoubts {
+  const HomeDoubts({this.open = 0, this.students = const [], this.topGroup});
+
+  factory HomeDoubts.fromJson(Json json) =>
+      HomeDoubts(open: readInt(json['open']), students: readList(json['students'], UserRef.fromJson), topGroup: readObjectOrNull(json['topGroup'], DoubtGroup.fromJson));
+
+  final int open;
+
+  /// Up to 4, most recent first.
+  final List<UserRef> students;
+  final DoubtGroup? topGroup;
+
+  Json toJson() => {
+    'open': open,
+    'students': [for (final s in students) s.toJson()],
+    'topGroup': topGroup?.toJson(),
+  };
+}
+
 class HomeToday {
   const HomeToday({
     this.teacher = const HomeTeacher(),
@@ -591,6 +615,7 @@ class HomeToday {
     this.needsYou,
     this.week = const HomeWeek(),
     this.counts = const HomeCounts(),
+    this.doubts = const HomeDoubts(),
   });
 
   factory HomeToday.fromJson(Json json) => HomeToday(
@@ -602,6 +627,7 @@ class HomeToday {
     needsYou: readObjectOrNull(json['needsYou'], NeedsYou.fromJson),
     week: HomeWeek.fromJson(asJson(json['week'])),
     counts: HomeCounts.fromJson(asJson(json['counts'])),
+    doubts: HomeDoubts.fromJson(asJson(json['doubts'])),
   );
 
   final HomeTeacher teacher;
@@ -612,6 +638,7 @@ class HomeToday {
   final NeedsYou? needsYou;
   final HomeWeek week;
   final HomeCounts counts;
+  final HomeDoubts doubts;
 
   Json toJson() => {
     'teacher': teacher.toJson(),
@@ -622,5 +649,308 @@ class HomeToday {
     'needsYou': needsYou?.toJson(),
     'week': week.toJson(),
     'counts': counts.toJson(),
+    'doubts': doubts.toJson(),
+  };
+}
+
+// ---- Student overview (/me/today) ----
+
+/// One homework card on the student overview; the same shape as `GET /me/assignments` rows.
+typedef HomeworkItem = StudentAssignment;
+
+/// A class post on the student overview. [post] has its `classId` filled from [classInfo].
+class ClassPostItem {
+  const ClassPostItem({required this.classInfo, required this.post});
+
+  factory ClassPostItem.fromJson(Json json) {
+    final classInfo = ClassRef.fromJson(asJson(json['class']));
+    return ClassPostItem(classInfo: classInfo, post: Post.fromJson({...asJson(json['post']), 'classId': classInfo.id}));
+  }
+
+  /// The `class` field on the wire.
+  final ClassRef classInfo;
+  final Post post;
+
+  Json toJson() => {
+    'class': classInfo.toJson(),
+    'post': {
+      'id': post.id,
+      'author': post.author.toJson(),
+      'title': post.title,
+      'body': post.body,
+      'attachmentName': post.attachmentName,
+      'pinned': post.pinned,
+      'createdAt': writeDateTime(post.createdAt),
+    },
+  };
+}
+
+class TimetableEntry {
+  const TimetableEntry({required this.session, this.attendance, this.now = false});
+
+  factory TimetableEntry.fromJson(Json json) =>
+      TimetableEntry(session: Session.fromJson(asJson(json['session'])), attendance: AttendanceStatus.fromWireOrNull(json['attendance']), now: readBool(json['now']));
+
+  final Session session;
+
+  /// Null until marked.
+  final AttendanceStatus? attendance;
+
+  /// Happening now.
+  final bool now;
+
+  Json toJson() => {'session': session.toJson(), 'attendance': attendance?.wire, 'now': now};
+}
+
+class TodayDoubts {
+  const TodayDoubts({this.open = 0, this.answered = 0, this.latest = const []});
+
+  factory TodayDoubts.fromJson(Json json) => TodayDoubts(open: readInt(json['open']), answered: readInt(json['answered']), latest: readList(json['latest'], Doubt.fromJson));
+
+  final int open;
+  final int answered;
+
+  /// Up to 2.
+  final List<Doubt> latest;
+
+  Json toJson() => {
+    'open': open,
+    'answered': answered,
+    'latest': [for (final d in latest) d.toJson()],
+  };
+}
+
+class TodayWeek {
+  const TodayWeek({this.handedIn = 0, this.due = 0, this.average});
+
+  factory TodayWeek.fromJson(Json json) => TodayWeek(handedIn: readInt(json['handedIn']), due: readInt(json['due']), average: readDoubleOrNull(json['average']));
+
+  final int handedIn;
+  final int due;
+  final double? average;
+
+  Json toJson() => {'handedIn': handedIn, 'due': due, 'average': average};
+}
+
+/// `GET /me/today`: the student overview.
+class TodayStudent {
+  const TodayStudent({
+    this.firstName = '',
+    required this.date,
+    this.streak = 0,
+    this.homework = const [],
+    this.justMarked,
+    this.posts = const [],
+    this.timetable = const [],
+    this.doubts = const TodayDoubts(),
+    this.week = const TodayWeek(),
+  });
+
+  factory TodayStudent.fromJson(Json json) => TodayStudent(
+    firstName: readString(json['firstName']),
+    date: readDate(json['date']),
+    streak: readInt(json['streak']),
+    homework: readList(json['homework'], StudentAssignment.fromJson),
+    justMarked: readObjectOrNull(json['justMarked'], StudentAssignment.fromJson),
+    posts: readList(json['posts'], ClassPostItem.fromJson),
+    timetable: readList(json['timetable'], TimetableEntry.fromJson),
+    doubts: TodayDoubts.fromJson(asJson(json['doubts'])),
+    week: TodayWeek.fromJson(asJson(json['week'])),
+  );
+
+  final String firstName;
+  final DateTime date;
+  final int streak;
+
+  /// Up to 3: in progress first, then to do by due date.
+  final List<HomeworkItem> homework;
+
+  /// Latest released in the last 7 days.
+  final HomeworkItem? justMarked;
+
+  /// Latest 3 across classes.
+  final List<ClassPostItem> posts;
+
+  /// Today's sessions.
+  final List<TimetableEntry> timetable;
+  final TodayDoubts doubts;
+  final TodayWeek week;
+
+  Json toJson() => {
+    'firstName': firstName,
+    'date': writeDate(date),
+    'streak': streak,
+    'homework': [for (final h in homework) h.toJson()],
+    'justMarked': justMarked?.toJson(),
+    'posts': [for (final p in posts) p.toJson()],
+    'timetable': [for (final t in timetable) t.toJson()],
+    'doubts': doubts.toJson(),
+    'week': week.toJson(),
+  };
+}
+
+// ---- Student progress (/me/progress) ----
+
+class OnTimeStats {
+  const OnTimeStats({this.onTime = 0, this.total = 0, this.missed = 0});
+
+  factory OnTimeStats.fromJson(Json json) => OnTimeStats(onTime: readInt(json['onTime']), total: readInt(json['total']), missed: readInt(json['missed']));
+
+  final int onTime;
+  final int total;
+  final int missed;
+
+  Json toJson() => {'onTime': onTime, 'total': total, 'missed': missed};
+}
+
+/// Consecutive days with any activity (hand-in or saved answer), ending today or yesterday.
+class Streak {
+  const Streak({this.current = 0, this.best = 0});
+
+  factory Streak.fromJson(Json json) => Streak(current: readInt(json['current']), best: readInt(json['best']));
+
+  final int current;
+  final int best;
+
+  Json toJson() => {'current': current, 'best': best};
+}
+
+class ProgressMark {
+  const ProgressMark({required this.assignmentId, this.title = '', this.dueAt, this.percent});
+
+  factory ProgressMark.fromJson(Json json) => ProgressMark(
+    assignmentId: readInt(json['assignmentId']),
+    title: readString(json['title']),
+    dueAt: readDateTimeOrNull(json['dueAt']),
+    percent: readDoubleOrNull(json['percent']),
+  );
+
+  final int assignmentId;
+  final String title;
+  final DateTime? dueAt;
+  final double? percent;
+
+  Json toJson() => {'assignmentId': assignmentId, 'title': title, 'dueAt': writeDateTimeOrNull(dueAt), 'percent': percent};
+}
+
+class ProgressChapter {
+  const ProgressChapter({required this.bankId, this.name = '', required this.classId, this.subject = '', this.percent});
+
+  factory ProgressChapter.fromJson(Json json) => ProgressChapter(
+    bankId: readInt(json['bankId']),
+    name: readString(json['name']),
+    classId: readInt(json['classId']),
+    subject: readString(json['subject']),
+    percent: readDoubleOrNull(json['percent']),
+  );
+
+  final int bankId;
+  final String name;
+  final int classId;
+  final String subject;
+  final double? percent;
+
+  Json toJson() => {'bankId': bankId, 'name': name, 'classId': classId, 'subject': subject, 'percent': percent};
+}
+
+/// A marking point the student most often missed.
+class MissedPoint {
+  const MissedPoint({required this.text, this.count = 0});
+
+  factory MissedPoint.fromJson(Json json) => MissedPoint(text: readString(json['text']), count: readInt(json['count']));
+
+  final String text;
+  final int count;
+
+  Json toJson() => {'text': text, 'count': count};
+}
+
+class ActivityDay {
+  const ActivityDay({required this.date, this.count = 0});
+
+  factory ActivityDay.fromJson(Json json) => ActivityDay(date: readDate(json['date']), count: readInt(json['count']));
+
+  final DateTime date;
+
+  /// Hand-ins plus saved answers.
+  final int count;
+
+  Json toJson() => {'date': writeDate(date), 'count': count};
+}
+
+/// `GET /me/progress`.
+class StudentProgress {
+  const StudentProgress({
+    this.classes = const [],
+    this.average,
+    this.averageChange,
+    this.onTime = const OnTimeStats(),
+    this.streak = const Streak(),
+    this.marks = const [],
+    this.ownAverage,
+    this.chapters = const [],
+    this.lostMarks = const [],
+    this.missedPoints = const [],
+    this.activity = const [],
+    this.goal,
+    this.piloMinutes,
+  });
+
+  factory StudentProgress.fromJson(Json json) => StudentProgress(
+    classes: readList(json['classes'], ClassRef.fromJson),
+    average: readDoubleOrNull(json['average']),
+    averageChange: readDoubleOrNull(json['averageChange']),
+    onTime: OnTimeStats.fromJson(asJson(json['onTime'])),
+    streak: Streak.fromJson(asJson(json['streak'])),
+    marks: readList(json['marks'], ProgressMark.fromJson),
+    ownAverage: readDoubleOrNull(json['ownAverage']),
+    chapters: readList(json['chapters'], ProgressChapter.fromJson),
+    lostMarks: readList(json['lostMarks'], LostMarks.fromJson),
+    missedPoints: readList(json['missedPoints'], MissedPoint.fromJson),
+    activity: readList(json['activity'], ActivityDay.fromJson),
+    goal: readObjectOrNull(json['goal'], StudyGoal.fromJson),
+    piloMinutes: json['piloMinutes'],
+  );
+
+  final List<ClassRef> classes;
+  final double? average;
+
+  /// Last 90 days vs the 90 before.
+  final double? averageChange;
+  final OnTimeStats onTime;
+  final Streak streak;
+
+  /// Last 8 marked, oldest first.
+  final List<ProgressMark> marks;
+  final double? ownAverage;
+
+  /// Weakest first.
+  final List<ProgressChapter> chapters;
+  final List<LostMarks> lostMarks;
+
+  /// Top 5.
+  final List<MissedPoint> missedPoints;
+
+  /// Last 56 days.
+  final List<ActivityDay> activity;
+  final StudyGoal? goal;
+
+  /// Reserved for the Pilo service; always null for now.
+  final Object? piloMinutes;
+
+  Json toJson() => {
+    'classes': [for (final c in classes) c.toJson()],
+    'average': average,
+    'averageChange': averageChange,
+    'onTime': onTime.toJson(),
+    'streak': streak.toJson(),
+    'marks': [for (final m in marks) m.toJson()],
+    'ownAverage': ownAverage,
+    'chapters': [for (final c in chapters) c.toJson()],
+    'lostMarks': [for (final l in lostMarks) l.toJson()],
+    'missedPoints': [for (final m in missedPoints) m.toJson()],
+    'activity': [for (final a in activity) a.toJson()],
+    'goal': goal?.toJson(),
+    'piloMinutes': piloMinutes,
   };
 }

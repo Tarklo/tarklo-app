@@ -74,7 +74,7 @@ class _Summary extends StatelessWidget {
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: '${d.questions.length}', style: mono),
+              TextSpan(text: '${d.questionCount}', style: mono),
               TextSpan(text: ' · ${typeMixLine(d.questions)}'),
             ],
           ),
@@ -83,6 +83,7 @@ class _Summary extends StatelessWidget {
       ),
       ('Marks', Text('${d.totalMarks}', style: mono), AssignStep.questions),
       ('Title', Text(d.title.trim()), AssignStep.settings),
+      ('Kind', Text(d.kind.label), AssignStep.settings),
       if (d.instructions.trim().isNotEmpty) ('Instructions', Text(d.instructions.trim(), maxLines: 3, overflow: TextOverflow.ellipsis), AssignStep.settings),
       ('Due', due == null ? const Text('No due date') : Text(dueLine(due)), AssignStep.settings),
       ('Options', Text(optionsLine(d)), AssignStep.settings),
@@ -262,13 +263,14 @@ class _StudentPreview extends StatelessWidget {
                     style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
                   ),
                   const SizedBox(height: 2),
-                  Text('${questionCount(d.questions.length)} · ${tkMarksLabel(d.totalMarks)}', style: small),
+                  Text('${questionCount(d.questionCount)} · ${tkMarksLabel(d.totalMarks)}', style: small),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 6,
                     runSpacing: 6,
                     children: [
                       if (due != null) _CalmPill(label: '${studentDue(due, now)}, ${timeLabel(due)}', icon: LucideIcons.calendar, tone: TkTone.cobalt),
+                      _CalmPill(label: d.kind.label, icon: kindIcon(d.kind)),
                       const _CalmPill(label: 'Not started'),
                     ],
                   ),
@@ -300,7 +302,7 @@ class _StudentPreview extends StatelessWidget {
                 ],
               ),
             ),
-            if (q != null) ...[const SizedBox(height: 12), card(_FirstQuestion(question: q, count: d.questions.length))],
+            if (q != null) ...[const SizedBox(height: 12), card(_FirstQuestion(question: q, count: d.questionCount))],
           ],
         ),
       ),
@@ -339,7 +341,9 @@ class _CalmPill extends StatelessWidget {
   }
 }
 
-/// Question 1 as the student reads it: body-lg (17/28), options to choose from, or a box to answer in.
+/// Question 1 as the student reads it: body-lg (17/28), then what they answer with: options,
+/// blanks in the sentence, a choice per List I row, items to put in order, or a box. A group
+/// shows its stimulus, then part (a).
 class _FirstQuestion extends StatelessWidget {
   const _FirstQuestion({required this.question, required this.count});
 
@@ -350,8 +354,105 @@ class _FirstQuestion extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final q = question;
-    final multi = q.type == QuestionType.msq;
-    final options = q.options.take(4).toList();
+    final group = q.isGroup ? q.source : null;
+    final part = group == null ? q.source : group.children.firstOrNull;
+    final type = q.type.questionType ?? part?.questionType ?? QuestionType.subjective;
+    final body = TkType.sans(fontSize: 17, color: tk.ink).copyWith(height: 28 / 17);
+    final rawText = part?.text ?? q.text;
+    final heading = group == null ? '' : group.title.trim();
+    final stimulus = group == null ? '' : group.stimulus.trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Question 1 of $count', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+        const SizedBox(height: 8),
+        if (group != null) ...[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(color: tk.paperSunk, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (heading.isNotEmpty)
+                  Text(
+                    heading,
+                    style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
+                  ),
+                if (stimulus.isNotEmpty)
+                  Text(
+                    stimulus,
+                    style: TkType.sans(fontSize: 15, color: tk.ink).copyWith(height: 22 / 15),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (part != null)
+            Text(
+              'Part (a)',
+              style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.inkMuted),
+            ),
+          const SizedBox(height: 2),
+        ],
+        if (group == null || part != null)
+          if (type == QuestionType.fillBlank) _BlankText(text: rawText, style: body) else Text(plainText(rawText), style: body),
+        const SizedBox(height: 12),
+        if (group == null || part != null) _AnswerArea(type: type, part: part, fallbackOptions: q.options),
+      ],
+    );
+  }
+}
+
+/// A fill-in-the-blanks sentence with a short box where each blank goes.
+class _BlankText extends StatelessWidget {
+  const _BlankText({required this.text, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final pieces = text.split(RegExp(r'\{\{\s*\d+\s*\}\}'));
+    return Text.rich(
+      TextSpan(
+        style: style,
+        children: [
+          for (var i = 0; i < pieces.length; i++) ...[
+            TextSpan(text: pieces[i]),
+            if (i < pieces.length - 1)
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Container(
+                  width: 84,
+                  height: 26,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  decoration: BoxDecoration(
+                    color: tk.paperSunk,
+                    borderRadius: BorderRadius.circular(TkSize.radiusSm),
+                    border: Border.all(color: tk.rule),
+                  ),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _AnswerArea extends StatelessWidget {
+  const _AnswerArea({required this.type, required this.part, required this.fallbackOptions});
+
+  final QuestionType type;
+  final QuestionSummary? part;
+  final List<String> fallbackOptions;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final p = part;
     Widget answerBox(String hint, {bool mono = false, double height = 44}) => Container(
       width: double.infinity,
       height: height,
@@ -366,50 +467,81 @@ class _FirstQuestion extends StatelessWidget {
         style: mono ? TkType.mono(fontSize: 15, color: tk.inkMuted) : TkType.sans(fontSize: 15, color: tk.inkMuted),
       ),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Question 1 of $count', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
-        const SizedBox(height: 8),
-        Text(
-          q.text,
-          style: TkType.sans(fontSize: 17, color: tk.ink).copyWith(height: 28 / 17),
+    Widget row(Widget leading, String text, {Widget? trailing}) => Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(TkSize.radiusMd),
+          border: Border.all(color: tk.rule),
         ),
-        const SizedBox(height: 12),
-        if (options.isNotEmpty)
-          for (final o in options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(TkSize.radiusMd),
-                  border: Border.all(color: tk.rule),
+        child: Row(
+          children: [
+            leading,
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text, style: TkType.sans(fontSize: 15, color: tk.ink)),
+            ),
+            ?trailing,
+          ],
+        ),
+      ),
+    );
+
+    switch (type) {
+      case QuestionType.mcq:
+      case QuestionType.msq:
+        final multi = type == QuestionType.msq;
+        final options = (p?.options ?? fallbackOptions).take(4);
+        return Column(
+          children: [
+            for (final o in options)
+              row(
+                Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    shape: multi ? BoxShape.rectangle : BoxShape.circle,
+                    borderRadius: multi ? BorderRadius.circular(5) : null,
+                    border: Border.all(color: tk.ruleStrong, width: 1.5),
+                  ),
                 ),
-                child: Row(
+                o,
+              ),
+          ],
+        );
+      case QuestionType.nat:
+        return answerBox('Type your answer', mono: true);
+      case QuestionType.subjective:
+        return answerBox('Write your answer', height: 72);
+      case QuestionType.fillBlank:
+        return const SizedBox.shrink();
+      case QuestionType.match:
+        final left = p?.left ?? const <String>[];
+        return Column(
+          children: [
+            for (final (i, l) in left.take(4).indexed)
+              row(
+                Text(
+                  String.fromCharCode(65 + i),
+                  style: TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.inkMuted),
+                ),
+                l,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 18,
-                      height: 18,
-                      decoration: BoxDecoration(
-                        shape: multi ? BoxShape.rectangle : BoxShape.circle,
-                        borderRadius: multi ? BorderRadius.circular(5) : null,
-                        border: Border.all(color: tk.ruleStrong, width: 1.5),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(o, style: TkType.sans(fontSize: 15, color: tk.ink)),
-                    ),
+                    Text('Choose', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+                    Icon(LucideIcons.chevronDown, size: 16, color: tk.inkMuted),
                   ],
                 ),
               ),
-            )
-        else if (q.type == QuestionType.nat)
-          answerBox('Type your answer', mono: true)
-        else if (q.type == QuestionType.subjective)
-          answerBox('Write your answer', height: 72),
-      ],
-    );
+          ],
+        );
+      case QuestionType.ordering:
+        // Students get the items shuffled; the preview just turns the list once.
+        final items = p?.items ?? const <String>[];
+        final shown = items.length < 2 ? items : [...items.skip(1), items.first];
+        return Column(children: [for (final t in shown.take(5)) row(Icon(LucideIcons.gripVertical, size: 16, color: tk.inkMuted), t)]);
+    }
   }
 }

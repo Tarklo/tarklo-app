@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -160,6 +162,13 @@ void main() {
   // The test font is about twice as wide as Lexend, so passing here leaves room to spare.
   for (final width in [380.0, 720.0, 1000.0, 1440.0]) {
     testWidgets('every step and source lays out at ${width.toInt()}px', (tester) async {
+      server.bankQuestions = [
+        ...server.bankQuestions,
+        groupJson(7, 'Series circuit', 'A 6 V battery, a 2 Ω and a 4 Ω resistor are in series with an ammeter.', [
+          question(30, 'fill_blank', 'The SI unit of current is the {{1}}.', 1),
+          question(31, 'nat', 'Find the potential difference across the 4 Ω resistor.', 2),
+        ]),
+      ];
       final router = await open(tester, '/assignments/new/class?class=3&paper=5', size: Size(width, 900));
       final compact = width < 560;
       Future<void> tap(String text) async {
@@ -177,6 +186,8 @@ void main() {
           expect(find.text("Ohm's law quiz"), findsWidgets);
           await tap(compact ? 'Banks' : 'Question banks');
           expect(find.text('Find the power of a lens of focal length 50 cm.'), findsOneWidget);
+          expect(find.textContaining('Group · 2 parts · 3 marks'), findsOneWidget);
+          await tap('Series circuit');
           await tap(compact ? 'Past work' : 'Past assignments');
           expect(find.textContaining('got it right'), findsOneWidget);
         }
@@ -186,4 +197,32 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Settings: kind chips (Test turns Pilo hints off) and a late-work date; Review shows the kind', (tester) async {
+    final router = await open(tester, '/assignments/new/settings?class=3&paper=5');
+    expect(where(router), '/assignments/new/settings?class=3&paper=5');
+    for (final k in ['Practice', 'Worksheet', 'Test', 'Quiz', 'Practice set']) {
+      expect(find.text(k), findsOneWidget);
+    }
+    await tester.ensureVisible(find.text('Let Pilo give hints'));
+    await tester.tap(find.text('Let Pilo give hints'));
+    await tester.pumpAndSettle();
+    var pilo = find.ancestor(of: find.text('Let Pilo give hints'), matching: find.byType(Semantics)).first;
+    expect(tester.getSemantics(pilo).flagsCollection.isToggled, Tristate.isTrue);
+    await tester.ensureVisible(find.text('Test'));
+    await tester.tap(find.text('Test'));
+    await tester.pumpAndSettle();
+    expect(find.text("Pilo's hints start off for a test."), findsOneWidget);
+    pilo = find.ancestor(of: find.text('Let Pilo give hints'), matching: find.byType(Semantics)).first;
+    expect(tester.getSemantics(pilo).flagsCollection.isToggled, Tristate.isFalse);
+
+    expect(find.text('Accept late work until'), findsOneWidget);
+    expect(find.text('Any time'), findsOneWidget);
+
+    router.go('/assignments/new/review?class=3&paper=5');
+    await tester.pumpAndSettle();
+    expect(find.text('Kind'), findsOneWidget);
+    expect(find.text('Test'), findsNWidgets(2), reason: 'the summary row and the student preview pill');
+    expect(tester.takeException(), isNull);
+  });
 }

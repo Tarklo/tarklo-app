@@ -128,3 +128,79 @@ Object? Function(RequestOptions o) echoSections(int id, Map<int, Map<String, Obj
   ];
   return detailJson(id, status: status, sections: sections, target: target, title: title);
 };
+
+// ---- The new types and groups ----
+
+Map<String, Object?> _base(int id, String type, String text, {int points = 2, String difficulty = 'medium', String working = 'none'}) => {
+  ...questionJson(id, type: type, points: points, difficulty: difficulty),
+  'text': text,
+  'options': <String>[],
+  'answerIndex': null,
+  'working': {'policy': working, 'methodMarks': 0},
+};
+
+Map<String, Object?> fillBlankJson(int id, {String working = 'none'}) => {
+  ..._base(id, 'fill_blank', 'The SI unit of current is the {{1}}, and resistance is measured in {{2}}.', working: working),
+  'blanks': [
+    {
+      'id': 1,
+      'kind': 'text',
+      'accepted': ['ampere'],
+    },
+    {
+      'id': 2,
+      'kind': 'text',
+      'accepted': ['ohm', 'ohms'],
+    },
+  ],
+};
+
+Map<String, Object?> matchJson(int id, {bool matrix = false}) => {
+  ..._base(id, 'match', 'Match each quantity in List I with its SI unit in List II.', points: 3),
+  'left': ['Current', 'Potential difference', 'Power'],
+  'right': ['watt', 'ohm', 'ampere', 'volt'],
+  'pairs': matrix
+      ? [
+          [0, 2],
+          [1, 3],
+          [1, 1],
+          [2, 0],
+        ]
+      : [
+          [0, 2],
+          [1, 3],
+          [2, 0],
+        ],
+  'matchMode': matrix ? 'many_to_many' : 'one_to_one',
+};
+
+Map<String, Object?> orderingJson(int id) => {
+  ..._base(id, 'ordering', "Put the steps for verifying Ohm's law in order.", points: 3),
+  'items': ['Connect the ammeter in series', 'Close the key and note both readings', 'Change the current and repeat', 'Plot V against I'],
+};
+
+/// A group of an MCQ (1), a numerical asking for working (2) and a written part with its own
+/// difficulty (3, hard). The group itself is medium.
+Map<String, Object?> groupJson(int id) {
+  final parts = [
+    {
+      ...questionJson(id * 10 + 1, type: 'mcq', difficulty: ''),
+      'text': 'The two resistors carry the same',
+      'options': ['current', 'voltage'],
+      'answerIndex': 0,
+    },
+    {..._base(id * 10 + 2, 'nat', 'Find the potential difference across the 4 Ω resistor.', difficulty: '', working: 'required'), 'answer': '4 V'},
+    {..._base(id * 10 + 3, 'subjective', 'What happens if the 2 Ω resistor is replaced by a 6 Ω one?', points: 3, difficulty: 'hard'), 'idealAnswer': 'It falls to 0.6 A'},
+  ];
+  return {
+    ...questionJson(id, type: 'group', points: 6, difficulty: 'medium'),
+    'text': '',
+    'options': <String>[],
+    'answerIndex': null,
+    'title': 'Series circuit',
+    'stimulus': 'A 6 V battery, a 2 Ω and a 4 Ω resistor are in series with an ammeter.',
+    'children': [
+      for (final (i, p) in parts.indexed) {...p, 'groupId': id, 'position': i + 1},
+    ],
+  };
+}

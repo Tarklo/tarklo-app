@@ -291,6 +291,10 @@ abstract final class TkQuestionTypes {
     'mcq' => LucideIcons.circleDot,
     'msq' => LucideIcons.squareCheck,
     'nat' => LucideIcons.hash,
+    'fill_blank' => LucideIcons.textCursorInput,
+    'match' => LucideIcons.gitCompareArrows,
+    'ordering' => LucideIcons.listOrdered,
+    'group' => LucideIcons.layers,
     _ => LucideIcons.alignLeft,
   };
 
@@ -298,6 +302,10 @@ abstract final class TkQuestionTypes {
     'mcq' => 'MCQ',
     'msq' => 'MSQ',
     'nat' => 'Numerical',
+    'fill_blank' => 'Blanks',
+    'match' => 'Match',
+    'ordering' => 'Ordering',
+    'group' => 'Group',
     _ => 'Written',
   };
 }

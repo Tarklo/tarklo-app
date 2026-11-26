@@ -209,18 +209,20 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
   /// while those are still empty. Returns how many were added.
   int addPaper(PaperDetail paper) {
     final d = state.draft;
-    final items = [
-      for (final s in paper.sections)
-        for (final q in s.items) PickedQuestion.fromSummary(q),
-    ];
-    final fresh = <PickedQuestion>[];
-    for (final q in items) {
-      if (!d.contains(q.ref) && !fresh.any((f) => f.ref == q.ref)) fresh.add(q);
+    var list = d.questions;
+    var added = 0;
+    for (final s in paper.sections) {
+      for (final q in s.items) {
+        final next = withPicked(list, PickedQuestion.fromSummary(q));
+        if (next == null) continue;
+        list = next;
+        added++;
+      }
     }
     emit(
       state.copyWith(
         draft: d.copyWith(
-          questions: [...d.questions, ...fresh],
+          questions: list,
           sourcePaperId: paper.id,
           title: d.title.trim().isEmpty ? paper.title : null,
           instructions: d.instructions.trim().isEmpty && paper.instructions.trim().isNotEmpty ? paper.instructions.trim() : null,
@@ -228,17 +230,21 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
         errors: state.errors.copyWith(questions: false),
       ),
     );
-    return fresh.length;
+    return added;
   }
 
+  /// Ticks or unticks [q]. Ticking a group takes the place of any of its parts picked on their
+  /// own; a part of a picked group can't be ticked by itself.
   void toggleQuestion(PickedQuestion q) {
     if (state.draft.contains(q.ref)) {
       removeQuestion(q.ref);
       return;
     }
+    final next = withPicked(state.draft.questions, q);
+    if (next == null) return;
     emit(
       state.copyWith(
-        draft: state.draft.copyWith(questions: [...state.draft.questions, q]),
+        draft: state.draft.copyWith(questions: next),
         errors: state.errors.copyWith(questions: false),
       ),
     );
@@ -283,7 +289,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
     loadBankQuestions();
   }
 
-  void setTypeFilter(QuestionType? type) {
+  void setTypeFilter(ItemType? type) {
     if (type == state.typeFilter) return;
     emit(state.copyWith(typeFilter: type));
     loadBankQuestions();
@@ -342,7 +348,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
     emit(
       state.copyWith(
         draft: state.draft.copyWith(dueDay: presetDay(preset, now()), duePreset: preset),
-        errors: state.errors.copyWith(due: null),
+        errors: state.errors.copyWith(due: null, late: null),
       ),
     );
   }
@@ -352,7 +358,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
     emit(
       state.copyWith(
         draft: state.draft.copyWith(dueDay: d, duePreset: presetFor(d, now())),
-        errors: state.errors.copyWith(due: null),
+        errors: state.errors.copyWith(due: null, late: null),
       ),
     );
   }
@@ -367,6 +373,25 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
   void setOptions({bool? allowLate, bool? shuffle, bool? piloHints, bool? showAnswers}) => emit(
     state.copyWith(
       draft: state.draft.copyWith(allowLate: allowLate, shuffle: shuffle, piloHints: piloHints, showAnswers: showAnswers),
+      errors: allowLate == false ? state.errors.copyWith(late: null) : null,
+    ),
+  );
+
+  /// Practice, worksheet, test…; a test starts with Pilo's hints off.
+  void setKind(AssignmentKind kind) {
+    if (kind == state.draft.kind) return;
+    emit(
+      state.copyWith(
+        draft: state.draft.copyWith(kind: kind, piloHints: kind == AssignmentKind.test ? false : null),
+      ),
+    );
+  }
+
+  /// The last day late work is accepted; null = any time.
+  void setLateUntil(DateTime? day) => emit(
+    state.copyWith(
+      draft: state.draft.copyWith(lateUntilDay: day == null ? null : DateTime(day.year, day.month, day.day)),
+      errors: state.errors.copyWith(late: null),
     ),
   );
 
@@ -387,9 +412,9 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
         ok = d.questions.isNotEmpty;
         e = e.copyWith(questions: !ok);
       case AssignStep.settings:
-        final t = titleError(d), due = dueError(d, now());
-        ok = t == null && due == null;
-        e = e.copyWith(title: t, due: due);
+        final t = titleError(d), due = dueError(d, now()), late = lateError(d);
+        ok = t == null && due == null && late == null;
+        e = e.copyWith(title: t, due: due, late: late);
       case AssignStep.review || AssignStep.assigned:
         ok = true;
     }
@@ -451,19 +476,12 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
     return null;
   }
 
-  /// "Also save as a paper": objective questions in Section A, written ones after them.
+  /// "Also save as a paper": objective questions, short answers and long answers in sections
+  /// A, B and C (empty ones left out).
   Future<void> saveAsPaper() async {
     if (state.paperSave != SubmitStatus.idle) return;
     emit(state.copyWith(paperSave: SubmitStatus.busy, paperSaveError: null));
     final d = state.draft;
-    final objective = [
-      for (final q in d.questions)
-        if (q.type.isObjective) q.ref,
-    ];
-    final written = [
-      for (final q in d.questions)
-        if (!q.type.isObjective) q.ref,
-    ];
     final first = state.pickedClasses.isEmpty ? null : state.pickedClasses.first;
     final notes = d.instructions.trim();
     try {
@@ -474,10 +492,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
           subject: first == null || first.subject.isEmpty ? null : first.subject,
           targetMarks: d.totalMarks,
           instructions: notes.isEmpty ? null : notes,
-          sections: [
-            if (objective.isNotEmpty) SectionInput(name: 'Section A', note: 'Objective questions', items: objective),
-            if (written.isNotEmpty) SectionInput(name: objective.isEmpty ? 'Section A' : 'Section B', note: 'Written answers', items: written),
-          ],
+          sections: paperSections(d.questions),
         ),
       );
       if (!isClosed) emit(state.copyWith(paperSave: SubmitStatus.success));

@@ -14,7 +14,7 @@ import 'widgets/class_form_drawer.dart';
 import 'widgets/common.dart';
 
 /// The teacher's classes: a card per class, then the chosen class with Stream, Assignments,
-/// Students and Marks. The choice lives in the URL: `/classes?class=4&tab=assignments&assignment=9`.
+/// Students, Attendance, Marks and Materials. The choice lives in the URL: `/classes?class=4&tab=assignments&assignment=9`.
 /// Opened with an assignment that has work to mark (Today's "Start marking"), the marking drawer
 /// opens straight away.
 class ClassesPage extends StatelessWidget {
@@ -22,7 +22,7 @@ class ClassesPage extends StatelessWidget {
 
   final int? classId;
 
-  /// stream | assignments | students | marks
+  /// stream | assignments | students | attendance | marks | materials
   final String? tab;
 
   /// Opens that assignment in the Assignments tab.

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../api/api.dart';
 import '../../../ui/ui.dart';
 import '../state/paper_logic.dart';
+import 'sheet_question.dart';
 
 /// The live A4 preview: Set A / Set B, the Answer key switch, and the paper-white sheet.
 class PaperPreview extends StatelessWidget {
@@ -260,9 +261,9 @@ class PaperSheet extends StatelessWidget {
                   child: fresh.contains(q.ref)
                       ? TkEntrance(
                           offset: 8,
-                          child: _Question(number: ++n, q: q, showKey: showKey, setB: setB),
+                          child: SheetQuestion(number: ++n, q: q, showKey: showKey, setB: setB),
                         )
-                      : _Question(number: ++n, q: q, showKey: showKey, setB: setB),
+                      : SheetQuestion(number: ++n, q: q, showKey: showKey, setB: setB),
                 ),
             ],
             if (sections.isEmpty)
@@ -272,77 +273,6 @@ class PaperSheet extends StatelessWidget {
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Question extends StatelessWidget {
-  const _Question({required this.number, required this.q, required this.showKey, required this.setB});
-
-  final int number;
-  final QuestionSummary q;
-  final bool showKey, setB;
-
-  static const _pen = TarkloColors.day;
-
-  @override
-  Widget build(BuildContext context) {
-    final base = DefaultTextStyle.of(context).style;
-    final key = base.copyWith(color: _pen.cobalt, fontWeight: FontWeight.w600);
-    final opts = printedOptions(q, setB: setB);
-    final objective = opts.options.isNotEmpty;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 7),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(width: 20, child: Text('$number.')),
-          const SizedBox(width: 4),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(q.text),
-                if (q.type == QuestionType.msq) Text('Choose every correct option.', style: base.copyWith(fontSize: 9.5, color: _pen.inkMuted)),
-                if (objective)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: LayoutBuilder(
-                      builder: (context, c) {
-                        final half = ((c.maxWidth - 10) / 2).floorToDouble();
-                        return Wrap(
-                          spacing: 10,
-                          runSpacing: 1,
-                          children: [
-                            for (var i = 0; i < opts.options.length; i++)
-                              SizedBox(
-                                width: half,
-                                child: AnimatedDefaultTextStyle(
-                                  duration: TkMotion.of(context, const Duration(milliseconds: 160)),
-                                  style: showKey && opts.isKey(i) ? key : base,
-                                  child: Text('(${optionLetter(i)}) ${opts.options[i]}'),
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                if (showKey && !objective) Text('Answer: ${answerText(q, setB: setB)}', style: key),
-              ],
-            ),
-          ),
-          const SizedBox(width: 4),
-          SizedBox(
-            width: 22,
-            child: Text(
-              '[${q.points}]',
-              textAlign: TextAlign.right,
-              style: base.copyWith(color: _pen.inkMuted),
-            ),
-          ),
-        ],
       ),
     );
   }

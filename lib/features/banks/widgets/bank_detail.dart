@@ -6,6 +6,7 @@ import 'package:tarklo/api/api.dart';
 import '../../../ui/ui.dart';
 import '../state/banks_cubit.dart';
 import 'bank_stats.dart';
+import 'editor/question_editor.dart';
 import 'form_bits.dart';
 import 'question_card.dart';
 import 'type_tabs.dart';
@@ -14,18 +15,31 @@ import 'type_tabs.dart';
 class DetailCallbacks {
   const DetailCallbacks({required this.addQuestion, required this.editBank, required this.deleteBank, required this.clearSearch, required this.askZuro});
 
-  final ValueChanged<QuestionType> addQuestion;
+  final ValueChanged<EditorKind> addQuestion;
   final void Function({bool tags}) editBank;
   final VoidCallback deleteBank, clearSearch, askZuro;
 }
 
-/// The Add question menu: one row per type.
-List<TkMenuItem> addQuestionItems(ValueChanged<QuestionType> onPick) => [
-  TkMenuItem(label: 'Multiple choice', icon: LucideIcons.circleDot, trailing: 'MCQ', onTap: () => onPick(QuestionType.mcq)),
-  TkMenuItem(label: 'Pick all that apply', icon: LucideIcons.squareCheck, trailing: 'MSQ', onTap: () => onPick(QuestionType.msq)),
-  TkMenuItem(label: 'Numerical answer', icon: LucideIcons.hash, onTap: () => onPick(QuestionType.nat)),
-  TkMenuItem(label: 'Written answer', icon: LucideIcons.alignLeft, onTap: () => onPick(QuestionType.subjective)),
-];
+/// The Add question menu: every type, a question group, then the ready-made formats.
+List<TkMenuItem> addQuestionItems(ValueChanged<EditorKind> onPick) {
+  TkMenuItem item(EditorKind k, {String? trailing}) => TkMenuItem(label: k.title, icon: editorIcon(k), trailing: trailing, onTap: () => onPick(k));
+  return [
+    item(EditorKind.mcq, trailing: 'MCQ'),
+    item(EditorKind.msq, trailing: 'MSQ'),
+    item(EditorKind.nat),
+    item(EditorKind.subjective),
+    item(EditorKind.fillBlank),
+    item(EditorKind.match),
+    item(EditorKind.ordering),
+    const TkMenuItem.divider(),
+    item(EditorKind.group, trailing: 'passage + parts'),
+    const TkMenuItem.divider(),
+    const TkMenuItem.header('Ready-made formats'),
+    item(EditorKind.trueFalse),
+    item(EditorKind.assertionReason),
+    item(EditorKind.essay),
+  ];
+}
 
 /// The chosen bank: name and options, stats, Zuro's tip, the type tabs and sort, and its questions.
 class BankDetail extends StatelessWidget {
@@ -163,13 +177,13 @@ class _Header extends StatelessWidget {
 class AddQuestionButton extends StatelessWidget {
   const AddQuestionButton({super.key, required this.onPick, this.alignRight = true});
 
-  final ValueChanged<QuestionType> onPick;
+  final ValueChanged<EditorKind> onPick;
   final bool alignRight;
 
   @override
   Widget build(BuildContext context) {
     return TkMenu(
-      width: 260,
+      width: 290,
       alignRight: alignRight,
       items: addQuestionItems(onPick),
       builder: (context, open, isOpen) =>
@@ -191,7 +205,7 @@ class _Toolbar extends StatelessWidget {
     final mix = typeMixOf(qs);
     final tabs = SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      child: TypeTabs(selected: state.filter, total: qs.length, counts: {for (final t in QuestionType.values) t: mix.count(t)}, onChanged: cubit.setFilter),
+      child: TypeTabs(selected: state.filter, total: qs.length, counts: {for (final t in ItemType.values) t: mix.count(t)}, onChanged: cubit.setFilter),
     );
     final sort = _SortButton(sort: state.sort, onChanged: cubit.setSort);
     return LayoutBuilder(
@@ -292,7 +306,8 @@ class _Questions extends StatelessWidget {
       layoutBuilder: (current, previous) => Stack(
         alignment: Alignment.topCenter,
         children: [
-          ...previous.map((p) => Positioned.fill(child: ClipRect(child: p))),
+          // The outgoing list keeps its own height; the stack (sized by the new one) clips it.
+          ...previous.map((p) => Positioned(left: 0, right: 0, top: 0, child: p)),
           ?current,
         ],
       ),
@@ -336,12 +351,17 @@ class _Questions extends StatelessWidget {
     }
     final type = state.filter;
     return EmptyArt(
-      title: 'No ${type?.label.toLowerCase() ?? ''} questions here yet',
+      title: type == null ? 'No questions here yet' : (type.isGroup ? 'No question groups here yet' : 'No ${typeShortLabel(type).toLowerCase()} questions here yet'),
       body: 'Switch to All, or add one of this type.',
       actions: [
         TkButton(label: 'Show all', variant: TkButtonVariant.outline, onPressed: () => cubit.setFilter(null)),
         if (type != null)
-          TkButton(label: 'Add ${typeLongLabel(type).toLowerCase()}', icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: () => callbacks.addQuestion(type)),
+          TkButton(
+            label: 'Add ${typeLongLabel(type).toLowerCase()}',
+            icon: LucideIcons.plus,
+            variant: TkButtonVariant.outline,
+            onPressed: () => callbacks.addQuestion(EditorKind.forItem(type)),
+          ),
       ],
     );
   }

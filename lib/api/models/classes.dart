@@ -79,6 +79,8 @@ class ClassSummary {
     this.studentsPreview = const [],
     this.archived = false,
     required this.createdAt,
+    this.muted = false,
+    this.teacherName = '',
   });
 
   factory ClassSummary.fromJson(Json json) => ClassSummary(
@@ -96,6 +98,8 @@ class ClassSummary {
     studentsPreview: readList(json['studentsPreview'], UserRef.fromJson),
     archived: readBool(json['archived']),
     createdAt: readDateTime(json['createdAt']),
+    muted: readBool(json['muted']),
+    teacherName: readString(json['teacherName']),
   );
 
   final int id;
@@ -119,6 +123,12 @@ class ClassSummary {
   final bool archived;
   final DateTime createdAt;
 
+  /// Students: notifications from this class are muted.
+  final bool muted;
+
+  /// The owner's display name.
+  final String teacherName;
+
   ClassSummary copyWith({
     String? name,
     String? subject,
@@ -132,6 +142,8 @@ class ClassSummary {
     NextDue? nextDue,
     List<UserRef>? studentsPreview,
     bool? archived,
+    bool? muted,
+    String? teacherName,
   }) => ClassSummary(
     id: id,
     name: name ?? this.name,
@@ -147,6 +159,8 @@ class ClassSummary {
     studentsPreview: studentsPreview ?? this.studentsPreview,
     archived: archived ?? this.archived,
     createdAt: createdAt,
+    muted: muted ?? this.muted,
+    teacherName: teacherName ?? this.teacherName,
   );
 
   Json toJson() => {
@@ -164,6 +178,8 @@ class ClassSummary {
     'studentsPreview': [for (final s in studentsPreview) s.toJson()],
     'archived': archived,
     'createdAt': writeDateTime(createdAt),
+    'muted': muted,
+    'teacherName': teacherName,
   };
 }
 
@@ -455,4 +471,257 @@ class MarksGrid {
     'rows': [for (final r in rows) r.toJson()],
     'classAverage': classAverage,
   };
+}
+
+// ---- Attendance ----
+
+enum AttendanceStatus {
+  present('present', 'Present'),
+  late('late', 'Late'),
+  absent('absent', 'Absent');
+
+  const AttendanceStatus(this.wire, this.label);
+
+  final String wire;
+  final String label;
+
+  /// Null = not marked.
+  static AttendanceStatus? fromWireOrNull(Object? wire) {
+    for (final value in values) {
+      if (value.wire == wire) return value;
+    }
+    return null;
+  }
+
+  static AttendanceStatus fromWire(Object? wire) => fromWireOrNull(wire) ?? absent;
+}
+
+class AttendanceCounts {
+  const AttendanceCounts({this.present = 0, this.late = 0, this.absent = 0, this.unmarked = 0});
+
+  factory AttendanceCounts.fromJson(Json json) =>
+      AttendanceCounts(present: readInt(json['present']), late: readInt(json['late']), absent: readInt(json['absent']), unmarked: readInt(json['unmarked']));
+
+  final int present;
+  final int late;
+  final int absent;
+  final int unmarked;
+
+  int get total => present + late + absent + unmarked;
+
+  Json toJson() => {'present': present, 'late': late, 'absent': absent, 'unmarked': unmarked};
+}
+
+class AttendanceRow {
+  const AttendanceRow({required this.student, this.rollNo = '', this.status, this.monthRate, this.last5 = const []});
+
+  factory AttendanceRow.fromJson(Json json) => AttendanceRow(
+    student: UserRef.fromJson(asJson(json['student'])),
+    rollNo: readString(json['rollNo']),
+    status: AttendanceStatus.fromWireOrNull(json['status']),
+    monthRate: readDoubleOrNull(json['monthRate']),
+    last5: json['last5'] is List ? [for (final s in json['last5'] as List) AttendanceStatus.fromWireOrNull(s)] : const [],
+  );
+
+  final UserRef student;
+  final String rollNo;
+
+  /// Null when not marked for this date.
+  final AttendanceStatus? status;
+
+  /// Present or late ÷ marked days over the last 30 days; null with no marked days.
+  final double? monthRate;
+
+  /// Status on the class's 5 most recently marked dates, newest first (null where unmarked).
+  final List<AttendanceStatus?> last5;
+
+  AttendanceRow copyWith({AttendanceStatus? status}) => AttendanceRow(student: student, rollNo: rollNo, status: status ?? this.status, monthRate: monthRate, last5: last5);
+
+  Json toJson() => {
+    'student': student.toJson(),
+    'rollNo': rollNo,
+    'status': status?.wire,
+    'monthRate': monthRate,
+    'last5': [for (final s in last5) s?.wire],
+  };
+}
+
+/// `GET|PUT /classes/{id}/attendance`: one date's register.
+class AttendanceSheet {
+  const AttendanceSheet({required this.date, this.session, this.counts = const AttendanceCounts(), this.rows = const []});
+
+  factory AttendanceSheet.fromJson(Json json) => AttendanceSheet(
+    date: readDate(json['date']),
+    session: readObjectOrNull(json['session'], Session.fromJson),
+    counts: AttendanceCounts.fromJson(asJson(json['counts'])),
+    rows: readList(json['rows'], AttendanceRow.fromJson),
+  );
+
+  final DateTime date;
+
+  /// The class's first session on this date, if any.
+  final Session? session;
+  final AttendanceCounts counts;
+  final List<AttendanceRow> rows;
+
+  Json toJson() => {
+    'date': writeDate(date),
+    'session': session?.toJson(),
+    'counts': counts.toJson(),
+    'rows': [for (final r in rows) r.toJson()],
+  };
+}
+
+/// A date in the attendance day picker.
+class AttendanceDay {
+  const AttendanceDay({required this.date, this.session, this.marked = false});
+
+  factory AttendanceDay.fromJson(Json json) =>
+      AttendanceDay(date: readDate(json['date']), session: readObjectOrNull(json['session'], Session.fromJson), marked: readBool(json['marked']));
+
+  final DateTime date;
+  final Session? session;
+
+  /// Any student has a record for this date.
+  final bool marked;
+
+  Json toJson() => {'date': writeDate(date), 'session': session?.toJson(), 'marked': marked};
+}
+
+class AttendanceRecordInput {
+  const AttendanceRecordInput({required this.studentId, required this.status});
+
+  final String studentId;
+  final AttendanceStatus status;
+
+  Json toJson() => {'studentId': studentId, 'status': status.wire};
+}
+
+/// One of the calling student's attendance records.
+class StudentAttendance {
+  const StudentAttendance({required this.classId, this.className = '', required this.date, this.sessionId, this.status = AttendanceStatus.present});
+
+  factory StudentAttendance.fromJson(Json json) => StudentAttendance(
+    classId: readInt(json['classId']),
+    className: readString(json['className']),
+    date: readDate(json['date']),
+    sessionId: readIntOrNull(json['sessionId']),
+    status: AttendanceStatus.fromWire(json['status']),
+  );
+
+  final int classId;
+  final String className;
+  final DateTime date;
+  final int? sessionId;
+  final AttendanceStatus status;
+
+  Json toJson() => {'classId': classId, 'className': className, 'date': writeDate(date), 'sessionId': sessionId, 'status': status.wire};
+}
+
+// ---- Materials ----
+
+enum MaterialKind {
+  file('file'),
+  video('video'),
+  link('link');
+
+  const MaterialKind(this.wire);
+
+  final String wire;
+
+  static MaterialKind fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => link);
+}
+
+/// The contract's `Material`, renamed so it doesn't clash with Flutter's `Material` widget.
+class ClassMaterial {
+  const ClassMaterial({
+    required this.id,
+    required this.classId,
+    this.title = '',
+    this.kind = MaterialKind.link,
+    this.url = '',
+    this.upload,
+    required this.author,
+    required this.createdAt,
+  });
+
+  factory ClassMaterial.fromJson(Json json) => ClassMaterial(
+    id: readInt(json['id']),
+    classId: readInt(json['classId']),
+    title: readString(json['title']),
+    kind: MaterialKind.fromWire(json['kind']),
+    url: readString(json['url']),
+    upload: readObjectOrNull(json['upload'], Upload.fromJson),
+    author: UserRef.fromJson(asJson(json['author'])),
+    createdAt: readDateTime(json['createdAt']),
+  );
+
+  final int id;
+  final int classId;
+  final String title;
+  final MaterialKind kind;
+
+  /// The link, or the upload's URL for files.
+  final String url;
+  final Upload? upload;
+  final UserRef author;
+  final DateTime createdAt;
+
+  Json toJson() => {
+    'id': id,
+    'classId': classId,
+    'title': title,
+    'kind': kind.wire,
+    'url': url,
+    'upload': upload?.toJson(),
+    'author': author.toJson(),
+    'createdAt': writeDateTime(createdAt),
+  };
+}
+
+// ---- People and join preview ----
+
+/// A classmate as other members see them: first name only.
+class Classmate {
+  const Classmate({required this.id, this.firstName = '', this.initials = ''});
+
+  factory Classmate.fromJson(Json json) => Classmate(id: readString(json['id']), firstName: readString(json['firstName']), initials: readString(json['initials']));
+
+  final String id;
+  final String firstName;
+  final String initials;
+
+  Json toJson() => {'id': id, 'firstName': firstName, 'initials': initials};
+}
+
+class ClassPeople {
+  const ClassPeople({this.teachers = const [], this.students = const []});
+
+  factory ClassPeople.fromJson(Json json) => ClassPeople(teachers: readList(json['teachers'], CoTeacher.fromJson), students: readList(json['students'], Classmate.fromJson));
+
+  /// The owner first, then co-teachers.
+  final List<CoTeacher> teachers;
+
+  /// By roll number.
+  final List<Classmate> students;
+
+  Json toJson() => {
+    'teachers': [for (final t in teachers) t.toJson()],
+    'students': [for (final s in students) s.toJson()],
+  };
+}
+
+/// `GET /classes/lookup?code=`: what a student sees before joining.
+class ClassPreview {
+  const ClassPreview({required this.name, this.subject = '', this.teacherName = '', this.studentCount = 0});
+
+  factory ClassPreview.fromJson(Json json) =>
+      ClassPreview(name: readString(json['name']), subject: readString(json['subject']), teacherName: readString(json['teacherName']), studentCount: readInt(json['studentCount']));
+
+  final String name;
+  final String subject;
+  final String teacherName;
+  final int studentCount;
+
+  Json toJson() => {'name': name, 'subject': subject, 'teacherName': teacherName, 'studentCount': studentCount};
 }

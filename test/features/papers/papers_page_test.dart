@@ -51,6 +51,7 @@ void main() {
     3: questionJson(3, type: 'nat', points: 2, difficulty: 'medium', text: 'Find the potential difference'),
     4: questionJson(4, type: 'subjective', points: 5, difficulty: 'hard', text: "State Ohm's law"),
     5: questionJson(5, points: 3, text: 'Unused bank question'),
+    6: groupJson(6),
   };
 
   setUp(() {
@@ -159,6 +160,37 @@ void main() {
     expect(find.text('1 mark over'), findsOneWidget);
     await tester.pump(const Duration(seconds: 7));
   });
+
+  for (final width in [1280.0, 400.0]) {
+    testWidgets('a group is one pick with its parts, filtered by its chip, and lands as one numbered item (${width.toInt()}px)', (tester) async {
+      await pumpPapers(tester, size: Size(width, 1600));
+      await tester.ensureVisible(find.text('Add from banks or past assignments').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add from banks or past assignments').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Group').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Series circuit'), findsOneWidget);
+      expect(find.text('Unused bank question 5'), findsNothing);
+      expect(find.textContaining('Group · 3 parts · Medium · 6 marks'), findsOneWidget);
+      expect(find.textContaining('The two resistors carry the same', findRichText: true), findsOneWidget);
+      await tester.tap(find.text('Series circuit'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add 1 question · 6 marks'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 question added to Section C'), findsOneWidget);
+      final body = server.sent('PUT /papers/1/sections').last.data as Map<String, dynamic>;
+      expect((body['sections'] as List)[2]['items'], [
+        {'type': 'subjective', 'questionId': 4},
+        {'type': 'group', 'questionId': 6},
+      ]);
+      // The sheet prints the group under one number with its parts.
+      expect(find.text('(b)', skipOffstage: false), findsOneWidget);
+      expect(find.text('Show your working', skipOffstage: false), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 7));
+    });
+  }
 
   testWidgets('Give to a class opens New assignment with the paper', (tester) async {
     final router = await pumpPapers(tester);

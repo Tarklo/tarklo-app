@@ -22,7 +22,7 @@ class ChooseRolePage extends StatelessWidget {
         }
 
         if (state is AuthSignedInAsStudent) {
-          context.go('/student-dashboard');
+          context.go('/student');
         }
       },
       builder: (context, state) {
@@ -35,14 +35,7 @@ class ChooseRolePage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Tk.inkMuted.withValues(alpha: 0.5),
-                    spreadRadius: 5,
-                    blurRadius: 7,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+                boxShadow: [BoxShadow(color: Tk.inkMuted.withValues(alpha: 0.5), spreadRadius: 5, blurRadius: 7, offset: const Offset(0, 3))],
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -56,10 +49,7 @@ class ChooseRolePage extends StatelessWidget {
                         backgroundColor: Colors.white,
                         foregroundColor: Tk.ink,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(20),
-                            bottomLeft: Radius.circular(20),
-                          ),
+                          borderRadius: BorderRadius.only(topLeft: Radius.circular(20), bottomLeft: Radius.circular(20)),
                         ),
                         padding: const EdgeInsets.all(40),
                       ),
@@ -88,10 +78,7 @@ class ChooseRolePage extends StatelessWidget {
                         backgroundColor: Colors.white,
                         foregroundColor: Tk.ink,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(20),
-                            bottomRight: Radius.circular(20),
-                          ),
+                          borderRadius: BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
                         ),
                         padding: const EdgeInsets.all(40),
                       ),

@@ -42,7 +42,7 @@ class AddQuestionsState {
 
   /// Filters. Null means all.
   final int? bankId;
-  final QuestionType? type;
+  final ItemType? type;
   final Difficulty? difficulty;
   final String query;
   final int? assignmentId;
@@ -77,7 +77,7 @@ class AddQuestionsState {
     pastError: identical(pastError, _keep) ? this.pastError : pastError as String?,
     past: identical(past, _keep) ? this.past : past as List<PastAssignment>?,
     bankId: identical(bankId, _keep) ? this.bankId : bankId as int?,
-    type: identical(type, _keep) ? this.type : type as QuestionType?,
+    type: identical(type, _keep) ? this.type : type as ItemType?,
     difficulty: identical(difficulty, _keep) ? this.difficulty : difficulty as Difficulty?,
     query: query ?? this.query,
     assignmentId: identical(assignmentId, _keep) ? this.assignmentId : assignmentId as int?,
@@ -87,13 +87,16 @@ class AddQuestionsState {
 
 bool _matches(String text, String query) => query.isEmpty || text.toLowerCase().contains(query.toLowerCase());
 
+/// Everything a search can find in a question: a group's title, stimulus and parts too.
+String _searchable(QuestionSummary q) => [q.text, q.title, q.stimulus, for (final c in q.children) c.text].join('\n');
+
 /// Bank questions after the bank, type, difficulty and search filters.
 List<QuestionSummary> filterBankQuestions(AddQuestionsState s) => [
   for (final q in s.questions)
     if ((s.bankId == null || q.bankId == s.bankId) &&
         (s.type == null || q.type == s.type) &&
         (s.difficulty == null || q.difficulty == s.difficulty) &&
-        _matches(q.text, s.query.trim()))
+        _matches(_searchable(q), s.query.trim()))
       q,
 ];
 
@@ -117,7 +120,7 @@ class AddQuestionsCubit extends Cubit<AddQuestionsState> {
 
   final TarkloApi _api;
 
-  /// The bank question behind each ref, for picking from past assignments.
+  /// The bank question behind each ref (group parts included), for picking from past assignments.
   Map<QuestionRef, QuestionSummary> _byRef = const {};
 
   QuestionSummary? source(PastQuestion q) => _byRef[q.sourceRef];
@@ -128,7 +131,9 @@ class AddQuestionsCubit extends Cubit<AddQuestionsState> {
       final results = await Future.wait([_api.banks.listBanks(), _api.banks.listQuestions()]);
       if (isClosed) return;
       final questions = results[1] as List<QuestionSummary>;
-      _byRef = {for (final q in questions) q.ref: q};
+      _byRef = {
+        for (final q in questions) ...{q.ref: q, for (final c in q.children) c.ref: c},
+      };
       emit(state.copyWith(status: LoadStatus.loaded, banks: results[0] as List<Bank>, questions: questions));
     } catch (_) {
       if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load your question banks. Check your connection and try again."));
@@ -152,7 +157,7 @@ class AddQuestionsCubit extends Cubit<AddQuestionsState> {
   }
 
   void setBank(int? id) => emit(state.copyWith(bankId: id));
-  void setType(QuestionType? type) => emit(state.copyWith(type: type));
+  void setType(ItemType? type) => emit(state.copyWith(type: type));
   void setDifficulty(Difficulty? d) => emit(state.copyWith(difficulty: d));
   void setQuery(String q) => emit(state.copyWith(query: q));
   void setAssignment(int? id) => emit(state.copyWith(assignmentId: id));

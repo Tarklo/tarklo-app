@@ -163,7 +163,7 @@ void main() {
       expect(flow.onAuthState(AuthSignedInAsTeacher(user: user, teacher: Teacher.fromUser(user))), '/home');
       expect(flow.state.done, SignInAction.signIn);
       expect(flow.password.text, isEmpty);
-      expect(flow.onAuthState(AuthSignedInAsStudent(user: user, student: Student.fromUser(user))), '/student-dashboard');
+      expect(flow.onAuthState(AuthSignedInAsStudent(user: user, student: Student.fromUser(user))), '/student');
       expect(flow.onAuthState(AuthSignedInAsAnonymous(user)), '/choose-role');
     });
 

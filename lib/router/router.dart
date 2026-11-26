@@ -8,12 +8,24 @@ import '../features/auth/reset_password_page.dart';
 import '../features/auth/tarklo_sign_in_page.dart';
 import '../features/banks/question_banks_page.dart';
 import '../features/classes/classes_page.dart';
+import '../features/doubts/teacher_doubts_page.dart';
 import '../features/home/teacher_home_page.dart';
 import '../features/landing/landing_page.dart';
 import '../features/papers/papers_page.dart';
 import '../features/reports/reports_page.dart';
+import '../features/shell/student_shell.dart';
 import '../features/shell/teacher_shell.dart';
+import '../features/student/classes/student_classes_page.dart';
+import '../features/student/doubts/student_doubts_page.dart';
+import '../features/student/homework/student_homework_page.dart';
+import '../features/student/pilo/pilo_home_page.dart';
+import '../features/student/pilo/pilo_question_page.dart';
+import '../features/student/profile/student_profile_page.dart';
+import '../features/student/progress/student_progress_page.dart';
+import '../features/student/today/student_today_page.dart';
+import '../features/student/work/student_work_page.dart';
 import '../features/zuro/zuro_page.dart';
+import '../features/zuro_voice/zuro_voice_page.dart';
 import '../pages/about/about.dart';
 import '../pages/add_question_page/add_question_page.dart';
 import '../pages/assignments_page/assignment_detail_page.dart';
@@ -46,15 +58,15 @@ Page<void> _fade(GoRouterState state, Widget child) => CustomTransitionPage<void
   ),
 );
 
-const _teacherPrefixes = ['/home', '/classes', '/banks', '/papers', '/zuro', '/reports', '/assignments'];
+const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports', '/assignments', '/student'];
 
 final GoRouter router = GoRouter(
-  // Teacher screens need a session; without one, start from the loading page, which
-  // restores the session or sends the person to sign in.
+  // Teacher and student screens need a session; without one, start from the loading page,
+  // which restores the session or sends the person to sign in.
   redirect: (context, state) {
     final path = state.uri.path;
-    final isTeacherScreen = _teacherPrefixes.any((p) => path == p || path.startsWith('$p/'));
-    if (isTeacherScreen && !AuthSession.instance.hasAccessToken) return '/';
+    final needsSession = _signedInPrefixes.any((p) => path == p || path.startsWith('$p/'));
+    if (needsSession && !AuthSession.instance.hasAccessToken) return '/';
     return null;
   },
   routes: [
@@ -117,9 +129,17 @@ final GoRouter router = GoRouter(
           pageBuilder: (context, state) => _fade(state, PapersPage(paperId: _int(state.uri.queryParameters['paper']))),
         ),
         GoRoute(
+          path: '/doubts',
+          pageBuilder: (context, state) {
+            final q = state.uri.queryParameters;
+            return _fade(state, TeacherDoubtsPage(doubtId: _int(q['doubt']), classId: _int(q['class'])));
+          },
+        ),
+        GoRoute(
           path: '/zuro',
           pageBuilder: (context, state) => _fade(state, ZuroPage(chatId: _int(state.uri.queryParameters['chat']))),
         ),
+        GoRoute(path: '/zuro/voice', pageBuilder: (context, state) => _fade(state, const ZuroVoicePage())),
         GoRoute(
           path: '/reports',
           pageBuilder: (context, state) {
@@ -143,6 +163,65 @@ final GoRouter router = GoRouter(
               child: NewAssignmentPage(step: state.pathParameters['step']!, classId: _int(q['class']), paperId: _int(q['paper'])),
             );
           },
+        ),
+      ],
+    ),
+
+    // The student's screens, inside the student dock.
+    ShellRoute(
+      builder: (context, state, child) => StudentShell(location: state.uri.path, child: child),
+      routes: [
+        GoRoute(path: '/student', pageBuilder: (context, state) => _fade(state, const StudentTodayPage())),
+        GoRoute(
+          path: '/student/homework',
+          pageBuilder: (context, state) {
+            final q = state.uri.queryParameters;
+            return _fade(state, StudentHomeworkPage(assignmentId: _int(q['assignment']), tab: q['tab'], classId: _int(q['class'])));
+          },
+        ),
+        GoRoute(
+          path: '/student/classes',
+          pageBuilder: (context, state) {
+            final q = state.uri.queryParameters;
+            return _fade(state, StudentClassesPage(classId: _int(q['class']), tab: q['tab'], joinCode: q['code']));
+          },
+        ),
+        // One piece of work: the attempt (steps q1…qN, review, done) or, once marked, the result.
+        GoRoute(
+          path: '/student/assignments/:id',
+          pageBuilder: (context, state) {
+            final id = _int(state.pathParameters['id']) ?? 0;
+            return NoTransitionPage(
+              key: ValueKey('student-work-$id'),
+              child: StudentWorkPage(assignmentId: id, step: state.uri.queryParameters['step']),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/student/progress',
+          pageBuilder: (context, state) => _fade(state, StudentProgressPage(classId: _int(state.uri.queryParameters['class']))),
+        ),
+        GoRoute(
+          path: '/student/pilo',
+          pageBuilder: (context, state) => _fade(state, PiloHomePage(chatId: _int(state.uri.queryParameters['chat']))),
+        ),
+        GoRoute(
+          path: '/student/pilo/question',
+          pageBuilder: (context, state) {
+            final q = state.uri.queryParameters;
+            return _fade(state, PiloQuestionPage(assignmentId: _int(q['assignment']) ?? 0, questionId: _int(q['question']) ?? 0, mode: q['mode'] ?? 'chat'));
+          },
+        ),
+        GoRoute(
+          path: '/student/doubts',
+          pageBuilder: (context, state) {
+            final q = state.uri.queryParameters;
+            return _fade(state, StudentDoubtsPage(doubtId: _int(q['doubt']), tab: q['tab']));
+          },
+        ),
+        GoRoute(
+          path: '/student/profile',
+          pageBuilder: (context, state) => _fade(state, StudentProfilePage(section: state.uri.queryParameters['section'])),
         ),
       ],
     ),

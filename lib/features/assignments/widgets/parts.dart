@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/api/api.dart';
 import 'package:tarklo/ui/ui.dart';
 
 /// A step's Bricolage heading and the muted lead under it.
@@ -262,3 +263,12 @@ class CappedList extends StatelessWidget {
     );
   }
 }
+
+/// The icon beside an assignment kind.
+IconData kindIcon(AssignmentKind kind) => switch (kind) {
+  AssignmentKind.practice => LucideIcons.pencilLine,
+  AssignmentKind.worksheet => LucideIcons.fileText,
+  AssignmentKind.test => LucideIcons.clipboardCheck,
+  AssignmentKind.quiz => LucideIcons.timer,
+  AssignmentKind.practiceSet => LucideIcons.listChecks,
+};

@@ -10,11 +10,15 @@ import '../../../ui/ui.dart';
 import '../state/bank_logic.dart';
 
 /// The pen colour for each question type, shared by the mix bars and the legend.
-Color typeColor(TarkloColors tk, QuestionType type) => switch (type) {
+Color typeColor(TarkloColors tk, ItemType type) => switch (type) {
   QuestionType.mcq => tk.cobalt,
   QuestionType.msq => tk.inkMuted,
   QuestionType.nat => tk.mintInk,
   QuestionType.subjective => tk.coral,
+  QuestionType.fillBlank => Color.lerp(tk.cobalt, tk.paperRaised, .5)!,
+  QuestionType.match => tk.ink,
+  QuestionType.ordering => tk.ruleStrong,
+  GroupItemType.group => Color.lerp(tk.paperRaised, tk.coral, .45)!,
 };
 
 /// A segmented bar whose parts grow to their share (500ms ease-out), with 2px gaps between them.
@@ -121,7 +125,7 @@ class _SegmentPainter extends CustomPainter {
   bool shouldRepaint(covariant _SegmentPainter old) => !listEquals(old.shares, shares) || !listEquals(old.colors, colors) || old.track != track;
 }
 
-/// MCQ / MSQ / Numerical / Written shares of a bank.
+/// Each type's share of a bank, groups included.
 class MixBar extends StatelessWidget {
   const MixBar({super.key, required this.mix, this.height = 6});
 
@@ -131,16 +135,31 @@ class MixBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    return SegmentBar(height: height, parts: [for (final t in QuestionType.values) (mix.count(t), typeColor(tk, t))]);
+    return SegmentBar(height: height, parts: [for (final t in ItemType.values) (mix.count(t), typeColor(tk, t))]);
   }
 }
 
-/// The question text: [query] hits on marigold-soft, variables as `value` chips in cobalt on cobalt-soft.
+/// The question text: [query] hits on marigold-soft, variables as `value` chips in cobalt on
+/// cobalt-soft, and with [blanks] each `{{n}}` as a "(n) ______" blank (or [blankAnswers]).
 class QuestionText extends StatelessWidget {
-  const QuestionText({super.key, required this.text, this.hasVariables = false, this.values, this.query = '', this.fontSize = 15.5, this.height = 24});
+  const QuestionText({
+    super.key,
+    required this.text,
+    this.hasVariables = false,
+    this.values,
+    this.query = '',
+    this.fontSize = 15.5,
+    this.height = 24,
+    this.blanks = false,
+    this.blankAnswers,
+  });
 
   final String text;
   final bool hasVariables;
+  final bool blanks;
+
+  /// Shown in the blanks instead of "(n) ______", by blank number.
+  final Map<int, String>? blankAnswers;
   final Map<String, String>? values;
   final String query;
   final double fontSize;
@@ -150,7 +169,7 @@ class QuestionText extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final base = TkType.sans(fontSize: fontSize, color: tk.ink).copyWith(height: height / fontSize);
-    final segments = questionSegments(text, hasVariables: hasVariables, values: values, query: query);
+    final segments = questionSegments(text, hasVariables: hasVariables, values: values, query: query, blanks: blanks);
     return Text.rich(
       TextSpan(
         style: base,
@@ -166,6 +185,7 @@ class QuestionText extends StatelessWidget {
                 alignment: PlaceholderAlignment.middle,
                 child: VariableChip(s.text, fontSize: fontSize * .9),
               ),
+              SegmentKind.blank => WidgetSpan(alignment: PlaceholderAlignment.middle, child: BlankChip(blankAnswers?[int.tryParse(s.text)] ?? '(${s.text}) ______')),
             },
         ],
       ),
@@ -190,6 +210,53 @@ class VariableChip extends StatelessWidget {
       child: Text(
         text,
         style: TkType.mono(fontSize: fontSize, color: tk.cobalt),
+      ),
+    );
+  }
+}
+
+/// A blank in a fill-in-the-blanks sentence: mono, cobalt on cobalt-soft.
+class BlankChip extends StatelessWidget {
+  const BlankChip(this.text, {super.key, this.fontSize = 12});
+
+  final String text;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 1),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+      decoration: BoxDecoration(color: tk.cobaltSoft, borderRadius: BorderRadius.circular(6)),
+      child: Text(
+        text,
+        style: TkType.mono(fontSize: fontSize, fontWeight: FontWeight.w600, color: tk.cobalt),
+      ),
+    );
+  }
+}
+
+/// A small mono key in a 20px rounded square (option letters, List I/II keys, order numbers).
+class KeySquare extends StatelessWidget {
+  const KeySquare(this.text, {super.key, this.background, this.color});
+
+  final String text;
+  final Color? background;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Container(
+      constraints: const BoxConstraints(minWidth: 20),
+      height: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: background ?? tk.paperSunk, borderRadius: BorderRadius.circular(6)),
+      child: Text(
+        text,
+        style: TkType.mono(fontSize: 12, fontWeight: FontWeight.w600, color: color ?? tk.ink),
       ),
     );
   }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../api/api.dart';
 import '../../../ui/ui.dart';
 import '../state/paper_logic.dart';
+import '../state/print_logic.dart';
 import 'paper_bits.dart';
 
 /// Sections A–C with their numbered questions. Numbers run on across sections.
@@ -364,7 +365,7 @@ class _QuestionRowState extends State<_QuestionRow> with TickerProviderStateMixi
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        q.text,
+                        listText(q),
                         style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
                       ),
                       const SizedBox(height: 3),
@@ -377,6 +378,7 @@ class _QuestionRowState extends State<_QuestionRow> with TickerProviderStateMixi
                           ),
                         ],
                       ),
+                      GroupParts(group: q),
                       if (stacked) Align(alignment: Alignment.centerRight, child: acts),
                     ],
                   ),

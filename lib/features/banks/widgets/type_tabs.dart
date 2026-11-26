@@ -2,18 +2,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 
 import '../../../ui/ui.dart';
+import '../state/bank_logic.dart';
 
-/// The type tabs (All, MCQ, MSQ, Numerical, Written), each with its count in mono. Same sliding
+/// The type tabs (All, MCQ, MSQ, Numerical, Written, Blanks, Match, Ordering, Groups), each with
+/// its count in mono. Same sliding
 /// pill as [TkTabs] (sunk style); TkTabs only shows coral counts, which are for things waiting on
 /// the teacher, so these plain counts live here.
 class TypeTabs extends StatefulWidget {
   const TypeTabs({super.key, required this.selected, required this.counts, required this.total, required this.onChanged});
 
   /// Null is All.
-  final QuestionType? selected;
-  final Map<QuestionType, int> counts;
+  final ItemType? selected;
+  final Map<ItemType, int> counts;
   final int total;
-  final ValueChanged<QuestionType?> onChanged;
+  final ValueChanged<ItemType?> onChanged;
 
   @override
   State<TypeTabs> createState() => _TypeTabsState();
@@ -21,7 +23,7 @@ class TypeTabs extends StatefulWidget {
 
 class _TypeTabsState extends State<TypeTabs> {
   final _stackKey = GlobalKey();
-  final List<GlobalKey> _keys = List.generate(QuestionType.values.length + 1, (_) => GlobalKey());
+  final List<GlobalKey> _keys = List.generate(ItemType.values.length + 1, (_) => GlobalKey());
   Rect? _indicator;
 
   @override
@@ -36,7 +38,7 @@ class _TypeTabsState extends State<TypeTabs> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
   }
 
-  int get _index => widget.selected == null ? 0 : widget.selected!.index + 1;
+  int get _index => widget.selected == null ? 0 : widget.selected!.order + 1;
 
   void _measure() {
     if (!mounted) return;
@@ -50,7 +52,7 @@ class _TypeTabsState extends State<TypeTabs> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final tabs = <(QuestionType?, String, int)>[(null, 'All', widget.total), for (final t in QuestionType.values) (t, t.label, widget.counts[t] ?? 0)];
+    final tabs = <(ItemType?, String, int)>[(null, 'All', widget.total), for (final t in ItemType.values) (t, t.isGroup ? 'Groups' : typeShortLabel(t), widget.counts[t] ?? 0)];
     return NotificationListener<SizeChangedLayoutNotification>(
       onNotification: (_) {
         WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
@@ -119,14 +121,14 @@ class _TypeTab extends StatelessWidget {
         semanticLabel: '$label, $count',
         builder: (context, s) => Container(
           height: 34,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           alignment: Alignment.center,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedDefaultTextStyle(
                 duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-                style: TkType.sans(fontSize: 14, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected || s.hovered ? tk.ink : tk.inkMuted),
+                style: TkType.sans(fontSize: 13.5, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected || s.hovered ? tk.ink : tk.inkMuted),
                 child: Text(label),
               ),
               const SizedBox(width: 6),

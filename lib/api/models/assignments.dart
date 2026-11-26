@@ -15,6 +15,23 @@ enum AssignmentStatus {
   static AssignmentStatus fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => done);
 }
 
+enum AssignmentKind {
+  practice('practice', 'Practice'),
+  worksheet('worksheet', 'Worksheet'),
+  test('test', 'Test'),
+  quiz('quiz', 'Quiz'),
+
+  /// Sent after a doubt.
+  practiceSet('practice_set', 'Practice set');
+
+  const AssignmentKind(this.wire, this.label);
+
+  final String wire;
+  final String label;
+
+  static AssignmentKind fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => worksheet);
+}
+
 class AssignmentSummary {
   const AssignmentSummary({
     required this.id,
@@ -34,6 +51,10 @@ class AssignmentSummary {
     this.released = 0,
     required this.createdAt,
     this.assignedAt,
+    this.kind = AssignmentKind.worksheet,
+    this.lateUntil,
+    this.fromDoubtId,
+    this.estimatedMinutes = 5,
   });
 
   factory AssignmentSummary.fromJson(Json json) => AssignmentSummary(
@@ -54,6 +75,10 @@ class AssignmentSummary {
     released: readInt(json['released']),
     createdAt: readDateTime(json['createdAt']),
     assignedAt: readDateTimeOrNull(json['assignedAt']),
+    kind: AssignmentKind.fromWire(json['kind']),
+    lateUntil: readDateTimeOrNull(json['lateUntil']),
+    fromDoubtId: readIntOrNull(json['fromDoubtId']),
+    estimatedMinutes: readInt(json['estimatedMinutes'], 5),
   );
 
   final int id;
@@ -77,6 +102,16 @@ class AssignmentSummary {
   final int released;
   final DateTime createdAt;
   final DateTime? assignedAt;
+  final AssignmentKind kind;
+
+  /// Late hand-ins are accepted until then; null = any time when late work is allowed.
+  final DateTime? lateUntil;
+
+  /// The doubt a practice set was sent after.
+  final int? fromDoubtId;
+
+  /// max(5, round(points × 1.5)).
+  final int estimatedMinutes;
 
   AssignmentSummary copyWith({
     String? className,
@@ -93,6 +128,9 @@ class AssignmentSummary {
     int? toMark,
     int? released,
     DateTime? assignedAt,
+    AssignmentKind? kind,
+    DateTime? lateUntil,
+    int? estimatedMinutes,
   }) => AssignmentSummary(
     id: id,
     classId: classId,
@@ -111,6 +149,10 @@ class AssignmentSummary {
     released: released ?? this.released,
     createdAt: createdAt,
     assignedAt: assignedAt ?? this.assignedAt,
+    kind: kind ?? this.kind,
+    lateUntil: lateUntil ?? this.lateUntil,
+    fromDoubtId: fromDoubtId,
+    estimatedMinutes: estimatedMinutes ?? this.estimatedMinutes,
   );
 
   Json toJson() => {
@@ -131,10 +173,15 @@ class AssignmentSummary {
     'released': released,
     'createdAt': writeDateTime(createdAt),
     'assignedAt': writeDateTimeOrNull(assignedAt),
+    'kind': kind.wire,
+    'lateUntil': writeDateTimeOrNull(lateUntil),
+    'fromDoubtId': fromDoubtId,
+    'estimatedMinutes': estimatedMinutes,
   };
 }
 
 /// One question as frozen into an assignment when it was assigned. [id] is the assignment question id.
+/// A group in the source is expanded into its parts, which carry [groupId], [groupTitle], [stimulus] and [part].
 class AssignmentQuestion {
   const AssignmentQuestion({
     required this.id,
@@ -152,6 +199,21 @@ class AssignmentQuestion {
     this.answer,
     this.idealAnswer,
     this.criteria = const [],
+    this.criteriaPoints = const [],
+    this.groupId,
+    this.groupTitle = '',
+    this.stimulus = '',
+    this.part = '',
+    this.preset = Preset.none,
+    this.working = WorkingPolicy.none,
+    this.expectedWords,
+    this.blanks = const [],
+    this.left = const [],
+    this.right = const [],
+    this.pairs = const [],
+    this.matchMode,
+    this.scoring,
+    this.items = const [],
   });
 
   factory AssignmentQuestion.fromJson(Json json) => AssignmentQuestion(
@@ -170,6 +232,21 @@ class AssignmentQuestion {
     answer: readStringOrNull(json['answer']),
     idealAnswer: readStringOrNull(json['idealAnswer']),
     criteria: readStringList(json['criteria']),
+    criteriaPoints: readDoubleList(json['criteriaPoints']),
+    groupId: readIntOrNull(json['groupId']),
+    groupTitle: readString(json['groupTitle']),
+    stimulus: readString(json['stimulus']),
+    part: readString(json['part']),
+    preset: Preset.fromWire(json['preset']),
+    working: WorkingPolicy.fromJson(asJson(json['working'])),
+    expectedWords: readObjectOrNull(json['expectedWords'], WordRange.fromJson),
+    blanks: readList(json['blanks'], Blank.fromJson),
+    left: readStringList(json['left']),
+    right: readStringList(json['right']),
+    pairs: MatchPair.listFromJson(json['pairs']),
+    matchMode: MatchMode.fromWireOrNull(json['matchMode']),
+    scoring: Scoring.fromWireOrNull(json['scoring']),
+    items: readStringList(json['items']),
   );
 
   final int id;
@@ -188,7 +265,38 @@ class AssignmentQuestion {
   final String? idealAnswer;
   final List<String> criteria;
 
+  /// subjective: points per criterion, same order as [criteria].
+  final List<double> criteriaPoints;
+
+  /// The source group when this is one of its parts.
+  final int? groupId;
+  final String groupTitle;
+  final String stimulus;
+
+  /// "a", "b", … within its group; "" otherwise.
+  final String part;
+  final Preset preset;
+  final WorkingPolicy working;
+  final WordRange? expectedWords;
+
+  /// fill_blank.
+  final List<Blank> blanks;
+
+  /// match.
+  final List<String> left;
+  final List<String> right;
+  final List<MatchPair> pairs;
+  final MatchMode? matchMode;
+
+  /// match or ordering.
+  final Scoring? scoring;
+
+  /// ordering, in the correct order.
+  final List<String> items;
+
   QuestionRef get sourceRef => QuestionRef(type: type, questionId: sourceQuestionId);
+
+  bool get inGroup => groupId != null;
 
   Json toJson() => {
     'id': id,
@@ -206,6 +314,21 @@ class AssignmentQuestion {
     'answer': answer,
     'idealAnswer': idealAnswer,
     'criteria': criteria,
+    'criteriaPoints': criteriaPoints,
+    'groupId': groupId,
+    'groupTitle': groupTitle,
+    'stimulus': stimulus,
+    'part': part,
+    'preset': preset.wire,
+    'working': working.toJson(),
+    'expectedWords': expectedWords?.toJson(),
+    'blanks': [for (final b in blanks) b.toJson()],
+    'left': left,
+    'right': right,
+    'pairs': MatchPair.listToJson(pairs),
+    'matchMode': matchMode?.wire,
+    'scoring': scoring?.wire,
+    'items': items,
   };
 }
 
@@ -219,6 +342,7 @@ class AssignmentStudent {
     this.percent,
     this.toMark = 0,
     this.released = false,
+    this.note = '',
   });
 
   factory AssignmentStudent.fromJson(Json json) => AssignmentStudent(
@@ -230,6 +354,7 @@ class AssignmentStudent {
     percent: readDoubleOrNull(json['percent']),
     toMark: readInt(json['toMark']),
     released: readBool(json['released']),
+    note: readString(json['note']),
   );
 
   final UserRef student;
@@ -243,6 +368,9 @@ class AssignmentStudent {
   final int toMark;
   final bool released;
 
+  /// The teacher's overall note on this hand-in ("" when none).
+  final String note;
+
   Json toJson() => {
     'student': student.toJson(),
     'rollNo': rollNo,
@@ -252,6 +380,7 @@ class AssignmentStudent {
     'percent': percent,
     'toMark': toMark,
     'released': released,
+    'note': note,
   };
 }
 
@@ -274,6 +403,10 @@ class AssignmentDetail extends AssignmentSummary {
     super.released,
     required super.createdAt,
     super.assignedAt,
+    super.kind,
+    super.lateUntil,
+    super.fromDoubtId,
+    super.estimatedMinutes,
     this.instructions = '',
     this.allowLate = true,
     this.shuffle = true,
@@ -304,6 +437,10 @@ class AssignmentDetail extends AssignmentSummary {
       released: summary.released,
       createdAt: summary.createdAt,
       assignedAt: summary.assignedAt,
+      kind: summary.kind,
+      lateUntil: summary.lateUntil,
+      fromDoubtId: summary.fromDoubtId,
+      estimatedMinutes: summary.estimatedMinutes,
       instructions: readString(json['instructions']),
       allowLate: readBool(json['allowLate'], fallback: true),
       shuffle: readBool(json['shuffle'], fallback: true),
@@ -340,6 +477,9 @@ class AssignmentDetail extends AssignmentSummary {
     int? toMark,
     int? released,
     DateTime? assignedAt,
+    AssignmentKind? kind,
+    DateTime? lateUntil,
+    int? estimatedMinutes,
     String? instructions,
     bool? allowLate,
     bool? shuffle,
@@ -365,6 +505,10 @@ class AssignmentDetail extends AssignmentSummary {
     released: released ?? this.released,
     createdAt: createdAt,
     assignedAt: assignedAt ?? this.assignedAt,
+    kind: kind ?? this.kind,
+    lateUntil: lateUntil ?? this.lateUntil,
+    fromDoubtId: fromDoubtId,
+    estimatedMinutes: estimatedMinutes ?? this.estimatedMinutes,
     instructions: instructions ?? this.instructions,
     allowLate: allowLate ?? this.allowLate,
     shuffle: shuffle ?? this.shuffle,
@@ -394,7 +538,8 @@ class AssignmentQuestionInput {
 
   factory AssignmentQuestionInput.fromRef(QuestionRef ref, {int? points}) => AssignmentQuestionInput(type: ref.type, questionId: ref.questionId, points: points);
 
-  final QuestionType type;
+  /// A question type, or [ItemType.group] (expanded into its parts in position order).
+  final ItemType type;
   final int questionId;
 
   /// Overrides the question's own points when set.
@@ -417,6 +562,9 @@ class NewAssignmentInput {
     this.sourcePaperId,
     this.assign = false,
     required this.questions,
+    this.kind,
+    this.lateUntil,
+    this.fromDoubtId,
   });
 
   final List<int> classIds;
@@ -435,6 +583,15 @@ class NewAssignmentInput {
   final bool assign;
   final List<AssignmentQuestionInput> questions;
 
+  /// Server default: worksheet.
+  final AssignmentKind? kind;
+
+  /// Late hand-ins accepted until then (null = any time when [allowLate]).
+  final DateTime? lateUntil;
+
+  /// A practice set sent after this doubt.
+  final int? fromDoubtId;
+
   Json toJson() => {
     'classIds': classIds,
     'title': title,
@@ -447,12 +604,27 @@ class NewAssignmentInput {
     'sourcePaperId': ?sourcePaperId,
     'status': assign ? 'assigned' : 'draft',
     'questions': [for (final q in questions) q.toJson()],
+    'kind': ?kind?.wire,
+    'lateUntil': ?writeDateTimeOrNull(lateUntil),
+    'fromDoubtId': ?fromDoubtId,
   };
 }
 
 /// Body of `PUT /assignments/{assignmentId}`; null fields are left unchanged.
 class AssignmentPatch {
-  const AssignmentPatch({this.title, this.instructions, this.dueAt, this.allowLate, this.shuffle, this.piloHints, this.showAnswers, this.assign = false});
+  const AssignmentPatch({
+    this.title,
+    this.instructions,
+    this.dueAt,
+    this.allowLate,
+    this.shuffle,
+    this.piloHints,
+    this.showAnswers,
+    this.assign = false,
+    this.kind,
+    this.lateUntil,
+    this.fromDoubtId,
+  });
 
   final String? title;
   final String? instructions;
@@ -464,6 +636,9 @@ class AssignmentPatch {
 
   /// True moves a draft to assigned (creates the class post and notifies students).
   final bool assign;
+  final AssignmentKind? kind;
+  final DateTime? lateUntil;
+  final int? fromDoubtId;
 
   Json toJson() => {
     'title': ?title,
@@ -474,6 +649,9 @@ class AssignmentPatch {
     'piloHints': ?piloHints,
     'showAnswers': ?showAnswers,
     if (assign) 'status': 'assigned',
+    'kind': ?kind?.wire,
+    'lateUntil': ?writeDateTimeOrNull(lateUntil),
+    'fromDoubtId': ?fromDoubtId,
   };
 }
 
@@ -488,6 +666,21 @@ class MarkingQuestion {
     this.idealAnswer,
     this.pending = 0,
     this.total = 0,
+    this.criteriaPoints = const [],
+    this.groupId,
+    this.groupTitle = '',
+    this.stimulus = '',
+    this.part = '',
+    this.preset = Preset.none,
+    this.working = WorkingPolicy.none,
+    this.expectedWords,
+    this.blanks = const [],
+    this.left = const [],
+    this.right = const [],
+    this.pairs = const [],
+    this.matchMode,
+    this.scoring,
+    this.items = const [],
   });
 
   factory MarkingQuestion.fromJson(Json json) => MarkingQuestion(
@@ -500,6 +693,21 @@ class MarkingQuestion {
     idealAnswer: readStringOrNull(json['idealAnswer']),
     pending: readInt(json['pending']),
     total: readInt(json['total']),
+    criteriaPoints: readDoubleList(json['criteriaPoints']),
+    groupId: readIntOrNull(json['groupId']),
+    groupTitle: readString(json['groupTitle']),
+    stimulus: readString(json['stimulus']),
+    part: readString(json['part']),
+    preset: Preset.fromWire(json['preset']),
+    working: WorkingPolicy.fromJson(asJson(json['working'])),
+    expectedWords: readObjectOrNull(json['expectedWords'], WordRange.fromJson),
+    blanks: readList(json['blanks'], Blank.fromJson),
+    left: readStringList(json['left']),
+    right: readStringList(json['right']),
+    pairs: MatchPair.listFromJson(json['pairs']),
+    matchMode: MatchMode.fromWireOrNull(json['matchMode']),
+    scoring: Scoring.fromWireOrNull(json['scoring']),
+    items: readStringList(json['items']),
   );
 
   /// Assignment question id.
@@ -514,6 +722,24 @@ class MarkingQuestion {
   /// Unmarked answers to this question.
   final int pending;
   final int total;
+  final List<double> criteriaPoints;
+  final int? groupId;
+  final String groupTitle;
+  final String stimulus;
+
+  /// "a", "b", … within its group; "" otherwise.
+  final String part;
+  final Preset preset;
+  final WorkingPolicy working;
+  final WordRange? expectedWords;
+
+  final List<Blank> blanks;
+  final List<String> left;
+  final List<String> right;
+  final List<MatchPair> pairs;
+  final MatchMode? matchMode;
+  final Scoring? scoring;
+  final List<String> items;
 
   Json toJson() => {
     'questionId': questionId,
@@ -525,6 +751,21 @@ class MarkingQuestion {
     'idealAnswer': idealAnswer,
     'pending': pending,
     'total': total,
+    'criteriaPoints': criteriaPoints,
+    'groupId': groupId,
+    'groupTitle': groupTitle,
+    'stimulus': stimulus,
+    'part': part,
+    'preset': preset.wire,
+    'working': working.toJson(),
+    'expectedWords': expectedWords?.toJson(),
+    'blanks': [for (final b in blanks) b.toJson()],
+    'left': left,
+    'right': right,
+    'pairs': MatchPair.listToJson(pairs),
+    'matchMode': matchMode?.wire,
+    'scoring': scoring?.wire,
+    'items': items,
   };
 }
 
@@ -534,6 +775,7 @@ class MarkingAnswer {
     required this.questionId,
     required this.student,
     this.response = '',
+    this.rawResponse = const {},
     this.isCorrect,
     this.score,
     this.criteriaMet = const [],
@@ -541,6 +783,9 @@ class MarkingAnswer {
     this.autoMarked = false,
     this.markedAt,
     this.suggestion,
+    this.autoScore,
+    this.attachments = const [],
+    this.workingMissing = false,
   });
 
   factory MarkingAnswer.fromJson(Json json) => MarkingAnswer(
@@ -548,6 +793,7 @@ class MarkingAnswer {
     questionId: readInt(json['questionId']),
     student: UserRef.fromJson(asJson(json['student'])),
     response: readString(json['response']),
+    rawResponse: json['rawResponse'] is Map ? asJson(json['rawResponse']) : const {},
     isCorrect: readBoolOrNull(json['isCorrect']),
     score: readDoubleOrNull(json['score']),
     criteriaMet: readIntList(json['criteriaMet']),
@@ -555,6 +801,9 @@ class MarkingAnswer {
     autoMarked: readBool(json['autoMarked']),
     markedAt: readDateTimeOrNull(json['markedAt']),
     suggestion: json['suggestion'],
+    autoScore: readDoubleOrNull(json['autoScore']),
+    attachments: readList(json['attachments'], Upload.fromJson),
+    workingMissing: readBool(json['workingMissing']),
   );
 
   final int answerId;
@@ -565,6 +814,10 @@ class MarkingAnswer {
 
   /// Display text: "(b) Ammeter" for mcq/msq, the value for nat, the text for subjective, "" if blank.
   final String response;
+
+  /// The response exactly as stored, e.g. {"blanks": {"1": "ampere"}}, {"pairs": [[0, 2]]},
+  /// {"order": [2, 0, 1]}; use it to draw the answer against the key. Empty when blank.
+  final Json rawResponse;
 
   /// Objective questions only.
   final bool? isCorrect;
@@ -581,13 +834,35 @@ class MarkingAnswer {
   /// Reserved for Zuro; always null for now.
   final Object? suggestion;
 
+  /// When the question keeps method marks: the automatic part of the score (points − methodMarks); the
+  /// teacher's [score] is final.
+  final double? autoScore;
+
+  /// The student's working.
+  final List<Upload> attachments;
+
+  /// Working was required but none was attached.
+  final bool workingMissing;
+
   bool get isMarked => score != null;
 
-  MarkingAnswer copyWith({String? response, bool? isCorrect, double? score, List<int>? criteriaMet, String? feedback, bool? autoMarked, DateTime? markedAt}) => MarkingAnswer(
+  MarkingAnswer copyWith({
+    String? response,
+    bool? isCorrect,
+    double? score,
+    List<int>? criteriaMet,
+    String? feedback,
+    bool? autoMarked,
+    DateTime? markedAt,
+    double? autoScore,
+    List<Upload>? attachments,
+    bool? workingMissing,
+  }) => MarkingAnswer(
     answerId: answerId,
     questionId: questionId,
     student: student,
     response: response ?? this.response,
+    rawResponse: rawResponse,
     isCorrect: isCorrect ?? this.isCorrect,
     score: score ?? this.score,
     criteriaMet: criteriaMet ?? this.criteriaMet,
@@ -595,6 +870,9 @@ class MarkingAnswer {
     autoMarked: autoMarked ?? this.autoMarked,
     markedAt: markedAt ?? this.markedAt,
     suggestion: suggestion,
+    autoScore: autoScore ?? this.autoScore,
+    attachments: attachments ?? this.attachments,
+    workingMissing: workingMissing ?? this.workingMissing,
   );
 
   Json toJson() => {
@@ -602,6 +880,7 @@ class MarkingAnswer {
     'questionId': questionId,
     'student': student.toJson(),
     'response': response,
+    'rawResponse': rawResponse,
     'isCorrect': isCorrect,
     'score': score,
     'criteriaMet': criteriaMet,
@@ -609,6 +888,9 @@ class MarkingAnswer {
     'autoMarked': autoMarked,
     'markedAt': writeDateTimeOrNull(markedAt),
     'suggestion': suggestion,
+    'autoScore': autoScore,
+    'attachments': [for (final a in attachments) a.toJson()],
+    'workingMissing': workingMissing,
   };
 }
 
@@ -731,6 +1013,9 @@ class PastAssignment {
 
 enum StudentAssignmentStatus {
   todo('todo'),
+
+  /// Answers saved, not handed in, still open.
+  inProgress('in_progress'),
   handedIn('handed_in'),
   late('late'),
   missing('missing'),
@@ -743,6 +1028,7 @@ enum StudentAssignmentStatus {
   static StudentAssignmentStatus fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => todo);
 }
 
+/// One piece of homework as the student sees it (also the student overview's `HomeworkItem`).
 class StudentAssignment {
   const StudentAssignment({
     required this.id,
@@ -755,6 +1041,15 @@ class StudentAssignment {
     this.status = StudentAssignmentStatus.todo,
     this.score,
     this.percent,
+    this.answered = 0,
+    this.kind = AssignmentKind.worksheet,
+    this.estimatedMinutes = 5,
+    this.lateUntil,
+    this.allowLate = false,
+    this.teacherName = '',
+    this.classSubject = '',
+    this.fromDoubtId,
+    this.note = '',
   });
 
   factory StudentAssignment.fromJson(Json json) => StudentAssignment(
@@ -768,6 +1063,15 @@ class StudentAssignment {
     status: StudentAssignmentStatus.fromWire(json['status']),
     score: readDoubleOrNull(json['score']),
     percent: readDoubleOrNull(json['percent']),
+    answered: readInt(json['answered']),
+    kind: AssignmentKind.fromWire(json['kind']),
+    estimatedMinutes: readInt(json['estimatedMinutes'], 5),
+    lateUntil: readDateTimeOrNull(json['lateUntil']),
+    allowLate: readBool(json['allowLate']),
+    teacherName: readString(json['teacherName']),
+    classSubject: readString(json['classSubject']),
+    fromDoubtId: readIntOrNull(json['fromDoubtId']),
+    note: readString(json['note']),
   );
 
   final int id;
@@ -783,6 +1087,47 @@ class StudentAssignment {
   final double? score;
   final double? percent;
 
+  /// Saved (drafted) non-empty answers.
+  final int answered;
+  final AssignmentKind kind;
+  final int estimatedMinutes;
+
+  /// Late hand-ins accepted until then; null = any time when late work is allowed.
+  final DateTime? lateUntil;
+
+  /// Late hand-ins are accepted (until [lateUntil] when set).
+  final bool allowLate;
+  final String teacherName;
+  final String classSubject;
+
+  /// Set on a practice set sent after a doubt.
+  final int? fromDoubtId;
+
+  /// The teacher's overall note; "" until released.
+  final String note;
+
+  StudentAssignment copyWith({StudentAssignmentStatus? status, double? score, double? percent, int? answered, String? note}) => StudentAssignment(
+    id: id,
+    classId: classId,
+    className: className,
+    title: title,
+    dueAt: dueAt,
+    points: points,
+    questionCount: questionCount,
+    status: status ?? this.status,
+    score: score ?? this.score,
+    percent: percent ?? this.percent,
+    answered: answered ?? this.answered,
+    kind: kind,
+    estimatedMinutes: estimatedMinutes,
+    lateUntil: lateUntil,
+    allowLate: allowLate,
+    teacherName: teacherName,
+    classSubject: classSubject,
+    fromDoubtId: fromDoubtId,
+    note: note ?? this.note,
+  );
+
   Json toJson() => {
     'id': id,
     'classId': classId,
@@ -794,23 +1139,117 @@ class StudentAssignment {
     'status': status.wire,
     'score': score,
     'percent': percent,
+    'answered': answered,
+    'kind': kind.wire,
+    'estimatedMinutes': estimatedMinutes,
+    'lateUntil': writeDateTimeOrNull(lateUntil),
+    'allowLate': allowLate,
+    'teacherName': teacherName,
+    'classSubject': classSubject,
+    'fromDoubtId': fromDoubtId,
+    'note': note,
   };
 }
 
+/// An option, a List II item or an ordering item as shown to a student: [index] is the original index
+/// (for ordering, the position in the correct order); send it back in the answer.
 class StudentOption {
   const StudentOption({required this.index, required this.text});
 
   factory StudentOption.fromJson(Json json) => StudentOption(index: readInt(json['index']), text: readString(json['text']));
 
-  /// Original option index; send this back as the choice.
+  /// Original index; send this back as the choice.
   final int index;
   final String text;
 
   Json toJson() => {'index': index, 'text': text};
 }
 
+/// Typed view of a stored answer `response` object.
+class AnswerResponse {
+  const AnswerResponse(this.json);
+
+  final Json json;
+
+  /// mcq.
+  int? get choice => readIntOrNull(json['choice']);
+
+  /// msq.
+  List<int> get choices => readIntList(json['choices']);
+
+  /// nat.
+  String? get value => readStringOrNull(json['value']);
+
+  /// subjective.
+  String? get text => readStringOrNull(json['text']);
+
+  /// fill_blank, by blank id.
+  Map<int, String> get blanks {
+    final raw = asJson(json['blanks']);
+    return {
+      for (final entry in raw.entries)
+        if (int.tryParse(entry.key) != null && entry.value != null) int.parse(entry.key): entry.value.toString(),
+    };
+  }
+
+  /// match.
+  List<MatchPair> get pairs => MatchPair.listFromJson(json['pairs']);
+
+  /// ordering: indices into the correct-order items.
+  List<int> get order => readIntList(json['order']);
+
+  /// Upload ids of the student's working.
+  List<int> get attachments => readIntList(json['attachments']);
+
+  /// Nothing answered yet (attachments alone don't count).
+  bool get isEmpty =>
+      choice == null &&
+      choices.isEmpty &&
+      (value ?? '').trim().isEmpty &&
+      (text ?? '').trim().isEmpty &&
+      blanks.values.every((v) => v.trim().isEmpty) &&
+      pairs.isEmpty &&
+      order.isEmpty;
+}
+
+/// A saved, not yet handed-in answer.
+class DraftAnswer {
+  const DraftAnswer({this.response = const {}, this.flagged = false});
+
+  factory DraftAnswer.fromJson(Json json) => DraftAnswer(response: asJson(json['response']), flagged: readBool(json['flagged']));
+
+  final Json response;
+
+  /// Marked by the student to come back to.
+  final bool flagged;
+
+  AnswerResponse get parsed => AnswerResponse(response);
+
+  Json toJson() => {'response': response, 'flagged': flagged};
+}
+
 class StudentQuestion {
-  const StudentQuestion({required this.id, required this.position, required this.type, required this.text, this.points = 0, this.options = const []});
+  const StudentQuestion({
+    required this.id,
+    required this.position,
+    required this.type,
+    required this.text,
+    this.points = 0,
+    this.options = const [],
+    this.groupId,
+    this.groupTitle = '',
+    this.stimulus = '',
+    this.part = '',
+    this.blankIds = const [],
+    this.left = const [],
+    this.right = const [],
+    this.items = const [],
+    this.matchMode,
+    this.working = WorkingPolicy.none,
+    this.preset = Preset.none,
+    this.expectedWords,
+    this.draft,
+  });
 
   factory StudentQuestion.fromJson(Json json) => StudentQuestion(
     id: readInt(json['id']),
@@ -819,16 +1258,82 @@ class StudentQuestion {
     text: readString(json['text']),
     points: readInt(json['points']),
     options: readList(json['options'], StudentOption.fromJson),
+    groupId: readIntOrNull(json['groupId']),
+    groupTitle: readString(json['groupTitle']),
+    stimulus: readString(json['stimulus']),
+    part: readString(json['part']),
+    blankIds: readIntList(json['blankIds']),
+    left: readStringList(json['left']),
+    right: readList(json['right'], StudentOption.fromJson),
+    items: readList(json['items'], StudentOption.fromJson),
+    matchMode: MatchMode.fromWireOrNull(json['matchMode']),
+    working: WorkingPolicy.fromJson(asJson(json['working'])),
+    preset: Preset.fromWire(json['preset']),
+    expectedWords: readObjectOrNull(json['expectedWords'], WordRange.fromJson),
+    draft: readObjectOrNull(json['draft'], DraftAnswer.fromJson),
   );
 
   final int id;
   final int position;
   final QuestionType type;
+
+  /// fill_blank: holds `{{1}}`, `{{2}}` placeholders.
   final String text;
   final int points;
 
-  /// Shuffled per student when the assignment shuffles.
+  /// mcq/msq; shuffled per student when the assignment shuffles.
   final List<StudentOption> options;
+  final int? groupId;
+  final String groupTitle;
+  final String stimulus;
+
+  /// "a", "b", … within its group; "" otherwise.
+  final String part;
+
+  /// fill_blank: the blank ids in the text.
+  final List<int> blankIds;
+
+  /// match: List I, in order.
+  final List<String> left;
+
+  /// match: List II, shuffled per student.
+  final List<StudentOption> right;
+
+  /// ordering: shuffled per student; index = position in the correct order.
+  final List<StudentOption> items;
+
+  /// match, when the server sends it (not in the contract's StudentQuestion; null otherwise).
+  final MatchMode? matchMode;
+  final WorkingPolicy working;
+  final Preset preset;
+  final WordRange? expectedWords;
+
+  /// The saved answer, or null.
+  final DraftAnswer? draft;
+
+  bool get inGroup => groupId != null;
+
+  StudentQuestion copyWith({DraftAnswer? draft}) => StudentQuestion(
+    id: id,
+    position: position,
+    type: type,
+    text: text,
+    points: points,
+    options: options,
+    groupId: groupId,
+    groupTitle: groupTitle,
+    stimulus: stimulus,
+    part: part,
+    blankIds: blankIds,
+    left: left,
+    right: right,
+    items: items,
+    matchMode: matchMode,
+    working: working,
+    preset: preset,
+    expectedWords: expectedWords,
+    draft: draft ?? this.draft,
+  );
 
   Json toJson() => {
     'id': id,
@@ -837,11 +1342,46 @@ class StudentQuestion {
     'text': text,
     'points': points,
     'options': [for (final o in options) o.toJson()],
+    'groupId': groupId,
+    'groupTitle': groupTitle,
+    'stimulus': stimulus,
+    'part': part,
+    'blankIds': blankIds,
+    'left': left,
+    'right': [for (final r in right) r.toJson()],
+    'items': [for (final i in items) i.toJson()],
+    'matchMode': matchMode?.wire,
+    'working': working.toJson(),
+    'preset': preset.wire,
+    'expectedWords': expectedWords?.toJson(),
+    'draft': draft?.toJson(),
   };
 }
 
+/// One marking point on a released written answer.
+class CriterionResult {
+  const CriterionResult({required this.text, this.points = 0, this.met = false});
+
+  factory CriterionResult.fromJson(Json json) => CriterionResult(text: readString(json['text']), points: readDouble(json['points']), met: readBool(json['met']));
+
+  final String text;
+  final double points;
+  final bool met;
+
+  Json toJson() => {'text': text, 'points': points, 'met': met};
+}
+
 class StudentAnswer {
-  const StudentAnswer({required this.questionId, this.response = const {}, this.score, this.isCorrect, this.feedback = ''});
+  const StudentAnswer({
+    required this.questionId,
+    this.response = const {},
+    this.score,
+    this.isCorrect,
+    this.feedback = '',
+    this.criteria = const [],
+    this.autoScore,
+    this.attachments = const [],
+  });
 
   factory StudentAnswer.fromJson(Json json) => StudentAnswer(
     questionId: readInt(json['questionId']),
@@ -849,33 +1389,61 @@ class StudentAnswer {
     score: readDoubleOrNull(json['score']),
     isCorrect: readBoolOrNull(json['isCorrect']),
     feedback: readString(json['feedback']),
+    criteria: readList(json['criteria'], CriterionResult.fromJson),
+    autoScore: readDoubleOrNull(json['autoScore']),
+    attachments: readList(json['attachments'], Upload.fromJson),
   );
 
   final int questionId;
 
-  /// Raw response: `{"choice": 1}`, `{"choices": [0, 2]}`, `{"value": "6 V"}` or `{"text": "..."}`.
+  /// Raw response: `{"choice": 1}`, `{"choices": [0, 2]}`, `{"value": "6 V"}`, `{"text": "..."}`,
+  /// `{"blanks": {"1": "ampere"}}`, `{"pairs": [[0, 2]]}` or `{"order": [2, 0, 1]}`. See [parsed].
   final Json response;
   final double? score;
   final bool? isCorrect;
   final String feedback;
 
-  Json toJson() => {'questionId': questionId, 'response': response, 'score': score, 'isCorrect': isCorrect, 'feedback': feedback};
+  /// subjective, once released.
+  final List<CriterionResult> criteria;
+  final double? autoScore;
+  final List<Upload> attachments;
+
+  AnswerResponse get parsed => AnswerResponse(response);
+
+  Json toJson() => {
+    'questionId': questionId,
+    'response': response,
+    'score': score,
+    'isCorrect': isCorrect,
+    'feedback': feedback,
+    'criteria': [for (final c in criteria) c.toJson()],
+    'autoScore': autoScore,
+    'attachments': [for (final a in attachments) a.toJson()],
+  };
 }
 
 class StudentSubmission {
-  const StudentSubmission({this.submittedAt, this.released = false, this.answers = const []});
+  const StudentSubmission({this.submittedAt, this.released = false, this.answers = const [], this.note = ''});
 
-  factory StudentSubmission.fromJson(Json json) =>
-      StudentSubmission(submittedAt: readDateTimeOrNull(json['submittedAt']), released: readBool(json['released']), answers: readList(json['answers'], StudentAnswer.fromJson));
+  factory StudentSubmission.fromJson(Json json) => StudentSubmission(
+    submittedAt: readDateTimeOrNull(json['submittedAt']),
+    released: readBool(json['released']),
+    answers: readList(json['answers'], StudentAnswer.fromJson),
+    note: readString(json['note']),
+  );
 
   final DateTime? submittedAt;
   final bool released;
   final List<StudentAnswer> answers;
 
+  /// The teacher's overall note.
+  final String note;
+
   Json toJson() => {
     'submittedAt': writeDateTimeOrNull(submittedAt),
     'released': released,
     'answers': [for (final a in answers) a.toJson()],
+    'note': note,
   };
 }
 
@@ -909,6 +1477,15 @@ class StudentAssignmentDetail extends StudentAssignment {
     super.status,
     super.score,
     super.percent,
+    super.answered,
+    super.kind,
+    super.estimatedMinutes,
+    super.lateUntil,
+    super.allowLate,
+    super.teacherName,
+    super.classSubject,
+    super.fromDoubtId,
+    super.note,
     this.instructions = '',
     this.piloHints = false,
     this.questions = const [],
@@ -929,6 +1506,15 @@ class StudentAssignmentDetail extends StudentAssignment {
       status: base.status,
       score: base.score,
       percent: base.percent,
+      answered: base.answered,
+      kind: base.kind,
+      estimatedMinutes: base.estimatedMinutes,
+      lateUntil: base.lateUntil,
+      allowLate: base.allowLate,
+      teacherName: base.teacherName,
+      classSubject: base.classSubject,
+      fromDoubtId: base.fromDoubtId,
+      note: base.note,
       instructions: readString(json['instructions']),
       piloHints: readBool(json['piloHints']),
       questions: readList(json['questions'], StudentQuestion.fromJson),
@@ -948,6 +1534,41 @@ class StudentAssignmentDetail extends StudentAssignment {
   final List<AnswerKeyEntry> answerKey;
 
   @override
+  StudentAssignmentDetail copyWith({
+    StudentAssignmentStatus? status,
+    double? score,
+    double? percent,
+    int? answered,
+    String? note,
+    List<StudentQuestion>? questions,
+    StudentSubmission? submission,
+  }) => StudentAssignmentDetail(
+    id: id,
+    classId: classId,
+    className: className,
+    title: title,
+    dueAt: dueAt,
+    points: points,
+    questionCount: questionCount,
+    status: status ?? this.status,
+    score: score ?? this.score,
+    percent: percent ?? this.percent,
+    answered: answered ?? this.answered,
+    kind: kind,
+    estimatedMinutes: estimatedMinutes,
+    lateUntil: lateUntil,
+    teacherName: teacherName,
+    classSubject: classSubject,
+    fromDoubtId: fromDoubtId,
+    note: note ?? this.note,
+    instructions: instructions,
+    piloHints: piloHints,
+    questions: questions ?? this.questions,
+    submission: submission ?? this.submission,
+    answerKey: answerKey,
+  );
+
+  @override
   Json toJson() => {
     ...super.toJson(),
     'instructions': instructions,
@@ -958,20 +1579,54 @@ class StudentAssignmentDetail extends StudentAssignment {
   };
 }
 
-/// One answer in `POST /me/assignments/{id}/submit`.
+/// One answer in `POST /me/assignments/{id}/submit`, or the body of a saved draft. [attachments] are upload
+/// ids of the student's working; any type may carry them.
 class AnswerInput {
   const AnswerInput({required this.questionId, required this.response});
 
-  AnswerInput.mcq(this.questionId, int choice) : response = {'choice': choice};
+  AnswerInput.mcq(this.questionId, int choice, {List<int>? attachments}) : response = {'choice': choice, 'attachments': ?attachments};
 
-  AnswerInput.msq(this.questionId, List<int> choices) : response = {'choices': choices};
+  AnswerInput.msq(this.questionId, List<int> choices, {List<int>? attachments}) : response = {'choices': choices, 'attachments': ?attachments};
 
-  AnswerInput.nat(this.questionId, String value) : response = {'value': value};
+  AnswerInput.nat(this.questionId, String value, {List<int>? attachments}) : response = {'value': value, 'attachments': ?attachments};
 
-  AnswerInput.subjective(this.questionId, String text) : response = {'text': text};
+  AnswerInput.subjective(this.questionId, String text, {List<int>? attachments}) : response = {'text': text, 'attachments': ?attachments};
+
+  /// [blanks] by blank id: `{"blanks": {"1": "ampere", "2": "ohm"}}`.
+  AnswerInput.fillBlank(this.questionId, Map<int, String> blanks, {List<int>? attachments})
+    : response = {
+        'blanks': {for (final entry in blanks.entries) '${entry.key}': entry.value},
+        'attachments': ?attachments,
+      };
+
+  /// `{"pairs": [[0, 2], [1, 3]]}` as (left index, right original index).
+  AnswerInput.match(this.questionId, List<MatchPair> pairs, {List<int>? attachments}) : response = {'pairs': MatchPair.listToJson(pairs), 'attachments': ?attachments};
+
+  /// [order] = the items' indices (positions in the correct order) as the student arranged them.
+  AnswerInput.ordering(this.questionId, List<int> order, {List<int>? attachments}) : response = {'order': order, 'attachments': ?attachments};
+
+  /// Working only, nothing answered yet.
+  AnswerInput.attachmentsOnly(this.questionId, List<int> attachments) : response = {'attachments': attachments};
 
   final int questionId;
   final Json response;
 
+  AnswerResponse get parsed => AnswerResponse(response);
+
+  /// A copy whose response carries [attachments] (replacing any).
+  AnswerInput withAttachments(List<int> attachments) => AnswerInput(questionId: questionId, response: {...response, 'attachments': attachments});
+
   Json toJson() => {'questionId': questionId, 'response': response};
+}
+
+/// Result of `PUT /me/assignments/{id}/answers/{questionId}`.
+class SavedAnswer {
+  const SavedAnswer({required this.questionId, required this.savedAt});
+
+  factory SavedAnswer.fromJson(Json json) => SavedAnswer(questionId: readInt(json['questionId']), savedAt: readDateTime(json['savedAt']));
+
+  final int questionId;
+  final DateTime savedAt;
+
+  Json toJson() => {'questionId': questionId, 'savedAt': writeDateTime(savedAt)};
 }

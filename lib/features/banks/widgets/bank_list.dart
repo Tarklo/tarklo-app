@@ -85,7 +85,7 @@ class _Legend extends StatelessWidget {
         spacing: 14,
         runSpacing: 6,
         children: [
-          for (final t in QuestionType.values)
+          for (final t in ItemType.values)
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -95,7 +95,7 @@ class _Legend extends StatelessWidget {
                   decoration: BoxDecoration(color: typeColor(tk, t), borderRadius: BorderRadius.circular(3)),
                 ),
                 const SizedBox(width: 6),
-                Text(t.label, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                Text(typeShortLabel(t), style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
               ],
             ),
         ],

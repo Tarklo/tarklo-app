@@ -40,6 +40,32 @@ ResponseBody _json(Object? data, int status) => ResponseBody.fromString(
 
 final _now = DateTime.now();
 String _at(int days, [int hour = 17]) => DateTime(_now.year, _now.month, _now.day + days, hour).toUtc().toIso8601String();
+String _day(int days) {
+  final d = DateTime(_now.year, _now.month, _now.day + days);
+  return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+/// The register: Aarav absent, everyone else unmarked, plus [changes].
+Map<String, dynamic> _register(String date, Map<String, String> changes, {bool allPresent = false}) {
+  final rows = [
+    for (var i = 0; i < _names.length; i++)
+      {
+        'student': _u('s$i', _names[i]),
+        'rollNo': '0${i + 1}',
+        'status': changes['s$i'] ?? (i == 0 ? 'absent' : (allPresent ? 'present' : null)),
+        'monthRate': i == 3 ? null : 80 + i * 2,
+        'last5': ['present', 'late', 'absent', null, 'present'],
+      },
+  ];
+  int n(String? s) => rows.where((r) => r['status'] == s).length;
+  return {
+    'date': date,
+    'session': null,
+    'counts': {'present': n('present'), 'late': n('late'), 'absent': n('absent'), 'unmarked': n(null)},
+    'rows': rows,
+  };
+}
+
 Map<String, dynamic> _u(String id, String name) => {'id': id, 'name': name, 'initials': name.split(' ').map((w) => w[0]).take(2).join()};
 
 const _names = ['Aarav Sharma', 'Ananya Iyer', 'Kabir Mehta', 'Diya Nair', 'Rohan Patil', 'Ishita Rao', 'Vihaan Gupta', 'Saanvi Joshi'];
@@ -85,6 +111,9 @@ Map<String, dynamic> _summary(int id, String title, String status, {int? due, in
 
 Map<String, dynamic> _detail(int id) => {
   ..._summary(id, 'Refraction worksheet', 'to_mark', due: -3, toMark: 3, late: 1, missing: 1),
+  'kind': 'test',
+  'allowLate': true,
+  'lateUntil': DateTime(_now.year, _now.month, _now.day + 2, 17).toUtc().toIso8601String(),
   'instructions': '',
   'questions': [],
   'students': [
@@ -97,6 +126,7 @@ Map<String, dynamic> _detail(int id) => {
         'percent': i < 4 ? 75 : null,
         'toMark': i >= 4 && i < 7 ? 1 : 0,
         'released': false,
+        'note': i == 4 ? 'Neat working on Q1.' : '',
       },
   ],
 };
@@ -162,8 +192,126 @@ Map<String, Object? Function(RequestOptions)> _busyClass() => {
         'pending': 2,
         'total': 2,
       },
+      {
+        'questionId': 13,
+        'position': 3,
+        'type': 'fill_blank',
+        'text': 'Current is measured in {{1}} and resistance in {{2}}.',
+        'points': 2,
+        'pending': 0,
+        'total': 1,
+        'blanks': [
+          {
+            'id': 1,
+            'kind': 'text',
+            'accepted': ['ampere'],
+            'caseSensitive': false,
+            'tolerance': 0,
+          },
+          {
+            'id': 2,
+            'kind': 'text',
+            'accepted': ['ohm'],
+            'caseSensitive': false,
+            'tolerance': 0,
+          },
+        ],
+        'groupId': 5,
+        'groupTitle': 'A simple circuit',
+        'stimulus': 'A 6 V cell drives current through a 3 ohm resistor.',
+        'part': 'a',
+      },
+      {
+        'questionId': 14,
+        'position': 4,
+        'type': 'nat',
+        'text': 'Find the current in the circuit.',
+        'points': 3,
+        'pending': 1,
+        'total': 1,
+        'groupId': 5,
+        'groupTitle': 'A simple circuit',
+        'stimulus': 'A 6 V cell drives current through a 3 ohm resistor.',
+        'part': 'b',
+        'working': {'policy': 'required', 'methodMarks': 1},
+      },
+      {
+        'questionId': 15,
+        'position': 5,
+        'type': 'match',
+        'text': 'Match each instrument to what it measures.',
+        'points': 2,
+        'pending': 0,
+        'total': 1,
+        'left': ['Ammeter', 'Voltmeter'],
+        'right': ['current', 'potential difference'],
+        'pairs': [
+          [0, 0],
+          [1, 1],
+        ],
+      },
+      {
+        'questionId': 16,
+        'position': 6,
+        'type': 'ordering',
+        'text': 'Put the steps in order.',
+        'points': 2,
+        'pending': 0,
+        'total': 1,
+        'items': ['Build the circuit', 'Switch on', 'Read the ammeter'],
+      },
     ],
     'answers': [
+      {
+        'answerId': 104,
+        'questionId': 13,
+        'student': _u('s4', 'Rohan Patil'),
+        'response': '(1) amp, (2) watt',
+        'rawResponse': {
+          'blanks': {'1': 'ampere', '2': 'volt'},
+        },
+        'isCorrect': false,
+        'score': 1,
+        'autoMarked': true,
+      },
+      {
+        'answerId': 105,
+        'questionId': 14,
+        'student': _u('s4', 'Rohan Patil'),
+        'response': '2 A',
+        'score': null,
+        'autoScore': 2,
+        'attachments': [
+          {'id': 501, 'name': 'working.png', 'mimeType': 'image/png', 'sizeBytes': 2048, 'url': '/api/v1/uploads/501'},
+          {'id': 502, 'name': 'working.pdf', 'mimeType': 'application/pdf', 'sizeBytes': 4096, 'url': '/api/v1/uploads/502'},
+        ],
+        'workingMissing': false,
+      },
+      {
+        'answerId': 106,
+        'questionId': 15,
+        'student': _u('s4', 'Rohan Patil'),
+        'response': '',
+        'rawResponse': {
+          'pairs': [
+            [0, 1],
+            [1, 0],
+          ],
+        },
+        'isCorrect': false,
+        'score': 0,
+        'autoMarked': true,
+      },
+      {
+        'answerId': 107,
+        'questionId': 16,
+        'student': _u('s4', 'Rohan Patil'),
+        'response': 'Build the circuit → Read the ammeter → Switch on',
+        'isCorrect': false,
+        'score': 1,
+        'autoMarked': true,
+      },
+      {'answerId': 108, 'questionId': 14, 'student': _u('s5', 'Ishita Rao'), 'response': '', 'score': null, 'workingMissing': true},
       {
         'answerId': 101,
         'questionId': 12,
@@ -191,6 +339,45 @@ Map<String, Object? Function(RequestOptions)> _busyClass() => {
         'joinedAt': _at(-50),
       },
   ],
+  'GET /classes/1/attendance/days': (_) => [
+    {
+      'date': _day(0),
+      'session': {'id': 1, 'classId': 1, 'className': '10 B', 'subject': 'Physics', 'startsAt': _at(0, 10), 'durationMinutes': 45, 'title': 'Lenses', 'material': ''},
+      'marked': true,
+    },
+    {'date': _day(-2), 'session': null, 'marked': true},
+  ],
+  'GET /classes/1/attendance': (o) => _register(o.queryParameters['date'] as String? ?? _day(0), {}),
+  'PUT /classes/1/attendance': (o) {
+    final body = o.data as Map;
+    return _register(body['date'] as String, {
+      for (final r in body['records'] as List) (r as Map)['studentId'] as String: r['status'] as String,
+    }, allPresent: body['allPresent'] == true);
+  },
+  'GET /classes/1/materials': (_) => [
+    {
+      'id': 1,
+      'classId': 1,
+      'title': 'Lens formula notes',
+      'kind': 'file',
+      'url': '/api/v1/uploads/9',
+      'upload': {'id': 9, 'name': 'lens-notes.pdf', 'mimeType': 'application/pdf', 'sizeBytes': 120000, 'url': '/api/v1/uploads/9'},
+      'author': _u('t1', 'Meera Iyer'),
+      'createdAt': _at(-4, 9),
+    },
+    {
+      'id': 2,
+      'classId': 1,
+      'title': 'Refraction in 3 minutes',
+      'kind': 'video',
+      'url': 'https://example.org/v',
+      'upload': null,
+      'author': _u('t1', 'Meera Iyer'),
+      'createdAt': _at(-6, 9),
+    },
+  ],
+  'DELETE /materials/2': (_) => null,
+  'PUT /assignments/1/students/s4/note': (_) => null,
   'GET /classes/1/marks': (_) => {
     'assignments': [
       {'id': 3, 'title': "Ohm's law quiz", 'dueAt': _at(-8), 'points': 10},
@@ -243,6 +430,7 @@ Future<(GoRouter, _Server)> _pump(
       ),
       GoRoute(path: '/assignments/new', builder: (_, _) => landing('new work')),
       GoRoute(path: '/reports', builder: (_, _) => landing('reports')),
+      GoRoute(path: '/zuro/voice', builder: (_, _) => landing('voice')),
     ],
   );
   await tester.pumpWidget(
@@ -278,7 +466,7 @@ void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   for (final size in const [Size(1440, 1800), Size(1280, 1800), Size(1024, 2000), Size(820, 2400), Size(380, 4000)]) {
-    for (final tab in const ['stream', 'assignments', 'students', 'marks']) {
+    for (final tab in const ['stream', 'assignments', 'students', 'attendance', 'marks', 'materials']) {
       testWidgets('$tab lays out at ${size.width.toInt()}px', (tester) async {
         await _pump(tester, location: '/classes?class=1&tab=$tab', size: size);
         expect(tester.takeException(), isNull);
@@ -296,6 +484,12 @@ void main() {
           case 'students':
             expect(find.text('Missing work'), findsOneWidget);
             expect(find.text('No marks yet'), findsOneWidget);
+          case 'attendance':
+            expect(find.text('Today · 10:00'), findsOneWidget);
+            expect(find.text('Present'), findsNWidgets(8));
+          case 'materials':
+            expect(find.text('Lens formula notes'), findsOneWidget);
+            expect(find.text('Refraction in 3 minutes'), findsOneWidget);
           case 'marks':
             expect(find.text('Class average'), findsOneWidget);
             expect(find.text('Missing'), findsOneWidget);
@@ -442,5 +636,111 @@ void main() {
     await _pump(tester, routes: {});
     expect(find.text("Couldn't load your classes. Check your connection and try again."), findsOneWidget);
     expect(find.text('Try again'), findsOneWidget);
+  });
+
+  testWidgets('attendance marks a student at once, fills the rest with All present, and voice needs Zuro', (tester) async {
+    final (router, server) = await _pump(tester, location: '/classes?class=1&tab=attendance');
+    expect(find.textContaining('not marked'), findsOneWidget);
+    await tester.tap(find.text('Late').at(1));
+    await tester.pumpAndSettle();
+    expect(find.text('Attendance saved'), findsOneWidget);
+    expect(server.calls, contains('PUT /classes/1/attendance'));
+
+    await tester.tap(find.text('All present'));
+    await tester.pumpAndSettle();
+    expect(find.text('6 more students marked present'), findsOneWidget);
+    expect(find.textContaining('not marked'), findsNothing);
+
+    await tester.tap(find.text('Take by voice'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Taking attendance by voice needs Zuro'), findsOneWidget);
+    await tester.tap(find.text('Open Talk to Zuro'));
+    await tester.pumpAndSettle();
+    expect(_uri(router), '/zuro/voice');
+    await _drain(tester);
+  });
+
+  testWidgets('a day that fails to load offers Try again', (tester) async {
+    final routes = _busyClass()..remove('GET /classes/1/attendance');
+    await _pump(tester, location: '/classes?class=1&tab=attendance', routes: routes);
+    expect(find.text("Couldn't load this day's register. Check your connection and try again."), findsOneWidget);
+  });
+
+  testWidgets('materials: add checks the link, and delete asks first', (tester) async {
+    final (_, server) = await _pump(tester, location: '/classes?class=1&tab=materials');
+    await tester.tap(find.text('Add material'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Give it a title.'), findsOneWidget);
+    expect(find.text('Paste the link.'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Options for Refraction in 3 minutes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete Refraction in 3 minutes?'), findsOneWidget);
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Refraction in 3 minutes'), findsNothing);
+    expect(server.calls, contains('DELETE /materials/2'));
+  });
+
+  testWidgets('no materials yet offers Add material', (tester) async {
+    final routes = _busyClass()..['GET /classes/1/materials'] = (_) => [];
+    await _pump(tester, location: '/classes?class=1&tab=materials', routes: routes);
+    expect(find.text('No materials yet'), findsOneWidget);
+  });
+
+  testWidgets('the marking drawer shows blanks, method marks, working, match and ordering', (tester) async {
+    await _pump(tester, location: '/classes?class=1&tab=assignments&assignment=1');
+    expect(tester.takeException(), isNull);
+    // Q2 is the written one; Q3a/Q3b share a group.
+    await tester.tap(find.text('Q3a'));
+    await tester.pumpAndSettle();
+    expect(find.text('A SIMPLE CIRCUIT'), findsOneWidget);
+    expect(find.text('A 6 V cell drives current through a 3 ohm resistor.'), findsOneWidget);
+    expect(find.text('volt'), findsOneWidget, reason: 'read from rawResponse, not the display text');
+    expect(find.text('watt'), findsNothing);
+    expect(find.text('Key: (2) ohm'), findsOneWidget);
+
+    await tester.tap(find.text('Q3b'));
+    await tester.pumpAndSettle();
+    expect(find.text('Auto-marked 2 of 2 — the method mark is yours'), findsOneWidget);
+    expect(find.text('Working missing'), findsOneWidget);
+    expect(find.text('working.pdf'), findsOneWidget);
+    expect(find.bySemanticsLabel('Working photo working.png'), findsOneWidget);
+
+    await tester.tap(find.text('Q4'));
+    await tester.pumpAndSettle();
+    expect(find.text('Key: current'), findsOneWidget);
+    await tester.tap(find.text('Q5'));
+    await tester.pumpAndSettle();
+    expect(find.text('Right order: Build the circuit → Switch on → Read the ammeter'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a student\'s hand-in shows every answer and saves the overall note', (tester) async {
+    final (_, server) = await _pump(tester, location: '/classes?class=1&tab=assignments');
+    await tester.tap(find.text('Refraction worksheet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Test'), findsOneWidget);
+    expect(find.textContaining('Late work until'), findsOneWidget);
+    await tester.tap(find.text('Rohan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rohan Patil'), findsOneWidget);
+    expect(find.text('NOTE TO THE STUDENT'), findsOneWidget);
+    expect(find.text('Rohan sees this note when you release the marks.'), findsOneWidget);
+    expect(find.text('Neat working on Q1.'), findsOneWidget, reason: 'the saved note is prefilled');
+    await tester.ensureVisible(find.text('Save note'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Good method. Check your units.');
+    await tester.tap(find.text('Save note'));
+    await tester.pumpAndSettle();
+    expect(server.calls, contains('PUT /assignments/1/students/s4/note'));
+    expect(tester.takeException(), isNull);
+    await _drain(tester);
   });
 }

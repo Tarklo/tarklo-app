@@ -14,7 +14,8 @@ import 'widgets/bank_form.dart';
 import 'widgets/bank_list.dart';
 import 'widgets/bulk_bar.dart';
 import 'widgets/question_card.dart';
-import 'widgets/question_editor.dart';
+import 'widgets/editor/group_editor.dart';
+import 'widgets/editor/question_editor.dart';
 import 'widgets/zuro_drawer.dart';
 
 /// Question banks: the teacher's banks on the left, the chosen bank and its questions on the
@@ -136,19 +137,58 @@ class _BanksViewState extends State<_BanksView> {
 
   // ---------------------------------------------------------------- questions
 
-  Future<void> _openEditor(QuestionType type, {QuestionSummary? existing}) async {
+  Future<void> _openEditor(EditorKind kind, {QuestionSummary? existing}) async {
     final bank = _cubit.state.selectedBank;
     if (bank == null) return;
+    if (kind == EditorKind.group) return _openGroup(bank, existing: existing);
     _drawerOpen = true;
     final result = await showTkDrawer<EditorResult>(
       context,
       width: 560,
-      builder: (_) => QuestionEditor(type: type, bankId: bank.id, bankName: bank.name, api: _cubit.editorApi, existing: existing),
+      builder: (_) => QuestionEditor(kind: kind, bankId: bank.id, bankName: bank.name, api: _cubit.api.questions, existing: existing),
     );
     _drawerOpen = false;
     if (result == null || !mounted) return;
     _cubit.upsertQuestion(result.summary, created: result.created);
-    _toast(result.created ? '${typeLongLabel(type)} saved to ${bank.name}' : 'Question updated');
+    if (result.convertToMcq) {
+      await _convert(result.summary, saved: result.created ? '${kind.title} saved' : 'Question updated');
+      return;
+    }
+    _toast(result.created ? '${kind.title} saved to ${bank.name}' : 'Question updated');
+  }
+
+  Future<void> _openGroup(Bank bank, {QuestionSummary? existing}) async {
+    _drawerOpen = true;
+    final saved = await showTkDrawer<bool>(
+      context,
+      width: 560,
+      builder: (_) => GroupEditor(
+        bankId: bank.id,
+        bankName: bank.name,
+        api: _cubit.api,
+        existing: existing,
+        callbacks: GroupCallbacks(
+          changed: (g, {required created}) => _cubit.upsertQuestion(g, created: created),
+          partReleased: _cubit.partReleased,
+          convertToMcq: (q) => _convert(q),
+        ),
+      ),
+    );
+    _drawerOpen = false;
+    if (saved == true && mounted) _toast(existing == null ? 'Question group saved to ${bank.name}' : 'Question group updated');
+  }
+
+  /// Makes an MCQ from an ordering question; Undo takes it away again.
+  Future<void> _convert(QuestionSummary q, {String? saved}) async {
+    final bank = _cubit.state.bankById(q.bankId);
+    unawaited(_cubit.flushPending());
+    final ref = await _cubit.convertToMcq(q);
+    if (!mounted) return;
+    if (ref == null) {
+      if (saved != null) _toast(saved);
+      return;
+    }
+    TkToast.undo(context, '${saved == null ? '' : '$saved. '}MCQ made in ${bank?.name ?? 'the bank'}', () => _cubit.removeMade(ref, q.bankId));
   }
 
   Future<void> _openZuro(ZuroJob job, QuestionSummary q) async {
@@ -162,7 +202,7 @@ class _BanksViewState extends State<_BanksView> {
         job: job,
         question: q,
         bankName: bank.name,
-        values: details == null || details.variables.isEmpty ? null : {for (final v in details.variables) v.name: v.value},
+        values: details == null || variablesOf(details).isEmpty ? null : {for (final v in variablesOf(details)) v.name: v.value},
       ),
     );
     _drawerOpen = false;
@@ -201,7 +241,7 @@ class _BanksViewState extends State<_BanksView> {
     toggleOpen: _cubit.toggleOpen,
     variants: (q) => _openZuro(ZuroJob.variants, q),
     split: (q) => _openZuro(ZuroJob.split, q),
-    edit: (q) => _openEditor(q.type, existing: q),
+    edit: (q) => _openEditor(EditorKind.of(q), existing: q),
     duplicate: _duplicate,
     delete: (q) => _delete([q.ref]),
     move: (q, b) => _move([q.ref], b),
@@ -209,6 +249,7 @@ class _BanksViewState extends State<_BanksView> {
     retryPapers: _cubit.loadDraftPapers,
     openPapers: () => context.go('/papers'),
     retryDetails: (q) => _cubit.loadDetails(q.ref),
+    convertToMcq: (q) => _convert(q),
   );
 
   // ---------------------------------------------------------------- layout

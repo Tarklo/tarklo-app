@@ -5,9 +5,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/features/classes/state/assignments_cubit.dart';
+import 'package:tarklo/features/classes/state/attendance_cubit.dart';
 import 'package:tarklo/features/classes/state/classes_cubit.dart';
 import 'package:tarklo/features/classes/state/load_status.dart';
 import 'package:tarklo/features/classes/state/marking_cubit.dart';
+import 'package:tarklo/features/classes/state/materials_cubit.dart';
 import 'package:tarklo/features/classes/state/stream_cubit.dart';
 import 'package:tarklo/features/classes/state/students_cubit.dart';
 
@@ -324,7 +326,7 @@ void main() {
       await cubit.load();
       expect(cubit.state.selectedQuestionId, 12);
       expect(cubit.state.selectedAnswers.map((a) => a.answerId), [101, 102]);
-      expect(cubit.state.writtenPending, 2);
+      expect(cubit.state.toMarkPending, 2);
 
       final a = cubit.state.selectedAnswers.first;
       cubit.toggleCriterion(a, 0);
@@ -340,7 +342,7 @@ void main() {
       expect(put, ['PUT /answers/101/mark']);
       expect(cubit.state.saving[101], SaveStatus.saved);
       expect(cubit.state.savedCount, 1);
-      expect(cubit.state.writtenPending, 1);
+      expect(cubit.state.toMarkPending, 1);
       expect(cubit.state.answers.firstWhere((x) => x.answerId == 101).score, 2.5);
       await Future<void>.delayed(const Duration(milliseconds: 30));
       expect(cubit.state.saving[101], isNull);
@@ -359,7 +361,7 @@ void main() {
       expect(cubit.state.saveErrors[102], isNotNull);
       expect(cubit.state.draftFor(a).score, 1);
       expect(cubit.state.savedCount, 0);
-      expect(cubit.state.writtenPending, 2);
+      expect(cubit.state.toMarkPending, 2);
       await cubit.close();
     });
 
@@ -372,6 +374,200 @@ void main() {
       expect(MarkingCubit.pickQuestion(q)?.questionId, 3);
       expect(MarkingCubit.pickQuestion(q.take(2).toList())?.questionId, 1);
       expect(MarkingCubit.pickQuestion(const []), isNull);
+    });
+  });
+
+  group('MarkingCubit with method marks', () {
+    test('a numerical question keeping a method mark is the teacher\'s, starting from the auto part', () async {
+      final (api, server) = _api();
+      server.on(
+        'GET /assignments/5/marking',
+        (_) => {
+          'questions': [
+            {
+              'questionId': 21,
+              'position': 1,
+              'type': 'nat',
+              'text': 'Find the current.',
+              'points': 3,
+              'pending': 1,
+              'total': 1,
+              'working': {'policy': 'required', 'methodMarks': 1},
+            },
+          ],
+          'answers': [
+            {
+              'answerId': 201,
+              'questionId': 21,
+              'student': _user('s1', 'Aarav Sharma'),
+              'response': '2 A',
+              'score': null,
+              'autoScore': 2,
+              'attachments': [],
+              'workingMissing': true,
+            },
+          ],
+        },
+      );
+      final cubit = MarkingCubit(assignmentId: 5, api: api);
+      await cubit.load();
+      expect(cubit.state.toMarkTotal, 1);
+      expect(cubit.state.toMarkPending, 1);
+      final a = cubit.state.selectedAnswers.single;
+      expect(a.workingMissing, isTrue);
+      expect(cubit.state.draftFor(a).score, 2);
+      expect(cubit.state.draftFor(a).differsFrom(a), isTrue);
+      expect(cubit.state.answersOf('s1').keys, [21]);
+      expect(cubit.state.labels, {21: 'Q1'});
+      final kept = MarkingCubit.withPending(cubit.state.questions.single, 0);
+      expect(kept.working.methodMarks, 1);
+      expect(kept.pending, 0);
+      await cubit.close();
+    });
+  });
+
+  group('AttendanceCubit', () {
+    Map<String, dynamic> row(String id, String name, String? status) => {
+      'student': _user(id, name),
+      'rollNo': '0${id.substring(1)}',
+      'status': status,
+      'monthRate': 90,
+      'last5': ['present', null, 'absent'],
+    };
+    Map<String, dynamic> sheetJson(String date, Map<String, String?> statuses) => {
+      'date': date,
+      'session': null,
+      'counts': {
+        'present': statuses.values.where((s) => s == 'present').length,
+        'late': statuses.values.where((s) => s == 'late').length,
+        'absent': statuses.values.where((s) => s == 'absent').length,
+        'unmarked': statuses.values.where((s) => s == null).length,
+      },
+      'rows': [for (final e in statuses.entries) row(e.key, 'Student ${e.key}', e.value)],
+    };
+
+    test('loads the days and today, marks at once, and rolls back a refused change', () async {
+      final (api, server) = _api();
+      final register = <String, String?>{'s1': null, 's2': null, 's3': 'absent'};
+      server.on('GET /classes/1/attendance/days', (o) {
+        expect(o.queryParameters['limit'], 3);
+        return [
+          {'date': '2026-11-26', 'session': null, 'marked': true},
+          {'date': '2026-11-24', 'session': null, 'marked': true},
+        ];
+      });
+      server.on('GET /classes/1/attendance', (o) => sheetJson(o.queryParameters['date'] as String? ?? '2026-11-26', register));
+      server.on('PUT /classes/1/attendance', (o) {
+        final body = o.data as Map;
+        for (final r in body['records'] as List) {
+          register[(r as Map)['studentId'] as String] = r['status'] as String;
+        }
+        if (body['allPresent'] == true) {
+          for (final k in register.keys.toList()) {
+            register[k] ??= 'present';
+          }
+        }
+        return sheetJson(body['date'] as String, register);
+      });
+      final cubit = AttendanceCubit(classId: 1, api: api);
+      await cubit.load();
+      expect(cubit.state.days.length, 2);
+      expect(cubit.state.sheet!.counts.unmarked, 2);
+
+      final saving = cubit.mark('s1', AttendanceStatus.late);
+      expect(cubit.state.sheet!.rows.first.status, AttendanceStatus.late, reason: 'shows straight away');
+      expect(cubit.state.sheet!.counts.late, 1);
+      expect(await saving, isTrue);
+      expect(register['s1'], 'late');
+
+      server.failing.add('PUT /classes/1/attendance');
+      final refused = cubit.mark('s2', AttendanceStatus.absent);
+      expect(cubit.state.sheet!.rows[1].status, AttendanceStatus.absent);
+      expect(await refused, isFalse);
+      expect(cubit.state.sheet!.rows[1].status, isNull, reason: 'rolled back');
+      expect(cubit.state.notice, saveAttendanceError);
+
+      server.failing.clear();
+      expect(await cubit.allPresent(), isTrue);
+      expect(cubit.state.sheet!.counts.unmarked, 0);
+      expect(cubit.state.sheet!.rows[2].status, AttendanceStatus.absent, reason: 'All present only fills the unmarked');
+      expect(cubit.state.notice, isNull);
+
+      await cubit.select(1);
+      expect(server.calls.where((c) => c == 'GET /classes/1/attendance').length, 2);
+      await cubit.close();
+    });
+  });
+
+  group('MaterialsCubit', () {
+    Map<String, dynamic> material(int id, String title, {String kind = 'link'}) => {
+      'id': id,
+      'classId': 1,
+      'title': title,
+      'kind': kind,
+      'url': 'https://example.org/$id',
+      'upload': null,
+      'author': _user('t1', 'Meera Iyer'),
+      'createdAt': '2026-11-20T10:00:00Z',
+    };
+
+    test('loads, adds a link and a file, and puts a refused delete back', () async {
+      final (api, server) = _api();
+      server.on('GET /classes/1/materials', (_) => [material(1, 'Lens notes')]);
+      server.on('POST /classes/1/materials', (o) {
+        final body = o.data as Map;
+        return material(body['uploadId'] == null ? 2 : 3, body['title'] as String, kind: body['kind'] as String);
+      });
+      server.on('POST /uploads', (_) => {'id': 77, 'name': 'diagram.pdf', 'mimeType': 'application/pdf', 'sizeBytes': 3, 'url': '/api/v1/uploads/77'});
+      final cubit = MaterialsCubit(classId: 1, api: api);
+      await cubit.load();
+      expect(cubit.state.items.single.title, 'Lens notes');
+
+      expect(await cubit.addLink(title: 'Refraction video', kind: MaterialKind.video, url: 'https://youtu.be/x'), isNull);
+      expect(
+        await cubit.addFile(
+          title: 'Diagram',
+          file: const PickedFile(name: 'diagram.pdf', bytes: [1, 2, 3]),
+        ),
+        isNull,
+      );
+      expect(cubit.state.items.map((m) => m.title), ['Diagram', 'Refraction video', 'Lens notes']);
+      expect(server.calls, contains('POST /uploads'));
+
+      server.failing.add('DELETE /materials/1');
+      await cubit.delete(1);
+      expect(cubit.state.items.map((m) => m.id), [3, 2, 1]);
+      expect(cubit.state.notice, contains("Couldn't delete Lens notes"));
+      await cubit.close();
+    });
+
+    test('link and file checks', () {
+      expect(linkProblem(''), 'Paste the link.');
+      expect(linkProblem('example.org'), isNotNull);
+      expect(linkProblem('https://example.org/a'), isNull);
+      expect(fileProblem('notes.docx', 10), isNotNull);
+      expect(fileProblem('scan.PDF', 10), isNull);
+      expect(fileProblem('photo.jpg', UploadsApi.maxBytes + 1), contains('8 MB'));
+      expect(titleFromFileName('lens_diagram.pdf'), 'lens diagram');
+    });
+  });
+
+  group('AssignmentsCubit notes', () {
+    test('saves an overall note and remembers it', () async {
+      final (api, server) = _api();
+      String? sent;
+      server.on('PUT /assignments/9/students/s1/note', (o) {
+        sent = (o.data as Map)['note'] as String;
+        return null;
+      });
+      final cubit = AssignmentsCubit(classId: 1, api: api);
+      expect(await cubit.saveNote(9, 's1', '  Good method. Check units.  '), isNull);
+      expect(sent, 'Good method. Check units.');
+      expect(cubit.state.noteFor(9, 's1'), 'Good method. Check units.');
+      server.failing.add('PUT /assignments/9/students/s2/note');
+      expect(await cubit.saveNote(9, 's2', 'x'), isNotNull);
+      expect(cubit.state.noteFor(9, 's2'), '');
+      await cubit.close();
     });
   });
 }

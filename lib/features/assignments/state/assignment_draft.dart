@@ -59,7 +59,14 @@ enum DuePreset {
   final String label;
 }
 
-/// One question in the running "In this assignment" list.
+/// `{{1}}` placeholders in a fill-in-the-blanks text.
+final _blankPattern = RegExp(r'\{\{\s*(\d+)\s*\}\}');
+
+/// A question's text for a list: blanks as "____".
+String plainText(String text) => text.replaceAll(_blankPattern, '____');
+
+/// One item in the running "In this assignment" list: a question, or a whole group (the
+/// server expands a group into its parts, in order).
 class PickedQuestion {
   const PickedQuestion({
     required this.ref,
@@ -69,28 +76,72 @@ class PickedQuestion {
     this.bankName = '',
     required this.points,
     this.options = const [],
+    this.source,
   });
 
-  factory PickedQuestion.fromSummary(QuestionSummary q) =>
-      PickedQuestion(ref: q.ref, text: q.text, type: q.type, difficulty: q.difficulty, bankName: q.bankName, points: q.points < 1 ? 1 : q.points, options: q.options);
+  factory PickedQuestion.fromSummary(QuestionSummary q) => PickedQuestion(
+    ref: q.ref,
+    text: q.isGroup ? (q.title.trim().isNotEmpty ? q.title.trim() : q.stimulus.trim()) : plainText(q.text),
+    type: q.type,
+    difficulty: q.difficulty,
+    bankName: q.bankName,
+    points: q.isGroup || q.points >= 1 ? q.points : 1,
+    options: q.options,
+    source: q,
+  );
 
   /// A question reused from a past assignment points back at its bank question.
   factory PickedQuestion.fromPast(PastQuestion q) =>
-      PickedQuestion(ref: q.sourceRef, text: q.text, type: q.type, difficulty: q.difficulty, bankName: q.bankName, points: q.points < 1 ? 1 : q.points);
+      PickedQuestion(ref: q.sourceRef, text: plainText(q.text), type: q.type, difficulty: q.difficulty, bankName: q.bankName, points: q.points < 1 ? 1 : q.points);
 
   final QuestionRef ref;
   final String text;
-  final QuestionType type;
+
+  /// A question type, or [ItemType.group].
+  final ItemType type;
   final Difficulty difficulty;
   final String bankName;
 
-  /// Points for this assignment (always sent, so what the teacher sees is what is saved).
+  /// Points for this assignment (always sent for a question, so what the teacher sees is what
+  /// is saved). A group's is the sum of its parts and can't be changed here.
   final int points;
 
   /// mcq/msq options when known (used by the student's-eye preview).
   final List<String> options;
 
-  PickedQuestion withPoints(int value) => PickedQuestion(ref: ref, text: text, type: type, difficulty: difficulty, bankName: bankName, points: value, options: options);
+  /// The bank item it came from, when known: blanks, lists, items and a group's parts.
+  final QuestionSummary? source;
+
+  bool get isGroup => type.isGroup;
+
+  /// A group's parts, in order.
+  List<QuestionSummary> get parts => isGroup ? (source?.children ?? const []) : const [];
+
+  /// How many questions students get from this item.
+  int get questionCount => isGroup ? parts.length : 1;
+
+  /// This item's ref and, for a group, its parts' refs.
+  Set<QuestionRef> get refs => {ref, for (final c in parts) c.ref};
+
+  PickedQuestion withPoints(int value) =>
+      isGroup ? this : PickedQuestion(ref: ref, text: text, type: type, difficulty: difficulty, bankName: bankName, points: value, options: options, source: source);
+
+  AssignmentQuestionInput toInput() => AssignmentQuestionInput.fromRef(ref, points: isGroup ? null : points);
+}
+
+/// "Group · 3 parts · 6 marks".
+String groupLine(PickedQuestion q) => 'Group · ${tkCount(q.parts.length, 'part', 'parts')} · ${tkMarksLabel(q.points)}';
+
+/// [list] with [q] added; a group takes the place of any of its parts already picked on their
+/// own. Null when [q] is already in, or is a part of a group that is in.
+List<PickedQuestion>? withPicked(List<PickedQuestion> list, PickedQuestion q) {
+  if (list.any((x) => x.refs.contains(q.ref))) return null;
+  final parts = q.refs;
+  return [
+    for (final x in list)
+      if (!parts.contains(x.ref)) x,
+    q,
+  ];
 }
 
 const _keep = Object();
@@ -109,6 +160,8 @@ class AssignmentDraft {
     this.shuffle = true,
     this.piloHints = false,
     this.showAnswers = true,
+    this.kind = AssignmentKind.worksheet,
+    this.lateUntilDay,
   });
 
   /// A new draft: due tomorrow at 11:59 pm, the API's default switches.
@@ -128,12 +181,30 @@ class AssignmentDraft {
   final bool shuffle;
   final bool piloHints;
   final bool showAnswers;
+  final AssignmentKind kind;
+
+  /// The last day late work is accepted (local midnight); null = any time.
+  final DateTime? lateUntilDay;
 
   int get totalMarks => questions.fold(0, (n, q) => n + q.points);
+
+  /// Questions students get, a group counting as its parts.
+  int get questionCount => questions.fold(0, (n, q) => n + q.questionCount);
+
+  /// Late hand-ins are accepted until the end of [lateUntilDay].
+  DateTime? get lateUntil => !allowLate || lateUntilDay == null ? null : DateTime(lateUntilDay!.year, lateUntilDay!.month, lateUntilDay!.day, 23, 59);
 
   DateTime? get dueAt => dueDay == null ? null : DateTime(dueDay!.year, dueDay!.month, dueDay!.day, dueTime.hour, dueTime.minute);
 
   bool contains(QuestionRef ref) => questions.any((q) => q.ref == ref);
+
+  /// The picked group [ref] is a part of, if any.
+  PickedQuestion? groupHolding(QuestionRef ref) {
+    for (final q in questions) {
+      if (q.isGroup && q.ref != ref && q.refs.contains(ref)) return q;
+    }
+    return null;
+  }
 
   /// Nothing worth keeping yet.
   bool get isEmpty => questions.isEmpty && title.trim().isEmpty && instructions.trim().isEmpty;
@@ -151,6 +222,8 @@ class AssignmentDraft {
     bool? shuffle,
     bool? piloHints,
     bool? showAnswers,
+    AssignmentKind? kind,
+    Object? lateUntilDay = _keep,
   }) => AssignmentDraft(
     classIds: classIds ?? this.classIds,
     questions: questions ?? this.questions,
@@ -164,6 +237,8 @@ class AssignmentDraft {
     shuffle: shuffle ?? this.shuffle,
     piloHints: piloHints ?? this.piloHints,
     showAnswers: showAnswers ?? this.showAnswers,
+    kind: kind ?? this.kind,
+    lateUntilDay: identical(lateUntilDay, _keep) ? this.lateUntilDay : lateUntilDay as DateTime?,
   );
 
   /// The `POST /assignments` body. [assign] false saves a draft.
@@ -180,7 +255,9 @@ class AssignmentDraft {
       showAnswers: showAnswers,
       sourcePaperId: sourcePaperId,
       assign: assign,
-      questions: [for (final q in questions) AssignmentQuestionInput.fromRef(q.ref, points: q.points)],
+      questions: [for (final q in questions) q.toInput()],
+      kind: kind,
+      lateUntil: lateUntil,
     );
   }
 }
@@ -194,6 +271,7 @@ const questionsError = 'Add at least one question.';
 const titleMissing = 'Give the assignment a title.';
 const dueMissing = 'Pick a due date.';
 const duePassed = "Pick a due date that hasn't passed.";
+const lateBeforeDue = 'Late work has to be accepted until after the due date.';
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -225,11 +303,18 @@ String? dueError(AssignmentDraft d, DateTime now) {
   return null;
 }
 
+/// The late-work deadline can't come before the due date.
+String? lateError(AssignmentDraft d) {
+  final late = d.lateUntil, due = d.dueAt;
+  if (late == null || due == null) return null;
+  return late.isBefore(due) ? lateBeforeDue : null;
+}
+
 /// Where someone landing mid-flow (a reload, a shared link) should be sent.
 AssignStep firstIncompleteStep(AssignmentDraft d, DateTime now) {
   if (d.classIds.isEmpty) return AssignStep.classes;
   if (d.questions.isEmpty) return AssignStep.questions;
-  if (titleError(d) != null || dueError(d, now) != null) return AssignStep.settings;
+  if (titleError(d) != null || dueError(d, now) != null || lateError(d) != null) return AssignStep.settings;
   return AssignStep.review;
 }
 
@@ -247,21 +332,40 @@ String joinNames(List<String> names) {
   return '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
 }
 
-/// "5 MCQ, 4 numerical, 3 written".
+/// How a type reads in a count: "5 MCQ", "4 numerical", "1 fill in the blanks".
+String _mixNoun(QuestionType t) => switch (t) {
+  QuestionType.mcq || QuestionType.msq => t.label,
+  QuestionType.nat => 'numerical',
+  QuestionType.subjective => 'written',
+  QuestionType.fillBlank => 'fill in the blanks',
+  QuestionType.match => 'match the following',
+  QuestionType.ordering => 'put in order',
+};
+
+/// "5 MCQ, 4 numerical, 3 written, 1 group of 3 parts".
 String typeMixLine(List<PickedQuestion> questions) {
   final parts = <String>[];
   for (final t in QuestionType.values) {
     final n = questions.where((q) => q.type == t).length;
     if (n == 0) continue;
-    parts.add('$n ${t.isObjective && t != QuestionType.nat ? t.label : t.label.toLowerCase()}');
+    parts.add('$n ${_mixNoun(t)}');
+  }
+  final groups = [
+    for (final q in questions)
+      if (q.isGroup) q,
+  ];
+  if (groups.isNotEmpty) {
+    final n = groups.fold(0, (s, g) => s + g.questionCount);
+    parts.add('${tkCount(groups.length, 'group', 'groups')} of ${tkCount(n, 'part', 'parts')}');
   }
   return parts.join(', ');
 }
 
 /// "Late work accepted · shuffled for each student · answers shown after it closes".
 String optionsLine(AssignmentDraft d) {
+  final late = d.lateUntil;
   final parts = [
-    if (d.allowLate) 'late work accepted',
+    if (d.allowLate) late == null ? 'late work accepted' : 'late work accepted until ${tkDate(late)}',
     if (d.shuffle) 'shuffled for each student',
     if (d.piloHints) 'Pilo hints on',
     if (d.showAnswers) 'answers shown after it closes',
@@ -288,3 +392,35 @@ String studentDue(DateTime due, DateTime now) {
 
 /// "1 question" / "12 questions".
 String questionCount(int n) => tkCount(n, 'question', 'questions');
+
+/// The line under the kind chips.
+String kindHelp(AssignmentKind kind) => switch (kind) {
+  AssignmentKind.practice => 'Low stakes, for practising at home.',
+  AssignmentKind.worksheet => 'Classwork or homework.',
+  AssignmentKind.test => "Pilo's hints start off for a test.",
+  AssignmentKind.quiz => 'A short check on one topic.',
+  AssignmentKind.practiceSet => 'Extra practice on something a student asked about.',
+};
+
+/// Which paper section an item goes in: 0 objective (MCQ, MSQ, blanks), 1 short answers
+/// (numerical, match, ordering), 2 long answers (written, groups).
+int paperSectionOf(ItemType type) => switch (type) {
+  QuestionType.mcq || QuestionType.msq || QuestionType.fillBlank => 0,
+  QuestionType.nat || QuestionType.match || QuestionType.ordering => 1,
+  QuestionType.subjective || GroupItemType.group => 2,
+};
+
+/// The picked items as paper sections A, B, C…, leaving out empty ones.
+List<SectionInput> paperSections(List<PickedQuestion> questions) {
+  const notes = ['Objective', 'Short answers', 'Long answers'];
+  final out = <SectionInput>[];
+  for (var i = 0; i < notes.length; i++) {
+    final refs = [
+      for (final q in questions)
+        if (paperSectionOf(q.type) == i) q.ref,
+    ];
+    if (refs.isEmpty) continue;
+    out.add(SectionInput(name: 'Section ${String.fromCharCode(65 + out.length)}', note: notes[i], items: refs));
+  }
+  return out;
+}

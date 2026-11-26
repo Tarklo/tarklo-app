@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
 
-import '../data/question_editor_api.dart';
 import 'bank_logic.dart';
 import 'banks_state.dart';
+import 'question_inputs.dart';
 
 export 'bank_logic.dart';
 export 'banks_state.dart';
+export 'editor_kind.dart';
+export 'question_inputs.dart';
 
 const loadBanksError = "Couldn't load your question banks. Check your connection and try again.";
 const loadQuestionsError = "Couldn't load the questions in this bank. Check your connection and try again.";
@@ -27,18 +29,15 @@ class _Pending {
 class BanksCubit extends Cubit<BanksState> {
   BanksCubit({
     TarkloApi? api,
-    QuestionEditorApi? editorApi,
     int? initialBankId,
     this.searchDebounce = const Duration(milliseconds: 250),
     this.undoWindow = const Duration(seconds: 6),
     this.flashFor = const Duration(milliseconds: 1600),
   }) : api = api ?? TarkloApi.instance,
-       editorApi = editorApi ?? QuestionEditorApi(),
        _initialBankId = initialBankId,
        super(const BanksState());
 
   final TarkloApi api;
-  final QuestionEditorApi editorApi;
   final Duration searchDebounce;
   final Duration undoWindow;
   final Duration flashFor;
@@ -122,7 +121,7 @@ class BanksCubit extends Cubit<BanksState> {
     unawaited(_loadQuestions(id, silent: state.questions.containsKey(id)));
   }
 
-  void setFilter(QuestionType? type) => _emit(state.copyWith(filter: type));
+  void setFilter(ItemType? type) => _emit(state.copyWith(filter: type));
 
   void setSort(BankSort sort) => _emit(state.copyWith(sort: sort));
 
@@ -139,7 +138,7 @@ class BanksCubit extends Cubit<BanksState> {
   void toggleOpen(QuestionSummary q) {
     final open = state.openRef == q.ref ? null : q.ref;
     _emit(state.copyWith(openRef: open));
-    if (open != null && q.hasVariables && !state.details.containsKey(q.ref)) unawaited(loadDetails(q.ref));
+    if (open != null && q.hasVariables && !q.isGroup && !state.details.containsKey(q.ref)) unawaited(loadDetails(q.ref));
   }
 
   /// Fetches the whole question, for its variables.
@@ -147,8 +146,8 @@ class BanksCubit extends Cubit<BanksState> {
     if (state.detailsLoading.contains(ref)) return;
     _emit(state.copyWith(detailsLoading: {...state.detailsLoading, ref}, detailsFailed: {...state.detailsFailed}..remove(ref)));
     try {
-      final draft = await editorApi.getQuestion(ref);
-      _emit(state.copyWith(details: {...state.details, ref: draft}, detailsLoading: {...state.detailsLoading}..remove(ref)));
+      final full = await api.questions.get(ref);
+      _emit(state.copyWith(details: {...state.details, ref: full}, detailsLoading: {...state.detailsLoading}..remove(ref)));
     } catch (_) {
       _emit(state.copyWith(detailsLoading: {...state.detailsLoading}..remove(ref), detailsFailed: {...state.detailsFailed, ref}));
     }
@@ -311,7 +310,7 @@ class BanksCubit extends Cubit<BanksState> {
         commit: () async {
           try {
             if (refs.length == 1) {
-              await editorApi.deleteQuestion(refs.single);
+              await api.questions.delete(refs.single);
             } else {
               await api.banks.deleteQuestions(refs);
             }
@@ -456,19 +455,78 @@ class BanksCubit extends Cubit<BanksState> {
     _flash({q.ref});
   }
 
-  /// Copies a question into the same bank. Returns false (with an inline error) when it failed.
+  /// Copies a question into the same bank; a group is copied with its parts. Returns false (with
+  /// an inline error) when it failed.
   Future<bool> duplicate(QuestionSummary q) async {
     final bank = state.bankById(q.bankId);
     if (bank == null) return false;
     try {
-      final full = await editorApi.getQuestion(q.ref);
-      final made = await editorApi.createQuestion(q.bankId, full.copyWith(clearId: true));
-      upsertQuestion(made.toSummary(bankName: bank.name), created: true);
+      if (q.isGroup) {
+        final made = await api.banks.createGroup(q.bankId, NewGroupInput(title: q.title, stimulus: q.stimulus, difficulty: q.difficulty, tags: q.tags));
+        for (final part in [...q.children]..sort((a, b) => a.position.compareTo(b.position))) {
+          final full = await api.questions.get(part.ref);
+          await api.questions.create(q.bankId, copyInput(full, groupId: made.id));
+        }
+        final group = await api.banks.getGroup(made.id);
+        upsertQuestion(groupSummary(group, bankName: bank.name), created: true);
+      } else {
+        final full = await api.questions.get(q.ref);
+        final made = await api.questions.create(q.bankId, copyInput(full));
+        upsertQuestion(summaryOf(made, bankName: bank.name), created: true);
+      }
       return true;
     } catch (_) {
       _emit(state.copyWith(actionError: "Couldn't duplicate the question. Check your connection and try again."));
       return false;
     }
+  }
+
+  /// Makes a four-choice MCQ from an ordering question, in the same bank. Returns the new MCQ's
+  /// ref (for Undo), or null with an inline error.
+  Future<QuestionRef?> convertToMcq(QuestionSummary q) async {
+    final bank = state.bankById(q.bankId);
+    final input = orderingToMcq(q);
+    if (bank == null || input == null) return null;
+    try {
+      final made = await api.questions.createMcq(q.bankId, input);
+      upsertQuestion(summaryOf(made, bankName: bank.name), created: true);
+      return made.ref;
+    } on ApiException catch (e) {
+      _emit(state.copyWith(actionError: "Couldn't make the MCQ: ${e.message}"));
+      return null;
+    } catch (_) {
+      _emit(state.copyWith(actionError: "Couldn't make the MCQ. Check your connection and try again."));
+      return null;
+    }
+  }
+
+  /// Undoes something just made (a converted MCQ): takes it off the list and deletes it.
+  Future<void> removeMade(QuestionRef ref, int bankId) async {
+    final before = state.questions[bankId];
+    final index = before?.indexWhere((q) => q.ref == ref) ?? -1;
+    final removed = index < 0 ? null : before![index];
+    if (before != null && removed != null) {
+      _setBankQuestions(bankId, [...before]..removeAt(index), removed: [removed]);
+      _emit(state.copyWith(selected: {...state.selected}..remove(ref), openRef: state.openRef == ref ? null : state.openRef));
+    }
+    try {
+      await api.questions.delete(ref);
+    } catch (_) {
+      if (removed != null) {
+        final now = [...(state.questions[bankId] ?? const <QuestionSummary>[])]..insert(index.clamp(0, state.questions[bankId]?.length ?? 0), removed);
+        _setBankQuestions(bankId, now, added: [removed]);
+      }
+      _emit(state.copyWith(actionError: "Couldn't remove the MCQ. Check your connection and try again."));
+    }
+  }
+
+  /// A part taken out of its group stands on its own in the bank again.
+  void partReleased(QuestionSummary part) => upsertQuestion(withoutGroup(part), created: false);
+
+  /// Reloads the chosen bank's list quietly (after a group changed on the server).
+  Future<void> refreshSelected() async {
+    final id = state.selectedBankId;
+    if (id != null) await _loadQuestions(id, silent: true);
   }
 
   // ---------------------------------------------------------------- undo

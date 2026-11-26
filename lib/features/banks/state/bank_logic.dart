@@ -14,12 +14,28 @@ enum BankSort {
   final String label;
 }
 
-/// "Multiple choice", "Pick all that apply", "Numerical answer", "Written answer".
-String typeLongLabel(QuestionType type) => switch (type) {
+/// "Multiple choice", "Pick all that apply", "Numerical answer", "Written answer", …
+String typeLongLabel(ItemType type) => switch (type) {
   QuestionType.mcq => 'Multiple choice',
   QuestionType.msq => 'Pick all that apply',
   QuestionType.nat => 'Numerical answer',
   QuestionType.subjective => 'Written answer',
+  QuestionType.fillBlank => 'Fill in the blanks',
+  QuestionType.match => 'Match the following',
+  QuestionType.ordering => 'Put in order',
+  GroupItemType.group => 'Question group',
+};
+
+/// The short name on tabs, badges and the legend: "MCQ", "Blanks", "Group".
+String typeShortLabel(ItemType type) => switch (type) {
+  QuestionType.mcq => 'MCQ',
+  QuestionType.msq => 'MSQ',
+  QuestionType.nat => 'Numerical',
+  QuestionType.subjective => 'Written',
+  QuestionType.fillBlank => 'Blanks',
+  QuestionType.match => 'Match',
+  QuestionType.ordering => 'Ordering',
+  GroupItemType.group => 'Group',
 };
 
 /// "Physics · Class 10". A bare number for the grade reads as a class.
@@ -31,12 +47,14 @@ String bankTopic(Bank bank) {
 
 String normaliseQuery(String raw) => raw.trim().toLowerCase();
 
-/// Case-insensitive match on the text, the options and the tags. [query] is already normalised.
+/// Case-insensitive match on the text, options, lists, items, tags, and a group's title,
+/// passage and parts. [query] is already normalised.
 bool questionMatches(QuestionSummary q, String query) {
   if (query.isEmpty) return true;
-  if (q.text.toLowerCase().contains(query)) return true;
-  if (q.options.any((o) => o.toLowerCase().contains(query))) return true;
-  return q.tags.any((t) => t.toLowerCase().contains(query));
+  bool has(String s) => s.toLowerCase().contains(query);
+  if (has(q.text) || has(q.title) || has(q.stimulus)) return true;
+  if (q.options.any(has) || q.left.any(has) || q.right.any(has) || q.items.any(has) || q.tags.any(has)) return true;
+  return q.children.any((c) => questionMatches(c, query));
 }
 
 /// The bank's own name, subject or tags match.
@@ -54,7 +72,7 @@ int difficultyRank(Difficulty d) => switch (d) {
 };
 
 /// The questions to show: of [type] (all when null), matching [query], in [sort] order.
-List<QuestionSummary> visibleQuestions(List<QuestionSummary> all, {QuestionType? type, String query = '', BankSort sort = BankSort.newest}) {
+List<QuestionSummary> visibleQuestions(List<QuestionSummary> all, {ItemType? type, String query = '', BankSort sort = BankSort.newest}) {
   final list = [
     for (final q in all)
       if ((type == null || q.type == type) && questionMatches(q, query)) q,
@@ -75,7 +93,7 @@ List<QuestionSummary> visibleQuestions(List<QuestionSummary> all, {QuestionType?
       return d != 0 ? d : newest(a, b);
     },
     BankSort.byType => (a, b) {
-      final d = a.type.index - b.type.index;
+      final d = a.type.order - b.type.order;
       return d != 0 ? d : newest(a, b);
     },
   });
@@ -83,28 +101,25 @@ List<QuestionSummary> visibleQuestions(List<QuestionSummary> all, {QuestionType?
 }
 
 TypeMix typeMixOf(Iterable<QuestionSummary> qs) {
-  var mcq = 0, msq = 0, nat = 0, subjective = 0;
+  final n = <ItemType, int>{};
   for (final q in qs) {
-    switch (q.type) {
-      case QuestionType.mcq:
-        mcq++;
-      case QuestionType.msq:
-        msq++;
-      case QuestionType.nat:
-        nat++;
-      case QuestionType.subjective:
-        subjective++;
-    }
+    n[q.type] = (n[q.type] ?? 0) + 1;
   }
-  return TypeMix(mcq: mcq, msq: msq, nat: nat, subjective: subjective);
+  return _mix((t) => n[t] ?? 0);
 }
 
-TypeMix _addMix(TypeMix a, TypeMix b, int sign) => TypeMix(
-  mcq: (a.mcq + sign * b.mcq).clamp(0, 1 << 30),
-  msq: (a.msq + sign * b.msq).clamp(0, 1 << 30),
-  nat: (a.nat + sign * b.nat).clamp(0, 1 << 30),
-  subjective: (a.subjective + sign * b.subjective).clamp(0, 1 << 30),
+TypeMix _mix(int Function(ItemType t) count) => TypeMix(
+  mcq: count(ItemType.mcq),
+  msq: count(ItemType.msq),
+  nat: count(ItemType.nat),
+  subjective: count(ItemType.subjective),
+  fillBlank: count(ItemType.fillBlank),
+  match: count(ItemType.match),
+  ordering: count(ItemType.ordering),
+  group: count(ItemType.group),
 );
+
+TypeMix _addMix(TypeMix a, TypeMix b, int sign) => _mix((t) => (a.count(t) + sign * b.count(t)).clamp(0, 1 << 30));
 
 /// The bank's counts taken from its full question list.
 Bank recountBank(Bank bank, List<QuestionSummary> qs, {DateTime? updatedAt}) =>
@@ -122,24 +137,11 @@ Bank adjustBank(Bank bank, {List<QuestionSummary> added = const [], List<Questio
   );
 }
 
-/// The same question, now living in [bank].
-QuestionSummary inBank(QuestionSummary q, Bank bank) => QuestionSummary(
-  type: q.type,
-  id: q.id,
+/// The same question (or group, with its parts), now living in [bank].
+QuestionSummary inBank(QuestionSummary q, Bank bank) => q.copyWith(
   bankId: bank.id,
   bankName: bank.name,
-  text: q.text,
-  points: q.points,
-  difficulty: q.difficulty,
-  tags: q.tags,
-  options: q.options,
-  answerIndex: q.answerIndex,
-  answerIndices: q.answerIndices,
-  answer: q.answer,
-  idealAnswer: q.idealAnswer,
-  criteria: q.criteria,
-  hasVariables: q.hasVariables,
-  updatedAt: q.updatedAt,
+  children: [for (final c in q.children) c.copyWith(bankId: bank.id, bankName: bank.name)],
 );
 
 /// Easy, medium and hard counts.
@@ -172,7 +174,51 @@ String marksPerQuestion(int totalPoints, int count) {
 bool canMakeVariants(QuestionSummary q) => q.hasVariables || q.options.isNotEmpty;
 bool canSplit(QuestionSummary q) => q.type == QuestionType.subjective;
 
-enum SegmentKind { plain, match, variable }
+/// Ordering questions with 3 or more items can become a four-choice MCQ.
+bool canConvertToMcq(QuestionSummary q) => q.type == QuestionType.ordering && q.items.length >= 3;
+
+/// i, ii, iii … for List II.
+String roman(int i) => const ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'][i.clamp(0, 11)];
+
+/// "A–iii  B–iv  C–ii": each List I row with the List II items it matches.
+String matchKey(List<String> left, List<MatchPair> pairs) => [
+  for (var i = 0; i < left.length; i++)
+    '${String.fromCharCode(65 + i)}–${[for (final p in pairs)
+      if (p.left == i) roman(p.right)].join(',')}',
+].join('  ');
+
+/// "per pair", "adjacent pairs", "all or nothing".
+String scoringLabel(Scoring s) => switch (s) {
+  Scoring.perPair => 'per pair',
+  Scoring.perRow => 'per row',
+  Scoring.adjacentPairs => 'adjacent pairs',
+  Scoring.perPosition => 'per position',
+  Scoring.allOrNothing => 'all or nothing',
+};
+
+/// "Working required · 1 mark", "Working optional"; null when no working is asked for.
+String? workingLabel(WorkingPolicy w) {
+  if (!w.asksForWorking) return null;
+  final m = w.methodMarks;
+  return 'Working ${w.policy.wire}${m > 0 ? ' · $m ${m == 1 ? 'mark' : 'marks'}' : ''}';
+}
+
+/// "(a)", "(b)" … for a group's parts.
+String partLabel(int i) => '(${String.fromCharCode(97 + i)})';
+
+/// The `{{n}}` placeholders in a fill-in-the-blanks text, in order of first appearance.
+List<int> blankNumbers(String text) {
+  final out = <int>[];
+  for (final m in _blankPattern.allMatches(text)) {
+    final n = int.parse(m.group(1)!);
+    if (!out.contains(n)) out.add(n);
+  }
+  return out;
+}
+
+final _blankPattern = RegExp(r'\{\{(\d+)\}\}');
+
+enum SegmentKind { plain, match, variable, blank }
 
 /// A run of question text. For a variable, [text] is its value (or its name until the value is known).
 class TextSegment {
@@ -196,8 +242,9 @@ final _variablePattern = RegExp(r'\{\{\s*(\w+)\s*\}\}|\{(\w+)\}');
 
 /// Splits [text] into plain runs, [query] matches and template variables (`{R}` or `{{R}}`).
 /// Variables are only read when the question [hasVariables]; when [values] is given only its
-/// names count, shown with their values.
-List<TextSegment> questionSegments(String text, {bool hasVariables = false, Map<String, String>? values, String query = ''}) {
+/// names count, shown with their values. With [blanks], `{{1}}` reads as blank 1 instead
+/// (the segment's [TextSegment.variable] is its number).
+List<TextSegment> questionSegments(String text, {bool hasVariables = false, Map<String, String>? values, String query = '', bool blanks = false}) {
   final out = <TextSegment>[];
   void addPlain(String run) {
     if (run.isEmpty) return;
@@ -217,6 +264,16 @@ List<TextSegment> questionSegments(String text, {bool hasVariables = false, Map<
     if (at < run.length) out.add(TextSegment(run.substring(at), SegmentKind.plain));
   }
 
+  if (blanks) {
+    var at = 0;
+    for (final m in _blankPattern.allMatches(text)) {
+      addPlain(text.substring(at, m.start));
+      out.add(TextSegment(m.group(1)!, SegmentKind.blank, variable: m.group(1)));
+      at = m.end;
+    }
+    addPlain(text.substring(at));
+    return out;
+  }
   if (!hasVariables) {
     addPlain(text);
     return out;

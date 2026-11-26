@@ -31,19 +31,23 @@ const _keep = Object();
 
 /// Inline errors for each step. [shake] goes up on every failed attempt so the field shakes again.
 class StepErrors {
-  const StepErrors({this.classes = false, this.questions = false, this.title, this.due, this.shake = 0});
+  const StepErrors({this.classes = false, this.questions = false, this.title, this.due, this.late, this.shake = 0});
 
   final bool classes;
   final bool questions;
   final String? title;
   final String? due;
+
+  /// "Accept late work until" is before the due date.
+  final String? late;
   final int shake;
 
-  StepErrors copyWith({bool? classes, bool? questions, Object? title = _keep, Object? due = _keep, int? shake}) => StepErrors(
+  StepErrors copyWith({bool? classes, bool? questions, Object? title = _keep, Object? due = _keep, Object? late = _keep, int? shake}) => StepErrors(
     classes: classes ?? this.classes,
     questions: questions ?? this.questions,
     title: identical(title, _keep) ? this.title : title as String?,
     due: identical(due, _keep) ? this.due : due as String?,
+    late: identical(late, _keep) ? this.late : late as String?,
     shake: shake ?? this.shake,
   );
 }
@@ -92,7 +96,7 @@ class NewAssignmentState {
   final Loadable<PaperDetail> openPaper;
   final Loadable<List<Bank>> banks;
   final int? bankFilter;
-  final QuestionType? typeFilter;
+  final ItemType? typeFilter;
   final String search;
   final Loadable<List<QuestionSummary>> bankQuestions;
   final Loadable<List<PastAssignment>> past;
@@ -174,7 +178,7 @@ class NewAssignmentState {
     openPaper: openPaper ?? this.openPaper,
     banks: banks ?? this.banks,
     bankFilter: identical(bankFilter, _keep) ? this.bankFilter : bankFilter as int?,
-    typeFilter: identical(typeFilter, _keep) ? this.typeFilter : typeFilter as QuestionType?,
+    typeFilter: identical(typeFilter, _keep) ? this.typeFilter : typeFilter as ItemType?,
     search: search ?? this.search,
     bankQuestions: bankQuestions ?? this.bankQuestions,
     past: past ?? this.past,

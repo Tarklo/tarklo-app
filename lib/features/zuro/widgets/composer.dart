@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -187,7 +188,12 @@ class _ZuroComposerState extends State<ZuroComposer> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 4),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 3),
+                          child: TkIconButton(icon: LucideIcons.audioLines, label: 'Talk to Zuro', onPressed: () => GoRouter.maybeOf(context)?.go('/zuro/voice')),
+                        ),
+                        const SizedBox(width: 4),
                         _SendButton(busy: busy, awake: _hasText && ready, onSend: _send, onStop: cubit.stop),
                       ],
                     ),

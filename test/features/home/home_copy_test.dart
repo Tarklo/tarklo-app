@@ -115,18 +115,34 @@ void main() {
     });
   });
 
-  group('needs you', () {
-    final n = homeFrom(busyDayJson()).needsYou!;
+  group('doubts from Pilo', () {
+    final d = homeFrom(busyDayJson()).doubts;
 
-    test('headline, names and meter label', () {
-      expect(needsYouHeadline(n), '4 students are stuck on the lens formula');
-      expect(needsYouNames(n), 'Aarav, Diya, Kabir, Ishaan');
-      expect(needsYouMeterLabel(n), '9 A, last 4 weeks');
+    test('headline, names and meter label from the top question', () {
+      expect(doubtsHeadline(d), '6 students in 10 B asked about Q3');
+      expect(doubtsNames(d), 'Aarav, Sana, Dev, Ishaan');
+      expect(doubtsMeterLabel(d), "6 of 14 open doubts are on Ohm's law practice, Q3");
+      expect(doubtsShare(d), closeTo(6 / 14, 1e-9));
     });
 
-    test('one student by name, none by class', () {
-      expect(needsYouHeadline(NeedsYou(classId: 1, className: '9 A', bankId: 2, chapter: 'Lenses', students: [n.students[1]])), 'Diya is stuck on Lenses');
-      expect(needsYouHeadline(const NeedsYou(classId: 1, className: '9 A', bankId: 2, chapter: 'Lenses')), '9 A is stuck on Lenses');
+    test('one student by name, no group, none open', () {
+      final one = HomeDoubts(
+        open: 1,
+        students: [d.students.first],
+        topGroup: DoubtGroup(
+          key: 'k',
+          classInfo: const ClassRef(id: 4, name: '10 B'),
+          where: d.topGroup!.where,
+          count: 1,
+          students: [d.students.first],
+        ),
+      );
+      expect(doubtsHeadline(one), 'Aarav in 10 B asked about Q3');
+      expect(doubtsMeterLabel(one), "1 open doubt, on Ohm's law practice");
+      expect(doubtsHeadline(const HomeDoubts(open: 4)), '4 open doubts from your students');
+      expect(doubtsShare(const HomeDoubts(open: 4)), 1);
+      expect(doubtsHeadline(const HomeDoubts()), 'No open doubts');
+      expect(doubtsHeadline(homeFrom(quietDayJson()).doubts), 'No open doubts');
     });
   });
 

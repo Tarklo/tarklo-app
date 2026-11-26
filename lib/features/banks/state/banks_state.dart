@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:tarklo/api/api.dart';
 
-import '../data/question_editor_api.dart';
 import 'bank_logic.dart';
 
 enum LoadStatus { loading, error, loaded }
@@ -49,8 +48,8 @@ class BanksState {
   final Set<int> questionsLoading;
   final Map<int, String> questionsError;
 
-  /// The type tab; null is All.
-  final QuestionType? filter;
+  /// The type tab (a question type or Groups); null is All.
+  final ItemType? filter;
   final BankSort sort;
 
   /// Normalised (trimmed, lower case).
@@ -71,7 +70,7 @@ class BanksState {
   final Set<QuestionRef> leaving;
 
   /// Full questions fetched for their variables.
-  final Map<QuestionRef, QuestionDraft> details;
+  final Map<QuestionRef, BankQuestion> details;
   final Set<QuestionRef> detailsLoading;
   final Set<QuestionRef> detailsFailed;
 
@@ -143,7 +142,7 @@ class BanksState {
     Set<QuestionRef>? flash,
     Set<QuestionRef>? fresh,
     Set<QuestionRef>? leaving,
-    Map<QuestionRef, QuestionDraft>? details,
+    Map<QuestionRef, BankQuestion>? details,
     Set<QuestionRef>? detailsLoading,
     Set<QuestionRef>? detailsFailed,
     Object? draftPapers = _unset,
@@ -158,7 +157,7 @@ class BanksState {
     questions: questions ?? this.questions,
     questionsLoading: questionsLoading ?? this.questionsLoading,
     questionsError: questionsError ?? this.questionsError,
-    filter: identical(filter, _unset) ? this.filter : filter as QuestionType?,
+    filter: identical(filter, _unset) ? this.filter : filter as ItemType?,
     sort: sort ?? this.sort,
     query: query ?? this.query,
     searchHits: identical(searchHits, _unset) ? this.searchHits : searchHits as Map<int, int>?,

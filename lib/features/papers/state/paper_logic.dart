@@ -1,6 +1,7 @@
 // Pure rules for question papers (CONTRACT §4), shared by the cubit, the preview and the PDF.
 
 import '../../../api/api.dart';
+import 'print_logic.dart';
 
 /// The list segment.
 enum PaperFilter { all, draft, ready }
@@ -29,10 +30,23 @@ int estimateMinutes(int totalMarks) => (totalMarks * 2.2).round();
 
 int sectionMarks(PaperSection section) => section.items.fold(0, (n, q) => n + q.points);
 
-/// Marks per difficulty. Questions without a difficulty count in none of them.
+/// The questions an item counts as: a group's parts (each taking the group's difficulty when it
+/// has none of its own), or the question itself.
+Iterable<QuestionSummary> answerableParts(QuestionSummary q) sync* {
+  if (!q.isGroup) {
+    yield q;
+    return;
+  }
+  for (final c in q.children) {
+    yield c.difficulty == Difficulty.none ? c.copyWith(difficulty: q.difficulty) : c;
+  }
+}
+
+/// Marks per difficulty, counting a group's parts as the server does. Questions without a
+/// difficulty count in none of them.
 DifficultySplit splitOf(Iterable<QuestionSummary> items) {
   var easy = 0, medium = 0, hard = 0;
-  for (final q in items) {
+  for (final q in items.expand(answerableParts)) {
     switch (q.difficulty) {
       case Difficulty.easy:
         easy += q.points;
@@ -49,7 +63,14 @@ DifficultySplit splitOf(Iterable<QuestionSummary> items) {
 
 Iterable<QuestionSummary> allItems(List<PaperSection> sections) => sections.expand((s) => s.items);
 
-Set<QuestionRef> usedRefs(PaperDetail paper) => {for (final q in allItems(paper.sections)) q.ref};
+/// An item's ref plus, for a group, its parts' refs: a question may not be on a paper both
+/// alone and inside its group.
+Set<QuestionRef> refsOf(QuestionSummary q) => {q.ref, for (final c in q.children) c.ref};
+
+Set<QuestionRef> usedRefs(PaperDetail paper) => {for (final q in allItems(paper.sections)) ...refsOf(q)};
+
+/// True when [q] (or any part of it) is already in [used].
+bool isUsed(QuestionSummary q, Set<QuestionRef> used) => refsOf(q).any(used.contains);
 
 /// [paper] with [sections], every derived number recomputed. Editing the sections of a ready
 /// paper moves it back to draft, as the server does.
@@ -60,7 +81,7 @@ PaperDetail withSections(PaperDetail paper, List<PaperSection> sections, {DateTi
   return paper.copyWith(
     sections: fixed,
     totalMarks: total,
-    questionCount: items.length,
+    questionCount: items.expand(answerableParts).length,
     difficulty: splitOf(items),
     estimatedMinutes: estimateMinutes(total),
     status: PaperStatus.draft,
@@ -107,19 +128,23 @@ List<PaperSection>? removeItem(List<PaperSection> sections, int section, int ind
 /// Puts [q] back at [index] (clamped). Null if it is already somewhere in the paper.
 List<PaperSection>? insertItem(List<PaperSection> sections, int section, int index, QuestionSummary q) {
   if (section < 0 || section >= sections.length) return null;
-  if (allItems(sections).any((x) => x.ref == q.ref)) return null;
+  final used = {for (final x in allItems(sections)) ...refsOf(x)};
+  if (isUsed(q, used)) return null;
   final items = [...sections[section].items];
   items.insert(index.clamp(0, items.length), q);
   return [for (var i = 0; i < sections.length; i++) i == section ? sections[i].copyWith(items: items) : sections[i]];
 }
 
-/// Appends the questions not already in the paper (a question may appear once per paper).
+/// Appends the questions not already in the paper (a question may appear once per paper, on
+/// its own or as part of a group).
 ({List<PaperSection> sections, List<QuestionSummary> added})? appendItems(List<PaperSection> sections, int section, List<QuestionSummary> qs) {
   if (section < 0 || section >= sections.length) return null;
-  final used = {for (final q in allItems(sections)) q.ref};
+  final used = {for (final q in allItems(sections)) ...refsOf(q)};
   final added = <QuestionSummary>[];
   for (final q in qs) {
-    if (used.add(q.ref)) added.add(q);
+    if (isUsed(q, used)) continue;
+    used.addAll(refsOf(q));
+    added.add(q);
   }
   if (added.isEmpty) return (sections: sections, added: added);
   return (
@@ -182,9 +207,19 @@ PrintedOptions printedOptions(QuestionSummary q, {required bool setB}) {
   );
 }
 
-/// The answer line for the key: "(b) Ammeter", "(a) ampere, (c) kelvin", "6 V", or the written answer.
+/// The answer line for the key: "(b) Ammeter", "(a) ampere, (c) kelvin", "6 V", the written
+/// answer, "(1) ampere · (2) ohm", "A–iii, B–iv", "C, A, D, B", or a group's parts in turn.
 String answerText(QuestionSummary q, {required bool setB}) {
   switch (q.type) {
+    case GroupItemType.group:
+      if (q.children.isEmpty) return '–';
+      return [for (final (i, c) in q.children.indexed) '(${partLetter(i)}) ${answerText(c, setB: setB)}'].join('; ');
+    case QuestionType.fillBlank:
+      return blanksKey(q);
+    case QuestionType.match:
+      return matchKey(q);
+    case QuestionType.ordering:
+      return orderingKey(q);
     case QuestionType.mcq:
     case QuestionType.msq:
       final p = printedOptions(q, setB: setB);

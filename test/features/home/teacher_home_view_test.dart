@@ -32,6 +32,7 @@ Future<GoRouter> pumpHome(WidgetTester tester, Future<ResponseBody> Function(Req
       GoRoute(path: '/classes', builder: (_, _) => landing('classes')),
       GoRoute(path: '/zuro', builder: (_, _) => landing('zuro')),
       GoRoute(path: '/reports', builder: (_, _) => landing('reports')),
+      GoRoute(path: '/doubts', builder: (_, _) => landing('doubts')),
       GoRoute(path: '/assignments/new', builder: (_, _) => landing('new work')),
     ],
   );
@@ -58,7 +59,7 @@ void main() {
         expect(find.text('About 40 minutes left. Then the evening is yours.'), findsOneWidget);
         expect(find.text('Mark 9 written answers'), findsOneWidget);
         expect(find.text('3 classes, all ready'), findsOneWidget);
-        expect(find.text('4 students are stuck on the lens formula'), findsOneWidget);
+        expect(find.text('6 students in 10 B asked about Q3'), findsOneWidget);
         expect(find.text('1h 36m'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
@@ -108,12 +109,20 @@ void main() {
       expect(router.routerDelegate.currentConfiguration.uri.toString(), '/zuro');
     });
 
-    testWidgets('Plan a 10-minute recap needs Zuro', (tester) async {
-      await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
-      await tester.tap(find.text('Plan a 10-minute recap'));
+    testWidgets('Doubts from Pilo names the question and opens Doubts', (tester) async {
+      final router = await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
+      expect(find.text('6 students in 10 B asked about Q3'), findsOneWidget);
+      expect(find.text('Aarav, Sana, Dev, Ishaan'), findsOneWidget);
+      await tester.tap(find.text('Open Doubts'));
       await tester.pumpAndSettle();
-      expect(find.byType(ZuroNotConnected), findsOneWidget);
+      expect(router.routerDelegate.currentConfiguration.uri.toString(), '/doubts');
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('no open doubts says how doubts arrive', (tester) async {
+      await pumpHome(tester, (_) async => jsonBody(quietDayJson()));
+      expect(find.text('No open doubts'), findsOneWidget);
+      expect(find.text('Open Doubts'), findsNothing);
     });
 
     testWidgets('a session opens its class', (tester) async {
@@ -130,7 +139,7 @@ void main() {
     expect(find.text('Nothing to mark.'), findsOneWidget);
     expect(find.text('Later'), findsNothing);
     expect(find.text('No classes tomorrow'), findsOneWidget);
-    expect(find.text('Nobody is stuck right now'), findsOneWidget);
+    expect(find.text('No open doubts'), findsOneWidget);
     expect(find.text('0m'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

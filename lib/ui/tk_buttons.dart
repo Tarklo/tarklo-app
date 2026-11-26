@@ -267,13 +267,17 @@ class TkLink extends StatelessWidget {
       builder: (context, s) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            label,
-            style: TkType.sans(
-              fontSize: fontSize,
-              fontWeight: FontWeight.w600,
-              color: s.hovered ? tk.cobaltStrong : tk.cobalt,
-            ).copyWith(decoration: s.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.cobaltStrong),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TkType.sans(
+                fontSize: fontSize,
+                fontWeight: FontWeight.w600,
+                color: s.hovered ? tk.cobaltStrong : tk.cobalt,
+              ).copyWith(decoration: s.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.cobaltStrong),
+            ),
           ),
           if (icon != null) ...[
             const SizedBox(width: 4),

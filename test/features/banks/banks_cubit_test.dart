@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/api/api.dart';
-import 'package:tarklo/features/banks/data/question_editor_api.dart';
 import 'package:tarklo/features/banks/state/banks_cubit.dart';
 
 import 'fake_server.dart';
@@ -46,7 +45,6 @@ Future<(BanksCubit, FakeServer)> loaded({int? initial, Map<String, Handler> extr
   final dio = server.dio();
   final cubit = BanksCubit(
     api: TarkloApi(dio: dio),
-    editorApi: QuestionEditorApi(dio: dio),
     initialBankId: initial,
     undoWindow: undo,
     searchDebounce: Duration.zero,
@@ -80,10 +78,7 @@ void main() {
 
   test('a failed load says what happened', () async {
     final server = FakeServer({'GET /banks': (_) => const Reply.offline()});
-    final cubit = BanksCubit(
-      api: TarkloApi(dio: server.dio()),
-      editorApi: QuestionEditorApi(dio: server.dio()),
-    );
+    final cubit = BanksCubit(api: TarkloApi(dio: server.dio()));
     await cubit.load();
     expect(cubit.state.status, LoadStatus.error);
     expect(cubit.state.error, loadBanksError);
@@ -256,7 +251,102 @@ void main() {
     cubit.toggleOpen(cubit.state.selectedQuestions!.firstWhere((q) => q.id == 11));
     expect(cubit.state.openRef, nat11);
     await until(() => cubit.state.details.containsKey(nat11));
-    expect(cubit.state.details[nat11]!.variables.single.value, '12 Ω');
+    expect(variablesOf(cubit.state.details[nat11]!).single.value, '12 Ω');
+    await cubit.close();
+  });
+
+  test('Convert to MCQ makes a four-choice MCQ in the bank, and Undo deletes it', () async {
+    final ordering = QuestionSummary(
+      type: QuestionType.ordering,
+      id: 12,
+      bankId: 1,
+      bankName: "Ohm's law",
+      text: 'Put the steps in order.',
+      points: 3,
+      difficulty: Difficulty.medium,
+      items: const ['Connect', 'Close the key', 'Repeat', 'Plot'],
+      updatedAt: DateTime(2026),
+    );
+    final (cubit, server) = await loaded(
+      extra: {
+        'POST /banks/1/mcq': (c) => {...(c.body as Map), 'id': 40, 'bankId': 1, 'createdAt': ts, 'updatedAt': ts},
+        'DELETE /mcq/40': (_) => const Reply(204),
+      },
+    );
+    final ref = await cubit.convertToMcq(ordering);
+    expect(ref, const QuestionRef(type: QuestionType.mcq, questionId: 40));
+    final body = server.callsTo('POST', '/banks/1/mcq').single.body as Map;
+    expect(body['options'], hasLength(4));
+    expect(body['points'], 3);
+    final choices = orderingChoices(ordering.items)!;
+    expect(body['answerIndex'], choices.answerIndex);
+    expect((body['question'] as String).split('\n').first, 'Put the steps in order.');
+    expect(cubit.state.selectedQuestions!.first.id, 40);
+    expect(cubit.state.selectedBank!.typeMix.mcq, 2);
+
+    await cubit.removeMade(ref!, 1);
+    expect(cubit.state.selectedQuestions!.map((q) => q.id), isNot(contains(40)));
+    expect(server.callsTo('DELETE', '/mcq/40'), hasLength(1));
+    await cubit.close();
+  });
+
+  test('duplicating a group copies it with its parts in order', () async {
+    final group = QuestionSummary(
+      type: ItemType.group,
+      id: 7,
+      bankId: 1,
+      bankName: "Ohm's law",
+      text: '',
+      title: 'Reading a circuit',
+      stimulus: 'A 6 V battery and two resistors.',
+      points: 3,
+      difficulty: Difficulty.medium,
+      children: [
+        QuestionSummary.fromJson({...questionJson('nat', 31, 1, points: 2), 'groupId': 7, 'position': 2}),
+        QuestionSummary.fromJson({...questionJson('mcq', 30, 1), 'groupId': 7, 'position': 1}),
+      ],
+      updatedAt: DateTime(2026),
+    );
+    var nextId = 50;
+    final (cubit, server) = await loaded(
+      extra: {
+        'POST /banks/1/groups': (c) => {...(c.body as Map), 'id': 8, 'bankId': 1, 'children': <Object>[], 'createdAt': ts, 'updatedAt': ts},
+        'GET /mcq/30': (_) => {
+          'id': 30,
+          'bankId': 1,
+          'question': 'Same what?',
+          'points': 1,
+          'options': ['current', 'voltage'],
+          'answerIndex': 0,
+          'groupId': 7,
+          'position': 1,
+        },
+        'GET /nat/31': (_) => {'id': 31, 'bankId': 1, 'question': 'Find V', 'points': 2, 'answer': '4 V', 'groupId': 7, 'position': 2},
+        'POST /banks/1/mcq': (c) => {...(c.body as Map), 'id': nextId++, 'bankId': 1},
+        'POST /banks/1/nat': (c) => {...(c.body as Map), 'id': nextId++, 'bankId': 1},
+        'GET /groups/8': (_) => {
+          'id': 8,
+          'bankId': 1,
+          'title': 'Reading a circuit',
+          'stimulus': 'A 6 V battery and two resistors.',
+          'points': 3,
+          'children': [
+            {...questionJson('mcq', 50, 1), 'groupId': 8, 'position': 1},
+            {...questionJson('nat', 51, 1, points: 2), 'groupId': 8, 'position': 2},
+          ],
+          'updatedAt': ts,
+        },
+      },
+    );
+    expect(await cubit.duplicate(group), isTrue);
+    expect((server.callsTo('POST', '/banks/1/mcq').single.body as Map)['groupId'], 8);
+    expect((server.callsTo('POST', '/banks/1/nat').single.body as Map)['groupId'], 8);
+    final order = server.calls.where((c) => c.method == 'POST').map((c) => c.path).toList();
+    expect(order, ['/banks/1/groups', '/banks/1/mcq', '/banks/1/nat']);
+    final made = cubit.state.selectedQuestions!.first;
+    expect(made.isGroup, isTrue);
+    expect(made.children.map((c) => c.id), [50, 51]);
+    expect(cubit.state.selectedBank!.typeMix.group, 1);
     await cubit.close();
   });
 }

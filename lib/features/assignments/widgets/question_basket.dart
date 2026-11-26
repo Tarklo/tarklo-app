@@ -49,7 +49,7 @@ class _QuestionBasketState extends State<QuestionBasket> {
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
-              Text('${qs.length} · ${tkMarksLabel(widget.totalMarks)}', style: TkType.mono(fontSize: 14, color: tk.inkMuted)),
+              Text('${qs.fold(0, (n, q) => n + q.questionCount)} · ${tkMarksLabel(widget.totalMarks)}', style: TkType.mono(fontSize: 14, color: tk.inkMuted)),
             ],
           ),
           if (qs.isEmpty)
@@ -208,8 +208,23 @@ class _BasketRowState extends State<_BasketRow> {
                           runSpacing: 4,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Text(q.type.label, style: TkType.sans(fontSize: 11.5, color: tk.inkMuted)),
-                            _PointsStepper(value: q.points, index: i, onChanged: widget.onPoints),
+                            Text.rich(
+                              TextSpan(
+                                style: TkType.sans(fontSize: 11.5, color: tk.inkMuted),
+                                children: [
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(right: 4),
+                                      child: Icon(TkQuestionTypes.icon(q.type.wire), size: 12, color: tk.inkMuted),
+                                    ),
+                                  ),
+                                  TextSpan(text: q.isGroup ? groupLine(q) : TkQuestionTypes.label(q.type.wire)),
+                                ],
+                              ),
+                            ),
+                            // A group's marks are its parts' marks; change them in the bank.
+                            if (!q.isGroup) _PointsStepper(value: q.points, index: i, onChanged: widget.onPoints),
                           ],
                         ),
                       ],

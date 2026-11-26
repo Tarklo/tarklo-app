@@ -9,6 +9,20 @@ PickedQuestion q(int id, QuestionType type, {int points = 1}) => PickedQuestion(
   points: points,
 );
 
+/// A picked group with [parts] one-mark parts.
+PickedQuestion groupOf(int id, int parts) {
+  final summary = QuestionSummary.fromJson({
+    'type': 'group',
+    'id': id,
+    'title': 'Group $id',
+    'points': parts,
+    'children': [
+      for (var i = 0; i < parts; i++) {'type': 'mcq', 'id': id * 10 + i, 'text': 'Part $i', 'points': 1, 'groupId': id, 'position': i + 1},
+    ],
+  });
+  return PickedQuestion.fromSummary(summary);
+}
+
 void main() {
   // Thursday, 26 Nov 2026, 3 pm.
   final now = DateTime(2026, 11, 26, 15);
@@ -60,6 +74,10 @@ void main() {
     test('type mix and options', () {
       final qs = [q(1, QuestionType.mcq), q(2, QuestionType.mcq), q(3, QuestionType.nat), q(4, QuestionType.subjective)];
       expect(typeMixLine(qs), '2 MCQ, 1 numerical, 1 written');
+      expect(
+        typeMixLine([q(1, QuestionType.fillBlank), q(2, QuestionType.match), q(3, QuestionType.ordering), groupOf(9, 3)]),
+        '1 fill in the blanks, 1 match the following, 1 put in order, 1 group of 3 parts',
+      );
       const d = AssignmentDraft();
       expect(optionsLine(d), 'Late work accepted · shuffled for each student · answers shown after it closes');
       expect(optionsLine(d.copyWith(allowLate: false, shuffle: false, showAnswers: false)), 'None');
@@ -98,5 +116,39 @@ void main() {
     ]);
     expect(d.totalMarks, 4);
     expect(d.toInput(assign: false).toJson()['status'], 'draft');
+  });
+
+  test('picking: a group replaces its parts, and its parts are held by it', () {
+    final g = groupOf(9, 2);
+    final part = q(90, QuestionType.mcq);
+    final list = withPicked([part, q(5, QuestionType.nat)], g)!;
+    expect(list.map((x) => x.ref.questionId), [5, 9]);
+    expect(withPicked(list, part), isNull);
+    expect(withPicked(list, g), isNull);
+    final d = const AssignmentDraft().copyWith(questions: list);
+    expect(d.groupHolding(part.ref)?.ref, g.ref);
+    expect(d.questionCount, 3);
+    expect(g.toInput().toJson(), {'type': 'group', 'questionId': 9});
+  });
+
+  test('fill-in-the-blanks text reads with gaps in lists', () {
+    expect(plainText('The SI unit of current is the {{1}}, and of resistance the {{2}}.'), 'The SI unit of current is the ____, and of resistance the ____.');
+  });
+
+  test('saving as a paper sorts items into Objective, Short answers and Long answers', () {
+    final sections = paperSections([q(1, QuestionType.subjective), q(2, QuestionType.fillBlank), groupOf(9, 2), q(3, QuestionType.mcq)]);
+    expect([for (final s in sections) (s.name, s.note)], [('Section A', 'Objective'), ('Section B', 'Long answers')]);
+    expect(sections[0].items.map((r) => r.questionId), [2, 3]);
+    expect(sections[1].items.map((r) => r.toString()), ['subjective:1', 'group:9']);
+  });
+
+  test('the late-work line and its check against the due date', () {
+    final d = AssignmentDraft.fresh(now).copyWith(lateUntilDay: DateTime(2026, 11, 26));
+    expect(lateError(d), lateBeforeDue);
+    final ok = d.copyWith(lateUntilDay: DateTime(2026, 11, 28));
+    expect(lateError(ok), isNull);
+    expect(ok.lateUntil, DateTime(2026, 11, 28, 23, 59));
+    expect(ok.copyWith(allowLate: false).lateUntil, isNull);
+    expect(kindHelp(AssignmentKind.test), "Pilo's hints start off for a test.");
   });
 }

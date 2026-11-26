@@ -319,4 +319,8 @@ Color typeColor(QuestionType type, TarkloColors tk) => switch (type) {
   QuestionType.msq => tk.mint,
   QuestionType.nat => tk.coral,
   QuestionType.subjective => tk.inkMuted,
+  // The newer types reuse the pens in their deeper shades (marigold stays the AIs' own).
+  QuestionType.fillBlank => tk.cobaltStrong,
+  QuestionType.match => tk.mintInk,
+  QuestionType.ordering => tk.coralInk,
 };

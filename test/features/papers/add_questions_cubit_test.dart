@@ -120,4 +120,39 @@ void main() {
     expect(c.state.status, LoadStatus.error);
     expect(c.state.error, contains('Check your connection'));
   });
+
+  test('groups: a type chip of their own, found by their stimulus, and their parts reachable from past assignments', () async {
+    server
+      ..on('GET /questions', (_) => [questionJson(1, text: 'Ammeter in series'), fillBlankJson(4), groupJson(5)])
+      ..on(
+        'GET /assignments/past',
+        (_) => [
+          {
+            'id': 11,
+            'title': 'Circuits',
+            'classId': 3,
+            'className': '10 B',
+            'questions': [
+              {'questionId': 200, 'type': 'nat', 'sourceQuestionId': 52, 'bankId': 1, 'text': 'Find the potential difference', 'points': 2, 'answered': 3, 'correctRate': 50.0},
+            ],
+          },
+        ],
+      );
+    final c = AddQuestionsCubit(api: fakeApi(server));
+    await c.load();
+    c.setType(ItemType.group);
+    expect(filterBankQuestions(c.state).single.id, 5);
+    c.setType(QuestionType.fillBlank);
+    expect(filterBankQuestions(c.state).single.id, 4);
+    c
+      ..setType(null)
+      ..setQuery('battery');
+    expect(filterBankQuestions(c.state).single.id, 5, reason: 'the stimulus is searched');
+    c
+      ..setQuery('')
+      ..setSource(AddSource.past);
+    await pumpEventQueue();
+    final past = filterPast(c.state).single.questions.single;
+    expect(c.source(past)?.text, 'Find the potential difference across the 4 Ω resistor.');
+  });
 }

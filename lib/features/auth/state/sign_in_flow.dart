@@ -438,7 +438,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
   }
 
   /// Folds an auth bloc state into the flow. Returns where to go once signed in, as
-  /// loading.dart does: teacher → /home, student → /student-dashboard, no role → /choose-role.
+  /// loading.dart does: teacher → /home, student → /student, no role → /choose-role.
   String? onAuthState(AuthState auth) {
     switch (auth) {
       case Loading():
@@ -452,7 +452,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
       case AuthSignedInAsTeacher():
         return _signedIn('/home');
       case AuthSignedInAsStudent():
-        return _signedIn('/student-dashboard');
+        return _signedIn('/student');
       case AuthSignedInAsAnonymous():
         return _signedIn('/choose-role');
       case AuthNotSignedIn():

@@ -35,6 +35,9 @@ class FakeServer {
 
   bool failClasses;
   int assignStatus;
+
+  /// What `GET /questions` returns.
+  List<Map<String, dynamic>> bankQuestions = [question(21, 'nat', 'Find the power of a lens of focal length 50 cm.', 2)];
   String? assignError;
 
   late final FakeAdapter adapter = FakeAdapter(_respond);
@@ -55,7 +58,7 @@ class FakeServer {
     if (o.method == 'GET' && path == '/papers') return jsonBody([paperSummary]);
     if (o.method == 'GET' && path == '/papers/5') return jsonBody(paperDetail);
     if (o.method == 'GET' && path == '/banks') return jsonBody([bank]);
-    if (o.method == 'GET' && path == '/questions') return jsonBody([question(21, 'nat', 'Find the power of a lens of focal length 50 cm.', 2)]);
+    if (o.method == 'GET' && path == '/questions') return jsonBody(bankQuestions);
     if (o.method == 'GET' && path == '/assignments/past') return jsonBody([past]);
     if (o.method == 'POST' && path == '/assignments') {
       if (assignError != null) return jsonBody({'error': assignError}, assignStatus);
@@ -99,6 +102,23 @@ Map<String, dynamic> question(int id, String type, String text, int points, {Lis
   'points': points,
   'difficulty': 'Easy',
   'options': options,
+  'updatedAt': '2026-11-20T10:00:00Z',
+};
+
+/// A question group with its parts (positions 1..n).
+Map<String, dynamic> groupJson(int id, String title, String stimulus, List<Map<String, dynamic>> parts) => {
+  'type': 'group',
+  'id': id,
+  'bankId': 1,
+  'bankName': "Ohm's law",
+  'text': '',
+  'title': title,
+  'stimulus': stimulus,
+  'points': parts.fold<int>(0, (n, p) => n + (p['points'] as int)),
+  'difficulty': 'medium',
+  'children': [
+    for (final (i, p) in parts.indexed) {...p, 'groupId': id, 'position': i + 1},
+  ],
   'updatedAt': '2026-11-20T10:00:00Z',
 };
 

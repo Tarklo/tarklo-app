@@ -5,16 +5,20 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/assignments_cubit.dart';
+import '../state/attendance_cubit.dart';
 import '../state/classes_cubit.dart';
 import '../state/classes_logic.dart';
 import '../state/marks_cubit.dart';
+import '../state/materials_cubit.dart';
 import '../state/stream_cubit.dart';
 import '../state/students_cubit.dart';
 import 'assignments_tab.dart';
+import 'attendance_tab.dart';
 import 'class_header.dart';
 import 'common.dart';
 import 'invite_drawer.dart';
 import 'marks_tab.dart';
+import 'materials_tab.dart';
 import 'stream_tab.dart';
 import 'students_tab.dart';
 
@@ -58,6 +62,12 @@ class _ClassDetailState extends State<ClassDetail> {
   late final MarksCubit _marks = MarksCubit(classId: _id, api: _api)..load();
   late final StudentsCubit _students = StudentsCubit(classId: _id, api: _api, onRemoved: _afterRemoval)..load();
 
+  // Made the first time their tab opens.
+  AttendanceCubit? _attendanceCubit;
+  MaterialsCubit? _materialsCubit;
+  AttendanceCubit get _attendance => _attendanceCubit ??= AttendanceCubit(classId: _id, api: _api)..load();
+  MaterialsCubit get _materials => _materialsCubit ??= MaterialsCubit(classId: _id, api: _api)..load();
+
   // Read once: a removal can reach the server after this class is no longer on screen.
   late final ClassesCubit _classes;
 
@@ -79,6 +89,8 @@ class _ClassDetailState extends State<ClassDetail> {
     _assignments.close();
     _marks.close();
     _students.close();
+    _attendanceCubit?.close();
+    _materialsCubit?.close();
     super.dispose();
   }
 
@@ -98,7 +110,15 @@ class _ClassDetailState extends State<ClassDetail> {
         onAutoMarkHandled: widget.onAutoMarkHandled,
       ),
       ClassTab.students => StudentsTab(klass: widget.klass, onInvite: _invite),
+      ClassTab.attendance => BlocProvider.value(
+        value: _attendance,
+        child: AttendanceTab(klass: widget.klass),
+      ),
       ClassTab.marks => MarksTab(klass: widget.klass),
+      ClassTab.materials => BlocProvider.value(
+        value: _materials,
+        child: MaterialsTab(klass: widget.klass),
+      ),
     };
     return MultiBlocProvider(
       providers: [

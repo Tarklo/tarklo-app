@@ -95,4 +95,36 @@ void main() {
     expect(marksPerQuestion(6, 3), '2');
     expect(marksPerQuestion(0, 0), '0');
   });
+
+  test('groups count in the mix and match on their parts', () {
+    final group = QuestionSummary(
+      type: ItemType.group,
+      id: 5,
+      bankId: 1,
+      bankName: 'B',
+      text: '',
+      title: 'Reading a circuit',
+      stimulus: 'A battery and two resistors',
+      points: 3,
+      difficulty: Difficulty.medium,
+      children: [q(QuestionType.nat, 6, text: 'Find the ammeter reading')],
+      updatedAt: DateTime(2026, 11, 30),
+    );
+    final list = [group, q(QuestionType.fillBlank, 7), q(QuestionType.mcq, 8)];
+    final mix = typeMixOf(list);
+    expect(mix.group, 1);
+    expect(mix.fillBlank, 1);
+    expect(mix.nat, 0);
+    expect(visibleQuestions(list, query: 'ammeter').single.id, 5);
+    expect(visibleQuestions(list, query: 'battery').single.id, 5);
+    expect(visibleQuestions(list, type: ItemType.group).single.id, 5);
+    expect(visibleQuestions(list, sort: BankSort.byType).map((x) => x.id), [8, 7, 5]);
+    expect(
+      adjustBank(
+        Bank(id: 1, name: 'x', createdAt: DateTime(2026), updatedAt: DateTime(2026)),
+        added: [group],
+      ).typeMix.group,
+      1,
+    );
+  });
 }

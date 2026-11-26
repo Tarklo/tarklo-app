@@ -130,25 +130,50 @@ String tomorrowHeadline(List<Session> sessions) {
 /// "10 B · Physics".
 String sessionLabel(Session s) => [s.className.trim(), s.subject.trim()].where((x) => x.isNotEmpty).join(' · ');
 
-// ---- Needs you ----
+// ---- Doubts from Pilo ----
 
-/// "4 students are stuck on the lens formula", "Diya is stuck on …".
-String needsYouHeadline(NeedsYou n) {
-  final chapter = n.chapter.trim().isEmpty ? 'one chapter' : n.chapter.trim();
-  final k = n.students.length;
-  if (k == 1) {
-    final name = firstNameOf(n.students.first.name);
-    return '${name.isEmpty ? '1 student' : name} is stuck on $chapter';
-  }
-  if (k == 0) return n.className.trim().isEmpty ? 'A class is stuck on $chapter' : '${n.className.trim()} is stuck on $chapter';
-  return '$k students are stuck on $chapter';
+/// "6 students in 10 B asked about Q3", "Diya in 9 A asked about Q2", "4 open doubts from your
+/// students", or "No open doubts". Phrased from the class and question only.
+String doubtsHeadline(HomeDoubts d) {
+  if (d.open <= 0) return 'No open doubts';
+  final g = d.topGroup;
+  if (g == null) return '${tkCount(d.open, 'open doubt', 'open doubts')} from your students';
+  final cls = g.classInfo.name.trim();
+  final n = g.students.isNotEmpty ? g.students.length : g.count;
+  final who = n == 1 && g.students.isNotEmpty ? firstNameOf(g.students.first.name) : tkCount(n, 'student', 'students');
+  final inClass = cls.isEmpty ? who : '$who in $cls';
+  final where = g.where;
+  if (where == null) return n == 1 ? '$inClass has a doubt' : '$inClass have doubts';
+  return where.position > 0
+      ? '$inClass asked about Q${where.position}'
+      : '$inClass asked about ${where.assignmentTitle.trim().isEmpty ? 'the same question' : where.assignmentTitle.trim()}';
 }
 
-/// "Aarav, Diya, Kabir, Ishaan".
-String needsYouNames(NeedsYou n) => n.students.map((s) => firstNameOf(s.name)).where((s) => s.isNotEmpty).join(', ');
+/// "Aarav, Sana, Dev, Ishaan".
+String doubtsNames(HomeDoubts d) => d.students.map((s) => firstNameOf(s.name)).where((s) => s.isNotEmpty).join(', ');
 
-/// The meter's label: "9 A, last 4 weeks".
-String needsYouMeterLabel(NeedsYou n) => n.className.trim().isEmpty ? 'Last 4 weeks' : '${n.className.trim()}, last 4 weeks';
+/// The meter's label: "6 of 14 open doubts are on Lens practice, Q3", or "14 open doubts".
+String doubtsMeterLabel(HomeDoubts d) {
+  final g = d.topGroup;
+  final total = tkCount(d.open, 'open doubt', 'open doubts');
+  if (g == null || g.count >= d.open) {
+    final title = g?.where?.assignmentTitle.trim() ?? '';
+    return title.isEmpty ? total : '$total, on $title';
+  }
+  final where = g.where;
+  final place = where == null
+      ? 'from ${g.classInfo.name.trim()}'
+      : 'on ${[where.assignmentTitle.trim(), if (where.position > 0) 'Q${where.position}'].where((x) => x.isNotEmpty).join(', ')}';
+  return '${g.count} of $total are $place';
+}
+
+/// How much of the bar the top question fills (all of it with no group).
+double doubtsShare(HomeDoubts d) {
+  final g = d.topGroup;
+  if (d.open <= 0) return 0;
+  if (g == null) return 1;
+  return (g.count / d.open).clamp(0.0, 1.0);
+}
 
 // ---- Given back ----
 

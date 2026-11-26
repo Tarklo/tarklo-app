@@ -60,7 +60,9 @@ class ClassHeader extends StatelessWidget {
             const TkTab(value: ClassTab.stream, label: 'Stream', icon: LucideIcons.messagesSquare),
             TkTab(value: ClassTab.assignments, label: 'Assignments', icon: LucideIcons.clipboardList, count: klass.toMarkCount),
             const TkTab(value: ClassTab.students, label: 'Students', icon: LucideIcons.users),
+            const TkTab(value: ClassTab.attendance, label: 'Attendance', icon: LucideIcons.calendarCheck),
             const TkTab(value: ClassTab.marks, label: 'Marks', icon: LucideIcons.table2),
+            const TkTab(value: ClassTab.materials, label: 'Materials', icon: LucideIcons.paperclip),
           ],
         );
         return Column(

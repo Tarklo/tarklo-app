@@ -14,6 +14,7 @@ class AssignmentsState {
     this.details = const {},
     this.detailErrors = const {},
     this.reminded = const {},
+    this.notes = const {},
   });
 
   final LoadStatus status;
@@ -27,6 +28,11 @@ class AssignmentsState {
 
   /// Students reminded this session, per assignment (shows a bell on their chip).
   final Map<int, Set<String>> reminded;
+
+  /// Overall notes saved this session, per assignment then student (newer than the loaded detail).
+  final Map<int, Map<String, String>> notes;
+
+  String noteFor(int assignmentId, String studentId) => notes[assignmentId]?[studentId] ?? '';
 
   AssignmentSummary? byId(int? id) {
     if (id == null) return null;
@@ -48,6 +54,7 @@ class AssignmentsState {
     Map<int, AssignmentDetail>? details,
     Map<int, String>? detailErrors,
     Map<int, Set<String>>? reminded,
+    Map<int, Map<String, String>>? notes,
   }) => AssignmentsState(
     status: status ?? this.status,
     items: items ?? this.items,
@@ -56,6 +63,7 @@ class AssignmentsState {
     details: details ?? this.details,
     detailErrors: detailErrors ?? this.detailErrors,
     reminded: reminded ?? this.reminded,
+    notes: notes ?? this.notes,
   );
 }
 
@@ -161,6 +169,29 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
 
   void undoDelete(int assignmentId) {
     if (_undo.cancel('assignment:$assignmentId')) _restore(assignmentId);
+  }
+
+  /// Saves the teacher's overall note on a student's hand-in ("" clears it). Returns null when it went
+  /// through, else the message.
+  Future<String?> saveNote(int assignmentId, String studentId, String note) async {
+    try {
+      await _api.assignments.setStudentNote(assignmentId, studentId, note.trim());
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            notes: {
+              ...state.notes,
+              assignmentId: {...?state.notes[assignmentId], studentId: note.trim()},
+            },
+          ),
+        );
+      }
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return "Couldn't save the note. Check your connection and try again.";
+    }
   }
 
   /// After marking in the drawer: fresh counts and chips.

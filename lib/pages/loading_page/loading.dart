@@ -37,7 +37,7 @@ class _LoadingPageState extends State<LoadingPage> {
         }
 
         if (state is AuthSignedInAsStudent) {
-          context.go('/student-dashboard');
+          context.go('/student');
         }
 
         if (state is AuthSignedInAsAnonymous) {

@@ -7,6 +7,7 @@ import 'package:tarklo/ui/ui.dart';
 import '../state/assignments_cubit.dart';
 import '../state/classes_logic.dart';
 import 'common.dart';
+import 'hand_in_drawer.dart';
 
 /// An opened assignment: a chip per student (in, late, missing, not in, with the score), and
 /// Remind, Release marks, Review marks and Delete. A draft offers Assign with a due date.
@@ -47,16 +48,48 @@ class AssignmentDetailPanel extends StatelessWidget {
     } else if (summary.status == AssignmentStatus.draft) {
       body = _AssignDraft(summary: summary, detail: detail, klass: klass);
     } else {
+      final late = lateWorkLabel(detail);
+      final anyIn = detail.students.any((s) => s.status == SubmissionStatus.handedIn || s.status == SubmissionStatus.late);
+      final muted = TkType.sans(fontSize: 13, color: tk.inkMuted);
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TkPill(label: detail.kind.label, icon: LucideIcons.clipboardList),
+              if (late != null)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(LucideIcons.clock, size: 14, color: tk.inkMuted),
+                    const SizedBox(width: 5),
+                    Text(late, style: muted),
+                  ],
+                ),
+              if (anyIn) Text('Open a name to see their answers and leave a note.', style: muted),
+            ],
+          ),
+          const SizedBox(height: 10),
           if (detail.students.isEmpty)
             Text('No students in ${klass.name} yet.', style: TkType.sans(fontSize: 14, color: tk.inkMuted))
           else
             Wrap(
               spacing: 6,
               runSpacing: 6,
-              children: [for (final s in detail.students) StudentChip(student: s, points: detail.points, reminded: reminded.contains(s.student.id))],
+              children: [
+                for (final s in detail.students)
+                  StudentChip(
+                    student: s,
+                    points: detail.points,
+                    reminded: reminded.contains(s.student.id),
+                    onTap: s.status == SubmissionStatus.handedIn || s.status == SubmissionStatus.late
+                        ? () => openHandInDrawer(context, assignment: detail, student: s, classId: klass.id)
+                        : null,
+                  ),
+              ],
             ),
           const SizedBox(height: 14),
           _Actions(summary: summary, detail: detail, onMark: onMark),
@@ -168,11 +201,14 @@ class _ActionsState extends State<_Actions> {
 
 /// One student's hand-in: name, then the score, or a word for what's missing.
 class StudentChip extends StatelessWidget {
-  const StudentChip({super.key, required this.student, required this.points, this.reminded = false});
+  const StudentChip({super.key, required this.student, required this.points, this.reminded = false, this.onTap});
 
   final AssignmentStudent student;
   final int points;
   final bool reminded;
+
+  /// Opens the hand-in (only for students who handed in).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -199,48 +235,54 @@ class StudentChip extends StatelessWidget {
       if (s.released) 'released',
       if (reminded) 'reminded',
     ].join(' · ');
+    Widget chip(bool hovered) => Container(
+      padding: const EdgeInsets.fromLTRB(4, 4, 10, 4),
+      decoration: BoxDecoration(
+        color: bg == Colors.transparent ? null : bg,
+        borderRadius: BorderRadius.circular(TkSize.radiusPill),
+        border: hovered ? Border.all(color: tk.ruleStrong) : (border == null ? null : Border.all(color: border)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 22,
+            height: 22,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
+            child: Text(
+              s.student.initials,
+              style: TkType.sans(fontSize: 9, fontWeight: FontWeight.w700, color: tk.inkMuted),
+            ),
+          ),
+          const SizedBox(width: 6),
+          if (marked) ...[Icon(LucideIcons.check, size: 13, color: fg), const SizedBox(width: 4)],
+          if (!marked && handedIn) ...[Icon(LucideIcons.penLine, size: 13, color: fg), const SizedBox(width: 4)],
+          Text(
+            name,
+            style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: marked || handedIn ? fg : tk.ink),
+          ),
+          const SizedBox(width: 6),
+          if (marked) Text('${tkMarks(s.score!)}/$points', style: TkType.mono(fontSize: 12, color: fg)) else Text(word!, style: TkType.sans(fontSize: 12, color: fg)),
+          if (s.status == SubmissionStatus.late) ...[const SizedBox(width: 4), Icon(LucideIcons.clock, size: 13, color: fg)],
+          if (reminded) ...[const SizedBox(width: 4), Icon(LucideIcons.bellRing, size: 13, color: fg)],
+        ],
+      ),
+    );
     return Tooltip(
       message: tip,
       waitDuration: const Duration(milliseconds: 400),
-      child: Semantics(
-        label: tip,
-        child: ExcludeSemantics(
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(4, 4, 10, 4),
-            decoration: BoxDecoration(
-              color: bg == Colors.transparent ? null : bg,
-              borderRadius: BorderRadius.circular(TkSize.radiusPill),
-              border: border == null ? null : Border.all(color: border),
+      child: onTap == null
+          ? Semantics(
+              label: tip,
+              child: ExcludeSemantics(child: chip(false)),
+            )
+          : TkPressable(
+              onTap: onTap,
+              semanticLabel: '$tip. Open their answers',
+              pressScale: .97,
+              builder: (context, st) => ExcludeSemantics(child: chip(st.hovered)),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 22,
-                  height: 22,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
-                  child: Text(
-                    s.student.initials,
-                    style: TkType.sans(fontSize: 9, fontWeight: FontWeight.w700, color: tk.inkMuted),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                if (marked) ...[Icon(LucideIcons.check, size: 13, color: fg), const SizedBox(width: 4)],
-                if (!marked && handedIn) ...[Icon(LucideIcons.penLine, size: 13, color: fg), const SizedBox(width: 4)],
-                Text(
-                  name,
-                  style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: marked || handedIn ? fg : tk.ink),
-                ),
-                const SizedBox(width: 6),
-                if (marked) Text('${tkMarks(s.score!)}/$points', style: TkType.mono(fontSize: 12, color: fg)) else Text(word!, style: TkType.sans(fontSize: 12, color: fg)),
-                if (s.status == SubmissionStatus.late) ...[const SizedBox(width: 4), Icon(LucideIcons.clock, size: 13, color: fg)],
-                if (reminded) ...[const SizedBox(width: 4), Icon(LucideIcons.bellRing, size: 13, color: fg)],
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

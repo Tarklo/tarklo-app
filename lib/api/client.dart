@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:tarklo/repositories/api_exception.dart';
 import 'package:tarklo/repositories/dio_helpers.dart';
@@ -20,6 +23,35 @@ Future<T> putJson<T>(Dio dio, String path, {Object? body, Map<String, dynamic>? 
 
 /// POST to an endpoint that answers `204 No Content`.
 Future<void> postNoContent(Dio dio, String path, {Object? body}) => _send(() => dio.post<dynamic>(path, data: body), _ignore);
+
+/// PUT to an endpoint that answers `204 No Content`.
+Future<void> putNoContent(Dio dio, String path, {Object? body}) => _send(() => dio.put<dynamic>(path, data: body), _ignore);
+
+/// GET a binary body (a download or an export).
+Future<Uint8List> getBytes(Dio dio, String path, {Map<String, dynamic>? query}) async {
+  final Response<List<int>> response;
+  try {
+    response = await dio.get<List<int>>(
+      path,
+      queryParameters: _withoutNulls(query),
+      options: Options(responseType: ResponseType.bytes),
+    );
+  } on DioException catch (error) {
+    throw apiExceptionFrom(error);
+  }
+  final bytes = response.data ?? const <int>[];
+  final code = response.statusCode ?? 0;
+  if (code >= 400) {
+    Object? body;
+    try {
+      body = jsonDecode(utf8.decode(bytes));
+    } on FormatException {
+      body = null;
+    }
+    throw ApiException(body is Map && body['error'] is String ? body['error'] as String : requestFailedMessage, statusCode: code);
+  }
+  return bytes is Uint8List ? bytes : Uint8List.fromList(bytes);
+}
 
 Future<void> deleteJson(Dio dio, String path, {Map<String, dynamic>? query}) => _send(() => dio.delete<dynamic>(path, queryParameters: _withoutNulls(query)), _ignore);
 

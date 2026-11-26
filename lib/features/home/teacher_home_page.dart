@@ -5,16 +5,16 @@ import '../../blocs/auth/auth_bloc.dart';
 import '../../ui/ui.dart';
 import 'state/home_copy.dart';
 import 'state/home_cubit.dart';
+import 'widgets/doubts_block.dart';
 import 'widgets/given_back_block.dart';
 import 'widgets/home_parts.dart';
 import 'widgets/home_hero.dart';
-import 'widgets/needs_you_block.dart';
 import 'widgets/next_up_block.dart';
 import 'widgets/tomorrow_block.dart';
 import 'widgets/zuro_block.dart';
 
 /// The teacher's Today: an exercise-book hero with the greeting and the day's progress, then a
-/// bento of blocks — Next up (cobalt), Zuro (marigold), Tomorrow, Needs you and Given back.
+/// bento of blocks — Next up (cobalt), Zuro (marigold), Tomorrow, Doubts from Pilo and Given back.
 /// A fresh cubit loads every time the page opens, so returning here shows the latest day.
 class TeacherHomePage extends StatelessWidget {
   const TeacherHomePage({super.key});
@@ -109,7 +109,7 @@ class _Bento extends StatelessWidget {
     NextUpBlock next(double w) => NextUpBlock(nextUp: today.nextUp, onLater: () => _later(context), width: w);
     ZuroBlock zuro({required bool fill}) => ZuroBlock(question: zuroQuestion(part), suggestions: zuroSuggestions(today), fill: fill);
     final tomorrow = TomorrowBlock(tomorrow: today.tomorrow);
-    final needs = NeedsYouBlock(needs: today.needsYou);
+    final needs = DoubtsBlock(doubts: today.doubts);
     final given = GivenBackBlock(week: today.week, today: today.date);
 
     Widget row(List<Widget> children, {double minHeight = 0}) => IntrinsicHeight(

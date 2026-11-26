@@ -254,7 +254,7 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
 
   Widget _titleBlock(BuildContext context) {
     final tk = context.tk;
-    final meta = [a.dueAt == null ? 'No due date' : 'Due ${tkDate(a.dueAt!)}', tkMarksLabel(a.points), typeMixLabel(a.typeMix)].join(' · ');
+    final meta = [a.kind.label, a.dueAt == null ? 'No due date' : 'Due ${tkDate(a.dueAt!)}', tkMarksLabel(a.points), typeMixLabel(a.typeMix)].join(' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -41,19 +41,33 @@ class AssignmentsApi {
   Future<List<PastAssignment>> pastAssignments({int? classId, int? limit}) =>
       getJson(_dio, '/assignments/past', query: {'classId': classId, 'limit': limit}, parse: (data) => readList(data, PastAssignment.fromJson));
 
+  /// The teacher's overall note on [studentId]'s hand-in (shown once released).
+  Future<void> setStudentNote(int assignmentId, String studentId, String note) => putNoContent(_dio, '/assignments/$assignmentId/students/$studentId/note', body: {'note': note});
+
   // ---- Student ----
 
   Future<List<StudentAssignment>> myAssignments() => getJson(_dio, '/me/assignments', parse: (data) => readList(data, StudentAssignment.fromJson));
 
   Future<StudentAssignmentDetail> myAssignment(int assignmentId) => getJson(_dio, '/me/assignments/$assignmentId', parse: _studentDetail);
 
-  /// Hands in. Fails with 409 if already handed in, or late when late work isn't allowed.
-  Future<StudentAssignmentDetail> submit(int assignmentId, List<AnswerInput> answers) => postJson(
+  /// Saves (upserts) a draft answer. Fails with 409 after hand-in.
+  Future<SavedAnswer> saveAnswer(int assignmentId, AnswerInput answer, {bool? flagged}) => putJson(
+    _dio,
+    '/me/assignments/$assignmentId/answers/${answer.questionId}',
+    body: {'response': answer.response, 'flagged': ?flagged},
+    parse: (data) => SavedAnswer.fromJson(asJson(data)),
+  );
+
+  /// Hands in [answers], or the saved drafts when [answers] is null. Fails with 409 if already handed in, or
+  /// late when late work isn't allowed.
+  Future<StudentAssignmentDetail> submit(int assignmentId, [List<AnswerInput>? answers]) => postJson(
     _dio,
     '/me/assignments/$assignmentId/submit',
-    body: {
-      'answers': [for (final a in answers) a.toJson()],
-    },
+    body: answers == null
+        ? null
+        : {
+            'answers': [for (final a in answers) a.toJson()],
+          },
     parse: _studentDetail,
   );
 

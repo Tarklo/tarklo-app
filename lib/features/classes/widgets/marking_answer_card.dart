@@ -4,15 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/answer_logic.dart';
 import '../state/marking_cubit.dart';
+import 'answer_parts.dart';
 
-/// One student's written answer: the answer, the marking points as ticks, the mark stepper,
-/// feedback and Save.
+/// One answer the teacher marks: the answer as its type reads, the working, the auto-marked part
+/// (for questions that keep method marks), the marking points as ticks, the mark stepper, feedback
+/// and Save. [heading] replaces the student's name (the hand-in view shows the question instead).
 class MarkingAnswerCard extends StatefulWidget {
-  const MarkingAnswerCard({super.key, required this.question, required this.answer});
+  const MarkingAnswerCard({super.key, required this.question, required this.answer, this.heading});
 
   final MarkingQuestion question;
   final MarkingAnswer answer;
+  final Widget? heading;
 
   @override
   State<MarkingAnswerCard> createState() => _MarkingAnswerCardState();
@@ -52,27 +56,33 @@ class _MarkingAnswerCardState extends State<MarkingAnswerCard> {
         children: [
           Row(
             children: [
-              TkAvatar(initials: a.student.initials, seed: a.student.id, size: 28),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  a.student.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
-                ),
-              ),
+              Expanded(child: widget.heading ?? StudentName(student: a.student)),
+              const SizedBox(width: 8),
               a.isMarked
                   ? const TkPill(label: 'Marked', icon: LucideIcons.check, tone: TkTone.mint)
                   : const TkPill(label: 'To mark', icon: LucideIcons.penLine, tone: TkTone.coral),
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            a.response.trim().isEmpty ? 'No answer written.' : a.response,
-            style: TkType.sans(fontSize: 14, color: a.response.trim().isEmpty ? tk.inkMuted : tk.ink).copyWith(height: 21 / 14),
-          ),
-          if (q.criteria.isNotEmpty) ...[
+          AnswerBody(question: q, answer: a),
+          WorkingStrip(answer: a),
+          if (autoScoreLine(q, a) case final line?) ...[
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(LucideIcons.check, size: 15, color: tk.mintInk),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(line, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                ),
+              ],
+            ),
+          ],
+          if (q.type == QuestionType.subjective && q.criteria.isNotEmpty) ...[
             const SizedBox(height: 10),
             for (var i = 0; i < q.criteria.length; i++) _Criterion(label: q.criteria[i], checked: draft.criteria.contains(i), onTap: () => cubit.toggleCriterion(a, i)),
           ],
@@ -215,60 +225,77 @@ class _BumpState extends State<_Bump> with SingleTickerProviderStateMixin {
   }
 }
 
-/// An objective answer: what the student chose, whether it was right, and the auto mark.
+/// The student's avatar and name, at the top of an answer card.
+class StudentName extends StatelessWidget {
+  const StudentName({super.key, required this.student});
+
+  final UserRef student;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Row(
+      children: [
+        TkAvatar(initials: student.initials, seed: student.id, size: 28),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            student.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// An auto-marked answer: what the student gave (blanks, pairs and orderings against the key),
+/// whether it was right, the mark, and any working.
 class AutoMarkedCard extends StatelessWidget {
-  const AutoMarkedCard({super.key, required this.question, required this.answer});
+  const AutoMarkedCard({super.key, required this.question, required this.answer, this.heading});
 
   final MarkingQuestion question;
   final MarkingAnswer answer;
+  final Widget? heading;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     final a = answer;
     final correct = a.isCorrect;
+    final partly = correct == false && (a.score ?? 0) > 0;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
       decoration: BoxDecoration(
         color: tk.paperRaised,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: tk.rule),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TkAvatar(initials: a.student.initials, seed: a.student.id, size: 28),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  a.student.name,
-                  style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  a.response.trim().isEmpty ? 'No answer' : a.response,
-                  style: a.response.trim().isEmpty ? TkType.sans(fontSize: 13, color: tk.inkMuted) : TkType.mono(fontSize: 13, color: tk.ink),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          Row(
             children: [
+              Expanded(child: heading ?? StudentName(student: a.student)),
+              const SizedBox(width: 8),
               if (correct == true)
                 const TkPill(label: 'Correct', icon: LucideIcons.check, tone: TkTone.mint)
+              else if (partly)
+                const TkPill(label: 'Partly right', icon: LucideIcons.circleDashed)
               else if (correct == false)
                 const TkPill(label: 'Not correct', icon: LucideIcons.x)
               else
                 const TkPill(label: 'Auto-marked', icon: LucideIcons.check),
-              const SizedBox(height: 4),
+              const SizedBox(width: 10),
               Text(a.score == null ? '– / ${question.points}' : '${tkMarks(a.score!)} / ${question.points}', style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
             ],
           ),
+          const SizedBox(height: 8),
+          AnswerBody(question: question, answer: a),
+          WorkingStrip(answer: a),
         ],
       ),
     );

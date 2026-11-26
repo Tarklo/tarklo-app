@@ -214,7 +214,7 @@ void main() {
     await c.close();
   });
 
-  test('also save as a paper splits objective and written questions', () async {
+  test('also save as a paper puts objective questions in A and short answers in B', () async {
     final c = make();
     await c.start(classId: 3, paperId: 5);
     await c.assign();
@@ -223,7 +223,91 @@ void main() {
     final body = server.lastRequest('POST', '/papers').data as Map<String, dynamic>;
     expect(body['title'], "Ohm's law quiz");
     expect(body['targetMarks'], 3);
-    expect((body['sections'] as List).single['name'], 'Section A');
+    final sections = body['sections'] as List;
+    expect([for (final s in sections) s['name']], ['Section A', 'Section B']);
+    expect([for (final s in sections) s['note']], ['Objective', 'Short answers']);
+    expect((sections[0]['items'] as List).single, {'type': 'mcq', 'questionId': 11});
+    expect((sections[1]['items'] as List).single, {'type': 'nat', 'questionId': 12});
+    await c.close();
+  });
+
+  test('a group is one pick that takes the place of its parts and goes out as a group ref', () async {
+    server.bankQuestions = [
+      question(31, 'nat', 'Find the potential difference across the 4 Ω resistor.', 2),
+      groupJson(7, 'Series circuit', 'A 6 V battery, a 2 Ω and a 4 Ω resistor in series.', [
+        question(30, 'mcq', 'The two resistors carry the same', 1, options: ['current', 'voltage']),
+        question(31, 'nat', 'Find the potential difference across the 4 Ω resistor.', 2),
+        question(32, 'subjective', 'What happens if the 2 Ω resistor is replaced by a 6 Ω one?', 3),
+      ]),
+    ];
+    final c = make();
+    await c.start(classId: 3);
+    c.setSource(QuestionSource.bank);
+    await c.loadBankQuestions();
+    final list = c.state.bankQuestions.data!;
+    final part = PickedQuestion.fromSummary(list[0]);
+    final grp = PickedQuestion.fromSummary(list[1]);
+    expect(grp.isGroup, isTrue);
+    expect(grp.text, 'Series circuit');
+    expect(grp.questionCount, 3);
+    expect(groupLine(grp), 'Group · 3 parts · 6 marks');
+
+    c.toggleQuestion(part);
+    expect(c.state.draft.questions.map((q) => q.ref.questionId), [31]);
+    c.toggleQuestion(grp);
+    expect(c.state.draft.questions.map((q) => q.ref), [grp.ref], reason: 'the group replaces its part picked on its own');
+    expect(c.state.draft.groupHolding(part.ref)?.ref, grp.ref);
+    c.toggleQuestion(part);
+    expect(c.state.draft.questions.map((q) => q.ref), [grp.ref], reason: 'a part of a picked group cannot be picked again');
+    expect(c.state.draft.questionCount, 3);
+    expect(c.state.draft.totalMarks, 6);
+
+    c.setPoints(grp.ref, 9);
+    expect(c.state.draft.totalMarks, 6, reason: "a group's marks are its parts'");
+
+    c.setTitle('Circuits');
+    expect(await c.assign(), isNull);
+    final body = server.lastRequest('POST', '/assignments').data as Map<String, dynamic>;
+    expect(body['questions'], [
+      {'type': 'group', 'questionId': 7},
+    ]);
+    await c.close();
+  });
+
+  test('kind: a test turns Pilo hints off; the kind is sent', () async {
+    final c = make();
+    await c.start(classId: 3, paperId: 5);
+    expect(c.state.draft.kind, AssignmentKind.worksheet);
+    c.setOptions(piloHints: true);
+    c.setKind(AssignmentKind.test);
+    expect(c.state.draft.kind, AssignmentKind.test);
+    expect(c.state.draft.piloHints, isFalse);
+    c.setOptions(piloHints: true);
+    c.setKind(AssignmentKind.quiz);
+    expect(c.state.draft.piloHints, isTrue, reason: 'other kinds leave the switch as it is');
+    await c.assign();
+    final body = server.lastRequest('POST', '/assignments').data as Map<String, dynamic>;
+    expect(body['kind'], 'quiz');
+    await c.close();
+  });
+
+  test('accept late work until: sent at the end of that day, checked against the due date, dropped when late work is off', () async {
+    final c = make();
+    await c.start(classId: 3, paperId: 5);
+    c.pickDueDate(DateTime(2026, 11, 30));
+    c.setLateUntil(DateTime(2026, 11, 29));
+    expect(c.validate(AssignStep.settings), isFalse);
+    expect(c.state.errors.late, lateBeforeDue);
+    c.setLateUntil(DateTime(2026, 12, 2));
+    expect(c.state.errors.late, isNull);
+    expect(c.state.draft.lateUntil, DateTime(2026, 12, 2, 23, 59));
+    expect(optionsLine(c.state.draft), startsWith('Late work accepted until Wed, 2 Dec'));
+    c.setOptions(allowLate: false);
+    expect(c.state.draft.toInput(assign: true).lateUntil, isNull);
+    c.setOptions(allowLate: true);
+    await c.assign();
+    final body = server.lastRequest('POST', '/assignments').data as Map<String, dynamic>;
+    expect(DateTime.parse(body['lateUntil'] as String).isAtSameMomentAs(DateTime(2026, 12, 2, 23, 59)), isTrue);
     await c.close();
   });
 }

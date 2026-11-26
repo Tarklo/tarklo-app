@@ -5,6 +5,7 @@ import 'package:tarklo/api/api.dart';
 import '../../../ui/ui.dart';
 import '../state/banks_cubit.dart';
 import 'bits.dart';
+import 'card_bodies.dart';
 import 'question_more.dart';
 
 /// What a card can ask the page to do.
@@ -22,9 +23,10 @@ class QuestionActions {
     required this.retryPapers,
     required this.openPapers,
     required this.retryDetails,
+    required this.convertToMcq,
   });
 
-  final void Function(QuestionSummary q) toggleSelect, toggleOpen, variants, split, edit, duplicate, delete, retryDetails;
+  final void Function(QuestionSummary q) toggleSelect, toggleOpen, variants, split, edit, duplicate, delete, retryDetails, convertToMcq;
   final void Function(QuestionSummary q, Bank to) move;
   final void Function(QuestionSummary q, PaperSummary paper) addToPaper;
   final VoidCallback retryPapers, openPapers;
@@ -69,7 +71,8 @@ class _QuestionCardState extends State<QuestionCard> {
     final leaving = st.leaving.contains(ref);
     final details = st.details[ref];
     // Until the values load (or when the server has none) the chips show the variable names.
-    final values = details == null || details.variables.isEmpty ? null : {for (final v in details.variables) v.name: v.value};
+    final vars = details == null ? const <QuestionVariable>[] : variablesOf(details);
+    final values = vars.isEmpty ? null : {for (final v in vars) v.name: v.value};
     final showActions = widget.compact || _hover || _focus || _menu;
 
     final border = flashing ? tk.mintInk : (selected ? tk.cobalt : (_hover ? tk.ruleStrong : tk.rule));
@@ -104,7 +107,14 @@ class _QuestionCardState extends State<QuestionCard> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: _Body(q: q, values: values, query: st.query, fresh: st.fresh.contains(ref)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        CardMeta(q: q, fresh: st.fresh.contains(ref)),
+                        const SizedBox(height: 6),
+                        CardBody(q: q, values: values, query: st.query),
+                      ],
+                    ),
                   ),
                   const SizedBox(width: 8),
                   AnimatedOpacity(
@@ -184,6 +194,7 @@ class _QuestionCardState extends State<QuestionCard> {
                 if (compact && split) TkMenuItem(label: 'Split into parts', icon: LucideIcons.split, onTap: () => a.split(q)),
                 if (compact) TkMenuItem(label: 'Edit', icon: LucideIcons.penLine, onTap: () => a.edit(q)),
                 TkMenuItem(label: 'Duplicate', icon: LucideIcons.copy, onTap: () => a.duplicate(q)),
+                if (canConvertToMcq(q)) TkMenuItem(label: 'Convert to MCQ', icon: LucideIcons.circleDot, onTap: () => a.convertToMcq(q)),
                 TkMenuItem(
                   label: 'Move to another bank',
                   icon: LucideIcons.folderInput,
@@ -203,7 +214,7 @@ class _QuestionCardState extends State<QuestionCard> {
                   icon: LucideIcons.ellipsis,
                   label: 'More',
                   active: moreOpen || moveOpen || paperOpen,
-                  onPressed: () => openWithRoom(context, openMore, rows: compact ? 8 : 5),
+                  onPressed: () => openWithRoom(context, openMore, rows: (compact ? 8 : 5) + (canConvertToMcq(q) ? 1 : 0)),
                 );
               },
             ),
@@ -267,139 +278,4 @@ List<TkMenuItem> paperMenuItems(BanksState state, ValueChanged<PaperSummary> onP
         onTap: () => onPick(p),
       ),
   ];
-}
-
-class _Body extends StatelessWidget {
-  const _Body({required this.q, required this.values, required this.query, required this.fresh});
-
-  final QuestionSummary q;
-  final Map<String, String>? values;
-  final String query;
-  final bool fresh;
-
-  @override
-  Widget build(BuildContext context) {
-    final tk = context.tk;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            TkTypeBadge(q.type.wire),
-            DifficultyPill(q.difficulty),
-            Text(tkMarksLabel(q.points), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
-            if (fresh) const TkPill(label: 'New', tone: TkTone.mint),
-          ],
-        ),
-        const SizedBox(height: 6),
-        QuestionText(text: q.text, hasVariables: q.hasVariables, values: values, query: query),
-        switch (q.type) {
-          QuestionType.mcq || QuestionType.msq => Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: OptionsGrid(q: q, query: query),
-          ),
-          QuestionType.nat => Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text.rich(
-              TextSpan(
-                style: TkType.sans(fontSize: 14, color: tk.inkMuted),
-                children: [
-                  const TextSpan(text: 'Answer '),
-                  TextSpan(
-                    text: (q.answer ?? '').isEmpty ? '–' : q.answer,
-                    style: TkType.mono(fontSize: 14, color: tk.ink),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          QuestionType.subjective => Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: q.criteria.isEmpty
-                ? Text('Marked against the ideal answer', style: TkType.sans(fontSize: 14, color: tk.inkMuted))
-                : Text.rich(
-                    TextSpan(
-                      style: TkType.sans(fontSize: 14, color: tk.inkMuted),
-                      children: [
-                        const TextSpan(text: 'Marked against '),
-                        TextSpan(
-                          text: '${q.criteria.length}',
-                          style: TkType.mono(fontSize: 14, color: tk.ink),
-                        ),
-                        TextSpan(text: q.criteria.length == 1 ? ' point' : ' points'),
-                      ],
-                    ),
-                  ),
-          ),
-        },
-      ],
-    );
-  }
-}
-
-/// Options in two columns, A–H, with the right ones ticked in mint-ink.
-class OptionsGrid extends StatelessWidget {
-  const OptionsGrid({super.key, required this.q, this.query = ''});
-
-  final QuestionSummary q;
-  final String query;
-
-  bool _right(int i) => q.type == QuestionType.msq ? q.answerIndices.contains(i) : q.answerIndex == i;
-
-  @override
-  Widget build(BuildContext context) {
-    final tk = context.tk;
-    return LayoutBuilder(
-      builder: (context, c) {
-        final two = c.maxWidth >= 420;
-        final w = two ? (c.maxWidth - 16) / 2 : c.maxWidth;
-        return Wrap(
-          spacing: 16,
-          runSpacing: 6,
-          children: [
-            for (var i = 0; i < q.options.length; i++)
-              SizedBox(
-                width: w,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 20,
-                      height: 20,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(color: _right(i) ? tk.mintInk : tk.paperSunk, borderRadius: BorderRadius.circular(6)),
-                      child: Text(
-                        String.fromCharCode(65 + i),
-                        style: TkType.mono(fontSize: 12, fontWeight: FontWeight.w600, color: _right(i) ? tk.paperRaised : tk.ink),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: HighlightText(
-                        q.options[i],
-                        query: query,
-                        style: TkType.sans(fontSize: 14, color: _right(i) ? tk.ink : tk.inkMuted),
-                      ),
-                    ),
-                    if (_right(i)) ...[
-                      const SizedBox(width: 6),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Semantics(
-                          label: 'Right answer',
-                          child: Icon(LucideIcons.check, size: 15, color: tk.mintInk),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
 }

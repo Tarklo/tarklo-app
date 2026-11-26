@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../api/api.dart';
 import '../../../ui/ui.dart';
 import '../state/add_questions_cubit.dart';
+import '../state/paper_logic.dart' show isUsed;
 import '../state/papers_state.dart' show LoadStatus;
+import '../state/print_logic.dart';
 import 'paper_bits.dart';
 
 /// What the drawer closes with: the questions to add, or a request to go to the banks.
@@ -93,16 +95,12 @@ class _AddQuestionsDrawerState extends State<_AddQuestionsDrawer> {
               const SizedBox(height: 12),
               TkSearchField(controller: _search, focusNode: _searchFocus, hint: 'Search questions', onChanged: cubit.setQuery),
               const SizedBox(height: 10),
+              _TypeChips(selected: st.type, onChanged: cubit.setType),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _FilterMenu<QuestionType>(
-                    allLabel: 'All types',
-                    value: st.type,
-                    options: [for (final t in QuestionType.values) (t, TkQuestionTypes.label(t.wire), TkQuestionTypes.icon(t.wire))],
-                    onChanged: cubit.setType,
-                  ),
                   _FilterMenu<Difficulty>(
                     allLabel: 'Any difficulty',
                     value: st.difficulty,
@@ -194,7 +192,7 @@ class _BanksTab extends StatelessWidget {
             question: q,
             meta: questionMeta(q),
             picked: state.picked.containsKey(q.ref),
-            used: used.contains(q.ref),
+            used: isUsed(q, used),
             onTap: () => cubit.toggle(q),
           ),
       ],
@@ -274,6 +272,9 @@ class _PastTab extends StatelessWidget {
     );
   }
 
+  /// A part of a group that is already picked can't be picked on its own as well.
+  bool _inPickedGroup(QuestionRef ref) => state.picked.values.any((g) => g.isGroup && g.children.any((c) => c.ref == ref));
+
   Widget _pastRow(BuildContext context, AddQuestionsCubit cubit, PastAssignment a, PastQuestion q, int index) {
     final source = cubit.source(q);
     final rate = q.correctRate == null ? 'No answers yet' : '${tkPct(q.correctRate)} got it right';
@@ -289,10 +290,10 @@ class _PastTab extends StatelessWidget {
       key: ValueKey('${a.id}-${q.questionId}'),
       index: index,
       question: source,
-      text: q.text,
+      text: source == null ? plainText(q.text) : listText(source),
       meta: meta,
       picked: state.picked.containsKey(q.sourceRef),
-      used: used.contains(q.sourceRef),
+      used: used.contains(q.sourceRef) || _inPickedGroup(q.sourceRef),
       disabled: missing,
       onTap: source == null ? null : () => cubit.toggle(source),
     );
@@ -313,13 +314,14 @@ class _NoMatch extends StatelessWidget {
   );
 }
 
-/// A compact filter chip (bank or assignment).
+/// A compact filter chip (type, bank or assignment).
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.selected, required this.onTap});
+  const _Chip({required this.label, required this.selected, required this.onTap, this.icon});
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -339,9 +341,18 @@ class _Chip extends StatelessWidget {
             borderRadius: BorderRadius.circular(TkSize.radiusPill),
             border: Border.all(color: selected ? tk.cobalt : (s.hovered ? tk.ruleStrong : tk.rule)),
           ),
-          child: Text(
-            label,
-            style: TkType.sans(fontSize: 13, fontWeight: selected ? FontWeight.w600 : FontWeight.w400, color: selected ? tk.cobalt : tk.ink),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[Icon(icon, size: 13, color: selected ? tk.cobalt : tk.inkMuted), const SizedBox(width: 5)],
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TkType.sans(fontSize: 13, fontWeight: selected ? FontWeight.w600 : FontWeight.w400, color: selected ? tk.cobalt : tk.ink),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -349,7 +360,7 @@ class _Chip extends StatelessWidget {
   }
 }
 
-/// A dropdown filter ("All types", "Any difficulty") built on [TkMenu].
+/// A dropdown filter ("Any difficulty") built on [TkMenu].
 class _FilterMenu<T> extends StatelessWidget {
   const _FilterMenu({required this.allLabel, required this.value, required this.options, required this.onChanged});
 
@@ -429,7 +440,8 @@ class _PickRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final off = used || disabled;
-    final label = text ?? question?.text ?? '';
+    final q = question;
+    final label = text ?? (q == null ? '' : listText(q));
     final row = Semantics(
       checked: picked,
       enabled: !off,
@@ -480,6 +492,7 @@ class _PickRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(used ? '$meta · already in this paper' : meta, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                    if (q != null && q.isGroup) GroupParts(group: q),
                   ],
                 ),
               ),
@@ -494,6 +507,27 @@ class _PickRow extends StatelessWidget {
         opacity: off ? .5 : 1,
         child: TkEntrance(index: index.clamp(0, 6), offset: 10, child: row),
       ),
+    );
+  }
+}
+
+/// One chip per type, groups included ("All types" first); tapping the chosen one clears it.
+class _TypeChips extends StatelessWidget {
+  const _TypeChips({required this.selected, required this.onChanged});
+
+  final ItemType? selected;
+  final ValueChanged<ItemType?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        _Chip(label: 'All types', selected: selected == null, onTap: () => onChanged(null)),
+        for (final t in ItemType.values)
+          _Chip(label: TkQuestionTypes.label(t.wire), icon: TkQuestionTypes.icon(t.wire), selected: selected == t, onTap: () => onChanged(selected == t ? null : t)),
+      ],
     );
   }
 }

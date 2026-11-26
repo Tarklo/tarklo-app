@@ -105,13 +105,10 @@ class _AppInitializerState extends State<AppInitializer> {
   @override
   Widget build(BuildContext context) {
     if (!_isInitialized) {
-      return MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [CircularProgressIndicator(), SizedBox(height: 16), Text('Initializing Tarklo...')]),
-          ),
-        ),
-      );
+      // A bare paper ground, not a MaterialApp: an app with its own Navigator would report "/" to
+      // the browser and the router would then lose the URL the page was opened with (deep links,
+      // the password-reset link, a reload on any screen).
+      return const ColoredBox(color: Tk.paper);
     }
 
     return const Tarklo();

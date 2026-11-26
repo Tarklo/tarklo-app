@@ -2,14 +2,18 @@
 
 import 'dart:math' as math;
 
+import 'package:intl/intl.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/ui/tk_format.dart';
 
-/// The four tabs of a class, with their `tab=` query values.
+/// The tabs of a class, with their `tab=` query values.
 enum ClassTab {
   stream('stream'),
   assignments('assignments'),
   students('students'),
-  marks('marks');
+  attendance('attendance'),
+  marks('marks'),
+  materials('materials');
 
   const ClassTab(this.wire);
 
@@ -32,13 +36,17 @@ String classesLocation({int? classId, ClassTab tab = ClassTab.stream, int? assig
 /// "K4X92Q" → "K4X 92Q".
 String splitJoinCode(String code) => code.length == 6 ? '${code.substring(0, 3)} ${code.substring(3)}' : code;
 
-/// "4 MCQ, 3 numerical, 1 written".
+/// "4 MCQ, 3 numerical, 1 written, 2 blanks, 1 group".
 String typeMixLabel(TypeMix mix) {
   final parts = [
     if (mix.mcq > 0) '${mix.mcq} MCQ',
     if (mix.msq > 0) '${mix.msq} MSQ',
     if (mix.nat > 0) '${mix.nat} numerical',
     if (mix.subjective > 0) '${mix.subjective} written',
+    if (mix.fillBlank > 0) '${mix.fillBlank} blanks',
+    if (mix.match > 0) '${mix.match} match',
+    if (mix.ordering > 0) '${mix.ordering} ordering',
+    if (mix.group > 0) tkCount(mix.group, 'group', 'groups'),
   ];
   return parts.isEmpty ? 'No questions' : parts.join(', ');
 }
@@ -226,4 +234,59 @@ List<(String, DateTime)> duePresets({DateTime? now}) {
   final n = now ?? DateTime.now();
   DateTime at(int days) => DateTime(n.year, n.month, n.day + days, 17);
   return [('Tomorrow', at(1)), ('In 3 days', at(3)), ('In a week', at(7))];
+}
+
+// ---- Attendance ----
+
+/// The session segment's label: "Today · 10:00" (with a session), "Today", "Tue" within the last
+/// week, else "Tue, 24 Nov".
+String attendanceDayLabel(AttendanceDay day, {DateTime? now}) {
+  final today = _day(now ?? DateTime.now());
+  final d = _day(day.date);
+  final diff = today.difference(d).inDays;
+  final session = day.session;
+  if (diff == 0) return session == null ? 'Today' : 'Today · ${tkTime(session.startsAt.toLocal())}';
+  if (diff > 0 && diff < 7) return DateFormat('EEE').format(d);
+  return tkDate(d);
+}
+
+bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+
+/// Counts worked out from the rows (after an optimistic change).
+AttendanceCounts countAttendance(List<AttendanceRow> rows) {
+  var p = 0, l = 0, a = 0, u = 0;
+  for (final r in rows) {
+    switch (r.status) {
+      case AttendanceStatus.present:
+        p++;
+      case AttendanceStatus.late:
+        l++;
+      case AttendanceStatus.absent:
+        a++;
+      case null:
+        u++;
+    }
+  }
+  return AttendanceCounts(present: p, late: l, absent: a, unmarked: u);
+}
+
+/// [sheet] with [overrides] (student id → status) laid over its rows, counts recomputed.
+AttendanceSheet overlayAttendance(AttendanceSheet sheet, Map<String, AttendanceStatus> overrides) {
+  if (overrides.isEmpty) return sheet;
+  final rows = [
+    for (final r in sheet.rows)
+      if (overrides[r.student.id] case final s?) AttendanceRow(student: r.student, rollNo: r.rollNo, status: s, monthRate: r.monthRate, last5: r.last5) else r,
+  ];
+  return AttendanceSheet(date: sheet.date, session: sheet.session, counts: countAttendance(rows), rows: rows);
+}
+
+// ---- Assignments ----
+
+/// "Late work until Fri, 27 Nov, 17:00", "Late work accepted", or null when late work is off.
+String? lateWorkLabel(AssignmentDetail d) {
+  if (!d.allowLate) return null;
+  final until = d.lateUntil;
+  if (until == null) return 'Late work accepted';
+  final local = until.toLocal();
+  return 'Late work until ${tkDate(local)}, ${tkTime(local)}';
 }

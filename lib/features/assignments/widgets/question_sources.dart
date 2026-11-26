@@ -194,7 +194,7 @@ class _OpenPaper extends StatelessWidget {
         n += section.items.length;
       }
       final items = rows.whereType<QuestionSummary>().toList();
-      final allIn = items.isNotEmpty && items.every((q) => s.draft.contains(q.ref));
+      final allIn = items.isNotEmpty && items.every((q) => s.draft.contains(q.ref) || s.draft.groupHolding(q.ref) != null);
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -209,7 +209,7 @@ class _OpenPaper extends StatelessWidget {
                       style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                     ),
                     const SizedBox(height: 2),
-                    Text(countLine(n, paper.totalMarks), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                    Text(countLine(paper.questionCount, paper.totalMarks), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                   ],
                 ),
               ),
@@ -240,7 +240,14 @@ class _OpenPaper extends StatelessWidget {
                   return Padding(padding: const EdgeInsets.only(top: 6, left: 2), child: TkOverline(row));
                 }
                 final q = PickedQuestion.fromSummary(row as QuestionSummary);
-                return PickRow(key: ValueKey(q.ref), question: q, selected: s.draft.contains(q.ref), index: i, onTap: () => cubit.toggleQuestion(q));
+                return PickRow(
+                  key: ValueKey(q.ref),
+                  question: q,
+                  selected: s.draft.contains(q.ref),
+                  heldBy: s.draft.groupHolding(q.ref),
+                  index: i,
+                  onTap: () => cubit.toggleQuestion(q),
+                );
               },
             ),
         ],
@@ -324,7 +331,14 @@ class BankSource extends StatelessWidget {
           itemCount: list.length,
           itemBuilder: (context, i) {
             final q = PickedQuestion.fromSummary(list[i]);
-            return PickRow(key: ValueKey(q.ref), question: q, selected: s.draft.contains(q.ref), index: i, onTap: () => cubit.toggleQuestion(q));
+            return PickRow(
+              key: ValueKey(q.ref),
+              question: q,
+              selected: s.draft.contains(q.ref),
+              heldBy: s.draft.groupHolding(q.ref),
+              index: i,
+              onTap: () => cubit.toggleQuestion(q),
+            );
           },
         ),
       );
@@ -346,13 +360,13 @@ class BankSource extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: TkTabs<QuestionType?>(
+            child: TkTabs<ItemType?>(
               dense: true,
               selected: s.typeFilter,
               onChanged: cubit.setTypeFilter,
               tabs: [
                 const TkTab(value: null, label: 'All types'),
-                for (final t in QuestionType.values) TkTab(value: t, label: t.label, icon: TkQuestionTypes.icon(t.wire)),
+                for (final t in ItemType.values) TkTab(value: t, label: TkQuestionTypes.label(t.wire), icon: TkQuestionTypes.icon(t.wire)),
               ],
             ),
           ),
@@ -432,6 +446,7 @@ class PastSource extends StatelessWidget {
                 key: ValueKey('${picked.id}-${past.questionId}'),
                 question: q,
                 selected: s.draft.contains(q.ref),
+                heldBy: s.draft.groupHolding(q.ref),
                 note: note,
                 index: i,
                 onTap: () => cubit.toggleQuestion(q),

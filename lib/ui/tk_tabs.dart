@@ -13,7 +13,7 @@ enum TkTabsStyle {
 
 /// One tab. [count] shows a small mono badge (coral for things waiting on the teacher).
 class TkTab<T> {
-  const TkTab({required this.value, required this.label, this.icon, this.count, this.dot = false});
+  const TkTab({required this.value, required this.label, this.icon, this.count, this.dot = false, this.calmCount = false});
 
   final T value;
   final String label;
@@ -22,6 +22,10 @@ class TkTab<T> {
 
   /// A marigold dot after the label (Zuro has something new).
   final bool dot;
+
+  /// Shows [count] in a neutral tone instead of coral. Use it for plain totals, and always on
+  /// student screens (no coral counts there).
+  final bool calmCount;
 }
 
 /// Pill tabs whose selected pill slides to the new tab on a spring (320–340ms).
@@ -185,10 +189,10 @@ class _TabButton<T> extends StatelessWidget {
                   const SizedBox(width: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                    decoration: BoxDecoration(color: tk.coralSoft, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+                    decoration: BoxDecoration(color: tab.calmCount ? tk.paperRaised : tk.coralSoft, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
                     child: Text(
                       '${tab.count}',
-                      style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w700, color: tk.coralInk),
+                      style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w700, color: tab.calmCount ? tk.inkMuted : tk.coralInk),
                     ),
                   ),
                 ],

@@ -80,6 +80,30 @@ Map<String, dynamic> busyDayJson() => {
     'estimatedMinutesSaved': 96,
   },
   'counts': {'classes': 3, 'students': 96, 'toMark': 14},
+  'doubts': {
+    'open': 14,
+    'students': [
+      {'id': 'u-5', 'name': 'Aarav Shah', 'initials': 'AS'},
+      {'id': 'u-6', 'name': 'Sana Qureshi', 'initials': 'SQ'},
+      {'id': 'u-7', 'name': 'Dev Singh', 'initials': 'DS'},
+      {'id': 'u-8', 'name': 'Ishaan Rao', 'initials': 'IR'},
+    ],
+    'topGroup': {
+      'key': '10b-q3',
+      'class': {'id': 4, 'name': '10 B'},
+      'where': {'assignmentId': 21, 'assignmentTitle': "Ohm's law practice", 'questionId': 301, 'position': 3, 'questionText': 'Find the current.'},
+      'count': 6,
+      'students': [
+        {'id': 'u-5', 'name': 'Aarav Shah', 'initials': 'AS'},
+        {'id': 'u-6', 'name': 'Sana Qureshi', 'initials': 'SQ'},
+        {'id': 'u-7', 'name': 'Dev Singh', 'initials': 'DS'},
+        {'id': 'u-8', 'name': 'Ishaan Rao', 'initials': 'IR'},
+        {'id': 'u-9', 'name': 'Meher Das', 'initials': 'MD'},
+        {'id': 'u-10', 'name': 'Riya Paul', 'initials': 'RP'},
+      ],
+      'doubtIds': [1, 2, 3, 4, 5, 6],
+    },
+  },
 };
 
 /// A teacher with classes but nothing waiting anywhere.
