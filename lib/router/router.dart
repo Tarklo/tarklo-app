@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tarklo/pages/lecture_planning/desktop/lecture_planning%20desktop.dart';
 import 'package:tarklo/pages/sign_in_page/choose_role_page.dart';
 
 import '../features/assignments/new_assignment_page.dart';
@@ -26,22 +25,8 @@ import '../features/student/today/student_today_page.dart';
 import '../features/student/work/student_work_page.dart';
 import '../features/zuro/zuro_page.dart';
 import '../features/zuro_voice/zuro_voice_page.dart';
-import '../pages/about/about.dart';
-import '../pages/add_question_page/add_question_page.dart';
-import '../pages/assignments_page/assignment_detail_page.dart';
-import '../pages/assignments_page/assignments_page.dart';
-import '../pages/chat_agent_page/chat_agent_page.dart';
-import '../pages/classrooms_page/classrooms.dart';
 import '../pages/loading_page/loading.dart';
 import '../pages/profile_page/profile_page.dart';
-import '../pages/question_bank_page/question_bank.dart';
-import '../pages/questions_page/questions.dart';
-import '../pages/rag_agent_page/rag_agent_page.dart';
-import '../pages/pdf_generator_page/pdf_generator_page.dart';
-import '../pages/student_dashboard_page/desktop/student_dashboard_desktop.dart';
-import '../pages/students_page/students.dart';
-import '../pages/student_detail_page/student_detail.dart';
-import '../pages/subscription/subscription.dart';
 import '../services/auth_session.dart';
 
 int? _int(String? v) => v == null ? null : int.tryParse(v);
@@ -100,10 +85,9 @@ final GoRouter router = GoRouter(
       path: '/choose-role',
       pageBuilder: (context, state) => const MaterialPage(child: ChooseRolePage()),
     ),
-    GoRoute(
-      path: '/student-dashboard',
-      pageBuilder: (context, state) => MaterialPage(child: StudentDashboardDesktop()),
-    ),
+    // Old addresses still in bookmarks and emails.
+    GoRoute(path: '/student-dashboard', redirect: (context, state) => '/student'),
+    GoRoute(path: '/teacher-dashboard', redirect: (context, state) => '/home'),
 
     // The teacher's screens, inside the pill dock.
     ShellRoute(
@@ -224,91 +208,6 @@ final GoRouter router = GoRouter(
           pageBuilder: (context, state) => _fade(state, StudentProfilePage(section: state.uri.queryParameters['section'])),
         ),
       ],
-    ),
-
-    // Older screens, kept reachable while the new teacher screens replace them.
-    GoRoute(
-      path: '/teacher-dashboard',
-      redirect: (context, state) => state.uri.path == '/teacher-dashboard' ? '/home' : null,
-      routes: [
-        GoRoute(
-          path: '/subscription',
-          pageBuilder: (context, state) => MaterialPage(child: SubscriptionPage()),
-        ),
-        GoRoute(
-          path: '/about',
-          pageBuilder: (context, state) => MaterialPage(child: AboutPage()),
-        ),
-        GoRoute(
-          path: '/question-banks',
-          pageBuilder: (context, state) => MaterialPage(child: QuestionBankPage()),
-        ),
-        GoRoute(
-          path: '/questions',
-          pageBuilder: (context, state) {
-            final bankId = state.uri.queryParameters['bank'];
-            return MaterialPage(child: Questions(bankId: bankId));
-          },
-        ),
-        GoRoute(
-          path: '/classrooms',
-          pageBuilder: (context, state) => MaterialPage(child: ClassroomsPage()),
-          routes: [
-            GoRoute(
-              path: '/:classroomId/students',
-              pageBuilder: (context, state) {
-                final classroomId = state.pathParameters['classroomId'];
-                return MaterialPage(child: StudentsPage(classroomId: classroomId!));
-              },
-              routes: [
-                GoRoute(
-                  path: '/:studentId',
-                  pageBuilder: (context, state) {
-                    final classroomId = state.pathParameters['classroomId'];
-                    final studentId = state.pathParameters['studentId'];
-                    return MaterialPage(
-                      child: StudentDetailPage(studentId: studentId!, classroomId: classroomId!),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
-        GoRoute(
-          path: '/assignments',
-          pageBuilder: (context, state) => MaterialPage(child: AssignmentsPage()),
-          routes: [
-            GoRoute(
-              path: '/:assignmentId',
-              pageBuilder: (context, state) {
-                final assignmentId = state.pathParameters['assignmentId'];
-                return MaterialPage(child: AssignmentDetailPage(assignmentId: assignmentId!));
-              },
-            ),
-          ],
-        ),
-        GoRoute(
-          path: '/pdf-generator',
-          pageBuilder: (context, state) => MaterialPage(child: PdfGeneratorPage()),
-        ),
-        GoRoute(
-          path: '/agent',
-          pageBuilder: (context, state) => MaterialPage(child: ChatAgentPage()),
-        ),
-        GoRoute(
-          path: '/rag-agent',
-          pageBuilder: (context, state) => MaterialPage(child: RagAgentPage()),
-        ),
-      ],
-    ),
-    GoRoute(
-      path: '/lecture-planning',
-      pageBuilder: (context, state) => MaterialPage(child: LecturePlanningDesktop()),
-    ),
-    GoRoute(
-      path: '/add-question',
-      pageBuilder: (context, state) => MaterialPage(child: AddQuestion()),
     ),
   ],
 );
