@@ -10,6 +10,7 @@ import 'package:tarklo/repositories/ai/variation_generator.dart';
 import 'package:tarklo/repositories/student_classroom_repository.dart';
 import 'package:tarklo/router/router.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:tarklo/ui/theme_controller.dart';
 import 'package:tarklo/services/firebase_monitoring_service.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
@@ -107,10 +108,7 @@ class _AppInitializerState extends State<AppInitializer> {
       return MaterialApp(
         home: Scaffold(
           body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [CircularProgressIndicator(), SizedBox(height: 16), Text('Initializing Tarklo...')],
-            ),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [CircularProgressIndicator(), SizedBox(height: 16), Text('Initializing Tarklo...')]),
           ),
         ),
       );
@@ -128,11 +126,7 @@ class Tarklo extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider(
-          create: (context) => GoogleAuthService()
-            ..initialize(
-              clientId: AppConstants.googleSignInClientId,
-              serverClientId: AppConstants.googleServerClientId,
-            ),
+          create: (context) => GoogleAuthService()..initialize(clientId: AppConstants.googleSignInClientId, serverClientId: AppConstants.googleServerClientId),
         ),
         RepositoryProvider(create: (context) => PhoneAuth()),
         RepositoryProvider(create: (context) => EmailAuthService()),
@@ -177,10 +171,7 @@ class Tarklo extends StatelessWidget {
           ),
           BlocProvider(create: (context) => MCQVariationBloc(RepositoryProvider.of<VariationRepository>(context))),
           BlocProvider(create: (context) => MSQVariationBloc(RepositoryProvider.of<VariationRepository>(context))),
-          BlocProvider(
-            create: (context) =>
-                QuestionSegmentationBloc(RepositoryProvider.of<QuestionSegmentationRepository>(context)),
-          ),
+          BlocProvider(create: (context) => QuestionSegmentationBloc(RepositoryProvider.of<QuestionSegmentationRepository>(context))),
           BlocProvider(create: (context) => MCQBloc(RepositoryProvider.of<MCQRepository>(context))),
           BlocProvider(create: (context) => MSQBloc(RepositoryProvider.of<MSQRepository>(context))),
           BlocProvider(
@@ -191,52 +182,44 @@ class Tarklo extends StatelessWidget {
               subjectiveRepository: RepositoryProvider.of<SubjectiveRepository>(context),
             ),
           ),
-          BlocProvider(
-            create: (context) => QuestionBankBloc(repository: RepositoryProvider.of<QuestionBankRepository>(context)),
-          ),
+          BlocProvider(create: (context) => QuestionBankBloc(repository: RepositoryProvider.of<QuestionBankRepository>(context))),
           BlocProvider(create: (context) => ChatAgentBloc(repository: RepositoryProvider.of<AgentRepository>(context))),
-          BlocProvider(
-            create: (context) => RagAgentBloc(repository: RepositoryProvider.of<RagAgentRepository>(context)),
-          ),
-          BlocProvider(
-            create: (context) => ClassroomBloc(repository: RepositoryProvider.of<ClassroomRepository>(context)),
-          ),
-          BlocProvider(
-            create: (context) => AssignmentBloc(repository: RepositoryProvider.of<AssignmentRepository>(context)),
-          ),
-          BlocProvider(
-            create: (context) =>
-                RagDocumentBloc(ragAgentRepository: RepositoryProvider.of<RagAgentRepository>(context)),
-          ),
+          BlocProvider(create: (context) => RagAgentBloc(repository: RepositoryProvider.of<RagAgentRepository>(context))),
+          BlocProvider(create: (context) => ClassroomBloc(repository: RepositoryProvider.of<ClassroomRepository>(context))),
+          BlocProvider(create: (context) => AssignmentBloc(repository: RepositoryProvider.of<AssignmentRepository>(context))),
+          BlocProvider(create: (context) => RagDocumentBloc(ragAgentRepository: RepositoryProvider.of<RagAgentRepository>(context))),
           BlocProvider(create: (context) => StudentBloc(repository: RepositoryProvider.of<StudentRepository>(context))),
-          BlocProvider(
-            create: (context) =>
-                StudentClassroomBloc(repository: RepositoryProvider.of<StudentClassroomRepository>(context)),
-          ),
+          BlocProvider(create: (context) => StudentClassroomBloc(repository: RepositoryProvider.of<StudentClassroomRepository>(context))),
           BlocProvider(create: (context) => LecturePlanningBloc()),
         ],
-        child: MaterialApp.router(
-          title: AppConstants.appName,
-          debugShowCheckedModeBanner: false,
-          theme: TarkloTheme.day,
-          darkTheme: TarkloTheme.evening,
-          // Screens still carry light-tuned colours; switch to ThemeMode.system once they read context.tk.
-          themeMode: ThemeMode.light,
-          routerConfig: router,
-          builder: (context, child) => BlocListener<AuthBloc, AuthState>(
-            listenWhen: (previous, current) => previous != AuthNotSignedIn || current != EmailAccountCreationSuccess,
-            listener: (context, state) {
-              if (state is AuthNotSignedIn) {
-                router.go('/');
-              }
-            },
-            child: ResponsiveBreakpoints.builder(
-              child: child!,
-              breakpoints: const [
-                Breakpoint(start: 0, end: 450, name: MOBILE),
-                Breakpoint(start: 451, end: 800, name: TABLET),
-                Breakpoint(start: 801, end: 1920, name: DESKTOP),
-              ],
+        child: ValueListenableBuilder<ThemeMode>(
+          // Day by default; the account menu switches to Evening. Older screens under lib/pages
+          // still carry light-tuned colours, so this stays opt-in rather than following the system.
+          valueListenable: ThemeController.instance,
+          builder: (context, themeMode, _) => MaterialApp.router(
+            title: AppConstants.appName,
+            debugShowCheckedModeBanner: false,
+            theme: TarkloTheme.day,
+            darkTheme: TarkloTheme.evening,
+            themeMode: themeMode,
+            routerConfig: router,
+            builder: (context, child) => BlocListener<AuthBloc, AuthState>(
+              // Creating an account signs the person out until they verify their email; don't
+              // bounce them to the start then (they're on the "check your inbox" step).
+              listenWhen: (previous, current) => !(previous is EmailAccountCreationSuccess && current is AuthNotSignedIn),
+              listener: (context, state) {
+                if (state is AuthNotSignedIn) {
+                  router.go('/');
+                }
+              },
+              child: ResponsiveBreakpoints.builder(
+                child: child!,
+                breakpoints: const [
+                  Breakpoint(start: 0, end: 450, name: MOBILE),
+                  Breakpoint(start: 451, end: 800, name: TABLET),
+                  Breakpoint(start: 801, end: 1920, name: DESKTOP),
+                ],
+              ),
             ),
           ),
         ),

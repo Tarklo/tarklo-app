@@ -1,0 +1,229 @@
+// Pure helpers for the Classes screen: URL building, grouping, labels, marks maths and CSV.
+
+import 'dart:math' as math;
+
+import 'package:tarklo/api/api.dart';
+
+/// The four tabs of a class, with their `tab=` query values.
+enum ClassTab {
+  stream('stream'),
+  assignments('assignments'),
+  students('students'),
+  marks('marks');
+
+  const ClassTab(this.wire);
+
+  final String wire;
+
+  static ClassTab fromWire(String? wire) => values.firstWhere((t) => t.wire == wire, orElse: () => stream);
+}
+
+/// `/classes?class=4&tab=assignments&assignment=9`. Stream is the default tab and is left out;
+/// [assignmentId] only travels with the Assignments tab.
+String classesLocation({int? classId, ClassTab tab = ClassTab.stream, int? assignmentId}) {
+  final query = <String, String>{
+    if (classId != null) 'class': '$classId',
+    if (classId != null && tab != ClassTab.stream) 'tab': tab.wire,
+    if (classId != null && tab == ClassTab.assignments && assignmentId != null) 'assignment': '$assignmentId',
+  };
+  return Uri(path: '/classes', queryParameters: query.isEmpty ? null : query).toString();
+}
+
+/// "K4X92Q" → "K4X 92Q".
+String splitJoinCode(String code) => code.length == 6 ? '${code.substring(0, 3)} ${code.substring(3)}' : code;
+
+/// "4 MCQ, 3 numerical, 1 written".
+String typeMixLabel(TypeMix mix) {
+  final parts = [
+    if (mix.mcq > 0) '${mix.mcq} MCQ',
+    if (mix.msq > 0) '${mix.msq} MSQ',
+    if (mix.nat > 0) '${mix.nat} numerical',
+    if (mix.subjective > 0) '${mix.subjective} written',
+  ];
+  return parts.isEmpty ? 'No questions' : parts.join(', ');
+}
+
+enum AssignmentGroup {
+  toMark('To mark'),
+  comingUp('Coming up'),
+  done('Done'),
+  drafts('Drafts');
+
+  const AssignmentGroup(this.label);
+
+  final String label;
+}
+
+/// To mark (oldest due first), Coming up (soonest first), Done (latest first), then Drafts.
+/// Empty groups are left out.
+List<(AssignmentGroup, List<AssignmentSummary>)> groupAssignments(List<AssignmentSummary> items) {
+  final far = DateTime(9999);
+  int byDue(AssignmentSummary a, AssignmentSummary b) => (a.dueAt ?? far).compareTo(b.dueAt ?? far);
+  final toMark = items.where((a) => a.status == AssignmentStatus.toMark).toList()..sort(byDue);
+  final comingUp = items.where((a) => a.status == AssignmentStatus.comingUp).toList()..sort(byDue);
+  final done = items.where((a) => a.status == AssignmentStatus.done).toList()..sort((a, b) => byDue(b, a));
+  final drafts = items.where((a) => a.status == AssignmentStatus.draft).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  return [
+    if (toMark.isNotEmpty) (AssignmentGroup.toMark, toMark),
+    if (comingUp.isNotEmpty) (AssignmentGroup.comingUp, comingUp),
+    if (done.isNotEmpty) (AssignmentGroup.done, done),
+    if (drafts.isNotEmpty) (AssignmentGroup.drafts, drafts),
+  ];
+}
+
+/// Students who haven't handed in yet.
+int notHandedIn(AssignmentSummary a) => math.max(0, a.studentCount - a.handedIn);
+
+DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// "Due today", "Due tomorrow", "Due in 3 days" for work that is coming up.
+String dueInLabel(DateTime? due, {DateTime? now}) {
+  if (due == null) return 'No due date';
+  final days = _day(due).difference(_day(now ?? DateTime.now())).inDays;
+  if (days <= 0) return 'Due today';
+  if (days == 1) return 'Due tomorrow';
+  return 'Due in $days days';
+}
+
+/// Pinned posts first, then newest first.
+List<Post> sortPosts(Iterable<Post> posts) => posts.toList()
+  ..sort((a, b) {
+    if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
+    return b.createdAt.compareTo(a.createdAt);
+  });
+
+/// The assignment Zuro offers to nudge about: the soonest one coming up that some students
+/// haven't handed in.
+AssignmentSummary? nudgeTarget(List<AssignmentSummary> items) {
+  final open = items.where((a) => a.status == AssignmentStatus.comingUp && a.dueAt != null && a.studentCount > 0 && notHandedIn(a) > 0).toList()
+    ..sort((a, b) => a.dueAt!.compareTo(b.dueAt!));
+  return open.isEmpty ? null : open.first;
+}
+
+/// Rounds to the nearest half mark.
+double roundHalf(double v) => (v * 2).round() / 2;
+
+/// A starting mark from the ticked marking points: equal weight per point, in half marks.
+double scoreFromCriteria({required int met, required int total, required int points}) {
+  if (total <= 0 || points <= 0) return 0;
+  return roundHalf(points * met.clamp(0, total) / total).clamp(0, points.toDouble()).toDouble();
+}
+
+/// Students whose marks are complete but not yet released.
+int releasableCount(AssignmentDetail d) =>
+    d.students.where((s) => s.score != null && !s.released && s.toMark == 0 && (s.status == SubmissionStatus.handedIn || s.status == SubmissionStatus.late)).length;
+
+/// Students matching [query] by name, roll number or email.
+List<ClassStudent> filterStudents(List<ClassStudent> students, String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return students;
+  return students.where((s) => s.student.name.toLowerCase().contains(q) || s.rollNo.toLowerCase().contains(q) || s.email.toLowerCase().contains(q)).toList();
+}
+
+/// Splits [text] into runs, marking the ones that match [query] (case-insensitive).
+List<(String, bool)> highlightParts(String text, String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return [(text, false)];
+  final lower = text.toLowerCase();
+  final out = <(String, bool)>[];
+  var i = 0;
+  while (i < text.length) {
+    final hit = lower.indexOf(q, i);
+    if (hit < 0) {
+      out.add((text.substring(i), false));
+      break;
+    }
+    if (hit > i) out.add((text.substring(i, hit), false));
+    out.add((text.substring(hit, hit + q.length), true));
+    i = hit + q.length;
+  }
+  return out;
+}
+
+/// What a marks-grid cell shows.
+enum MarksCellKind { score, toMark, missing, notIn }
+
+MarksCellKind cellKind(MarksCell c) {
+  if (c.score != null) return MarksCellKind.score;
+  return switch (c.status) {
+    SubmissionStatus.missing => MarksCellKind.missing,
+    SubmissionStatus.none => MarksCellKind.notIn,
+    _ => MarksCellKind.toMark,
+  };
+}
+
+/// The cell's percent (0–100), from the server or worked out from the score.
+double? cellPercent(MarksCell c, int points) {
+  if (c.percent != null) return c.percent;
+  if (c.score == null || points <= 0) return null;
+  return c.score! / points * 100;
+}
+
+/// Mean of a column, in percent or in marks; null when nothing is marked.
+double? columnAverage(MarksGrid grid, int column, {required bool percent}) {
+  if (column < 0 || column >= grid.assignments.length) return null;
+  final points = grid.assignments[column].points;
+  final values = <double>[
+    for (final row in grid.rows)
+      if (column < row.cells.length) ?(percent ? cellPercent(row.cells[column], points) : row.cells[column].score),
+  ];
+  if (values.isEmpty) return null;
+  return values.reduce((a, b) => a + b) / values.length;
+}
+
+String _num(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+
+/// One CSV field, quoted when it holds a comma, quote or line break.
+String csvField(String v) => RegExp(r'[",\r\n]').hasMatch(v) ? '"${v.replaceAll('"', '""')}"' : v;
+
+/// The marks grid as CSV: roll no, student, one column per assignment, average; then the class average.
+String marksCsv(MarksGrid grid, {required bool percent}) {
+  String cell(MarksCell c, int points) => switch (cellKind(c)) {
+    MarksCellKind.score => percent ? _num(roundTo1(cellPercent(c, points) ?? 0)) : _num(c.score!),
+    MarksCellKind.toMark => 'To mark',
+    MarksCellKind.missing => 'Missing',
+    MarksCellKind.notIn => '',
+  };
+  final unit = percent ? '%' : 'marks';
+  final header = ['Roll no', 'Student', for (final a in grid.assignments) '${a.title} (${percent ? '%' : '${a.points} marks'})', 'Average (%)'];
+  final lines = <List<String>>[
+    header,
+    for (final row in grid.rows)
+      [
+        row.rollNo,
+        row.student.name,
+        for (var i = 0; i < grid.assignments.length; i++) i < row.cells.length ? cell(row.cells[i], grid.assignments[i].points) : '',
+        row.average == null ? '' : _num(roundTo1(row.average!)),
+      ],
+    [
+      '',
+      'Class average ($unit)',
+      for (var i = 0; i < grid.assignments.length; i++) _avgText(columnAverage(grid, i, percent: percent)),
+      grid.classAverage == null ? '' : _num(roundTo1(grid.classAverage!)),
+    ],
+  ];
+  return '${lines.map((l) => l.map(csvField).join(',')).join('\r\n')}\r\n';
+}
+
+String _avgText(double? v) => v == null ? '' : _num(roundTo1(v));
+
+double roundTo1(double v) => (v * 10).round() / 10;
+
+/// "10 B" → "10-b-marks.csv".
+String marksFileName(String className) {
+  final slug = className.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+  return '${slug.isEmpty ? 'class' : slug}-marks.csv';
+}
+
+/// First name for chips and toasts.
+String firstName(String name) {
+  final parts = name.trim().split(RegExp(r'\s+'));
+  return parts.isEmpty || parts.first.isEmpty ? name : parts.first;
+}
+
+/// Due presets for assigning a draft: tomorrow, in 3 days and in a week, each at 17:00.
+List<(String, DateTime)> duePresets({DateTime? now}) {
+  final n = now ?? DateTime.now();
+  DateTime at(int days) => DateTime(n.year, n.month, n.day + days, 17);
+  return [('Tomorrow', at(1)), ('In 3 days', at(3)), ('In a week', at(7))];
+}

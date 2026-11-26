@@ -1,0 +1,20 @@
+// Typed client for the Tarklo teacher API. Import this one file from pages.
+export 'package:tarklo/api/assignments_api.dart';
+export 'package:tarklo/api/auth_extras_api.dart';
+export 'package:tarklo/api/banks_api.dart';
+export 'package:tarklo/api/classes_api.dart';
+export 'package:tarklo/api/client.dart';
+export 'package:tarklo/api/models/assignments.dart';
+export 'package:tarklo/api/models/banks.dart';
+export 'package:tarklo/api/models/classes.dart';
+export 'package:tarklo/api/models/common.dart';
+export 'package:tarklo/api/models/notifications.dart';
+export 'package:tarklo/api/models/papers.dart';
+export 'package:tarklo/api/models/reports.dart';
+export 'package:tarklo/api/models/zuro.dart';
+export 'package:tarklo/api/notifications_api.dart';
+export 'package:tarklo/api/papers_api.dart';
+export 'package:tarklo/api/reports_api.dart';
+export 'package:tarklo/api/tarklo_api.dart';
+export 'package:tarklo/api/zuro_api.dart';
+export 'package:tarklo/repositories/api_exception.dart';

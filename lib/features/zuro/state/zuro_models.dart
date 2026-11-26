@@ -1,0 +1,370 @@
+// Plain logic for the Zuro screen: thread items, chat grouping, greeting suggestions,
+// card item parsing and document formatting. No widgets here, so it is easy to test.
+
+import 'package:tarklo/api/api.dart';
+
+import '../../../ui/tk_ai.dart' show MascotState;
+
+/// What Zuro is doing in the open chat. Drives the header mascot and the composer.
+enum ZuroPhase {
+  /// Free. Mascot `ready`.
+  idle,
+
+  /// The teacher's message is on its way and Zuro is reading. Mascot `processing`.
+  processing,
+
+  /// A reply is arriving. Mascot `working`.
+  working,
+
+  /// A reply landed. One shot, back to [idle] after 1.6 s. Mascot `done`.
+  done,
+
+  /// Zuro can't answer (the service isn't connected); the teacher decides what next. Mascot `waiting`.
+  waiting;
+
+  MascotState get mascot => switch (this) {
+    idle => MascotState.ready,
+    processing => MascotState.processing,
+    working => MascotState.working,
+    done => MascotState.done,
+    waiting => MascotState.waiting,
+  };
+
+  /// The line under "Zuro" in the header.
+  String get label => switch (this) {
+    idle => 'Ready',
+    processing => 'Reading your message',
+    working => 'Writing',
+    done => 'Done',
+    waiting => 'Not connected yet',
+  };
+
+  /// Waiting on the server or on a reply: the send button becomes Stop.
+  bool get busy => this == processing || this == working;
+}
+
+enum SendStatus { sending, sent, failed, stopped }
+
+/// One row in the conversation.
+sealed class ThreadItem {
+  const ThreadItem(this.key);
+
+  /// Stable across optimistic → saved, so the row keeps its state and doesn't re-animate.
+  final String key;
+}
+
+/// The teacher's message: optimistic while [status] is [SendStatus.sending].
+class TeacherItem extends ThreadItem {
+  const TeacherItem({required String key, required this.text, this.message, this.status = SendStatus.sent, this.error}) : super(key);
+
+  final String text;
+
+  /// The saved message, once the server has it.
+  final ChatMessage? message;
+  final SendStatus status;
+  final String? error;
+
+  TeacherItem copyWith({ChatMessage? message, SendStatus? status, String? error}) =>
+      TeacherItem(key: key, text: text, message: message ?? this.message, status: status ?? this.status, error: error);
+}
+
+/// A saved reply from Zuro.
+class ZuroItem extends ThreadItem {
+  ZuroItem(this.message) : super('m${message.id}');
+
+  final ChatMessage message;
+}
+
+/// "Zuro isn't connected yet": shown in place of a reply, never saved.
+class NoticeItem extends ThreadItem {
+  const NoticeItem(super.key);
+}
+
+/// Builds the rows for a saved thread. A thread that ends on the teacher's message
+/// (Zuro never answered) ends with the not-connected notice.
+List<ThreadItem> itemsFromMessages(List<ChatMessage> messages) {
+  final items = <ThreadItem>[
+    for (final m in messages)
+      if (m.role == ChatRole.teacher) TeacherItem(key: 'm${m.id}', text: m.text, message: m) else ZuroItem(m),
+  ];
+  if (messages.isNotEmpty && messages.last.role == ChatRole.teacher) items.add(NoticeItem('n${messages.last.id}'));
+  return items;
+}
+
+// ---------------------------------------------------------------------------
+// Chats
+// ---------------------------------------------------------------------------
+
+class ChatGroup {
+  const ChatGroup(this.label, this.chats);
+
+  final String label;
+  final List<ChatSummary> chats;
+}
+
+const chatGroupOrder = ['Today', 'Yesterday', 'This week', 'Earlier'];
+
+/// Which group a chat last active at [at] falls in. Weeks start on Monday.
+String chatGroupFor(DateTime at, DateTime now) {
+  final today = DateTime.utc(now.year, now.month, now.day);
+  final day = DateTime.utc(at.year, at.month, at.day);
+  final diff = today.difference(day).inDays;
+  if (diff <= 0) return 'Today';
+  if (diff == 1) return 'Yesterday';
+  final monday = today.subtract(Duration(days: today.weekday - 1));
+  return day.isBefore(monday) ? 'Earlier' : 'This week';
+}
+
+/// Groups chats (latest first) into Today / Yesterday / This week / Earlier, skipping empty groups.
+List<ChatGroup> groupChats(List<ChatSummary> chats, {required DateTime now}) {
+  final sorted = [...chats]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
+  final byLabel = <String, List<ChatSummary>>{};
+  for (final c in sorted) {
+    byLabel.putIfAbsent(chatGroupFor(c.lastMessageAt, now), () => []).add(c);
+  }
+  return [
+    for (final label in chatGroupOrder)
+      if (byLabel[label] != null) ChatGroup(label, byLabel[label]!),
+  ];
+}
+
+const newChatTitle = 'New chat';
+
+/// The title the server gives a chat from its first message: the first 60 characters.
+String titleFromMessage(String text) {
+  final flat = text.trim().replaceAll(RegExp(r'\s+'), ' ');
+  final runes = flat.runes.toList();
+  return runes.length <= 60 ? flat : String.fromCharCodes(runes.take(60)).trimRight();
+}
+
+/// One line of a message for the chat list.
+String previewOf(String text) => text.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+bool sameChip(ContextChip a, ContextChip b) => a.kind == b.kind && a.id == b.id;
+
+// ---------------------------------------------------------------------------
+// Documents
+// ---------------------------------------------------------------------------
+
+/// "820 B", "320 KB", "2.4 MB".
+String formatBytes(int bytes) {
+  if (bytes < 1024) return '$bytes B';
+  const kb = 1024, mb = 1024 * 1024, gb = 1024 * 1024 * 1024;
+  if (bytes < mb) return '${(bytes / kb).round()} KB';
+  if (bytes < gb) return '${_oneDecimal(bytes / mb)} MB';
+  return '${_oneDecimal(bytes / gb)} GB';
+}
+
+String _oneDecimal(double v) {
+  final s = v.toStringAsFixed(1);
+  return s.endsWith('.0') ? s.substring(0, s.length - 2) : s;
+}
+
+const uploadExtensions = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'txt', 'md', 'csv', 'xls', 'xlsx', 'png', 'jpg', 'jpeg'];
+
+/// The MIME type for a file name, from its extension.
+String mimeTypeFor(String name) {
+  final dot = name.lastIndexOf('.');
+  final ext = dot < 0 ? '' : name.substring(dot + 1).toLowerCase();
+  return switch (ext) {
+    'pdf' => 'application/pdf',
+    'doc' => 'application/msword',
+    'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'ppt' => 'application/vnd.ms-powerpoint',
+    'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    'xls' => 'application/vnd.ms-excel',
+    'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'csv' => 'text/csv',
+    'txt' => 'text/plain',
+    'md' => 'text/markdown',
+    'png' => 'image/png',
+    'jpg' || 'jpeg' => 'image/jpeg',
+    _ => 'application/octet-stream',
+  };
+}
+
+/// The document a source chip points at ("NCERT Physics Ch 10 · Light · p. 164"), if any.
+ZuroDocument? documentForSource(String source, List<ZuroDocument> docs) {
+  final name = source.split(' · p.').first.trim().toLowerCase();
+  for (final d in docs) {
+    if (d.name.trim().toLowerCase() == name) return d;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Result cards. The Zuro service fills `card.items`; read them leniently.
+// ---------------------------------------------------------------------------
+
+typedef JsonMap = Map<String, dynamic>;
+
+String _str(JsonMap j, List<String> keys) {
+  for (final k in keys) {
+    final v = j[k];
+    if (v != null && v.toString().trim().isNotEmpty) return v.toString().trim();
+  }
+  return '';
+}
+
+int? _int(JsonMap j, List<String> keys) {
+  for (final k in keys) {
+    final v = j[k];
+    if (v is num) return v.toInt();
+    if (v is String && int.tryParse(v) != null) return int.parse(v);
+  }
+  return null;
+}
+
+num? _num(JsonMap j, List<String> keys) {
+  for (final k in keys) {
+    final v = j[k];
+    if (v is num) return v;
+    if (v is String && num.tryParse(v) != null) return num.parse(v);
+  }
+  return null;
+}
+
+JsonMap _map(Object? v) => v is Map ? Map<String, dynamic>.from(v) : const {};
+
+/// A question Zuro drafted or picked: number, text, difficulty and marks.
+class QuestionCardItem {
+  const QuestionCardItem({required this.number, required this.text, this.points, this.difficulty = '', this.type = ''});
+
+  factory QuestionCardItem.fromJson(JsonMap j, int index) => QuestionCardItem(
+    number: _int(j, ['number', 'position']) ?? index + 1,
+    text: _str(j, ['text', 'question', 'title']),
+    points: _num(j, ['points', 'marks']),
+    difficulty: Difficulty.fromWire(j['difficulty']).wire,
+    type: _str(j, ['type']).toLowerCase(),
+  );
+
+  final int number;
+  final String text;
+  final num? points;
+
+  /// easy, medium, hard or "".
+  final String difficulty;
+
+  /// mcq, msq, nat, subjective or "".
+  final String type;
+}
+
+/// A student Zuro points at, with the lines that say why.
+class StudentCardItem {
+  const StudentCardItem({required this.id, required this.name, required this.initials, this.classId, this.lines = const []});
+
+  factory StudentCardItem.fromJson(JsonMap j) {
+    final student = _map(j['student']);
+    final name = _str(j, ['name']).isNotEmpty ? _str(j, ['name']) : _str(student, ['name']);
+    final initials = _str(j, ['initials']).isNotEmpty ? _str(j, ['initials']) : _str(student, ['initials']);
+    final lines = j['lines'] is List
+        ? [
+            for (final l in j['lines'] as List)
+              if (l != null && l.toString().trim().isNotEmpty) l.toString().trim(),
+          ]
+        : [
+            for (final k in ['summary', 'detail', 'note'])
+              if (_str(j, [k]).isNotEmpty) _str(j, [k]),
+          ];
+    return StudentCardItem(
+      id: _str(j, ['studentId', 'id']).isNotEmpty ? _str(j, ['studentId', 'id']) : _str(student, ['id']),
+      name: name,
+      initials: initials.isNotEmpty ? initials : initialsOf(name),
+      classId: _int(j, ['classId']),
+      lines: lines,
+    );
+  }
+
+  final String id;
+  final String name;
+  final String initials;
+  final int? classId;
+  final List<String> lines;
+
+  /// The student report route, when Zuro said which class.
+  String? get reportLink => id.isEmpty || classId == null ? null : '/reports?class=$classId&student=${Uri.encodeQueryComponent(id)}';
+}
+
+/// One step of a lesson plan: a time span and what happens.
+class PlanCardItem {
+  const PlanCardItem({required this.time, required this.text});
+
+  factory PlanCardItem.fromJson(JsonMap j) => PlanCardItem(time: _str(j, ['time', 'at', 'when', 'minutes', 'label']), text: _str(j, ['text', 'title', 'activity', 'detail']));
+
+  final String time;
+  final String text;
+}
+
+/// "Kabir Mehta" → "KM"; one word → its first two letters.
+String initialsOf(String name) {
+  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+  if (parts.isEmpty) return '?';
+  if (parts.length == 1) return parts.first.substring(0, parts.first.length >= 2 ? 2 : 1).toUpperCase();
+  return (parts.first[0] + parts.last[0]).toUpperCase();
+}
+
+// ---------------------------------------------------------------------------
+// Greeting suggestions, from the teacher's own day
+// ---------------------------------------------------------------------------
+
+enum SuggestionKind { test, mark, plan, student }
+
+/// A card on the new-chat greeting. Choosing it fills the composer and adds [chip] as context.
+class ZuroSuggestion {
+  const ZuroSuggestion({required this.kind, required this.text, required this.sub, this.chip});
+
+  final SuggestionKind kind;
+  final String text;
+  final String sub;
+  final ContextChip? chip;
+}
+
+/// Four starters built from Today (what's waiting, tomorrow's lessons, who needs help) and the
+/// teacher's classes; each falls back to a general one when there's nothing to point at.
+List<ZuroSuggestion> buildSuggestions({HomeToday? today, List<ClassSummary> classes = const []}) {
+  final needs = today?.needsYou;
+  final next = today?.nextUp;
+  final session = today == null || today.tomorrow.sessions.isEmpty ? null : today.tomorrow.sessions.first;
+  final cls = classes.isEmpty ? null : classes.first;
+  ContextChip classChip(int id, String name) => ContextChip(kind: ContextChipKind.classroom, id: '$id', label: name);
+
+  final test = needs != null
+      ? ZuroSuggestion(
+          kind: SuggestionKind.test,
+          text: 'Make a 20 mark test on ${needs.chapter} for ${needs.className}',
+          sub: 'Picks from your banks',
+          chip: classChip(needs.classId, needs.className),
+        )
+      : cls != null
+      ? ZuroSuggestion(kind: SuggestionKind.test, text: 'Make a 20 mark test for ${cls.name}', sub: 'Picks from your banks', chip: classChip(cls.id, cls.name))
+      : const ZuroSuggestion(kind: SuggestionKind.test, text: 'Make a 20 mark test from my banks', sub: 'Picks from your banks');
+
+  final mark = next != null
+      ? ZuroSuggestion(
+          kind: SuggestionKind.mark,
+          text: 'Help me mark ${next.title}',
+          sub: next.writtenToMark > 0 ? '${next.writtenToMark} written ${next.writtenToMark == 1 ? 'answer' : 'answers'} waiting' : '${next.toMark} to mark in ${next.className}',
+          chip: ContextChip(kind: ContextChipKind.assignment, id: '${next.assignmentId}', label: next.title),
+        )
+      : const ZuroSuggestion(kind: SuggestionKind.mark, text: 'Help me write a marking scheme', sub: 'For a written question');
+
+  final plan = session != null
+      ? ZuroSuggestion(
+          kind: SuggestionKind.plan,
+          text: 'Plan tomorrow’s lesson: ${session.title}',
+          sub: '${session.durationMinutes} minutes, with an exit ticket',
+          chip: classChip(session.classId, session.className),
+        )
+      : const ZuroSuggestion(kind: SuggestionKind.plan, text: 'Plan a 40 minute lesson', sub: 'With an exit ticket');
+
+  final student = needs != null && needs.students.isNotEmpty
+      ? ZuroSuggestion(
+          kind: SuggestionKind.student,
+          text: 'Why is ${needs.students.first.name.split(' ').first} slipping on ${needs.chapter}?',
+          sub: 'Looks at their recent work',
+          chip: ContextChip(kind: ContextChipKind.student, id: needs.students.first.id, label: needs.students.first.name),
+        )
+      : const ZuroSuggestion(kind: SuggestionKind.student, text: 'Who needs help this week?', sub: 'Looks at recent marks across your classes');
+
+  return [test, mark, plan, student];
+}

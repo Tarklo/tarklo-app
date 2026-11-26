@@ -1,0 +1,277 @@
+// "Students who need a look": the server's watchlist, worst first. A name opens the One
+// student view; Practice set is an AI-only entry point.
+
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/api/api.dart';
+import 'package:tarklo/ui/ui.dart';
+
+import 'chart_bits.dart';
+import 'report_parts.dart';
+
+class WatchlistCard extends StatelessWidget {
+  const WatchlistCard({super.key, required this.students, required this.onOpen});
+
+  final List<WatchlistStudent> students;
+  final void Function(WatchlistStudent s) onOpen;
+
+  static const _minTableWidth = 660.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return ReportSection(
+      title: 'Students who need a look',
+      sub: '10 or more points below their class, or dropping over recent work',
+      child: students.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              child: MutedLine('Nobody needs a look right now. No one is 10 points below their class or dropping.', icon: LucideIcons.check, color: tk.mintInk),
+            )
+          : LayoutBuilder(
+              builder: (context, c) {
+                final table = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const _HeadRow(),
+                    for (var i = 0; i < students.length; i++)
+                      TkEntrance(
+                        index: i,
+                        offset: 8,
+                        child: _WatchRow(key: ValueKey('${students[i].student.id}-${students[i].classId}'), s: students[i], onOpen: () => onOpen(students[i])),
+                      ),
+                  ],
+                );
+                if (c.maxWidth >= _minTableWidth) return table;
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: SizedBox(width: _minTableWidth, child: table),
+                );
+              },
+            ),
+    );
+  }
+}
+
+const _wAvg = 110.0, _wTrend = 96.0, _wWeak = 150.0, _wAct = 150.0;
+
+class _HeadRow extends StatelessWidget {
+  const _HeadRow();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget h(String t, {double? w, TextAlign align = TextAlign.left}) {
+      final label = Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 8), child: TkOverline(t));
+      return w == null ? Expanded(child: label) : SizedBox(width: w, child: label);
+    }
+
+    return Row(
+      children: [
+        h('Student'),
+        h('Average', w: _wAvg),
+        h('Trend', w: _wTrend),
+        h('Weakest', w: _wWeak),
+        const SizedBox(width: _wAct),
+      ],
+    );
+  }
+}
+
+class _WatchRow extends StatefulWidget {
+  const _WatchRow({super.key, required this.s, required this.onOpen});
+
+  final WatchlistStudent s;
+  final VoidCallback onOpen;
+
+  @override
+  State<_WatchRow> createState() => _WatchRowState();
+}
+
+class _WatchRowState extends State<_WatchRow> {
+  MascotState _state = MascotState.ready;
+
+  Future<void> _practice() async {
+    setState(() => _state = MascotState.working);
+    await Future<void>.delayed(TkMotion.of(context, const Duration(milliseconds: 800)));
+    if (mounted) setState(() => _state = MascotState.waiting);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final s = widget.s;
+    final drop = s.drop.round();
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: tk.rule)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: TkPressable(
+                        onTap: widget.onOpen,
+                        focusRadius: 10,
+                        pressScale: .98,
+                        semanticLabel: "Open ${s.student.name}'s report",
+                        builder: (context, st) => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TkAvatar(initials: s.student.initials, seed: s.student.id, size: 34),
+                            const SizedBox(width: 10),
+                            Flexible(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    s.student.name,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TkType.sans(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      color: st.hovered ? tk.cobalt : tk.ink,
+                                    ).copyWith(decoration: st.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.cobalt),
+                                  ),
+                                  Text(s.className, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: _wAvg,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Semantics(
+                      label: 'Average ${tkPct(s.average)}, down $drop points',
+                      excludeSemantics: true,
+                      child: Row(
+                        children: [
+                          Text(tkPct(s.average), style: TkType.mono(fontSize: 14, color: tk.ink)),
+                          const SizedBox(width: 6),
+                          Icon(LucideIcons.arrowDown, size: 14, color: tk.danger),
+                          Text(
+                            '$drop',
+                            style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.danger),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: _wTrend,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Semantics(
+                        label: 'Trend ${s.trend.map((v) => tkPct(v)).join(', ')}',
+                        child: Sparkline(values: s.trend),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: _wWeak,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: s.weakestChapter.isEmpty
+                          ? Text('–', style: TkType.sans(fontSize: 13, color: tk.inkMuted))
+                          : Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                              decoration: BoxDecoration(color: tk.paperSunk, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+                              child: Text(
+                                s.weakestChapter,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TkType.sans(fontSize: 12, color: tk.ink),
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: _wAct,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: _PracticeButton(state: _state, onTap: _practice),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AnimatedSize(
+            duration: TkMotion.of(context, TkMotion.field),
+            curve: TkMotion.easeOut,
+            alignment: Alignment.topCenter,
+            child: _state == MascotState.waiting
+                ? const Padding(padding: EdgeInsets.fromLTRB(8, 0, 8, 10), child: ZuroNotConnected(compact: true))
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The small Practice set pill: outline → marigold-soft "Zuro is on it" → waiting.
+class _PracticeButton extends StatelessWidget {
+  const _PracticeButton({required this.state, required this.onTap});
+
+  final MascotState state;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final busy = state == MascotState.working;
+    final waiting = state == MascotState.waiting;
+    return TkPressable(
+      onTap: busy ? null : onTap,
+      semanticLabel: 'Make a practice set',
+      builder: (context, s) => AnimatedContainer(
+        duration: TkMotion.of(context, const Duration(milliseconds: 200)),
+        height: 34,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: busy || waiting ? tk.marigoldSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
+          borderRadius: BorderRadius.circular(TkSize.radiusPill),
+          border: Border.all(color: busy || waiting ? Colors.transparent : tk.ruleStrong, width: 1.5),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (busy) SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2, color: tk.marigoldInk)) else const TkSparkDisc(size: 18),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                busy ? 'Zuro is on it' : 'Practice set',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: busy || waiting ? tk.marigoldInk : tk.ink),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
