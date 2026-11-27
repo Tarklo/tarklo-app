@@ -3,14 +3,14 @@ import 'package:logger/logger.dart';
 
 import '../dto/rest/json_helpers.dart';
 import '../dto/rest/user_dto.dart';
-import '../models/lumen_user.dart';
+import '../models/tarklo_user.dart';
 import '../services/auth_session.dart';
 import 'api_client.dart';
 import 'api_exception.dart';
 import 'dio_helpers.dart';
 
 class AuthSessionResult {
-  final LumenUser user;
+  final TarkloUser user;
   final String accessToken;
   final String refreshToken;
   final int expiresIn;
@@ -27,7 +27,7 @@ class AuthRepository {
   final Dio _client = ApiClient.instance.dio;
   final Logger _logger = Logger();
 
-  Future<LumenUser> register({
+  Future<TarkloUser> register({
     required String firstName,
     required String lastName,
     required String email,
@@ -115,7 +115,7 @@ class AuthRepository {
     }
   }
 
-  Future<LumenUser> me() async {
+  Future<TarkloUser> me() async {
     try {
       final response = requireSuccess(await _client.get('/auth/me'), fallback: 'Failed to fetch current user.');
       return UserDto.fromJson(asJsonMap(response.data));

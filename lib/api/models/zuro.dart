@@ -1,0 +1,204 @@
+import 'package:tarklo/api/models/json.dart';
+
+enum ContextChipKind {
+  classroom('class'),
+  student('student'),
+  assignment('assignment'),
+  document('document');
+
+  const ContextChipKind(this.wire);
+
+  final String wire;
+
+  static ContextChipKind fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => document);
+}
+
+class ContextChip {
+  const ContextChip({required this.kind, required this.id, required this.label});
+
+  factory ContextChip.fromJson(Json json) => ContextChip(kind: ContextChipKind.fromWire(json['kind']), id: readString(json['id']), label: readString(json['label']));
+
+  final ContextChipKind kind;
+
+  /// String on the wire, even for numeric ids.
+  final String id;
+  final String label;
+
+  Json toJson() => {'kind': kind.wire, 'id': id, 'label': label};
+}
+
+class ChatSummary {
+  const ChatSummary({required this.id, this.title = 'New chat', this.context = const [], this.preview = '', required this.lastMessageAt, required this.createdAt});
+
+  factory ChatSummary.fromJson(Json json) => ChatSummary(
+    id: readInt(json['id']),
+    title: readString(json['title']),
+    context: readList(json['context'], ContextChip.fromJson),
+    preview: readString(json['preview']),
+    lastMessageAt: readDateTime(json['lastMessageAt']),
+    createdAt: readDateTime(json['createdAt']),
+  );
+
+  final int id;
+  final String title;
+  final List<ContextChip> context;
+  final String preview;
+  final DateTime lastMessageAt;
+  final DateTime createdAt;
+
+  ChatSummary copyWith({String? title, List<ContextChip>? context, String? preview, DateTime? lastMessageAt}) => ChatSummary(
+    id: id,
+    title: title ?? this.title,
+    context: context ?? this.context,
+    preview: preview ?? this.preview,
+    lastMessageAt: lastMessageAt ?? this.lastMessageAt,
+    createdAt: createdAt,
+  );
+
+  Json toJson() => {
+    'id': id,
+    'title': title,
+    'context': [for (final c in context) c.toJson()],
+    'preview': preview,
+    'lastMessageAt': writeDateTime(lastMessageAt),
+    'createdAt': writeDateTime(createdAt),
+  };
+}
+
+enum ChatRole {
+  teacher('teacher'),
+  zuro('zuro');
+
+  const ChatRole(this.wire);
+
+  final String wire;
+
+  static ChatRole fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => zuro);
+}
+
+enum ChatCardKind {
+  questions('questions'),
+  students('students'),
+  plan('plan'),
+
+  /// A card kind this app version doesn't know; skip rendering it.
+  unknown('');
+
+  const ChatCardKind(this.wire);
+
+  final String wire;
+
+  static ChatCardKind fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => unknown);
+}
+
+class ChatCard {
+  const ChatCard({required this.kind, this.items = const []});
+
+  factory ChatCard.fromJson(Json json) => ChatCard(kind: ChatCardKind.fromWire(json['kind']), items: readJsonList(json['items']));
+
+  final ChatCardKind kind;
+
+  /// Free-form objects; their shape depends on [kind].
+  final List<Json> items;
+
+  Json toJson() => {'kind': kind.wire, 'items': items};
+}
+
+class ChatMessage {
+  const ChatMessage({required this.id, required this.role, this.text = '', this.steps = const [], this.card, this.sources = const [], required this.createdAt});
+
+  factory ChatMessage.fromJson(Json json) => ChatMessage(
+    id: readInt(json['id']),
+    role: ChatRole.fromWire(json['role']),
+    text: readString(json['text']),
+    steps: readStringList(json['steps']),
+    card: readObjectOrNull(json['card'], ChatCard.fromJson),
+    sources: readStringList(json['sources']),
+    createdAt: readDateTime(json['createdAt']),
+  );
+
+  final int id;
+  final ChatRole role;
+  final String text;
+
+  /// "How Zuro did it".
+  final List<String> steps;
+  final ChatCard? card;
+  final List<String> sources;
+  final DateTime createdAt;
+
+  Json toJson() => {'id': id, 'role': role.wire, 'text': text, 'steps': steps, 'card': card?.toJson(), 'sources': sources, 'createdAt': writeDateTime(createdAt)};
+}
+
+/// `GET /zuro/chats/{chatId}`: messages oldest first.
+class ChatThread {
+  const ChatThread({required this.chat, this.messages = const []});
+
+  factory ChatThread.fromJson(Json json) => ChatThread(chat: ChatSummary.fromJson(asJson(json['chat'])), messages: readList(json['messages'], ChatMessage.fromJson));
+
+  final ChatSummary chat;
+  final List<ChatMessage> messages;
+
+  Json toJson() => {
+    'chat': chat.toJson(),
+    'messages': [for (final m in messages) m.toJson()],
+  };
+}
+
+/// Result of sending a message. [reply] stays null until the Zuro service is connected.
+class SentMessage {
+  const SentMessage({required this.message, this.reply});
+
+  factory SentMessage.fromJson(Json json) => SentMessage(message: ChatMessage.fromJson(asJson(json['message'])), reply: readObjectOrNull(json['reply'], ChatMessage.fromJson));
+
+  final ChatMessage message;
+  final ChatMessage? reply;
+
+  Json toJson() => {'message': message.toJson(), 'reply': reply?.toJson()};
+}
+
+enum DocumentStatus {
+  uploaded('uploaded'),
+  reading('reading'),
+  ready('ready'),
+  failed('failed');
+
+  const DocumentStatus(this.wire);
+
+  final String wire;
+
+  static DocumentStatus fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => uploaded);
+}
+
+/// The contract's `Document`, renamed to avoid clashing with other `Document` types (pdf, web).
+class ZuroDocument {
+  const ZuroDocument({
+    required this.id,
+    required this.name,
+    this.mimeType = '',
+    this.sizeBytes = 0,
+    this.pages = 0,
+    this.status = DocumentStatus.uploaded,
+    required this.createdAt,
+  });
+
+  factory ZuroDocument.fromJson(Json json) => ZuroDocument(
+    id: readInt(json['id']),
+    name: readString(json['name']),
+    mimeType: readString(json['mimeType']),
+    sizeBytes: readInt(json['sizeBytes']),
+    pages: readInt(json['pages']),
+    status: DocumentStatus.fromWire(json['status']),
+    createdAt: readDateTime(json['createdAt']),
+  );
+
+  final int id;
+  final String name;
+  final String mimeType;
+  final int sizeBytes;
+  final int pages;
+  final DocumentStatus status;
+  final DateTime createdAt;
+
+  Json toJson() => {'id': id, 'name': name, 'mimeType': mimeType, 'sizeBytes': sizeBytes, 'pages': pages, 'status': status.wire, 'createdAt': writeDateTime(createdAt)};
+}

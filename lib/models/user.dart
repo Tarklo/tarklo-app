@@ -1,4 +1,4 @@
-class LumenUser {
+class TarkloUser {
   final String id;
   final String firstName;
   final String lastName;
@@ -20,7 +20,7 @@ class LumenUser {
   final StudentProfile? studentProfile;
   final TeacherProfile? teacherProfile;
 
-  LumenUser({
+  TarkloUser({
     required this.id,
     required this.firstName,
     required this.lastName,
@@ -53,7 +53,7 @@ class LumenUser {
 
   bool get isTeacher => role == 'teacher';
 
-  LumenUser copyWith({
+  TarkloUser copyWith({
     String? id,
     String? firstName,
     String? lastName,
@@ -75,7 +75,7 @@ class LumenUser {
     StudentProfile? studentProfile,
     TeacherProfile? teacherProfile,
   }) {
-    return LumenUser(
+    return TarkloUser(
       id: id ?? this.id,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,

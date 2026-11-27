@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ChooseRolePage extends StatelessWidget {
   const ChooseRolePage({super.key});
@@ -21,7 +22,7 @@ class ChooseRolePage extends StatelessWidget {
         }
 
         if (state is AuthSignedInAsStudent) {
-          context.go('/student-dashboard');
+          context.go('/student');
         }
       },
       builder: (context, state) {
@@ -34,14 +35,7 @@ class ChooseRolePage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Tk.inkMuted.withValues(alpha: 0.5),
-                    spreadRadius: 5,
-                    blurRadius: 7,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+                boxShadow: [BoxShadow(color: Tk.inkMuted.withValues(alpha: 0.5), spreadRadius: 5, blurRadius: 7, offset: const Offset(0, 3))],
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -55,10 +49,7 @@ class ChooseRolePage extends StatelessWidget {
                         backgroundColor: Colors.white,
                         foregroundColor: Tk.ink,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(20),
-                            bottomLeft: Radius.circular(20),
-                          ),
+                          borderRadius: BorderRadius.only(topLeft: Radius.circular(20), bottomLeft: Radius.circular(20)),
                         ),
                         padding: const EdgeInsets.all(40),
                       ),
@@ -69,7 +60,7 @@ class ChooseRolePage extends StatelessWidget {
                             width: 200,
                             height: 200,
                             decoration: BoxDecoration(color: Tk.ink, borderRadius: BorderRadius.circular(8)),
-                            child: Icon(Icons.person, size: 100, color: Colors.white),
+                            child: Icon(LucideIcons.userRound, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
                           Text('Teacher', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
@@ -87,10 +78,7 @@ class ChooseRolePage extends StatelessWidget {
                         backgroundColor: Colors.white,
                         foregroundColor: Tk.ink,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(20),
-                            bottomRight: Radius.circular(20),
-                          ),
+                          borderRadius: BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
                         ),
                         padding: const EdgeInsets.all(40),
                       ),
@@ -101,7 +89,7 @@ class ChooseRolePage extends StatelessWidget {
                             width: 200,
                             height: 200,
                             decoration: BoxDecoration(color: Tk.ink, borderRadius: BorderRadius.circular(8)),
-                            child: Icon(Icons.school, size: 100, color: Colors.white),
+                            child: Icon(LucideIcons.graduationCap, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
                           Text('Student', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),

@@ -1,0 +1,239 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/ui/ui.dart';
+
+import '../state/pilo_home_cubit.dart';
+import '../state/pilo_home_state.dart';
+import 'pilo_bits.dart';
+
+/// The pill box under the chat: photo, the message field, mic and send. Enter sends,
+/// Shift+Enter starts a new line. Photo and mic need Pilo, so they say so above the box.
+class PiloComposer extends StatefulWidget {
+  const PiloComposer({super.key, required this.controller, required this.focusNode, this.compact = false});
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final bool compact;
+
+  @override
+  State<PiloComposer> createState() => _PiloComposerState();
+}
+
+class _PiloComposerState extends State<PiloComposer> {
+  bool _focused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.focusNode.addListener(_onFocus);
+    widget.controller.addListener(_onText);
+  }
+
+  @override
+  void didUpdateWidget(covariant PiloComposer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode != widget.focusNode) {
+      oldWidget.focusNode.removeListener(_onFocus);
+      widget.focusNode.addListener(_onFocus);
+    }
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_onText);
+      widget.controller.addListener(_onText);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.focusNode.removeListener(_onFocus);
+    widget.controller.removeListener(_onText);
+    super.dispose();
+  }
+
+  void _onFocus() => setState(() => _focused = widget.focusNode.hasFocus);
+
+  void _onText() => setState(() {});
+
+  bool get _hasText => widget.controller.text.trim().isNotEmpty;
+
+  Future<void> _send() async {
+    final cubit = context.read<PiloHomeCubit>();
+    if (!_hasText || cubit.state.sending) return;
+    final text = widget.controller.text;
+    widget.controller.clear();
+    final ok = await cubit.send(text);
+    // Keep what they wrote when it didn't go.
+    if (!ok && mounted && widget.controller.text.isEmpty) widget.controller.text = text;
+  }
+
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    final enter = event.logicalKey == LogicalKeyboardKey.enter || event.logicalKey == LogicalKeyboardKey.numpadEnter;
+    if (event is! KeyDownEvent || !enter || HardwareKeyboard.instance.isShiftPressed) return KeyEventResult.ignored;
+    if (widget.controller.value.composing.isValid && !widget.controller.value.composing.isCollapsed) return KeyEventResult.ignored;
+    _send();
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final cubit = context.read<PiloHomeCubit>();
+    return BlocBuilder<PiloHomeCubit, PiloHomeState>(
+      buildWhen: (a, b) => a.sending != b.sending || a.notice != b.notice || a.sendError != b.sendError || a.threadStatus != b.threadStatus,
+      builder: (context, state) {
+        final ready = state.threadStatus == PiloLoad.loaded;
+        final notice = state.notice;
+        return Padding(
+          padding: EdgeInsets.fromLTRB(widget.compact ? 10 : 16, 10, widget.compact ? 10 : 16, widget.compact ? 10 : 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Reveal(
+                child: notice == null
+                    ? const SizedBox(width: double.infinity)
+                    : Padding(
+                        key: ValueKey(notice),
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: PiloNotConnected(message: notice == PiloNotice.photo ? piloPhotoNotConnected : piloVoiceNotConnected, compact: true)),
+                            const SizedBox(width: 4),
+                            TkIconButton(icon: LucideIcons.x, label: 'Close', onPressed: cubit.dismissNotice),
+                          ],
+                        ),
+                      ),
+              ),
+              AnimatedContainer(
+                duration: TkMotion.of(context, TkMotion.hover),
+                curve: TkMotion.easeOut,
+                padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+                decoration: BoxDecoration(
+                  color: tk.paperRaised,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: _focused ? tk.cobalt : tk.ruleStrong, width: 1.5),
+                  boxShadow: _focused ? [BoxShadow(color: tk.cobaltSoft, spreadRadius: 3)] : null,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: TkIconButton(icon: LucideIcons.camera, label: 'Add a photo', onPressed: () => cubit.showNotice(PiloNotice.photo)),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Focus(
+                        onKeyEvent: _onKey,
+                        canRequestFocus: false,
+                        skipTraversal: true,
+                        child: TextField(
+                          controller: widget.controller,
+                          focusNode: widget.focusNode,
+                          enabled: ready,
+                          minLines: 1,
+                          maxLines: 5,
+                          keyboardType: TextInputType.multiline,
+                          textInputAction: TextInputAction.newline,
+                          style: TkType.sans(fontSize: 15, color: tk.ink).copyWith(height: 22 / 15),
+                          cursorColor: tk.cobalt,
+                          decoration: InputDecoration(
+                            isDense: true,
+                            filled: false,
+                            hintText: 'Ask Pilo, in any language',
+                            hintMaxLines: 1,
+                            hintStyle: TkType.sans(fontSize: 15, color: tk.inkMuted),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            disabledBorder: InputBorder.none,
+                            contentPadding: const EdgeInsets.symmetric(vertical: 9),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: TkIconButton(icon: LucideIcons.mic, label: 'Talk', onPressed: () => cubit.showNotice(PiloNotice.voice)),
+                    ),
+                    const SizedBox(width: 4),
+                    _SendButton(awake: _hasText && ready && !state.sending, busy: state.sending, onSend: _send),
+                  ],
+                ),
+              ),
+              PiloInlineError(message: state.sendError),
+              const SizedBox(height: 6),
+              Text(
+                'Pilo gives hints, not answers. It asks before passing anything to your teacher.',
+                textAlign: TextAlign.center,
+                style: TkType.sans(fontSize: 12, color: tk.inkMuted),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Opens from 0 height, then fades in (brand book: a field appearing or leaving).
+class _Reveal extends StatelessWidget {
+  const _Reveal({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (TkMotion.reduced(context)) return child;
+    return AnimatedSize(
+      duration: TkMotion.field,
+      curve: TkMotion.easeOut,
+      alignment: Alignment.topLeft,
+      child: AnimatedSwitcher(duration: const Duration(milliseconds: 200), child: child),
+    );
+  }
+}
+
+class _SendButton extends StatelessWidget {
+  const _SendButton({required this.awake, required this.busy, required this.onSend});
+
+  final bool awake;
+  final bool busy;
+  final VoidCallback onSend;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Tooltip(
+      message: 'Send (Enter)',
+      waitDuration: const Duration(milliseconds: 600),
+      child: TkPressable(
+        onTap: awake ? onSend : null,
+        semanticLabel: 'Send',
+        pressScale: .92,
+        builder: (context, s) => AnimatedScale(
+          scale: awake || busy ? 1 : .92,
+          duration: TkMotion.of(context, const Duration(milliseconds: 200)),
+          curve: TkMotion.spring,
+          child: AnimatedOpacity(
+            opacity: awake || busy ? 1 : .35,
+            duration: TkMotion.of(context, TkMotion.hover),
+            child: AnimatedContainer(
+              duration: TkMotion.of(context, TkMotion.hover),
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: s.hovered ? tk.cobaltStrong : tk.cobalt, shape: BoxShape.circle),
+              child: busy
+                  ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: tk.onCobalt))
+                  : Icon(LucideIcons.arrowUp, size: 20, color: tk.onCobalt),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

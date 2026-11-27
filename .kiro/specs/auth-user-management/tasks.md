@@ -39,7 +39,7 @@
   - Write unit tests for role management functionality
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [ ] 6. Enhance LumenUser model with additional fields
+- [ ] 6. Enhance TarkloUser model with additional fields
   - Add lastLoginAt, createdAt, updatedAt timestamp fields
   - Add isEmailVerified and isPhoneVerified boolean fields
   - Implement isProfileComplete and requiresRoleSelection getters

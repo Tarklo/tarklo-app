@@ -13,7 +13,7 @@ Most classroom tools pick one person and leave the other outside. A teacher gets
 Tarklo is built as one place that covers both.
 
 - **The teacher’s side** is where the class is made. Question banks, variations, assignments, grading, feedback, lecture scripts, presentations, attendance, and a view of each student.
-- **The student’s side** is where the class is lived. Joining a room, meeting a paper that is theirs, handing work in, seeing how they are doing, and talking with a live tutor when they are stuck.
+- **The student’s side** is where the class is lived. Joining a room, meeting a paper that is theirs, handing work in, seeing how they are doing, and talking with Pilo, a live tutor, when they are stuck.
 
 The two sides are the same product. A variable the teacher changes in a question is the variable the student solves. A diagram tied to that variable redraws for that version. Attendance taken at the start of the hour sits next to the script for that hour and the paper that follows it. A report the teacher opens is the same story the student can eventually see for themselves.
 
@@ -50,7 +50,7 @@ Tarklo is that loop.
 
 6. **Mark every kind of answer, including the written ones.** Multiple choice, multi-select, numerical answers, and subjective responses are all evaluated. Subjective work comes back with constructive feedback aimed at that answer, not a generic “needs improvement.”
 
-7. **Talk to the class through Lumen Agent.** Lumen Agent is the teacher’s working partner inside the product. A teacher can ask it to generate an assignment or a report card, and can attach the things that make the request specific: a file, a student, or an assignment. The agent works with the class the teacher already has, rather than starting from a blank page every time.
+7. **Talk to the class through Zuro.** Zuro is the teacher’s working partner inside the product. A teacher can ask it to generate an assignment or a report card, and can attach the things that make the request specific: a file, a student, or an assignment. The agent works with the class the teacher already has, rather than starting from a blank page every time.
 
 8. **Write questions from the teacher’s own materials.** Knowledge-based generation builds questions from the curriculum, the syllabus, and the documents the teacher uploads. The questions follow what this class is actually studying.
 
@@ -68,7 +68,7 @@ Lecture planning is part of the same idea, and it is aimed further than a topic 
 
 **Written answers get a real response.** Ticking a multiple-choice key is the easy part of marking. The hours are in paragraphs, numerical working, and “show your reasoning.” Tarklo treats those as first-class work: it evaluates them and returns feedback a student can use. A class can be given the kind of comment that used to be reserved for a handful of scripts.
 
-**The assistant knows the classroom.** A blank chat can invent a worksheet. It does not know this bank, this batch, this student, or this assignment. Lumen Agent works inside those. Generate a paper from what the teacher already wrote. Grade against that paper. Write a report card for that student. The help stays attached to the teaching, so it compounds instead of resetting every evening.
+**The assistant knows the classroom.** A blank chat can invent a worksheet. It does not know this bank, this batch, this student, or this assignment. Zuro works inside those. Generate a paper from what the teacher already wrote. Grade against that paper. Write a report card for that student. The help stays attached to the teaching, so it compounds instead of resetting every evening.
 
 **The materials are the teacher’s.** Questions are generated from the syllabus and the documents the teacher brings, and banks stay organised as the teacher’s own library. Schools on the largest plan can share banks across teachers. The product gets more useful as the bank grows, because every later paper, variation, and report stands on work the teacher already trusts.
 
@@ -122,9 +122,9 @@ Questions are of four kinds:
 
 An assignment is a paper with a title, instructions, a due date, points, and a mix of those question types. It can be assembled by describing what the paper should contain, or built from the bank and randomised so students are not sitting the same sheet. Remarks and feedback live with the assignment. Finished papers can be exported.
 
-### Lumen Agent
+### Zuro
 
-Lumen Agent is where a teacher asks for the work in plain language: build this assignment, grade it, write this student’s report card. Files, a chosen student, or a chosen assignment can be attached so the request is about someone real.
+Zuro is the teacher's AI. Its counterpart on the student side is Pilo, the live tutor described below. Zuro is where a teacher asks for the work in plain language: build this assignment, grade it, write this student’s report card. Files, a chosen student, or a chosen assignment can be attached so the request is about someone real.
 
 ### Knowledge-based generation
 
@@ -151,9 +151,9 @@ A diagram maker is in ideation, and it belongs to the same template idea as the 
 
 A teacher draws the relationship once. Every later variant carries a figure that is still telling the truth.
 
-### A live tutor on the student side
+### Pilo, a live tutor on the student side
 
-The student side of the ecosystem will include a live companion: a tutor the student can talk with in real time, in the middle of a doubt, a worked example, or a paper. The conversation continues as they think, the way it would with a person beside them, grounded in the class, the question, and the variant in front of them.
+The student side of the ecosystem will include Pilo, a live companion: a tutor the student can talk with in real time, in the middle of a doubt, a worked example, or a paper. The conversation continues as they think, the way it would with a person beside them, grounded in the class, the question, and the variant in front of them.
 
 That companion is realistic now. Live models that can hold a conversation as it happens are on the market, so help can arrive while the doubt is still warm. The teacher remains the author of what is taught. The companion is there for the minutes the teacher cannot be at that desk.
 
@@ -201,7 +201,7 @@ The ecosystem is the product’s shape. These are the pieces still being built t
 
 **On the student’s side**
 
-- A live tutor holds a real-time conversation with the student, which is practical now that live conversation models are available.
+- Pilo, the live tutor, holds a real-time conversation with the student, which is practical now that live conversation models are available.
 - Students submit work by speaking, by typing, or by handing in a document.
 - Students receive their own progress picture, alongside the mark handed back.
 - Practice becomes something a student wants to return to, with progress they can see.

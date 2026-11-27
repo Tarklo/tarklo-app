@@ -106,12 +106,12 @@ class SessionManager {
 
 ```dart
 class ProfileService {
-  Future<LumenUser?> getCurrentProfile();
-  Future<bool> updateProfile(LumenUser updatedUser);
+  Future<TarkloUser?> getCurrentProfile();
+  Future<bool> updateProfile(TarkloUser updatedUser);
   Future<bool> updateProfilePicture(File imageFile);
   Future<bool> verifyEmailChange(String newEmail);
   Future<bool> verifyPhoneChange(String newPhone, String otp);
-  Future<bool> validateProfileData(LumenUser user);
+  Future<bool> validateProfileData(TarkloUser user);
 }
 ```
 
@@ -148,7 +148,7 @@ class ResendPhoneOTP extends AuthEvent {}
 
 // Profile Management
 class UpdateProfile extends AuthEvent {
-  final LumenUser updatedUser;
+  final TarkloUser updatedUser;
 }
 class UpdateProfilePicture extends AuthEvent {
   final File imageFile;
@@ -190,9 +190,9 @@ class SessionRefreshed extends AuthState {}
 
 ## Data Models
 
-### Enhanced LumenUser Model
+### Enhanced TarkloUser Model
 ```dart
-class LumenUser {
+class TarkloUser {
   final String id;
   final String name;
   final String email;
@@ -235,7 +235,7 @@ class UserSession {
 ```dart
 class AuthResult {
   final bool success;
-  final LumenUser? user;
+  final TarkloUser? user;
   final String? error;
   final AuthResultType type;
   final Map<String, dynamic>? metadata;

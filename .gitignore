@@ -76,3 +76,7 @@ android/build/
 
 # Claude Code local config
 .claude/
+
+# Hackathon planning notes (local only)
+BWGG.md
+B2036.md

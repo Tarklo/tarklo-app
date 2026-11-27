@@ -17,20 +17,20 @@ class EmailAccountCreationSuccess extends AuthState {
 class AuthNotSignedIn extends AuthState {}
 
 class AuthSignedInAsAnonymous extends AuthState {
-  final LumenUser user;
+  final TarkloUser user;
 
   AuthSignedInAsAnonymous(this.user);
 }
 
 class AuthSignedInAsTeacher extends AuthState {
-  final LumenUser user;
+  final TarkloUser user;
   final Teacher teacher;
 
   AuthSignedInAsTeacher({required this.user, required this.teacher});
 }
 
 class AuthSignedInAsStudent extends AuthState {
-  final LumenUser user;
+  final TarkloUser user;
   final Student student;
 
   AuthSignedInAsStudent({required this.user, required this.student});

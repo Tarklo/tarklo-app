@@ -1,4 +1,4 @@
-import '../../models/lumen_user.dart';
+import '../../models/tarklo_user.dart';
 import 'json_helpers.dart';
 import 'student_profile_dto.dart';
 import 'teacher_profile_dto.dart';
@@ -6,14 +6,14 @@ import 'teacher_profile_dto.dart';
 class UserDto {
   UserDto._();
 
-  static LumenUser fromJson(Map<String, dynamic> json, {String? photoUrl}) {
+  static TarkloUser fromJson(Map<String, dynamic> json, {String? photoUrl}) {
     final firstName = jsonString(json['firstName']);
     final lastName = jsonString(json['lastName']);
     final displayPictureUrl = photoUrl ?? json['displayPictureUrl']?.toString();
     final studentProfileJson = json['studentProfile'];
     final teacherProfileJson = json['teacherProfile'];
 
-    return LumenUser(
+    return TarkloUser(
       id: jsonString(json['id']),
       firstName: firstName.isNotEmpty ? firstName : _firstNameFromLegacyName(json['name']),
       lastName: lastName.isNotEmpty ? lastName : _lastNameFromLegacyName(json['name']),
@@ -37,7 +37,7 @@ class UserDto {
     );
   }
 
-  static Map<String, dynamic> toUpdateJson(LumenUser user) {
+  static Map<String, dynamic> toUpdateJson(TarkloUser user) {
     return {
       'firstName': user.firstName,
       'lastName': user.lastName,

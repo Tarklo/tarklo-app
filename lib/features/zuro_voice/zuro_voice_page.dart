@@ -1,0 +1,189 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:tarklo/ui/ui.dart';
+
+import 'state/voice_cubit.dart';
+import 'widgets/side_panel.dart';
+import 'widgets/stage.dart';
+
+/// Talk to Zuro: the teacher speaks to Zuro in Hindi, Hinglish or English. Voice needs the Zuro
+/// service, which isn't connected yet, so this screen lays out the conversation honestly: an empty
+/// transcript that explains itself, the mic (which says Zuro can't listen yet), "Try saying" lines
+/// that explain what Zuro will do, and the read-back card, log and response times, all empty.
+class ZuroVoicePage extends StatefulWidget {
+  const ZuroVoicePage({super.key});
+
+  @override
+  State<ZuroVoicePage> createState() => _ZuroVoicePageState();
+}
+
+class _ZuroVoicePageState extends State<ZuroVoicePage> {
+  final _cubit = VoiceCubit();
+
+  @override
+  void dispose() {
+    _cubit.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(value: _cubit, child: const ZuroVoiceView());
+}
+
+class ZuroVoiceView extends StatelessWidget {
+  const ZuroVoiceView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(top: 8),
+      child: TkPageFrame(
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final wide = c.maxWidth >= 960;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const TkEntrance(child: _VoiceHeader()),
+                const SizedBox(height: 14),
+                if (wide)
+                  const SizedBox(
+                    height: 780,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: TkEntrance(index: 1, child: VoiceStage())),
+                        SizedBox(width: 16),
+                        SizedBox(width: 340, child: TkEntrance(index: 2, child: VoiceSidePanel())),
+                      ],
+                    ),
+                  )
+                else ...[
+                  const TkEntrance(index: 1, child: VoiceStage(expand: false)),
+                  const SizedBox(height: 16),
+                  const TkEntrance(index: 2, child: VoiceSidePanel(expand: false)),
+                ],
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _VoiceHeader extends StatelessWidget {
+  const _VoiceHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return BlocBuilder<VoiceCubit, VoiceState>(
+      buildWhen: (a, b) => a.language != b.language,
+      builder: (context, s) {
+        final cubit = context.read<VoiceCubit>();
+        final back = TkIconButton(icon: LucideIcons.arrowLeft, label: 'Back to the Zuro chat', onPressed: () => GoRouter.maybeOf(context)?.go('/zuro'));
+        final title = Text('Talk to Zuro', style: TkType.display(fontSize: 30, color: tk.ink).copyWith(height: 1.1));
+        final language = TkMenu(
+          width: 220,
+          items: [
+            for (final l in VoiceLanguage.values)
+              TkMenuItem(
+                label: l.native,
+                trailing: l.note,
+                checked: l == s.language,
+                onTap: () {
+                  cubit.chooseLanguage(l);
+                  TkToast.show(context, 'Zuro will answer in ${l.label} once voice is connected. You can speak any of these.', icon: LucideIcons.languages);
+                },
+              ),
+          ],
+          builder: (context, open, isOpen) => _Chip(
+            icon: LucideIcons.languages,
+            label: s.language.label,
+            semanticLabel: 'Zuro answers in ${s.language.label}. Change language',
+            trailing: AnimatedRotation(
+              turns: isOpen ? .5 : 0,
+              duration: TkMotion.of(context, const Duration(milliseconds: 220)),
+              curve: TkMotion.spring,
+              child: Icon(LucideIcons.chevronDown, size: 16, color: tk.inkMuted),
+            ),
+            onTap: open,
+          ),
+        );
+        final typeInstead = _Chip(icon: LucideIcons.keyboard, label: 'Type instead', onTap: () => GoRouter.maybeOf(context)?.go('/zuro'));
+        return LayoutBuilder(
+          builder: (context, c) {
+            if (c.maxWidth < 620) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      back,
+                      const SizedBox(width: 8),
+                      Expanded(child: title),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(spacing: 8, runSpacing: 8, children: [language, typeInstead]),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                back,
+                const SizedBox(width: 12),
+                Expanded(child: title),
+                language,
+                const SizedBox(width: 8),
+                typeInstead,
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.icon, required this.label, required this.onTap, this.trailing, this.semanticLabel});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Widget? trailing;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return TkPressable(
+      onTap: onTap,
+      semanticLabel: semanticLabel ?? label,
+      builder: (context, s) => AnimatedContainer(
+        duration: TkMotion.of(context, TkMotion.hover),
+        height: 36,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: s.hovered ? tk.paperSunk : tk.paperRaised,
+          borderRadius: BorderRadius.circular(TkSize.radiusPill),
+          border: Border.all(color: tk.rule),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: tk.inkMuted),
+            const SizedBox(width: 6),
+            Text(label, style: TkType.sans(fontSize: 14, color: tk.ink)),
+            if (trailing != null) ...[const SizedBox(width: 6), trailing!],
+          ],
+        ),
+      ),
+    );
+  }
+}
