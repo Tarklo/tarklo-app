@@ -20,8 +20,12 @@ class DetailCallbacks {
   final VoidCallback deleteBank, clearSearch, askZuro;
 }
 
-/// The Add question menu: every type, a question group, then the ready-made formats.
-List<TkMenuItem> addQuestionItems(ValueChanged<EditorKind> onPick) {
+/// What the Soon note says when someone picks Label the image.
+const labelImageSoonNote = 'Label the image is coming soon: students will label parts of a diagram or place pins on a map.';
+
+/// The Add question menu: every type, a question group, then the ready-made formats. [onSoon]
+/// runs when someone picks a type that is planned but not built yet.
+List<TkMenuItem> addQuestionItems(ValueChanged<EditorKind> onPick, {required VoidCallback onSoon}) {
   TkMenuItem item(EditorKind k, {String? trailing}) => TkMenuItem(label: k.title, icon: editorIcon(k), trailing: trailing, onTap: () => onPick(k));
   return [
     item(EditorKind.mcq, trailing: 'MCQ'),
@@ -31,6 +35,7 @@ List<TkMenuItem> addQuestionItems(ValueChanged<EditorKind> onPick) {
     item(EditorKind.fillBlank),
     item(EditorKind.match),
     item(EditorKind.ordering),
+    TkMenuItem(label: 'Label the image', icon: LucideIcons.mapPinned, soon: true, onTap: onSoon),
     const TkMenuItem.divider(),
     item(EditorKind.group, trailing: 'passage + parts'),
     const TkMenuItem.divider(),
@@ -185,7 +190,7 @@ class AddQuestionButton extends StatelessWidget {
     return TkMenu(
       width: 290,
       alignRight: alignRight,
-      items: addQuestionItems(onPick),
+      items: addQuestionItems(onPick, onSoon: () => TkToast.show(context, labelImageSoonNote, icon: LucideIcons.hourglass)),
       builder: (context, open, isOpen) =>
           TkButton(label: 'Add question', icon: LucideIcons.plus, trailingIcon: isOpen ? LucideIcons.chevronUp : LucideIcons.chevronDown, onPressed: open),
     );

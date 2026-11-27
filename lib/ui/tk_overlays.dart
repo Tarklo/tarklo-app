@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/tarklo_theme.dart';
 import 'tk_buttons.dart';
+import 'tk_chips.dart';
 import 'tk_motion.dart';
 import 'tk_surfaces.dart';
 
@@ -269,7 +270,7 @@ class TkDrawerScaffold extends StatelessWidget {
 
 /// One row in a [TkMenu]. Use [header] for a non-interactive heading row, [divider] for a rule.
 class TkMenuItem {
-  const TkMenuItem({required this.label, this.icon, this.onTap, this.danger = false, this.checked = false, this.trailing, this.subtitle, this.leading})
+  const TkMenuItem({required this.label, this.icon, this.onTap, this.danger = false, this.checked = false, this.trailing, this.subtitle, this.leading, this.soon = false})
     : header = false,
       divider = false;
 
@@ -281,6 +282,7 @@ class TkMenuItem {
       danger = false,
       checked = false,
       trailing = null,
+      soon = false,
       leading = null;
 
   const TkMenuItem.divider()
@@ -293,6 +295,7 @@ class TkMenuItem {
       checked = false,
       trailing = null,
       subtitle = null,
+      soon = false,
       leading = null;
 
   final String label;
@@ -305,6 +308,10 @@ class TkMenuItem {
   final String? trailing;
   final bool header;
   final bool divider;
+
+  /// Planned but not built: the row is muted and carries a dashed Soon tag. Its [onTap] should
+  /// say so (a short note), not open anything.
+  final bool soon;
 }
 
 /// A dropdown anchored to its button's corner. Opens with a fade, a 6px rise and scale from
@@ -329,6 +336,7 @@ class TkMenu extends StatefulWidget {
 
 class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
   final _link = LayerLink();
+  final _anchorKey = GlobalKey();
   final _portal = OverlayPortalController();
   final _menuFocus = FocusScopeNode(debugLabel: 'TkMenu');
   late final AnimationController _c = AnimationController(vsync: this, duration: TkMotion.menuOpen, reverseDuration: TkMotion.menuClose);
@@ -371,12 +379,27 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return CompositedTransformTarget(
       link: _link,
-      child: OverlayPortal(controller: _portal, overlayChildBuilder: (context) => _menuOverlay(context), child: widget.builder(context, _show, _open)),
+      child: KeyedSubtree(
+        key: _anchorKey,
+        child: OverlayPortal(controller: _portal, overlayChildBuilder: (context) => _menuOverlay(context), child: widget.builder(context, _show, _open)),
+      ),
     );
+  }
+
+  /// The room between the anchor and the screen edge it opens towards, so a long menu scrolls
+  /// instead of running off the screen. Null until the anchor has a size.
+  double? _roomForMenu(BuildContext context) {
+    final box = _anchorKey.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize || !box.attached) return null;
+    final top = box.localToGlobal(Offset.zero).dy;
+    final screen = MediaQuery.sizeOf(context).height;
+    final room = widget.above ? top - 8 : screen - (top + box.size.height) - 8;
+    return (room - 16).clamp(160.0, screen).toDouble();
   }
 
   Widget _menuOverlay(BuildContext context) {
     final tk = context.tk;
+    final maxHeight = _roomForMenu(context);
     final a = CurvedAnimation(parent: _c, curve: TkMotion.spring, reverseCurve: Curves.easeIn);
     var i = 0;
     return Stack(
@@ -411,6 +434,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
                   color: Colors.transparent,
                   child: Container(
                     width: widget.width,
+                    constraints: maxHeight == null ? null : BoxConstraints(maxHeight: maxHeight),
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
                       color: tk.paperRaised,
@@ -418,10 +442,12 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
                       border: Border.all(color: tk.rule),
                       boxShadow: TkShadow.float(context),
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [for (final item in widget.items) _stagger(i++, _row(context, item))],
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [for (final item in widget.items) _stagger(i++, _row(context, item))],
+                      ),
                     ),
                   ),
                 ),
@@ -474,7 +500,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
         ),
       );
     }
-    final fg = item.danger ? tk.danger : (item.checked ? tk.cobalt : tk.ink);
+    final fg = item.danger ? tk.danger : (item.checked ? tk.cobalt : (item.soon ? tk.inkMuted : tk.ink));
     return TkPressable(
       onTap: item.onTap == null
           ? null
@@ -510,7 +536,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
                 ],
               ),
             ),
-            if (item.trailing != null) Text(item.trailing!, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+            if (item.soon) const TkSoonPill() else if (item.trailing != null) Text(item.trailing!, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
             if (item.checked) Icon(LucideIcons.check, size: 16, color: tk.cobalt),
           ],
         ),

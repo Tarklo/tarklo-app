@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:tarklo/router/router.dart';
+import 'package:tarklo/features/system/connection_banner.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
 import 'package:tarklo/ui/theme_controller.dart';
 import 'package:tarklo/services/firebase_monitoring_service.dart';
@@ -130,7 +131,7 @@ class Tarklo extends StatelessWidget {
                 }
               },
               child: ResponsiveBreakpoints.builder(
-                child: child!,
+                child: ConnectionBanner(child: child!),
                 breakpoints: const [
                   Breakpoint(start: 0, end: 450, name: MOBILE),
                   Breakpoint(start: 451, end: 800, name: TABLET),

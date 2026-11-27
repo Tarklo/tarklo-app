@@ -348,12 +348,28 @@ void main() {
     ]) {
       await tester.tap(find.text('Add question').first);
       await frames(tester, 4);
+      await tester.ensureVisible(find.text(item).last);
+      await frames(tester, 2);
       await tester.tap(find.text(item).last);
       await frames(tester, 6);
       expect(find.text(title), findsOneWidget, reason: item);
       await tester.tap(find.text('Cancel'));
       await frames(tester, 6);
     }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Label the image is tagged Soon and opens a note, not an editor', (tester) async {
+    await pumpPage(tester, const Size(1440, 1000), server());
+    await tester.tap(find.text('Add question').first);
+    await frames(tester, 4);
+    expect(find.text('Label the image'), findsOneWidget);
+    expect(find.text('Soon'), findsOneWidget);
+    await tester.tap(find.text('Label the image'));
+    await frames(tester, 6);
+    expect(find.textContaining('coming soon'), findsOneWidget);
+    expect(find.textContaining('New ·'), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
   });
 
@@ -364,6 +380,8 @@ void main() {
     for (final item in ['Fill in the blanks', 'Match the following', 'Put in order', 'Question group', 'Essay or long answer']) {
       await tapOn(tester, find.text('Add question').first);
       await frames(tester, 4);
+      await tester.ensureVisible(find.text(item).last);
+      await frames(tester, 2);
       await tester.tap(find.text(item).last);
       await frames(tester, 6);
       expect(find.text('New · $item'), findsOneWidget);

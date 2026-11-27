@@ -1,3 +1,5 @@
+import 'dart:ui' show PathMetric;
+
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -71,6 +73,54 @@ class TkPill extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The "Soon" tag for something that is planned but not built: a paper-sunk pill with a dashed
+/// outline, so it reads as unfinished rather than broken.
+class TkSoonPill extends StatelessWidget {
+  const TkSoonPill({super.key, this.label = 'Soon'});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return CustomPaint(
+      painter: _DashedPillPainter(color: tk.ruleStrong, fill: tk.paperSunk),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+        child: Text(
+          label,
+          style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.ink),
+        ),
+      ),
+    );
+  }
+}
+
+class _DashedPillPainter extends CustomPainter {
+  _DashedPillPainter({required this.color, required this.fill});
+
+  final Color color, fill;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.height / 2));
+    canvas.drawRRect(rect, Paint()..color = fill);
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = color;
+    final path = Path()..addRRect(rect.deflate(.5));
+    for (final PathMetric metric in path.computeMetrics()) {
+      for (double d = 0; d < metric.length; d += 5) {
+        canvas.drawPath(metric.extractPath(d, (d + 3).clamp(0, metric.length)), line);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedPillPainter old) => old.color != color || old.fill != fill;
 }
 
 /// A muted tag ("board exam", "numericals").

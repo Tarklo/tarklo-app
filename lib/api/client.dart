@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:tarklo/api/connection_status.dart';
 import 'package:tarklo/repositories/api_exception.dart';
 import 'package:tarklo/repositories/dio_helpers.dart';
 
@@ -39,6 +40,7 @@ Future<Uint8List> getBytes(Dio dio, String path, {Map<String, dynamic>? query}) 
   } on DioException catch (error) {
     throw apiExceptionFrom(error);
   }
+  ConnectionStatus.instance.reached();
   final bytes = response.data ?? const <int>[];
   final code = response.statusCode ?? 0;
   if (code >= 400) {
@@ -59,8 +61,11 @@ Future<void> deleteJson(Dio dio, String path, {Map<String, dynamic>? query}) => 
 ApiException apiExceptionFrom(DioException error) {
   final response = error.response;
   if (response == null) {
-    return ApiException(error.type == DioExceptionType.cancel ? 'Request cancelled.' : offlineMessage);
+    if (error.type == DioExceptionType.cancel) return ApiException('Request cancelled.');
+    ConnectionStatus.instance.lost();
+    return ApiException(offlineMessage);
   }
+  ConnectionStatus.instance.reached();
   final code = response.statusCode ?? 0;
   final data = response.data;
   final serverMessage = data is Map && data['error'] is String ? data['error'] as String : null;
@@ -74,6 +79,7 @@ Future<T> _send<T>(Future<Response<dynamic>> Function() request, JsonParse<T> pa
   } on DioException catch (error) {
     throw apiExceptionFrom(error);
   }
+  ConnectionStatus.instance.reached();
   return parse(requireSuccess(response, fallback: requestFailedMessage).data);
 }
 

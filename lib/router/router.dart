@@ -23,6 +23,8 @@ import '../features/student/profile/student_profile_page.dart';
 import '../features/student/progress/student_progress_page.dart';
 import '../features/student/today/student_today_page.dart';
 import '../features/student/work/student_work_page.dart';
+import '../features/system/coming_soon_page.dart';
+import '../features/system/status_page.dart';
 import '../features/zuro/zuro_page.dart';
 import '../features/zuro_voice/zuro_voice_page.dart';
 import '../pages/loading_page/loading.dart';
@@ -46,6 +48,8 @@ Page<void> _fade(GoRouterState state, Widget child) => CustomTransitionPage<void
 const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports', '/assignments', '/student'];
 
 final GoRouter router = GoRouter(
+  // An address nothing matches: the not-found page, not a blank screen.
+  errorBuilder: (context, state) => const StatusPage(kind: StatusKind.notFound),
   // Teacher and student screens need a session; without one, start from the loading page,
   // which restores the session or sends the person to sign in.
   redirect: (context, state) {
@@ -84,6 +88,19 @@ final GoRouter router = GoRouter(
     GoRoute(
       path: '/choose-role',
       pageBuilder: (context, state) => const MaterialPage(child: ChooseRolePage()),
+    ),
+    // Full-page states (500, offline, maintenance, 403, expired invite) and planned sections.
+    // They don't need a session, so they also work from a link or a redirect.
+    GoRoute(
+      path: '/status/:kind',
+      pageBuilder: (context, state) => _fade(state, StatusPage(kind: StatusKind.fromWire(state.pathParameters['kind']) ?? StatusKind.notFound)),
+    ),
+    GoRoute(
+      path: '/soon/:feature',
+      pageBuilder: (context, state) {
+        final info = comingSoonFeatures[state.pathParameters['feature']];
+        return _fade(state, info == null ? const StatusPage(kind: StatusKind.notFound) : ComingSoonPage(info: info));
+      },
     ),
     // Old addresses still in bookmarks and emails.
     GoRoute(path: '/student-dashboard', redirect: (context, state) => '/student'),
