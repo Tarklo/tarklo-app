@@ -125,6 +125,8 @@ class _ZuroConversationState extends State<ZuroConversation> {
             final TeacherItem t => (w) => TeacherBubble(item: t, available: w),
             final ZuroItem z => (w) => ZuroBubble(message: z.message, available: w, onSource: widget.onSource, alwaysShowActions: widget.compact),
             NoticeItem() => (w) => NoticeBubble(available: w),
+            final StreamingItem r => (w) => StreamingBubble(item: r, available: w),
+            final ConfirmItem c => (w) => ConfirmBubble(item: c, available: w),
           },
         ),
       if (state.phase == ZuroPhase.processing) ('typing', (w) => TypingBubble(available: w)),

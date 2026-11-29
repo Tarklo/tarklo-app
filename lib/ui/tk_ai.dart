@@ -331,3 +331,63 @@ class PiloNotConnected extends StatelessWidget {
     );
   }
 }
+
+/// "Writing…": three dots that rise in turn (still with reduced motion). For an AI reply that
+/// hasn't produced its first word yet.
+class TkTypingDots extends StatefulWidget {
+  const TkTypingDots({super.key});
+
+  @override
+  State<TkTypingDots> createState() => _TkTypingDotsState();
+}
+
+class _TkTypingDotsState extends State<TkTypingDots> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1000));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (TkMotion.reduced(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < 3; i++) ...[
+            if (i > 0) const SizedBox(width: 4),
+            Builder(
+              builder: (context) {
+                // Each dot peaks 0.15 s after the one before (1 s loop).
+                final t = (_c.value - i * .15) % 1;
+                final up = t < .3 ? math.sin(t / .3 * math.pi) : 0.0;
+                return Transform.translate(
+                  offset: Offset(0, -3 * up),
+                  child: Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(color: tk.inkMuted.withValues(alpha: .3 + .7 * up), shape: BoxShape.circle),
+                  ),
+                );
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

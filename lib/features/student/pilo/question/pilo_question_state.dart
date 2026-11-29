@@ -24,6 +24,8 @@ class PiloQuestionState {
     this.sending = false,
     this.sendError,
     this.awaitingReply = false,
+    this.replyDraft,
+    this.escalation,
     this.handoffOpen = false,
     this.handoffSending = false,
     this.handoffError,
@@ -54,8 +56,14 @@ class PiloQuestionState {
   final bool sending;
   final String? sendError;
 
-  /// The last message went to Pilo and no reply came back (Pilo isn't connected).
+  /// The last message went to Pilo and no reply came back (Pilo couldn't answer).
   final bool awaitingReply;
+
+  /// Pilo's reply while it streams in; null when none is arriving.
+  final String? replyDraft;
+
+  /// Pilo suggested asking the teacher about this, with its summary.
+  final String? escalation;
 
   final bool handoffOpen;
   final bool handoffSending;
@@ -93,6 +101,8 @@ class PiloQuestionState {
     bool? sending,
     String? Function()? sendError,
     bool? awaitingReply,
+    String? Function()? replyDraft,
+    String? Function()? escalation,
     bool? handoffOpen,
     bool? handoffSending,
     String? Function()? handoffError,
@@ -114,6 +124,8 @@ class PiloQuestionState {
     sending: sending ?? this.sending,
     sendError: sendError == null ? this.sendError : sendError(),
     awaitingReply: awaitingReply ?? this.awaitingReply,
+    replyDraft: replyDraft == null ? this.replyDraft : replyDraft(),
+    escalation: escalation == null ? this.escalation : escalation(),
     handoffOpen: handoffOpen ?? this.handoffOpen,
     handoffSending: handoffSending ?? this.handoffSending,
     handoffError: handoffError == null ? this.handoffError : handoffError(),

@@ -29,8 +29,8 @@ List<String> piloNoteFor(PiloQuestionState s) {
   ];
 }
 
-/// One question with Pilo beside it: the answer saved as you go, the stored chat for this
-/// question (Pilo's replies wait for the Pilo service), and handing a doubt to the teacher.
+/// One question with Pilo beside it: the answer saved as you go, the chat for this question
+/// (Pilo's hints stream in from the Pilo service), and handing a doubt to the teacher.
 class PiloQuestionCubit extends Cubit<PiloQuestionState> {
   PiloQuestionCubit({
     required this.assignmentId,
@@ -219,21 +219,43 @@ class PiloQuestionCubit extends Cubit<PiloQuestionState> {
     return chat;
   }
 
-  /// Stores the message in this question's chat. Pilo's reply comes from the Pilo service; until
-  /// then the chat says Pilo isn't connected.
+  /// Sends the message in this question's chat and streams Pilo's hint as it arrives. When Pilo
+  /// can't answer, the chat says so and points to the teacher.
   Future<bool> send(String text) async {
     final body = text.trim();
     if (body.isEmpty || state.sending || state.detail == null) return false;
-    emit(state.copyWith(sending: true, sendError: () => null));
+    emit(state.copyWith(sending: true, sendError: () => null, replyDraft: () => null, awaitingReply: false));
+    var saved = false;
     try {
       final chat = await _ensureChat();
-      final sent = await _api.pilo.sendMessage(chat.id, body);
-      if (isClosed) return false;
-      emit(state.copyWith(sending: false, messages: [...state.messages, sent.message, ?sent.reply], awaitingReply: sent.reply == null));
+      await for (final event in _api.pilo.streamMessage(chat.id, body)) {
+        if (isClosed) return saved;
+        switch (event) {
+          case StreamMessage(:final message):
+            saved = true;
+            emit(state.copyWith(messages: [...state.messages, message]));
+          case StreamToken(text: final chunk):
+            emit(state.copyWith(replyDraft: () => (state.replyDraft ?? '') + chunk));
+          case StreamEscalation(:final summary):
+            if (summary.trim().isNotEmpty) emit(state.copyWith(escalation: () => summary.trim()));
+          case StreamDone(:final message):
+            emit(state.copyWith(messages: [...state.messages, message], replyDraft: () => null, awaitingReply: false));
+          case StreamError():
+            emit(state.copyWith(replyDraft: () => null, awaitingReply: saved));
+            if (!saved) throw ApiException(_sendFailed);
+          case StreamStep() || StreamCard() || StreamNeedsConfirmation():
+            break;
+        }
+      }
+      if (isClosed) return saved;
+      if (!saved) throw ApiException(_sendFailed);
+      // Cut off mid-reply: the draft goes; the server keeps the full reply for next time.
+      emit(state.copyWith(sending: false, replyDraft: () => null));
       return true;
     } on ApiException {
-      if (!isClosed) emit(state.copyWith(sending: false, sendError: () => _sendFailed));
-      return false;
+      if (isClosed) return saved;
+      emit(state.copyWith(sending: false, replyDraft: () => null, awaitingReply: saved, sendError: saved ? null : () => _sendFailed));
+      return saved;
     }
   }
 
@@ -242,6 +264,8 @@ class PiloQuestionCubit extends Cubit<PiloQuestionState> {
   // ---------------------------------------------------------------------------
 
   void openHandoff() => emit(state.copyWith(handoffOpen: true, handoffError: () => null));
+
+  void dismissEscalation() => emit(state.copyWith(escalation: () => null));
 
   void closeHandoff() => emit(state.copyWith(handoffOpen: false, handoffError: () => null));
 
@@ -272,7 +296,7 @@ class PiloQuestionCubit extends Cubit<PiloQuestionState> {
       );
       if (isClosed) return false;
       // Show it as sent straight away; the thread fills in on the next read.
-      emit(state.copyWith(handoffSending: false, handoffOpen: false, doubt: _asDetail(doubt)));
+      emit(state.copyWith(handoffSending: false, handoffOpen: false, doubt: _asDetail(doubt), escalation: () => null));
       await refreshDoubt(doubt.id);
       if (!isClosed) _startPolling();
       return true;

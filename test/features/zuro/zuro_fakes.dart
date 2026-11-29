@@ -22,6 +22,7 @@ class ZuroFakeServer implements HttpClientAdapter {
     final handler = routes['${options.method} ${options.path}'];
     if (handler == null) return _json({'error': 'not found'}, 404);
     final result = handler(options);
+    if (result is ResponseBody) return result;
     if (result is FakeFailure) {
       if (result.status == 0) throw DioException.connectionError(requestOptions: options, reason: 'offline');
       return _json({'error': 'failed'}, result.status);
@@ -38,6 +39,27 @@ class ZuroFakeServer implements HttpClientAdapter {
     status,
     headers: {
       Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
+}
+
+/// One SSE event as the server writes it.
+String sse(String event, Object data) => 'event: $event\ndata: ${jsonEncode(data)}\n\n';
+
+/// A streaming `text/event-stream` body: each string is one network chunk, [gap] apart.
+ResponseBody sseBody(List<String> chunks, {Duration gap = Duration.zero}) {
+  Stream<Uint8List> stream() async* {
+    for (final c in chunks) {
+      if (gap > Duration.zero) await Future<void>.delayed(gap);
+      yield Uint8List.fromList(utf8.encode(c));
+    }
+  }
+
+  return ResponseBody(
+    stream(),
+    200,
+    headers: {
+      Headers.contentTypeHeader: ['text/event-stream'],
     },
   );
 }

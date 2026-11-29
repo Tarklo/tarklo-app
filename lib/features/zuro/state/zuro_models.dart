@@ -19,7 +19,7 @@ enum ZuroPhase {
   /// A reply landed. One shot, back to [idle] after 1.6 s. Mascot `done`.
   done,
 
-  /// Zuro can't answer (the service isn't connected); the teacher decides what next. Mascot `waiting`.
+  /// Zuro can't answer (the AI service isn't reachable); the teacher decides what next. Mascot `waiting`.
   waiting;
 
   MascotState get mascot => switch (this) {
@@ -68,11 +68,55 @@ class TeacherItem extends ThreadItem {
       TeacherItem(key: key, text: text, message: message ?? this.message, status: status ?? this.status, error: error);
 }
 
-/// A saved reply from Zuro.
+/// A saved reply from Zuro. [key] stays the streaming row's key when a streamed reply lands,
+/// so the row doesn't re-animate.
 class ZuroItem extends ThreadItem {
-  ZuroItem(this.message) : super('m${message.id}');
+  ZuroItem(this.message, {String? key}) : super(key ?? 'm${message.id}');
 
   final ChatMessage message;
+}
+
+enum ReplyStatus {
+  /// Tokens are arriving.
+  streaming,
+
+  /// The teacher pressed Stop.
+  stopped,
+
+  /// The connection dropped before the reply finished. The server still saves it.
+  cutOff,
+
+  /// Zuro couldn't finish the reply.
+  failed,
+}
+
+/// Zuro's reply while it is being written: text grows token by token, steps and the card
+/// arrive as Zuro works. Replaced by a [ZuroItem] when the saved reply lands.
+class StreamingItem extends ThreadItem {
+  const StreamingItem({required String key, this.text = '', this.steps = const [], this.card, this.status = ReplyStatus.streaming}) : super(key);
+
+  final String text;
+  final List<String> steps;
+  final ChatCard? card;
+  final ReplyStatus status;
+
+  bool get isEmpty => text.trim().isEmpty && steps.isEmpty && card == null;
+
+  StreamingItem copyWith({String? text, List<String>? steps, ChatCard? card, ReplyStatus? status}) =>
+      StreamingItem(key: key, text: text ?? this.text, steps: steps ?? this.steps, card: card ?? this.card, status: status ?? this.status);
+}
+
+enum ConfirmStatus { pending, confirmed, cancelled }
+
+/// A change Zuro read back and is waiting on: nothing happens until the teacher says yes.
+class ConfirmItem extends ThreadItem {
+  const ConfirmItem({required String key, required this.actionId, required this.readBack, this.status = ConfirmStatus.pending}) : super(key);
+
+  final String actionId;
+  final String readBack;
+  final ConfirmStatus status;
+
+  ConfirmItem copyWith({ConfirmStatus? status}) => ConfirmItem(key: key, actionId: actionId, readBack: readBack, status: status ?? this.status);
 }
 
 /// "Zuro isn't connected yet": shown in place of a reply, never saved.

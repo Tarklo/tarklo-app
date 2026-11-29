@@ -4,42 +4,53 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../ui/ui.dart';
+import '../state/voice_cubit.dart';
 
-/// The big ink mic between two waveforms. Nothing is heard yet, so the bars only breathe at rest
-/// (no fake levels); with reduced motion they stay still.
+/// The big mic between two waveforms. The bars breathe; they never show made-up levels. They
+/// turn mint while Zuro listens and marigold while it speaks; with reduced motion they stay still.
 class MicBar extends StatelessWidget {
-  const MicBar({super.key, required this.onMic});
+  const MicBar({super.key, required this.onMic, this.phase = VoicePhase.idle});
 
   final VoidCallback onMic;
+  final VoicePhase phase;
 
   @override
   Widget build(BuildContext context) {
+    final tk = context.tk;
+    final color = switch (phase) {
+      VoicePhase.listening => tk.mintInk,
+      VoicePhase.speaking => tk.marigold,
+      _ => null,
+    };
     return Row(
       children: [
-        const Expanded(child: IdleWave(mirror: true)),
+        Expanded(child: IdleWave(mirror: true, color: color)),
         const SizedBox(width: 18),
-        BigMic(onTap: onMic),
+        BigMic(onTap: onMic, phase: phase),
         const SizedBox(width: 18),
-        const Expanded(child: IdleWave()),
+        Expanded(child: IdleWave(color: color)),
       ],
     );
   }
 }
 
 class BigMic extends StatelessWidget {
-  const BigMic({super.key, required this.onTap});
+  const BigMic({super.key, required this.onTap, this.phase = VoicePhase.idle});
 
   final VoidCallback onTap;
+  final VoicePhase phase;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final on = phase == VoicePhase.listening || phase == VoicePhase.speaking;
+    final connecting = phase == VoicePhase.connecting;
     return Tooltip(
-      message: 'Talk',
+      message: on ? 'End' : 'Talk',
       waitDuration: const Duration(milliseconds: 600),
       child: TkPressable(
-        onTap: onTap,
-        semanticLabel: 'Talk to Zuro',
+        onTap: connecting ? null : onTap,
+        semanticLabel: on ? 'End the conversation with Zuro' : 'Talk to Zuro',
         pressScale: .94,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
@@ -50,7 +61,9 @@ class BigMic extends StatelessWidget {
             shape: BoxShape.circle,
             boxShadow: s.hovered ? [BoxShadow(color: tk.ink.withValues(alpha: .22), blurRadius: 18, offset: const Offset(0, 6))] : null,
           ),
-          child: Icon(LucideIcons.mic, size: 28, color: tk.paper),
+          child: connecting
+              ? Padding(padding: const EdgeInsets.all(24), child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.paper))
+              : Icon(on ? LucideIcons.square : LucideIcons.mic, size: on ? 24 : 28, color: tk.paper),
         ),
       ),
     );
@@ -59,11 +72,14 @@ class BigMic extends StatelessWidget {
 
 /// 22 rule-strong bars that rise and fall slowly at rest, tallest near the mic.
 class IdleWave extends StatefulWidget {
-  const IdleWave({super.key, this.mirror = false, this.bars = 22});
+  const IdleWave({super.key, this.mirror = false, this.bars = 22, this.color});
 
   /// Bars grow towards the right (the left-hand wave, beside the mic).
   final bool mirror;
   final int bars;
+
+  /// Defaults to rule-strong (at rest).
+  final Color? color;
 
   @override
   State<IdleWave> createState() => _IdleWaveState();
@@ -91,7 +107,7 @@ class _IdleWaveState extends State<IdleWave> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    final color = context.tk.ruleStrong;
+    final color = widget.color ?? context.tk.ruleStrong;
     return SizedBox(
       height: 48,
       child: ExcludeSemantics(

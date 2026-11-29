@@ -4,10 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../ui/ui.dart';
 import '../state/voice_cubit.dart';
+import '../../zuro/widgets/result_cards.dart';
 import 'mic_bar.dart';
 import 'readback_card.dart';
 
-/// The conversation panel: Zuro's status, the transcript area, "Try saying", and the mic.
+/// The conversation panel: Zuro's status, the transcript, "Try saying", and the mic.
 class VoiceStage extends StatelessWidget {
   const VoiceStage({super.key, this.expand = true});
 
@@ -30,34 +31,45 @@ class VoiceStage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _StageHead(waiting: s.micTried),
+              _StageHead(state: s),
               if (expand)
                 Expanded(
-                  child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(24, 20, 24, 20), child: transcript),
+                  child: SingleChildScrollView(reverse: s.lines.isNotEmpty, padding: const EdgeInsets.fromLTRB(24, 20, 24, 20), child: transcript),
                 )
               else
                 Padding(padding: const EdgeInsets.fromLTRB(18, 18, 18, 18), child: transcript),
               _TrySaying(selected: s.example, onPick: cubit.pickExample),
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
-                child: MicBar(onMic: cubit.pressMic),
+                child: MicBar(onMic: cubit.pressMic, phase: s.phase),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
                 child: AnimatedSwitcher(
                   duration: TkMotion.of(context, const Duration(milliseconds: 220)),
-                  child: s.micTried
-                      ? const ZuroNotConnected(
-                          key: ValueKey('nc'),
-                          message: "Zuro can't listen yet. Talking to Zuro works once the Zuro service is live. Until then, type to Zuro in the chat.",
-                          compact: true,
-                        )
-                      : Text(
-                          'Tap to talk. Speak over Zuro any time to stop it.',
-                          key: const ValueKey('hint'),
-                          textAlign: TextAlign.center,
-                          style: TkType.sans(fontSize: 13, color: tk.inkMuted),
-                        ),
+                  child: switch (s.problem) {
+                    VoiceProblem.unavailable => const ZuroNotConnected(
+                      key: ValueKey('nc'),
+                      message: "Zuro can't listen right now: the Zuro service didn't answer. Try again in a moment, or type to Zuro in the chat.",
+                      compact: true,
+                    ),
+                    VoiceProblem.noMic => const ZuroNotConnected(
+                      key: ValueKey('mic'),
+                      message: 'Zuro needs your microphone. Allow it in the browser’s address bar, then tap the mic again.',
+                      compact: true,
+                    ),
+                    VoiceProblem.unsupported => const ZuroNotConnected(
+                      key: ValueKey('web'),
+                      message: 'Talking to Zuro works in Chrome on a computer for now. On this device, type to Zuro in the chat.',
+                      compact: true,
+                    ),
+                    null => Text(
+                      _hint(s),
+                      key: ValueKey('hint-${s.phase}-${s.interrupted}'),
+                      textAlign: TextAlign.center,
+                      style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                    ),
+                  },
                 ),
               ),
             ],
@@ -66,16 +78,32 @@ class VoiceStage extends StatelessWidget {
       },
     );
   }
+
+  static String _hint(VoiceState s) => switch (s.phase) {
+    _ when s.interrupted => 'Stopped. Zuro is listening.',
+    VoicePhase.idle => 'Tap to talk. Speak over Zuro any time to stop it.',
+    VoicePhase.connecting => 'Connecting to Zuro…',
+    VoicePhase.listening => 'Listening. Tap the mic to end.',
+    VoicePhase.speaking => 'Zuro is answering. Speak to interrupt.',
+  };
 }
 
 class _StageHead extends StatelessWidget {
-  const _StageHead({required this.waiting});
+  const _StageHead({required this.state});
 
-  final bool waiting;
+  final VoiceState state;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final s = state;
+    final (mascot, dot, label) = switch (s.phase) {
+      _ when s.problem == VoiceProblem.unavailable => (MascotState.waiting, tk.marigold, 'Waiting for the Zuro service'),
+      VoicePhase.idle => (MascotState.ready, tk.ruleStrong, 'Tap the mic to talk'),
+      VoicePhase.connecting => (MascotState.processing, tk.marigold, 'Connecting…'),
+      VoicePhase.listening => (MascotState.ready, tk.mintInk, 'Listening'),
+      VoicePhase.speaking => (MascotState.working, tk.marigold, 'Speaking'),
+    };
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
       decoration: BoxDecoration(
@@ -83,7 +111,7 @@ class _StageHead extends StatelessWidget {
       ),
       child: Row(
         children: [
-          ZuroMascot(state: waiting ? MascotState.waiting : MascotState.ready, size: 38, disc: true),
+          ZuroMascot(state: mascot, size: 38, disc: true),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -98,18 +126,21 @@ class _StageHead extends StatelessWidget {
                     Container(
                       width: 7,
                       height: 7,
-                      decoration: BoxDecoration(color: waiting ? tk.marigold : tk.ruleStrong, shape: BoxShape.circle),
+                      decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
                     ),
                     const SizedBox(width: 6),
                     Flexible(
                       child: AnimatedSwitcher(
                         duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-                        child: Text(
-                          waiting ? 'Waiting for the Zuro service' : 'Voice isn’t connected yet',
-                          key: ValueKey(waiting),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                        child: Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            label,
+                            key: ValueKey(label),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                          ),
                         ),
                       ),
                     ),
@@ -124,8 +155,8 @@ class _StageHead extends StatelessWidget {
   }
 }
 
-/// Empty until Zuro hears something. Shows what talking to Zuro is for, the picked example
-/// explained, and how a change will be read back for a yes.
+/// The intro until Zuro hears something, then the conversation: the teacher's words on the right
+/// as Zuro hears them, Zuro's under them. Then the result card and the read-back.
 class _Transcript extends StatelessWidget {
   const _Transcript({required this.state});
 
@@ -135,48 +166,105 @@ class _Transcript extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final example = VoiceExample.byKey(state.example);
+    final cubit = context.read<VoiceCubit>();
+    final confirm = state.confirm;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TkEntrance(
-          child: Column(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(color: tk.paperSunk, shape: BoxShape.circle),
-                child: Icon(LucideIcons.audioLines, size: 24, color: tk.ink),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'Talk to Zuro in Hindi, Hinglish or English',
-                textAlign: TextAlign.center,
-                style: TkType.display(fontSize: 22, color: tk.ink),
-              ),
-              const SizedBox(height: 6),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: Text(
-                  'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Zuro hears them, and Zuro’s answers under them.',
-                  textAlign: TextAlign.center,
-                  style: TkType.sans(fontSize: 15, color: tk.inkMuted),
+        if (state.lines.isEmpty)
+          TkEntrance(
+            child: Column(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(color: tk.paperSunk, shape: BoxShape.circle),
+                  child: Icon(LucideIcons.audioLines, size: 24, color: tk.ink),
                 ),
-              ),
-            ],
-          ),
-        ),
+                const SizedBox(height: 12),
+                Text(
+                  'Talk to Zuro in Hindi, Hinglish or English',
+                  textAlign: TextAlign.center,
+                  style: TkType.display(fontSize: 22, color: tk.ink),
+                ),
+                const SizedBox(height: 6),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Text(
+                    'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Zuro hears them, and Zuro’s answers under them.',
+                    textAlign: TextAlign.center,
+                    style: TkType.sans(fontSize: 15, color: tk.inkMuted),
+                  ),
+                ),
+              ],
+            ),
+          )
+        else
+          for (final l in state.lines) Padding(padding: const EdgeInsets.only(bottom: 10), child: _Line(line: l)),
         SmoothSize(
           alignment: Alignment.topCenter,
-          child: example == null
+          child: example == null || state.lines.isNotEmpty
               ? const SizedBox(width: double.infinity)
               : Padding(
                   padding: const EdgeInsets.only(top: 20),
                   child: _ExampleCard(key: ValueKey(example.key), example: example),
                 ),
         ),
+        if (state.card != null) Padding(padding: const EdgeInsets.only(top: 6), child: ResultCard(card: state.card!, onUnavailable: () {})),
         const SizedBox(height: 20),
-        const TkEntrance(index: 1, child: ReadbackCard()),
+        TkEntrance(
+          index: 1,
+          child: confirm == null
+              ? const ReadbackCard()
+              : ReadbackCard(
+                  readBack: confirm.readBack,
+                  answered: switch (confirm.status) {
+                    VoiceConfirmStatus.pending => null,
+                    VoiceConfirmStatus.confirmed => true,
+                    VoiceConfirmStatus.cancelled => false,
+                  },
+                  onConfirm: state.live ? () => cubit.answerConfirm(yes: true) : null,
+                  onCancel: state.live ? () => cubit.answerConfirm(yes: false) : null,
+                ),
+        ),
       ],
+    );
+  }
+}
+
+class _Line extends StatelessWidget {
+  const _Line({required this.line});
+
+  final VoiceLine line;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final you = line.you;
+    return Align(
+      alignment: you ? Alignment.centerRight : Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: Column(
+          crossAxisAlignment: you ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          children: [
+            Text(you ? 'You' : 'Zuro', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+            const SizedBox(height: 3),
+            AnimatedOpacity(
+              opacity: line.done ? 1 : .75,
+              duration: TkMotion.of(context, TkMotion.hover),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(color: you ? tk.ink : tk.marigoldSoft, borderRadius: BorderRadius.circular(18)),
+                child: Text(
+                  line.text,
+                  style: TkType.sans(fontSize: 15.5, color: you ? tk.paper : tk.ink).copyWith(height: 23 / 15.5),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -226,7 +314,7 @@ class _ExampleCard extends StatelessWidget {
               style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
             ),
             const SizedBox(height: 8),
-            Text('This explains what Zuro will do. Zuro isn’t connected yet, so nothing has been done.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+            Text('This explains what Zuro will do. Tap the mic and say it; nothing has been done yet.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
           ],
         ),
       ),
