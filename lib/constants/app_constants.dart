@@ -33,7 +33,9 @@ class AppConstants {
   /// demo accounts (tarklo-server/cmd/seed). Off in real builds: the demo deploy turns it on
   /// with --dart-define=JUDGE_BANNER=true, and local debug runs always show it.
   static const bool _judgeBannerDefine = bool.fromEnvironment('JUDGE_BANNER');
-  static bool get showJudgeBanner => _judgeBannerDefine || kDebugMode;
+  /// Tests set this to pin the banner on or off (they run as debug builds).
+  static bool? judgeBannerOverride;
+  static bool get showJudgeBanner => judgeBannerOverride ?? (_judgeBannerDefine || kDebugMode);
   static const String demoTeacherEmail = 'meera.iyer@example.com';
   static const String demoStudentEmail = 'aarav.shah@email.com';
   static const String demoPassword = 'Password123!';

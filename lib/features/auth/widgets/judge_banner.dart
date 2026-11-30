@@ -64,12 +64,16 @@ class _JudgeBannerState extends State<JudgeBanner> {
             style: TkType.sans(fontSize: 13, color: tk.inkMuted).copyWith(height: 20 / 13),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(child: button('Sign in as Meera', AppConstants.demoTeacherEmail, LucideIcons.presentation)),
-              const SizedBox(width: 8),
-              Expanded(child: button('Sign in as Aarav', AppConstants.demoStudentEmail, LucideIcons.graduationCap)),
-            ],
+          // Side by side when there is room, stacked on a phone.
+          LayoutBuilder(
+            builder: (context, box) {
+              final meera = button('Sign in as Meera', AppConstants.demoTeacherEmail, LucideIcons.presentation);
+              final aarav = button('Sign in as Aarav', AppConstants.demoStudentEmail, LucideIcons.graduationCap);
+              if (box.maxWidth < 380) {
+                return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [meera, const SizedBox(height: 8), aarav]);
+              }
+              return Row(children: [Expanded(child: meera), const SizedBox(width: 8), Expanded(child: aarav)]);
+            },
           ),
           const SizedBox(height: 8),
           Text('Meera is a teacher (Physics). Aarav is one of her students.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
