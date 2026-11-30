@@ -24,9 +24,12 @@ class GoogleAuthService {
   Future<void> initialize({String? clientId, String? serverClientId}) async {
     if (_isInitialized) return;
     try {
+      String? orNull(String? v) => (v == null || v.isEmpty) ? null : v;
+      // google_sign_in_web asserts serverClientId == null: on web the ID token
+      // audience is the page's clientId, so only mobile gets a serverClientId.
       await _gs.initialize(
-        clientId: kIsWeb ? clientId : null,
-        serverClientId: serverClientId ?? clientId,
+        clientId: kIsWeb ? orNull(clientId) : null,
+        serverClientId: kIsWeb ? null : orNull(serverClientId ?? clientId),
       );
       _gs.attemptLightweightAuthentication();
       _isInitialized = true;

@@ -1,5 +1,5 @@
 import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 
 class AppConstants {
   static const String appName = 'Tarklo';
@@ -28,6 +28,15 @@ class AppConstants {
     if (googleWebClientId.isNotEmpty) return googleWebClientId;
     return googleSignInClientId;
   }
+
+  /// The hackathon judges' banner on the sign-in screen, with one-tap sign in to the seeded
+  /// demo accounts (tarklo-server/cmd/seed). Off in real builds: the demo deploy turns it on
+  /// with --dart-define=JUDGE_BANNER=true, and local debug runs always show it.
+  static const bool _judgeBannerDefine = bool.fromEnvironment('JUDGE_BANNER');
+  static bool get showJudgeBanner => _judgeBannerDefine || kDebugMode;
+  static const String demoTeacherEmail = 'meera.iyer@example.com';
+  static const String demoStudentEmail = 'aarav.shah@email.com';
+  static const String demoPassword = 'Password123!';
 
   static Duration otpTimeOutDuration = const Duration(minutes: 2);
 }

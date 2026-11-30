@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/constants/app_constants.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../i18n/sign_in_strings.dart';
@@ -6,6 +7,7 @@ import '../state/sign_in_flow.dart';
 import 'auth_bits.dart';
 import 'card_scope.dart';
 import 'google_button.dart';
+import 'judge_banner.dart';
 import 'sent_views.dart';
 import 'sign_in_views.dart';
 
@@ -43,6 +45,13 @@ class SignInCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (AppConstants.showJudgeBanner)
+            rise(
+              Collapse(
+                open: chrome,
+                child: Padding(padding: const EdgeInsets.only(bottom: 24), child: JudgeBanner(c: c)),
+              ),
+            ),
           rise(
             Semantics(
               header: true,

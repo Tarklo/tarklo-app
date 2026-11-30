@@ -5,12 +5,15 @@ import '../state/sign_in_flow.dart';
 
 /// What the page does that needs its context (the auth bloc, the router, url_launcher).
 class SignInActions {
-  const SignInActions({required this.submitEmail, required this.verified, required this.startGoogle, required this.openGmail});
+  const SignInActions({required this.submitEmail, required this.verified, required this.startGoogle, required this.openGmail, required this.signInAs});
 
   final VoidCallback submitEmail;
   final VoidCallback verified;
   final VoidCallback startGoogle;
   final VoidCallback openGmail;
+
+  /// Sign in to a seeded demo account: email, password.
+  final void Function(String email, String password) signInAs;
 }
 
 /// Everything a step view needs, in one value.

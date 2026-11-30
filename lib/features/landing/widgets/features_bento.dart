@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/rendering.dart';
+
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,13 +37,10 @@ class FeaturesBento extends StatelessWidget {
     );
     final b5 = _Block(index: 2, color: tk.paperRaised, border: tk.rule, builder: (h, inView) => const _Plans());
 
-    Widget row(List<(int, Widget)> cells) => IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (i, (flex, cell)) in cells.indexed) ...[if (i > 0) const SizedBox(width: 20), Expanded(flex: flex, child: cell)],
-        ],
-      ),
+    Widget row(List<(int, Widget)> cells) => _EqualHeightRow(
+      gap: 20,
+      flexes: [for (final (flex, _) in cells) flex],
+      children: [for (final (_, cell) in cells) cell],
     );
 
     final List<Widget> grid;
@@ -78,6 +78,81 @@ class FeaturesBento extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A row whose children share the tallest one's height. Unlike IntrinsicHeight + Row it
+/// measures children by really laying them out, so a title that wraps to two lines can't
+/// leave a block shorter than its content.
+class _EqualHeightRow extends MultiChildRenderObjectWidget {
+  const _EqualHeightRow({required this.gap, required this.flexes, required super.children});
+
+  final double gap;
+  final List<int> flexes;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderEqualHeightRow(gap, flexes);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderEqualHeightRow renderObject) {
+    renderObject
+      ..gap = gap
+      ..flexes = flexes;
+  }
+}
+
+class _RenderEqualHeightRow extends RenderBox with ContainerRenderObjectMixin<RenderBox, ContainerBoxParentData<RenderBox>>, RenderBoxContainerDefaultsMixin<RenderBox, ContainerBoxParentData<RenderBox>> {
+  _RenderEqualHeightRow(this._gap, this._flexes);
+
+  double _gap;
+  List<int> _flexes;
+
+  set gap(double v) {
+    if (v == _gap) return;
+    _gap = v;
+    markNeedsLayout();
+  }
+
+  set flexes(List<int> v) {
+    if (listEquals(v, _flexes)) return;
+    _flexes = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! MultiChildLayoutParentData) child.parentData = MultiChildLayoutParentData();
+  }
+
+  List<double> _widths(double maxWidth) {
+    final total = _flexes.fold<int>(0, (a, b) => a + b);
+    final free = maxWidth - _gap * (_flexes.length - 1);
+    return [for (final f in _flexes) free * f / total];
+  }
+
+  @override
+  void performLayout() {
+    final widths = _widths(constraints.maxWidth);
+    var height = 0.0;
+    var i = 0;
+    for (var c = firstChild; c != null; c = childAfter(c), i++) {
+      c.layout(BoxConstraints.tightFor(width: widths[i]), parentUsesSize: true);
+      height = math.max(height, c.size.height);
+    }
+    var x = 0.0;
+    i = 0;
+    for (var c = firstChild; c != null; c = childAfter(c), i++) {
+      if (c.size.height != height) c.layout(BoxConstraints.tight(Size(widths[i], height)), parentUsesSize: true);
+      (c.parentData! as ContainerBoxParentData<RenderBox>).offset = Offset(x, 0);
+      x += widths[i] + _gap;
+    }
+    size = constraints.constrain(Size(constraints.maxWidth, height));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }
 
 /// A bento block: `radius` 24, 28px padding, at least 280px tall, lifting 4px on hover. It
@@ -565,13 +640,13 @@ class _AttendanceGridState extends State<_AttendanceGrid> {
               AttendanceMark.late => tk.coralSoft,
               AttendanceMark.absent => tk.paperSunk,
             };
-      return AspectRatio(
-        aspectRatio: 1,
-        child: AnimatedContainer(
-          duration: TkMotion.of(context, const Duration(milliseconds: 300)),
-          curve: TkMotion.easeOut,
-          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(6)),
-        ),
+      // Fixed height, not AspectRatio: the bento row is an IntrinsicHeight, which can't measure
+      // AspectRatio inside Expanded and left the block 31px short.
+      return AnimatedContainer(
+        height: 32,
+        duration: TkMotion.of(context, const Duration(milliseconds: 300)),
+        curve: TkMotion.easeOut,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(6)),
       );
     }
 

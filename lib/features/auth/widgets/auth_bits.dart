@@ -70,6 +70,11 @@ class SwapText extends StatelessWidget {
   }
 }
 
+/// The Sign in / Create account switch: the tab pill slides and the fields below open or
+/// close on this same duration and curve, so the two read as one movement.
+const Duration kModeSwitchDuration = Duration(milliseconds: 380);
+const Curve kModeSwitchCurve = Curves.easeInOutCubic;
+
 /// A field appearing or leaving: the height opens from 0 (280 ms), then the content fades
 /// in. While closed it takes no focus and says nothing to screen readers.
 class Collapse extends StatefulWidget {
@@ -83,13 +88,17 @@ class Collapse extends StatefulWidget {
 }
 
 class _CollapseState extends State<Collapse> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: TkMotion.field, value: widget.open ? 1 : 0);
+  // The card is centred, so this height change moves everything around it. TkMotion.easeOut
+  // gets most of the way in the first ~50ms and read as a snap; ease in and out reads as a slide.
+  static const _duration = kModeSwitchDuration;
+
+  late final AnimationController _c = AnimationController(vsync: this, duration: _duration, value: widget.open ? 1 : 0);
 
   @override
   void didUpdateWidget(covariant Collapse old) {
     super.didUpdateWidget(old);
     if (old.open == widget.open) return;
-    _c.duration = TkMotion.of(context, TkMotion.field);
+    _c.duration = TkMotion.of(context, _duration);
     widget.open ? _c.forward() : _c.reverse();
   }
 
@@ -101,11 +110,11 @@ class _CollapseState extends State<Collapse> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    final size = CurvedAnimation(parent: _c, curve: TkMotion.easeOut);
+    final size = CurvedAnimation(parent: _c, curve: kModeSwitchCurve);
     final fade = CurvedAnimation(
       parent: _c,
-      curve: const Interval(.3, 1, curve: TkMotion.easeOut),
-      reverseCurve: const Interval(.3, 1),
+      curve: const Interval(.35, 1, curve: Curves.easeOut),
+      reverseCurve: const Interval(0, .6),
     );
     return ExcludeFocus(
       excluding: !widget.open,
@@ -173,8 +182,8 @@ class ModeTabs extends StatelessWidget {
           Positioned.fill(
             child: AnimatedAlign(
               alignment: selected == 0 ? Alignment.centerLeft : Alignment.centerRight,
-              duration: TkMotion.of(context, const Duration(milliseconds: 320)),
-              curve: TkMotion.spring,
+              duration: TkMotion.of(context, kModeSwitchDuration),
+              curve: kModeSwitchCurve,
               child: FractionallySizedBox(
                 widthFactor: .5,
                 heightFactor: 1,
