@@ -12,5 +12,26 @@
         "destination": "/index.html"
       }
     ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "omega-moonlight-455113-f1",
+          "appId": "1:354511853358:android:2a5493802daf09f4394cbf",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "omega-moonlight-455113-f1",
+          "configurations": {
+            "android": "1:354511853358:android:2a5493802daf09f4394cbf",
+            "ios": "1:354511853358:ios:24b59480fd147f4e394cbf",
+            "web": "1:354511853358:web:b84687e98df3f7d2394cbf"
+          }
+        }
+      }
+    }
   }
 }

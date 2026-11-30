@@ -6,20 +6,14 @@ class AppConstants {
   static const double desktopScaleWidth = 1960;
   static const double mobileScaleWidth = 450;
 
-  static const bool isDebug = true;
+  /// Set at build time with `--dart-define=API_BASE_URL=https://host/api/v1`.
+  /// Empty means local development: the server on port 8080.
+  static const String _apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
   static String get backendDomain {
-    if (isDebug) {
-      if (kIsWeb) {
-        return 'http://localhost:8080/api/v1';
-      } else if (Platform.isAndroid) {
-        return 'http://10.0.2.2:8080/api/v1';
-      } else {
-        return 'http://localhost:8080/api/v1';
-      }
-    } else {
-      return 'https://lumenslate-backend-656295791473.asia-south1.run.app/api/v1';
-    }
+    if (_apiBaseUrl.isNotEmpty) return _apiBaseUrl;
+    if (!kIsWeb && Platform.isAndroid) return 'http://10.0.2.2:8080/api/v1';
+    return 'http://localhost:8080/api/v1';
   }
 
   static const String googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');

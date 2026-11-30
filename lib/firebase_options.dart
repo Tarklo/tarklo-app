@@ -47,32 +47,29 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyB8olHHNeUI3Vgc_Po2NoULX0tFwr6yvOY',
-    appId: '1:287658179545:web:6fc8a5eea7ad7ecc87f7c8',
-    messagingSenderId: '287658179545',
-    projectId: 'lumenslate-30f66',
-    authDomain: 'lumenslate-30f66.firebaseapp.com',
-    storageBucket: 'lumenslate-30f66.firebasestorage.app',
-    measurementId: 'G-ZRS4Z9T7GZ',
+    apiKey: 'AIzaSyBuQn1jscTtohbYtJ-aSmpqHu_kCsDWZNI',
+    appId: '1:354511853358:web:b84687e98df3f7d2394cbf',
+    messagingSenderId: '354511853358',
+    projectId: 'omega-moonlight-455113-f1',
+    authDomain: 'omega-moonlight-455113-f1.firebaseapp.com',
+    storageBucket: 'omega-moonlight-455113-f1.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyB1gRS9XF6MmBfrXWyEfOkZhxDSJt4Zdeo',
-    appId: '1:287658179545:android:b06e76e9ffb0ac0d87f7c8',
-    messagingSenderId: '287658179545',
-    projectId: 'lumenslate-30f66',
-    storageBucket: 'lumenslate-30f66.firebasestorage.app',
+    apiKey: 'AIzaSyBY52wWet88RxClA5l8jcxStGM2wj3SFXg',
+    appId: '1:354511853358:android:2a5493802daf09f4394cbf',
+    messagingSenderId: '354511853358',
+    projectId: 'omega-moonlight-455113-f1',
+    storageBucket: 'omega-moonlight-455113-f1.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCb4-PNArXfcAqPbfJ5OstM5LcwrB3bl-s',
-    appId: '1:287658179545:ios:f3d6da77805e464987f7c8',
-    messagingSenderId: '287658179545',
-    projectId: 'lumenslate-30f66',
-    storageBucket: 'lumenslate-30f66.firebasestorage.app',
-    androidClientId: '287658179545-chksfenutl0v9qmmf77suik3svl9nbgg.apps.googleusercontent.com',
-    iosClientId: '287658179545-csmcsuto4jm0e35763rb6fua5mcvqa1j.apps.googleusercontent.com',
-    iosBundleId: 'com.harentortoise.lumenslate',
+    apiKey: 'AIzaSyBhlULLlnPoSd9K7duE8EUrFh8-Mo84Ds8',
+    appId: '1:354511853358:ios:24b59480fd147f4e394cbf',
+    messagingSenderId: '354511853358',
+    projectId: 'omega-moonlight-455113-f1',
+    storageBucket: 'omega-moonlight-455113-f1.firebasestorage.app',
+    iosBundleId: 'com.tarklo.app',
   );
 
 }

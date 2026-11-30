@@ -16,7 +16,7 @@
 
 # Tarklo specific
 -keep class com.tarklo.** { *; }
--keep class com.harentortoise.lumenslate.** { *; }
+-keep class com.tarklo.app.** { *; }
 
 # Gson (if used)
 -keepattributes Signature
