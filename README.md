@@ -162,10 +162,10 @@ The app needs `tarklo-server` running at `http://localhost:8080`. For Zuro and P
 ```bash
 flutter pub get
 cp .env.example .env            # set GOOGLE_WEB_CLIENT_ID for Google sign-in
-make run                        # Chrome on http://localhost:5000
+make run                        # Chrome on http://localhost:3000
 ```
 
-`make run` pins the web port to 5000. Flutter otherwise picks a new port on every launch, and Google
+`make run` pins the web port to 3000. Flutter otherwise picks a new port on every launch, and Google
 sign-in only works from origins listed on the OAuth client. Use `make run PORT=5001` to change it,
 and `make run API_BASE_URL=https://host/api/v1` to point at a deployed server.
 

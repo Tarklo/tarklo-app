@@ -1,6 +1,6 @@
 # Flutter picks a random web port on every launch, which breaks Google sign-in (the origin
-# must be authorised in Google Cloud). Port 5000 is on the OAuth client's allowed origins.
-PORT ?= 5000
+# must be authorised in Google Cloud). Add http://localhost:3000 to the OAuth client's authorised JavaScript origins.
+PORT ?= 3000
 
 .PHONY: run build
 
