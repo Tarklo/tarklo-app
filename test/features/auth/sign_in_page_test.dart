@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
+import 'package:tarklo/constants/app_constants.dart';
 import 'package:tarklo/features/auth/reset_password_page.dart';
 import 'package:tarklo/features/auth/state/auth_links.dart';
 import 'package:tarklo/features/auth/state/sign_in_flow.dart';
@@ -19,10 +20,15 @@ import 'fakes.dart';
 
 late FakeAuthLinks links;
 
+/// Tests run as debug builds, where the judges' banner would show and push the form down;
+/// they pin it off unless a test is about the banner.
+void pinJudgeBanner(bool shown) => AppConstants.judgeBannerOverride = shown;
+
 Future<GoRouter> pumpApp(WidgetTester tester, {String location = '/sign-in', Size size = const Size(1280, 800), bool reduceMotion = false}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  AppConstants.judgeBannerOverride ??= false;
   final router = GoRouter(
     initialLocation: location,
     routes: [
@@ -82,7 +88,33 @@ void main() {
     SignInFlow.session = SignInFlow(links: links, memory: MapSignInMemory());
   });
 
-  tearDown(() => SignInFlow.session = null);
+  tearDown(() {
+    SignInFlow.session = null;
+    AppConstants.judgeBannerOverride = null;
+  });
+
+  testWidgets('the judges banner offers the seeded teacher and student and fills the form', (tester) async {
+    pinJudgeBanner(true);
+    await pumpApp(tester);
+    expect(find.text('Welcome, judges'), findsOneWidget);
+    expect(find.text('Sign in as Meera'), findsOneWidget);
+    expect(find.text('Sign in as Aarav'), findsOneWidget);
+
+    // What the button does before it sends the sign-in: fills the form and shows the spinner.
+    final flow = SignInFlow.session;
+    expect(flow.beginDemoSignIn(AppConstants.demoTeacherEmail, AppConstants.demoPassword), isTrue);
+    await tester.pump();
+    expect(flow.email.text, AppConstants.demoTeacherEmail);
+    expect(flow.password.text, AppConstants.demoPassword);
+    expect(flow.state.busy, SignInAction.signIn);
+    expect(flow.beginDemoSignIn(AppConstants.demoStudentEmail, AppConstants.demoPassword), isFalse, reason: 'one sign-in at a time');
+  });
+
+  testWidgets('the judges banner is hidden when switched off', (tester) async {
+    pinJudgeBanner(false);
+    await pumpApp(tester);
+    expect(find.text('Welcome, judges'), findsNothing);
+  });
 
   testWidgets('desktop shows the exercise book and the form', (tester) async {
     await pumpApp(tester);

@@ -72,6 +72,14 @@ class ApiClient {
     return dio.fetch<dynamic>(options.copyWith(extra: {...options.extra, _retriedKey: true}));
   }
 
+  /// Refreshes the session once, shared with any refresh already running. For requests that
+  /// don't go through [dio] (the web's streaming `fetch`). Returns false when it can't.
+  Future<bool> refreshTokens() {
+    final refreshToken = AuthSession.instance.refreshToken;
+    if (refreshToken == null || refreshToken.isEmpty) return Future.value(false);
+    return _refreshTokens();
+  }
+
   Future<bool> _refreshTokens() async {
     final pending = _refreshing;
     if (pending != null) return pending.future;

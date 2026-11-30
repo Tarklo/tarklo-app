@@ -1,4 +1,4 @@
-package com.harentortoise.lumenslate
+package com.tarklo.app
 
 import io.flutter.embedding.android.FlutterActivity
 

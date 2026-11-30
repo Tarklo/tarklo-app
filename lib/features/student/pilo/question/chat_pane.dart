@@ -38,7 +38,7 @@ class _ChatPaneState extends State<ChatPane> {
   void didUpdateWidget(covariant ChatPane old) {
     super.didUpdateWidget(old);
     final s = widget.state, o = old.state;
-    if (s.messages.length != o.messages.length || s.handoffOpen != o.handoffOpen || s.doubt?.thread.length != o.doubt?.thread.length || s.awaitingReply != o.awaitingReply) {
+    if (s.messages.length != o.messages.length || s.handoffOpen != o.handoffOpen || s.doubt?.thread.length != o.doubt?.thread.length || s.awaitingReply != o.awaitingReply || (s.replyDraft == null) != (o.replyDraft == null) || s.escalation != o.escalation) {
       _toEnd();
     }
   }
@@ -112,6 +112,50 @@ class _ChatPaneState extends State<ChatPane> {
           ),
         ),
       for (final m in s.messages) m.role == PiloRole.student ? _StudentBubble(text: m.text) : _PiloBubble(text: m.text, hint: m.hint),
+      if (s.replyDraft != null)
+        _PiloBubble(text: s.replyDraft!)
+      else if (s.sending && s.messages.isNotEmpty && s.messages.last.role == PiloRole.student)
+        Semantics(
+          liveRegion: true,
+          label: 'Pilo is thinking',
+          child: const Align(
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                PiloMascot(state: MascotState.working, size: 28, disc: true),
+                SizedBox(width: 8),
+                TkTypingDots(),
+              ],
+            ),
+          ),
+        ),
+      if (s.escalation != null && !s.handoffOpen && !doubtOpen)
+        Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          decoration: BoxDecoration(
+            color: tk.paperRaised,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: tk.rule, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('$teacher can help with this', style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink)),
+              const SizedBox(height: 4),
+              Text(s.escalation!, style: TkType.sans(fontSize: 13.5, color: tk.ink)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  TkButton(label: 'Ask $teacher', icon: LucideIcons.send, size: TkButtonSize.sm, onPressed: widget.cubit.openHandoff),
+                  TkButton(label: 'Not now', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: widget.cubit.dismissEscalation),
+                ],
+              ),
+            ],
+          ),
+        ),
       if (s.awaitingReply)
         Align(
           alignment: Alignment.centerLeft,
@@ -131,7 +175,7 @@ class _ChatPaneState extends State<ChatPane> {
         ),
       if (s.doubt != null) DoubtSentCard(doubt: s.doubt!, teacher: teacher, onNext: next == null ? null : () => widget.onOpen(next)),
       for (final r in s.teacherReplies) _TeacherBubble(name: r.author.name.isEmpty ? teacher : r.author.name, text: r.text),
-      if (s.handoffOpen) HandOffCard(state: s, cubit: widget.cubit, initialText: _lastOwnWords),
+      if (s.handoffOpen) HandOffCard(state: s, cubit: widget.cubit, initialText: s.escalation ?? _lastOwnWords),
     ];
 
     return Column(

@@ -22,6 +22,7 @@ class PiloFakeServer implements HttpClientAdapter {
     final handler = routes['${options.method} ${options.path}'];
     if (handler == null) return _json({'error': 'not found'}, 404);
     final result = handler(options);
+    if (result is ResponseBody) return result;
     if (result is FakeFailure) {
       if (result.status == 0) throw DioException.connectionError(requestOptions: options, reason: 'offline');
       return _json({'error': 'failed'}, result.status);

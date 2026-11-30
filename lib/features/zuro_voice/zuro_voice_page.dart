@@ -9,19 +9,21 @@ import 'state/voice_cubit.dart';
 import 'widgets/side_panel.dart';
 import 'widgets/stage.dart';
 
-/// Talk to Zuro: the teacher speaks to Zuro in Hindi, Hinglish or English. Voice needs the Zuro
-/// service, which isn't connected yet, so this screen lays out the conversation honestly: an empty
-/// transcript that explains itself, the mic (which says Zuro can't listen yet), "Try saying" lines
-/// that explain what Zuro will do, and the read-back card, log and response times, all empty.
+/// Talk to Zuro: the teacher speaks to Zuro in Hindi, Hinglish or English over Gemini Live. The
+/// transcript fills in as Zuro hears and answers, changes come with a read-back card, and the
+/// side panel logs each step and the measured response times. If Zuro can't be reached, it says so.
 class ZuroVoicePage extends StatefulWidget {
-  const ZuroVoicePage({super.key});
+  const ZuroVoicePage({super.key, this.create});
+
+  /// Tests pass a cubit with fake voice plumbing.
+  final VoiceCubit Function()? create;
 
   @override
   State<ZuroVoicePage> createState() => _ZuroVoicePageState();
 }
 
 class _ZuroVoicePageState extends State<ZuroVoicePage> {
-  final _cubit = VoiceCubit();
+  late final VoiceCubit _cubit = widget.create?.call() ?? VoiceCubit();
 
   @override
   void dispose() {
@@ -97,7 +99,7 @@ class _VoiceHeader extends StatelessWidget {
                 checked: l == s.language,
                 onTap: () {
                   cubit.chooseLanguage(l);
-                  TkToast.show(context, 'Zuro will answer in ${l.label} once voice is connected. You can speak any of these.', icon: LucideIcons.languages);
+                  TkToast.show(context, 'Zuro will answer in ${l.label} when you speak it. You can mix languages too.', icon: LucideIcons.languages);
                 },
               ),
           ],

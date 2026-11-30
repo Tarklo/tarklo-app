@@ -18,9 +18,9 @@ const docsLoadError = "Couldn't load your documents. Check your connection and t
 
 /// Chats, the open conversation, its context and the teacher's documents.
 ///
-/// Replies come from the Zuro service, which isn't connected yet: `sendMessage` stores the
-/// teacher's message and answers `reply: null`. The screen then shows Zuro reading for a
-/// moment and an inline "not connected" line, never a made-up answer.
+/// Replies stream from the Zuro service through the server: the reply grows token by token, with
+/// steps, a result card and read-backs for changes. When the AI can't answer, the screen shows
+/// Zuro waiting with an inline "not connected" line, never a made-up answer.
 class ZuroCubit extends Cubit<ZuroState> {
   ZuroCubit({
     TarkloApi? api,
@@ -52,6 +52,12 @@ class ZuroCubit extends Cubit<ZuroState> {
   /// Bumps on Stop, so a late answer to the stopped message doesn't wake Zuro again.
   int _sendGen = 0;
   int _listGen = 0;
+
+  /// The reply being streamed, so Stop and leaving the chat can cancel it.
+  StreamIterator<ChatStreamEvent<ChatMessage>>? _reply;
+
+  /// The teacher message whose reply is on its way, so Stop can mark it.
+  String? _activeKey;
 
   Future<void> load({int? chatId}) => Future.wait([loadChats(), loadDocuments(), _loadGreeting(), openChat(chatId)]);
 
@@ -157,6 +163,8 @@ class ZuroCubit extends Cubit<ZuroState> {
     if (_opened && !force && chatId == state.selectedChatId && state.threadStatus != LoadStatus.error) return;
     _opened = true;
     final view = ++_view;
+    // Leaving a chat mid-reply stops listening; the server still saves the reply.
+    if (_reply != null) _cancelReply();
     _phaseTimer?.cancel();
     if (chatId == null) {
       emit(
@@ -200,13 +208,16 @@ class ZuroCubit extends Cubit<ZuroState> {
 
   Future<void> retryThread() => openChat(state.selectedChatId, force: true);
 
-  /// Sends the teacher's message. A new chat is created first and opened.
+  /// Sends the teacher's message (creating and opening a new chat first) and streams Zuro's reply
+  /// into the thread as it is written. When the AI can't answer, the not-connected notice shows
+  /// instead, never a made-up reply.
   Future<void> send(String raw) async {
     final text = raw.trim();
     if (text.isEmpty || state.phase.busy || state.threadStatus != LoadStatus.loaded) return;
     final view = _view;
     final gen = ++_sendGen;
     final key = 'local${_seq++}';
+    final replyKey = 'r$key';
     final started = DateTime.now();
     final chips = state.context;
     var chatId = state.selectedChatId;
@@ -220,6 +231,21 @@ class ZuroCubit extends Cubit<ZuroState> {
         phase: ZuroPhase.processing,
       ),
     );
+    _activeKey = key;
+    var saved = false, finished = false, hasReply = false;
+    bool live() => !isClosed && gen == _sendGen && view == _view;
+    StreamIterator<ChatStreamEvent<ChatMessage>>? reply;
+
+    // The reply row appears with the first sign of an answer, after Zuro has held "reading".
+    Future<bool> ensureReply() async {
+      if (hasReply) return true;
+      await _hold(started);
+      if (!live()) return false;
+      hasReply = true;
+      emit(state.copyWith(items: [...state.items, StreamingItem(key: replyKey)], phase: ZuroPhase.working));
+      return true;
+    }
+
     try {
       if (chatId == null) {
         final chat = await api.zuro.createChat(context: chips.isEmpty ? null : chips);
@@ -228,37 +254,118 @@ class ZuroCubit extends Cubit<ZuroState> {
         _putChat(chat, top: true);
         if (view == _view) emit(state.copyWith(selectedChatId: chat.id, current: chat, draftContext: const [], freshChatId: chat.id));
       }
-      final sent = await api.zuro.sendMessage(chatId, text: text, context: chips.isEmpty ? null : chips);
-      await _hold(started);
-      if (isClosed) return;
-      _touchChat(chatId, sent.message);
-      if (view != _view) return;
-      final stopped = gen != _sendGen;
-      final items = _updateItem(key, (t) => t.copyWith(message: sent.message, status: stopped ? SendStatus.stopped : SendStatus.sent));
-      final reply = sent.reply;
-      if (stopped) {
-        emit(state.copyWith(items: items));
-      } else if (reply == null) {
-        emit(state.copyWith(items: [...items, NoticeItem('n$key')], phase: ZuroPhase.waiting));
-      } else {
-        emit(state.copyWith(items: [...items, ZuroItem(reply)], phase: ZuroPhase.working));
-        _phaseTimer = Timer(const Duration(milliseconds: 600), () {
-          if (isClosed || state.phase != ZuroPhase.working) return;
-          emit(state.copyWith(phase: ZuroPhase.done));
-          _phaseTimer = Timer(const Duration(milliseconds: 1600), () {
-            if (!isClosed && state.phase == ZuroPhase.done) emit(state.copyWith(phase: ZuroPhase.idle));
-          });
-        });
+      if (!live()) {
+        if (!isClosed && view == _view) emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(status: SendStatus.stopped))));
+        return;
       }
+      reply = _reply = StreamIterator(api.zuro.streamMessage(chatId, text: text, context: chips.isEmpty ? null : chips));
+      while (await reply.moveNext()) {
+        if (!live()) break;
+        switch (reply.current) {
+          case StreamMessage(:final message):
+            saved = true;
+            _touchChat(chatId, message);
+            emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(message: message, status: SendStatus.sent))));
+          case StreamToken(text: final chunk):
+            if (await ensureReply()) _updateReply(replyKey, (r) => r.copyWith(text: r.text + chunk));
+          case StreamStep(text: final step):
+            if (await ensureReply()) _updateReply(replyKey, (r) => r.copyWith(steps: [...r.steps, step]));
+          case StreamCard(:final card):
+            if (await ensureReply()) _updateReply(replyKey, (r) => r.copyWith(card: card));
+          case StreamNeedsConfirmation(:final actionId, :final readBack):
+            if (await ensureReply()) {
+              emit(state.copyWith(items: [...state.items, ConfirmItem(key: 'c$key', actionId: actionId, readBack: readBack)]));
+            }
+          case StreamEscalation():
+            break;
+          case StreamDone(:final message):
+            finished = true;
+            await _hold(started);
+            if (!live()) break;
+            _landReply(replyKey, message, hasReply);
+            _touchChat(chatId, message);
+          case StreamError(:final unavailable):
+            finished = true;
+            await _hold(started);
+            if (!live()) break;
+            if (!saved) {
+              emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)), phase: ZuroPhase.idle));
+            } else if (unavailable) {
+              final items = [
+                for (final i in state.items)
+                  if (i is StreamingItem && i.key == replyKey)
+                    if (i.isEmpty) null else i.copyWith(status: ReplyStatus.cutOff)
+                  else
+                    i,
+              ].whereType<ThreadItem>().toList();
+              emit(state.copyWith(items: [...items, NoticeItem('n$key')], phase: ZuroPhase.waiting));
+            } else {
+              if (!hasReply) emit(state.copyWith(items: [...state.items, StreamingItem(key: replyKey)]));
+              _updateReply(replyKey, (r) => r.copyWith(status: ReplyStatus.failed));
+              emit(state.copyWith(phase: ZuroPhase.idle));
+            }
+        }
+        if (finished) break;
+      }
+      if (!finished && live()) _endedEarly(key, replyKey, saved: saved, hasReply: hasReply);
     } catch (_) {
-      if (isClosed || view != _view) return;
-      emit(
-        state.copyWith(
-          items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)),
-          phase: gen == _sendGen ? ZuroPhase.idle : null,
-        ),
-      );
+      if (!live()) return;
+      _endedEarly(key, replyKey, saved: saved, hasReply: hasReply);
+    } finally {
+      if (_activeKey == key) _activeKey = null;
+      if (identical(_reply, reply)) _reply = null;
+      if (reply != null) unawaited(reply.cancel());
     }
+  }
+
+  /// The stream stopped without `done` or `error`: the message never got there, or the
+  /// connection dropped mid-reply (the server still saves the reply; reopening shows it).
+  void _endedEarly(String key, String replyKey, {required bool saved, required bool hasReply}) {
+    if (!saved) {
+      emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)), phase: ZuroPhase.idle));
+      return;
+    }
+    if (!hasReply) emit(state.copyWith(items: [...state.items, StreamingItem(key: replyKey)]));
+    _updateReply(replyKey, (r) => r.copyWith(status: ReplyStatus.cutOff));
+    emit(state.copyWith(phase: ZuroPhase.idle));
+  }
+
+  /// The saved reply replaces the streaming row (same key, so it doesn't re-animate).
+  void _landReply(String replyKey, ChatMessage message, bool hasReply) {
+    final saved = ZuroItem(message, key: replyKey);
+    final items = hasReply ? [for (final i in state.items) i.key == replyKey ? saved : i] : [...state.items, saved];
+    emit(state.copyWith(items: items, phase: ZuroPhase.working));
+    _phaseTimer = Timer(const Duration(milliseconds: 600), () {
+      if (isClosed || state.phase != ZuroPhase.working) return;
+      emit(state.copyWith(phase: ZuroPhase.done));
+      _phaseTimer = Timer(const Duration(milliseconds: 1600), () {
+        if (!isClosed && state.phase == ZuroPhase.done) emit(state.copyWith(phase: ZuroPhase.idle));
+      });
+    });
+  }
+
+  void _updateReply(String replyKey, StreamingItem Function(StreamingItem r) update) => emit(
+    state.copyWith(
+      items: [
+        for (final i in state.items)
+          if (i is StreamingItem && i.key == replyKey) update(i) else i,
+      ],
+    ),
+  );
+
+  /// Answers a read-back: Confirm sends "yes", Cancel sends "no". Only a pending one, when Zuro is free.
+  Future<void> answerConfirmation(String key, {required bool yes}) async {
+    final item = state.items.whereType<ConfirmItem>().where((c) => c.key == key && c.status == ConfirmStatus.pending).firstOrNull;
+    if (item == null || state.phase.busy) return;
+    emit(
+      state.copyWith(
+        items: [
+          for (final i in state.items)
+            if (i.key == key) item.copyWith(status: yes ? ConfirmStatus.confirmed : ConfirmStatus.cancelled) else i,
+        ],
+      ),
+    );
+    await send(yes ? 'yes' : 'no');
   }
 
   /// Sends a failed message again.
@@ -269,12 +376,33 @@ class ZuroCubit extends Cubit<ZuroState> {
     await send(item.text);
   }
 
-  /// Stops waiting for Zuro. Any state drops to ready on cancel.
+  /// Stops Zuro: the reply stream is cancelled and Zuro drops to ready. What arrived stays,
+  /// marked stopped.
   void stop() {
     if (!state.phase.busy) return;
+    _cancelReply();
+    emit(
+      state.copyWith(
+        items: [
+          for (final i in state.items)
+            switch (i) {
+              TeacherItem(status: SendStatus.sending || SendStatus.sent) when i.key == _activeKey => i.copyWith(status: SendStatus.stopped),
+              TeacherItem(status: SendStatus.sending) => i.copyWith(status: SendStatus.stopped),
+              StreamingItem(status: ReplyStatus.streaming) => i.copyWith(status: ReplyStatus.stopped),
+              _ => i,
+            },
+        ],
+        phase: ZuroPhase.idle,
+      ),
+    );
+  }
+
+  void _cancelReply() {
     _sendGen++;
     _phaseTimer?.cancel();
-    emit(state.copyWith(phase: ZuroPhase.idle));
+    final reply = _reply;
+    _reply = null;
+    if (reply != null) unawaited(reply.cancel());
   }
 
   /// An AI-only action was used (try again, save to a bank…): Zuro waits on its service.
@@ -473,6 +601,9 @@ class ZuroCubit extends Cubit<ZuroState> {
 
   @override
   Future<void> close() {
+    final reply = _reply;
+    _reply = null;
+    if (reply != null) unawaited(reply.cancel());
     _searchTimer?.cancel();
     _phaseTimer?.cancel();
     _highlightTimer?.cancel();

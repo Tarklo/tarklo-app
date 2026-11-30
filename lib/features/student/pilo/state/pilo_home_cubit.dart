@@ -12,9 +12,9 @@ const piloContextError = "Couldn't load your practice sets. Check your connectio
 
 /// The Pilo tab: past chats, the open chat and the student's work around it.
 ///
-/// Chats and the student's messages are stored by the server. Pilo's replies need the Pilo
-/// service, which isn't connected: `sendMessage` answers `reply: null` and the screen shows Pilo
-/// waiting with the not-connected line, never a made-up reply.
+/// Chats and messages are stored by the server; Pilo's replies stream from the Pilo service through
+/// it. When Pilo can't answer, the screen shows Pilo waiting with the not-connected line, never a
+/// made-up reply.
 class PiloHomeCubit extends Cubit<PiloHomeState> {
   PiloHomeCubit({TarkloApi? api}) : api = api ?? TarkloApi.instance, super(const PiloHomeState());
 
@@ -71,14 +71,17 @@ class PiloHomeCubit extends Cubit<PiloHomeState> {
     }
   }
 
-  /// Stores the student's message (making the chat on the first one). Returns false when it
-  /// couldn't be sent, so the composer keeps the text.
+  /// Sends the student's message (making the chat on the first one) and streams Pilo's reply into
+  /// the chat as it arrives. Returns false when the message couldn't be sent, so the composer
+  /// keeps the text. When Pilo can't answer, its turn shows the not-connected line.
   Future<bool> send(String raw) async {
     final text = raw.trim();
     if (text.isEmpty || state.sending) return false;
     final temp = PiloLine(id: _tempId--, role: PiloRole.student, text: text, at: DateTime.now(), pending: true);
-    emit(state.copyWith(lines: [...state.lines, temp], sending: true, sendError: null, notice: null));
+    final replyId = _tempId--;
+    emit(state.copyWith(lines: [...state.lines, temp], sending: true, sendError: null, notice: null, escalation: null));
     var chatId = state.selectedChatId;
+    var saved = false;
     try {
       if (chatId == null) {
         final chat = await api.pilo.createChat(title: shortTitle(text), kind: PiloChatKind.text);
@@ -89,31 +92,94 @@ class PiloHomeCubit extends Cubit<PiloHomeState> {
         _view++;
         emit(state.copyWith(selectedChatId: chat.id));
       }
-      final sent = await api.pilo.sendMessage(chatId, text);
-      if (isClosed) return true;
-      final chat = _find(chatId);
-      if (chat != null) _putChat(chat.copyWith(preview: text, lastMessageAt: sent.message.createdAt));
-      if (state.selectedChatId == chatId) {
-        emit(
-          state.copyWith(
-            lines: [
-              for (final l in state.lines)
-                if (l.id == temp.id) PiloLine.of(sent.message) else l,
-              if (sent.reply != null) PiloLine.of(sent.reply!),
-            ],
-            sending: false,
-          ),
-        );
-      } else {
-        emit(state.copyWith(sending: false));
+      await for (final event in api.pilo.streamMessage(chatId, text)) {
+        if (isClosed) return saved;
+        final here = state.selectedChatId == chatId;
+        switch (event) {
+          case StreamMessage(:final message):
+            saved = true;
+            final chat = _find(chatId);
+            if (chat != null) _putChat(chat.copyWith(preview: text, lastMessageAt: message.createdAt));
+            if (here) emit(state.copyWith(lines: _replace(temp.id, PiloLine.of(message))));
+          case StreamToken(text: final chunk):
+            if (!here) break;
+            final line = state.lines.where((l) => l.id == replyId).firstOrNull;
+            emit(
+              state.copyWith(
+                lines: line == null
+                    ? [...state.lines, PiloLine(id: replyId, role: PiloRole.pilo, text: chunk, at: DateTime.now(), streaming: true)]
+                    : _replace(replyId, line.withText(line.text + chunk)),
+              ),
+            );
+          case StreamEscalation(:final summary):
+            if (here && summary.trim().isNotEmpty) emit(state.copyWith(escalation: PiloEscalation(summary: summary.trim(), chatId: chatId)));
+          case StreamDone(:final message):
+            if (here) {
+              final exists = state.lines.any((l) => l.id == replyId);
+              emit(state.copyWith(lines: exists ? _replace(replyId, PiloLine.of(message)) : [...state.lines, PiloLine.of(message)]));
+            }
+          case StreamError():
+            // Drop a half reply; Pilo's turn then says it couldn't answer.
+            if (here) emit(state.copyWith(lines: [...state.lines.where((l) => l.id != replyId)]));
+            if (!saved) throw ApiException(piloSendError);
+          case StreamStep() || StreamCard() || StreamNeedsConfirmation():
+            break;
+        }
       }
+      if (isClosed) return saved;
+      if (!saved) throw ApiException(piloSendError);
+      // A reply cut off mid-way is dropped; the server saves the full one for next time.
+      emit(state.copyWith(lines: [...state.lines.where((l) => l.id != replyId || !l.streaming)], sending: false));
       return true;
     } catch (_) {
-      if (isClosed) return false;
-      emit(state.copyWith(lines: [...state.lines.where((l) => l.id != temp.id)], sending: false, sendError: piloSendError));
+      if (isClosed) return saved;
+      if (saved) {
+        emit(state.copyWith(lines: [...state.lines.where((l) => l.id != replyId)], sending: false));
+        return true;
+      }
+      emit(state.copyWith(lines: [...state.lines.where((l) => l.id != temp.id && l.id != replyId)], sending: false, sendError: piloSendError));
       return false;
     }
   }
+
+  /// Sends Pilo's suggestion to the teacher as a doubt, with this chat, on the student's yes.
+  /// Returns false when the class isn't known here (the screen then points to Doubts) or it fails.
+  Future<bool> sendEscalation() async {
+    final e = state.escalation;
+    if (e == null || e.status == EscalationStatus.sending || e.status == EscalationStatus.sent) return false;
+    final classId = escalationClassId(e.chatId);
+    if (classId == null) return false;
+    final chat = _find(e.chatId);
+    emit(state.copyWith(escalation: e.copyWith(status: EscalationStatus.sending)));
+    try {
+      await api.doubts.createDoubt(
+        NewDoubtInput(classId: classId, text: e.summary, kind: DoubtKind.doubt, assignmentId: chat?.assignmentId, questionId: chat?.questionId, piloChatId: e.chatId, shareChat: true),
+      );
+      if (!isClosed) emit(state.copyWith(escalation: e.copyWith(status: EscalationStatus.sent)));
+      return true;
+    } catch (_) {
+      if (!isClosed) emit(state.copyWith(escalation: e.copyWith(status: EscalationStatus.failed)));
+      return false;
+    }
+  }
+
+  void dismissEscalation() => emit(state.copyWith(escalation: null));
+
+  /// The class a doubt from this chat goes to: its assignment's class, or the only class the
+  /// student has work in. Null when it can't be told.
+  int? escalationClassId(int chatId) {
+    final chat = _find(chatId);
+    final work = state.assignments;
+    if (chat?.assignmentId != null) {
+      for (final a in work) {
+        if (a.id == chat!.assignmentId) return a.classId;
+      }
+    }
+    final classes = {for (final a in work) a.classId};
+    return classes.length == 1 ? classes.single : null;
+  }
+
+  List<PiloLine> _replace(int id, PiloLine line) => [for (final l in state.lines) l.id == id ? line : l];
 
   /// Photo and voice need the Pilo service: show the not-connected line where it was asked.
   void showNotice(PiloNotice notice) => emit(state.copyWith(notice: notice));

@@ -5,11 +5,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/features/zuro/state/zuro_cubit.dart';
 import 'package:tarklo/features/zuro/zuro_page.dart';
+import 'package:tarklo/api/api.dart';
+import 'package:tarklo/features/zuro_voice/live/live_session.dart';
 import 'package:tarklo/features/zuro_voice/state/voice_cubit.dart';
 import 'package:tarklo/features/zuro_voice/zuro_voice_page.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../zuro/zuro_fakes.dart';
+import 'voice_live_test.dart' show FakeMic, FakePlayer;
 
 Future<GoRouter> pumpApp(WidgetTester tester, {required String location, required Widget Function(GoRouterState) zuro, Size size = const Size(1440, 1100)}) async {
   tester.view.physicalSize = size;
@@ -24,7 +27,7 @@ Future<GoRouter> pumpApp(WidgetTester tester, {required String location, require
       ),
       GoRoute(
         path: '/zuro/voice',
-        builder: (_, _) => const Scaffold(body: ZuroVoicePage()),
+        builder: (_, _) => Scaffold(body: ZuroVoicePage(create: failingVoice)),
       ),
     ],
   );
@@ -39,27 +42,32 @@ Future<GoRouter> pumpApp(WidgetTester tester, {required String location, require
   return router;
 }
 
+/// Voice whose line can't be opened, as when the Zuro service is down.
+VoiceCubit failingVoice() => VoiceCubit(
+  api: zuroApi(standardServer()),
+  deps: LiveDeps(connect: (_) async => throw ApiException('502'), mic: FakeMic.new, player: FakePlayer.new),
+);
+
 String where(GoRouter r) => r.routerDelegate.currentConfiguration.uri.toString();
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   group('VoiceCubit', () {
-    test('starts in Hinglish with nothing tried', () {
-      final c = VoiceCubit();
+    test('starts in Hinglish, idle, with nothing heard', () {
+      final c = failingVoice();
       expect(c.state.language, VoiceLanguage.hinglish);
       expect(c.state.example, isNull);
-      expect(c.state.micTried, isFalse);
+      expect(c.state.phase, VoicePhase.idle);
+      expect(c.state.lines, isEmpty);
       c.close();
     });
 
-    test('an example toggles, the mic remembers it was tried', () {
-      final c = VoiceCubit()..pickExample('test');
+    test('an example toggles', () {
+      final c = failingVoice()..pickExample('test');
       expect(c.state.example, 'test');
       c.pickExample('test');
       expect(c.state.example, isNull);
-      c.pressMic();
-      expect(c.state.micTried, isTrue);
       c.close();
     });
 
@@ -82,11 +90,11 @@ void main() {
     expect(yes.onPressed, isNull);
   });
 
-  testWidgets('the mic says Zuro can’t listen yet; nothing appears in the transcript', (tester) async {
+  testWidgets('when Zuro can’t be reached the mic says so; nothing appears in the transcript', (tester) async {
     await pumpApp(tester, location: '/zuro/voice', zuro: (_) => const Text('chat'));
     await tester.tap(find.byTooltip('Talk'));
     await tester.pumpAndSettle();
-    expect(find.textContaining("Zuro can't listen yet"), findsOneWidget);
+    expect(find.textContaining("Zuro can't listen right now"), findsOneWidget);
     expect(find.text('Waiting for the Zuro service'), findsOneWidget);
     expect(find.text('You'), findsNothing);
   });

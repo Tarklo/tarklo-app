@@ -8,6 +8,7 @@ import 'package:tarklo/api/api.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
+import '../../zuro_voice/widgets/readback_card.dart';
 import '../state/zuro_models.dart';
 import 'result_cards.dart';
 import 'zuro_bits.dart';
@@ -348,74 +349,91 @@ class NoticeBubble extends StatelessWidget {
 }
 
 /// Zuro is reading: three dots that rise in turn.
-class TypingBubble extends StatefulWidget {
+class TypingBubble extends StatelessWidget {
   const TypingBubble({super.key, required this.available});
 
   final double available;
 
   @override
-  State<TypingBubble> createState() => _TypingBubbleState();
+  Widget build(BuildContext context) => _ZuroRow(
+    available: available,
+    child: Semantics(
+      liveRegion: true,
+      label: 'Zuro is reading your message',
+      child: const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: TkTypingDots()),
+    ),
+  );
 }
 
-class _TypingBubbleState extends State<TypingBubble> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1000));
+/// Zuro's reply as it is written: steps so far, the text growing token by token (dots until
+/// the first one), and the card once it arrives. Says so when it was stopped or cut off.
+class StreamingBubble extends StatelessWidget {
+  const StreamingBubble({super.key, required this.item, required this.available});
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (TkMotion.reduced(context)) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
+  final StreamingItem item;
+  final double available;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final cubit = context.read<ZuroCubit>();
+    final writing = item.status == ReplyStatus.streaming;
     return _ZuroRow(
-      available: widget.available,
+      available: available,
       child: Semantics(
-        liveRegion: true,
-        label: 'Zuro is reading your message',
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (context, _) => Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var i = 0; i < 3; i++) ...[
-                  if (i > 0) const SizedBox(width: 4),
-                  Builder(
-                    builder: (context) {
-                      // Each dot peaks 0.15 s after the one before (1 s loop).
-                      final t = (_c.value - i * .15) % 1;
-                      final up = t < .3 ? math.sin(t / .3 * math.pi) : 0.0;
-                      return Transform.translate(
-                        offset: Offset(0, -3 * up),
-                        child: Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: tk.inkMuted.withValues(alpha: .3 + .7 * up),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ],
-            ),
-          ),
+        liveRegion: writing,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (item.steps.isNotEmpty) ...[ZuroSteps(steps: item.steps), const SizedBox(height: 10)],
+            if (item.text.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  item.text.trim(),
+                  style: TkType.sans(fontSize: 15, color: tk.ink).copyWith(height: 23 / 15),
+                ),
+              )
+            else if (writing)
+              const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: TkTypingDots()),
+            if (item.card != null) ResultCard(card: item.card!, onUnavailable: cubit.zuroUnavailable),
+            switch (item.status) {
+              ReplyStatus.streaming => const SizedBox.shrink(),
+              ReplyStatus.stopped => _note(context, 'Stopped. Zuro may still finish this in the background; reopen the chat to see it.'),
+              ReplyStatus.cutOff => _note(context, 'The connection dropped before Zuro finished. Reopen the chat in a moment to see the full reply.'),
+              ReplyStatus.failed => const ZuroInlineError(message: "Zuro couldn't finish this reply. Please ask again."),
+            },
+          ],
         ),
+      ),
+    );
+  }
+
+  Widget _note(BuildContext context, String text) => Padding(
+    padding: const EdgeInsets.only(top: 2),
+    child: Text(text, style: TkType.sans(fontSize: 12, color: context.tk.inkMuted)),
+  );
+}
+
+/// A change Zuro read back: Confirm sends "yes", Cancel sends "no". Nothing happens until then.
+class ConfirmBubble extends StatelessWidget {
+  const ConfirmBubble({super.key, required this.item, required this.available});
+
+  final ConfirmItem item;
+  final double available;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ZuroCubit>();
+    final busy = context.select((ZuroCubit c) => c.state.phase.busy);
+    final pending = item.status == ConfirmStatus.pending;
+    return _ZuroRow(
+      available: available,
+      child: ReadbackCard(
+        readBack: item.readBack,
+        answered: pending ? null : item.status == ConfirmStatus.confirmed,
+        onConfirm: busy ? null : () => cubit.answerConfirmation(item.key, yes: true),
+        onCancel: busy ? null : () => cubit.answerConfirmation(item.key, yes: false),
       ),
     );
   }

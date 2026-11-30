@@ -1,14 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:tarklo/api/client.dart';
+import 'package:tarklo/api/models/chat_stream.dart';
 import 'package:tarklo/api/models/json.dart';
 import 'package:tarklo/api/models/zuro.dart';
+import 'package:tarklo/api/stream/sse_transport.dart';
 import 'package:tarklo/repositories/api_client.dart';
+import 'package:tarklo/repositories/api_exception.dart';
 
-/// Zuro chat and document storage (teacher-only). Replies stay null until the Zuro service is connected.
+/// Zuro chats and documents (teacher-only). Replies stream from the Zuro service through the server.
 class ZuroApi {
-  ZuroApi({Dio? dio}) : _dio = dio ?? ApiClient.instance.dio;
+  ZuroApi({Dio? dio, SseTransport? sse}) : _dio = dio ?? ApiClient.instance.dio, _sse = sse ?? SseTransport.forDio(dio ?? ApiClient.instance.dio);
 
   final Dio _dio;
+  final SseTransport _sse;
 
   /// Latest message first. [q] matches the title or message text.
   Future<List<ChatSummary>> listChats({String? q}) => getJson(_dio, '/zuro/chats', query: {'q': q}, parse: (data) => readList(data, ChatSummary.fromJson));
@@ -33,6 +37,25 @@ class ZuroApi {
     },
     parse: (data) => SentMessage.fromJson(asJson(data)),
   );
+
+  /// Sends a message and streams Zuro's reply as it is written: the saved message, tokens, steps,
+  /// the card, then the saved reply (or an error). Cancelling the subscription stops the request.
+  /// A server without the stream route falls back to [sendMessage].
+  Stream<ChatStreamEvent<ChatMessage>> streamMessage(int chatId, {required String text, List<ContextChip>? context}) async* {
+    final body = {
+      'text': text,
+      if (context != null) 'context': [for (final c in context) c.toJson()],
+    };
+    try {
+      // `await for`, not `yield*`: only this way does an error status reach the catch below.
+      await for (final event in typedChatStream(_sse.post('/zuro/chats/$chatId/messages/stream', body), ChatMessage.fromJson)) {
+        yield event;
+      }
+    } on SseHttpException catch (e) {
+      if (!isMissingRoute(e.statusCode)) throw ApiException(e.message.isEmpty ? requestFailedMessage : e.message, statusCode: e.statusCode);
+      yield* fallbackChatStream(sendMessage(chatId, text: text, context: context).then((s) => (s.message, s.reply)));
+    }
+  }
 
   Future<List<ZuroDocument>> listDocuments() => getJson(_dio, '/zuro/documents', parse: (data) => readList(data, ZuroDocument.fromJson));
 

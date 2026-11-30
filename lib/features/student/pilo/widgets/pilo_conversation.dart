@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
@@ -296,7 +297,10 @@ class _Messages extends StatelessWidget {
             style: TkType.sans(fontSize: 14, color: context.tk.inkMuted),
           ),
         ),
+      if (state.sending && state.lines.isNotEmpty && state.lines.last.role == PiloRole.student && !state.lines.last.pending)
+        const TkEntrance(key: ValueKey('pilo-writing'), offset: 12, child: _PiloWriting()),
       if (state.piloTurn) const TkEntrance(key: ValueKey('pilo-turn'), offset: 12, child: _PiloTurn()),
+      if (state.escalation != null) TkEntrance(key: const ValueKey('pilo-escalation'), offset: 12, child: _Escalation(escalation: state.escalation!)),
     ];
     return ListView(
       reverse: true,
@@ -347,7 +351,7 @@ class _StudentBubble extends StatelessWidget {
   }
 }
 
-/// A stored Pilo message (only once the Pilo service writes them).
+/// A Pilo message, saved or still arriving.
 class _PiloBubble extends StatelessWidget {
   const _PiloBubble({required this.line});
 
@@ -392,6 +396,106 @@ class _PiloBubble extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Pilo is working on a reply: its hint shows once it has checked it doesn't give the answer away.
+class _PiloWriting extends StatelessWidget {
+  const _PiloWriting();
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      liveRegion: true,
+      label: 'Pilo is thinking',
+      child: const Align(
+        alignment: Alignment.centerLeft,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PiloMascot(state: MascotState.working, size: 30, disc: true),
+            SizedBox(width: 10),
+            TkTypingDots(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pilo thinks the teacher should see this. Nothing is sent until the student says so.
+class _Escalation extends StatelessWidget {
+  const _Escalation({required this.escalation});
+
+  final PiloEscalation escalation;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final cubit = context.read<PiloHomeCubit>();
+    final known = cubit.escalationClassId(escalation.chatId) != null;
+    final e = escalation;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          decoration: BoxDecoration(
+            color: tk.paperRaised,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: tk.rule, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(LucideIcons.messageCircleQuestion, size: 17, color: tk.cobalt),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      e.status == EscalationStatus.sent ? 'Sent to your teacher' : 'Your teacher can help with this',
+                      style: TkType.sans(fontSize: 14.5, fontWeight: FontWeight.w600, color: tk.ink),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(e.summary, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14)),
+              const SizedBox(height: 10),
+              if (e.status == EscalationStatus.sent)
+                TkLink(label: 'Open My doubts', icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => GoRouter.maybeOf(context)?.go('/student/doubts'))
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (known)
+                      TkButton(
+                        label: e.status == EscalationStatus.sending ? 'Sending…' : 'Send to my teacher',
+                        icon: LucideIcons.send,
+                        size: TkButtonSize.sm,
+                        onPressed: e.status == EscalationStatus.sending ? null : cubit.sendEscalation,
+                      )
+                    else
+                      TkButton(
+                        label: 'Ask in Doubts',
+                        icon: LucideIcons.arrowRight,
+                        size: TkButtonSize.sm,
+                        onPressed: () => GoRouter.maybeOf(context)?.go('/student/doubts'),
+                      ),
+                    TkButton(label: 'Not now', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: cubit.dismissEscalation),
+                    if (e.status == EscalationStatus.failed)
+                      Text("Couldn't send it. Try again.", style: TkType.sans(fontSize: 12.5, color: tk.coralInk)),
+                  ],
+                ),
+            ],
           ),
         ),
       ),

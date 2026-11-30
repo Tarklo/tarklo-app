@@ -432,6 +432,17 @@ class SignInFlow extends Cubit<SignInFlowState> {
   // ---------------------------------------------------------------------------
 
   /// Continue with Google was pressed (apps; on the web Google's own button starts it).
+  /// One-tap sign in to a seeded demo account (the judges' banner). Returns true when the page
+  /// should send AttemptEmailSignIn with what was filled in.
+  bool beginDemoSignIn(String address, String pass) {
+    if (state.busy != null) return false;
+    email.text = address;
+    password.text = pass;
+    if (state.create || state.view != SignInView.email) _show(SignInStep.signIn, phone: false, create: false, focus: null);
+    emit(state.copyWith(busy: SignInAction.signIn, errors: const {}));
+    return true;
+  }
+
   void beginGoogle() {
     if (state.busy != null) return;
     emit(state.copyWith(busy: SignInAction.google, errors: const {}));

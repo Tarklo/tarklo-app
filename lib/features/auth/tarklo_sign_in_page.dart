@@ -20,11 +20,11 @@ import 'widgets/sign_in_card.dart';
 /// /sign-in/forgot-password, /sign-in/reset-sent, /sign-in/phone-code); unknown steps show
 /// sign in.
 ///
-/// go_router builds a new page for each step, so every page renders the one session-wide
-/// [SignInFlow]. A step change animates in place on the current page (sliding tab pill,
-/// fields opening, sideways step slide), then the page commits the route; the new page
-/// already shows the same state, so the swap can't be seen. Back and forward work the
-/// other way round: the page that becomes current tells the flow which step it is.
+/// Every step is the same page (one page key in the router), rendering the one session-wide
+/// [SignInFlow]. A step change animates in place (sliding tab pill, fields opening, sideways
+/// step slide), then the page commits the route, which only updates [step]: nothing is
+/// rebuilt or faded. Back and forward work the other way round: when [step] changes under
+/// the page, it tells the flow which step it is.
 class TarkloSignInPage extends StatelessWidget {
   const TarkloSignInPage({super.key, this.step = 'sign-in'});
 
@@ -63,6 +63,13 @@ class _SignInScreenState extends State<_SignInScreen> {
     final current = _current;
     if (current && _wasCurrent != true) _arrive();
     _wasCurrent = current;
+  }
+
+  @override
+  void didUpdateWidget(covariant _SignInScreen old) {
+    super.didUpdateWidget(old);
+    // The route moved to another step on this same page (back, forward, or our own commit).
+    if (old.step != widget.step && _current) _arrive();
   }
 
   void _arrive() {
@@ -110,6 +117,12 @@ class _SignInScreenState extends State<_SignInScreen> {
     }
   }
 
+  void _signInAs(String email, String password) {
+    if (_flow.beginDemoSignIn(email, password)) {
+      context.read<AuthBloc>().add(AttemptEmailSignIn(email: email, password: password));
+    }
+  }
+
   void _verified() {
     final flow = _flow;
     switch (flow.beginVerified(hasSession: AuthSession.instance.hasAccessToken)) {
@@ -133,7 +146,7 @@ class _SignInScreenState extends State<_SignInScreen> {
   @override
   Widget build(BuildContext context) {
     final flow = _flow;
-    final actions = SignInActions(submitEmail: _submitEmail, verified: _verified, startGoogle: flow.beginGoogle, openGmail: _openGmail);
+    final actions = SignInActions(submitEmail: _submitEmail, verified: _verified, startGoogle: flow.beginGoogle, openGmail: _openGmail, signInAs: _signInAs);
     return MultiBlocListener(
       listeners: [
         BlocListener<SignInFlow, SignInFlowState>(listenWhen: (a, b) => a.step != b.step, listener: (context, s) => _onStep(s)),

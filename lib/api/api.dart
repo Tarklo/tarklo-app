@@ -7,6 +7,7 @@ export 'package:tarklo/api/client.dart';
 export 'package:tarklo/api/doubts_api.dart';
 export 'package:tarklo/api/models/assignments.dart';
 export 'package:tarklo/api/models/banks.dart';
+export 'package:tarklo/api/models/chat_stream.dart';
 export 'package:tarklo/api/models/classes.dart';
 export 'package:tarklo/api/models/common.dart';
 export 'package:tarklo/api/models/doubts.dart';

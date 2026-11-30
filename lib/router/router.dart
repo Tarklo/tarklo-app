@@ -34,8 +34,8 @@ import '../services/auth_session.dart';
 int? _int(String? v) => v == null ? null : int.tryParse(v);
 
 /// Teacher screens fade in quickly; each page runs its own entrance.
-Page<void> _fade(GoRouterState state, Widget child) => CustomTransitionPage<void>(
-  key: state.pageKey,
+Page<void> _fade(GoRouterState state, Widget child, {LocalKey? key}) => CustomTransitionPage<void>(
+  key: key ?? state.pageKey,
   child: child,
   transitionDuration: const Duration(milliseconds: 160),
   reverseTransitionDuration: const Duration(milliseconds: 120),
@@ -44,6 +44,8 @@ Page<void> _fade(GoRouterState state, Widget child) => CustomTransitionPage<void
     child: child,
   ),
 );
+
+const _signInPageKey = ValueKey<String>('sign-in-page');
 
 const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports', '/assignments', '/student'];
 
@@ -67,15 +69,15 @@ final GoRouter router = GoRouter(
       path: '/welcome',
       pageBuilder: (context, state) => const MaterialPage(child: LandingPage()),
     ),
+    // Sign in and its steps are siblings sharing one page key, so moving between them updates
+    // the one page in place (no second page fading over the first, no new Google button).
     GoRoute(
       path: '/sign-in',
-      pageBuilder: (context, state) => _fade(state, const TarkloSignInPage()),
-      routes: [
-        GoRoute(
-          path: ':step',
-          pageBuilder: (context, state) => _fade(state, TarkloSignInPage(step: state.pathParameters['step']!)),
-        ),
-      ],
+      pageBuilder: (context, state) => _fade(state, const TarkloSignInPage(), key: _signInPageKey),
+    ),
+    GoRoute(
+      path: '/sign-in/:step',
+      pageBuilder: (context, state) => _fade(state, TarkloSignInPage(step: state.pathParameters['step']!), key: _signInPageKey),
     ),
     GoRoute(
       path: '/reset-password',
