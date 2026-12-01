@@ -23,6 +23,8 @@ abstract final class TeacherSection {
   /// The section a location belongs to (`/assignments/new` lives under Classes).
   static String sectionFor(String location) {
     if (location.startsWith('/assignments')) return '/classes';
+    // Profile and settings is reached from the account menu: no pill is lit.
+    if (location == '/profile' || location.startsWith('/profile/')) return '/profile';
     return AppShell.sectionFor(all, location, fallback: '/home');
   }
 }

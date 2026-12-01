@@ -1,0 +1,18 @@
+{
+  "title": "Sign-in and devices",
+  "signedIn": "Signed in as",
+  "password": "Password",
+  "passwordHelp": "Set or change it by email. We send a link to {email}.",
+  "passwordButton": "Email me a link",
+  "passwordSending": "Sending…",
+  "passwordSent": "We’ve emailed you a link to set a password",
+  "passwordError": "Couldn’t send the email. Check your connection and try again.",
+  "email": "Email address",
+  "emailHelp": "Changing it sends a confirmation to the new address. The old one keeps working until then.",
+  "devices": "Signed in on",
+  "thisDevice": "This browser",
+  "thisDevicePill": "This device",
+  "otherDevices": "Other devices are not listed yet.",
+  "signOut": "Sign out",
+  "changeEmail": "Change email"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Zuro",
+  "introTitle": "Zuro drafts; you decide.",
+  "introBody": "Nothing reaches students until you send it. These settings change how Zuro talks and what it gets ready for you.",
+  "language": "Zuro’s language",
+  "languageHelp": "For replies and voice. You can still speak any language.",
+  "langEn": "English",
+  "langHinglish": "Hinglish",
+  "langHi": "Hindi",
+  "readBack": "Read back before every change",
+  "readBackHelp": "Zuro says what it will create, send or mark, and waits for your yes. Always on.",
+  "draftMarks": "Draft marks for written answers when they come in",
+  "draftMarksHelp": "Ready for you to review in Classes. Students see nothing until you release.",
+  "groupDoubts": "Group student doubts into themes",
+  "groupDoubtsHelp": "Doubts shows where students stop, with a suggested re-teach.",
+  "readDocs": "Let Zuro read my uploaded documents",
+  "readDocsHelp": "Your syllabus, notes and NCERT chapters, so answers cite the page.",
+  "voiceSpeed": "Zuro’s voice speed",
+  "voiceSpeedHelp": "For Talk to Zuro",
+  "slower": "Slower",
+  "normal": "Normal",
+  "faster": "Faster"
+}

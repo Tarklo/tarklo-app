@@ -1,0 +1,19 @@
+{
+  "title": "Profile and settings",
+  "sub": "Your details, how Zuro works for you, what we email you, and your plan.",
+  "loading": "Loading your settings…",
+  "loadError": "Couldn't load your settings. Check your connection and try again.",
+  "saveError": "Couldn't save that. Check your connection and try again.",
+  "navLabel": "Settings sections",
+  "soon": "Soon",
+  "sections": {
+    "profile": "Profile",
+    "teaching": "Teaching",
+    "zuro": "Zuro",
+    "notify": "Notifications",
+    "billing": "Plan and billing",
+    "school": "School",
+    "account": "Sign-in and devices",
+    "data": "Your data"
+  }
+}

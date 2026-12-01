@@ -1,0 +1,78 @@
+{
+  "title": "Notifications",
+  "sub": "Choose where each one reaches you. Account and security emails always come, so you never miss a sign-in alert or a receipt.",
+  "colWhat": "What",
+  "colApp": "In Tarklo",
+  "colEmail": "Email",
+  "required": "Required",
+  "inApp": "{what} in Tarklo",
+  "byEmail": "{what} by email",
+  "groups": {
+    "classes": "Classes",
+    "marking": "Marking",
+    "doubts": "Doubts",
+    "summaries": "Summaries",
+    "alwaysOn": "Always on"
+  },
+  "events": {
+    "homeworkHandedIn": {
+      "title": "Homework handed in",
+      "detail": "When students hand in, bundled per assignment"
+    },
+    "studentsJoined": {
+      "title": "Students joined a class",
+      "detail": "Once a day, if anyone joined with the code"
+    },
+    "classComments": {
+      "title": "Comments on class posts",
+      "detail": ""
+    },
+    "zuroDraftedMarks": {
+      "title": "Zuro drafted marks",
+      "detail": "Written answers ready for you to review"
+    },
+    "extensionRequests": {
+      "title": "Asked for more time",
+      "detail": "A student requested an extension"
+    },
+    "markQuestions": {
+      "title": "Asked about a mark",
+      "detail": "A student questioned a mark"
+    },
+    "doubtsDigest": {
+      "title": "Doubts digest",
+      "detail": "Open doubts grouped by Zuro, once a day"
+    },
+    "urgentDoubts": {
+      "title": "Urgent doubts",
+      "detail": "Many students stuck before a test is due"
+    },
+    "weeklySummary": {
+      "title": "Weekly summary",
+      "detail": "Time given back, and where classes are stuck"
+    },
+    "productNews": {
+      "title": "Product news",
+      "detail": "New features. At most twice a month"
+    },
+    "account": {
+      "title": "Account and security",
+      "detail": "Sign-in alerts, password and email changes"
+    },
+    "billing": {
+      "title": "Billing",
+      "detail": "Receipts, failed payments, trial ending"
+    }
+  },
+  "digestBefore": "Send the doubts digest at",
+  "digestLabel": "Digest time",
+  "weeklyBefore": "Weekly summary on",
+  "weeklyLabel": "Weekly summary day",
+  "weekly": {
+    "sunday": "Sunday, 6 pm",
+    "saturday": "Saturday, 6 pm",
+    "monday": "Monday, 7 am"
+  },
+  "quiet": "Quiet hours",
+  "quietHelp": "No notifications or emails between {from} and {to}."
+}

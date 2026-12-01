@@ -1,0 +1,11 @@
+{
+  "title": "Your data",
+  "download": "Download my data",
+  "downloadHelp": "Your profile, settings, classes, assignments and doubts as one file.",
+  "downloadButton": "Download",
+  "downloading": "Preparing…",
+  "downloaded": "Downloaded",
+  "downloadError": "Couldn't download your data. Check your connection and try again.",
+  "delete": "Delete my account",
+  "deleteHelp": "Deleting an account is not available in the app yet."
+}

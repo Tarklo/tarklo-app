@@ -20,6 +20,7 @@ import '../features/student/homework/student_homework_page.dart';
 import '../features/student/pilo/pilo_home_page.dart';
 import '../features/student/pilo/pilo_question_page.dart';
 import '../features/student/profile/student_profile_page.dart';
+import '../features/teacher_profile/teacher_profile_page.dart';
 import '../features/student/progress/student_progress_page.dart';
 import '../features/student/today/student_today_page.dart';
 import '../features/student/work/student_work_page.dart';
@@ -28,7 +29,6 @@ import '../features/system/status_page.dart';
 import '../features/zuro/zuro_page.dart';
 import '../features/zuro_voice/zuro_voice_page.dart';
 import '../pages/loading_page/loading.dart';
-import '../pages/profile_page/profile_page.dart';
 import '../services/auth_session.dart';
 
 int? _int(String? v) => v == null ? null : int.tryParse(v);
@@ -47,7 +47,7 @@ Page<void> _fade(GoRouterState state, Widget child, {LocalKey? key}) => CustomTr
 
 const _signInPageKey = ValueKey<String>('sign-in-page');
 
-const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports', '/assignments', '/student'];
+const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports', '/assignments', '/profile', '/student'];
 
 final GoRouter router = GoRouter(
   // An address nothing matches: the not-found page, not a blank screen.
@@ -82,10 +82,6 @@ final GoRouter router = GoRouter(
     GoRoute(
       path: '/reset-password',
       pageBuilder: (context, state) => _fade(state, ResetPasswordPage(token: state.uri.queryParameters['token'])),
-    ),
-    GoRoute(
-      path: '/profile',
-      pageBuilder: (context, state) => MaterialPage(child: ProfilePage()),
     ),
     GoRoute(
       path: '/choose-role',
@@ -143,6 +139,7 @@ final GoRouter router = GoRouter(
           pageBuilder: (context, state) => _fade(state, ZuroPage(chatId: _int(state.uri.queryParameters['chat']))),
         ),
         GoRoute(path: '/zuro/voice', pageBuilder: (context, state) => _fade(state, const ZuroVoicePage())),
+        GoRoute(path: '/profile', pageBuilder: (context, state) => _fade(state, TeacherProfilePage(section: state.uri.queryParameters['section']))),
         GoRoute(
           path: '/reports',
           pageBuilder: (context, state) {

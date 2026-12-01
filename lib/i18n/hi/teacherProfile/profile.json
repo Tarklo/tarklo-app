@@ -1,0 +1,30 @@
+{
+  "teacher": "शिक्षक",
+  "signedInAs": "{email} से साइन इन",
+  "changePhoto": "फ़ोटो बदलें",
+  "photoSoon": "फ़ोटो अभी उपलब्ध नहीं हैं",
+  "displayName": "छात्रों को दिखने वाला नाम",
+  "displayNameHelp": "कक्षा की पोस्ट और जवाबों में दिखता है। नीचे से चुनें या अपना लिखें।",
+  "firstName": "पहला नाम",
+  "lastName": "उपनाम",
+  "phone": "फ़ोन",
+  "email": "ईमेल",
+  "emailHelp": "इसे बदलने के लिए साइन इन और डिवाइस देखें।",
+  "language": "Tarklo की भाषा",
+  "languageHelp": "बटन, मेनू और Pilo जो कहता है। Hinglish चुनने पर ऐप अंग्रेज़ी में रहता है।",
+  "languageHinglish": "Hinglish",
+  "bio": "छात्रों और अभिभावकों के लिए एक पंक्ति",
+  "bioHint": "भौतिकी, कक्षा 9 और 10। अपने सवाल Pilo से पूछें; मैं अगली सुबह तक जवाब देता/देती हूँ।",
+  "firstNameRequired": "अपना पहला नाम डालें।",
+  "tooLong": "{max} अक्षरों से कम रखें।",
+  "phoneChars": "सिर्फ़ अंक डालें; चाहें तो + और देश कोड भी।",
+  "phoneLength": "यह नंबर सही नहीं लगता। जाँचकर फिर से कोशिश करें।",
+  "suggest": {
+    "full": "{first} {last}",
+    "first": "{first}",
+    "ms": "{last} मैम",
+    "mr": "{last} सर",
+    "maam": "{first} मैम",
+    "sir": "{first} सर"
+  }
+}

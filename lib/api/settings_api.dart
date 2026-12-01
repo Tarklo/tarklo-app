@@ -28,5 +28,9 @@ class SettingsApi {
   /// JSON of the caller's profile, settings, classes, assignments and answers, doubts and Pilo chats.
   Future<Uint8List> exportData() => getBytes(_dio, '/me/export');
 
+  /// The teacher's subjects, which live on the teacher profile (only the teacher can change them).
+  Future<List<String>> saveTeacherSubjects(String userId, List<String> subjects) =>
+      putJson(_dio, '/users/$userId/teacher-profile', body: {'subjects': subjects}, parse: (data) => readStringList(asJson(data)['subjects']));
+
   static UserSettings _settings(dynamic data) => UserSettings.fromJson(asJson(data));
 }

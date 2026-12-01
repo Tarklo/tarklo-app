@@ -1,0 +1,30 @@
+{
+  "teacher": "Teacher",
+  "signedInAs": "Signed in as {email}",
+  "changePhoto": "Change photo",
+  "photoSoon": "Photos are not supported yet",
+  "displayName": "Name students see",
+  "displayNameHelp": "Shown on class posts and replies. Pick one below or type your own.",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "phone": "Phone",
+  "email": "Email",
+  "emailHelp": "To change it, see Sign-in and devices.",
+  "language": "Language for Tarklo",
+  "languageHelp": "Buttons, menus and what Pilo says. Hinglish keeps the app in English.",
+  "languageHinglish": "Hinglish",
+  "bio": "A line for students and parents",
+  "bioHint": "Physics, Classes 9 and 10. Ask your doubts through Pilo; I reply by the next morning.",
+  "firstNameRequired": "Add your first name.",
+  "tooLong": "Keep it under {max} characters.",
+  "phoneChars": "Use digits only, with + and the country code if you like.",
+  "phoneLength": "That number does not look right. Check it and try again.",
+  "suggest": {
+    "full": "{first} {last}",
+    "first": "{first}",
+    "ms": "Ms {last}",
+    "mr": "Mr {last}",
+    "maam": "{first} ma’am",
+    "sir": "{first} sir"
+  }
+}
