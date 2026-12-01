@@ -102,6 +102,11 @@ void main() {
   });
 
   group('live frames', () {
+    test('a proposal frame becomes a LiveProposal', () {
+      final e = liveEventFrom(jsonEncode({'type': 'proposal', 'actionId': 'a1', 'action': 'remind_assignment', 'args': {}, 'readBack': 'Remind everyone.'}));
+      expect(e, isA<LiveProposal>().having((p) => p.readBack, 'readBack', 'Remind everyone.'));
+    });
+
     test('bytes are audio; JSON frames map to events; junk is ignored', () {
       expect(liveEventFrom(Uint8List(4)), isA<LiveAudio>());
       final t = liveEventFrom(jsonEncode({'type': 'transcript_in', 'text': 'haan', 'final': true})) as LiveTranscript;
@@ -213,6 +218,46 @@ void main() {
       c.answerConfirm(yes: true);
       expect(conn.texts, ['yes']);
       expect(c.state.confirm!.status, VoiceConfirmStatus.confirmed);
+      await c.close();
+    });
+
+    test('in a call a change is only proposed, and is approved after the call ends', () async {
+      final c = cubit();
+      server.on(
+        'POST /zuro/chats/100/approvals/a9',
+        (o) => {
+          'message': messageJson(
+            7,
+            'Save attendance for 10 B: 2 absent.',
+            role: 'zuro',
+            card: {
+              'kind': 'approval',
+              'items': [
+                {
+                  'actionId': 'a9',
+                  'action': 'save_attendance',
+                  'args': <String, Object?>{},
+                  'readBack': 'Save attendance for 10 B: 2 absent.',
+                  'status': ((o.data as Map)['approve'] == true) ? 'approved' : 'rejected',
+                },
+              ],
+            },
+          ),
+          'reply': messageJson(8, 'Done: Save attendance for 10 B: 2 absent.', role: 'zuro'),
+        },
+      );
+      await c.pressMic();
+      conn.emit(const LiveProposal(actionId: 'a9', readBack: 'Save attendance for 10 B: 2 absent.'));
+      conn.emit(const LiveProposal(actionId: 'a9', readBack: 'Save attendance for 10 B: 2 absent.'));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.proposals.single.status, ApprovalStatus.pending, reason: 'one proposal, even if repeated');
+      expect(conn.texts, isEmpty, reason: 'nothing is said yes to in the call');
+
+      await c.stop();
+      expect(c.state.proposals, hasLength(1), reason: 'they stay after the call');
+      expect(await c.decideProposal('a9', approve: true), isNull);
+      expect(c.state.proposals.single.status, ApprovalStatus.approved);
+      expect((server.sent('POST /zuro/chats/100/approvals/a9').single.data as Map)['approve'], isTrue);
       await c.close();
     });
 

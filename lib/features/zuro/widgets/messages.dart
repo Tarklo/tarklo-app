@@ -11,6 +11,7 @@ import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
 import '../../zuro_voice/widgets/readback_card.dart';
 import '../state/zuro_models.dart';
+import 'approval_card.dart';
 import 'result_cards.dart';
 import 'zuro_bits.dart';
 
@@ -158,7 +159,7 @@ class _ZuroBubbleState extends State<ZuroBubble> {
                     style: TkType.sans(fontSize: 15, color: tk.ink).copyWith(height: 23 / 15),
                   ),
                 ),
-              if (m.card != null) ResultCard(card: m.card!, onUnavailable: cubit.zuroUnavailable),
+              if (ApprovalProposal.of(m.card) != null) _ApprovalTile(message: m) else if (m.card != null) ResultCard(card: m.card!, onUnavailable: cubit.zuroUnavailable),
               if (m.sources.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
@@ -454,5 +455,32 @@ class ConfirmBubble extends StatelessWidget {
         onCancel: busy ? null : () => cubit.answerConfirmation(item.key, yes: false),
       ),
     );
+  }
+}
+
+/// An approval card in the chat, with its own busy and error state.
+class _ApprovalTile extends StatefulWidget {
+  const _ApprovalTile({required this.message});
+
+  final ChatMessage message;
+
+  @override
+  State<_ApprovalTile> createState() => _ApprovalTileState();
+}
+
+class _ApprovalTileState extends State<_ApprovalTile> {
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _decide(bool approve) async {
+    setState(() => (_busy = true, _error = null));
+    final error = await context.read<ZuroCubit>().decideApproval(widget.message, approve: approve);
+    if (mounted) setState(() => (_busy = false, _error = error));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = ApprovalProposal.of(widget.message.card)!;
+    return ApprovalCard(proposal: p, busy: _busy, error: _error, onDecide: _decide);
   }
 }

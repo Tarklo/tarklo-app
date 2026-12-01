@@ -57,6 +57,40 @@ void main() {
     await cubit.close();
   });
 
+  test('an approval card from a voice call is approved in the chat, with Zuro saying it is done', () async {
+    final server = standardServer();
+    Map<String, Object?> card(String status) => {
+      'kind': 'approval',
+      'items': [
+        {'actionId': 'a1', 'action': 'remind_assignment', 'args': <String, Object?>{}, 'readBack': 'Remind everyone about Ohm quiz.', 'status': status},
+      ],
+    };
+    server
+      ..on(
+        'GET /zuro/chats/2',
+        (_) => {
+          'chat': chatJson(2),
+          'messages': [messageJson(30, 'Remind everyone about Ohm quiz.', role: 'zuro', card: card('pending'))],
+        },
+      )
+      ..on(
+        'POST /zuro/chats/2/approvals/a1',
+        (_) => {
+          'message': messageJson(30, 'Remind everyone about Ohm quiz.', role: 'zuro', card: card('approved')),
+          'reply': messageJson(31, 'Done: Remind everyone about Ohm quiz.', role: 'zuro'),
+        },
+      );
+    final cubit = cubitOn(server);
+    await cubit.load(chatId: 2);
+    final m = (cubit.state.items.single as ZuroItem).message;
+    expect(ApprovalProposal.of(m.card)?.status, ApprovalStatus.pending);
+    expect(await cubit.decideApproval(m, approve: true), isNull);
+    final items = cubit.state.items.whereType<ZuroItem>().toList();
+    expect(ApprovalProposal.of(items.first.message.card)?.status, ApprovalStatus.approved);
+    expect(items.last.message.text, 'Done: Remind everyone about Ohm quiz.');
+    await cubit.close();
+  });
+
   test('a failed chats load says so, and Try again recovers', () async {
     final server = standardServer();
     final ok = server.routes['GET /zuro/chats']!;

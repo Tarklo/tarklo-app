@@ -159,6 +159,7 @@ class VoiceState {
     this.latencies = const [],
     this.interrupted = false,
     this.working,
+    this.proposals = const [],
   });
 
   final VoiceLanguage language;
@@ -181,6 +182,9 @@ class VoiceState {
   /// The slow tool Zuro is running ("make_practice_set"), or null. The voice is quiet meanwhile.
   final String? working;
 
+  /// Changes Zuro prepared in this call, to approve once it ends.
+  final List<ApprovalProposal> proposals;
+
   bool get live => phase == VoicePhase.listening || phase == VoicePhase.speaking;
 
   VoiceState copyWith({
@@ -193,6 +197,7 @@ class VoiceState {
     Object? card = _keep,
     Object? confirm = _keep,
     Object? working = _keep,
+    List<ApprovalProposal>? proposals,
     List<Duration>? latencies,
     bool? interrupted,
   }) => VoiceState(
@@ -207,6 +212,7 @@ class VoiceState {
     latencies: latencies ?? this.latencies,
     interrupted: interrupted ?? this.interrupted,
     working: working == _keep ? this.working : working as String?,
+    proposals: proposals ?? this.proposals,
   );
 }
 
@@ -289,6 +295,27 @@ class VoiceCubit extends Cubit<VoiceState> {
   }
 
   /// Ends the conversation. What was said stays on screen.
+  /// Approves or rejects a change prepared in this call (once the call is over). Returns why it
+  /// didn't work, or null.
+  Future<String?> decideProposal(String actionId, {required bool approve}) async {
+    final chatId = _chatId;
+    if (chatId == null) return null;
+    try {
+      final (message, _) = await _api.zuro.decideApproval(chatId, actionId, approve: approve);
+      final updated = ApprovalProposal.of(message.card);
+      if (isClosed || updated == null) return null;
+      emit(state.copyWith(proposals: [for (final p in state.proposals) p.actionId == actionId ? updated : p]));
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return t.zuro.approval.failed;
+    }
+  }
+
+  /// The chat this call is saved in, once it has started.
+  int? get chatId => _chatId;
+
   Future<void> stop() async {
     _session++;
     await _teardown();
@@ -341,6 +368,17 @@ class VoiceCubit extends Cubit<VoiceState> {
         emit(
           state.copyWith(
             confirm: VoiceConfirm(actionId: actionId, readBack: readBack),
+            working: null,
+          ),
+        );
+      case LiveProposal(:final actionId, :final readBack):
+        if (state.proposals.any((p) => p.actionId == actionId)) break;
+        emit(
+          state.copyWith(
+            proposals: [
+              ...state.proposals,
+              ApprovalProposal(actionId: actionId, readBack: readBack),
+            ],
             working: null,
           ),
         );

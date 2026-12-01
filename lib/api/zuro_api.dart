@@ -57,6 +57,18 @@ class ZuroApi {
     }
   }
 
+  /// Approves or rejects a change Zuro proposed in a voice call. Approving carries it out; the
+  /// answer is the card's message with its new status, and Zuro's "Done" reply (null on reject).
+  Future<(ChatMessage, ChatMessage?)> decideApproval(int chatId, String actionId, {required bool approve}) => postJson(
+    _dio,
+    '/zuro/chats/$chatId/approvals/${Uri.encodeComponent(actionId)}',
+    body: {'approve': approve},
+    parse: (data) {
+      final j = asJson(data);
+      return (ChatMessage.fromJson(asJson(j['message'])), readObjectOrNull(j['reply'], ChatMessage.fromJson));
+    },
+  );
+
   /// Runs one of Zuro's screen agents (`report_narrator`, `notes`) on [body] and returns its
   /// answer. A 503 means Zuro can't answer right now.
   Future<Json> runAgent(String name, Json body) => postJson(_dio, '/zuro/agents/$name', body: body, parse: asJson);

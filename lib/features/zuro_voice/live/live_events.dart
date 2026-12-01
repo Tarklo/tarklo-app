@@ -51,6 +51,15 @@ class LiveConfirm extends LiveEvent {
   final String readBack;
 }
 
+/// A change Zuro prepared in the call; nothing is changed until the teacher approves it in the
+/// chat after the call (the server saves it there as an approval card).
+class LiveProposal extends LiveEvent {
+  const LiveProposal({required this.actionId, required this.readBack});
+
+  final String actionId;
+  final String readBack;
+}
+
 /// The teacher spoke over Zuro: stop playback now.
 class LiveInterrupted extends LiveEvent {
   const LiveInterrupted();
@@ -91,6 +100,7 @@ LiveEvent? liveEventFrom(Object? frame) {
     'working' => LiveWorking(text('tool')),
     'card' => LiveCard(ChatCard.fromJson(d)),
     'needs_confirmation' => LiveConfirm(actionId: text('actionId'), readBack: text('readBack')),
+    'proposal' => LiveProposal(actionId: text('actionId'), readBack: text('readBack')),
     'interrupted' => const LiveInterrupted(),
     'turn_complete' => const LiveTurnComplete(),
     'error' => LiveError(code: text('code').isEmpty ? 'internal' : text('code'), message: text('message')),

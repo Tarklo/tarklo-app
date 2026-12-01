@@ -23,12 +23,7 @@ class ConnectionStatus extends ValueNotifier<bool> {
   /// Asks the server for anything: any HTTP status counts as reachable. Returns the result.
   Future<bool> check() async {
     final probe = Dio(
-      BaseOptions(
-        baseUrl: AppConstants.backendDomain,
-        connectTimeout: const Duration(seconds: 6),
-        receiveTimeout: const Duration(seconds: 6),
-        validateStatus: (_) => true,
-      ),
+      BaseOptions(baseUrl: AppConstants.backendDomain, connectTimeout: const Duration(seconds: 6), receiveTimeout: const Duration(seconds: 6), validateStatus: (_) => true),
     );
     try {
       await probe.get<dynamic>('/');

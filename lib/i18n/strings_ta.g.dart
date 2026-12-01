@@ -373,6 +373,7 @@ class _Translations$zuro$ta extends Translations$zuro$en {
 	final TranslationsTa _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$zuro$approval$ta approval = _Translations$zuro$approval$ta._(_root);
 	@override late final _Translations$zuro$card$ta card = _Translations$zuro$card$ta._(_root);
 	@override late final _Translations$zuro$chats$ta chats = _Translations$zuro$chats$ta._(_root);
 	@override late final _Translations$zuro$composer$ta composer = _Translations$zuro$composer$ta._(_root);
@@ -3919,6 +3920,27 @@ class _Translations$teacherProfile$zuro$ta extends Translations$teacherProfile$z
 	@override String get slower => 'மெதுவாக';
 	@override String get normal => 'வழக்கம்';
 	@override String get faster => 'வேகமாக';
+}
+
+// Path: zuro.approval
+class _Translations$zuro$approval$ta extends Translations$zuro$approval$en {
+	_Translations$zuro$approval$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get waiting => 'உங்கள் ஒப்புதலுக்காகக் காத்திருக்கிறது';
+	@override String get afterCall => 'Zuro இன்னும் எதையும் மாற்றவில்லை. அழைப்புக்குப் பிறகு இங்கே ஒப்புதல் தாருங்கள்.';
+	@override String get approved => 'ஒப்புதல் அளிக்கப்பட்டது';
+	@override String get rejected => 'நிராகரிக்கப்பட்டது';
+	@override String get approve => 'ஒப்புதல் தா';
+	@override String get reject => 'நிராகரி';
+	@override String get approving => 'செய்கிறது…';
+	@override String get failed => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.';
+	@override String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n,
+		one: 'ஒப்புதலுக்கு ${n} மாற்றம்',
+		other: 'ஒப்புதலுக்கு ${n} மாற்றங்கள்',
+	);
 }
 
 // Path: zuro.card
@@ -11978,6 +12000,15 @@ extension on TranslationsTa {
 			'teacherProfile.zuro.slower' => 'மெதுவாக',
 			'teacherProfile.zuro.normal' => 'வழக்கம்',
 			'teacherProfile.zuro.faster' => 'வேகமாக',
+			'zuro.approval.waiting' => 'உங்கள் ஒப்புதலுக்காகக் காத்திருக்கிறது',
+			'zuro.approval.afterCall' => 'Zuro இன்னும் எதையும் மாற்றவில்லை. அழைப்புக்குப் பிறகு இங்கே ஒப்புதல் தாருங்கள்.',
+			'zuro.approval.approved' => 'ஒப்புதல் அளிக்கப்பட்டது',
+			'zuro.approval.rejected' => 'நிராகரிக்கப்பட்டது',
+			'zuro.approval.approve' => 'ஒப்புதல் தா',
+			'zuro.approval.reject' => 'நிராகரி',
+			'zuro.approval.approving' => 'செய்கிறது…',
+			'zuro.approval.failed' => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.',
+			'zuro.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: 'ஒப்புதலுக்கு ${n} மாற்றம்', other: 'ஒப்புதலுக்கு ${n} மாற்றங்கள்', ), 
 			'zuro.card.saveToBank' => 'வங்கியில் சேமி',
 			'zuro.card.addToPaper' => 'வினாத்தாளில் சேர்',
 			'zuro.card.edit' => 'திருத்து',

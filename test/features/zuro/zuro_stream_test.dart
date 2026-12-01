@@ -103,7 +103,14 @@ void main() {
     });
 
     test('a connection dropped mid-reply keeps what arrived, marked cut off', () async {
-      final server = standardServer()..on('POST /zuro/chats/2/messages/stream', (o) => sseBody([sse('message', messageJson(900, 'hi')), sse('token', {'text': 'Half a'})]));
+      final server = standardServer()
+        ..on(
+          'POST /zuro/chats/2/messages/stream',
+          (o) => sseBody([
+            sse('message', messageJson(900, 'hi')),
+            sse('token', {'text': 'Half a'}),
+          ]),
+        );
       final cubit = cubitOn(server);
       await cubit.load(chatId: 2);
       await cubit.send('hi');

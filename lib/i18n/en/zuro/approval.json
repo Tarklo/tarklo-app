@@ -1,0 +1,14 @@
+{
+  "waiting": "Waiting for your approval",
+  "afterCall": "Zuro hasn't changed anything. Approve it here after the call.",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "approve": "Approve",
+  "reject": "Reject",
+  "approving": "Doing it…",
+  "failed": "That didn't work. Try again.",
+  "pendingTitle": {
+    "one": "{n} change to approve",
+    "other": "{n} changes to approve"
+  }
+}

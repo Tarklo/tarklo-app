@@ -438,6 +438,37 @@ class ZuroCubit extends Cubit<ZuroState> {
     await send(yes ? 'yes' : 'no');
   }
 
+  /// Approves or rejects a change Zuro proposed in a voice call (an approval card). The card's
+  /// message is replaced by its new status and Zuro's "Done" reply follows it. Returns why it
+  /// didn't work, or null.
+  Future<String?> decideApproval(ChatMessage message, {required bool approve}) async {
+    final chatId = state.selectedChatId;
+    final proposal = ApprovalProposal.of(message.card);
+    if (chatId == null || proposal == null) return null;
+    try {
+      final (updated, reply) = await api.zuro.decideApproval(chatId, proposal.actionId, approve: approve);
+      if (isClosed) return null;
+      final items = <ThreadItem>[];
+      for (final i in state.items) {
+        if (i is ZuroItem && i.message.id == message.id) {
+          items.add(ZuroItem(updated, key: i.key));
+          if (reply != null) items.add(ZuroItem(reply));
+        } else {
+          items.add(i);
+        }
+      }
+      emit(state.copyWith(items: items));
+      if (reply != null) _touchChat(chatId, reply);
+      return null;
+    } on ApiException catch (e) {
+      // A 409 means it was decided elsewhere: show the latest.
+      if (e.statusCode == 409) unawaited(refreshThread());
+      return e.message;
+    } catch (_) {
+      return t.zuro.approval.failed;
+    }
+  }
+
   /// Sends a failed message again.
   Future<void> retrySend(String key) async {
     final item = state.items.whereType<TeacherItem>().where((t) => t.key == key && t.status == SendStatus.failed).firstOrNull;

@@ -38,6 +38,8 @@ class _ResultCardState extends State<ResultCard> {
       ChatCardKind.questions => (_questions(context), _questionActions()),
       ChatCardKind.students => (_students(context), _studentActions()),
       ChatCardKind.plan => (_plan(context), const <Widget>[]),
+      // Drawn by ApprovalCard, not here.
+      ChatCardKind.approval => (const <Widget>[], const <Widget>[]),
       ChatCardKind.unknown => (const <Widget>[], const <Widget>[]),
     };
     if (rows.isEmpty) return const SizedBox.shrink();

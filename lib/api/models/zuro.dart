@@ -85,6 +85,9 @@ enum ChatCardKind {
   students('students'),
   plan('plan'),
 
+  /// A change Zuro proposed in a voice call, waiting for the teacher's approval.
+  approval('approval'),
+
   /// A card kind this app version doesn't know; skip rendering it.
   unknown('');
 
@@ -106,6 +109,42 @@ class ChatCard {
   final List<Json> items;
 
   Json toJson() => {'kind': kind.wire, 'items': items};
+}
+
+enum ApprovalStatus {
+  pending('pending'),
+  approved('approved'),
+  rejected('rejected');
+
+  const ApprovalStatus(this.wire);
+
+  final String wire;
+
+  static ApprovalStatus fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => pending);
+}
+
+/// The one item of an approval card: what Zuro would do, in a sentence, and where it stands.
+class ApprovalProposal {
+  const ApprovalProposal({required this.actionId, this.action = '', this.readBack = '', this.status = ApprovalStatus.pending, this.error = ''});
+
+  factory ApprovalProposal.fromJson(Json json) => ApprovalProposal(
+    actionId: readString(json['actionId']),
+    action: readString(json['action']),
+    readBack: readString(json['readBack']),
+    status: ApprovalStatus.fromWire(json['status']),
+    error: readString(json['error']),
+  );
+
+  /// The proposal in an approval card, or null for any other card.
+  static ApprovalProposal? of(ChatCard? card) => card?.kind == ChatCardKind.approval && card!.items.isNotEmpty ? ApprovalProposal.fromJson(card.items.first) : null;
+
+  final String actionId;
+  final String action;
+  final String readBack;
+  final ApprovalStatus status;
+
+  /// Why approving didn't work last time (the card stays pending).
+  final String error;
 }
 
 class ChatMessage {

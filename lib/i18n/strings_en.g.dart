@@ -375,6 +375,7 @@ class Translations$zuro$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+	late final Translations$zuro$approval$en approval = Translations$zuro$approval$en.internal(_root);
 	late final Translations$zuro$card$en card = Translations$zuro$card$en.internal(_root);
 	late final Translations$zuro$chats$en chats = Translations$zuro$chats$en.internal(_root);
 	late final Translations$zuro$composer$en composer = Translations$zuro$composer$en.internal(_root);
@@ -6928,6 +6929,45 @@ class Translations$teacherProfile$zuro$en {
 
 	/// en: 'Faster'
 	String get faster => 'Faster';
+}
+
+// Path: zuro.approval
+class Translations$zuro$approval$en {
+	Translations$zuro$approval$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Waiting for your approval'
+	String get waiting => 'Waiting for your approval';
+
+	/// en: 'Zuro hasn't changed anything. Approve it here after the call.'
+	String get afterCall => 'Zuro hasn\'t changed anything. Approve it here after the call.';
+
+	/// en: 'Approved'
+	String get approved => 'Approved';
+
+	/// en: 'Rejected'
+	String get rejected => 'Rejected';
+
+	/// en: 'Approve'
+	String get approve => 'Approve';
+
+	/// en: 'Reject'
+	String get reject => 'Reject';
+
+	/// en: 'Doing it…'
+	String get approving => 'Doing it…';
+
+	/// en: 'That didn't work. Try again.'
+	String get failed => 'That didn\'t work. Try again.';
+
+	/// en: '(one) {{n} change to approve} (other) {{n} changes to approve}'
+	String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} change to approve',
+		other: '${n} changes to approve',
+	);
 }
 
 // Path: zuro.card
@@ -18722,6 +18762,15 @@ extension on Translations {
 			'teacherProfile.zuro.slower' => 'Slower',
 			'teacherProfile.zuro.normal' => 'Normal',
 			'teacherProfile.zuro.faster' => 'Faster',
+			'zuro.approval.waiting' => 'Waiting for your approval',
+			'zuro.approval.afterCall' => 'Zuro hasn\'t changed anything. Approve it here after the call.',
+			'zuro.approval.approved' => 'Approved',
+			'zuro.approval.rejected' => 'Rejected',
+			'zuro.approval.approve' => 'Approve',
+			'zuro.approval.reject' => 'Reject',
+			'zuro.approval.approving' => 'Doing it…',
+			'zuro.approval.failed' => 'That didn\'t work. Try again.',
+			'zuro.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} change to approve', other: '${n} changes to approve', ), 
 			'zuro.card.saveToBank' => 'Save to a bank',
 			'zuro.card.addToPaper' => 'Add to a paper',
 			'zuro.card.edit' => 'Edit',

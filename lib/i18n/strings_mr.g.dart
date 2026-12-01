@@ -373,6 +373,7 @@ class _Translations$zuro$mr extends Translations$zuro$en {
 	final TranslationsMr _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$zuro$approval$mr approval = _Translations$zuro$approval$mr._(_root);
 	@override late final _Translations$zuro$card$mr card = _Translations$zuro$card$mr._(_root);
 	@override late final _Translations$zuro$chats$mr chats = _Translations$zuro$chats$mr._(_root);
 	@override late final _Translations$zuro$composer$mr composer = _Translations$zuro$composer$mr._(_root);
@@ -3919,6 +3920,27 @@ class _Translations$teacherProfile$zuro$mr extends Translations$teacherProfile$z
 	@override String get slower => 'हळू';
 	@override String get normal => 'सामान्य';
 	@override String get faster => 'जलद';
+}
+
+// Path: zuro.approval
+class _Translations$zuro$approval$mr extends Translations$zuro$approval$en {
+	_Translations$zuro$approval$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get waiting => 'तुमच्या मंजुरीची वाट';
+	@override String get afterCall => 'Zuro ने अजून काहीही बदललेले नाही. कॉलनंतर इथे मंजूर करा.';
+	@override String get approved => 'मंजूर';
+	@override String get rejected => 'नामंजूर';
+	@override String get approve => 'मंजूर करा';
+	@override String get reject => 'नामंजूर करा';
+	@override String get approving => 'करत आहे…';
+	@override String get failed => 'हे झाले नाही. पुन्हा प्रयत्न करा.';
+	@override String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n,
+		one: 'मंजुरीसाठी ${n} बदल',
+		other: 'मंजुरीसाठी ${n} बदल',
+	);
 }
 
 // Path: zuro.card
@@ -11978,6 +12000,15 @@ extension on TranslationsMr {
 			'teacherProfile.zuro.slower' => 'हळू',
 			'teacherProfile.zuro.normal' => 'सामान्य',
 			'teacherProfile.zuro.faster' => 'जलद',
+			'zuro.approval.waiting' => 'तुमच्या मंजुरीची वाट',
+			'zuro.approval.afterCall' => 'Zuro ने अजून काहीही बदललेले नाही. कॉलनंतर इथे मंजूर करा.',
+			'zuro.approval.approved' => 'मंजूर',
+			'zuro.approval.rejected' => 'नामंजूर',
+			'zuro.approval.approve' => 'मंजूर करा',
+			'zuro.approval.reject' => 'नामंजूर करा',
+			'zuro.approval.approving' => 'करत आहे…',
+			'zuro.approval.failed' => 'हे झाले नाही. पुन्हा प्रयत्न करा.',
+			'zuro.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n, one: 'मंजुरीसाठी ${n} बदल', other: 'मंजुरीसाठी ${n} बदल', ), 
 			'zuro.card.saveToBank' => 'संचात जतन करा',
 			'zuro.card.addToPaper' => 'प्रश्नपत्रिकेत जोडा',
 			'zuro.card.edit' => 'संपादित करा',

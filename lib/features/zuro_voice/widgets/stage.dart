@@ -1,12 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/api/api.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/voice_cubit.dart';
 import '../../zuro/widgets/result_cards.dart';
 import 'mic_bar.dart';
+import '../../zuro/widgets/approval_card.dart';
 import 'readback_card.dart';
 
 /// The conversation panel: Zuro's status, the transcript, "Try saying", and the mic.
@@ -233,9 +235,60 @@ class _Transcript extends StatelessWidget {
                   onView: state.card == null ? null : () => showMadeByZuro(context, cubit),
                 ),
         ),
+        if (state.proposals.isNotEmpty) ...[const SizedBox(height: 16), _Proposals(proposals: state.proposals, inCall: state.live || state.phase == VoicePhase.connecting)],
       ],
     );
   }
+}
+
+/// Changes Zuro prepared in this call. While the call is on they only wait; once it ends they
+/// can be approved or rejected right here (or later, in the chat).
+class _Proposals extends StatelessWidget {
+  const _Proposals({required this.proposals, required this.inCall});
+
+  final List<ApprovalProposal> proposals;
+  final bool inCall;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.t.zuro.approval;
+    final waiting = proposals.where((p) => p.status == ApprovalStatus.pending).length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (waiting > 0)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: TkOverline(l.pendingTitle(n: waiting)),
+          ),
+        for (final p in proposals) _ProposalTile(key: ValueKey(p.actionId), proposal: p, inCall: inCall),
+      ],
+    );
+  }
+}
+
+class _ProposalTile extends StatefulWidget {
+  const _ProposalTile({super.key, required this.proposal, required this.inCall});
+
+  final ApprovalProposal proposal;
+  final bool inCall;
+
+  @override
+  State<_ProposalTile> createState() => _ProposalTileState();
+}
+
+class _ProposalTileState extends State<_ProposalTile> {
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _decide(bool approve) async {
+    setState(() => (_busy = true, _error = null));
+    final error = await context.read<VoiceCubit>().decideProposal(widget.proposal.actionId, approve: approve);
+    if (mounted) setState(() => (_busy = false, _error = error));
+  }
+
+  @override
+  Widget build(BuildContext context) => ApprovalCard(proposal: widget.proposal, inCall: widget.inCall, busy: _busy, error: _error, onDecide: _decide);
 }
 
 class _Line extends StatelessWidget {
