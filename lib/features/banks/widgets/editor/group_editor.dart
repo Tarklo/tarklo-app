@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
 import '../../state/bank_logic.dart';
@@ -54,7 +55,7 @@ class _GroupEditorState extends State<GroupEditor> {
   late List<QuestionSummary> _parts = [...?widget.existing?.children]..sort((a, b) => a.position.compareTo(b.position));
   late DateTime _updatedAt = widget.existing?.updatedAt ?? DateTime.now();
 
-  String? _titleError;
+  bool _titleMissing = false;
   String? _error;
   bool _busy = false;
   bool _saving = false;
@@ -85,7 +86,7 @@ class _GroupEditorState extends State<GroupEditor> {
 
   bool _check() {
     if (_title.text.trim().isEmpty && _stimulus.text.trim().isEmpty) {
-      setState(() => _titleError = 'Give the group a title or a passage.');
+      setState(() => _titleMissing = true);
       return false;
     }
     return true;
@@ -126,7 +127,7 @@ class _GroupEditorState extends State<GroupEditor> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = "Couldn't save the group. Check your connection and try again.";
+          _error = t.banks.errors.saveGroup;
         });
       }
       return false;
@@ -194,7 +195,7 @@ class _GroupEditorState extends State<GroupEditor> {
       setState(() {
         _parts = before;
         _busy = false;
-        _error = released == null ? "Couldn't reorder the parts. Check your connection and try again." : "Couldn't take the part out. Check your connection and try again.";
+        _error = released == null ? t.banks.errors.reorderParts : t.banks.errors.takePartOut;
       });
     }
   }
@@ -235,7 +236,7 @@ class _GroupEditorState extends State<GroupEditor> {
       if (mounted) {
         setState(() {
           _saving = false;
-          _error = "Couldn't save the group. Check your connection and try again.";
+          _error = t.banks.errors.saveGroup;
         });
       }
     }
@@ -244,7 +245,9 @@ class _GroupEditorState extends State<GroupEditor> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.editor.group;
     final editing = widget.existing != null;
+    final groupName = context.t.banks.types.long.group;
     return TkDrawerScaffold(
       leading: Container(
         width: 46,
@@ -252,35 +255,35 @@ class _GroupEditorState extends State<GroupEditor> {
         decoration: BoxDecoration(color: tk.cobaltSoft, shape: BoxShape.circle),
         child: Icon(LucideIcons.layers, size: 22, color: tk.cobalt),
       ),
-      title: '${editing ? 'Edit' : 'New'} · Question group',
-      subtitle: '${widget.bankName} · ${_groupId == null ? 'not saved yet' : tkMarksLabel(_points)}',
+      title: editing ? context.t.banks.editor.shell.edit(kind: groupName) : context.t.banks.editor.shell.create(kind: groupName),
+      subtitle: '${widget.bankName} · ${_groupId == null ? context.t.banks.common.notSavedYet : marksLabel(_points)}',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TkTextField(
-            label: 'Title',
+            label: l.title,
             controller: _title,
             autofocus: !editing,
-            hint: 'Reading a circuit',
-            error: _titleError,
+            hint: l.titleHint,
+            error: _titleMissing ? l.needTitle : null,
             onChanged: (_) {
-              if (_titleError != null) setState(() => _titleError = null);
+              if (_titleMissing) setState(() => _titleMissing = false);
             },
           ),
           const SizedBox(height: 16),
           TkTextField(
-            label: 'Passage, data or diagram',
+            label: l.passage,
             controller: _stimulus,
             minLines: 3,
             maxLines: 10,
-            hint: 'A student connects a 6 V battery and two resistors in series with an ammeter…',
-            help: 'Printed once, above the parts.',
+            hint: l.passageHint,
+            help: l.passageHelp,
             onChanged: (_) {
-              if (_titleError != null) setState(() => _titleError = null);
+              if (_titleMissing) setState(() => _titleMissing = false);
             },
           ),
           const SizedBox(height: 16),
-          const FieldLabel('Difficulty'),
+          FieldLabel(context.t.banks.editor.shell.difficulty),
           Align(
             alignment: Alignment.centerLeft,
             child: TkTabs<Difficulty>(
@@ -288,16 +291,16 @@ class _GroupEditorState extends State<GroupEditor> {
               selected: _difficulty,
               onChanged: (d) => setState(() => _difficulty = d),
               tabs: [
-                for (final d in const [Difficulty.easy, Difficulty.medium, Difficulty.hard]) TkTab(value: d, label: d.label),
+                for (final d in const [Difficulty.easy, Difficulty.medium, Difficulty.hard]) TkTab(value: d, label: difficultyLabel(d)),
               ],
             ),
           ),
           const SizedBox(height: 18),
           FieldLabel(
-            'Parts',
-            trailing: Text(tkMarksLabel(_points), style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
+            l.parts,
+            trailing: Text(marksLabel(_points), style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
           ),
-          if (_parts.isEmpty) Text('No parts yet. Add the first one by its type.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+          if (_parts.isEmpty) Text(l.noParts, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
           AnimatedSize(
             duration: TkMotion.of(context, TkMotion.field),
             curve: TkMotion.easeOut,
@@ -314,7 +317,7 @@ class _GroupEditorState extends State<GroupEditor> {
               alignRight: false,
               items: [for (final k in EditorKind.types) TkMenuItem(label: typeShortLabel(k.questionType!), icon: editorIcon(k), onTap: () => _openPart(k))],
               builder: (context, open, isOpen) => TkButton(
-                label: 'Add a part',
+                label: l.addPart,
                 icon: LucideIcons.plus,
                 trailingIcon: isOpen ? LucideIcons.chevronUp : LucideIcons.chevronDown,
                 variant: TkButtonVariant.outline,
@@ -324,7 +327,7 @@ class _GroupEditorState extends State<GroupEditor> {
               ),
             ),
           ),
-          const HelpLine('Parts print as (a), (b), (c) under one number. Marks add up from the parts. A part you take out stays in the bank as its own question.'),
+          HelpLine(l.partsHelp),
         ],
       ),
       footer: Column(
@@ -335,10 +338,10 @@ class _GroupEditorState extends State<GroupEditor> {
           if (_error != null) const SizedBox(height: 10),
           Row(
             children: [
-              TkButton(label: 'Cancel', variant: TkButtonVariant.outline, onPressed: _saving ? null : () => Navigator.of(context).maybePop()),
+              TkButton(label: context.t.banks.common.cancel, variant: TkButtonVariant.outline, onPressed: _saving ? null : () => Navigator.of(context).maybePop()),
               const SizedBox(width: 10),
               Expanded(
-                child: TkButton(label: 'Save group', busy: _saving, busyLabel: 'Saving…', expand: true, onPressed: _busy ? null : _save),
+                child: TkButton(label: l.save, busy: _saving, busyLabel: context.t.banks.common.saving, expand: true, onPressed: _busy ? null : _save),
               ),
             ],
           ),
@@ -349,6 +352,7 @@ class _GroupEditorState extends State<GroupEditor> {
 
   Widget _partRow(BuildContext context, int i) {
     final tk = context.tk;
+    final l = context.t.banks.editor.group;
     final p = _parts[i];
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
@@ -371,7 +375,7 @@ class _GroupEditorState extends State<GroupEditor> {
               TextSpan(
                 style: TkType.sans(fontSize: 14, color: tk.ink),
                 children: [
-                  TextSpan(text: p.text.isEmpty ? 'Untitled part' : p.text),
+                  TextSpan(text: p.text.isEmpty ? l.untitledPart : p.text),
                   TextSpan(
                     text: ' · ${typeShortLabel(p.type)}',
                     style: TkType.sans(fontSize: 12, color: tk.inkMuted),
@@ -383,18 +387,28 @@ class _GroupEditorState extends State<GroupEditor> {
             ),
           ),
           const SizedBox(width: 8),
-          Text(tkMarksLabel(p.points), style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
+          Text(marksLabel(p.points), style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
           TkIconButton(
             icon: LucideIcons.penLine,
-            label: 'Edit part ${partLabel(i)}',
+            label: l.editPart(part: partLabel(i)),
             size: 32,
             onPressed: _busy ? null : () => _openPart(EditorKind.of(p), part: p),
           ),
-          TkIconButton(icon: LucideIcons.arrowUp, label: 'Move part ${partLabel(i)} up', size: 32, onPressed: _busy || i == 0 ? null : () => _move(i, i - 1)),
-          TkIconButton(icon: LucideIcons.arrowDown, label: 'Move part ${partLabel(i)} down', size: 32, onPressed: _busy || i == _parts.length - 1 ? null : () => _move(i, i + 1)),
+          TkIconButton(
+            icon: LucideIcons.arrowUp,
+            label: l.moveUp(part: partLabel(i)),
+            size: 32,
+            onPressed: _busy || i == 0 ? null : () => _move(i, i - 1),
+          ),
+          TkIconButton(
+            icon: LucideIcons.arrowDown,
+            label: l.moveDown(part: partLabel(i)),
+            size: 32,
+            onPressed: _busy || i == _parts.length - 1 ? null : () => _move(i, i + 1),
+          ),
           TkIconButton(
             icon: LucideIcons.x,
-            label: 'Take part ${partLabel(i)} out of the group',
+            label: l.takeOut(part: partLabel(i)),
             size: 32,
             onPressed: _busy ? null : () => _setParts([..._parts]..removeAt(i), released: p),
           ),

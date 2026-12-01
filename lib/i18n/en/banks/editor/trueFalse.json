@@ -1,0 +1,9 @@
+{
+  "statement": "Statement",
+  "hint": "Light travels faster in glass than in air.",
+  "isLabel": "The statement is",
+  "trueLabel": "True",
+  "falseLabel": "False",
+  "help": "Saved as an MCQ with two options, so it prints and marks like one.",
+  "write": "Write the statement."
+}

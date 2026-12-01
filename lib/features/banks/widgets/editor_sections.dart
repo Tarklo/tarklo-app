@@ -3,8 +3,11 @@
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
+import '../state/bank_logic.dart';
+import 'bits.dart';
 import 'form_bits.dart';
 
 int _nextRowId = 0;
@@ -55,15 +58,16 @@ class OptionsEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.editor.choice;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Options',
+          l.options,
           style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
         ),
         const SizedBox(height: 2),
-        Text(multi ? 'Tick every right answer.' : 'Tick the right answer.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+        Text(multi ? l.tickMany : l.tickOne, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
         const SizedBox(height: 8),
         TkShake(
           trigger: shake,
@@ -91,13 +95,23 @@ class OptionsEditor extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Expanded(
-                            child: TkTextField(controller: rows[i].controller, hint: 'Option ${String.fromCharCode(65 + i)}', dense: true, textInputAction: TextInputAction.next),
+                            child: TkTextField(
+                              controller: rows[i].controller,
+                              hint: l.option(letter: String.fromCharCode(65 + i)),
+                              dense: true,
+                              textInputAction: TextInputAction.next,
+                            ),
                           ),
                           const SizedBox(width: 6),
-                          _RightToggle(on: rows[i].correct, multi: multi, label: 'Option ${String.fromCharCode(65 + i)} is right', onTap: () => _toggle(i)),
+                          _RightToggle(
+                            on: rows[i].correct,
+                            multi: multi,
+                            label: l.optionRight(letter: String.fromCharCode(65 + i)),
+                            onTap: () => _toggle(i),
+                          ),
                           TkIconButton(
                             icon: LucideIcons.x,
-                            label: 'Remove option ${String.fromCharCode(65 + i)}',
+                            label: l.removeOption(letter: String.fromCharCode(65 + i)),
                             onPressed: rows.length <= 2
                                 ? null
                                 : () {
@@ -120,7 +134,7 @@ class OptionsEditor extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(top: 4),
               child: TkButton(
-                label: 'Add option',
+                label: l.addOption,
                 icon: LucideIcons.plus,
                 variant: TkButtonVariant.outline,
                 size: TkButtonSize.sm,
@@ -151,7 +165,7 @@ class _RightToggle extends StatelessWidget {
     return Semantics(
       checked: on,
       child: Tooltip(
-        message: on ? 'Right answer' : 'Mark as right',
+        message: on ? context.t.banks.editor.choice.rightAnswer : context.t.banks.editor.choice.markRight,
         waitDuration: const Duration(milliseconds: 600),
         child: TkPressable(
           onTap: onTap,
@@ -187,6 +201,7 @@ class MarkingPointsEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.editor.points;
     final sum = rows.where((r) => r.controller.text.trim().isNotEmpty).fold<int>(0, (n, r) => n + r.marks);
     final muted = TkType.sans(fontSize: 12, color: tk.inkMuted);
     final mono = TkType.mono(fontSize: 12, color: tk.ink);
@@ -194,11 +209,11 @@ class MarkingPointsEditor extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Marking points',
+          l.title,
           style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
         ),
         const SizedBox(height: 2),
-        Text('What a full answer has to say, and the marks for each.', style: muted),
+        Text(l.help, style: muted),
         const SizedBox(height: 8),
         AnimatedSize(
           duration: TkMotion.of(context, TkMotion.field),
@@ -224,14 +239,14 @@ class MarkingPointsEditor extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Expanded(
-                          child: TkTextField(controller: rows[i].controller, hint: 'Ammeter in series', dense: true, onChanged: (_) => onChanged()),
+                          child: TkTextField(controller: rows[i].controller, hint: l.placeholder, dense: true, onChanged: (_) => onChanged()),
                         ),
                         const SizedBox(width: 6),
                         IntStepper(
                           value: rows[i].marks,
                           min: 0,
                           max: 100,
-                          label: 'marks',
+                          label: context.t.banks.tags.marksNoun,
                           onChanged: (v) {
                             rows[i].marks = v;
                             onChanged();
@@ -239,7 +254,7 @@ class MarkingPointsEditor extends StatelessWidget {
                         ),
                         TkIconButton(
                           icon: LucideIcons.x,
-                          label: 'Remove marking point ${i + 1}',
+                          label: l.remove(n: i + 1),
                           onPressed: () {
                             rows.removeAt(i);
                             onChanged();
@@ -258,13 +273,7 @@ class MarkingPointsEditor extends StatelessWidget {
             child: Text.rich(
               TextSpan(
                 style: muted,
-                children: [
-                  const TextSpan(text: 'The points add up to '),
-                  TextSpan(text: '$sum', style: mono),
-                  const TextSpan(text: ' of '),
-                  TextSpan(text: '$totalMarks', style: mono),
-                  TextSpan(text: totalMarks == 1 ? ' mark.' : ' marks.'),
-                ],
+                children: runSpans(valueRuns(l.sum(n: totalMarks, sum: mark1, total: mark2), ['$sum', '$totalMarks']), mono),
               ),
             ),
           ),
@@ -272,7 +281,7 @@ class MarkingPointsEditor extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: TkButton(
-              label: 'Add a marking point',
+              label: l.add,
               icon: LucideIcons.plus,
               variant: TkButtonVariant.outline,
               size: TkButtonSize.sm,

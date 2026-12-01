@@ -1,0 +1,7 @@
+{
+  "ariaBanks": "வினா வங்கிகள்",
+  "noMatch": "இந்தத் தேடலுக்குப் பொருந்தும் வங்கி இல்லை.",
+  "count": "{count} வினா",
+  "countOf": "{count}-இல் {hits} வினா",
+  "tileLabel": "{name}, {count}"
+}

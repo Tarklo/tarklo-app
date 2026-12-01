@@ -1,0 +1,8 @@
+{
+  "hint": "A wire of resistance 12 Ω carries 0.5 A. Find the potential difference across it.",
+  "tolerance": "Tolerance",
+  "toleranceHelp": "± allowed either side",
+  "note": "Students get the marks for any answer within the tolerance. Write the unit if it matters.",
+  "giveAnswer": "Give the answer.",
+  "numberZero": "Use a number, 0 or more."
+}

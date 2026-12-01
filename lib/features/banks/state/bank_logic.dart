@@ -1,48 +1,127 @@
 // Pure helpers for the Question banks screen: matching, sorting, counting and the text of a
 // question split into plain, highlighted and variable runs.
 
+import 'package:intl/intl.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 enum BankSort {
-  newest('Newest first'),
-  hardest('Hardest first'),
-  mostMarks('Most marks first'),
-  byType('By type');
+  newest,
+  hardest,
+  mostMarks,
+  byType;
 
-  const BankSort(this.label);
-
-  final String label;
+  String get label => switch (this) {
+    newest => t.banks.labels.sort.newest,
+    hardest => t.banks.labels.sort.hardest,
+    mostMarks => t.banks.labels.sort.mostMarks,
+    byType => t.banks.labels.sort.byType,
+  };
 }
 
 /// "Multiple choice", "Pick all that apply", "Numerical answer", "Written answer", …
 String typeLongLabel(ItemType type) => switch (type) {
-  QuestionType.mcq => 'Multiple choice',
-  QuestionType.msq => 'Pick all that apply',
-  QuestionType.nat => 'Numerical answer',
-  QuestionType.subjective => 'Written answer',
-  QuestionType.fillBlank => 'Fill in the blanks',
-  QuestionType.match => 'Match the following',
-  QuestionType.ordering => 'Put in order',
-  GroupItemType.group => 'Question group',
+  QuestionType.mcq => t.banks.types.long.mcq,
+  QuestionType.msq => t.banks.types.long.msq,
+  QuestionType.nat => t.banks.types.long.nat,
+  QuestionType.subjective => t.banks.types.long.subjective,
+  QuestionType.fillBlank => t.banks.types.long.fillBlank,
+  QuestionType.match => t.banks.types.long.match,
+  QuestionType.ordering => t.banks.types.long.ordering,
+  GroupItemType.group => t.banks.types.long.group,
 };
 
 /// The short name on tabs, badges and the legend: "MCQ", "Blanks", "Group".
 String typeShortLabel(ItemType type) => switch (type) {
-  QuestionType.mcq => 'MCQ',
-  QuestionType.msq => 'MSQ',
-  QuestionType.nat => 'Numerical',
-  QuestionType.subjective => 'Written',
-  QuestionType.fillBlank => 'Blanks',
-  QuestionType.match => 'Match',
-  QuestionType.ordering => 'Ordering',
-  GroupItemType.group => 'Group',
+  QuestionType.mcq => t.banks.types.short.mcq,
+  QuestionType.msq => t.banks.types.short.msq,
+  QuestionType.nat => t.banks.types.short.nat,
+  QuestionType.subjective => t.banks.types.short.subjective,
+  QuestionType.fillBlank => t.banks.types.short.fillBlank,
+  QuestionType.match => t.banks.types.short.match,
+  QuestionType.ordering => t.banks.types.short.ordering,
+  GroupItemType.group => t.banks.types.short.group,
 };
+
+/// The type's name in the Zuro drawer's subtitle: "MCQ", "Numerical", "Fill in the blanks", …
+String typeName(ItemType type) => switch (type) {
+  QuestionType.mcq => t.banks.types.short.mcq,
+  QuestionType.msq => t.banks.types.short.msq,
+  QuestionType.nat => t.banks.types.short.nat,
+  QuestionType.subjective => t.banks.types.short.subjective,
+  QuestionType.fillBlank => t.banks.types.long.fillBlank,
+  QuestionType.match => t.banks.types.long.match,
+  QuestionType.ordering => t.banks.types.long.ordering,
+  GroupItemType.group => t.banks.types.long.group,
+};
+
+/// "Easy", "Medium", "Hard"; empty when the question has no difficulty.
+String difficultyLabel(Difficulty d) => switch (d) {
+  Difficulty.easy => t.banks.labels.difficulty.easy,
+  Difficulty.medium => t.banks.labels.difficulty.medium,
+  Difficulty.hard => t.banks.labels.difficulty.hard,
+  Difficulty.none => '',
+};
+
+/// "True or false", "Assertion and reason", "Essay"; empty for no preset.
+String presetLabel(Preset p) => switch (p) {
+  Preset.trueFalse => t.banks.types.kind.trueFalse,
+  Preset.assertionReason => t.banks.types.kind.assertionReason,
+  Preset.essay => t.banks.labels.essay,
+  Preset.none => '',
+};
+
+/// "1 mark", "3 marks", "1.5 marks".
+String marksLabel(num v) => t.banks.common.marks(n: v, value: v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1));
+
+/// "1 question", "4 questions".
+String questionCount(int n) => t.banks.common.questions(n: n);
+
+/// "Today", "Tomorrow", "Yesterday", a weekday within the week ("Thu"), else "24 Nov".
+String relDay(DateTime d, {DateTime? now}) {
+  final n = now ?? DateTime.now();
+  final diff = DateTime(d.year, d.month, d.day).difference(DateTime(n.year, n.month, n.day)).inDays;
+  if (diff == 0) return t.banks.common.today;
+  if (diff == 1) return t.banks.common.tomorrow;
+  if (diff == -1) return t.banks.common.yesterday;
+  if (diff.abs() < 7) return DateFormat('EEE').format(d);
+  return DateFormat('d MMM').format(d);
+}
 
 /// "Physics · Class 10". A bare number for the grade reads as a class.
 String bankTopic(Bank bank) {
   final grade = bank.grade.trim();
-  final gradeLabel = grade.isEmpty ? '' : (RegExp(r'^\d').hasMatch(grade) ? 'Class $grade' : grade);
+  final gradeLabel = grade.isEmpty ? '' : (RegExp(r'^\d').hasMatch(grade) ? t.banks.common.classGrade(grade: grade) : grade);
   return [bank.subject.trim(), gradeLabel].where((s) => s.isNotEmpty).join(' · ');
+}
+
+/// Stands in for a value in a translated line, so the value can be set in its own style: pass
+/// these for the line's `{named}` values, then split the result with [valueRuns].
+const mark1 = '\u0001';
+const mark2 = '\u0002';
+
+/// Splits a translated line whose values were passed as [mark1], [mark2] into (text, isValue)
+/// runs, the values coming from [values] in that order.
+List<(String, bool)> valueRuns(String line, List<String> values) {
+  final out = <(String, bool)>[];
+  final run = StringBuffer();
+  void flush() {
+    if (run.isEmpty) return;
+    out.add((run.toString(), false));
+    run.clear();
+  }
+
+  for (final unit in line.codeUnits) {
+    final k = unit - 1;
+    if (k >= 0 && k < values.length) {
+      flush();
+      out.add((values[k], true));
+    } else {
+      run.writeCharCode(unit);
+    }
+  }
+  flush();
+  return out;
 }
 
 String normaliseQuery(String raw) => raw.trim().toLowerCase();
@@ -188,19 +267,23 @@ String matchKey(List<String> left, List<MatchPair> pairs) => [
 ].join('  ');
 
 /// "per pair", "adjacent pairs", "all or nothing".
-String scoringLabel(Scoring s) => switch (s) {
-  Scoring.perPair => 'per pair',
-  Scoring.perRow => 'per row',
-  Scoring.adjacentPairs => 'adjacent pairs',
-  Scoring.perPosition => 'per position',
-  Scoring.allOrNothing => 'all or nothing',
+String scoringLabel(Scoring s) => scoringName(s).toLowerCase();
+
+/// "Per pair", "Adjacent pairs", "All or nothing".
+String scoringName(Scoring s) => switch (s) {
+  Scoring.perPair => t.banks.scoring.name.perPair,
+  Scoring.perRow => t.banks.scoring.name.perRow,
+  Scoring.adjacentPairs => t.banks.scoring.name.adjacentPairs,
+  Scoring.perPosition => t.banks.scoring.name.perPosition,
+  Scoring.allOrNothing => t.banks.scoring.name.allOrNothing,
 };
 
 /// "Working required · 1 mark", "Working optional"; null when no working is asked for.
 String? workingLabel(WorkingPolicy w) {
   if (!w.asksForWorking) return null;
+  final what = w.policy == WorkingMode.required ? t.banks.card.workingRequired : t.banks.card.workingOptional;
   final m = w.methodMarks;
-  return 'Working ${w.policy.wire}${m > 0 ? ' · $m ${m == 1 ? 'mark' : 'marks'}' : ''}';
+  return m > 0 ? t.banks.card.workingMarks(n: m, what: what) : what;
 }
 
 /// "(a)", "(b)" … for a group's parts.

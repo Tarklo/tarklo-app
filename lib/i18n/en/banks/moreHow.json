@@ -1,0 +1,13 @@
+{
+  "howMarked": "How it's marked",
+  "matchMany": "Each row can match several items.",
+  "matchOne": "Each item in List II is used once.",
+  "onPaper": "On the paper",
+  "printedTable": "Printed as a List I / List II table.",
+  "printedGrid": "Printed as a List I / List II table with a grid to tick.",
+  "perPosition": "Per position: each item in its exact place earns a share.",
+  "allOrNothing": "All or nothing: marks only for the whole sequence right.",
+  "adjacent": "Adjacent pairs: each pair in the right order earns a share, so one early slip doesn't cost everything.",
+  "examStyle": "Exam style",
+  "examStyleBody": "Convert to MCQ makes four sequences to choose from."
+}

@@ -1,0 +1,25 @@
+{
+  "marks": {
+    "one": "{value} மதிப்பெண்",
+    "other": "{value} மதிப்பெண்கள்"
+  },
+  "questions": {
+    "one": "{n} வினா",
+    "other": "{n} வினாக்கள்"
+  },
+  "today": "இன்று",
+  "tomorrow": "நாளை",
+  "yesterday": "நேற்று",
+  "classGrade": "வகுப்பு {grade}",
+  "untitledPaper": "தலைப்பில்லாத வினாத்தாள்",
+  "notSavedYet": "இன்னும் சேமிக்கப்படவில்லை",
+  "cancel": "ரத்துசெய்",
+  "tryAgain": "மீண்டும் முயலவும்",
+  "dismiss": "மூடு",
+  "saving": "சேமிக்கிறது…",
+  "edit": "திருத்து",
+  "delete": "நீக்கு",
+  "addToPaper": "வினாத்தாளில் சேர்",
+  "listI": "பட்டியல் I",
+  "listII": "பட்டியல் II"
+}

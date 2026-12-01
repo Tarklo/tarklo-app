@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
+import '../state/bank_logic.dart';
 import 'bits.dart';
 
 enum ZuroJob { variants, split }
@@ -57,13 +59,14 @@ class _ZuroJobDrawerState extends State<ZuroJobDrawer> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.zuro;
     final q = widget.question;
     final variants = widget.job == ZuroJob.variants;
     final working = _mascot == MascotState.working;
     return TkDrawerScaffold(
       leading: ZuroMascot(state: _mascot, size: 38, disc: true),
-      title: variants ? 'Make variants' : 'Split into parts',
-      subtitle: '${widget.bankName} · ${q.type.label} · ${tkMarksLabel(q.points)}',
+      title: variants ? context.t.banks.cardMenu.makeVariants : context.t.banks.cardMenu.split,
+      subtitle: '${widget.bankName} · ${typeName(q.type)} · ${marksLabel(q.points)}',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -73,7 +76,7 @@ class _ZuroJobDrawerState extends State<ZuroJobDrawer> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const TkOverline('Original'),
+                TkOverline(l.original),
                 const SizedBox(height: 4),
                 QuestionText(text: q.text, hasVariables: q.hasVariables, values: widget.values, fontSize: 14, height: 22),
               ],
@@ -104,7 +107,7 @@ class _ZuroJobDrawerState extends State<ZuroJobDrawer> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                variants ? 'Zuro is making variants' : 'Zuro is splitting the question',
+                                variants ? l.makingVariants : l.splitting,
                                 style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.marigoldInk),
                               ),
                             ),
@@ -124,11 +127,7 @@ class _ZuroJobDrawerState extends State<ZuroJobDrawer> {
                       const ZuroNotConnected(),
                       const SizedBox(height: 14),
                       Text(
-                        variants
-                            ? (q.hasVariables
-                                  ? 'When it is, Zuro changes only the values in blue and works out each new answer. You pick which variants to keep.'
-                                  : 'When it is, Zuro reshuffles the options so the answer moves with them. You pick which variants to keep.')
-                            : 'When it is, Zuro splits this into parts with marks for each, and saves the ones you keep under the original.',
+                        variants ? (q.hasVariables ? l.whenVariables : l.whenOptions) : l.whenSplit,
                         style: TkType.sans(fontSize: 14, color: tk.inkMuted).copyWith(height: 22 / 14),
                       ),
                     ],
@@ -138,9 +137,9 @@ class _ZuroJobDrawerState extends State<ZuroJobDrawer> {
       ),
       footer: Row(
         children: [
-          TkButton(label: 'Try again', icon: LucideIcons.refreshCw, variant: TkButtonVariant.outline, onPressed: working ? null : _run),
+          TkButton(label: context.t.banks.common.tryAgain, icon: LucideIcons.refreshCw, variant: TkButtonVariant.outline, onPressed: working ? null : _run),
           const SizedBox(width: 10),
-          Expanded(child: TkButton(label: variants ? 'Save variants' : 'Save as new questions', expand: true)),
+          Expanded(child: TkButton(label: variants ? l.saveVariants : l.saveNew, expand: true)),
         ],
       ),
     );

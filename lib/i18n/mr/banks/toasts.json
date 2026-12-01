@@ -1,0 +1,32 @@
+{
+  "created": "{name} तयार झाला",
+  "saved": "संच जतन केला",
+  "deleted": "{name} हटवला",
+  "questionUpdated": "प्रश्न अपडेट केला",
+  "kindSaved": "{kind} जतन केला",
+  "kindSavedTo": "{kind} {bank} मध्ये जतन केला",
+  "groupSaved": "प्रश्न गट {bank} मध्ये जतन केला",
+  "groupUpdated": "प्रश्न गट अपडेट केला",
+  "mcqMade": "{bank} मध्ये MCQ तयार झाला",
+  "theBank": "संच",
+  "then": "{first}. {second}",
+  "questionsDeleted": {
+    "one": "प्रश्न हटवला",
+    "other": "{n} प्रश्न हटवले"
+  },
+  "moved": {
+    "one": "{bank} मध्ये हलवला",
+    "other": "{n} प्रश्न {bank} मध्ये हलवले"
+  },
+  "thePaper": "प्रश्नपत्रिका",
+  "alreadyIn": {
+    "one": "आधीच {paper} मध्ये आहे",
+    "other": "हे सर्व आधीच {paper} मध्ये आहेत"
+  },
+  "added": "{paper} मध्ये जोडला",
+  "addedSome": {
+    "one": "{paper} मध्ये {added} जोडले. {n} आधीच तिथे होता.",
+    "other": "{paper} मध्ये {added} जोडले. {n} आधीच तिथे होते."
+  },
+  "duplicated": "प्रश्नाची प्रत केली"
+}

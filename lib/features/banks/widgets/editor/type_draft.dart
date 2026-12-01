@@ -3,6 +3,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
 
@@ -166,10 +167,12 @@ class Segments<T> extends StatelessWidget {
 
 /// The "Students see" box under a form: a sunk panel with an overline.
 class PreviewBox extends StatelessWidget {
-  const PreviewBox({super.key, required this.child, this.label = 'Students see'});
+  const PreviewBox({super.key, required this.child, this.label});
 
   final Widget child;
-  final String label;
+
+  /// The heading; "Students see" when null.
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -181,7 +184,7 @@ class PreviewBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+          Text(label ?? context.t.banks.editor.fields.studentsSee, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
           const SizedBox(height: 4),
           child,
         ],

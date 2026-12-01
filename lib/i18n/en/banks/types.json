@@ -1,0 +1,29 @@
+{
+  "long": {
+    "mcq": "Multiple choice",
+    "msq": "Pick all that apply",
+    "nat": "Numerical answer",
+    "subjective": "Written answer",
+    "fillBlank": "Fill in the blanks",
+    "match": "Match the following",
+    "ordering": "Put in order",
+    "group": "Question group"
+  },
+  "short": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "subjective": "Written",
+    "fillBlank": "Blanks",
+    "match": "Match",
+    "ordering": "Ordering",
+    "group": "Group"
+  },
+  "all": "All",
+  "groups": "Groups",
+  "kind": {
+    "trueFalse": "True or false",
+    "assertionReason": "Assertion and reason",
+    "essay": "Essay or long answer"
+  }
+}

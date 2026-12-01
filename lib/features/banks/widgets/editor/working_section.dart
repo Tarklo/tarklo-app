@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
+import '../bits.dart';
+import '../../state/bank_logic.dart';
 import '../form_bits.dart';
 import 'type_draft.dart';
 
@@ -19,6 +22,7 @@ class WorkingSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.editor.working;
     final on = value.asksForWorking;
     final method = value.methodMarks.clamp(0, points < 0 ? 0 : points);
     return Container(
@@ -30,12 +34,12 @@ class WorkingSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Student working',
+            l.title,
             style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
           ),
           const SizedBox(height: 4),
           Text(
-            'Ask students to upload a photo or PDF of their method. The auto-marked answer is unaffected.',
+            l.help,
             style: TkType.sans(fontSize: 13, color: tk.inkMuted).copyWith(height: 19 / 13),
           ),
           const SizedBox(height: 10),
@@ -45,9 +49,9 @@ class WorkingSection extends StatelessWidget {
               values: WorkingMode.values,
               selected: value.policy,
               label: (m) => switch (m) {
-                WorkingMode.none => 'Not needed',
-                WorkingMode.optional => 'Optional',
-                WorkingMode.required => 'Required',
+                WorkingMode.none => l.notNeeded,
+                WorkingMode.optional => l.optionalLabel,
+                WorkingMode.required => l.requiredLabel,
               },
               onChanged: (m) => onChanged(WorkingPolicy(policy: m, methodMarks: m == WorkingMode.none ? 0 : method)),
             ),
@@ -68,31 +72,25 @@ class WorkingSection extends StatelessWidget {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text('Marks for working', style: TkType.sans(fontSize: 14, color: tk.ink)),
+                            Text(l.marksFor, style: TkType.sans(fontSize: 14, color: tk.ink)),
                             const SizedBox(width: 8),
                             IntStepper(
                               value: method,
                               min: 0,
                               max: points,
-                              label: 'method marks',
+                              label: context.t.banks.tags.methodNoun,
                               onChanged: (v) => onChanged(value.copyWith(methodMarks: v)),
                             ),
                             const SizedBox(width: 8),
                             Text.rich(
                               TextSpan(
                                 style: TkType.sans(fontSize: 14, color: tk.inkMuted),
-                                children: [
-                                  const TextSpan(text: 'of '),
-                                  TextSpan(
-                                    text: '$points',
-                                    style: TkType.mono(fontSize: 14, color: tk.ink),
-                                  ),
-                                ],
+                                children: runSpans(valueRuns(l.ofPoints(points: mark1), ['$points']), TkType.mono(fontSize: 14, color: tk.ink)),
                               ),
                             ),
                           ],
                         ),
-                        Text('Images or PDF · up to 3 files · you mark the working', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                        Text(l.files, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                       ],
                     ),
                   ),

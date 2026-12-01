@@ -1,5 +1,9 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/bank_logic.dart';
@@ -29,13 +33,26 @@ class _TypeTabsState extends State<TypeTabs> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measure();
+      _reveal(animate: false);
+    });
   }
 
   @override
   void didUpdateWidget(covariant TypeTabs oldWidget) {
     super.didUpdateWidget(oldWidget);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measure();
+      if (oldWidget.selected != widget.selected) _reveal();
+    });
+  }
+
+  /// When the strip scrolls, bring the chosen tab into view.
+  void _reveal({bool animate = true}) {
+    final ctx = _keys[_index].currentContext;
+    if (!mounted || ctx == null || Scrollable.maybeOf(ctx) == null) return;
+    Scrollable.ensureVisible(ctx, alignment: .5, duration: animate ? TkMotion.of(context, const Duration(milliseconds: 280)) : Duration.zero, curve: Curves.easeOutCubic);
   }
 
   int get _index => widget.selected == null ? 0 : widget.selected!.order + 1;
@@ -52,7 +69,8 @@ class _TypeTabsState extends State<TypeTabs> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final tabs = <(ItemType?, String, int)>[(null, 'All', widget.total), for (final t in ItemType.values) (t, t.isGroup ? 'Groups' : typeShortLabel(t), widget.counts[t] ?? 0)];
+    final l = context.t.banks.types;
+    final tabs = <(ItemType?, String, int)>[(null, l.all, widget.total), for (final t in ItemType.values) (t, t.isGroup ? l.groups : typeShortLabel(t), widget.counts[t] ?? 0)];
     return NotificationListener<SizeChangedLayoutNotification>(
       onNotification: (_) {
         WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
@@ -135,6 +153,93 @@ class _TypeTab extends StatelessWidget {
               Text('$count', style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Scrolls the type tabs sideways when they are wider than the space they get. Without this
+/// the pill is clipped mid-tab with nothing to say it goes on, so: the edges fade where there
+/// is more to scroll to, the mouse wheel and a mouse drag scroll it sideways, and the chosen
+/// tab is brought into view by [TypeTabs].
+class TypeTabsStrip extends StatefulWidget {
+  const TypeTabsStrip({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<TypeTabsStrip> createState() => _TypeTabsStripState();
+}
+
+class _TypeTabsStripState extends State<TypeTabsStrip> {
+  static const _fade = 36.0;
+
+  final _controller = ScrollController();
+  bool _more = false;
+  bool _before = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _update() {
+    if (!_controller.hasClients) return;
+    final p = _controller.position;
+    final more = p.pixels < p.maxScrollExtent - 1;
+    final before = p.pixels > 1;
+    if (more == _more && before == _before) return;
+    setState(() {
+      _more = more;
+      _before = before;
+    });
+  }
+
+  /// A mouse wheel only scrolls vertically; send it sideways while over the tabs.
+  void _wheel(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent || !_controller.hasClients) return;
+    final p = _controller.position;
+    if (p.maxScrollExtent <= 0 || event.scrollDelta.dx != 0) return;
+    GestureBinding.instance.pointerSignalResolver.register(event, (e) {
+      final dy = (e as PointerScrollEvent).scrollDelta.dy;
+      _controller.jumpTo(math.min(p.maxScrollExtent, math.max(0.0, p.pixels + dy)));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      onPointerSignal: _wheel,
+      child: NotificationListener<Notification>(
+        onNotification: (n) {
+          if (n is ScrollMetricsNotification || n is ScrollNotification) WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+          return false;
+        },
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final w = box.maxWidth.isFinite && box.maxWidth > 0 ? box.maxWidth : 1.0;
+            final f = math.min(_fade / w, .45);
+            return ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (rect) => LinearGradient(
+                colors: [
+                  _before ? const Color(0x00000000) : const Color(0xFF000000),
+                  const Color(0xFF000000),
+                  const Color(0xFF000000),
+                  _more ? const Color(0x00000000) : const Color(0xFF000000),
+                ],
+                stops: [0, f, 1 - f, 1],
+              ).createShader(rect),
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(
+                  context,
+                ).copyWith(scrollbars: false, dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse, PointerDeviceKind.trackpad, PointerDeviceKind.stylus}),
+                child: SingleChildScrollView(controller: _controller, scrollDirection: Axis.horizontal, child: widget.child),
+              ),
+            );
+          },
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/banks_cubit.dart';
@@ -61,7 +62,7 @@ class _BulkBarState extends State<BulkBar> {
           child: Center(
             child: Semantics(
               container: true,
-              label: 'Selected questions',
+              label: context.t.banks.bulk.ariaSelected,
               child: Container(
                 constraints: BoxConstraints(maxWidth: width - 32),
                 padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
@@ -96,6 +97,7 @@ class _BulkBarState extends State<BulkBar> {
 
   Widget _content(BuildContext context, int count) {
     final tk = context.tk;
+    final l = context.t.banks.bulk;
     // On a phone the actions are icons (each still named for screen readers and tooltips).
     final compact = MediaQuery.sizeOf(context).width < 520;
     final label = TextStyle(color: tk.paper);
@@ -122,13 +124,13 @@ class _BulkBarState extends State<BulkBar> {
             mainAxisSize: MainAxisSize.min,
             children: [
               countText,
-              Text(' selected', style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600).merge(label)),
+              Text(' ${l.selected}', style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600).merge(label)),
               const SizedBox(width: 14),
-              _BarButton(label: 'Add to a paper', icon: LucideIcons.filePlus, lead: true, iconOnly: compact, onTap: () => setState(() => _mode = _Mode.paper)),
+              _BarButton(label: context.t.banks.common.addToPaper, icon: LucideIcons.filePlus, lead: true, iconOnly: compact, onTap: () => setState(() => _mode = _Mode.paper)),
               if (compact) const SizedBox(width: 4),
-              _BarButton(label: 'Move', icon: LucideIcons.folderInput, iconOnly: compact, onTap: () => setState(() => _mode = _Mode.move)),
-              _BarButton(label: 'Delete', icon: LucideIcons.trash2, iconOnly: compact, onTap: widget.onDelete),
-              _BarIcon(icon: LucideIcons.x, label: 'Clear selection', onTap: widget.onClear),
+              _BarButton(label: l.move, icon: LucideIcons.folderInput, iconOnly: compact, onTap: () => setState(() => _mode = _Mode.move)),
+              _BarButton(label: context.t.banks.common.delete, icon: LucideIcons.trash2, iconOnly: compact, onTap: widget.onDelete),
+              _BarIcon(icon: LucideIcons.x, label: l.clearSelection, onTap: widget.onClear),
             ],
           ),
         );
@@ -139,9 +141,9 @@ class _BulkBarState extends State<BulkBar> {
         ];
         return _step(
           context,
-          title: 'Move $count to',
+          title: l.moveTitle(n: count),
           children: others.isEmpty
-              ? [Text('No other banks yet.', style: TkType.sans(fontSize: 14, color: tk.paper))]
+              ? [Text(l.noOtherBanks, style: TkType.sans(fontSize: 14, color: tk.paper))]
               : [for (final b in others) _BarButton(label: b.name, icon: LucideIcons.library, onTap: () => widget.onMove(b))],
         );
       case _Mode.paper:
@@ -149,29 +151,37 @@ class _BulkBarState extends State<BulkBar> {
         final List<Widget> children;
         if (widget.state.draftPapersFailed) {
           children = [
-            Text("Couldn't load your papers.", style: TkType.sans(fontSize: 14, color: tk.paper)),
-            _BarButton(label: 'Try again', icon: LucideIcons.refreshCw, onTap: widget.onRetryPapers),
+            Text(l.papersFailed, style: TkType.sans(fontSize: 14, color: tk.paper)),
+            _BarButton(label: context.t.banks.common.tryAgain, icon: LucideIcons.refreshCw, onTap: widget.onRetryPapers),
           ];
         } else if (papers == null) {
-          children = [Text('Loading your draft papers…', style: TkType.sans(fontSize: 14, color: tk.paper))];
+          children = [Text(l.papersLoading, style: TkType.sans(fontSize: 14, color: tk.paper))];
         } else if (papers.isEmpty) {
           children = [
-            Text('No draft papers yet.', style: TkType.sans(fontSize: 14, color: tk.paper)),
-            _BarButton(label: 'Open Papers', icon: LucideIcons.arrowRight, onTap: widget.onOpenPapers),
+            Text(l.noPapers, style: TkType.sans(fontSize: 14, color: tk.paper)),
+            _BarButton(label: l.openPapers, icon: LucideIcons.arrowRight, onTap: widget.onOpenPapers),
           ];
         } else {
-          children = [for (final p in papers) _BarButton(label: p.title.isEmpty ? 'Untitled paper' : p.title, icon: LucideIcons.fileText, onTap: () => widget.onAddToPaper(p))];
+          children = [
+            for (final p in papers)
+              _BarButton(label: p.title.isEmpty ? context.t.banks.common.untitledPaper : p.title, icon: LucideIcons.fileText, onTap: () => widget.onAddToPaper(p)),
+          ];
         }
-        return _step(context, title: 'Add $count to', children: children);
+        return _step(
+          context,
+          title: l.addTitle(n: count),
+          children: children,
+        );
     }
   }
 
   Widget _step(BuildContext context, {required String title, required List<Widget> children}) {
     final tk = context.tk;
+    final l = context.t.banks.bulk;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _BarIcon(icon: LucideIcons.arrowLeft, label: 'Back', onTap: () => setState(() => _mode = _Mode.actions)),
+        _BarIcon(icon: LucideIcons.arrowLeft, label: l.back, onTap: () => setState(() => _mode = _Mode.actions)),
         const SizedBox(width: 6),
         Text(
           title,
@@ -187,7 +197,7 @@ class _BulkBarState extends State<BulkBar> {
             ),
           ),
         ),
-        _BarIcon(icon: LucideIcons.x, label: 'Clear selection', onTap: widget.onClear),
+        _BarIcon(icon: LucideIcons.x, label: l.clearSelection, onTap: widget.onClear),
       ],
     );
   }

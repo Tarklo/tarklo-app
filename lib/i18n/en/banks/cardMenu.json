@@ -1,0 +1,18 @@
+{
+  "makeVariants": "Make variants",
+  "split": "Split into parts",
+  "duplicate": "Duplicate",
+  "convert": "Convert to MCQ",
+  "moveToBank": "Move to another bank",
+  "more": "More",
+  "noOtherTitle": "No other banks yet",
+  "noOtherBody": "Make another bank to move questions into it.",
+  "moveTo": "Move to",
+  "papersFailedTitle": "Couldn't load your papers",
+  "papersFailedBody": "Check your connection and try again.",
+  "papersLoading": "Loading your draft papers…",
+  "noPapersTitle": "No draft papers yet",
+  "noPapersBody": "Start one in Papers, then add questions here.",
+  "openPapers": "Open Papers",
+  "addToDraft": "Add to a draft paper"
+}

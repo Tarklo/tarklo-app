@@ -1,0 +1,14 @@
+{
+  "sort": {
+    "newest": "Newest first",
+    "hardest": "Hardest first",
+    "mostMarks": "Most marks first",
+    "byType": "By type"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "essay": "Essay"
+}

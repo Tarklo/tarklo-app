@@ -1,0 +1,25 @@
+{
+  "marks": {
+    "one": "{value} गुण",
+    "other": "{value} गुण"
+  },
+  "questions": {
+    "one": "{n} प्रश्न",
+    "other": "{n} प्रश्न"
+  },
+  "today": "आज",
+  "tomorrow": "उद्या",
+  "yesterday": "काल",
+  "classGrade": "इयत्ता {grade}",
+  "untitledPaper": "शीर्षक नसलेली प्रश्नपत्रिका",
+  "notSavedYet": "अजून जतन केलेले नाही",
+  "cancel": "रद्द करा",
+  "tryAgain": "पुन्हा प्रयत्न करा",
+  "dismiss": "बंद करा",
+  "saving": "जतन करत आहे…",
+  "edit": "संपादित करा",
+  "delete": "हटवा",
+  "addToPaper": "प्रश्नपत्रिकेत जोडा",
+  "listI": "यादी I",
+  "listII": "यादी II"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Student working",
+  "help": "Ask students to upload a photo or PDF of their method. The auto-marked answer is unaffected.",
+  "notNeeded": "Not needed",
+  "optionalLabel": "Optional",
+  "requiredLabel": "Required",
+  "marksFor": "Marks for working",
+  "ofPoints": "of {points}",
+  "files": "Images or PDF · up to 3 files · you mark the working"
+}

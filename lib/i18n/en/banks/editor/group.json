@@ -1,0 +1,18 @@
+{
+  "needTitle": "Give the group a title or a passage.",
+  "title": "Title",
+  "titleHint": "Reading a circuit",
+  "passage": "Passage, data or diagram",
+  "passageHint": "A student connects a 6 V battery and two resistors in series with an ammeter…",
+  "passageHelp": "Printed once, above the parts.",
+  "parts": "Parts",
+  "noParts": "No parts yet. Add the first one by its type.",
+  "addPart": "Add a part",
+  "partsHelp": "Parts print as (a), (b), (c) under one number. Marks add up from the parts. A part you take out stays in the bank as its own question.",
+  "save": "Save group",
+  "untitledPart": "Untitled part",
+  "editPart": "Edit part {part}",
+  "moveUp": "Move part {part} up",
+  "moveDown": "Move part {part} down",
+  "takeOut": "Take part {part} out of the group"
+}

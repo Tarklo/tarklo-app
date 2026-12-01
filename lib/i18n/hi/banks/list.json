@@ -1,0 +1,7 @@
+{
+  "ariaBanks": "प्रश्न बैंक",
+  "noMatch": "इस खोज से कोई बैंक मेल नहीं खाता।",
+  "count": "{count} प्रश्न",
+  "countOf": "{count} में से {hits} प्रश्न",
+  "tileLabel": "{name}, {count}"
+}

@@ -1,0 +1,7 @@
+{
+  "ariaBanks": "Question banks",
+  "noMatch": "No banks match that search.",
+  "count": "{count} Q",
+  "countOf": "{hits} of {count} Q",
+  "tileLabel": "{name}, {count}"
+}

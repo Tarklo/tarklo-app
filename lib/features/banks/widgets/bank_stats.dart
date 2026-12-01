@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/bank_logic.dart';
@@ -18,6 +19,7 @@ class BankStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.stats;
     final count = bank.questionCount;
     final points = bank.totalPoints;
     final d = difficultyCounts(questions);
@@ -25,7 +27,7 @@ class BankStats extends StatelessWidget {
     final mono = TkType.mono(fontSize: 12, color: tk.inkMuted);
     final tiles = [
       _Stat(
-        label: 'Questions',
+        label: l.questions,
         value: count,
         below: Padding(
           padding: const EdgeInsets.only(top: 12),
@@ -33,24 +35,20 @@ class BankStats extends StatelessWidget {
         ),
       ),
       _Stat(
-        label: 'Total marks',
+        label: l.totalMarks,
         value: points,
         below: Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Text.rich(
             TextSpan(
               style: muted,
-              children: [
-                const TextSpan(text: 'About '),
-                TextSpan(text: marksPerQuestion(points, count), style: mono),
-                const TextSpan(text: ' marks a question'),
-              ],
+              children: runSpans(valueRuns(l.about(value: mark1), [marksPerQuestion(points, count)]), mono),
             ),
           ),
         ),
       ),
       _Stat(
-        label: 'Difficulty',
+        label: l.difficulty,
         below: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -60,7 +58,11 @@ class BankStats extends StatelessWidget {
             Wrap(
               spacing: 10,
               children: [
-                for (final (n, word) in [(d.easy, 'easy'), (d.medium, 'medium'), (d.hard, 'hard')])
+                for (final (n, word) in [
+                  (d.easy, difficultyLabel(Difficulty.easy).toLowerCase()),
+                  (d.medium, difficultyLabel(Difficulty.medium).toLowerCase()),
+                  (d.hard, difficultyLabel(Difficulty.hard).toLowerCase()),
+                ])
                   Text.rich(
                     TextSpan(
                       style: muted,
@@ -175,9 +177,9 @@ class _ZuroTipState extends State<ZuroTip> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TkOverline('Zuro', color: tk.onMarigoldMuted),
+                            TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
                             Text(
-                              'Pick any question and I can make fresh variants of it, or split a long written question into parts.',
+                              context.t.banks.stats.tip,
                               style: TkType.sans(fontSize: 14, color: tk.onMarigold).copyWith(height: 20 / 14),
                             ),
                           ],
@@ -186,7 +188,7 @@ class _ZuroTipState extends State<ZuroTip> {
                       const SizedBox(width: 8),
                       TkIconButton(
                         icon: LucideIcons.x,
-                        label: 'Dismiss',
+                        label: context.t.banks.common.dismiss,
                         color: tk.onMarigold,
                         onPressed: () {
                           ZuroTip.dismissed = true;

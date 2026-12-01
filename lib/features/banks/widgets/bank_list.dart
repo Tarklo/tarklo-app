@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/banks_cubit.dart';
@@ -18,6 +19,7 @@ class BankList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.list;
     final banks = state.visibleBanks;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,7 +34,7 @@ class BankList extends StatelessWidget {
           ),
         ),
         Semantics(
-          label: 'Question banks',
+          label: l.ariaBanks,
           container: true,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -61,7 +63,7 @@ class BankList extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Text(
-              'No banks match that search.',
+              l.noMatch,
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 14, color: tk.inkMuted),
             ),
@@ -119,14 +121,15 @@ class BankTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.list;
     final topic = bankTopic(bank);
-    final meta = [if (topic.isNotEmpty) topic, tkRelDay(bank.updatedAt)].join(' · ');
-    final count = query.isNotEmpty && hits > 0 ? '$hits of ${bank.questionCount} Q' : '${bank.questionCount} Q';
+    final meta = [if (topic.isNotEmpty) topic, relDay(bank.updatedAt)].join(' · ');
+    final count = query.isNotEmpty && hits > 0 ? l.countOf(hits: hits, count: bank.questionCount) : l.count(count: bank.questionCount);
     return Semantics(
       selected: selected,
       child: TkPressable(
         onTap: onTap,
-        semanticLabel: '${bank.name}, ${tkCount(bank.questionCount, 'question', 'questions')}',
+        semanticLabel: l.tileLabel(name: bank.name, count: questionCount(bank.questionCount)),
         pressScale: .99,
         focusRadius: 18,
         builder: (context, s) => TweenAnimationBuilder<double>(

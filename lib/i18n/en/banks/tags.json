@@ -1,0 +1,13 @@
+{
+  "label": "Tags",
+  "tooMany": "You can add at most {max} tags.",
+  "typeOne": "Type a tag and press Enter",
+  "another": "Add another",
+  "upTo": "Up to {max} tags.",
+  "bankHelp": "Up to 5 tags. They help you and Zuro find questions later.",
+  "editorHelp": "Tags help you and Zuro find questions later.",
+  "fewer": "Fewer {what}",
+  "more": "More {what}",
+  "marksNoun": "marks",
+  "methodNoun": "method marks"
+}

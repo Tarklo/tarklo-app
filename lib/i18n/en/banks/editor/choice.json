@@ -1,0 +1,16 @@
+{
+  "mcqHint": "Which instrument measures current in a circuit?",
+  "msqHint": "Which of these does resistance depend on? Pick all that apply.",
+  "options": "Options",
+  "tickMany": "Tick every right answer.",
+  "tickOne": "Tick the right answer.",
+  "option": "Option {letter}",
+  "optionRight": "Option {letter} is right",
+  "removeOption": "Remove option {letter}",
+  "addOption": "Add option",
+  "rightAnswer": "Right answer",
+  "markRight": "Mark as right",
+  "needTwo": "Add at least 2 options.",
+  "pickRight": "Pick the right answer.",
+  "tickOneRight": "Tick at least one right answer."
+}

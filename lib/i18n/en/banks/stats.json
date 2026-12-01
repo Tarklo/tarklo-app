@@ -1,0 +1,7 @@
+{
+  "questions": "Questions",
+  "totalMarks": "Total marks",
+  "about": "About {value} marks a question",
+  "difficulty": "Difficulty",
+  "tip": "Pick any question and I can make fresh variants of it, or split a long written question into parts."
+}

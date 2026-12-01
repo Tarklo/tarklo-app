@@ -1,0 +1,11 @@
+{
+  "title": "Marking points",
+  "help": "What a full answer has to say, and the marks for each.",
+  "placeholder": "Ammeter in series",
+  "remove": "Remove marking point {n}",
+  "add": "Add a marking point",
+  "sum": {
+    "one": "The points add up to {sum} of {total} mark.",
+    "other": "The points add up to {sum} of {total} marks."
+  }
+}

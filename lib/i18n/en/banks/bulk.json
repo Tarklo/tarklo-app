@@ -1,0 +1,14 @@
+{
+  "selected": "selected",
+  "ariaSelected": "Selected questions",
+  "move": "Move",
+  "clearSelection": "Clear selection",
+  "moveTitle": "Move {n} to",
+  "noOtherBanks": "No other banks yet.",
+  "papersFailed": "Couldn't load your papers.",
+  "papersLoading": "Loading your draft papers…",
+  "noPapers": "No draft papers yet.",
+  "openPapers": "Open Papers",
+  "addTitle": "Add {n} to",
+  "back": "Back"
+}

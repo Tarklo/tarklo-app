@@ -1,0 +1,11 @@
+{
+  "edit": "Edit · {kind}",
+  "create": "New · {kind}",
+  "partOf": "{group} in {bank}",
+  "loading": "Loading the question…",
+  "save": "Save question",
+  "variables": "Variables",
+  "variablesNote": "Zuro changes these between variants. Keep their names in braces as they are.",
+  "marks": "Marks",
+  "difficulty": "Difficulty"
+}

@@ -1,0 +1,17 @@
+{
+  "overline": "Question banks",
+  "title": "Every question you've set",
+  "banks": {
+    "one": "{count} bank",
+    "other": "{count} banks"
+  },
+  "questions": {
+    "one": "{count} question",
+    "other": "{count} questions"
+  },
+  "searchHint": "Search banks and questions",
+  "newBank": "New bank",
+  "loading": "Loading your question banks…",
+  "emptyTitle": "No question banks yet",
+  "emptyBody": "A bank holds questions on one topic, like Ohm's law. Make one, then add questions by type."
+}

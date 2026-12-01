@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import 'form_bits.dart';
@@ -54,11 +55,11 @@ class _BankFormState extends State<BankForm> {
     if (_busy) return;
     final name = _name.text.trim();
     if (name.isEmpty) {
-      setState(() => _nameError = 'Give the bank a name.');
+      setState(() => _nameError = t.banks.bankForm.nameRequired);
       return;
     }
     if (name.length > 120) {
-      setState(() => _nameError = 'Keep the name under 120 characters.');
+      setState(() => _nameError = t.banks.bankForm.nameTooLong);
       return;
     }
     setState(() {
@@ -76,6 +77,7 @@ class _BankFormState extends State<BankForm> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.bankForm;
     return CallbackShortcutsEscape(
       onEscape: widget.onCancel,
       child: Container(
@@ -90,17 +92,14 @@ class _BankFormState extends State<BankForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(_editing ? 'Edit bank' : 'New question bank', style: TkType.display(fontSize: 22, color: tk.ink)),
+            Text(_editing ? l.editTitle : l.newTitle, style: TkType.display(fontSize: 22, color: tk.ink)),
             const SizedBox(height: 4),
-            Text(
-              _editing ? 'Change its name, subject, class or tags.' : 'A bank holds questions on one topic. You can add questions now or later.',
-              style: TkType.sans(fontSize: 14, color: tk.inkMuted),
-            ),
+            Text(_editing ? l.editSub : l.newSub, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
             const SizedBox(height: 16),
             TkTextField(
-              label: 'Name',
+              label: l.name,
               controller: _name,
-              hint: 'Current electricity',
+              hint: l.namePlaceholder,
               autofocus: !widget.focusTags,
               error: _nameError,
               textInputAction: TextInputAction.next,
@@ -112,8 +111,8 @@ class _BankFormState extends State<BankForm> {
             const SizedBox(height: 14),
             LayoutBuilder(
               builder: (context, c) {
-                final subject = TkTextField(label: 'Subject', controller: _subject, hint: 'Physics', textInputAction: TextInputAction.next);
-                final grade = TkTextField(label: 'Class', controller: _grade, hint: '10', textInputAction: TextInputAction.next);
+                final subject = TkTextField(label: l.subject, controller: _subject, hint: l.subjectPlaceholder, textInputAction: TextInputAction.next);
+                final grade = TkTextField(label: l.grade, controller: _grade, hint: '10', textInputAction: TextInputAction.next);
                 if (c.maxWidth < 260) return Column(children: [subject, const SizedBox(height: 14), grade]);
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,7 +125,7 @@ class _BankFormState extends State<BankForm> {
               },
             ),
             const SizedBox(height: 14),
-            TagInput(tags: _tags, autofocus: widget.focusTags, help: 'Up to 5 tags. They help you and Zuro find questions later.', onChanged: (t) => setState(() => _tags = t)),
+            TagInput(tags: _tags, autofocus: widget.focusTags, help: context.t.banks.tags.bankHelp, onChanged: (t) => setState(() => _tags = t)),
             const SizedBox(height: 8),
             InlineError(_serverError),
             const SizedBox(height: 12),
@@ -135,8 +134,8 @@ class _BankFormState extends State<BankForm> {
               spacing: 10,
               runSpacing: 10,
               children: [
-                TkButton(label: 'Cancel', variant: TkButtonVariant.outline, onPressed: _busy ? null : widget.onCancel),
-                TkButton(label: _editing ? 'Save changes' : 'Create bank', busy: _busy, busyLabel: _editing ? 'Saving…' : 'Creating…', onPressed: _submit),
+                TkButton(label: context.t.banks.common.cancel, variant: TkButtonVariant.outline, onPressed: _busy ? null : widget.onCancel),
+                TkButton(label: _editing ? l.saveChanges : l.create, busy: _busy, busyLabel: _editing ? context.t.banks.common.saving : l.creating, onPressed: _submit),
               ],
             ),
           ],

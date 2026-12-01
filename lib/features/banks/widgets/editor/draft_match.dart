@@ -4,18 +4,13 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
 import '../../state/bank_logic.dart';
 import 'type_draft.dart';
 
 const _matchScoring = [Scoring.perPair, Scoring.perRow, Scoring.allOrNothing];
-
-String _scoringName(Scoring s) => switch (s) {
-  Scoring.perPair => 'Per pair',
-  Scoring.perRow => 'Per row',
-  _ => 'All or nothing',
-};
 
 /// The key-pair rules of a match question, kept apart from the widgets so they can be tested.
 class MatchKey {
@@ -105,29 +100,25 @@ class MatchDraft extends TypeDraft {
   @override
   List<Widget> fields(BuildContext context, FormScope s) {
     final tk = context.tk;
+    final l = context.t.banks.editor.match;
     return [
       TkTextField(
-        label: 'Question',
+        label: context.t.banks.editor.fields.question,
         controller: text,
         autofocus: !s.editing,
         minLines: 2,
         maxLines: 6,
-        hint: 'Match each quantity in List I with its SI unit in List II.',
+        hint: l.hint,
         error: s.error('text'),
         onChanged: (_) => s.clear('text'),
       ),
       const SizedBox(height: 18),
-      const FieldLabel('Kind'),
+      FieldLabel(l.kind),
       Align(
         alignment: Alignment.centerLeft,
-        child: Segments<MatchMode>(
-          values: MatchMode.values,
-          selected: key.mode,
-          label: (m) => m == MatchMode.oneToOne ? 'One to one' : 'Matrix match',
-          onChanged: (m) => _setMode(m, s),
-        ),
+        child: Segments<MatchMode>(values: MatchMode.values, selected: key.mode, label: (m) => m == MatchMode.oneToOne ? l.oneToOne : l.matrix, onChanged: (m) => _setMode(m, s)),
       ),
-      HelpLine(key.mode == MatchMode.oneToOne ? 'Each item in List II is used once, like most board papers.' : 'A row can match several items, like JEE matrix match.'),
+      HelpLine(key.mode == MatchMode.oneToOne ? l.oneHelp : l.manyHelp),
       const SizedBox(height: 18),
       LayoutBuilder(
         builder: (context, c) {
@@ -144,22 +135,22 @@ class MatchDraft extends TypeDraft {
           );
         },
       ),
-      const HelpLine('Lists can be different lengths.'),
+      HelpLine(l.lengths),
       const SizedBox(height: 18),
-      const FieldLabel('Answer key', help: 'Tick where a List I row matches a List II item.'),
+      FieldLabel(l.key, help: l.keyHelp),
       TkShake(
         trigger: s.errors.containsKey('pairs') ? s.shake : null,
         child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: _grid(context, s)),
       ),
       FieldError(s.error('pairs')),
       const SizedBox(height: 18),
-      const FieldLabel('Marking'),
+      FieldLabel(context.t.banks.editor.fields.marking),
       Align(
         alignment: Alignment.centerLeft,
         child: Segments<Scoring>(
           values: key.mode == MatchMode.oneToOne ? const [Scoring.perPair, Scoring.allOrNothing] : _matchScoring,
           selected: scoring,
-          label: _scoringName,
+          label: scoringName,
           onChanged: (v) {
             scoring = v;
             s.changed();
@@ -167,22 +158,23 @@ class MatchDraft extends TypeDraft {
         ),
       ),
       HelpLine(switch (scoring) {
-        Scoring.perPair => 'Every correct pair earns its share.',
-        Scoring.perRow => 'A row earns its marks only if every match in it is right.',
-        _ => 'Marks only if every match is right.',
+        Scoring.perPair => context.t.banks.scoring.matchRule.perPair,
+        Scoring.perRow => context.t.banks.scoring.matchRule.perRow,
+        _ => context.t.banks.scoring.matchRule.allOrNothing,
       }),
-      if (key.mode == MatchMode.manyToMany) Text('A wrong extra tick cancels one right one.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+      if (key.mode == MatchMode.manyToMany) Text(l.wrongTick, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
     ];
   }
 
   Widget _list(BuildContext context, FormScope s, {required bool left}) {
     final tk = context.tk;
+    final l = context.t.banks.editor.match;
     final rows = left ? this.left : right;
     final errorKey = left ? 'left' : 'right';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FieldLabel(left ? 'List I' : 'List II'),
+        FieldLabel(left ? context.t.banks.common.listI : context.t.banks.common.listII),
         AnimatedSize(
           duration: TkMotion.of(context, TkMotion.field),
           curve: TkMotion.easeOut,
@@ -209,13 +201,13 @@ class MatchDraft extends TypeDraft {
                           child: TkTextField(
                             controller: rows[i].controller,
                             dense: true,
-                            hint: left ? 'Item ${itemLabel(i)}' : 'Item ${roman(i)}',
+                            hint: l.item(label: left ? itemLabel(i) : roman(i)),
                             onChanged: (_) => s.clear(errorKey),
                           ),
                         ),
                         TkIconButton(
                           icon: LucideIcons.x,
-                          label: 'Remove ${left ? itemLabel(i) : roman(i)}',
+                          label: l.remove(label: left ? itemLabel(i) : roman(i)),
                           size: 34,
                           onPressed: rows.length <= 1
                               ? null
@@ -237,7 +229,7 @@ class MatchDraft extends TypeDraft {
           Align(
             alignment: Alignment.centerLeft,
             child: TkButton(
-              label: left ? 'Add to List I' : 'Add to List II',
+              label: left ? l.addToI : l.addToII,
               icon: LucideIcons.plus,
               variant: TkButtonVariant.ghost,
               size: TkButtonSize.sm,
@@ -257,6 +249,7 @@ class MatchDraft extends TypeDraft {
 
   Widget _grid(BuildContext context, FormScope s) {
     final tk = context.tk;
+    final l = context.t.banks.editor.match;
     final head = TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.inkMuted);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +276,7 @@ class MatchDraft extends TypeDraft {
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: _Cell(
                       on: key.has(i, j),
-                      label: '${itemLabel(i)} matches ${roman(j)}',
+                      label: l.matches(a: itemLabel(i), b: roman(j)),
                       onTap: () {
                         key.toggle(i, j);
                         s.clear('pairs');
@@ -301,10 +294,10 @@ class MatchDraft extends TypeDraft {
   @override
   Map<String, String> validate() {
     final e = <String, String>{};
-    if (text.text.trim().isEmpty) e['text'] = 'Write the question.';
-    if (left.any((r) => r.text.isEmpty)) e['left'] = 'Fill in every item, or remove the empty ones.';
-    if (right.any((r) => r.text.isEmpty)) e['right'] = 'Fill in every item, or remove the empty ones.';
-    if (key.pairs.isEmpty) e['pairs'] = 'Tick at least one match in the answer key.';
+    if (text.text.trim().isEmpty) e['text'] = t.banks.editor.fields.writeQuestion;
+    if (left.any((r) => r.text.isEmpty)) e['left'] = t.banks.editor.fields.fillEvery;
+    if (right.any((r) => r.text.isEmpty)) e['right'] = t.banks.editor.fields.fillEvery;
+    if (key.pairs.isEmpty) e['pairs'] = t.banks.editor.match.tickOne;
     return e;
   }
 

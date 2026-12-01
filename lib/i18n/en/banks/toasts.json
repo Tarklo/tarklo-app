@@ -1,0 +1,32 @@
+{
+  "created": "{name} created",
+  "saved": "Bank saved",
+  "deleted": "{name} deleted",
+  "questionUpdated": "Question updated",
+  "kindSaved": "{kind} saved",
+  "kindSavedTo": "{kind} saved to {bank}",
+  "groupSaved": "Question group saved to {bank}",
+  "groupUpdated": "Question group updated",
+  "mcqMade": "MCQ made in {bank}",
+  "theBank": "the bank",
+  "then": "{first}. {second}",
+  "questionsDeleted": {
+    "one": "Question deleted",
+    "other": "{n} questions deleted"
+  },
+  "moved": {
+    "one": "Moved to {bank}",
+    "other": "{n} questions moved to {bank}"
+  },
+  "thePaper": "the paper",
+  "alreadyIn": {
+    "one": "Already in {paper}",
+    "other": "All of them are already in {paper}"
+  },
+  "added": "Added to {paper}",
+  "addedSome": {
+    "one": "Added {added} to {paper}. {n} was already there.",
+    "other": "Added {added} to {paper}. {n} were already there."
+  },
+  "duplicated": "Question duplicated"
+}

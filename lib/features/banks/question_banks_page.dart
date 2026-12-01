@@ -6,12 +6,14 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../ui/ui.dart';
 import 'state/banks_cubit.dart';
 import 'widgets/bank_detail.dart';
 import 'widgets/bank_form.dart';
 import 'widgets/bank_list.dart';
+import 'widgets/bits.dart';
 import 'widgets/bulk_bar.dart';
 import 'widgets/question_card.dart';
 import 'widgets/editor/group_editor.dart';
@@ -115,7 +117,7 @@ class _BanksViewState extends State<_BanksView> {
     if (error == null && mounted) {
       setState(() => _newBank = false);
       _clearSearch();
-      _toast('${v.name} created');
+      _toast(t.banks.toasts.created(name: v.name));
     }
     return error;
   }
@@ -124,7 +126,7 @@ class _BanksViewState extends State<_BanksView> {
     final error = await _cubit.updateBank(bank.id, BankPatch(name: v.name, subject: v.subject, grade: v.grade, tags: v.tags));
     if (error == null && mounted) {
       setState(() => _editBank = null);
-      _toast('Bank saved');
+      _toast(t.banks.toasts.saved);
     }
     return error;
   }
@@ -132,7 +134,7 @@ class _BanksViewState extends State<_BanksView> {
   void _deleteBank(Bank bank) {
     setState(() => _editBank = null);
     unawaited(_cubit.deleteBank(bank.id));
-    TkToast.undo(context, '${bank.name} deleted', _cubit.undo);
+    TkToast.undo(context, t.banks.toasts.deleted(name: bank.name), _cubit.undo);
   }
 
   // ---------------------------------------------------------------- questions
@@ -151,10 +153,10 @@ class _BanksViewState extends State<_BanksView> {
     if (result == null || !mounted) return;
     _cubit.upsertQuestion(result.summary, created: result.created);
     if (result.convertToMcq) {
-      await _convert(result.summary, saved: result.created ? '${kind.title} saved' : 'Question updated');
+      await _convert(result.summary, saved: result.created ? t.banks.toasts.kindSaved(kind: kind.title) : t.banks.toasts.questionUpdated);
       return;
     }
-    _toast(result.created ? '${kind.title} saved to ${bank.name}' : 'Question updated');
+    _toast(result.created ? t.banks.toasts.kindSavedTo(kind: kind.title, bank: bank.name) : t.banks.toasts.questionUpdated);
   }
 
   Future<void> _openGroup(Bank bank, {QuestionSummary? existing}) async {
@@ -175,7 +177,7 @@ class _BanksViewState extends State<_BanksView> {
       ),
     );
     _drawerOpen = false;
-    if (saved == true && mounted) _toast(existing == null ? 'Question group saved to ${bank.name}' : 'Question group updated');
+    if (saved == true && mounted) _toast(existing == null ? t.banks.toasts.groupSaved(bank: bank.name) : t.banks.toasts.groupUpdated);
   }
 
   /// Makes an MCQ from an ordering question; Undo takes it away again.
@@ -188,7 +190,8 @@ class _BanksViewState extends State<_BanksView> {
       if (saved != null) _toast(saved);
       return;
     }
-    TkToast.undo(context, '${saved == null ? '' : '$saved. '}MCQ made in ${bank?.name ?? 'the bank'}', () => _cubit.removeMade(ref, q.bankId));
+    final made = t.banks.toasts.mcqMade(bank: bank?.name ?? t.banks.toasts.theBank);
+    TkToast.undo(context, saved == null ? made : t.banks.toasts.then(first: saved, second: made), () => _cubit.removeMade(ref, q.bankId));
   }
 
   Future<void> _openZuro(ZuroJob job, QuestionSummary q) async {
@@ -211,29 +214,29 @@ class _BanksViewState extends State<_BanksView> {
   void _delete(List<QuestionRef> refs) {
     if (refs.isEmpty) return;
     unawaited(_cubit.deleteQuestions(refs, leave: TkMotion.of(context, const Duration(milliseconds: 260))));
-    TkToast.undo(context, refs.length == 1 ? 'Question deleted' : '${refs.length} questions deleted', _cubit.undo);
+    TkToast.undo(context, t.banks.toasts.questionsDeleted(n: refs.length), _cubit.undo);
   }
 
   Future<void> _move(List<QuestionRef> refs, Bank to) async {
     final ok = await _cubit.moveQuestions(refs, to.id);
-    if (ok && mounted) _toast(refs.length == 1 ? 'Moved to ${to.name}' : '${refs.length} questions moved to ${to.name}');
+    if (ok && mounted) _toast(t.banks.toasts.moved(n: refs.length, bank: to.name));
   }
 
   Future<void> _addToPaper(List<QuestionRef> refs, PaperSummary paper) async {
     final r = await _cubit.addToPaper(refs, paper);
     if (r == null || !mounted) return;
-    final title = paper.title.isEmpty ? 'the paper' : paper.title;
+    final title = paper.title.isEmpty ? t.banks.toasts.thePaper : paper.title;
     if (r.added == 0) {
-      _toast(refs.length == 1 ? 'Already in $title' : 'All of them are already in $title');
+      _toast(t.banks.toasts.alreadyIn(n: refs.length, paper: title));
     } else if (r.alreadyThere == 0) {
-      _toast('Added to $title');
+      _toast(t.banks.toasts.added(paper: title));
     } else {
-      _toast('Added ${r.added} to $title. ${r.alreadyThere} ${r.alreadyThere == 1 ? 'was' : 'were'} already there.');
+      _toast(t.banks.toasts.addedSome(n: r.alreadyThere, added: r.added, paper: title));
     }
   }
 
   Future<void> _duplicate(QuestionSummary q) async {
-    if (await _cubit.duplicate(q) && mounted) _toast('Question duplicated');
+    if (await _cubit.duplicate(q) && mounted) _toast(t.banks.toasts.duplicated);
   }
 
   QuestionActions get _actions => QuestionActions(
@@ -309,14 +312,15 @@ class _BanksViewState extends State<_BanksView> {
 
   Widget _head(BuildContext context, BanksState s, bool phone) {
     final tk = context.tk;
+    final l = context.t.banks.page;
     final mono = TkType.mono(fontSize: 15, color: tk.inkMuted);
     final title = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TkOverline('Question banks', color: tk.cobalt),
+        TkOverline(l.overline, color: tk.cobalt),
         const SizedBox(height: 6),
         Text(
-          "Every question you've set",
+          l.title,
           style: TkType.display(fontSize: phone ? 32 : 44, color: tk.ink).copyWith(height: 1.05),
         ),
         const SizedBox(height: 6),
@@ -325,18 +329,17 @@ class _BanksViewState extends State<_BanksView> {
             TextSpan(
               style: TkType.sans(fontSize: 15, color: tk.inkMuted),
               children: [
-                TextSpan(text: '${s.banks.length}', style: mono),
-                TextSpan(text: s.banks.length == 1 ? ' bank · ' : ' banks · '),
-                TextSpan(text: '${s.totalQuestions}', style: mono),
-                TextSpan(text: s.totalQuestions == 1 ? ' question' : ' questions'),
+                ...runSpans(valueRuns(l.banks(n: s.banks.length, count: mark1), ['${s.banks.length}']), mono),
+                const TextSpan(text: ' · '),
+                ...runSpans(valueRuns(l.questions(n: s.totalQuestions, count: mark1), ['${s.totalQuestions}']), mono),
               ],
             ),
           ),
       ],
     );
-    final search = TkSearchField(controller: _search, focusNode: _searchFocus, hint: 'Search banks and questions', shortcutHint: !phone, onChanged: _cubit.search);
+    final search = TkSearchField(controller: _search, focusNode: _searchFocus, hint: l.searchHint, shortcutHint: !phone, onChanged: _cubit.search);
     final newBank = TkButton(
-      label: 'New bank',
+      label: l.newBank,
       icon: LucideIcons.plus,
       variant: TkButtonVariant.outline,
       onPressed: s.status == LoadStatus.loaded ? () => setState(() => _newBank = true) : null,
@@ -370,9 +373,10 @@ class _BanksViewState extends State<_BanksView> {
   }
 
   Widget _body(BuildContext context, BanksState s) {
+    final l = context.t.banks.page;
     switch (s.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading your question banks…');
+        return TkLoading(label: l.loading);
       case LoadStatus.error:
         return TkErrorState(message: s.error ?? loadBanksError, onRetry: _cubit.load);
       case LoadStatus.loaded:
@@ -393,9 +397,9 @@ class _BanksViewState extends State<_BanksView> {
                   border: Border.all(color: context.tk.rule),
                 ),
                 child: EmptyArt(
-                  title: 'No question banks yet',
-                  body: "A bank holds questions on one topic, like Ohm's law. Make one, then add questions by type.",
-                  actions: [TkButton(label: 'New bank', icon: LucideIcons.plus, onPressed: () => setState(() => _newBank = true))],
+                  title: l.emptyTitle,
+                  body: l.emptyBody,
+                  actions: [TkButton(label: l.newBank, icon: LucideIcons.plus, onPressed: () => setState(() => _newBank = true))],
                 ),
               ),
       );

@@ -1,0 +1,18 @@
+{
+  "hint": "Match each quantity in List I with its SI unit in List II.",
+  "kind": "Kind",
+  "oneToOne": "One to one",
+  "matrix": "Matrix match",
+  "oneHelp": "Each item in List II is used once, like most board papers.",
+  "manyHelp": "A row can match several items, like JEE matrix match.",
+  "lengths": "Lists can be different lengths.",
+  "key": "Answer key",
+  "keyHelp": "Tick where a List I row matches a List II item.",
+  "wrongTick": "A wrong extra tick cancels one right one.",
+  "item": "Item {label}",
+  "remove": "Remove {label}",
+  "addToI": "Add to List I",
+  "addToII": "Add to List II",
+  "matches": "{a} matches {b}",
+  "tickOne": "Tick at least one match in the answer key."
+}

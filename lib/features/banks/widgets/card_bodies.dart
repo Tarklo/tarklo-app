@@ -4,6 +4,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/bank_logic.dart';
@@ -25,12 +26,12 @@ class CardMeta extends StatelessWidget {
       runSpacing: 6,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        TkTypeBadge(q.type.wire),
+        TypeBadge(q.type),
         DifficultyPill(q.difficulty),
-        Text(tkMarksLabel(q.points), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
+        Text(marksLabel(q.points), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
         if (q.preset != Preset.none) PresetPill(q.preset),
         ?(working == null ? null : WorkingBadge(working)),
-        if (fresh) const TkPill(label: 'New', tone: TkTone.mint),
+        if (fresh) TkPill(label: context.t.banks.card.isNew, tone: TkTone.mint),
       ],
     );
   }
@@ -52,7 +53,7 @@ class PresetPill extends StatelessWidget {
         border: Border.all(color: tk.ruleStrong),
       ),
       child: Text(
-        preset.label,
+        presetLabel(preset),
         style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.inkMuted),
       ),
     );
@@ -129,6 +130,7 @@ class CardBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.card;
     final muted = TkType.sans(fontSize: 14, color: tk.inkMuted);
     if (q.isGroup) return _group(context);
     final text = QuestionText(text: q.text, hasVariables: q.hasVariables, values: values, query: query, blanks: q.type == QuestionType.fillBlank);
@@ -142,13 +144,7 @@ class CardBody extends StatelessWidget {
         child: Text.rich(
           TextSpan(
             style: muted,
-            children: [
-              const TextSpan(text: 'Answer '),
-              TextSpan(
-                text: (q.answer ?? '').isEmpty ? '–' : q.answer,
-                style: TkType.mono(fontSize: 14, color: tk.ink),
-              ),
-            ],
+            children: runSpans(valueRuns(l.answer(value: mark1), [(q.answer ?? '').isEmpty ? '–' : q.answer!]), TkType.mono(fontSize: 14, color: tk.ink)),
           ),
         ),
       ),
@@ -159,22 +155,12 @@ class CardBody extends StatelessWidget {
             style: muted,
             children: [
               if (q.criteria.isEmpty)
-                const TextSpan(text: 'Marked against the ideal answer')
-              else ...[
-                const TextSpan(text: 'Marked against '),
-                TextSpan(
-                  text: '${q.criteria.length}',
-                  style: TkType.mono(fontSize: 14, color: tk.ink),
-                ),
-                TextSpan(text: q.criteria.length == 1 ? ' point' : ' points'),
-              ],
+                TextSpan(text: l.markedIdeal)
+              else
+                ...runSpans(valueRuns(l.markedPoints(n: q.criteria.length, count: mark1), ['${q.criteria.length}']), TkType.mono(fontSize: 14, color: tk.ink)),
               if (q.expectedWords case final w? when w.max > 0) ...[
                 const TextSpan(text: ' · '),
-                TextSpan(
-                  text: '${w.min}–${w.max}',
-                  style: TkType.mono(fontSize: 14, color: tk.ink),
-                ),
-                const TextSpan(text: ' words'),
+                ...runSpans(valueRuns(l.words(range: mark1), ['${w.min}–${w.max}']), TkType.mono(fontSize: 14, color: tk.ink)),
               ],
             ],
           ),
@@ -182,7 +168,7 @@ class CardBody extends StatelessWidget {
       ),
       QuestionType.fillBlank => KeyLine(
         spans: [
-          ('Accepts ', false),
+          ('${l.accepts} ', false),
           for (var k = 0; k < q.blanks.length; k++) ...[if (k > 0) (' · ', false), ('(${q.blanks[k].id}) ', false), (q.blanks[k].accepted.join(' / '), true)],
         ],
       ),
@@ -195,10 +181,10 @@ class CardBody extends StatelessWidget {
           ),
           KeyLine(
             spans: [
-              if (q.matchMode == MatchMode.manyToMany) ('Matrix match · ', false),
-              ('Key ', false),
+              if (q.matchMode == MatchMode.manyToMany) ('${l.matrixMatch} · ', false),
+              ('${l.key} ', false),
               (matchKey(q.left, q.pairs), true),
-              (' · scored ${scoringLabel(q.scoring ?? Scoring.perPair)}', false),
+              (' · ${l.scored(how: scoringLabel(q.scoring ?? Scoring.perPair))}', false),
             ],
           ),
         ],
@@ -210,7 +196,7 @@ class CardBody extends StatelessWidget {
             padding: const EdgeInsets.only(top: 10),
             child: OrderList(items: q.items, query: query),
           ),
-          KeyLine(spans: [('Shown shuffled to students · scored by ${scoringLabel(q.scoring ?? Scoring.adjacentPairs)}', false)]),
+          KeyLine(spans: [(l.orderingNote(how: scoringLabel(q.scoring ?? Scoring.adjacentPairs)), false)]),
         ],
       ),
       _ => const SizedBox.shrink(),
@@ -220,6 +206,7 @@ class CardBody extends StatelessWidget {
 
   Widget _group(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.card;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -241,7 +228,7 @@ class CardBody extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 8),
-        if (q.children.isEmpty) Text('No parts yet. Add them with Edit.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+        if (q.children.isEmpty) Text(l.noParts, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
         for (var k = 0; k < q.children.length; k++)
           Container(
             margin: const EdgeInsets.only(bottom: 6),
@@ -266,7 +253,15 @@ class CardBody extends StatelessWidget {
                 const SizedBox(width: 8),
                 Icon(TkQuestionTypes.icon(q.children[k].type.wire), size: 13, color: tk.inkMuted),
                 const SizedBox(width: 4),
-                Text('${tkMarksLabel(q.children[k].points)}${q.children[k].working.asksForWorking ? ' · working' : ''}', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                // A longer line (another language) wraps instead of pushing the part off the card.
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 120),
+                  child: Text(
+                    _partMeta(q.children[k], l.working),
+                    textAlign: TextAlign.end,
+                    style: TkType.sans(fontSize: 12, color: tk.inkMuted),
+                  ),
+                ),
               ],
             ),
           ),
@@ -274,6 +269,9 @@ class CardBody extends StatelessWidget {
     );
   }
 }
+
+/// "2 marks", or "2 marks · working" when the part asks for the student's working.
+String _partMeta(QuestionSummary part, String working) => part.working.asksForWorking ? '${marksLabel(part.points)} · $working' : marksLabel(part.points);
 
 /// List I (A, B, C …) beside List II (i, ii, iii …).
 class MatchLists extends StatelessWidget {
@@ -286,6 +284,7 @@ class MatchLists extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.common;
     final style = TkType.sans(fontSize: 14, color: tk.inkMuted);
     Widget col(String head, List<String> items, String Function(int) key) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -314,9 +313,9 @@ class MatchLists extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: col('LIST I', left, (k) => String.fromCharCode(65 + k))),
+        Expanded(child: col(l.listI.toUpperCase(), left, (k) => String.fromCharCode(65 + k))),
         const SizedBox(width: 20),
-        Expanded(child: col('LIST II', right, roman)),
+        Expanded(child: col(l.listII.toUpperCase(), right, roman)),
       ],
     );
   }
@@ -398,7 +397,7 @@ class OptionsGrid extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Semantics(
-                          label: 'Right answer',
+                          label: context.t.banks.card.rightAnswer,
                           child: Icon(LucideIcons.check, size: 15, color: tk.mintInk),
                         ),
                       ),

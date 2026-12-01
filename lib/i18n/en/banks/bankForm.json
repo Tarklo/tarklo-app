@@ -1,0 +1,16 @@
+{
+  "newTitle": "New question bank",
+  "editTitle": "Edit bank",
+  "newSub": "A bank holds questions on one topic. You can add questions now or later.",
+  "editSub": "Change its name, subject, class or tags.",
+  "name": "Name",
+  "namePlaceholder": "Current electricity",
+  "nameRequired": "Give the bank a name.",
+  "nameTooLong": "Keep the name under 120 characters.",
+  "subject": "Subject",
+  "subjectPlaceholder": "Physics",
+  "grade": "Class",
+  "saveChanges": "Save changes",
+  "create": "Create bank",
+  "creating": "Creating…"
+}

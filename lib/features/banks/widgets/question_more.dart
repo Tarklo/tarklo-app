@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/bank_logic.dart';
@@ -47,32 +48,34 @@ class QuestionMore extends StatelessWidget {
 
   (Widget, Widget) _columns(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.more;
+    final how = context.t.banks.moreHow;
     final muted = TkType.sans(fontSize: 14, color: tk.inkMuted).copyWith(height: 22 / 14);
     Widget block(String heading, Widget child) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [MiniHeading(heading), child]);
 
     if (q.isGroup) {
       final parts = [for (var i = 0; i < q.children.length; i++) partLabel(i)].join(' ');
       return (
-        block('Passage', Text(q.children.isEmpty ? 'Printed once, then the parts under one number.' : 'Printed once, then the parts as $parts under one number.', style: muted)),
+        block(l.passage, Text(q.children.isEmpty ? l.passageEmpty : l.passageParts(parts: parts), style: muted)),
         block(
-          'Marks',
-          Text(q.children.isEmpty ? 'Added up from the parts.' : '${q.children.map((c) => c.points).join(' + ')} = ${q.points}, added up from the parts.', style: muted),
+          l.marks,
+          Text(
+            q.children.isEmpty ? l.marksEmpty : l.marksSum(sum: q.children.map((c) => c.points).join(' + '), total: q.points),
+            style: muted,
+          ),
         ),
       );
     }
     if (q.hasVariables) {
-      return (
-        block('Variables', _variables(context)),
-        block('How variants work', Text('Zuro changes only the values in blue and works out the new answer, so the method stays the same.', style: muted)),
-      );
+      return (block(l.variables, _variables(context)), block(l.howVariants, Text(l.howVariantsBody, style: muted)));
     }
     switch (q.type) {
       case QuestionType.subjective:
         return (
           block(
-            'Marking points',
+            l.markingPoints,
             q.criteria.isEmpty
-                ? Text('No marking points yet. Add them with Edit.', style: muted)
+                ? Text(l.noMarkingPoints, style: muted)
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -98,7 +101,7 @@ class QuestionMore extends StatelessWidget {
                     ],
                   ),
           ),
-          block('Ideal answer', Text((q.idealAnswer ?? '').isEmpty ? 'Not written yet.' : q.idealAnswer!, style: muted)),
+          block(l.idealAnswer, Text((q.idealAnswer ?? '').isEmpty ? l.notWritten : q.idealAnswer!, style: muted)),
         );
       case QuestionType.mcq:
       case QuestionType.msq:
@@ -108,23 +111,23 @@ class QuestionMore extends StatelessWidget {
         ];
         return (
           block(
-            'Answer',
+            l.answer,
             Text(
-              right.isEmpty ? 'No answer set.' : right.join(', '),
+              right.isEmpty ? l.noAnswer : right.join(', '),
               style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 22 / 14),
             ),
           ),
-          block('Variants', Text("Zuro reshuffles the options so neighbours don't share answers.", style: muted)),
+          block(l.variants, Text(l.reshuffle, style: muted)),
         );
       case QuestionType.nat:
         return (
-          block('Answer', Text((q.answer ?? '').isEmpty ? '–' : q.answer!, style: TkType.mono(fontSize: 14, color: tk.ink))),
-          block('Tags', q.tags.isEmpty ? Text('No tags yet.', style: muted) : Wrap(spacing: 6, runSpacing: 6, children: [for (final t in q.tags) TkTag(t)])),
+          block(l.answer, Text((q.answer ?? '').isEmpty ? '–' : q.answer!, style: TkType.mono(fontSize: 14, color: tk.ink))),
+          block(context.t.banks.tags.label, q.tags.isEmpty ? Text(l.noTags, style: muted) : Wrap(spacing: 6, runSpacing: 6, children: [for (final t in q.tags) TkTag(t)])),
         );
       case QuestionType.fillBlank:
         return (
           block(
-            'Blanks',
+            l.blanks,
             Column(
               children: [
                 for (final b in q.blanks)
@@ -142,8 +145,8 @@ class QuestionMore extends StatelessWidget {
                         ),
                         Text(
                           b.kind == BlankKind.number
-                              ? 'Number${b.tolerance > 0 ? ' · ± ${_num(b.tolerance)}' : ''}'
-                              : 'Text · ${b.caseSensitive ? 'case sensitive' : 'not case sensitive'}',
+                              ? (b.tolerance > 0 ? l.kindNumberTol(tol: _num(b.tolerance)) : l.kindNumber)
+                              : (b.caseSensitive ? l.kindTextCase : l.kindTextNoCase),
                           style: TkType.sans(fontSize: 12, color: tk.inkMuted),
                         ),
                       ],
@@ -152,35 +155,35 @@ class QuestionMore extends StatelessWidget {
               ],
             ),
           ),
-          block('Marking', Text('Marks split evenly across blanks. Answers are trimmed and matched without case.', style: muted)),
+          block(l.marking, Text(l.blanksMarking, style: muted)),
         );
       case QuestionType.match:
         final many = q.matchMode == MatchMode.manyToMany;
         return (
           block(
-            "How it's marked",
+            how.howMarked,
             Text(
-              '${many ? 'Each row can match several items. ' : 'Each item in List II is used once. '}${switch (q.scoring) {
-                Scoring.perRow => 'A row earns its marks only if every match in it is right.',
-                Scoring.allOrNothing => 'Marks only if every match is right.',
-                _ => 'Every correct pair earns its share.',
+              '${many ? how.matchMany : how.matchOne} ${switch (q.scoring) {
+                Scoring.perRow => context.t.banks.scoring.matchRule.perRow,
+                Scoring.allOrNothing => context.t.banks.scoring.matchRule.allOrNothing,
+                _ => context.t.banks.scoring.matchRule.perPair,
               }}',
               style: muted,
             ),
           ),
-          block('On the paper', Text('Printed as a List I / List II table${many ? ' with a grid to tick' : ''}.', style: muted)),
+          block(how.onPaper, Text(many ? how.printedGrid : how.printedTable, style: muted)),
         );
       case QuestionType.ordering:
         return (
           block(
-            "How it's marked",
+            how.howMarked,
             Text(switch (q.scoring) {
-              Scoring.perPosition => 'Per position: each item in its exact place earns a share.',
-              Scoring.allOrNothing => 'All or nothing: marks only for the whole sequence right.',
-              _ => "Adjacent pairs: each pair in the right order earns a share, so one early slip doesn't cost everything.",
+              Scoring.perPosition => how.perPosition,
+              Scoring.allOrNothing => how.allOrNothing,
+              _ => how.adjacent,
             }, style: muted),
           ),
-          block('Exam style', Text('Convert to MCQ makes four sequences to choose from.', style: muted)),
+          block(how.examStyle, Text(how.examStyleBody, style: muted)),
         );
       case GroupItemType.group:
         return (const SizedBox.shrink(), const SizedBox.shrink());
@@ -191,14 +194,15 @@ class QuestionMore extends StatelessWidget {
 
   Widget _variables(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.more;
     if (failed) {
       return Row(
         children: [
           Flexible(
-            child: Text("Couldn't load the variables.", style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            child: Text(l.loadFailed, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
           ),
           const SizedBox(width: 8),
-          TkLink(label: 'Try again', onPressed: onRetry),
+          TkLink(label: context.t.banks.common.tryAgain, onPressed: onRetry),
         ],
       );
     }
@@ -208,11 +212,11 @@ class QuestionMore extends StatelessWidget {
         children: [
           SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: tk.cobalt)),
           const SizedBox(width: 8),
-          Text('Loading the variables…', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+          Text(l.loadingVars, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
         ],
       );
     }
-    if (vars.isEmpty) return Text('No variables.', style: TkType.sans(fontSize: 14, color: tk.inkMuted));
+    if (vars.isEmpty) return Text(l.noVariables, style: TkType.sans(fontSize: 14, color: tk.inkMuted));
     return Column(
       children: [
         for (final v in vars)

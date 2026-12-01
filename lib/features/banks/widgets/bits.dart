@@ -9,6 +9,9 @@ import 'package:tarklo/api/api.dart';
 import '../../../ui/ui.dart';
 import '../state/bank_logic.dart';
 
+/// Spans for [valueRuns]: the text runs as they are, the values in [valueStyle].
+List<InlineSpan> runSpans(List<(String, bool)> runs, TextStyle valueStyle) => [for (final (text, isValue) in runs) TextSpan(text: text, style: isValue ? valueStyle : null)];
+
 /// The pen colour for each question type, shared by the mix bars and the legend.
 Color typeColor(TarkloColors tk, ItemType type) => switch (type) {
   QuestionType.mcq => tk.cobalt,
@@ -307,7 +310,30 @@ class DifficultyPill extends StatelessWidget {
       Difficulty.hard => TkTone.coral,
       _ => TkTone.neutral,
     };
-    return TkPill(label: difficulty.label, tone: tone);
+    return TkPill(label: difficultyLabel(difficulty), tone: tone);
+  }
+}
+
+/// A question type's icon and short name ("MCQ", "Numerical", "Blanks").
+class TypeBadge extends StatelessWidget {
+  const TypeBadge(this.type, {super.key});
+
+  final ItemType type;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(TkQuestionTypes.icon(type.wire), size: 14, color: tk.inkMuted),
+        const SizedBox(width: 5),
+        Text(
+          typeShortLabel(type),
+          style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.inkMuted),
+        ),
+      ],
+    );
   }
 }
 

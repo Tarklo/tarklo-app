@@ -1,0 +1,7 @@
+{
+  "ariaBanks": "प्रश्नसंच",
+  "noMatch": "या शोधाशी कोणताही संच जुळत नाही.",
+  "count": "{count} प्रश्न",
+  "countOf": "{count} पैकी {hits} प्रश्न",
+  "tileLabel": "{name}, {count}"
+}

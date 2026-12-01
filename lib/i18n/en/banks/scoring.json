@@ -1,0 +1,14 @@
+{
+  "name": {
+    "perPair": "Per pair",
+    "perRow": "Per row",
+    "adjacentPairs": "Adjacent pairs",
+    "perPosition": "Per position",
+    "allOrNothing": "All or nothing"
+  },
+  "matchRule": {
+    "perPair": "Every correct pair earns its share.",
+    "perRow": "A row earns its marks only if every match in it is right.",
+    "allOrNothing": "Marks only if every match is right."
+  }
+}

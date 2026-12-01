@@ -1,0 +1,24 @@
+{
+  "loadBanks": "Couldn't load your question banks. Check your connection and try again.",
+  "loadQuestions": "Couldn't load the questions in this bank. Check your connection and try again.",
+  "loadQuestion": "Couldn't load the question. Check your connection and try again.",
+  "saveBank": "Couldn't save the bank. Check your connection and try again.",
+  "deleteBank": "Couldn't delete {name}. Check your connection and try again.",
+  "deleteQuestions": {
+    "one": "Couldn't delete the question. Check your connection and try again.",
+    "other": "Couldn't delete the questions. Check your connection and try again."
+  },
+  "moveQuestions": {
+    "one": "Couldn't move the question. Check your connection and try again.",
+    "other": "Couldn't move the questions. Check your connection and try again."
+  },
+  "addToPaper": "Couldn't add to {paper}. Check your connection and try again.",
+  "duplicate": "Couldn't duplicate the question. Check your connection and try again.",
+  "makeMcqReason": "Couldn't make the MCQ: {reason}",
+  "makeMcq": "Couldn't make the MCQ. Check your connection and try again.",
+  "removeMcq": "Couldn't remove the MCQ. Check your connection and try again.",
+  "saveQuestion": "Couldn't save the question. Check your connection and try again.",
+  "saveGroup": "Couldn't save the group. Check your connection and try again.",
+  "reorderParts": "Couldn't reorder the parts. Check your connection and try again.",
+  "takePartOut": "Couldn't take the part out. Check your connection and try again."
+}

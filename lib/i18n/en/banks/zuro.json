@@ -1,0 +1,10 @@
+{
+  "original": "Original",
+  "makingVariants": "Zuro is making variants",
+  "splitting": "Zuro is splitting the question",
+  "whenVariables": "When it is, Zuro changes only the values in blue and works out each new answer. You pick which variants to keep.",
+  "whenOptions": "When it is, Zuro reshuffles the options so the answer moves with them. You pick which variants to keep.",
+  "whenSplit": "When it is, Zuro splits this into parts with marks for each, and saves the ones you keep under the original.",
+  "saveVariants": "Save variants",
+  "saveNew": "Save as new questions"
+}

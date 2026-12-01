@@ -1,0 +1,27 @@
+{
+  "isNew": "New",
+  "open": "Open question",
+  "close": "Close question",
+  "select": "Select question",
+  "answer": "Answer {value}",
+  "markedIdeal": "Marked against the ideal answer",
+  "markedPoints": {
+    "one": "Marked against {count} point",
+    "other": "Marked against {count} points"
+  },
+  "words": "{range} words",
+  "accepts": "Accepts",
+  "matrixMatch": "Matrix match",
+  "key": "Key",
+  "scored": "scored {how}",
+  "orderingNote": "Shown shuffled to students · scored by {how}",
+  "noParts": "No parts yet. Add them with Edit.",
+  "working": "working",
+  "workingRequired": "Working required",
+  "workingOptional": "Working optional",
+  "workingMarks": {
+    "one": "{what} · {n} mark",
+    "other": "{what} · {n} marks"
+  },
+  "rightAnswer": "Right answer"
+}

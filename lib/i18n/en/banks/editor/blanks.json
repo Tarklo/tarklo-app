@@ -1,0 +1,20 @@
+{
+  "sentence": "Sentence",
+  "hint": "The SI unit of charge is the {blank}.",
+  "insert": "Insert blank at cursor",
+  "insertHelp": "Blanks show as {a}, {b}. One blank also works as a one-word answer.",
+  "accepted": "Accepted answers",
+  "addFirst": "Add a blank to the sentence to set its answers.",
+  "matchHelp": "Text is matched without case or extra spaces. Numbers accept a tolerance you set.",
+  "preview": "Your sentence shows here.",
+  "text": "Text",
+  "number": "Number",
+  "separate": "Separate answers with commas",
+  "tolerance": "Tolerance ±",
+  "writeSentence": "Write the sentence.",
+  "addBlank": "Add at least one blank with {button}.",
+  "gaps": "Number the blanks {first} to {last} with no gaps.",
+  "needAnswer": "Give at least one accepted answer.",
+  "numbersOnly": "A number blank accepts numbers only.",
+  "tolZero": "Use a tolerance of 0 or more."
+}

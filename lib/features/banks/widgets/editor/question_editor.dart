@@ -1,8 +1,10 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
+import '../../state/bank_logic.dart';
 import '../../state/editor_kind.dart';
 import '../../state/question_inputs.dart';
 import '../bits.dart';
@@ -82,7 +84,7 @@ class _QuestionEditorState extends State<QuestionEditor> {
 
   BankQuestion? _loaded;
   bool _loading = false;
-  String? _loadError;
+  bool _loadFailed = false;
 
   late int _marks = widget.kind.defaultPoints;
   Difficulty _difficulty = Difficulty.medium;
@@ -105,7 +107,7 @@ class _QuestionEditorState extends State<QuestionEditor> {
   Future<void> _load() async {
     setState(() {
       _loading = true;
-      _loadError = null;
+      _loadFailed = false;
     });
     try {
       final q = await widget.api.get(widget.existing!.ref);
@@ -123,7 +125,7 @@ class _QuestionEditorState extends State<QuestionEditor> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _loadError = "Couldn't load the question. Check your connection and try again.";
+        _loadFailed = true;
       });
     }
   }
@@ -191,7 +193,7 @@ class _QuestionEditorState extends State<QuestionEditor> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _serverError = "Couldn't save the question. Check your connection and try again.";
+        _serverError = t.banks.errors.saveQuestion;
       });
     }
   }
@@ -199,14 +201,17 @@ class _QuestionEditorState extends State<QuestionEditor> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final title = '${_editing ? 'Edit' : 'New'} · ${widget.kind.title}';
-    final where = widget.groupTitle == null ? widget.bankName : '${widget.groupTitle!.isEmpty ? 'Question group' : widget.groupTitle} in ${widget.bankName}';
-    final subtitle = '$where · ${_editing ? tkMarksLabel(widget.existing!.points) : 'not saved yet'}';
+    final l = context.t.banks.editor.shell;
+    final title = _editing ? l.edit(kind: widget.kind.title) : l.create(kind: widget.kind.title);
+    final where = widget.groupTitle == null
+        ? widget.bankName
+        : l.partOf(group: widget.groupTitle!.isEmpty ? context.t.banks.types.long.group : widget.groupTitle!, bank: widget.bankName);
+    final subtitle = '$where · ${_editing ? marksLabel(widget.existing!.points) : context.t.banks.common.notSavedYet}';
     final Widget body;
     if (_loading) {
-      body = const TkLoading(label: 'Loading the question…');
-    } else if (_loadError != null) {
-      body = TkErrorState(message: _loadError!, onRetry: _load);
+      body = TkLoading(label: l.loading);
+    } else if (_loadFailed) {
+      body = TkErrorState(message: context.t.banks.errors.loadQuestion, onRetry: _load);
     } else {
       body = _form(context);
     }
@@ -228,10 +233,10 @@ class _QuestionEditorState extends State<QuestionEditor> {
           if (_serverError != null) const SizedBox(height: 10),
           Row(
             children: [
-              TkButton(label: 'Cancel', variant: TkButtonVariant.outline, onPressed: _saving ? null : () => Navigator.of(context).maybePop()),
+              TkButton(label: context.t.banks.common.cancel, variant: TkButtonVariant.outline, onPressed: _saving ? null : () => Navigator.of(context).maybePop()),
               const SizedBox(width: 10),
               Expanded(
-                child: TkButton(label: 'Save question', busy: _saving, busyLabel: 'Saving…', expand: true, onPressed: _loading || _loadError != null ? null : _save),
+                child: TkButton(label: l.save, busy: _saving, busyLabel: context.t.banks.common.saving, expand: true, onPressed: _loading || _loadFailed ? null : _save),
               ),
             ],
           ),
@@ -242,6 +247,7 @@ class _QuestionEditorState extends State<QuestionEditor> {
 
   Widget _form(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.editor.shell;
     final loaded = _loaded;
     final variables = loaded == null ? const <QuestionVariable>[] : variablesOf(loaded);
     const gap = SizedBox(height: 18);
@@ -257,12 +263,12 @@ class _QuestionEditorState extends State<QuestionEditor> {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text('Variables', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+              Text(l.variables, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
               for (final v in variables) VariableChip(v.value.isEmpty ? v.name : '${v.name} = ${v.value}', fontSize: 13),
             ],
           ),
           const SizedBox(height: 4),
-          Text('Zuro changes these between variants. Keep their names in braces as they are.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+          Text(l.variablesNote, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
         ],
         gap,
         Wrap(
@@ -272,13 +278,13 @@ class _QuestionEditorState extends State<QuestionEditor> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Marks', style: label),
+                Text(l.marks, style: label),
                 const SizedBox(height: 6),
                 IntStepper(
                   value: _marks,
                   min: 1,
                   max: 100,
-                  label: 'marks',
+                  label: context.t.banks.tags.marksNoun,
                   onChanged: (v) => setState(() {
                     _marks = v;
                     if (_working.methodMarks > v) _working = _working.copyWith(methodMarks: v);
@@ -289,14 +295,14 @@ class _QuestionEditorState extends State<QuestionEditor> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Difficulty', style: label),
+                Text(l.difficulty, style: label),
                 const SizedBox(height: 6),
                 TkTabs<Difficulty>(
                   dense: true,
                   selected: _difficulty,
                   onChanged: (d) => setState(() => _difficulty = d),
                   tabs: [
-                    for (final d in const [Difficulty.easy, Difficulty.medium, Difficulty.hard]) TkTab(value: d, label: d.label),
+                    for (final d in const [Difficulty.easy, Difficulty.medium, Difficulty.hard]) TkTab(value: d, label: difficultyLabel(d)),
                   ],
                 ),
               ],
@@ -304,7 +310,7 @@ class _QuestionEditorState extends State<QuestionEditor> {
           ],
         ),
         gap,
-        TagInput(tags: _tags, max: 8, help: 'Tags help you and Zuro find questions later.', onChanged: (t) => setState(() => _tags = t)),
+        TagInput(tags: _tags, max: 8, help: context.t.banks.tags.editorHelp, onChanged: (t) => setState(() => _tags = t)),
         const SizedBox(height: 20),
         WorkingSection(value: _working, points: _marks, onChanged: (w) => setState(() => _working = w)),
       ],

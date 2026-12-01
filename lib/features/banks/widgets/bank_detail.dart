@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/banks_cubit.dart';
@@ -21,25 +22,25 @@ class DetailCallbacks {
 }
 
 /// What the Soon note says when someone picks Label the image.
-const labelImageSoonNote = 'Label the image is coming soon: students will label parts of a diagram or place pins on a map.';
+String get labelImageSoonNote => t.banks.detail.labelImageSoon;
 
 /// The Add question menu: every type, a question group, then the ready-made formats. [onSoon]
 /// runs when someone picks a type that is planned but not built yet.
 List<TkMenuItem> addQuestionItems(ValueChanged<EditorKind> onPick, {required VoidCallback onSoon}) {
   TkMenuItem item(EditorKind k, {String? trailing}) => TkMenuItem(label: k.title, icon: editorIcon(k), trailing: trailing, onTap: () => onPick(k));
   return [
-    item(EditorKind.mcq, trailing: 'MCQ'),
-    item(EditorKind.msq, trailing: 'MSQ'),
+    item(EditorKind.mcq, trailing: t.banks.types.short.mcq),
+    item(EditorKind.msq, trailing: t.banks.types.short.msq),
     item(EditorKind.nat),
     item(EditorKind.subjective),
     item(EditorKind.fillBlank),
     item(EditorKind.match),
     item(EditorKind.ordering),
-    TkMenuItem(label: 'Label the image', icon: LucideIcons.mapPinned, soon: true, onTap: onSoon),
+    TkMenuItem(label: t.banks.detail.labelImage, icon: LucideIcons.mapPinned, soon: true, onTap: onSoon),
     const TkMenuItem.divider(),
-    item(EditorKind.group, trailing: 'passage + parts'),
+    item(EditorKind.group, trailing: t.banks.detail.passageParts),
     const TkMenuItem.divider(),
-    const TkMenuItem.header('Ready-made formats'),
+    TkMenuItem.header(t.banks.detail.readyMade),
     item(EditorKind.trueFalse),
     item(EditorKind.assertionReason),
     item(EditorKind.essay),
@@ -119,6 +120,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.banks.detail;
     final topic = bankTopic(bank);
     final title = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +135,10 @@ class _Header extends StatelessWidget {
           runSpacing: 6,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text([if (topic.isNotEmpty) topic, 'updated ${tkRelDay(bank.updatedAt)}'].join(' · '), style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            Text(
+              [if (topic.isNotEmpty) topic, l.updated(when: relDay(bank.updatedAt))].join(' · '),
+              style: TkType.sans(fontSize: 14, color: tk.inkMuted),
+            ),
             for (final t in bank.tags) TkTag(t),
           ],
         ),
@@ -142,12 +147,12 @@ class _Header extends StatelessWidget {
     final menu = TkMenu(
       width: 220,
       items: [
-        TkMenuItem(label: 'Rename bank', icon: LucideIcons.penLine, onTap: () => callbacks.editBank()),
-        TkMenuItem(label: 'Edit tags', icon: LucideIcons.tag, onTap: () => callbacks.editBank(tags: true)),
+        TkMenuItem(label: l.renameBank, icon: LucideIcons.penLine, onTap: () => callbacks.editBank()),
+        TkMenuItem(label: l.editTags, icon: LucideIcons.tag, onTap: () => callbacks.editBank(tags: true)),
         const TkMenuItem.divider(),
-        TkMenuItem(label: 'Delete bank', icon: LucideIcons.trash2, danger: true, onTap: callbacks.deleteBank),
+        TkMenuItem(label: l.deleteBank, icon: LucideIcons.trash2, danger: true, onTap: callbacks.deleteBank),
       ],
-      builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: 'Bank options', active: isOpen, onPressed: open),
+      builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: l.bankOptions, active: isOpen, onPressed: open),
     );
     final add = AddQuestionButton(onPick: callbacks.addQuestion, alignRight: !phone);
     if (phone) {
@@ -192,7 +197,7 @@ class AddQuestionButton extends StatelessWidget {
       alignRight: alignRight,
       items: addQuestionItems(onPick, onSoon: () => TkToast.show(context, labelImageSoonNote, icon: LucideIcons.hourglass)),
       builder: (context, open, isOpen) =>
-          TkButton(label: 'Add question', icon: LucideIcons.plus, trailingIcon: isOpen ? LucideIcons.chevronUp : LucideIcons.chevronDown, onPressed: open),
+          TkButton(label: context.t.banks.detail.addQuestion, icon: LucideIcons.plus, trailingIcon: isOpen ? LucideIcons.chevronUp : LucideIcons.chevronDown, onPressed: open),
     );
   }
 }
@@ -208,8 +213,7 @@ class _Toolbar extends StatelessWidget {
     final cubit = context.read<BanksCubit>();
     final qs = state.selectedQuestions ?? const <QuestionSummary>[];
     final mix = typeMixOf(qs);
-    final tabs = SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    final tabs = TypeTabsStrip(
       child: TypeTabs(selected: state.filter, total: qs.length, counts: {for (final t in ItemType.values) t: mix.count(t)}, onChanged: cubit.setFilter),
     );
     final sort = _SortButton(sort: state.sort, onChanged: cubit.setSort);
@@ -253,7 +257,7 @@ class _SortButton extends StatelessWidget {
       items: [for (final s in BankSort.values) TkMenuItem(label: s.label, icon: _icon(s), checked: s == sort, onTap: () => onChanged(s))],
       builder: (context, open, isOpen) => TkPressable(
         onTap: open,
-        semanticLabel: 'Sort: ${sort.label}',
+        semanticLabel: context.t.banks.detail.sort(sort: sort.label),
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
           height: 38,
@@ -295,7 +299,7 @@ class _Questions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<BanksCubit>();
-    if (state.selectedLoading) return const TkLoading(label: 'Loading the questions…');
+    if (state.selectedLoading) return TkLoading(label: context.t.banks.detail.loading);
     final error = state.selectedError;
     if (error != null) return TkErrorState(message: error, onRetry: cubit.retryQuestions);
     final all = state.selectedQuestions ?? const <QuestionSummary>[];
@@ -337,32 +341,33 @@ class _Questions extends StatelessWidget {
 
   Widget _empty(BuildContext context, List<QuestionSummary> all) {
     final cubit = context.read<BanksCubit>();
+    final l = context.t.banks.detail;
     if (all.isEmpty) {
       return EmptyArt(
-        title: 'No questions yet',
-        body: 'Add your first question, or ask Zuro to draft a few from the topic.',
+        title: l.emptyTitle,
+        body: l.emptyBody,
         actions: [
           AddQuestionButton(onPick: callbacks.addQuestion, alignRight: false),
-          TkButton(label: 'Ask Zuro', icon: LucideIcons.arrowUp, variant: TkButtonVariant.outline, onPressed: callbacks.askZuro),
+          TkButton(label: l.askZuro, icon: LucideIcons.arrowUp, variant: TkButtonVariant.outline, onPressed: callbacks.askZuro),
         ],
       );
     }
     if (state.query.isNotEmpty) {
       return EmptyArt(
-        title: 'Nothing matches “${state.query}”',
-        body: 'Try another word, or clear the search.',
-        actions: [TkButton(label: 'Clear search', icon: LucideIcons.x, variant: TkButtonVariant.outline, onPressed: callbacks.clearSearch)],
+        title: l.noMatchTitle(query: state.query),
+        body: l.noMatchBody,
+        actions: [TkButton(label: l.clearSearch, icon: LucideIcons.x, variant: TkButtonVariant.outline, onPressed: callbacks.clearSearch)],
       );
     }
     final type = state.filter;
     return EmptyArt(
-      title: type == null ? 'No questions here yet' : (type.isGroup ? 'No question groups here yet' : 'No ${typeShortLabel(type).toLowerCase()} questions here yet'),
-      body: 'Switch to All, or add one of this type.',
+      title: type == null ? l.hereTitle : (type.isGroup ? l.hereGroups : l.hereType(type: typeShortLabel(type).toLowerCase())),
+      body: l.hereBody,
       actions: [
-        TkButton(label: 'Show all', variant: TkButtonVariant.outline, onPressed: () => cubit.setFilter(null)),
+        TkButton(label: l.showAll, variant: TkButtonVariant.outline, onPressed: () => cubit.setFilter(null)),
         if (type != null)
           TkButton(
-            label: 'Add ${typeLongLabel(type).toLowerCase()}',
+            label: l.addType(type: typeLongLabel(type).toLowerCase()),
             icon: LucideIcons.plus,
             variant: TkButtonVariant.outline,
             onPressed: () => callbacks.addQuestion(EditorKind.forItem(type)),

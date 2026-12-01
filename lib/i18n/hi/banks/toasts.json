@@ -1,0 +1,32 @@
+{
+  "created": "{name} बनाया गया",
+  "saved": "बैंक सहेजा गया",
+  "deleted": "{name} हटाया गया",
+  "questionUpdated": "प्रश्न अपडेट किया गया",
+  "kindSaved": "{kind} सहेजा गया",
+  "kindSavedTo": "{kind} {bank} में सहेजा गया",
+  "groupSaved": "प्रश्न समूह {bank} में सहेजा गया",
+  "groupUpdated": "प्रश्न समूह अपडेट किया गया",
+  "mcqMade": "{bank} में MCQ बन गया",
+  "theBank": "बैंक",
+  "then": "{first}। {second}",
+  "questionsDeleted": {
+    "one": "प्रश्न हटाया गया",
+    "other": "{n} प्रश्न हटाए गए"
+  },
+  "moved": {
+    "one": "{bank} में ले जाया गया",
+    "other": "{n} प्रश्न {bank} में ले जाए गए"
+  },
+  "thePaper": "प्रश्नपत्र",
+  "alreadyIn": {
+    "one": "पहले से {paper} में है",
+    "other": "ये सब पहले से {paper} में हैं"
+  },
+  "added": "{paper} में जोड़ा गया",
+  "addedSome": {
+    "one": "{paper} में {added} जोड़े गए। {n} पहले से वहाँ था।",
+    "other": "{paper} में {added} जोड़े गए। {n} पहले से वहाँ थे।"
+  },
+  "duplicated": "प्रश्न की प्रतिलिपि बनी"
+}

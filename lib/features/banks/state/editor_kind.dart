@@ -1,24 +1,37 @@
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 /// Every editor the Add question menu opens: the seven types, a question group, and the
 /// ready-made formats (which are MCQ or written questions with a preset).
 enum EditorKind {
-  mcq('Multiple choice', QuestionType.mcq),
-  msq('Pick all that apply', QuestionType.msq),
-  nat('Numerical answer', QuestionType.nat),
-  subjective('Written answer', QuestionType.subjective),
-  fillBlank('Fill in the blanks', QuestionType.fillBlank),
-  match('Match the following', QuestionType.match),
-  ordering('Put in order', QuestionType.ordering),
-  group('Question group', null),
-  trueFalse('True or false', QuestionType.mcq, Preset.trueFalse),
-  assertionReason('Assertion and reason', QuestionType.mcq, Preset.assertionReason),
-  essay('Essay or long answer', QuestionType.subjective, Preset.essay);
+  mcq(QuestionType.mcq),
+  msq(QuestionType.msq),
+  nat(QuestionType.nat),
+  subjective(QuestionType.subjective),
+  fillBlank(QuestionType.fillBlank),
+  match(QuestionType.match),
+  ordering(QuestionType.ordering),
+  group(null),
+  trueFalse(QuestionType.mcq, Preset.trueFalse),
+  assertionReason(QuestionType.mcq, Preset.assertionReason),
+  essay(QuestionType.subjective, Preset.essay);
 
-  const EditorKind(this.title, this.questionType, [this.preset = Preset.none]);
+  const EditorKind(this.questionType, [this.preset = Preset.none]);
 
   /// "Fill in the blanks"; the drawer reads "New · Fill in the blanks".
-  final String title;
+  String get title => switch (this) {
+    mcq => t.banks.types.long.mcq,
+    msq => t.banks.types.long.msq,
+    nat => t.banks.types.long.nat,
+    subjective => t.banks.types.long.subjective,
+    fillBlank => t.banks.types.long.fillBlank,
+    match => t.banks.types.long.match,
+    ordering => t.banks.types.long.ordering,
+    group => t.banks.types.long.group,
+    trueFalse => t.banks.types.kind.trueFalse,
+    assertionReason => t.banks.types.kind.assertionReason,
+    essay => t.banks.types.kind.essay,
+  };
 
   /// The type it saves as; null for a group.
   final QuestionType? questionType;
@@ -69,20 +82,38 @@ enum EditorKind {
   }
 }
 
-/// The four standard assertion and reason options, in their usual order.
-const assertionReasonOptions = ['A and R are true, R explains A', 'A and R are true, R does not explain A', 'A is true, R is false', 'A is false, R is true'];
+/// The four standard assertion and reason options, in their usual order and in the language
+/// showing now (they are saved with the question).
+List<String> get assertionReasonOptions => t.banks.editor.assertion.options;
 
-const assertionPrefix = 'Assertion (A): ';
-const reasonPrefix = 'Reason (R): ';
+/// "Assertion (A): " and "Reason (R): " in the language showing now.
+String get assertionPrefix => '${t.banks.editor.assertion.assertion}: ';
+String get reasonPrefix => '${t.banks.editor.assertion.reason}: ';
 
 /// "Assertion (A): …\nReason (R): …".
 String assertionReasonText(String assertion, String reason) => '$assertionPrefix${assertion.trim()}\n$reasonPrefix${reason.trim()}';
 
-/// Splits an assertion and reason question back into its two statements.
+/// Splits an assertion and reason question back into its two statements. The lead-ins may have
+/// been saved in any of the app's languages.
 ({String assertion, String reason}) splitAssertionReason(String text) {
   final lines = text.split('\n');
   final a = lines.isEmpty ? '' : lines.first;
   final r = lines.length < 2 ? '' : lines.sublist(1).join('\n');
-  String strip(String s, String prefix) => s.startsWith(prefix) ? s.substring(prefix.length) : s;
-  return (assertion: strip(a, assertionPrefix).trim(), reason: strip(r, reasonPrefix).trim());
+  String strip(String s, Iterable<String> prefixes) {
+    for (final prefix in prefixes) {
+      if (s.startsWith(prefix)) return s.substring(prefix.length);
+    }
+    return s;
+  }
+
+  return (
+    assertion: strip(a, [assertionPrefix, for (final l in AppLocale.values) '${l.strings.banks.editor.assertion.assertion}: ']).trim(),
+    reason: strip(r, [reasonPrefix, for (final l in AppLocale.values) '${l.strings.banks.editor.assertion.reason}: ']).trim(),
+  );
+}
+
+/// Whether a saved true or false option reads False, in any of the app's languages.
+bool isFalseOption(String text) {
+  final word = text.trim().toLowerCase();
+  return AppLocale.values.any((l) => l.strings.banks.editor.trueFalse.falseLabel.toLowerCase() == word);
 }

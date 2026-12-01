@@ -3,6 +3,7 @@
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 
@@ -10,11 +11,13 @@ import '../../../ui/ui.dart';
 /// repeats); Backspace in an empty box removes the last one. Past [max] the box shakes and the
 /// help line turns into an error.
 class TagInput extends StatefulWidget {
-  const TagInput({super.key, required this.tags, required this.onChanged, this.label = 'Tags', this.max = 5, this.help, this.focusNode, this.autofocus = false});
+  const TagInput({super.key, required this.tags, required this.onChanged, this.label, this.max = 5, this.help, this.focusNode, this.autofocus = false});
 
   final List<String> tags;
   final ValueChanged<List<String>> onChanged;
-  final String label;
+
+  /// The heading; "Tags" when null.
+  final String? label;
   final int max;
   final String? help;
   final FocusNode? focusNode;
@@ -28,7 +31,7 @@ class _TagInputState extends State<TagInput> {
   final _controller = TextEditingController();
   late final FocusNode _focus = widget.focusNode ?? FocusNode();
   bool _focused = false;
-  String? _error;
+  bool _tooMany = false;
   int _shake = 0;
 
   @override
@@ -64,18 +67,18 @@ class _TagInputState extends State<TagInput> {
     }
     if (widget.tags.length >= widget.max) {
       setState(() {
-        _error = 'You can add at most ${widget.max} tags.';
+        _tooMany = true;
         _shake++;
       });
       return;
     }
     _controller.clear();
-    setState(() => _error = null);
+    setState(() => _tooMany = false);
     widget.onChanged([...widget.tags, tag]);
   }
 
   void _remove(int i) {
-    setState(() => _error = null);
+    setState(() => _tooMany = false);
     widget.onChanged([...widget.tags]..removeAt(i));
   }
 
@@ -91,14 +94,15 @@ class _TagInputState extends State<TagInput> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final bad = _error != null;
+    final l = context.t.banks.tags;
+    final bad = _tooMany;
     final full = widget.tags.length >= widget.max;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          widget.label,
+          widget.label ?? l.label,
           style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
         ),
         const SizedBox(height: 6),
@@ -148,7 +152,7 @@ class _TagInputState extends State<TagInput> {
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                            hintText: full ? '' : (widget.tags.isEmpty ? 'Type a tag and press Enter' : 'Add another'),
+                            hintText: full ? '' : (widget.tags.isEmpty ? l.typeOne : l.another),
                             hintStyle: TkType.sans(fontSize: 15, color: tk.inkMuted),
                           ),
                         ),
@@ -172,11 +176,17 @@ class _TagInputState extends State<TagInput> {
                       Icon(LucideIcons.circleAlert, size: 15, color: tk.danger),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: Text(_error!, style: TkType.sans(fontSize: 13, color: tk.danger)),
+                        child: Text(
+                          l.tooMany(max: widget.max),
+                          style: TkType.sans(fontSize: 13, color: tk.danger),
+                        ),
                       ),
                     ],
                   )
-                : Text(widget.help ?? 'Up to ${widget.max} tags.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                : Text(
+                    widget.help ?? l.upTo(max: widget.max),
+                    style: TkType.sans(fontSize: 12, color: tk.inkMuted),
+                  ),
           ),
         ),
       ],
@@ -224,7 +234,7 @@ class IntStepper extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          btn(LucideIcons.minus, 'Fewer $label', value > min ? value - 1 : null),
+          btn(LucideIcons.minus, context.t.banks.tags.fewer(what: label), value > min ? value - 1 : null),
           ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 30),
             child: Semantics(
@@ -247,7 +257,7 @@ class IntStepper extends StatelessWidget {
               ),
             ),
           ),
-          btn(LucideIcons.plus, 'More $label', value < max ? value + 1 : null),
+          btn(LucideIcons.plus, context.t.banks.tags.more(what: label), value < max ? value + 1 : null),
         ],
       ),
     );
@@ -282,7 +292,7 @@ class InlineError extends StatelessWidget {
                   Expanded(
                     child: Text(m, style: TkType.sans(fontSize: 14, color: tk.ink)),
                   ),
-                  if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: 'Dismiss', size: 30, onPressed: onDismiss),
+                  if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: context.t.banks.common.dismiss, size: 30, onPressed: onDismiss),
                 ],
               ),
             ),

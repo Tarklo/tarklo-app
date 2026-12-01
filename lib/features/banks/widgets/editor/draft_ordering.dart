@@ -4,18 +4,14 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
+import '../../state/bank_logic.dart';
 import '../../state/question_inputs.dart';
 import 'type_draft.dart';
 
 const _orderScoring = [Scoring.adjacentPairs, Scoring.perPosition, Scoring.allOrNothing];
-
-String _scoringName(Scoring s) => switch (s) {
-  Scoring.adjacentPairs => 'Adjacent pairs',
-  Scoring.perPosition => 'Per position',
-  _ => 'All or nothing',
-};
 
 class OrderingDraft extends TypeDraft {
   OrderingDraft() {
@@ -53,21 +49,22 @@ class OrderingDraft extends TypeDraft {
   @override
   List<Widget> fields(BuildContext context, FormScope s) {
     final tk = context.tk;
+    final l = context.t.banks.editor.ordering;
     final filled = [for (final r in items) r.text];
     final choices = convert && filled.every((t) => t.isNotEmpty) ? orderingChoices(filled) : null;
     return [
       TkTextField(
-        label: 'Question',
+        label: context.t.banks.editor.fields.question,
         controller: text,
         autofocus: !s.editing,
         minLines: 2,
         maxLines: 6,
-        hint: 'Put the stages of the water cycle in order.',
+        hint: l.hint,
         error: s.error('text'),
         onChanged: (_) => s.clear('text'),
       ),
       const SizedBox(height: 18),
-      const FieldLabel('Items, in the correct order'),
+      FieldLabel(l.items),
       TkShake(
         trigger: s.errors.containsKey('items') ? s.shake : null,
         child: ReorderableListView(
@@ -104,7 +101,7 @@ class OrderingDraft extends TypeDraft {
         Align(
           alignment: Alignment.centerLeft,
           child: TkButton(
-            label: 'Add an item',
+            label: l.addItem,
             icon: LucideIcons.plus,
             variant: TkButtonVariant.ghost,
             size: TkButtonSize.sm,
@@ -116,15 +113,15 @@ class OrderingDraft extends TypeDraft {
             },
           ),
         ),
-      const HelpLine('The order you type is the answer. Students see them shuffled. Drag the grip, or use the arrows, to reorder.'),
+      HelpLine(l.help),
       const SizedBox(height: 18),
-      const FieldLabel('Marking'),
+      FieldLabel(context.t.banks.editor.fields.marking),
       Align(
         alignment: Alignment.centerLeft,
         child: Segments<Scoring>(
           values: _orderScoring,
           selected: scoring,
-          label: _scoringName,
+          label: scoringName,
           onChanged: (v) {
             scoring = v;
             s.changed();
@@ -132,15 +129,15 @@ class OrderingDraft extends TypeDraft {
         ),
       ),
       HelpLine(switch (scoring) {
-        Scoring.adjacentPairs => 'Each neighbouring pair in the right order earns a share, so one early slip costs little.',
-        Scoring.perPosition => 'Each item in its exact place earns a share.',
-        _ => 'Marks only for the whole sequence right.',
+        Scoring.adjacentPairs => l.adjacent,
+        Scoring.perPosition => l.perPosition,
+        _ => l.allOrNothing,
       }),
       const SizedBox(height: 18),
       Align(
         alignment: Alignment.centerLeft,
         child: TkButton(
-          label: convert ? "Don't convert" : 'Convert to MCQ',
+          label: convert ? l.dontConvert : l.convert,
           icon: convert ? LucideIcons.x : LucideIcons.circleDot,
           variant: TkButtonVariant.outline,
           size: TkButtonSize.sm,
@@ -163,6 +160,7 @@ class OrderingDraft extends TypeDraft {
 
   Widget _row(BuildContext context, FormScope s, int k) {
     final tk = context.tk;
+    final l = context.t.banks.editor.ordering;
     final r = items[k];
     return Padding(
       key: ValueKey(r.id),
@@ -174,7 +172,7 @@ class OrderingDraft extends TypeDraft {
             child: MouseRegion(
               cursor: SystemMouseCursors.grab,
               child: Semantics(
-                label: 'Drag to reorder',
+                label: l.drag,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
                   child: Icon(LucideIcons.gripVertical, size: 16, color: tk.inkMuted),
@@ -192,13 +190,28 @@ class OrderingDraft extends TypeDraft {
           ),
           const SizedBox(width: 4),
           Expanded(
-            child: TkTextField(controller: r.controller, dense: true, hint: 'Item ${k + 1}', onChanged: (_) => s.clear('items')),
+            child: TkTextField(
+              controller: r.controller,
+              dense: true,
+              hint: l.item(n: k + 1),
+              onChanged: (_) => s.clear('items'),
+            ),
           ),
-          TkIconButton(icon: LucideIcons.arrowUp, label: 'Move item ${k + 1} up', size: 32, onPressed: k == 0 ? null : () => _move(k, k - 1, s)),
-          TkIconButton(icon: LucideIcons.arrowDown, label: 'Move item ${k + 1} down', size: 32, onPressed: k == items.length - 1 ? null : () => _move(k, k + 1, s)),
+          TkIconButton(
+            icon: LucideIcons.arrowUp,
+            label: l.moveUp(n: k + 1),
+            size: 32,
+            onPressed: k == 0 ? null : () => _move(k, k - 1, s),
+          ),
+          TkIconButton(
+            icon: LucideIcons.arrowDown,
+            label: l.moveDown(n: k + 1),
+            size: 32,
+            onPressed: k == items.length - 1 ? null : () => _move(k, k + 1, s),
+          ),
           TkIconButton(
             icon: LucideIcons.x,
-            label: 'Remove item ${k + 1}',
+            label: l.remove(n: k + 1),
             size: 32,
             onPressed: items.length <= 2
                 ? null
@@ -214,12 +227,10 @@ class OrderingDraft extends TypeDraft {
 
   Widget _conversion(BuildContext context, OrderingAsMcq? c, List<String> filled) {
     final tk = context.tk;
+    final l = context.t.banks.editor.ordering;
     final muted = TkType.sans(fontSize: 12, color: tk.inkMuted);
     if (c == null) {
-      return Text(
-        filled.length < 3 ? 'An MCQ needs at least 3 items to make four different sequences.' : 'Fill in every item to see the four sequences.',
-        style: TkType.sans(fontSize: 13, color: tk.inkMuted),
-      );
+      return Text(filled.length < 3 ? l.needThree : l.fillAll, style: TkType.sans(fontSize: 13, color: tk.inkMuted));
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -241,7 +252,7 @@ class OrderingDraft extends TypeDraft {
               child: Text('(${String.fromCharCode(97 + k)}) ${c.options[k]}', style: TkType.mono(fontSize: 13.5, color: k == c.answerIndex ? tk.mintInk : tk.ink)),
             ),
           ),
-        Text('Saved as a separate MCQ in this bank when you save. The right sequence is in green.', style: muted),
+        Text(l.savedNote, style: muted),
       ],
     );
   }
@@ -249,13 +260,14 @@ class OrderingDraft extends TypeDraft {
   @override
   Map<String, String> validate() {
     final e = <String, String>{};
-    if (text.text.trim().isEmpty) e['text'] = 'Write the question.';
+    final l = t.banks.editor.ordering;
+    if (text.text.trim().isEmpty) e['text'] = t.banks.editor.fields.writeQuestion;
     if (items.length < 2) {
-      e['items'] = 'Add at least 2 items.';
+      e['items'] = l.needTwo;
     } else if (items.any((r) => r.text.isEmpty)) {
-      e['items'] = 'Fill in every item, or remove the empty ones.';
+      e['items'] = t.banks.editor.fields.fillEvery;
     }
-    if (convert && items.length < 3) e['convert'] = 'An MCQ needs at least 3 items.';
+    if (convert && items.length < 3) e['convert'] = l.convertNeed;
     return e;
   }
 

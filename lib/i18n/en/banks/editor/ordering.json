@@ -1,0 +1,21 @@
+{
+  "hint": "Put the stages of the water cycle in order.",
+  "items": "Items, in the correct order",
+  "addItem": "Add an item",
+  "help": "The order you type is the answer. Students see them shuffled. Drag the grip, or use the arrows, to reorder.",
+  "adjacent": "Each neighbouring pair in the right order earns a share, so one early slip costs little.",
+  "perPosition": "Each item in its exact place earns a share.",
+  "allOrNothing": "Marks only for the whole sequence right.",
+  "dontConvert": "Don't convert",
+  "convert": "Convert to MCQ",
+  "drag": "Drag to reorder",
+  "item": "Item {n}",
+  "moveUp": "Move item {n} up",
+  "moveDown": "Move item {n} down",
+  "remove": "Remove item {n}",
+  "needThree": "An MCQ needs at least 3 items to make four different sequences.",
+  "fillAll": "Fill in every item to see the four sequences.",
+  "savedNote": "Saved as a separate MCQ in this bank when you save. The right sequence is in green.",
+  "needTwo": "Add at least 2 items.",
+  "convertNeed": "An MCQ needs at least 3 items."
+}

@@ -1,0 +1,25 @@
+{
+  "marks": {
+    "one": "{value} mark",
+    "other": "{value} marks"
+  },
+  "questions": {
+    "one": "{n} question",
+    "other": "{n} questions"
+  },
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "classGrade": "Class {grade}",
+  "untitledPaper": "Untitled paper",
+  "notSavedYet": "not saved yet",
+  "cancel": "Cancel",
+  "tryAgain": "Try again",
+  "dismiss": "Dismiss",
+  "saving": "Saving…",
+  "edit": "Edit",
+  "delete": "Delete",
+  "addToPaper": "Add to a paper",
+  "listI": "List I",
+  "listII": "List II"
+}

@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/banks_cubit.dart';
@@ -93,7 +94,7 @@ class _QuestionCardState extends State<QuestionCard> {
         children: [
           TkPressable(
             onTap: () => widget.actions.toggleOpen(q),
-            semanticLabel: open ? 'Close question' : 'Open question',
+            semanticLabel: open ? context.t.banks.card.close : context.t.banks.card.open,
             pressScale: 1,
             focusRadius: 18,
             builder: (context, s) => Padding(
@@ -103,7 +104,7 @@ class _QuestionCardState extends State<QuestionCard> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: BankCheckbox(checked: selected, label: 'Select question', onChanged: () => widget.actions.toggleSelect(q)),
+                    child: BankCheckbox(checked: selected, label: context.t.banks.card.select, onChanged: () => widget.actions.toggleSelect(q)),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -172,15 +173,16 @@ class _QuestionCardState extends State<QuestionCard> {
   Widget _actions(BuildContext context) {
     final q = widget.q;
     final a = widget.actions;
+    final l = context.t.banks.cardMenu;
     final variants = canMakeVariants(q);
     final split = canSplit(q);
     final compact = widget.compact;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (!compact && variants) TkIconButton(icon: LucideIcons.copy, label: 'Make variants', onPressed: () => a.variants(q)),
-        if (!compact && split) TkIconButton(icon: LucideIcons.split, label: 'Split into parts', onPressed: () => a.split(q)),
-        if (!compact) TkIconButton(icon: LucideIcons.penLine, label: 'Edit', onPressed: () => a.edit(q)),
+        if (!compact && variants) TkIconButton(icon: LucideIcons.copy, label: l.makeVariants, onPressed: () => a.variants(q)),
+        if (!compact && split) TkIconButton(icon: LucideIcons.split, label: l.split, onPressed: () => a.split(q)),
+        if (!compact) TkIconButton(icon: LucideIcons.penLine, label: context.t.banks.common.edit, onPressed: () => a.edit(q)),
         TkMenu(
           width: 260,
           items: moveMenuItems(widget.state, q.bankId, (b) => a.move(q, b)),
@@ -190,29 +192,29 @@ class _QuestionCardState extends State<QuestionCard> {
             builder: (context, openPaper, paperOpen) => TkMenu(
               width: 250,
               items: [
-                if (compact && variants) TkMenuItem(label: 'Make variants', icon: LucideIcons.copy, onTap: () => a.variants(q)),
-                if (compact && split) TkMenuItem(label: 'Split into parts', icon: LucideIcons.split, onTap: () => a.split(q)),
-                if (compact) TkMenuItem(label: 'Edit', icon: LucideIcons.penLine, onTap: () => a.edit(q)),
-                TkMenuItem(label: 'Duplicate', icon: LucideIcons.copy, onTap: () => a.duplicate(q)),
-                if (canConvertToMcq(q)) TkMenuItem(label: 'Convert to MCQ', icon: LucideIcons.circleDot, onTap: () => a.convertToMcq(q)),
+                if (compact && variants) TkMenuItem(label: l.makeVariants, icon: LucideIcons.copy, onTap: () => a.variants(q)),
+                if (compact && split) TkMenuItem(label: l.split, icon: LucideIcons.split, onTap: () => a.split(q)),
+                if (compact) TkMenuItem(label: context.t.banks.common.edit, icon: LucideIcons.penLine, onTap: () => a.edit(q)),
+                TkMenuItem(label: l.duplicate, icon: LucideIcons.copy, onTap: () => a.duplicate(q)),
+                if (canConvertToMcq(q)) TkMenuItem(label: l.convert, icon: LucideIcons.circleDot, onTap: () => a.convertToMcq(q)),
                 TkMenuItem(
-                  label: 'Move to another bank',
+                  label: l.moveToBank,
                   icon: LucideIcons.folderInput,
                   onTap: () => openWithRoom(context, openMove, rows: widget.state.banks.length),
                 ),
                 TkMenuItem(
-                  label: 'Add to a paper',
+                  label: context.t.banks.common.addToPaper,
                   icon: LucideIcons.filePlus,
                   onTap: () => openWithRoom(context, openPaper, rows: (widget.state.draftPapers?.length ?? 1) + 1),
                 ),
                 const TkMenuItem.divider(),
-                TkMenuItem(label: 'Delete', icon: LucideIcons.trash2, danger: true, onTap: () => a.delete(q)),
+                TkMenuItem(label: context.t.banks.common.delete, icon: LucideIcons.trash2, danger: true, onTap: () => a.delete(q)),
               ],
               builder: (context, openMore, moreOpen) {
                 _syncMenu(moveOpen || paperOpen || moreOpen);
                 return TkIconButton(
                   icon: LucideIcons.ellipsis,
-                  label: 'More',
+                  label: l.more,
                   active: moreOpen || moveOpen || paperOpen,
                   onPressed: () => openWithRoom(context, openMore, rows: (compact ? 8 : 5) + (canConvertToMcq(q) ? 1 : 0)),
                 );
@@ -245,36 +247,32 @@ List<TkMenuItem> moveMenuItems(BanksState state, int fromBankId, ValueChanged<Ba
     for (final b in state.banks)
       if (b.id != fromBankId) b,
   ];
-  if (others.isEmpty) return const [TkMenuItem.header('No other banks yet', subtitle: 'Make another bank to move questions into it.')];
+  final l = t.banks.cardMenu;
+  if (others.isEmpty) return [TkMenuItem.header(l.noOtherTitle, subtitle: l.noOtherBody)];
   return [
-    const TkMenuItem.header('Move to'),
-    for (final b in others) TkMenuItem(label: b.name, icon: LucideIcons.library, subtitle: tkCount(b.questionCount, 'question', 'questions'), onTap: () => onPick(b)),
+    TkMenuItem.header(l.moveTo),
+    for (final b in others) TkMenuItem(label: b.name, icon: LucideIcons.library, subtitle: questionCount(b.questionCount), onTap: () => onPick(b)),
   ];
 }
 
 /// The teacher's draft papers, or why there are none to show.
 List<TkMenuItem> paperMenuItems(BanksState state, ValueChanged<PaperSummary> onPick, {required VoidCallback onRetry, required VoidCallback onOpenPapers}) {
+  final l = t.banks.cardMenu;
   if (state.draftPapersFailed) {
-    return [
-      const TkMenuItem.header("Couldn't load your papers", subtitle: 'Check your connection and try again.'),
-      TkMenuItem(label: 'Try again', icon: LucideIcons.refreshCw, onTap: onRetry),
-    ];
+    return [TkMenuItem.header(l.papersFailedTitle, subtitle: l.papersFailedBody), TkMenuItem(label: t.banks.common.tryAgain, icon: LucideIcons.refreshCw, onTap: onRetry)];
   }
   final papers = state.draftPapers;
-  if (papers == null) return const [TkMenuItem.header('Loading your draft papers…')];
+  if (papers == null) return [TkMenuItem.header(l.papersLoading)];
   if (papers.isEmpty) {
-    return [
-      const TkMenuItem.header('No draft papers yet', subtitle: 'Start one in Papers, then add questions here.'),
-      TkMenuItem(label: 'Open Papers', icon: LucideIcons.arrowRight, onTap: onOpenPapers),
-    ];
+    return [TkMenuItem.header(l.noPapersTitle, subtitle: l.noPapersBody), TkMenuItem(label: l.openPapers, icon: LucideIcons.arrowRight, onTap: onOpenPapers)];
   }
   return [
-    const TkMenuItem.header('Add to a draft paper'),
+    TkMenuItem.header(l.addToDraft),
     for (final p in papers)
       TkMenuItem(
-        label: p.title.isEmpty ? 'Untitled paper' : p.title,
+        label: p.title.isEmpty ? t.banks.common.untitledPaper : p.title,
         icon: LucideIcons.fileText,
-        subtitle: [if (p.classLabel.isNotEmpty) p.classLabel, tkMarksLabel(p.totalMarks)].join(' · '),
+        subtitle: [if (p.classLabel.isNotEmpty) p.classLabel, marksLabel(p.totalMarks)].join(' · '),
         onTap: () => onPick(p),
       ),
   ];

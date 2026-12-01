@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'bank_logic.dart';
 import 'banks_state.dart';
@@ -12,8 +13,8 @@ export 'banks_state.dart';
 export 'editor_kind.dart';
 export 'question_inputs.dart';
 
-const loadBanksError = "Couldn't load your question banks. Check your connection and try again.";
-const loadQuestionsError = "Couldn't load the questions in this bank. Check your connection and try again.";
+String get loadBanksError => t.banks.errors.loadBanks;
+String get loadQuestionsError => t.banks.errors.loadQuestions;
 
 /// A removal waiting for its Undo toast to expire. [commit] calls the API; [restore] puts it back.
 class _Pending {
@@ -213,7 +214,7 @@ class BanksCubit extends Cubit<BanksState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't save the bank. Check your connection and try again.";
+      return t.banks.errors.saveBank;
     }
   }
 
@@ -228,7 +229,7 @@ class BanksCubit extends Cubit<BanksState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't save the bank. Check your connection and try again.";
+      return t.banks.errors.saveBank;
     }
   }
 
@@ -267,7 +268,7 @@ class BanksCubit extends Cubit<BanksState> {
             _hiddenBanks.remove(id);
           } catch (_) {
             restore();
-            _emit(state.copyWith(actionError: "Couldn't delete ${bank.name}. Check your connection and try again."));
+            _emit(state.copyWith(actionError: t.banks.errors.deleteBank(name: bank.name)));
           }
         },
       ),
@@ -317,7 +318,7 @@ class BanksCubit extends Cubit<BanksState> {
             _hidden.removeAll(set);
           } catch (_) {
             restore();
-            _emit(state.copyWith(actionError: "Couldn't delete ${refs.length == 1 ? 'the question' : 'the questions'}. Check your connection and try again."));
+            _emit(state.copyWith(actionError: t.banks.errors.deleteQuestions(n: refs.length)));
           }
         },
       ),
@@ -384,7 +385,7 @@ class BanksCubit extends Cubit<BanksState> {
         state.copyWith(
           questions: questions,
           banks: banksBefore,
-          actionError: "Couldn't move ${refs.length == 1 ? 'the question' : 'the questions'}. Check your connection and try again.",
+          actionError: t.banks.errors.moveQuestions(n: refs.length),
         ),
       );
       return false;
@@ -408,7 +409,8 @@ class BanksCubit extends Cubit<BanksState> {
       if (toAdd.isNotEmpty) {
         final sections = [for (final s in detail.sections) s.toInput()];
         if (sections.isEmpty) {
-          sections.add(SectionInput(name: 'Section A', items: toAdd));
+          // A saved section name, named the way the Papers screen names its sections.
+          sections.add(SectionInput(name: 'Section A', items: toAdd)); // i18n-ignore
         } else {
           final last = sections.removeLast();
           sections.add(SectionInput(name: last.name, note: last.note, items: [...last.items, ...toAdd]));
@@ -418,7 +420,7 @@ class BanksCubit extends Cubit<BanksState> {
       _emit(state.copyWith(selected: {...state.selected}..removeAll(refs)));
       return AddToPaperResult(added: toAdd.length, alreadyThere: refs.length - toAdd.length);
     } catch (_) {
-      _emit(state.copyWith(actionError: "Couldn't add to ${paper.title}. Check your connection and try again."));
+      _emit(state.copyWith(actionError: t.banks.errors.addToPaper(paper: paper.title)));
       return null;
     }
   }
@@ -476,7 +478,7 @@ class BanksCubit extends Cubit<BanksState> {
       }
       return true;
     } catch (_) {
-      _emit(state.copyWith(actionError: "Couldn't duplicate the question. Check your connection and try again."));
+      _emit(state.copyWith(actionError: t.banks.errors.duplicate));
       return false;
     }
   }
@@ -492,10 +494,10 @@ class BanksCubit extends Cubit<BanksState> {
       upsertQuestion(summaryOf(made, bankName: bank.name), created: true);
       return made.ref;
     } on ApiException catch (e) {
-      _emit(state.copyWith(actionError: "Couldn't make the MCQ: ${e.message}"));
+      _emit(state.copyWith(actionError: t.banks.errors.makeMcqReason(reason: e.message)));
       return null;
     } catch (_) {
-      _emit(state.copyWith(actionError: "Couldn't make the MCQ. Check your connection and try again."));
+      _emit(state.copyWith(actionError: t.banks.errors.makeMcq));
       return null;
     }
   }
@@ -516,7 +518,7 @@ class BanksCubit extends Cubit<BanksState> {
         final now = [...(state.questions[bankId] ?? const <QuestionSummary>[])]..insert(index.clamp(0, state.questions[bankId]?.length ?? 0), removed);
         _setBankQuestions(bankId, now, added: [removed]);
       }
-      _emit(state.copyWith(actionError: "Couldn't remove the MCQ. Check your connection and try again."));
+      _emit(state.copyWith(actionError: t.banks.errors.removeMcq));
     }
   }
 

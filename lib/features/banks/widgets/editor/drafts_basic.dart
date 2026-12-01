@@ -4,6 +4,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../../ui/ui.dart';
 import '../../state/editor_kind.dart';
@@ -12,8 +13,16 @@ import 'type_draft.dart';
 
 const _gap = SizedBox(height: 18);
 
-TkTextField _questionField(TextEditingController c, FormScope s, {String label = 'Question', required String hint, int minLines = 3}) =>
-    TkTextField(label: label, controller: c, autofocus: !s.editing, minLines: minLines, maxLines: 8, hint: hint, error: s.error('text'), onChanged: (_) => s.clear('text'));
+TkTextField _questionField(TextEditingController c, FormScope s, {String? label, required String hint, int minLines = 3}) => TkTextField(
+  label: label ?? t.banks.editor.fields.question,
+  controller: c,
+  autofocus: !s.editing,
+  minLines: minLines,
+  maxLines: 8,
+  hint: hint,
+  error: s.error('text'),
+  onChanged: (_) => s.clear('text'),
+);
 
 /// MCQ (one right option) or MSQ (any number).
 class ChoiceDraft extends TypeDraft {
@@ -48,7 +57,7 @@ class ChoiceDraft extends TypeDraft {
 
   @override
   List<Widget> fields(BuildContext context, FormScope s) => [
-    _questionField(text, s, hint: multi ? 'Which of these does resistance depend on? Pick all that apply.' : 'Which instrument measures current in a circuit?'),
+    _questionField(text, s, hint: multi ? t.banks.editor.choice.msqHint : t.banks.editor.choice.mcqHint),
     _gap,
     OptionsEditor(
       rows: options,
@@ -71,15 +80,15 @@ class ChoiceDraft extends TypeDraft {
   @override
   Map<String, String> validate() {
     final e = <String, String>{};
-    if (text.text.trim().isEmpty) e['text'] = 'Write the question.';
+    if (text.text.trim().isEmpty) e['text'] = t.banks.editor.fields.writeQuestion;
     final filled = _filled;
     final right = filled.where((r) => r.correct).length;
     if (filled.length < 2) {
-      e['options'] = 'Add at least 2 options.';
+      e['options'] = t.banks.editor.choice.needTwo;
     } else if (!multi && right != 1) {
-      e['options'] = 'Pick the right answer.';
+      e['options'] = t.banks.editor.choice.pickRight;
     } else if (multi && right == 0) {
-      e['options'] = 'Tick at least one right answer.';
+      e['options'] = t.banks.editor.choice.tickOneRight;
     }
     return e;
   }
@@ -133,33 +142,32 @@ class TrueFalseDraft extends TypeDraft {
   void fill(BankQuestion q) {
     text.text = q.text;
     if (q is McqQuestion) {
-      final picked = q.answerIndex >= 0 && q.answerIndex < q.options.length ? q.options[q.answerIndex].trim().toLowerCase() : 'true';
-      isTrue = picked != 'false';
+      isTrue = !(q.answerIndex >= 0 && q.answerIndex < q.options.length && isFalseOption(q.options[q.answerIndex]));
     }
   }
 
   @override
   List<Widget> fields(BuildContext context, FormScope s) => [
-    _questionField(text, s, label: 'Statement', hint: 'Light travels faster in glass than in air.', minLines: 2),
+    _questionField(text, s, label: context.t.banks.editor.trueFalse.statement, hint: context.t.banks.editor.trueFalse.hint, minLines: 2),
     _gap,
-    const FieldLabel('The statement is'),
+    FieldLabel(context.t.banks.editor.trueFalse.isLabel),
     Align(
       alignment: Alignment.centerLeft,
       child: Segments<bool>(
         values: const [true, false],
         selected: isTrue,
-        label: (v) => v ? 'True' : 'False',
+        label: (v) => v ? context.t.banks.editor.trueFalse.trueLabel : context.t.banks.editor.trueFalse.falseLabel,
         onChanged: (v) {
           isTrue = v;
           s.changed();
         },
       ),
     ),
-    const HelpLine('Saved as an MCQ with two options, so it prints and marks like one.'),
+    HelpLine(context.t.banks.editor.trueFalse.help),
   ];
 
   @override
-  Map<String, String> validate() => {if (text.text.trim().isEmpty) 'text': 'Write the statement.'};
+  Map<String, String> validate() => {if (text.text.trim().isEmpty) 'text': t.banks.editor.trueFalse.write};
 
   @override
   QuestionInput input(CommonFields c) => McqInput(
@@ -170,7 +178,7 @@ class TrueFalseDraft extends TypeDraft {
     working: c.working,
     groupId: c.groupId,
     preset: Preset.trueFalse,
-    options: const ['True', 'False'],
+    options: [t.banks.editor.trueFalse.trueLabel, t.banks.editor.trueFalse.falseLabel],
     answerIndex: isTrue ? 0 : 1,
   );
 
@@ -195,29 +203,22 @@ class AssertionDraft extends TypeDraft {
   @override
   List<Widget> fields(BuildContext context, FormScope s) {
     final tk = context.tk;
+    final l = context.t.banks.editor.assertion;
     return [
       TkTextField(
-        label: 'Assertion (A)',
+        label: l.assertion,
         controller: assertion,
         autofocus: !s.editing,
         maxLines: 3,
         minLines: 1,
-        hint: 'Copper is used for household wiring.',
+        hint: l.assertionHint,
         error: s.error('assertion'),
         onChanged: (_) => s.clear('assertion'),
       ),
       const SizedBox(height: 14),
-      TkTextField(
-        label: 'Reason (R)',
-        controller: reason,
-        maxLines: 3,
-        minLines: 1,
-        hint: 'Copper has a low resistivity.',
-        error: s.error('reason'),
-        onChanged: (_) => s.clear('reason'),
-      ),
+      TkTextField(label: l.reason, controller: reason, maxLines: 3, minLines: 1, hint: l.reasonHint, error: s.error('reason'), onChanged: (_) => s.clear('reason')),
       _gap,
-      const FieldLabel('Correct option'),
+      FieldLabel(l.correct),
       for (var k = 0; k < assertionReasonOptions.length; k++)
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
@@ -255,12 +256,15 @@ class AssertionDraft extends TypeDraft {
             ),
           ),
         ),
-      const HelpLine('The four standard options are filled in for you. It stays editable in this form.', top: 2),
+      HelpLine(l.help, top: 2),
     ];
   }
 
   @override
-  Map<String, String> validate() => {if (assertion.text.trim().isEmpty) 'assertion': 'Write the assertion.', if (reason.text.trim().isEmpty) 'reason': 'Write the reason.'};
+  Map<String, String> validate() => {
+    if (assertion.text.trim().isEmpty) 'assertion': t.banks.editor.assertion.writeAssertion,
+    if (reason.text.trim().isEmpty) 'reason': t.banks.editor.assertion.writeReason,
+  };
 
   @override
   QuestionInput input(CommonFields c) => McqInput(
@@ -301,19 +305,26 @@ class NatDraft extends TypeDraft {
 
   @override
   List<Widget> fields(BuildContext context, FormScope s) => [
-    _questionField(text, s, hint: 'A wire of resistance 12 Ω carries 0.5 A. Find the potential difference across it.'),
+    _questionField(text, s, hint: context.t.banks.editor.nat.hint),
     _gap,
     LayoutBuilder(
       builder: (context, c) {
-        final a = TkTextField(label: 'Answer', controller: answer, mono: true, hint: '6 V', error: s.error('answer'), onChanged: (_) => s.clear('answer'));
+        final a = TkTextField(
+          label: context.t.banks.editor.fields.answer,
+          controller: answer,
+          mono: true,
+          hint: '6 V',
+          error: s.error('answer'),
+          onChanged: (_) => s.clear('answer'),
+        );
         final t = TkTextField(
-          label: 'Tolerance',
+          label: context.t.banks.editor.nat.tolerance,
           controller: tolerance,
           mono: true,
           hint: '0',
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           error: s.error('tolerance'),
-          help: '± allowed either side',
+          help: context.t.banks.editor.nat.toleranceHelp,
           onChanged: (_) => s.clear('tolerance'),
         );
         if (c.maxWidth < 360) return Column(children: [a, const SizedBox(height: 14), t]);
@@ -327,7 +338,7 @@ class NatDraft extends TypeDraft {
         );
       },
     ),
-    const HelpLine('Students get the marks for any answer within the tolerance. Write the unit if it matters.', top: 8),
+    HelpLine(context.t.banks.editor.nat.note, top: 8),
   ];
 
   double? get _tolerance {
@@ -338,9 +349,9 @@ class NatDraft extends TypeDraft {
 
   @override
   Map<String, String> validate() => {
-    if (text.text.trim().isEmpty) 'text': 'Write the question.',
-    if (answer.text.trim().isEmpty) 'answer': 'Give the answer.',
-    if (_tolerance == null) 'tolerance': 'Use a number, 0 or more.',
+    if (text.text.trim().isEmpty) 'text': t.banks.editor.fields.writeQuestion,
+    if (answer.text.trim().isEmpty) 'answer': t.banks.editor.nat.giveAnswer,
+    if (_tolerance == null) 'tolerance': t.banks.editor.nat.numberZero,
   };
 
   @override
@@ -403,7 +414,7 @@ class WrittenDraft extends TypeDraft {
 
   @override
   List<Widget> fields(BuildContext context, FormScope s) => [
-    _questionField(text, s, hint: essay ? 'Explain how a fuse protects a household circuit.' : "State Ohm's law and describe an experiment to verify it."),
+    _questionField(text, s, hint: essay ? context.t.banks.editor.written.essayHint : context.t.banks.editor.written.hint),
     if (essay) ...[
       _gap,
       Row(
@@ -411,7 +422,7 @@ class WrittenDraft extends TypeDraft {
         children: [
           Expanded(
             child: TkTextField(
-              label: 'Fewest words',
+              label: context.t.banks.editor.written.fewest,
               controller: minWords,
               mono: true,
               keyboardType: TextInputType.number,
@@ -422,7 +433,7 @@ class WrittenDraft extends TypeDraft {
           const SizedBox(width: 12),
           Expanded(
             child: TkTextField(
-              label: 'Most words',
+              label: context.t.banks.editor.written.most,
               controller: maxWords,
               mono: true,
               keyboardType: TextInputType.number,
@@ -432,17 +443,15 @@ class WrittenDraft extends TypeDraft {
           ),
         ],
       ),
-      const HelpLine('The paper leaves about one line per 12 words.'),
+      HelpLine(context.t.banks.editor.written.linesHelp),
     ],
     _gap,
     TkTextField(
-      label: essay ? 'What a strong answer covers' : 'Ideal answer',
+      label: essay ? context.t.banks.editor.written.strong : context.t.banks.editor.written.ideal,
       controller: ideal,
       minLines: 3,
       maxLines: 10,
-      hint: essay
-          ? 'A fuse melts when the current is too high, breaking the circuit before wires overheat…'
-          : 'The current through a conductor is proportional to the potential difference across it…',
+      hint: essay ? context.t.banks.editor.written.essayIdealHint : context.t.banks.editor.written.idealHint,
       error: s.error('ideal'),
       onChanged: (_) => s.clear('ideal'),
     ),
@@ -460,16 +469,17 @@ class WrittenDraft extends TypeDraft {
   @override
   Map<String, String> validate() {
     final e = <String, String>{};
-    if (text.text.trim().isEmpty) e['text'] = 'Write the question.';
-    if (ideal.text.trim().isEmpty) e['ideal'] = essay ? 'Say what a strong answer covers.' : 'Write the ideal answer.';
+    final l = t.banks.editor.written;
+    if (text.text.trim().isEmpty) e['text'] = t.banks.editor.fields.writeQuestion;
+    if (ideal.text.trim().isEmpty) e['ideal'] = essay ? l.sayStrong : l.writeIdeal;
     if (essay) {
       final lo = int.tryParse(minWords.text.trim());
       final hi = int.tryParse(maxWords.text.trim());
-      if (lo == null || lo < 1) e['minWords'] = 'Use a whole number.';
+      if (lo == null || lo < 1) e['minWords'] = l.wholeNumber;
       if (hi == null || hi < 1) {
-        e['maxWords'] = 'Use a whole number.';
+        e['maxWords'] = l.wholeNumber;
       } else if (lo != null && hi < lo) {
-        e['maxWords'] = 'At least the fewest.';
+        e['maxWords'] = l.atLeastFewest;
       }
     }
     return e;

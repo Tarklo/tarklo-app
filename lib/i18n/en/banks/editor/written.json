@@ -1,0 +1,15 @@
+{
+  "hint": "State Ohm's law and describe an experiment to verify it.",
+  "essayHint": "Explain how a fuse protects a household circuit.",
+  "fewest": "Fewest words",
+  "most": "Most words",
+  "linesHelp": "The paper leaves about one line per 12 words.",
+  "strong": "What a strong answer covers",
+  "ideal": "Ideal answer",
+  "essayIdealHint": "A fuse melts when the current is too high, breaking the circuit before wires overheat…",
+  "idealHint": "The current through a conductor is proportional to the potential difference across it…",
+  "sayStrong": "Say what a strong answer covers.",
+  "writeIdeal": "Write the ideal answer.",
+  "wholeNumber": "Use a whole number.",
+  "atLeastFewest": "At least the fewest."
+}
