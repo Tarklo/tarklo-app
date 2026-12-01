@@ -12,3 +12,4 @@ string_interpolation: braces
 flutter_integration: true
 locale_handling: true
 lazy: false
+timestamp: false
