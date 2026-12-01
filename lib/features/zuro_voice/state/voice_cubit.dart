@@ -158,6 +158,7 @@ class VoiceState {
     this.confirm,
     this.latencies = const [],
     this.interrupted = false,
+    this.working,
   });
 
   final VoiceLanguage language;
@@ -177,6 +178,9 @@ class VoiceState {
   /// The teacher just spoke over Zuro.
   final bool interrupted;
 
+  /// The slow tool Zuro is running ("make_practice_set"), or null. The voice is quiet meanwhile.
+  final String? working;
+
   bool get live => phase == VoicePhase.listening || phase == VoicePhase.speaking;
 
   VoiceState copyWith({
@@ -188,6 +192,7 @@ class VoiceState {
     List<VoiceStep>? steps,
     Object? card = _keep,
     Object? confirm = _keep,
+    Object? working = _keep,
     List<Duration>? latencies,
     bool? interrupted,
   }) => VoiceState(
@@ -201,6 +206,7 @@ class VoiceState {
     confirm: confirm == _keep ? this.confirm : confirm as VoiceConfirm?,
     latencies: latencies ?? this.latencies,
     interrupted: interrupted ?? this.interrupted,
+    working: working == _keep ? this.working : working as String?,
   );
 }
 
@@ -282,7 +288,7 @@ class VoiceCubit extends Cubit<VoiceState> {
   Future<void> stop() async {
     _session++;
     await _teardown();
-    if (!isClosed) emit(state.copyWith(phase: VoicePhase.idle, interrupted: false));
+    if (!isClosed) emit(state.copyWith(phase: VoicePhase.idle, interrupted: false, working: null));
   }
 
   void dismissProblem() => emit(state.copyWith(problem: null));
@@ -314,35 +320,39 @@ class VoiceCubit extends Cubit<VoiceState> {
         emit(
           state.copyWith(
             lines: _addLine(you: you, text: text, done: isFinal),
+            working: you ? _keep : null,
           ),
         );
         if (you && isFinal) {
           _heardAt = DateTime.now();
           _zuroSounded = false;
         }
+      case LiveWorking(:final tool):
+        emit(state.copyWith(working: tool));
       case LiveStep(:final text):
-        emit(state.copyWith(steps: [...state.steps, VoiceStep(text, DateTime.now())]));
+        emit(state.copyWith(steps: [...state.steps, VoiceStep(text, DateTime.now())], working: null));
       case LiveCard(:final card):
-        emit(state.copyWith(card: card));
+        emit(state.copyWith(card: card, working: null));
       case LiveConfirm(:final actionId, :final readBack):
         emit(
           state.copyWith(
             confirm: VoiceConfirm(actionId: actionId, readBack: readBack),
+            working: null,
           ),
         );
       case LiveInterrupted():
         _player?.stop();
         _interruptTimer?.cancel();
-        emit(state.copyWith(phase: VoicePhase.listening, interrupted: true, lines: _closeZuroLine()));
+        emit(state.copyWith(phase: VoicePhase.listening, interrupted: true, lines: _closeZuroLine(), working: null));
         _interruptTimer = Timer(const Duration(milliseconds: 1500), () {
           if (!isClosed) emit(state.copyWith(interrupted: false));
         });
       case LiveTurnComplete():
-        emit(state.copyWith(lines: _closeZuroLine()));
+        emit(state.copyWith(lines: _closeZuroLine(), working: null));
         _watchPlayback();
       case LiveError():
         unawaited(_teardown());
-        emit(state.copyWith(phase: VoicePhase.idle, problem: VoiceProblem.unavailable));
+        emit(state.copyWith(phase: VoicePhase.idle, problem: VoiceProblem.unavailable, working: null));
     }
   }
 
@@ -362,15 +372,19 @@ class VoiceCubit extends Cubit<VoiceState> {
     final lines = [...state.lines];
     final open = lines.lastIndexWhere((l) => l.you == you && !l.done);
     if (open >= 0 && open == lines.length - 1) {
-      // Gemini sends transcript fragments: append them to the open line.
-      final joined = _join(lines[open].text, text);
-      lines[open] = VoiceLine(you: you, text: joined, done: done);
+      // Gemini sends transcript fragments, then a final one that repeats the whole utterance:
+      // a final that starts with what was built up replaces the line; anything else is appended.
+      final built = lines[open].text;
+      final whole = done && _norm(text).startsWith(_norm(built));
+      lines[open] = VoiceLine(you: you, text: whole ? text.trim() : _join(built, text), done: done);
     } else if (text.trim().isNotEmpty) {
       if (open >= 0) lines[open] = VoiceLine(you: you, text: lines[open].text, done: true);
       lines.add(VoiceLine(you: you, text: text.trim(), done: done));
     }
     return lines;
   }
+
+  static String _norm(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
 
   static String _join(String a, String b) {
     if (a.isEmpty) return b.trim();

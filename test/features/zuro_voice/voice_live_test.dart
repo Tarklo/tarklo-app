@@ -108,6 +108,7 @@ void main() {
       expect((t.you, t.text, t.isFinal), (true, 'haan', true));
       expect(liveEventFrom(jsonEncode({'type': 'interrupted'})), isA<LiveInterrupted>());
       expect(liveEventFrom(jsonEncode({'type': 'needs_confirmation', 'actionId': 'a', 'readBack': 'r'})), isA<LiveConfirm>());
+      expect((liveEventFrom(jsonEncode({'type': 'working', 'tool': 'make_practice_set'})) as LiveWorking).tool, 'make_practice_set');
       expect(liveEventFrom('not json'), isNull);
       expect(liveEventFrom(jsonEncode({'type': 'new_thing'})), isNull);
     });
@@ -174,6 +175,35 @@ void main() {
       await c.close();
     });
 
+    test('a final transcript that repeats the whole utterance replaces the line instead of doubling it', () async {
+      final c = cubit();
+      await c.pressMic();
+      conn.emit(const LiveTranscript(you: false, text: 'Class 10 B ke liye', isFinal: false));
+      conn.emit(const LiveTranscript(you: false, text: 'practice set banana hai.', isFinal: false));
+      conn.emit(const LiveTranscript(you: false, text: 'Class 10 B ke liye practice set banana hai.', isFinal: true));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.lines.single.text, 'Class 10 B ke liye practice set banana hai.');
+      await c.close();
+    });
+
+    test('a slow tool shows Zuro working until its step, card or a read-back arrives', () async {
+      final c = cubit();
+      await c.pressMic();
+      conn.emit(const LiveWorking('make_practice_set'));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.working, 'make_practice_set');
+      conn.emit(const LiveStep('Built a practice set'));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.working, isNull);
+      expect(c.state.steps.single.text, 'Built a practice set');
+
+      conn.emit(const LiveWorking('make_practice_set'));
+      await Future<void>.delayed(Duration.zero);
+      await c.stop();
+      expect(c.state.working, isNull, reason: 'ending the call clears it');
+      await c.close();
+    });
+
     test('a read-back is confirmed by sending "yes"', () async {
       final c = cubit();
       await c.pressMic();
@@ -226,7 +256,9 @@ void main() {
       expect(formatLatency(null), '–');
       expect(formatLatency(const Duration(milliseconds: 840)), '840 ms');
       expect(formatLatency(const Duration(milliseconds: 1240)), '1.2 s');
-      final values = [for (final ms in [100, 300, 200, 900, 400]) Duration(milliseconds: ms)];
+      final values = [
+        for (final ms in [100, 300, 200, 900, 400]) Duration(milliseconds: ms),
+      ];
       expect(percentile(values, .5), const Duration(milliseconds: 300));
       expect(percentile(values, .9), const Duration(milliseconds: 900));
       expect(percentile(const [], .5), isNull);

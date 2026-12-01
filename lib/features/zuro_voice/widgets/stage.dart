@@ -55,7 +55,7 @@ class VoiceStage extends StatelessWidget {
                     VoiceProblem.unsupported => ZuroNotConnected(key: const ValueKey('web'), message: l.unsupported, compact: true),
                     null => Text(
                       _hint(context, s),
-                      key: ValueKey('hint-${s.phase}-${s.interrupted}'),
+                      key: ValueKey('hint-${s.phase}-${s.interrupted}-${s.working}'),
                       textAlign: TextAlign.center,
                       style: TkType.sans(fontSize: 13, color: tk.inkMuted),
                     ),
@@ -72,6 +72,7 @@ class VoiceStage extends StatelessWidget {
   static String _hint(BuildContext context, VoiceState s) {
     final h = context.t.zuroVoice.stage.hint;
     return switch (s.phase) {
+      _ when s.working != null => s.working == 'make_practice_set' ? h.workingPractice : h.working,
       _ when s.interrupted => h.interrupted,
       VoicePhase.idle => h.idle,
       VoicePhase.connecting => h.connecting,
@@ -93,6 +94,7 @@ class _StageHead extends StatelessWidget {
     final s = state;
     final (mascot, dot, label) = switch (s.phase) {
       _ when s.problem == VoiceProblem.unavailable => (MascotState.waiting, tk.marigold, h.waiting),
+      _ when s.working != null => (MascotState.working, tk.marigold, h.working),
       VoicePhase.idle => (MascotState.ready, tk.ruleStrong, h.idle),
       VoicePhase.connecting => (MascotState.processing, tk.marigold, h.connecting),
       VoicePhase.listening => (MascotState.ready, tk.mintInk, h.listening),
@@ -228,6 +230,7 @@ class _Transcript extends StatelessWidget {
                   },
                   onConfirm: state.live ? () => cubit.answerConfirm(yes: true) : null,
                   onCancel: state.live ? () => cubit.answerConfirm(yes: false) : null,
+                  onView: state.card == null ? null : () => showMadeByZuro(context, cubit),
                 ),
         ),
       ],
@@ -402,4 +405,50 @@ class SmoothSize extends StatelessWidget {
     if (TkMotion.reduced(context) || duration == Duration.zero) return child;
     return AnimatedSize(duration: duration, curve: curve, alignment: alignment, child: child);
   }
+}
+
+/// What Zuro made, in a drawer, so the teacher can look it over before saying yes. While the
+/// read-back is waiting, the drawer has the same Yes and Cancel as the card.
+Future<void> showMadeByZuro(BuildContext context, VoiceCubit cubit) {
+  final l = context.t.zuroVoice.readback;
+  return showTkDrawer<void>(
+    context,
+    width: 560,
+    builder: (drawer) => BlocBuilder<VoiceCubit, VoiceState>(
+      bloc: cubit,
+      builder: (drawer, s) {
+        final card = s.card;
+        final waiting = s.live && s.confirm?.status == VoiceConfirmStatus.pending;
+        return TkDrawerScaffold(
+          title: l.viewTitle,
+          subtitle: l.viewSub,
+          body: card == null ? const SizedBox.shrink() : ResultCard(card: card, onUnavailable: () {}),
+          footer: waiting
+              ? Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    TkButton(
+                      label: l.yes,
+                      icon: LucideIcons.check,
+                      onPressed: () {
+                        cubit.answerConfirm(yes: true);
+                        Navigator.of(drawer).pop();
+                      },
+                    ),
+                    TkButton(
+                      label: l.cancel,
+                      variant: TkButtonVariant.outline,
+                      onPressed: () {
+                        cubit.answerConfirm(yes: false);
+                        Navigator.of(drawer).pop();
+                      },
+                    ),
+                  ],
+                )
+              : null,
+        );
+      },
+    ),
+  );
 }

@@ -20,5 +20,8 @@
   "yes": "Haan, go ahead",
   "cancel": "Cancel",
   "orSay": "Or say “haan” or “nahi”",
-  "note": "Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card."
+  "note": "Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.",
+  "view": "View what Zuro made",
+  "viewTitle": "What Zuro made",
+  "viewSub": "Look it over. Nothing is saved until you say yes."
 }

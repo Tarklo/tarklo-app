@@ -4156,6 +4156,9 @@ class _Translations$zuroVoice$readback$hi extends Translations$zuroVoice$readbac
 	@override String get cancel => 'रद्द करें';
 	@override String get orSay => 'या बोलें “हाँ” या “नहीं”';
 	@override String get note => 'आपके “हाँ” कहने तक कुछ नहीं बदलता। जो सवाल सिर्फ़ पढ़ते हैं, जैसे कक्षा कैसी चल रही है, उनका जवाब मिलता है, कार्ड नहीं।';
+	@override String get view => 'Zuro ने क्या बनाया, देखें';
+	@override String get viewTitle => 'Zuro ने क्या बनाया';
+	@override String get viewSub => 'ध्यान से देख लें। आपकी हाँ के बिना कुछ भी सेव नहीं होगा।';
 }
 
 // Path: zuroVoice.side
@@ -7915,6 +7918,8 @@ class _Translations$zuroVoice$stage$hint$hi extends Translations$zuroVoice$stage
 	@override String get connecting => 'Zuro से जुड़ रहे हैं…';
 	@override String get listening => 'सुन रहा है। खत्म करने के लिए माइक पर टैप करें।';
 	@override String get speaking => 'Zuro जवाब दे रहा है। बीच में रोकने के लिए बोलें।';
+	@override String get workingPractice => 'Zuro आपका प्रैक्टिस सेट बना रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।';
+	@override String get working => 'Zuro इस पर काम कर रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।';
 }
 
 // Path: zuroVoice.stage.head
@@ -7929,6 +7934,7 @@ class _Translations$zuroVoice$stage$head$hi extends Translations$zuroVoice$stage
 	@override String get connecting => 'जुड़ रहे हैं…';
 	@override String get listening => 'सुन रहा है';
 	@override String get speaking => 'बोल रहा है';
+	@override String get working => 'काम चल रहा है…';
 }
 
 // Path: student.classes.format.relDay
@@ -11976,6 +11982,9 @@ extension on TranslationsHi {
 			'zuroVoice.readback.cancel' => 'रद्द करें',
 			'zuroVoice.readback.orSay' => 'या बोलें “हाँ” या “नहीं”',
 			'zuroVoice.readback.note' => 'आपके “हाँ” कहने तक कुछ नहीं बदलता। जो सवाल सिर्फ़ पढ़ते हैं, जैसे कक्षा कैसी चल रही है, उनका जवाब मिलता है, कार्ड नहीं।',
+			'zuroVoice.readback.view' => 'Zuro ने क्या बनाया, देखें',
+			'zuroVoice.readback.viewTitle' => 'Zuro ने क्या बनाया',
+			'zuroVoice.readback.viewSub' => 'ध्यान से देख लें। आपकी हाँ के बिना कुछ भी सेव नहीं होगा।',
 			'zuroVoice.side.responseTitle' => 'जवाब का समय',
 			'zuroVoice.side.responseSub' => 'आपके बोलना बंद करने से Zuro के पहले शब्द तक।',
 			'zuroVoice.side.lastTurn' => 'पिछली बारी',
@@ -11994,11 +12003,14 @@ extension on TranslationsHi {
 			'zuroVoice.stage.hint.connecting' => 'Zuro से जुड़ रहे हैं…',
 			'zuroVoice.stage.hint.listening' => 'सुन रहा है। खत्म करने के लिए माइक पर टैप करें।',
 			'zuroVoice.stage.hint.speaking' => 'Zuro जवाब दे रहा है। बीच में रोकने के लिए बोलें।',
+			'zuroVoice.stage.hint.workingPractice' => 'Zuro आपका प्रैक्टिस सेट बना रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।',
+			'zuroVoice.stage.hint.working' => 'Zuro इस पर काम कर रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।',
 			'zuroVoice.stage.head.waiting' => 'Zuro सेवा का इंतज़ार',
 			'zuroVoice.stage.head.idle' => 'बोलने के लिए माइक पर टैप करें',
 			'zuroVoice.stage.head.connecting' => 'जुड़ रहे हैं…',
 			'zuroVoice.stage.head.listening' => 'सुन रहा है',
 			'zuroVoice.stage.head.speaking' => 'बोल रहा है',
+			'zuroVoice.stage.head.working' => 'काम चल रहा है…',
 			'zuroVoice.stage.you' => 'आप',
 			_ => null,
 		};

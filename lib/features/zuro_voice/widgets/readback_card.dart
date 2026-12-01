@@ -7,7 +7,7 @@ import '../../../ui/ui.dart';
 /// How Zuro confirms a change: the read-back card. With no [readBack] it shows, switched off,
 /// what a read-back covers. With one, Confirm and Cancel answer it; nothing changes until yes.
 class ReadbackCard extends StatelessWidget {
-  const ReadbackCard({super.key, this.readBack, this.onConfirm, this.onCancel, this.answered});
+  const ReadbackCard({super.key, this.readBack, this.onConfirm, this.onCancel, this.answered, this.onView});
 
   /// What Zuro will do, as it read it back. Null: nothing to confirm yet.
   final String? readBack;
@@ -16,6 +16,10 @@ class ReadbackCard extends StatelessWidget {
 
   /// The teacher already answered: true = confirmed, false = cancelled. Buttons go away.
   final bool? answered;
+
+  /// Opens what Zuro made (the practice set, the questions), so the teacher can look before saying
+  /// yes. Null when Zuro has not made anything to look at.
+  final VoidCallback? onView;
 
   @override
   Widget build(BuildContext context) {
@@ -92,9 +96,14 @@ class ReadbackCard extends StatelessWidget {
               children: [
                 TkButton(label: l.yes, icon: LucideIcons.check, size: TkButtonSize.sm, onPressed: onConfirm),
                 TkButton(label: l.cancel, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onCancel),
+                if (onView != null) TkButton(label: l.view, icon: LucideIcons.eye, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onView),
                 Text(l.orSay, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
               ],
             ),
+          ],
+          if (answered != null && onView != null) ...[
+            const SizedBox(height: 6),
+            TkButton(label: l.view, icon: LucideIcons.eye, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onView),
           ],
           if (!live) ...[const SizedBox(height: 10), Text(l.note, style: TkType.sans(fontSize: 12.5, color: tk.inkMuted))],
         ],

@@ -7331,6 +7331,15 @@ class Translations$zuroVoice$readback$en {
 
 	/// en: 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.'
 	String get note => 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.';
+
+	/// en: 'View what Zuro made'
+	String get view => 'View what Zuro made';
+
+	/// en: 'What Zuro made'
+	String get viewTitle => 'What Zuro made';
+
+	/// en: 'Look it over. Nothing is saved until you say yes.'
+	String get viewSub => 'Look it over. Nothing is saved until you say yes.';
 }
 
 // Path: zuroVoice.side
@@ -13931,6 +13940,12 @@ class Translations$zuroVoice$stage$hint$en {
 
 	/// en: 'Zuro is answering. Speak to interrupt.'
 	String get speaking => 'Zuro is answering. Speak to interrupt.';
+
+	/// en: 'Zuro is building your practice set. It takes about half a minute; keep the call open.'
+	String get workingPractice => 'Zuro is building your practice set. It takes about half a minute; keep the call open.';
+
+	/// en: 'Zuro is working on it. It takes about half a minute; keep the call open.'
+	String get working => 'Zuro is working on it. It takes about half a minute; keep the call open.';
 }
 
 // Path: zuroVoice.stage.head
@@ -13955,6 +13970,9 @@ class Translations$zuroVoice$stage$head$en {
 
 	/// en: 'Speaking'
 	String get speaking => 'Speaking';
+
+	/// en: 'Working…'
+	String get working => 'Working…';
 }
 
 // Path: student.classes.format.relDay
@@ -18548,6 +18566,9 @@ extension on Translations {
 			'zuroVoice.readback.cancel' => 'Cancel',
 			'zuroVoice.readback.orSay' => 'Or say “haan” or “nahi”',
 			'zuroVoice.readback.note' => 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.',
+			'zuroVoice.readback.view' => 'View what Zuro made',
+			'zuroVoice.readback.viewTitle' => 'What Zuro made',
+			'zuroVoice.readback.viewSub' => 'Look it over. Nothing is saved until you say yes.',
 			'zuroVoice.side.responseTitle' => 'Response time',
 			'zuroVoice.side.responseSub' => 'From when you stop speaking to Zuro’s first word.',
 			'zuroVoice.side.lastTurn' => 'Last turn',
@@ -18566,11 +18587,14 @@ extension on Translations {
 			'zuroVoice.stage.hint.connecting' => 'Connecting to Zuro…',
 			'zuroVoice.stage.hint.listening' => 'Listening. Tap the mic to end.',
 			'zuroVoice.stage.hint.speaking' => 'Zuro is answering. Speak to interrupt.',
+			'zuroVoice.stage.hint.workingPractice' => 'Zuro is building your practice set. It takes about half a minute; keep the call open.',
+			'zuroVoice.stage.hint.working' => 'Zuro is working on it. It takes about half a minute; keep the call open.',
 			'zuroVoice.stage.head.waiting' => 'Waiting for the Zuro service',
 			'zuroVoice.stage.head.idle' => 'Tap the mic to talk',
 			'zuroVoice.stage.head.connecting' => 'Connecting…',
 			'zuroVoice.stage.head.listening' => 'Listening',
 			'zuroVoice.stage.head.speaking' => 'Speaking',
+			'zuroVoice.stage.head.working' => 'Working…',
 			'zuroVoice.stage.you' => 'You',
 			_ => null,
 		};

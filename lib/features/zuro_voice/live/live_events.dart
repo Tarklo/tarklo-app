@@ -30,6 +30,13 @@ class LiveStep extends LiveEvent {
   final String text;
 }
 
+/// A slow tool has started (a practice set, a specialist agent): Zuro goes quiet until it returns.
+class LiveWorking extends LiveEvent {
+  const LiveWorking(this.tool);
+
+  final String tool;
+}
+
 class LiveCard extends LiveEvent {
   const LiveCard(this.card);
 
@@ -81,6 +88,7 @@ LiveEvent? liveEventFrom(Object? frame) {
     'transcript_in' => LiveTranscript(you: true, text: text('text'), isFinal: d['final'] == true),
     'transcript_out' => LiveTranscript(you: false, text: text('text'), isFinal: d['final'] == true),
     'step' => LiveStep(text('text')),
+    'working' => LiveWorking(text('tool')),
     'card' => LiveCard(ChatCard.fromJson(d)),
     'needs_confirmation' => LiveConfirm(actionId: text('actionId'), readBack: text('readBack')),
     'interrupted' => const LiveInterrupted(),

@@ -7,14 +7,17 @@
     "idle": "Tap to talk. Speak over Zuro any time to stop it.",
     "connecting": "Connecting to Zuro…",
     "listening": "Listening. Tap the mic to end.",
-    "speaking": "Zuro is answering. Speak to interrupt."
+    "speaking": "Zuro is answering. Speak to interrupt.",
+    "workingPractice": "Zuro is building your practice set. It takes about half a minute; keep the call open.",
+    "working": "Zuro is working on it. It takes about half a minute; keep the call open."
   },
   "head": {
     "waiting": "Waiting for the Zuro service",
     "idle": "Tap the mic to talk",
     "connecting": "Connecting…",
     "listening": "Listening",
-    "speaking": "Speaking"
+    "speaking": "Speaking",
+    "working": "Working…"
   },
   "you": "You"
 }

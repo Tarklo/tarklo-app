@@ -4156,6 +4156,9 @@ class _Translations$zuroVoice$readback$ta extends Translations$zuroVoice$readbac
 	@override String get cancel => 'ரத்துசெய்';
 	@override String get orSay => 'அல்லது “ஆமாம்” அல்லது “இல்லை” என்று சொல்லுங்கள்';
 	@override String get note => 'நீங்கள் “ஆமாம்” என்று சொல்லும் வரை எதுவும் மாறாது. வகுப்பு எப்படிச் செய்கிறது போன்ற, படிக்க மட்டும் செய்யும் கேள்விகளுக்குப் பதில் கிடைக்கும், அட்டை இருக்காது.';
+	@override String get view => 'Zuro உருவாக்கியதைப் பார்';
+	@override String get viewTitle => 'Zuro உருவாக்கியது';
+	@override String get viewSub => 'கவனமாகப் பாருங்கள். நீங்கள் சரி சொல்லும் வரை எதுவும் சேமிக்கப்படாது.';
 }
 
 // Path: zuroVoice.side
@@ -7915,6 +7918,8 @@ class _Translations$zuroVoice$stage$hint$ta extends Translations$zuroVoice$stage
 	@override String get connecting => 'Zuro-வுடன் இணைகிறது…';
 	@override String get listening => 'கேட்கிறது. முடிக்க மைக்கைத் தட்டுங்கள்.';
 	@override String get speaking => 'Zuro பதிலளிக்கிறது. இடைமறிக்க பேசுங்கள்.';
+	@override String get workingPractice => 'Zuro உங்கள் பயிற்சித் தொகுப்பைத் தயாரிக்கிறது. சுமார் அரை நிமிடம் ஆகும்; அழைப்பைத் துண்டிக்காதீர்கள்.';
+	@override String get working => 'Zuro இதில் வேலை செய்கிறது. சுமார் அரை நிமிடம் ஆகும்; அழைப்பைத் துண்டிக்காதீர்கள்.';
 }
 
 // Path: zuroVoice.stage.head
@@ -7929,6 +7934,7 @@ class _Translations$zuroVoice$stage$head$ta extends Translations$zuroVoice$stage
 	@override String get connecting => 'இணைகிறது…';
 	@override String get listening => 'கேட்கிறது';
 	@override String get speaking => 'பேசுகிறது';
+	@override String get working => 'வேலை நடக்கிறது…';
 }
 
 // Path: student.classes.format.relDay
@@ -11976,6 +11982,9 @@ extension on TranslationsTa {
 			'zuroVoice.readback.cancel' => 'ரத்துசெய்',
 			'zuroVoice.readback.orSay' => 'அல்லது “ஆமாம்” அல்லது “இல்லை” என்று சொல்லுங்கள்',
 			'zuroVoice.readback.note' => 'நீங்கள் “ஆமாம்” என்று சொல்லும் வரை எதுவும் மாறாது. வகுப்பு எப்படிச் செய்கிறது போன்ற, படிக்க மட்டும் செய்யும் கேள்விகளுக்குப் பதில் கிடைக்கும், அட்டை இருக்காது.',
+			'zuroVoice.readback.view' => 'Zuro உருவாக்கியதைப் பார்',
+			'zuroVoice.readback.viewTitle' => 'Zuro உருவாக்கியது',
+			'zuroVoice.readback.viewSub' => 'கவனமாகப் பாருங்கள். நீங்கள் சரி சொல்லும் வரை எதுவும் சேமிக்கப்படாது.',
 			'zuroVoice.side.responseTitle' => 'பதில் நேரம்',
 			'zuroVoice.side.responseSub' => 'நீங்கள் பேசி முடித்தது முதல் Zuro-வின் முதல் சொல் வரை.',
 			'zuroVoice.side.lastTurn' => 'கடைசிச் சுற்று',
@@ -11994,11 +12003,14 @@ extension on TranslationsTa {
 			'zuroVoice.stage.hint.connecting' => 'Zuro-வுடன் இணைகிறது…',
 			'zuroVoice.stage.hint.listening' => 'கேட்கிறது. முடிக்க மைக்கைத் தட்டுங்கள்.',
 			'zuroVoice.stage.hint.speaking' => 'Zuro பதிலளிக்கிறது. இடைமறிக்க பேசுங்கள்.',
+			'zuroVoice.stage.hint.workingPractice' => 'Zuro உங்கள் பயிற்சித் தொகுப்பைத் தயாரிக்கிறது. சுமார் அரை நிமிடம் ஆகும்; அழைப்பைத் துண்டிக்காதீர்கள்.',
+			'zuroVoice.stage.hint.working' => 'Zuro இதில் வேலை செய்கிறது. சுமார் அரை நிமிடம் ஆகும்; அழைப்பைத் துண்டிக்காதீர்கள்.',
 			'zuroVoice.stage.head.waiting' => 'Zuro சேவைக்காகக் காத்திருக்கிறது',
 			'zuroVoice.stage.head.idle' => 'பேச மைக்கைத் தட்டுங்கள்',
 			'zuroVoice.stage.head.connecting' => 'இணைகிறது…',
 			'zuroVoice.stage.head.listening' => 'கேட்கிறது',
 			'zuroVoice.stage.head.speaking' => 'பேசுகிறது',
+			'zuroVoice.stage.head.working' => 'வேலை நடக்கிறது…',
 			'zuroVoice.stage.you' => 'நீங்கள்',
 			_ => null,
 		};
