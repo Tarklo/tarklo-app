@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_logic.dart';
@@ -21,11 +22,12 @@ class MatchAnswer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.match;
     final pairs = AnswerResponse(response ?? const {}).pairs;
     final listOne = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ListHead('List I'),
+        _ListHead(l.listOne),
         for (var i = 0; i < question.left.length; i++)
           _Row(
             label: rowLetter(i),
@@ -44,7 +46,7 @@ class MatchAnswer extends StatelessWidget {
     final listTwo = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ListHead('List II'),
+        _ListHead(l.listTwo),
         for (var k = 0; k < question.right.length; k++) _Row(label: roman(k), text: question.right[k].text),
       ],
     );
@@ -54,7 +56,7 @@ class MatchAnswer extends StatelessWidget {
         if (_many && !readOnly)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text('An item in List I can match more than one in List II.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            child: Text(l.many, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
           ),
         LayoutBuilder(
           builder: (context, c) => c.maxWidth < 560
@@ -132,8 +134,9 @@ class _Picker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.match;
     final labels = [for (final r in chosen) rightLabel(question, r)]..sort();
-    final shown = labels.isEmpty ? 'Pick' : labels.join(', ');
+    final shown = labels.isEmpty ? l.pick : labels.join(', ');
     final rowName = question.left[row];
     if (readOnly) {
       return Text(
@@ -144,13 +147,13 @@ class _Picker extends StatelessWidget {
     return TkMenu(
       width: 240,
       items: [
-        if (many) const TkMenuItem.header('Pick all that match'),
+        if (many) TkMenuItem.header(l.pickAll),
         for (var k = 0; k < question.right.length; k++)
           TkMenuItem(label: '${roman(k)}   ${question.right[k].text}', checked: chosen.contains(question.right[k].index), onTap: () => onPick(question.right[k].index)),
       ],
       builder: (context, open, isOpen) => TkPressable(
         onTap: open,
-        semanticLabel: labels.isEmpty ? 'Match for $rowName: not picked' : 'Match for $rowName: $shown',
+        semanticLabel: labels.isEmpty ? l.matchNone(row: rowName) : l.matchSome(row: rowName, picked: shown),
         focusRadius: 10,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),

@@ -1,0 +1,20 @@
+{
+  "relDay": {
+    "today": "आज",
+    "tomorrow": "कल",
+    "yesterday": "बीता कल"
+  },
+  "due": {
+    "none": "कोई अंतिम तारीख नहीं",
+    "todayAt": "आज {time} तक जमा करना है",
+    "tomorrowAt": "कल {time} तक जमा करना है",
+    "on": "{date} तक जमा करना है",
+    "closedYesterday": "कल बंद हुआ",
+    "closed": "{date} को बंद हुआ"
+  },
+  "ago": {
+    "now": "अभी-अभी",
+    "minutes": "{n} मिनट पहले",
+    "hours": "{n} घंटे पहले"
+  }
+}

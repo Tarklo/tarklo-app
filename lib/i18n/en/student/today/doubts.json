@@ -1,0 +1,16 @@
+{
+  "title": "My doubts",
+  "all": "All",
+  "answered": "{n} answered",
+  "open": "{n} open",
+  "empty": "No doubts yet. When you’re stuck, ask Pilo or your teacher.",
+  "openDoubt": "Open doubt: {text}",
+  "moreTime": "More time · {name}",
+  "status": {
+    "answered": "Answered",
+    "solved": "Solved",
+    "inClass": "In class",
+    "withdrawn": "Withdrawn",
+    "waiting": "Waiting"
+  }
+}

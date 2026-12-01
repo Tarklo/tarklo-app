@@ -1,0 +1,15 @@
+{
+  "questions": "Questions",
+  "answeredOf": "{answered} of {total} answered",
+  "reviewSubmit": "Review and submit",
+  "saves": "Your answers save as you go. You can leave and come back any time.",
+  "savesBefore": "Your answers save as you go. You can leave and come back before {date}.",
+  "legendAnswered": "Answered",
+  "legendNotAnswered": "Not answered",
+  "legendFlagged": "Flagged to check",
+  "tileQuestion": "Question {n}",
+  "tileAnswered": "answered",
+  "tileNotAnswered": "not answered",
+  "tileFlagged": "flagged",
+  "tileCurrent": "current"
+}

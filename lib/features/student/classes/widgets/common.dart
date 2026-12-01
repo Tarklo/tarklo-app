@@ -3,6 +3,7 @@
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
@@ -98,7 +99,7 @@ class InlineNotice extends StatelessWidget {
             Expanded(
               child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),
             ),
-            if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: 'Dismiss', size: 30, onPressed: onDismiss),
+            if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: context.t.student.classes.header.dismiss, size: 30, onPressed: onDismiss),
           ],
         ),
       ),

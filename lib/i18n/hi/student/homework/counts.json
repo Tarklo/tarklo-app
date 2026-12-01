@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "one": "{n} प्रश्न",
+    "other": "{n} प्रश्न"
+  },
+  "marks": {
+    "one": "{n} अंक",
+    "other": "{n} अंक"
+  },
+  "things": {
+    "one": "{n} काम",
+    "other": "{n} काम"
+  },
+  "aboutMinutes": "लगभग {n} मिनट",
+  "aboutHours": "लगभग {h} घंटे",
+  "aboutHoursMinutes": "लगभग {h} घंटे {m} मिनट"
+}

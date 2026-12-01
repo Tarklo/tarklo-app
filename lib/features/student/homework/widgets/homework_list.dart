@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/homework_logic.dart';
 import 'homework_parts.dart';
@@ -93,7 +94,7 @@ class _Row extends StatelessWidget {
                 Text(rowMeta(item), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
               ],
             );
-            final dueLabel = open ? 'Due' : 'Was due';
+            final dueLabel = open ? context.t.student.homework.row.due : context.t.student.homework.row.wasDue;
             if (c.maxWidth < 520) {
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,10 +151,11 @@ class _Empty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.homework.empty;
     final (title, body) = switch (tab) {
-      HomeworkTab.todo => ('Nothing to do right now.', 'New homework from your teachers shows up here.'),
-      HomeworkTab.done => ('Nothing handed in yet.', 'Work you hand in shows up here, with your marks once they’re out.'),
-      HomeworkTab.missed => ('Nothing missed.', 'Everything that was due is handed in.'),
+      HomeworkTab.todo => (l.todoTitle, l.todoBody),
+      HomeworkTab.done => (l.doneTitle, l.doneBody),
+      HomeworkTab.missed => (l.missedTitle, l.missedBody),
     };
     return Container(
       decoration: BoxDecoration(

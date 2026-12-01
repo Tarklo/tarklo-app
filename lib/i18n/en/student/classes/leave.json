@@ -1,0 +1,6 @@
+{
+  "title": "Leave {title}?",
+  "body": "You'll stop seeing its homework and posts. Your past marks stay with {teacher}. You can rejoin with the code.",
+  "confirm": "Leave class",
+  "yourTeacher": "your teacher"
+}

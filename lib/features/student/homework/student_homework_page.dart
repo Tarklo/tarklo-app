@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import 'state/homework_cubit.dart';
 import 'state/homework_logic.dart';
@@ -44,7 +45,7 @@ class StudentHomeworkView extends StatelessWidget {
     return BlocBuilder<HomeworkCubit, HomeworkState>(
       buildWhen: (a, b) => a.load != b.load || a.items != b.items || a.classes != b.classes || a.error != b.error,
       builder: (context, state) => switch (state.load) {
-        HomeworkLoad.loading => const TkLoading(label: 'Loading your homework…'),
+        HomeworkLoad.loading => TkLoading(label: context.t.student.homework.page.loading),
         HomeworkLoad.error => TkErrorState(message: state.error, onRetry: () => context.read<HomeworkCubit>().load()),
         HomeworkLoad.loaded => _Homework(state: state, assignmentId: assignmentId, tab: tab, classId: classId, now: now ?? DateTime.now()),
       },
@@ -66,6 +67,7 @@ class _Homework extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.homework.page;
     final classId = effectiveClass(state.classes, this.classId);
     final tab = effectiveTab(state.items, tab: this.tab, assignmentId: assignmentId);
     final visible = itemsIn(state.items, tab, classId: classId);
@@ -113,12 +115,7 @@ class _Homework extends StatelessWidget {
                 children: [
                   TkEntrance(
                     offset: -8,
-                    child: TkPageTitle(
-                      title: 'Homework',
-                      size: c.maxWidth < 600 ? 32 : 40,
-                      subtitle: const Text('Everything your teachers set, by when it’s due.'),
-                      trailing: wide ? filter : null,
-                    ),
+                    child: TkPageTitle(title: l.title, size: c.maxWidth < 600 ? 32 : 40, subtitle: Text(l.subtitle), trailing: wide ? filter : null),
                   ),
                   if (!wide && filter != null) ...[const SizedBox(height: 14), Align(alignment: Alignment.centerLeft, child: filter)],
                   const SizedBox(height: 20),

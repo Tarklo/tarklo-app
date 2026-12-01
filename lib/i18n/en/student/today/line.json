@@ -1,0 +1,12 @@
+{
+  "join": ". ",
+  "end": ".",
+  "none": "Nothing due this week",
+  "allHandedIn": "Everything due this week is handed in",
+  "left": {
+    "one": "{n} thing due this week",
+    "other": "{n} things due this week"
+  },
+  "streakStart": "Day 1 of a new streak",
+  "streakDays": "{n} days in a row"
+}

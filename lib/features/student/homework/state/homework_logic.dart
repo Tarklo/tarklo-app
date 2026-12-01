@@ -2,17 +2,24 @@
 // URL. Kept apart from the widgets so they can be tested.
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 
 /// The three lists. Missed work is never called "overdue".
 enum HomeworkTab {
-  todo('todo', 'To do'),
-  done('done', 'Done'),
-  missed('missed', 'Missed');
+  todo('todo'),
+  done('done'),
+  missed('missed');
 
-  const HomeworkTab(this.wire, this.label);
+  const HomeworkTab(this.wire);
 
   final String wire;
-  final String label;
+
+  /// The tab's name in the language showing now.
+  String get label => switch (this) {
+    todo => t.student.homework.tabs.todo,
+    done => t.student.homework.tabs.done,
+    missed => t.student.homework.tabs.missed,
+  };
 
   static HomeworkTab? fromWire(String? wire) {
     for (final t in values) {
@@ -31,13 +38,16 @@ HomeworkTab tabOf(StudentAssignment a) => switch (a.status) {
 
 /// To-do work by when it's due.
 enum DueGroup {
-  today('Today'),
-  thisWeek('This week'),
-  later('Later');
+  today,
+  thisWeek,
+  later;
 
-  const DueGroup(this.label);
-
-  final String label;
+  /// The group's name in the language showing now.
+  String get label => switch (this) {
+    today => t.student.homework.groups.today,
+    thisWeek => t.student.homework.groups.thisWeek,
+    later => t.student.homework.groups.later,
+  };
 }
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);

@@ -1,0 +1,13 @@
+{
+  "emptyTitle": "No posts yet",
+  "emptyBody": "Your teacher's notes and homework show up here.",
+  "pinned": "Pinned",
+  "posting": "Posting…",
+  "addComment": "Add a class comment",
+  "post": "Post",
+  "comingUp": "Coming up",
+  "nothingDue": "Nothing due.",
+  "timetable": "Timetable",
+  "noTimetable": "No classes on the timetable this week.",
+  "open": "Open {label}"
+}

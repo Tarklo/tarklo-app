@@ -1,0 +1,7 @@
+{
+  "started": "{done} of {total} done",
+  "notStarted": "Not started",
+  "marked": "Marked",
+  "waiting": "Waiting for marks",
+  "missed": "Missed"
+}

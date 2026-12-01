@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "one": "{n} प्रश्न",
+    "other": "{n} प्रश्न"
+  },
+  "marks": {
+    "one": "{n} गुण",
+    "other": "{n} गुण"
+  },
+  "things": {
+    "one": "{n} काम",
+    "other": "{n} कामे"
+  },
+  "aboutMinutes": "सुमारे {n} मिनिटे",
+  "aboutHours": "सुमारे {h} तास",
+  "aboutHoursMinutes": "सुमारे {h} तास {m} मिनिटे"
+}

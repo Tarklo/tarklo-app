@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_field.dart';
@@ -68,6 +69,7 @@ class _NumericalAnswerState extends State<NumericalAnswer> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.numerical;
     final units = unitsFor(widget.question.text, current: _unit);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,8 +83,8 @@ class _NumericalAnswerState extends State<NumericalAnswer> {
               width: 200,
               child: AnswerField(
                 controller: _number,
-                label: 'Your answer, the number',
-                hint: 'Answer',
+                label: l.label,
+                hint: l.hint,
                 mono: true,
                 fontSize: 18,
                 readOnly: widget.readOnly,
@@ -96,12 +98,12 @@ class _NumericalAnswerState extends State<NumericalAnswer> {
                 alignRight: false,
                 width: 180,
                 items: [
-                  TkMenuItem(label: 'No unit', checked: _unit.isEmpty, onTap: () => _pick('')),
+                  TkMenuItem(label: l.noUnit, checked: _unit.isEmpty, onTap: () => _pick('')),
                   for (final u in units) TkMenuItem(label: u, checked: u == _unit, onTap: () => _pick(u)),
                 ],
                 builder: (context, open, isOpen) => TkPressable(
                   onTap: open,
-                  semanticLabel: _unit.isEmpty ? 'Unit: none. Pick a unit' : 'Unit: $_unit. Pick a unit',
+                  semanticLabel: _unit.isEmpty ? l.unitNone : l.unitSome(unit: _unit),
                   pressScale: .97,
                   focusRadius: 14,
                   builder: (context, s) => AnimatedContainer(
@@ -118,7 +120,7 @@ class _NumericalAnswerState extends State<NumericalAnswer> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          _unit.isEmpty ? 'Unit' : _unit,
+                          _unit.isEmpty ? l.unit : _unit,
                           style: _unit.isEmpty ? TkType.sans(fontSize: 15, color: tk.inkMuted) : TkType.mono(fontSize: 18, color: tk.ink),
                         ),
                         const SizedBox(width: 8),
@@ -136,7 +138,7 @@ class _NumericalAnswerState extends State<NumericalAnswer> {
               Text(_unit, style: TkType.mono(fontSize: 18, color: tk.ink)),
           ],
         ),
-        if (!widget.readOnly) ...[const SizedBox(height: 10), Text('Write the number only. Pick the unit from the list.', style: TkType.sans(fontSize: 14, color: tk.inkMuted))],
+        if (!widget.readOnly) ...[const SizedBox(height: 10), Text(l.help, style: TkType.sans(fontSize: 14, color: tk.inkMuted))],
       ],
     );
   }

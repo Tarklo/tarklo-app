@@ -1,8 +1,10 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/work_state.dart';
+import '../state/work_text.dart';
 import 'work_header.dart';
 
 /// Review before handing in: every question's status with Go to, a note for blanks, and the
@@ -24,14 +26,15 @@ class _ReviewStepViewState extends State<ReviewStepView> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.review;
     final s = widget.state;
     final items = s.items;
     final blanks = [
       for (final i in items)
         if (!i.answered(s.responses)) i,
     ];
-    final kind = s.detail!.kind.label.toLowerCase();
-    final submitLabel = 'Submit $kind';
+    final kind = kindText(s.detail!.kind).toLowerCase();
+    final submitLabel = l.submitKind(kind: kind);
     final narrow = MediaQuery.sizeOf(context).width < 600;
 
     final table = Column(
@@ -40,12 +43,12 @@ class _ReviewStepViewState extends State<ReviewStepView> {
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
           child: Row(
-            children: const [
-              SizedBox(width: 90, child: TkOverline('Question')),
-              Expanded(child: TkOverline('Type')),
-              SizedBox(width: 70, child: TkOverline('Marks')),
-              SizedBox(width: 200, child: TkOverline('Status')),
-              SizedBox(width: 110),
+            children: [
+              SizedBox(width: 90, child: TkOverline(l.colQuestion)),
+              Expanded(child: TkOverline(l.colType)),
+              SizedBox(width: 70, child: TkOverline(l.colMarks)),
+              SizedBox(width: 200, child: TkOverline(l.colStatus)),
+              const SizedBox(width: 110),
             ],
           ),
         ),
@@ -74,8 +77,8 @@ class _ReviewStepViewState extends State<ReviewStepView> {
                     spacing: 6,
                     runSpacing: 4,
                     children: [
-                      items[i].answered(s.responses) ? const TkPill(label: 'Answered', icon: LucideIcons.check, tone: TkTone.cobalt) : const TkPill(label: 'Not answered'),
-                      if (items[i].flagged(s.flags)) const TkPill(label: 'Flagged', icon: LucideIcons.flag),
+                      items[i].answered(s.responses) ? TkPill(label: l.answered, icon: LucideIcons.check, tone: TkTone.cobalt) : TkPill(label: l.notAnswered),
+                      if (items[i].flagged(s.flags)) TkPill(label: l.flagged, icon: LucideIcons.flag),
                     ],
                   ),
                 ),
@@ -83,7 +86,11 @@ class _ReviewStepViewState extends State<ReviewStepView> {
                   width: 110,
                   child: Align(
                     alignment: Alignment.centerRight,
-                    child: TkLink(label: 'Go to Q${items[i].number}', fontSize: 13, onPressed: () => widget.onGo(i)),
+                    child: TkLink(
+                      label: l.goTo(n: items[i].number),
+                      fontSize: 13,
+                      onPressed: () => widget.onGo(i),
+                    ),
                   ),
                 ),
               ],
@@ -102,9 +109,9 @@ class _ReviewStepViewState extends State<ReviewStepView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Review before you submit', style: TkType.display(fontSize: 26, color: tk.ink).copyWith(height: 1.2)),
+          Text(l.title, style: TkType.display(fontSize: 26, color: tk.ink).copyWith(height: 1.2)),
           const SizedBox(height: 4),
-          Text("Check anything flagged or blank. After you submit, you can't change your answers.", style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
+          Text(l.intro, style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
           const SizedBox(height: 16),
           if (blanks.isNotEmpty)
             Container(
@@ -117,7 +124,7 @@ class _ReviewStepViewState extends State<ReviewStepView> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      '${blanks.length} not answered: ${blanks.map((i) => 'Q${i.number}').join(', ')}. You can still submit.',
+                      l.blanks(count: blanks.length, list: blanks.map((i) => 'Q${i.number}').join(', ')),
                       style: TkType.sans(fontSize: 14, color: tk.ink),
                     ),
                   ),
@@ -153,13 +160,14 @@ class _ReviewStepViewState extends State<ReviewStepView> {
 
   Widget _footer(BuildContext context, String submitLabel) {
     final items = widget.state.items;
+    final l = context.t.student.work.review;
     return Wrap(
       key: const ValueKey('footer'),
       spacing: 10,
       runSpacing: 10,
       alignment: WrapAlignment.spaceBetween,
       children: [
-        TkButton(label: 'Back to questions', icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: () => widget.onGo(items.length - 1)),
+        TkButton(label: l.back, icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: () => widget.onGo(items.length - 1)),
         TkButton(label: submitLabel, icon: LucideIcons.send, onPressed: () => setState(() => _confirming = true)),
       ],
     );
@@ -167,6 +175,7 @@ class _ReviewStepViewState extends State<ReviewStepView> {
 
   Widget _confirm(BuildContext context, String submitLabel) {
     final tk = context.tk;
+    final l = context.t.student.work.review;
     final s = widget.state;
     final flagged = s.flaggedCount;
     final title = s.detail!.title;
@@ -181,10 +190,15 @@ class _ReviewStepViewState extends State<ReviewStepView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Submit $title?', style: TkType.display(fontSize: 22, color: tk.ink).copyWith(height: 1.2)),
+          Text(
+            l.confirmTitle(title: title),
+            style: TkType.display(fontSize: 22, color: tk.ink).copyWith(height: 1.2),
+          ),
           const SizedBox(height: 6),
           Text(
-            "You answered ${s.answeredCount} of ${s.items.length} questions${flagged > 0 ? ' and flagged $flagged' : ''}. Once you submit, you can't change your answers.",
+            flagged > 0
+                ? l.confirmBodyFlagged(answered: s.answeredCount, total: s.items.length, flagged: flagged)
+                : l.confirmBody(answered: s.answeredCount, total: s.items.length),
             style: TkType.sans(fontSize: 15, color: tk.inkMuted),
           ),
           if (s.submitError != null) ...[
@@ -209,8 +223,8 @@ class _ReviewStepViewState extends State<ReviewStepView> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              TkButton(label: 'Keep checking', variant: TkButtonVariant.outline, onPressed: s.submitting ? null : () => setState(() => _confirming = false)),
-              TkButton(label: 'Submit', icon: LucideIcons.send, busy: s.submitting, busyLabel: 'Submitting…', onPressed: widget.onSubmit),
+              TkButton(label: l.keepChecking, variant: TkButtonVariant.outline, onPressed: s.submitting ? null : () => setState(() => _confirming = false)),
+              TkButton(label: l.submit, icon: LucideIcons.send, busy: s.submitting, busyLabel: l.submitting, onPressed: widget.onSubmit),
             ],
           ),
         ],

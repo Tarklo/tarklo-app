@@ -1,0 +1,8 @@
+{
+  "todoTitle": "Nothing to do right now.",
+  "todoBody": "New homework from your teachers shows up here.",
+  "doneTitle": "Nothing handed in yet.",
+  "doneBody": "Work you hand in shows up here, with your marks once they’re out.",
+  "missedTitle": "Nothing missed.",
+  "missedBody": "Everything that was due is handed in."
+}

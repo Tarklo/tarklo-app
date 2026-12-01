@@ -28,14 +28,19 @@ class TodayBox extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
+              // Both can give way, so a longer word in another language never pushes the row wide.
+              Flexible(
                 child: Text(
                   title,
                   style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
-              if (linkLabel != null && linkTo != null) TkLink(label: linkLabel!, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => context.go(linkTo!)),
+              if (linkLabel != null && linkTo != null)
+                Flexible(
+                  child: TkLink(label: linkLabel!, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => context.go(linkTo!)),
+                ),
             ],
           ),
           const SizedBox(height: 12),

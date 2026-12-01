@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_logic.dart';
@@ -50,7 +51,7 @@ class ChoiceAnswer extends StatelessWidget {
     final hint = _multi && !readOnly
         ? Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text('Pick every option that is right.', style: TkType.sans(fontSize: 14, color: context.tk.inkMuted)),
+            child: Text(context.t.student.work.answers.choice.pickEvery, style: TkType.sans(fontSize: 14, color: context.tk.inkMuted)),
           )
         : const SizedBox.shrink();
     if (row) {
@@ -100,7 +101,7 @@ class _OptionTile extends StatelessWidget {
       inMutuallyExclusiveGroup: !multi,
       child: TkPressable(
         onTap: onTap,
-        semanticLabel: 'Option $letter: $text',
+        semanticLabel: context.t.student.work.answers.choice.option(letter: letter, text: text),
         pressScale: .98,
         focusRadius: 16,
         cursor: onTap == null ? SystemMouseCursors.basic : null,

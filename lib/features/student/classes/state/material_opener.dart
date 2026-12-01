@@ -17,7 +17,7 @@ MaterialOpener materialOpener(TarkloApi api) => (m) async {
   final upload = m.upload;
   if (m.kind == MaterialKind.file && upload != null) {
     final bytes = await api.uploads.download(upload.id);
-    final name = upload.name.isNotEmpty ? upload.name : '${m.title}.${upload.isPdf ? 'pdf' : 'bin'}';
+    final name = upload.name.isNotEmpty ? upload.name : '${m.title}.${upload.isPdf ? 'pdf' : 'bin'}'; // i18n-ignore: a file name
     await _openBytes(bytes, name, upload.mimeType);
     return;
   }

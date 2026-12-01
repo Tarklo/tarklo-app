@@ -1,0 +1,13 @@
+{
+  "group": "Question group",
+  "trueFalse": "True or false",
+  "assertionReason": "Assertion and reason",
+  "essay": "Essay",
+  "mcq": "Multiple choice",
+  "msq": "Pick all that apply",
+  "nat": "Numerical",
+  "subjective": "Written answer",
+  "fillBlank": "Fill in the blanks",
+  "match": "Match the following",
+  "ordering": "Put in order"
+}

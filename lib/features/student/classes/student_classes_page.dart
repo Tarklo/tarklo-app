@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import 'state/classes_logic.dart';
 import 'state/join_cubit.dart';
@@ -37,7 +38,11 @@ class StudentClassesPage extends StatelessWidget {
       if (s is AuthSignedInAsStudent) {
         final name = s.student.name.trim();
         final initials = name.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2).map((w) => w[0].toUpperCase()).join();
-        return UserRef(id: s.student.id, name: name.isEmpty ? 'You' : name, initials: initials.isEmpty ? 'Y' : initials);
+        return UserRef(
+          id: s.student.id,
+          name: name.isEmpty ? context.t.student.classes.page.you : name,
+          initials: initials.isEmpty ? context.t.student.classes.page.youInitial : initials,
+        );
       }
     } catch (_) {
       // No AuthBloc above (previews, tests): comments still post, just without a name until saved.
@@ -97,22 +102,28 @@ class _StudentClassesViewState extends State<StudentClassesView> {
     final ok = await _classes.setMuted(k.id, mute);
     if (!ok || !mounted) return;
     final title = classTitle(k.name, k.subject);
-    TkToast.show(context, mute ? 'Notifications from $title muted' : 'Notifications from $title are back on', icon: mute ? LucideIcons.bellOff : LucideIcons.bellRing);
+    final l = context.t.student.classes.toasts;
+    TkToast.show(
+      context,
+      mute ? l.muted(title: title) : l.unmuted(title: title),
+      icon: mute ? LucideIcons.bellOff : LucideIcons.bellRing,
+    );
   }
 
   Future<void> _leave(ClassSummary k) async {
     final title = classTitle(k.name, k.subject);
     final teacher = teacherOf(k);
+    final l = context.t.student.classes.leave;
     final ok = await confirmTk(
       context,
-      title: 'Leave $title?',
-      body: "You'll stop seeing its homework and posts. Your past marks stay with ${teacher.isEmpty ? 'your teacher' : teacher}. You can rejoin with the code.",
-      confirmLabel: 'Leave class',
+      title: l.title(title: title),
+      body: l.body(teacher: teacher.isEmpty ? l.yourTeacher : teacher),
+      confirmLabel: l.confirm,
       danger: true,
     );
     if (!ok || !mounted) return;
     if (await _classes.leave(k.id) && mounted) {
-      TkToast.show(context, 'You left $title', icon: LucideIcons.logOut);
+      TkToast.show(context, context.t.student.classes.toasts.left(title: title), icon: LucideIcons.logOut);
       _go();
     }
   }
@@ -129,12 +140,13 @@ class _StudentClassesViewState extends State<StudentClassesView> {
         listener: (context, s) {
           final k = s.joined!;
           _classes.addJoined(k, s.work);
-          TkToast.show(context, 'Joined ${classTitle(k.name, k.subject)}');
+          TkToast.show(context, context.t.student.classes.toasts.joined(title: classTitle(k.name, k.subject)));
           _go(classId: k.id);
         },
         child: BlocBuilder<StudentClassesCubit, StudentClassesState>(
           builder: (context, state) {
             final phone = MediaQuery.sizeOf(context).width < 720;
+            final l = context.t.student.classes.page;
             final selected = state.byId(widget.classId) ?? (state.classes.isEmpty ? null : state.classes.first);
             return SingleChildScrollView(
               child: TkPageFrame(
@@ -144,12 +156,12 @@ class _StudentClassesViewState extends State<StudentClassesView> {
                     TkEntrance(
                       child: Padding(
                         padding: const EdgeInsets.only(top: 10),
-                        child: TkPageTitle(title: 'Classes', size: phone ? 34 : 40, subtitle: const Text('Your classes, what your teachers post, and the material they share.')),
+                        child: TkPageTitle(title: l.title, size: phone ? 34 : 40, subtitle: Text(l.subtitle)),
                       ),
                     ),
                     const SizedBox(height: 20),
                     ...switch (state.status) {
-                      LoadStatus.loading => [const TkLoading(label: 'Loading your classes…')],
+                      LoadStatus.loading => [TkLoading(label: l.loading)],
                       LoadStatus.error => [TkErrorState(message: state.error ?? loadClassesError, onRetry: _classes.load)],
                       LoadStatus.loaded => [
                         TkSplit(
@@ -211,6 +223,7 @@ class _NoClasses extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.classes.page;
     return Container(
       decoration: BoxDecoration(
         color: tk.paperRaised,
@@ -225,8 +238,8 @@ class _NoClasses extends StatelessWidget {
           decoration: BoxDecoration(color: tk.cobaltSoft, shape: BoxShape.circle),
           child: Icon(LucideIcons.usersRound, size: 24, color: tk.cobalt),
         ),
-        title: "You're not in a class yet",
-        body: 'Type the 6-letter code from your teacher in Join a class. Their homework and posts show up here.',
+        title: l.noClassesTitle,
+        body: l.noClassesBody,
       ),
     );
   }

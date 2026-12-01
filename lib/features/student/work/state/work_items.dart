@@ -3,6 +3,7 @@
 
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../answers/answer_logic.dart';
 
@@ -27,7 +28,7 @@ class WorkItem {
   String get groupTitle => first.groupTitle;
 
   /// "Multiple choice", "Question group"…
-  String get typeLabel => isGroup ? 'Question group' : typeLabelOf(first);
+  String get typeLabel => isGroup ? t.student.work.types.group : typeLabelOf(first);
 
   bool answered(Map<int, Json> responses) => parts.every((q) => isAnswered(q, responses[q.id]));
 
@@ -38,17 +39,18 @@ class WorkItem {
 
 /// The type as a student reads it, taking presets into account.
 String typeLabelOf(StudentQuestion q) {
-  if (q.preset == Preset.trueFalse) return 'True or false';
-  if (q.preset == Preset.assertionReason) return 'Assertion and reason';
-  if (q.preset == Preset.essay) return 'Essay';
+  final l = t.student.work.types;
+  if (q.preset == Preset.trueFalse) return l.trueFalse;
+  if (q.preset == Preset.assertionReason) return l.assertionReason;
+  if (q.preset == Preset.essay) return l.essay;
   return switch (q.type) {
-    QuestionType.mcq => 'Multiple choice',
-    QuestionType.msq => 'Pick all that apply',
-    QuestionType.nat => 'Numerical',
-    QuestionType.subjective => 'Written answer',
-    QuestionType.fillBlank => 'Fill in the blanks',
-    QuestionType.match => 'Match the following',
-    QuestionType.ordering => 'Put in order',
+    QuestionType.mcq => l.mcq,
+    QuestionType.msq => l.msq,
+    QuestionType.nat => l.nat,
+    QuestionType.subjective => l.subjective,
+    QuestionType.fillBlank => l.fillBlank,
+    QuestionType.match => l.match,
+    QuestionType.ordering => l.ordering,
   };
 }
 

@@ -11,7 +11,7 @@ import 'fakes.dart';
 
 const _me = UserRef(id: 's1', name: 'Aarav Shah', initials: 'AS');
 
-Future<(GoRouter, FakeServer, List<ClassMaterial>)> _pump(
+Future<(GoRouter, FakeServer, List<ClassMaterial>)> pumpClasses(
   WidgetTester tester, {
   String location = '/student/classes',
   Size size = const Size(1280, 1800),
@@ -77,7 +77,7 @@ void main() {
   for (final size in const [Size(1440, 1800), Size(1280, 1800), Size(1024, 2200), Size(820, 2600), Size(380, 4200)]) {
     for (final tab in const ['stream', 'classwork', 'materials', 'people']) {
       testWidgets('$tab lays out at ${size.width.toInt()}px', (tester) async {
-        await _pump(tester, location: '/student/classes?class=1&tab=$tab', size: size);
+        await pumpClasses(tester, location: '/student/classes?class=1&tab=$tab', size: size);
         expect(tester.takeException(), isNull);
         expect(find.text('Classes'), findsWidgets);
         expect(find.text('Physics · 10 B'), findsWidgets);
@@ -108,14 +108,14 @@ void main() {
 
   for (final tab in const ['stream', 'classwork', 'materials', 'people']) {
     testWidgets('$tab lays out in the Evening theme', (tester) async {
-      await _pump(tester, location: '/student/classes?class=2&tab=$tab', evening: true);
+      await pumpClasses(tester, location: '/student/classes?class=2&tab=$tab', evening: true);
       expect(tester.takeException(), isNull);
       expect(find.text('Maths · 10 B'), findsWidgets);
     });
   }
 
   testWidgets('class cards show the teacher and how much is to do', (tester) async {
-    await _pump(tester);
+    await pumpClasses(tester);
     expect(find.textContaining('Meera Iyer · '), findsWidgets);
     expect(find.text('Fatima Sheikh · All done'), findsOneWidget);
   });
@@ -127,7 +127,7 @@ void main() {
       }
     }
 
-    await _pump(tester, location: '/student/classes?class=1', motion: true);
+    await pumpClasses(tester, location: '/student/classes?class=1', motion: true);
     expect(tester.takeException(), isNull);
     for (final t in ['Classwork', 'Materials', 'People', 'Stream']) {
       await tester.tap(find.text(t));
@@ -143,7 +143,7 @@ void main() {
   });
 
   testWidgets('class and tab go through the URL', (tester) async {
-    final (router, _, _) = await _pump(tester);
+    final (router, _, _) = await pumpClasses(tester);
     await tester.tap(find.text('Classwork'));
     await tester.pumpAndSettle();
     expect(_uri(router), '/student/classes?class=1&tab=classwork');
@@ -158,14 +158,14 @@ void main() {
   });
 
   testWidgets('a classwork row opens the work', (tester) async {
-    final (router, _, _) = await _pump(tester, location: '/student/classes?class=1&tab=classwork');
+    final (router, _, _) = await pumpClasses(tester, location: '/student/classes?class=1&tab=classwork');
     await tester.tap(find.text('Electricity test 3'));
     await tester.pumpAndSettle();
     expect(_uri(router), '/student/assignments/12');
   });
 
   testWidgets('a code from a link finds the class; Join shows you are in', (tester) async {
-    final (router, server, _) = await _pump(tester, location: '/student/classes?code=k4x92q');
+    final (router, server, _) = await pumpClasses(tester, location: '/student/classes?code=k4x92q');
     expect(server.calls, contains('GET /classes/lookup'));
     expect(find.text('English · 10 C'), findsOneWidget);
     expect(find.textContaining('Priya Menon · '), findsOneWidget);
@@ -183,7 +183,7 @@ void main() {
   });
 
   testWidgets('Not mine goes back to empty boxes', (tester) async {
-    await _pump(tester, location: '/student/classes?code=K4X92Q');
+    await pumpClasses(tester, location: '/student/classes?code=K4X92Q');
     await tester.tap(find.text('Not mine'));
     await tester.pumpAndSettle();
     expect(find.text('Find class'), findsOneWidget);
@@ -192,7 +192,7 @@ void main() {
   });
 
   testWidgets('pasting fills every box; an unknown code is an inline error', (tester) async {
-    await _pump(tester);
+    await pumpClasses(tester);
     final firstBox = find.bySemanticsLabel('Code letter 1');
     expect(firstBox, findsOneWidget);
     await tester.enterText(find.descendant(of: firstBox, matching: find.byType(TextField)), 'zz-zzzz');
@@ -207,7 +207,7 @@ void main() {
   });
 
   testWidgets('a short code asks for all 6 letters without calling the server', (tester) async {
-    final (_, server, _) = await _pump(tester);
+    final (_, server, _) = await pumpClasses(tester);
     final calls = server.calls.length;
     await tester.enterText(find.descendant(of: find.bySemanticsLabel('Code letter 1'), matching: find.byType(TextField)), 'K');
     await tester.pumpAndSettle();
@@ -218,7 +218,7 @@ void main() {
   });
 
   testWidgets('More mutes the class and leaving asks first', (tester) async {
-    final (router, server, _) = await _pump(tester, location: '/student/classes?class=1');
+    final (router, server, _) = await pumpClasses(tester, location: '/student/classes?class=1');
     await tester.tap(find.bySemanticsLabel('More for Physics · 10 B'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Mute this class'));
@@ -251,7 +251,7 @@ void main() {
   });
 
   testWidgets('a refused mute shows an inline notice and rolls back', (tester) async {
-    final (_, server, _) = await _pump(tester, location: '/student/classes?class=1');
+    final (_, server, _) = await pumpClasses(tester, location: '/student/classes?class=1');
     server.failing.add('PUT /classes/1/membership');
     await tester.tap(find.bySemanticsLabel('More for Physics · 10 B'));
     await tester.pumpAndSettle();
@@ -262,7 +262,7 @@ void main() {
   });
 
   testWidgets('a class comment posts to the stream', (tester) async {
-    final (_, server, _) = await _pump(tester, location: '/student/classes?class=1');
+    final (_, server, _) = await pumpClasses(tester, location: '/student/classes?class=1');
     // Six code boxes come first, then one comment box per post (pinned, homework, notes).
     await tester.enterText(find.byType(TextField).at(8), 'Thank you');
     await tester.tap(find.text('Post').at(2));
@@ -274,7 +274,7 @@ void main() {
   });
 
   testWidgets('homework in a post opens the work; an attachment opens its material', (tester) async {
-    final (router, _, opened) = await _pump(tester, location: '/student/classes?class=1');
+    final (router, _, opened) = await pumpClasses(tester, location: '/student/classes?class=1');
     await tester.tap(find.text('Series and parallel notes.pdf'));
     await tester.pumpAndSettle();
     expect(opened.single.id, 1);
@@ -284,7 +284,7 @@ void main() {
   });
 
   testWidgets('Open opens a material; Ask Pilo says Pilo is not connected', (tester) async {
-    final (_, _, opened) = await _pump(tester, location: '/student/classes?class=1&tab=materials');
+    final (_, _, opened) = await pumpClasses(tester, location: '/student/classes?class=1&tab=materials');
     await tester.tap(find.text('Open').first);
     await tester.pumpAndSettle();
     expect(opened.single.title, 'Series and parallel notes.pdf');
@@ -318,7 +318,7 @@ void main() {
 
   testWidgets('a failed load says so and offers Try again', (tester) async {
     final routes = busyStudent()..remove('GET /classes');
-    final (_, server, _) = await _pump(tester, routes: routes);
+    final (_, server, _) = await pumpClasses(tester, routes: routes);
     expect(find.text("Couldn't load your classes. Check your connection and try again."), findsOneWidget);
     server.on('GET /classes', (_) => [klass(1, '10 B', 'Physics')]);
     await tester.tap(find.text('Try again'));
@@ -327,7 +327,7 @@ void main() {
   });
 
   testWidgets('no classes yet points to Join a class', (tester) async {
-    await _pump(tester, routes: {'GET /classes': (_) => [], 'GET /me/assignments': (_) => [], 'GET /sessions': (_) => []});
+    await pumpClasses(tester, routes: {'GET /classes': (_) => [], 'GET /me/assignments': (_) => [], 'GET /sessions': (_) => []});
     expect(find.text("You're not in a class yet"), findsOneWidget);
     expect(find.text('Join a class'), findsOneWidget);
   });

@@ -1,0 +1,12 @@
+{
+  "type": "प्रकार",
+  "questions": "प्रश्न",
+  "time": "समय",
+  "timeValue": "लगभग {n} मिनट",
+  "score": "अंक",
+  "why": "क्यों",
+  "whyValue": "आपके किसी सवाल के बाद भेजा गया",
+  "lateWork": "देर से जमा",
+  "lateStill": "{teacher} के पास अब भी जमा कर सकते हैं",
+  "lateUntil": "{teacher} के पास {date} तक जमा कर सकते हैं"
+}

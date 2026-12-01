@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
@@ -21,6 +22,8 @@ class ClassHeader extends StatelessWidget {
     final title = classTitle(klass.name, klass.subject);
     final phone = MediaQuery.sizeOf(context).width < 720;
     final teacher = teacherOf(klass);
+    final l = context.t.student.classes.header;
+    final (beforeCode, afterCode) = around((v) => l.code(code: v));
     final sub = TkType.sans(fontSize: 14, color: fg.withValues(alpha: .85));
     return Container(
       padding: EdgeInsets.fromLTRB(phone ? 18 : 24, phone ? 18 : 22, phone ? 12 : 16, phone ? 18 : 22),
@@ -48,11 +51,12 @@ class ClassHeader extends StatelessWidget {
                           if (teacher.isNotEmpty) TextSpan(text: teacher),
                           if (teacher.isNotEmpty && klass.joinCode.isNotEmpty) const TextSpan(text: ' · '),
                           if (klass.joinCode.isNotEmpty) ...[
-                            const TextSpan(text: 'code '),
+                            if (beforeCode.isNotEmpty) TextSpan(text: beforeCode),
                             TextSpan(
                               text: klass.joinCode,
                               style: TkType.mono(fontSize: 14, color: fg),
                             ),
+                            if (afterCode.isNotEmpty) TextSpan(text: afterCode),
                           ],
                         ],
                       ),
@@ -67,9 +71,13 @@ class ClassHeader extends StatelessWidget {
                           children: [
                             Icon(LucideIcons.bellOff, size: 13, color: fg),
                             const SizedBox(width: 4),
-                            Text(
-                              'Muted',
-                              style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: fg),
+                            Flexible(
+                              child: Text(
+                                l.muted,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: fg),
+                              ),
                             ),
                           ],
                         ),
@@ -84,12 +92,18 @@ class ClassHeader extends StatelessWidget {
             width: 230,
             items: [
               klass.muted
-                  ? TkMenuItem(label: 'Unmute this class', icon: LucideIcons.bellRing, onTap: onToggleMute)
-                  : TkMenuItem(label: 'Mute this class', icon: LucideIcons.bellOff, onTap: onToggleMute),
+                  ? TkMenuItem(label: l.unmute, icon: LucideIcons.bellRing, onTap: onToggleMute)
+                  : TkMenuItem(label: l.mute, icon: LucideIcons.bellOff, onTap: onToggleMute),
               const TkMenuItem.divider(),
-              TkMenuItem(label: 'Leave class', icon: LucideIcons.logOut, danger: true, onTap: onLeave),
+              TkMenuItem(label: l.leave, icon: LucideIcons.logOut, danger: true, onTap: onLeave),
             ],
-            builder: (context, open, isOpen) => _OnFillIconButton(icon: LucideIcons.ellipsis, label: 'More for $title', color: fg, active: isOpen, onPressed: open),
+            builder: (context, open, isOpen) => _OnFillIconButton(
+              icon: LucideIcons.ellipsis,
+              label: l.more(title: title),
+              color: fg,
+              active: isOpen,
+              onPressed: open,
+            ),
           ),
         ],
       ),

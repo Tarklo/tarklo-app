@@ -4,9 +4,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/homework_cubit.dart';
 import '../state/homework_logic.dart';
+import '../state/homework_text.dart';
 import 'homework_parts.dart';
 
 /// The chosen piece of homework: what it is, the teacher's words, whether Pilo can help, and what
@@ -59,13 +61,13 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
     super.dispose();
   }
 
-  String get _teacher => widget.item.teacherName.trim().isEmpty ? 'your teacher' : widget.item.teacherName.trim();
+  String get _teacher => widget.item.teacherName.trim().isEmpty ? t.student.homework.detail.notes.yourTeacher : widget.item.teacherName.trim();
 
   Future<void> _send() async {
     if (_sending) return;
     final text = _message.text.trim();
     if (text.isEmpty) {
-      setState(() => _error = 'Write a short message first.');
+      setState(() => _error = t.student.homework.errors.writeFirst);
       return;
     }
     setState(() {
@@ -81,7 +83,7 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
       });
       return;
     }
-    TkToast.show(context, 'Sent to $_teacher');
+    TkToast.show(context, context.t.student.homework.detail.ask.sent(teacher: _teacher));
     setState(() {
       _sending = false;
       _asking = false;
@@ -141,12 +143,25 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
 
   List<Widget> _notes(BuildContext context, StudentAssignmentDetail? detail) {
     final item = widget.item;
-    final teacher = item.teacherName.trim().isEmpty ? 'your teacher' : item.teacherName.trim();
+    final l = context.t.student.homework.detail.notes;
+    final teacher = item.teacherName.trim().isEmpty ? l.yourTeacher : item.teacherName.trim();
     final instructions = detail?.instructions.trim() ?? '';
     final note = item.note.trim();
     return [
-      if (instructions.isNotEmpty) ...[const SizedBox(height: 14), _Note(title: 'From $teacher', text: instructions)],
-      if (item.status == StudentAssignmentStatus.marked && note.isNotEmpty) ...[const SizedBox(height: 10), _Note(title: 'Note from $teacher', text: note)],
+      if (instructions.isNotEmpty) ...[
+        const SizedBox(height: 14),
+        _Note(
+          title: l.from(teacher: teacher),
+          text: instructions,
+        ),
+      ],
+      if (item.status == StudentAssignmentStatus.marked && note.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        _Note(
+          title: l.noteFrom(teacher: teacher),
+          text: note,
+        ),
+      ],
     ];
   }
 
@@ -158,8 +173,8 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
         spacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text("Couldn't load the teacher's instructions.", style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
-          TkLink(label: 'Try again', fontSize: 13, onPressed: () => context.read<HomeworkCubit>().loadDetail(widget.item.id)),
+          Text(context.t.student.homework.errors.instructions, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+          TkLink(label: context.t.student.homework.errors.tryAgain, fontSize: 13, onPressed: () => context.read<HomeworkCubit>().loadDetail(widget.item.id)),
         ],
       ),
     );
@@ -170,9 +185,8 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
     if (tabOf(widget.item) != HomeworkTab.todo || detail == null) return null;
     final tk = context.tk;
     final on = detail.piloHints;
-    final text = on
-        ? 'Pilo can help with hints on this. It won’t give answers.'
-        : (widget.item.kind == AssignmentKind.test ? 'Pilo is off for this test.' : 'Pilo is off for this one.');
+    final l = context.t.student.homework.detail.notes;
+    final text = on ? l.piloOn : (widget.item.kind == AssignmentKind.test ? l.piloOffTest : l.piloOff);
     return Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Container(
@@ -196,12 +210,13 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
 
   Widget _actions(BuildContext context, bool asked) {
     final item = widget.item;
+    final l = context.t.student.homework.detail.actions;
     void open() => context.go('/student/assignments/${item.id}');
     final Widget buttons = switch (item.status) {
-      StudentAssignmentStatus.todo => TkButton(label: item.kind == AssignmentKind.test ? 'Start test' : 'Start', trailingIcon: LucideIcons.arrowRight, onPressed: open),
-      StudentAssignmentStatus.inProgress => TkButton(label: 'Continue', trailingIcon: LucideIcons.arrowRight, onPressed: open),
-      StudentAssignmentStatus.marked => TkButton(label: 'See marks', trailingIcon: LucideIcons.arrowRight, onPressed: open),
-      StudentAssignmentStatus.handedIn || StudentAssignmentStatus.late => TkButton(label: 'See my answers', variant: TkButtonVariant.outline, onPressed: open),
+      StudentAssignmentStatus.todo => TkButton(label: item.kind == AssignmentKind.test ? l.startTest : l.start, trailingIcon: LucideIcons.arrowRight, onPressed: open),
+      StudentAssignmentStatus.inProgress => TkButton(label: l.continueWork, trailingIcon: LucideIcons.arrowRight, onPressed: open),
+      StudentAssignmentStatus.marked => TkButton(label: l.seeMarks, trailingIcon: LucideIcons.arrowRight, onPressed: open),
+      StudentAssignmentStatus.handedIn || StudentAssignmentStatus.late => TkButton(label: l.seeAnswers, variant: TkButtonVariant.outline, onPressed: open),
       StudentAssignmentStatus.missing => _missedActions(context, asked, open),
     };
     final step = _asking ? _askStep(context) : buttons;
@@ -212,6 +227,7 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
 
   Widget _missedActions(BuildContext context, bool asked, VoidCallback open) {
     final tk = context.tk;
+    final l = context.t.student.homework.detail.actions;
     final canDo = canStillHandIn(widget.item, widget.now);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,10 +236,10 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            if (canDo) TkButton(label: 'Do it now', trailingIcon: LucideIcons.arrowRight, onPressed: open),
+            if (canDo) TkButton(label: l.doNow, trailingIcon: LucideIcons.arrowRight, onPressed: open),
             if (!asked)
               TkButton(
-                label: 'Ask for more time',
+                label: l.askMore,
                 icon: LucideIcons.calendarClock,
                 variant: canDo ? TkButtonVariant.outline : TkButtonVariant.primary,
                 onPressed: () => setState(() => _asking = true),
@@ -247,9 +263,12 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('You asked $_teacher for more time. The reply comes to My doubts.', style: TkType.sans(fontSize: 14, color: tk.ink)),
+                      Text(
+                        l.asked(teacher: _teacher),
+                        style: TkType.sans(fontSize: 14, color: tk.ink),
+                      ),
                       const SizedBox(height: 4),
-                      TkLink(label: 'Open My doubts', icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => context.go('/student/doubts')),
+                      TkLink(label: l.openDoubts, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => context.go('/student/doubts')),
                     ],
                   ),
                 ),
@@ -264,20 +283,21 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
   Widget _askStep(BuildContext context) {
     final tk = context.tk;
     final item = widget.item;
-    final due = item.dueAt == null ? '' : ' was due ${tkDate(item.dueAt!.toLocal())}';
+    final l = context.t.student.homework.detail.ask;
+    final body = item.dueAt == null ? l.body(title: item.title) : l.bodyDue(title: item.title, date: tkDate(item.dueAt!.toLocal()));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Ask $_teacher for more time',
+          l.title(teacher: _teacher),
           style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
         ),
         const SizedBox(height: 4),
-        Text('${item.title}$due. Say why you need more time, and when you can hand it in.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+        Text(body, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
         const SizedBox(height: 10),
         TkTextField(
           controller: _message,
-          hint: 'I was absent that week. Can I hand it in by Friday?',
+          hint: l.hint,
           maxLines: 5,
           minLines: 3,
           autofocus: true,
@@ -294,7 +314,7 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
           alignment: WrapAlignment.end,
           children: [
             TkButton(
-              label: 'Cancel',
+              label: l.cancel,
               variant: TkButtonVariant.ghost,
               onPressed: _sending
                   ? null
@@ -303,7 +323,13 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
                       _error = null;
                     }),
             ),
-            TkButton(label: 'Send to $_teacher', icon: LucideIcons.send, busy: _sending, busyLabel: 'Sending…', onPressed: _send),
+            TkButton(
+              label: l.send(teacher: _teacher),
+              icon: LucideIcons.send,
+              busy: _sending,
+              busyLabel: l.sending,
+              onPressed: _send,
+            ),
           ],
         ),
       ],
@@ -349,17 +375,18 @@ class _Facts extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final tab = tabOf(item);
-    final teacher = item.teacherName.trim().isEmpty ? 'Your teacher' : item.teacherName.trim();
+    final l = context.t.student.homework.detail.facts;
+    final teacher = item.teacherName.trim().isEmpty ? context.t.student.homework.detail.notes.yourTeacherCap : item.teacherName.trim();
     final score = item.score;
     final rows = <(String, String, bool)>[
-      ('Type', item.kind.label, false),
-      ('Questions', '${item.questionCount} · ${tkMarksLabel(item.points)}', true),
-      if (tab != HomeworkTab.done) ('Time', 'About ${item.estimatedMinutes} minutes', false),
-      (tab == HomeworkTab.todo ? 'Due' : 'Was due', dueWhen(item.dueAt), true),
+      (l.type, kindText(item.kind), false),
+      (l.questions, '${item.questionCount} · ${marksText(item.points)}', true),
+      if (tab != HomeworkTab.done) (l.time, l.timeValue(n: item.estimatedMinutes), false),
+      (tab == HomeworkTab.todo ? context.t.student.homework.row.due : context.t.student.homework.row.wasDue, dueWhen(item.dueAt), true),
       if (item.status == StudentAssignmentStatus.marked && score != null)
-        ('Score', '${tkMarks(score)} / ${item.points}${item.percent == null ? '' : ' · ${tkPct(item.percent)}'}', true),
-      if (item.fromDoubtId != null) ('Why', 'Sent after one of your doubts', false),
-      if (canStillHandIn(item, now)) ('Late work', item.lateUntil == null ? '$teacher still accepts it' : '$teacher accepts it until ${dueWhen(item.lateUntil)}', false),
+        (l.score, '${tkMarks(score)} / ${item.points}${item.percent == null ? '' : ' · ${tkPct(item.percent)}'}', true), // i18n-ignore: numbers only
+      if (item.fromDoubtId != null) (l.why, l.whyValue, false),
+      if (canStillHandIn(item, now)) (l.lateWork, item.lateUntil == null ? l.lateStill(teacher: teacher) : l.lateUntil(teacher: teacher, date: dueWhen(item.lateUntil)), false),
     ];
     final label = TkType.sans(fontSize: 14, color: tk.inkMuted);
     return Column(

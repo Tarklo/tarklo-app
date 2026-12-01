@@ -1,0 +1,7 @@
+{
+  "muted": "Notifications from {title} muted",
+  "unmuted": "Notifications from {title} are back on",
+  "left": "You left {title}",
+  "joined": "Joined {title}",
+  "commentPosted": "Comment posted to the class"
+}

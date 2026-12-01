@@ -1,0 +1,20 @@
+{
+  "title": "Join a class",
+  "codeHint": "Type the 6-letter code from your teacher.",
+  "find": "Find class",
+  "finding": "Finding…",
+  "found": "Class found",
+  "sees": "You'll see {name}'s homework, and {teacher} sees your work and the doubts you send.",
+  "students": {
+    "one": "{value} student",
+    "other": "{value} students"
+  },
+  "join": "Join",
+  "joining": "Joining…",
+  "notMine": "Not mine",
+  "youAreIn": "You're in {name}",
+  "startHomework": "Start homework",
+  "another": "Join another class",
+  "open": "Open {title}",
+  "codeLetter": "Code letter {n}"
+}

@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart' show IconData;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
+import 'today_text.dart';
 
 /// Where an in-progress piece of work picks up.
 class ResumePoint extends Equatable {
@@ -41,12 +43,12 @@ typedef TodayAction = ({String label, String location});
 /// next question with Pilo beside it; anything else opens the work.
 TodayAction primaryActionFor(StudentAssignment item, ResumePoint? resume) {
   final work = '/student/assignments/${item.id}';
-  if (item.status != StudentAssignmentStatus.inProgress) return (label: 'Start', location: work);
+  if (item.status != StudentAssignmentStatus.inProgress) return (label: t.student.today.homework.start, location: work);
   final r = resume;
   if (r != null && r.assignmentId == item.id && r.piloHints && r.questionId != null) {
-    return (label: 'Continue with Q${r.position}', location: '/student/pilo/question?assignment=${item.id}&question=${r.questionId}');
+    return (label: t.student.today.homework.continueQ(n: r.position ?? 0), location: '/student/pilo/question?assignment=${item.id}&question=${r.questionId}');
   }
-  return (label: 'Continue', location: work);
+  return (label: t.student.today.homework.continueWork, location: work);
 }
 
 /// "Thursday, 26 November. 3 things due this week. 4 days in a row."
@@ -54,21 +56,22 @@ String todayLine(TodayStudent today) {
   final parts = <String>[tkLongDate(today.date), weekLoadLine(today.week)];
   final streak = streakLine(today.streak);
   if (streak != null) parts.add(streak);
-  return '${parts.join('. ')}.';
+  return '${parts.join(t.student.today.line.join)}${t.student.today.line.end}';
 }
 
 /// What is still to hand in this week. Never says "overdue".
 String weekLoadLine(TodayWeek week) {
   final left = week.due - week.handedIn;
-  if (week.due == 0) return 'Nothing due this week';
-  if (left <= 0) return 'Everything due this week is handed in';
-  return '${tkCount(left, 'thing', 'things')} due this week';
+  final f = t.student.today.line;
+  if (week.due == 0) return f.none;
+  if (left <= 0) return f.allHandedIn;
+  return f.left(n: left);
 }
 
 String? streakLine(int streak) => switch (streak) {
   <= 0 => null,
-  1 => 'Day 1 of a new streak',
-  _ => '$streak days in a row',
+  1 => t.student.today.line.streakStart,
+  _ => t.student.today.line.streakDays(n: streak),
 };
 
 /// "Physics · Ms Iyer · Due today, 23:59 · 2 of 5 done".
@@ -76,8 +79,8 @@ String homeworkMeta(StudentAssignment h, {DateTime? now}) {
   final parts = <String>[
     classLabel(h.classSubject, h.className),
     if (h.teacherName.isNotEmpty) h.teacherName,
-    tkDue(h.dueAt, now: now),
-    if (h.status == StudentAssignmentStatus.inProgress) '${h.answered} of ${h.questionCount} done' else tkCount(h.questionCount, 'question', 'questions'),
+    todayDue(h.dueAt, now: now),
+    if (h.status == StudentAssignmentStatus.inProgress) t.student.today.counts.done(done: h.answered, total: h.questionCount) else questionsText(h.questionCount),
   ];
   return parts.join(' · ');
 }
@@ -107,17 +110,17 @@ IconData subjectIcon(String subject) {
 
 /// A doubt's status as a calm pill: answered and solved in mint, in class in cobalt, waiting in neutral.
 ({String label, IconData icon, TkTone tone}) doubtStatus(DoubtStatus status) => switch (status) {
-  DoubtStatus.answered => (label: 'Answered', icon: LucideIcons.check, tone: TkTone.mint),
-  DoubtStatus.solved => (label: 'Solved', icon: LucideIcons.checkCheck, tone: TkTone.mint),
-  DoubtStatus.inClass => (label: 'In class', icon: LucideIcons.usersRound, tone: TkTone.cobalt),
-  DoubtStatus.withdrawn => (label: 'Withdrawn', icon: LucideIcons.x, tone: TkTone.neutral),
-  DoubtStatus.open => (label: 'Waiting', icon: LucideIcons.clock, tone: TkTone.neutral),
+  DoubtStatus.answered => (label: t.student.today.doubts.status.answered, icon: LucideIcons.check, tone: TkTone.mint),
+  DoubtStatus.solved => (label: t.student.today.doubts.status.solved, icon: LucideIcons.checkCheck, tone: TkTone.mint),
+  DoubtStatus.inClass => (label: t.student.today.doubts.status.inClass, icon: LucideIcons.usersRound, tone: TkTone.cobalt),
+  DoubtStatus.withdrawn => (label: t.student.today.doubts.status.withdrawn, icon: LucideIcons.x, tone: TkTone.neutral),
+  DoubtStatus.open => (label: t.student.today.doubts.status.waiting, icon: LucideIcons.clock, tone: TkTone.neutral),
 };
 
 /// Where a doubt came from: "Q3 · Ohm's law practice", "More time · Ray diagrams quiz", or the class.
 String doubtContext(Doubt d) {
   final where = d.where;
-  if (d.kind == DoubtKind.extension) return where == null ? 'More time · ${d.classInfo.name}' : 'More time · ${where.assignmentTitle}';
-  if (where == null) return '${classLabel(d.classInfo.subject, d.classInfo.name)} · ${tkAgo(d.lastMessageAt)}';
+  if (d.kind == DoubtKind.extension) return t.student.today.doubts.moreTime(name: where == null ? d.classInfo.name : where.assignmentTitle);
+  if (where == null) return '${classLabel(d.classInfo.subject, d.classInfo.name)} · ${todayAgo(d.lastMessageAt)}';
   return where.position > 0 ? 'Q${where.position} · ${where.assignmentTitle}' : where.assignmentTitle;
 }

@@ -1,0 +1,13 @@
+{
+  "todo": "करना है",
+  "started": "शुरू किया",
+  "startedOf": "शुरू किया · {total} में से {done}",
+  "waiting": "अंकों का इंतज़ार",
+  "handedLate": "देर से जमा किया",
+  "missed": "छूट गया",
+  "marked": "जाँचा गया",
+  "canHandIn": "आप इसे {date} तक अब भी जमा कर सकते हैं।",
+  "noDueDate": "कोई अंतिम तारीख नहीं",
+  "todayAt": "आज, {time}",
+  "tomorrowAt": "कल, {time}"
+}

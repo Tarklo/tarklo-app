@@ -1,0 +1,12 @@
+{
+  "load": "Couldn't load this work. Check your connection and try again.",
+  "save": "Couldn't save your answer. Check your connection; it stays here and saves when you're back.",
+  "photo": "Couldn't add the photo. Check your connection and try again.",
+  "submit": "Couldn't hand it in. Check your connection and try again.",
+  "ask": "Couldn't send your message. Check your connection and try again.",
+  "gone": "This work isn't here any more. Your teacher may have removed it.",
+  "unsaved": "Some answers haven't saved yet, so nothing was handed in. Check your connection and try again.",
+  "photoType": "Add a photo (PNG, JPEG, WebP or HEIC) or a PDF.",
+  "photoSize": "That file is over 8 MB. Try a smaller photo.",
+  "tryAgain": "Try again"
+}

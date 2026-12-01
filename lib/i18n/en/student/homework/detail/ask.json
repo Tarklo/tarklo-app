@@ -1,0 +1,10 @@
+{
+  "title": "Ask {teacher} for more time",
+  "body": "{title}. Say why you need more time, and when you can hand it in.",
+  "bodyDue": "{title} was due {date}. Say why you need more time, and when you can hand it in.",
+  "hint": "I was absent that week. Can I hand it in by Friday?",
+  "cancel": "Cancel",
+  "send": "Send to {teacher}",
+  "sending": "Sending…",
+  "sent": "Sent to {teacher}"
+}

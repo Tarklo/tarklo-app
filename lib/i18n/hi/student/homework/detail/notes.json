@@ -1,0 +1,9 @@
+{
+  "yourTeacher": "आपके शिक्षक",
+  "yourTeacherCap": "आपके शिक्षक",
+  "from": "{teacher} की ओर से",
+  "noteFrom": "{teacher} का नोट",
+  "piloOn": "इसमें Pilo संकेत देकर मदद कर सकता है। वह उत्तर नहीं देता।",
+  "piloOffTest": "इस टेस्ट में Pilo बंद है।",
+  "piloOff": "इसमें Pilo बंद है।"
+}

@@ -1,0 +1,9 @@
+{
+  "listOne": "List I",
+  "listTwo": "List II",
+  "many": "An item in List I can match more than one in List II.",
+  "pick": "Pick",
+  "pickAll": "Pick all that match",
+  "matchNone": "Match for {row}: not picked",
+  "matchSome": "Match for {row}: {picked}"
+}

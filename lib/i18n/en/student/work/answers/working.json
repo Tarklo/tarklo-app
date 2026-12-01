@@ -1,0 +1,11 @@
+{
+  "photo": "Photo of your working",
+  "add": "Add a photo of your working",
+  "another": "Add another photo",
+  "adding": "Adding the photo…",
+  "remove": "Remove {name}",
+  "required": "{teacher} asks for your working on this one.",
+  "method": "{teacher} marks the method too, so a photo of your rough work helps.",
+  "optional": "A photo of your rough work helps {teacher} see your method.",
+  "pickerTitle": "Add a photo of your working"
+}

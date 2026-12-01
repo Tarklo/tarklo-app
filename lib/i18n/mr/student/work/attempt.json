@@ -1,0 +1,15 @@
+{
+  "questions": "प्रश्न",
+  "answeredOf": "{total} पैकी {answered} ची उत्तरे दिली",
+  "reviewSubmit": "तपासा आणि जमा करा",
+  "saves": "तुमची उत्तरे आपोआप जतन होतात. तुम्ही कधीही जाऊन परत येऊ शकता.",
+  "savesBefore": "तुमची उत्तरे आपोआप जतन होतात. तुम्ही {date} च्या आधी कधीही जाऊन परत येऊ शकता.",
+  "legendAnswered": "उत्तर दिले",
+  "legendNotAnswered": "उत्तर दिले नाही",
+  "legendFlagged": "तपासण्यासाठी खूण केलेले",
+  "tileQuestion": "प्रश्न {n}",
+  "tileAnswered": "उत्तर दिले",
+  "tileNotAnswered": "उत्तर दिले नाही",
+  "tileFlagged": "खूण केलेले",
+  "tileCurrent": "सध्याचा"
+}

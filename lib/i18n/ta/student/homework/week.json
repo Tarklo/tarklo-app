@@ -1,0 +1,10 @@
+{
+  "todayTag": "{day} · இன்று",
+  "nothingDue": "சமர்ப்பிக்க எதுவும் இல்லை",
+  "label": {
+    "day": "{date}: {what}",
+    "dayToday": "{date}, இன்று: {what}",
+    "nothing": "சமர்ப்பிக்க எதுவும் இல்லை",
+    "some": "{count} சமர்ப்பிக்க வேண்டும்: {names}"
+  }
+}

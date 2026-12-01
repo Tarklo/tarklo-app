@@ -1,0 +1,9 @@
+{
+  "yourTeacher": "உங்கள் ஆசிரியர்",
+  "yourTeacherCap": "உங்கள் ஆசிரியர்",
+  "from": "{teacher} கூறியது",
+  "noteFrom": "{teacher} குறிப்பு",
+  "piloOn": "இதில் Pilo குறிப்புகள் தந்து உதவும். விடைகளைத் தராது.",
+  "piloOffTest": "இந்தத் தேர்வில் Pilo இல்லை.",
+  "piloOff": "இதில் Pilo இல்லை."
+}

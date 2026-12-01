@@ -4,9 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import '../state/join_cubit.dart';
 import 'code_boxes.dart';
 import 'common.dart';
@@ -56,16 +58,17 @@ class _CodeStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.classes.join;
     final error = state.error;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Join a class',
+          l.title,
           style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
         ),
         const SizedBox(height: 2),
-        Text('Type the 6-letter code from your teacher.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+        Text(l.codeHint, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
         const SizedBox(height: 10),
         TkShake(
           trigger: error == null ? null : state.errorCount,
@@ -76,9 +79,9 @@ class _CodeStep extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         TkButton(
-          label: 'Find class',
+          label: l.find,
           busy: state.step == JoinStep.looking,
-          busyLabel: 'Finding…',
+          busyLabel: l.finding,
           variant: TkButtonVariant.outline,
           size: TkButtonSize.sm,
           expand: true,
@@ -98,13 +101,15 @@ class _FoundStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.classes.join;
     final p = state.preview ?? const ClassPreview(name: '');
-    final teacher = p.teacherName.isEmpty ? 'your teacher' : p.teacherName;
+    final teacher = p.teacherName.isEmpty ? context.t.student.classes.leave.yourTeacher : p.teacherName;
+    final (beforeCount, afterCount) = around((v) => l.students(n: p.studentCount, value: v));
     final error = state.error;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TkOverline('Class found', color: tk.mintInk),
+        TkOverline(l.found, color: tk.mintInk),
         const SizedBox(height: 10),
         Row(
           children: [
@@ -123,11 +128,12 @@ class _FoundStep extends StatelessWidget {
                     TextSpan(
                       children: [
                         if (p.teacherName.isNotEmpty) TextSpan(text: '${p.teacherName} · '),
+                        if (beforeCount.isNotEmpty) TextSpan(text: beforeCount),
                         TextSpan(
                           text: '${p.studentCount}',
                           style: TkType.mono(fontSize: 13, color: tk.inkMuted),
                         ),
-                        TextSpan(text: p.studentCount == 1 ? ' student' : ' students'),
+                        if (afterCount.isNotEmpty) TextSpan(text: afterCount),
                       ],
                     ),
                     style: TkType.sans(fontSize: 13, color: tk.inkMuted),
@@ -139,7 +145,7 @@ class _FoundStep extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          "You'll see ${p.name}'s homework, and $teacher sees your work and the doubts you send.",
+          l.sees(name: p.name, teacher: teacher),
           style: TkType.sans(fontSize: 13, color: tk.inkMuted).copyWith(height: 19 / 13),
         ),
         Reveal(
@@ -156,8 +162,8 @@ class _FoundStep extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            TkButton(label: 'Join', busy: state.step == JoinStep.joining, busyLabel: 'Joining…', size: TkButtonSize.sm, onPressed: cubit.join),
-            TkButton(label: 'Not mine', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: state.busy ? null : cubit.reset),
+            TkButton(label: l.join, busy: state.step == JoinStep.joining, busyLabel: l.joining, size: TkButtonSize.sm, onPressed: cubit.join),
+            TkButton(label: l.notMine, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: state.busy ? null : cubit.reset),
           ],
         ),
       ],
@@ -175,6 +181,7 @@ class _JoinedStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.classes.join;
     final k = state.joined!;
     final waiting = state.waiting;
     return Column(
@@ -183,7 +190,7 @@ class _JoinedStep extends StatelessWidget {
         const _Tick(),
         const SizedBox(height: 10),
         Text(
-          "You're in ${k.name}",
+          l.youAreIn(name: k.name),
           textAlign: TextAlign.center,
           style: TkType.display(fontSize: 22, color: tk.ink).copyWith(height: 1.2),
         ),
@@ -198,7 +205,7 @@ class _JoinedStep extends StatelessWidget {
           TkCard(
             padding: const EdgeInsets.all(12),
             onTap: () => onOpenAssignment(waiting.first.id),
-            semanticLabel: 'Open ${waiting.first.title}',
+            semanticLabel: l.open(title: waiting.first.title),
             child: Row(
               children: [
                 SubjectIcon(subject: k.subject, size: 40),
@@ -212,10 +219,7 @@ class _JoinedStep extends StatelessWidget {
                         style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
                       ),
                       Text(
-                        [
-                          if (waiting.first.questionCount > 0) tkCount(waiting.first.questionCount, 'question', 'questions'),
-                          tkDue(waiting.first.dueAt).replaceFirst('Due', 'due'),
-                        ].join(' · '),
+                        [if (waiting.first.questionCount > 0) questionsText(waiting.first.questionCount), lowerFirst(dueText(waiting.first.dueAt))].join(' · '),
                         style: TkType.sans(fontSize: 13, color: tk.inkMuted),
                       ),
                     ],
@@ -225,11 +229,11 @@ class _JoinedStep extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          TkButton(label: 'Start homework', icon: LucideIcons.arrowRight, size: TkButtonSize.sm, expand: true, onPressed: () => onOpenAssignment(waiting.first.id)),
+          TkButton(label: l.startHomework, icon: LucideIcons.arrowRight, size: TkButtonSize.sm, expand: true, onPressed: () => onOpenAssignment(waiting.first.id)),
         ],
         const SizedBox(height: 10),
         Center(
-          child: TkLink(label: 'Join another class', onPressed: cubit.reset, fontSize: 13),
+          child: TkLink(label: l.another, onPressed: cubit.reset, fontSize: 13),
         ),
       ],
     );

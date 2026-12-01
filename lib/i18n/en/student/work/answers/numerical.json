@@ -1,0 +1,9 @@
+{
+  "label": "Your answer, the number",
+  "hint": "Answer",
+  "noUnit": "No unit",
+  "unit": "Unit",
+  "unitNone": "Unit: none. Pick a unit",
+  "unitSome": "Unit: {unit}. Pick a unit",
+  "help": "Write the number only. Pick the unit from the list."
+}

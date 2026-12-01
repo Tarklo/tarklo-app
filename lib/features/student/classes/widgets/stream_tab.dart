@@ -1,10 +1,12 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/class_detail_cubit.dart';
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import '../state/student_classes_cubit.dart' show LoadStatus;
 import 'common.dart';
 
@@ -43,13 +45,14 @@ class StreamTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final list = posts.data ?? const <Post>[];
+    final l = context.t.student.classes.stream;
     final feed = sectionBody(
       loading: posts.status == LoadStatus.loading || posts.idle,
       error: posts.status == LoadStatus.error ? posts.error : null,
       onRetry: onRetry,
       empty: list.isEmpty,
-      emptyState: const PaperBox(
-        child: QuietEmpty(icon: LucideIcons.messagesSquare, title: 'No posts yet', body: "Your teacher's notes and homework show up here."),
+      emptyState: PaperBox(
+        child: QuietEmpty(icon: LucideIcons.messagesSquare, title: l.emptyTitle, body: l.emptyBody),
       ),
       loaded: () => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,7 +154,7 @@ class _PostCardState extends State<PostCard> {
     final ok = await widget.onComment(body);
     if (!mounted) return;
     if (ok) {
-      TkToast.show(context, 'Comment posted to the class');
+      TkToast.show(context, context.t.student.classes.toasts.commentPosted);
     } else if (_text.text.isEmpty) {
       // Give the words back so nothing is lost.
       _text.text = body;
@@ -163,6 +166,7 @@ class _PostCardState extends State<PostCard> {
     final tk = context.tk;
     final p = widget.post;
     final a = p.assignment;
+    final l = context.t.student.classes.stream;
     return PaperBox(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(
@@ -184,7 +188,7 @@ class _PostCardState extends State<PostCard> {
                   ],
                 ),
               ),
-              if (p.pinned) const TkPill(label: 'Pinned', icon: LucideIcons.pin),
+              if (p.pinned) TkPill(label: l.pinned, icon: LucideIcons.pin),
             ],
           ),
           if (p.title.trim().isNotEmpty) ...[
@@ -200,7 +204,7 @@ class _PostCardState extends State<PostCard> {
           ],
           if (p.kind == PostKind.assignment && a != null) ...[
             const SizedBox(height: 10),
-            _Chip(icon: LucideIcons.clipboardList, label: [a.title, if (a.dueAt != null) tkDue(a.dueAt)].join(' · '), onTap: () => widget.onOpenAssignment(a.id)),
+            _Chip(icon: LucideIcons.clipboardList, label: [a.title, if (a.dueAt != null) dueText(a.dueAt)].join(' · '), onTap: () => widget.onOpenAssignment(a.id)),
           ],
           if (p.attachmentName.trim().isNotEmpty) ...[
             const SizedBox(height: 10),
@@ -221,7 +225,7 @@ class _PostCardState extends State<PostCard> {
                     ),
                     TextSpan(text: '  ${c.body}'),
                     TextSpan(
-                      text: '  · ${c.id < 0 ? 'Posting…' : postWhen(c.createdAt)}',
+                      text: '  · ${c.id < 0 ? l.posting : postWhen(c.createdAt)}',
                       style: TextStyle(color: tk.inkMuted, fontSize: 12.5),
                     ),
                   ],
@@ -236,7 +240,7 @@ class _PostCardState extends State<PostCard> {
                 child: TkTextField(
                   controller: _text,
                   focusNode: _focus,
-                  hint: 'Add a class comment',
+                  hint: l.addComment,
                   dense: true,
                   textInputAction: TextInputAction.send,
                   onChanged: (_) => widget.onEdited(),
@@ -244,7 +248,7 @@ class _PostCardState extends State<PostCard> {
                 ),
               ),
               const SizedBox(width: 8),
-              TkButton(label: 'Post', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _send),
+              TkButton(label: l.post, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _send),
             ],
           ),
           Reveal(
@@ -275,7 +279,7 @@ class _Chip extends StatelessWidget {
     final tk = context.tk;
     return TkPressable(
       onTap: onTap,
-      semanticLabel: 'Open $label',
+      semanticLabel: context.t.student.classes.stream.open(label: label),
       focusRadius: TkSize.radiusMd,
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
@@ -312,20 +316,21 @@ class _ComingUp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.classes.stream;
     return PaperBox(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const BoxHeading('Coming up', size: 14),
+          BoxHeading(l.comingUp, size: 14),
           const SizedBox(height: 6),
           if (items.isEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text('Nothing due.', style: TkType.sans(fontSize: 13.5, color: tk.inkMuted)),
+              child: Text(l.nothingDue, style: TkType.sans(fontSize: 13.5, color: tk.inkMuted)),
             ),
           for (var i = 0; i < items.length; i++)
-            _SideRow(first: i == 0, label: items[i].title, value: items[i].dueAt == null ? '' : tkRelDay(items[i].dueAt!.toLocal()), onTap: () => onOpen(items[i].id)),
+            _SideRow(first: i == 0, label: items[i].title, value: items[i].dueAt == null ? '' : relDayText(items[i].dueAt!.toLocal()), onTap: () => onOpen(items[i].id)),
         ],
       ),
     );
@@ -342,17 +347,18 @@ class _Timetable extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final r = rows;
+    final l = context.t.student.classes;
     return PaperBox(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const BoxHeading('Timetable', size: 14),
+          BoxHeading(l.stream.timetable, size: 14),
           const SizedBox(height: 6),
           if (r == null || r.isEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(r == null ? "Couldn't load the timetable." : 'No classes on the timetable this week.', style: TkType.sans(fontSize: 13.5, color: tk.inkMuted)),
+              child: Text(r == null ? l.errors.timetable : l.stream.noTimetable, style: TkType.sans(fontSize: 13.5, color: tk.inkMuted)),
             )
           else
             for (var i = 0; i < r.length; i++) _SideRow(first: i == 0, label: r[i].label, value: r[i].time),

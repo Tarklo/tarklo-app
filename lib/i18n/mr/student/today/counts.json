@@ -1,0 +1,7 @@
+{
+  "questions": {
+    "one": "{n} प्रश्न",
+    "other": "{n} प्रश्न"
+  },
+  "done": "{total} पैकी {done} पूर्ण"
+}

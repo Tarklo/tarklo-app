@@ -1,8 +1,10 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/homework_logic.dart';
+import '../state/homework_text.dart';
 import 'homework_parts.dart';
 
 /// Monday to Sunday with a dot in the class's pen for each thing due that day; today is outlined.
@@ -44,13 +46,15 @@ class _Day extends StatelessWidget {
     final tk = context.tk;
     final weekday = DateFormat('EEE').format(day.date);
     final names = day.items.map((a) => a.title).join(', ');
-    final label = '${tkLongDate(day.date)}${day.isToday ? ', today' : ''}: ${day.items.isEmpty ? 'nothing due' : '${tkCount(day.items.length, 'thing', 'things')} due, $names'}';
+    final l = context.t.student.homework.week;
+    final what = day.items.isEmpty ? l.label.nothing : l.label.some(count: thingsText(day.items.length), names: names);
+    final label = day.isToday ? l.label.dayToday(date: tkLongDate(day.date), what: what) : l.label.day(date: tkLongDate(day.date), what: what);
     final muted = TkType.sans(fontSize: compact ? 11 : 13, color: tk.inkMuted);
     return Semantics(
       label: label,
       excludeSemantics: true,
       child: Tooltip(
-        message: day.items.isEmpty ? 'Nothing due' : names,
+        message: day.items.isEmpty ? l.nothingDue : names,
         waitDuration: const Duration(milliseconds: 400),
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 12, vertical: compact ? 8 : 10),
@@ -63,7 +67,7 @@ class _Day extends StatelessWidget {
             crossAxisAlignment: compact ? CrossAxisAlignment.center : CrossAxisAlignment.start,
             children: [
               Text(
-                compact || !day.isToday ? weekday : '$weekday · today',
+                compact || !day.isToday ? weekday : l.todayTag(day: weekday),
                 maxLines: 1,
                 overflow: TextOverflow.clip,
                 style: day.isToday ? muted.copyWith(color: tk.ink, fontWeight: FontWeight.w600) : muted,

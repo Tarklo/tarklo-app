@@ -1,0 +1,21 @@
+{
+  "title": "Review before you submit",
+  "intro": "Check anything flagged or blank. After you submit, you can't change your answers.",
+  "colQuestion": "Question",
+  "colType": "Type",
+  "colMarks": "Marks",
+  "colStatus": "Status",
+  "answered": "Answered",
+  "notAnswered": "Not answered",
+  "flagged": "Flagged",
+  "goTo": "Go to Q{n}",
+  "blanks": "{count} not answered: {list}. You can still submit.",
+  "submitKind": "Submit {kind}",
+  "back": "Back to questions",
+  "confirmTitle": "Submit {title}?",
+  "confirmBody": "You answered {answered} of {total} questions. Once you submit, you can't change your answers.",
+  "confirmBodyFlagged": "You answered {answered} of {total} questions and flagged {flagged}. Once you submit, you can't change your answers.",
+  "keepChecking": "Keep checking",
+  "submit": "Submit",
+  "submitting": "Submitting…"
+}

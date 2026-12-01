@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'classes_logic.dart';
 import 'student_classes_cubit.dart' show LoadStatus;
@@ -65,7 +66,7 @@ class ClassDetailCubit extends Cubit<ClassDetailState> {
       if (isClosed) return;
       emit(
         state.copyWith(
-          posts: const Section(status: LoadStatus.error, error: "Couldn't load the class stream. Check your connection and try again."),
+          posts: Section(status: LoadStatus.error, error: t.student.classes.errors.stream),
         ),
       );
     }
@@ -85,7 +86,7 @@ class ClassDetailCubit extends Cubit<ClassDetailState> {
       if (isClosed) return;
       emit(
         state.copyWith(
-          materials: const Section(status: LoadStatus.error, error: "Couldn't load the materials. Check your connection and try again."),
+          materials: Section(status: LoadStatus.error, error: t.student.classes.errors.materials),
         ),
       );
     }
@@ -105,7 +106,7 @@ class ClassDetailCubit extends Cubit<ClassDetailState> {
       if (isClosed) return;
       emit(
         state.copyWith(
-          people: const Section(status: LoadStatus.error, error: "Couldn't load who's in this class. Check your connection and try again."),
+          people: Section(status: LoadStatus.error, error: t.student.classes.errors.people),
         ),
       );
     }
@@ -123,7 +124,7 @@ class ClassDetailCubit extends Cubit<ClassDetailState> {
     if (text.isEmpty) return false;
     final temp = Comment(
       id: _tempId--,
-      author: me ?? const UserRef(id: '', name: 'You', initials: 'Y'),
+      author: me ?? UserRef(id: '', name: t.student.classes.page.you, initials: t.student.classes.page.youInitial),
       body: text,
       createdAt: DateTime.now(),
     );
@@ -136,7 +137,7 @@ class ClassDetailCubit extends Cubit<ClassDetailState> {
     } catch (_) {
       if (isClosed) return false;
       _editPost(postId, (p) => p.copyWith(comments: p.comments.where((c) => c.id != temp.id).toList()));
-      emit(state.copyWith(commentErrors: {...state.commentErrors, postId: "Couldn't post your comment. Check your connection and try again."}));
+      emit(state.copyWith(commentErrors: {...state.commentErrors, postId: t.student.classes.errors.comment}));
       return false;
     }
   }

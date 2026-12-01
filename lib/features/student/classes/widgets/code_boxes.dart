@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
@@ -130,7 +131,7 @@ class _CodeBoxesState extends State<CodeBoxes> {
     final focused = _f[i].hasFocus;
     final border = widget.error ? tk.danger : (focused ? tk.cobalt : tk.ruleStrong);
     return Semantics(
-      label: 'Code letter ${i + 1}',
+      label: context.t.student.classes.join.codeLetter(n: i + 1),
       textField: true,
       child: AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),

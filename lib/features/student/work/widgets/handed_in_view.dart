@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../answers/answer_input.dart';
@@ -26,11 +27,12 @@ class _HandedInViewState extends State<HandedInView> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.handedIn;
     final s = widget.state;
     final d = s.detail!;
     final teacher = teacherOf(d);
     final at = d.submission?.submittedAt;
-    final when = at == null ? '' : ' · ${tkDate(at)}, ${tkTime(at)}';
+    final when = at == null ? '' : l.at(date: tkDate(at), time: tkTime(at));
     final hasWritten = d.questions.any((q) => q.type.wire == 'subjective');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,7 +60,7 @@ class _HandedInViewState extends State<HandedInView> {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  widget.justNow ? 'Submitted to ${teacherOf(d, capital: true)}' : 'Handed in',
+                  widget.justNow ? l.submittedTo(teacher: teacherOf(d, capital: true)) : context.t.student.work.page.handedIn,
                   textAlign: TextAlign.center,
                   style: TkType.display(fontSize: 30, color: tk.ink).copyWith(height: 1.1),
                 ),
@@ -68,16 +70,15 @@ class _HandedInViewState extends State<HandedInView> {
                   child: Column(
                     children: [
                       Text(
-                        '${d.title} · ${s.answeredCount} of ${s.items.length} answered$when',
+                        '${l.summary(title: d.title, answered: s.answeredCount, total: s.items.length)}$when',
                         textAlign: TextAlign.center,
                         style: TkType.sans(fontSize: 15, color: tk.inkMuted).copyWith(height: 1.5),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         widget.justNow
-                            ? '${teacherOf(d, capital: true)} releases marks after ${hasWritten ? 'checking the written answers' : 'checking them'}. '
-                                  "You'll get a notification, and Pilo can then help you with anything you lost marks on."
-                            : "Marks come after $teacher checks them. You'll get a notification when they're out.",
+                            ? (hasWritten ? l.releasesWritten(teacher: teacherOf(d, capital: true)) : l.releases(teacher: teacherOf(d, capital: true)))
+                            : l.marksLater(teacher: teacher),
                         textAlign: TextAlign.center,
                         style: TkType.sans(fontSize: 15, color: tk.inkMuted).copyWith(height: 1.5),
                       ),
@@ -90,8 +91,8 @@ class _HandedInViewState extends State<HandedInView> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    TkButton(label: 'Back to homework', onPressed: () => context.go('/student/homework')),
-                    TkButton(label: _answers ? 'Hide my answers' : 'See my answers', variant: TkButtonVariant.outline, onPressed: () => setState(() => _answers = !_answers)),
+                    TkButton(label: l.back, onPressed: () => context.go('/student/homework')),
+                    TkButton(label: _answers ? l.hide : l.show, variant: TkButtonVariant.outline, onPressed: () => setState(() => _answers = !_answers)),
                   ],
                 ),
               ],
@@ -108,7 +109,7 @@ class _HandedInViewState extends State<HandedInView> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: Text("Your answers. You can't change them now.", style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+                        child: Text(l.yourAnswers, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
                       ),
                       for (final item in s.items)
                         for (var p = 0; p < item.parts.length; p++)
@@ -122,13 +123,15 @@ class _HandedInViewState extends State<HandedInView> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        item.isGroup ? 'Q${item.number}${item.parts[p].part.isEmpty ? '' : item.parts[p].part}' : 'Q${item.number}',
+                                        item.isGroup
+                                            ? 'Q${item.number}${item.parts[p].part.isEmpty ? '' : item.parts[p].part}' // i18n-ignore: a question number
+                                            : 'Q${item.number}',
                                         style: TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.inkMuted),
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: Text(
-                                          AnswerInputView.drawsQuestionText(item.parts[p]) ? 'Fill in the blanks' : item.parts[p].text,
+                                          AnswerInputView.drawsQuestionText(item.parts[p]) ? context.t.student.work.types.fillBlank : item.parts[p].text,
                                           style: TkType.sans(fontSize: 16, color: tk.ink).copyWith(height: 1.5),
                                         ),
                                       ),

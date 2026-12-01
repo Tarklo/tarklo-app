@@ -1,0 +1,13 @@
+{
+  "emptyTitle": "No materials yet",
+  "emptyBody": "Notes, videos and links from your teacher show up here.",
+  "open": "Open",
+  "opening": "Opening…",
+  "askPilo": "Ask Pilo about it",
+  "piloOff": "Pilo isn't connected yet, so it can't talk you through {title}. Your teacher can still help: ask them from Doubts.",
+  "kindFile": "File",
+  "kindPdf": "PDF",
+  "kindImage": "Image",
+  "kindVideo": "Video",
+  "kindLink": "Link"
+}

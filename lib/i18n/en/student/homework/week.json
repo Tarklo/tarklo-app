@@ -1,0 +1,10 @@
+{
+  "todayTag": "{day} · today",
+  "nothingDue": "Nothing due",
+  "label": {
+    "day": "{date}: {what}",
+    "dayToday": "{date}, today: {what}",
+    "nothing": "nothing due",
+    "some": "{count} due, {names}"
+  }
+}

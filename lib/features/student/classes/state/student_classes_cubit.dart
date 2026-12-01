@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'classes_logic.dart';
 
@@ -93,7 +94,11 @@ class StudentClassesCubit extends Cubit<StudentClassesState> {
       final now = state.byId(classId);
       if (now != null) _replace(now.copyWith(muted: before.muted));
       final title = classTitle(before.name, before.subject);
-      emit(state.copyWith(notice: "Couldn't ${muted ? 'mute' : 'unmute'} $title. Check your connection and try again."));
+      emit(
+        state.copyWith(
+          notice: muted ? t.student.classes.errors.mute(title: title) : t.student.classes.errors.unmute(title: title),
+        ),
+      );
       return false;
     }
   }
@@ -106,7 +111,7 @@ class StudentClassesCubit extends Cubit<StudentClassesState> {
     try {
       await _api.classes.leaveClass(classId);
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(notice: "Couldn't leave ${classTitle(k.name, k.subject)}. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(notice: t.student.classes.errors.leave(title: classTitle(k.name, k.subject))));
       return false;
     }
     if (isClosed) return true;

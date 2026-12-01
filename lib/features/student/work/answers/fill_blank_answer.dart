@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_field.dart';
@@ -81,7 +82,13 @@ class _FillBlankAnswerState extends State<FillBlankAnswer> {
                 alignment: PlaceholderAlignment.middle,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: _BlankBox(controller: _box(p.blankId!), label: 'Blank ${++n}', readOnly: widget.readOnly, fontSize: widget.fontSize - 2, onChanged: _emit),
+                  child: _BlankBox(
+                    controller: _box(p.blankId!),
+                    label: context.t.student.work.answers.fill.blank(n: ++n),
+                    readOnly: widget.readOnly,
+                    fontSize: widget.fontSize - 2,
+                    onChanged: _emit,
+                  ),
                 ),
               ),
         ],

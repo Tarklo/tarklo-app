@@ -1,0 +1,12 @@
+{
+  "submittedTo": "Submitted to {teacher}",
+  "summary": "{title} · {answered} of {total} answered",
+  "at": " · {date}, {time}",
+  "releasesWritten": "{teacher} releases marks after checking the written answers. You'll get a notification, and Pilo can then help you with anything you lost marks on.",
+  "releases": "{teacher} releases marks after checking them. You'll get a notification, and Pilo can then help you with anything you lost marks on.",
+  "marksLater": "Marks come after {teacher} checks them. You'll get a notification when they're out.",
+  "back": "Back to homework",
+  "show": "See my answers",
+  "hide": "Hide my answers",
+  "yourAnswers": "Your answers. You can't change them now."
+}

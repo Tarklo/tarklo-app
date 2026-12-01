@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import 'homework_logic.dart';
 
 enum HomeworkLoad { loading, error, loaded }
@@ -60,8 +61,8 @@ class HomeworkCubit extends Cubit<HomeworkState> {
   final TarkloApi _api;
   final Set<int> _detailInFlight = {};
 
-  static const loadFailedMessage = "Couldn't load your homework. Check your connection and try again.";
-  static const askFailedMessage = "Couldn't send your message. Check your connection and try again.";
+  static String get loadFailedMessage => t.student.homework.errors.load;
+  static String get askFailedMessage => t.student.homework.errors.ask;
 
   Future<void> load() async {
     if (state.load != HomeworkLoad.loaded) emit(state.copyWith(load: HomeworkLoad.loading));
@@ -107,7 +108,7 @@ class HomeworkCubit extends Cubit<HomeworkState> {
   /// Sends a short message asking for more time on missed work. Returns null when sent, else what went wrong.
   Future<String?> askForMoreTime(StudentAssignment item, String message) async {
     final text = message.trim();
-    if (text.isEmpty) return 'Write a short message first.';
+    if (text.isEmpty) return t.student.homework.errors.writeFirst;
     try {
       await _api.doubts.createDoubt(NewDoubtInput(classId: item.classId, text: text, kind: DoubtKind.extension, assignmentId: item.id));
     } on ApiException catch (e) {

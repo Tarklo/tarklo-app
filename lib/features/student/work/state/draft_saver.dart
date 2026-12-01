@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 /// Where the student's answers are: shown as "Saving…", "Saved", or an inline problem.
 enum SaveStatus { idle, saving, saved, failed }
@@ -92,8 +93,8 @@ class DraftSaver {
 
 /// Why a photo of the student's working can't be added, or null when it can.
 String? workingFileProblem(String name, int sizeBytes) {
-  if (UploadsApi.mimeTypeFor(name) == null) return 'Add a photo (PNG, JPEG, WebP or HEIC) or a PDF.';
-  if (sizeBytes > UploadsApi.maxBytes) return 'That file is over 8 MB. Try a smaller photo.';
+  if (UploadsApi.mimeTypeFor(name) == null) return t.student.work.errors.photoType;
+  if (sizeBytes > UploadsApi.maxBytes) return t.student.work.errors.photoSize;
   return null;
 }
 

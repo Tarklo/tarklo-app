@@ -1,0 +1,8 @@
+{
+  "hint": "Get a hint from Pilo",
+  "previous": "Previous",
+  "next": "Next",
+  "flag": "Flag to check",
+  "flagged": "Flagged",
+  "flagOff": "Flagged to check. Remove the flag"
+}

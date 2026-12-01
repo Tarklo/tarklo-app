@@ -2,8 +2,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/homework_logic.dart';
+import '../state/homework_text.dart';
 
 /// A class's pen: stable per class id (the same rule as Today), so a class wears one colour everywhere.
 TkTone classTone(int classId) => const [TkTone.cobalt, TkTone.mint, TkTone.coral][classId % 3];
@@ -59,29 +61,31 @@ class HomeworkStatusPill extends StatelessWidget {
   final StudentAssignment item;
 
   @override
-  Widget build(BuildContext context) => switch (item.status) {
-    StudentAssignmentStatus.inProgress => TkPill(label: '${item.answered} of ${item.questionCount} done', tone: TkTone.cobalt),
-    StudentAssignmentStatus.todo => const TkPill(label: 'Not started'),
-    StudentAssignmentStatus.marked => TkPill(label: item.score == null ? 'Marked' : '${tkMarks(item.score!)} / ${item.points}', icon: LucideIcons.check, tone: TkTone.mint),
-    StudentAssignmentStatus.handedIn || StudentAssignmentStatus.late => const TkPill(label: 'Waiting for marks', icon: LucideIcons.clock),
-    StudentAssignmentStatus.missing => const TkPill(label: 'Missed', icon: LucideIcons.calendarX2),
-  };
+  Widget build(BuildContext context) {
+    final l = context.t.student.homework.status;
+    return switch (item.status) {
+      StudentAssignmentStatus.inProgress => TkPill(
+        label: l.started(done: item.answered, total: item.questionCount),
+        tone: TkTone.cobalt,
+      ),
+      StudentAssignmentStatus.todo => TkPill(label: l.notStarted),
+      StudentAssignmentStatus.marked => TkPill(label: item.score == null ? l.marked : '${tkMarks(item.score!)} / ${item.points}', icon: LucideIcons.check, tone: TkTone.mint),
+      StudentAssignmentStatus.handedIn || StudentAssignmentStatus.late => TkPill(label: l.waiting, icon: LucideIcons.clock),
+      StudentAssignmentStatus.missing => TkPill(label: l.missed, icon: LucideIcons.calendarX2),
+    };
+  }
 }
 
 /// "Thu, 3 Dec · 17:00", or "No due date".
 String dueWhen(DateTime? due) {
-  if (due == null) return 'No due date';
+  if (due == null) return t.student.homework.row.noDueDate;
   final d = due.toLocal();
   return '${tkDate(d)} · ${tkTime(d)}';
 }
 
 /// "Physics · Worksheet · 10 questions · about 15 min".
-String rowMeta(StudentAssignment a) => [
-  classLabel(a.classSubject, a.className),
-  a.kind.label,
-  tkCount(a.questionCount, 'question', 'questions'),
-  if (tabOf(a) != HomeworkTab.done) tkAbout(a.estimatedMinutes),
-].join(' · ');
+String rowMeta(StudentAssignment a) =>
+    [classLabel(a.classSubject, a.className), kindText(a.kind), questionsText(a.questionCount), if (tabOf(a) != HomeworkTab.done) aboutText(a.estimatedMinutes)].join(' · ');
 
 /// The status tabs: underlined labels with a muted mono count; the underline slides to the new tab.
 class HomeworkTabs extends StatefulWidget {
@@ -227,7 +231,7 @@ class ClassFilter extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: TkTabs<int?>(
         tabs: [
-          const TkTab(value: null, label: 'All classes'),
+          TkTab(value: null, label: context.t.student.homework.tabs.allClasses),
           for (final c in classes) TkTab(value: c.id, label: c.label),
         ],
         selected: selected,

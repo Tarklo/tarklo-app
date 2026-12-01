@@ -1,0 +1,13 @@
+{
+  "todo": "To do",
+  "started": "Started",
+  "startedOf": "Started · {done} of {total}",
+  "waiting": "Waiting for marks",
+  "handedLate": "Handed in late",
+  "missed": "Missed",
+  "marked": "Marked",
+  "canHandIn": "You can still hand it in until {date}.",
+  "noDueDate": "No due date",
+  "todayAt": "Today, {time}",
+  "tomorrowAt": "Tomorrow, {time}"
+}

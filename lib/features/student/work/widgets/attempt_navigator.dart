@@ -1,5 +1,6 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/work_items.dart';
@@ -22,6 +23,7 @@ class AttemptNavigator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.attempt;
     final items = state.items;
     final due = state.detail?.dueAt;
     final tiles = [
@@ -34,7 +36,10 @@ class AttemptNavigator extends StatelessWidget {
           onTap: () => onGo(i),
         ),
     ];
-    final count = Text('${state.answeredCount} of ${items.length} answered', style: TkType.sans(fontSize: 13, color: tk.inkMuted));
+    final count = Text(
+      l.answeredOf(answered: state.answeredCount, total: items.length),
+      style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+    );
     if (compact) {
       return WorkBox(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
@@ -47,11 +52,11 @@ class AttemptNavigator extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Questions',
+                  l.questions,
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
                 count,
-                TkLink(label: 'Review and submit', icon: LucideIcons.arrowRight, onPressed: onReview),
+                TkLink(label: l.reviewSubmit, icon: LucideIcons.arrowRight, onPressed: onReview),
               ],
             ),
             const SizedBox(height: 10),
@@ -65,7 +70,7 @@ class AttemptNavigator extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Questions',
+            l.questions,
             style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
           ),
           const SizedBox(height: 2),
@@ -86,11 +91,11 @@ class AttemptNavigator extends StatelessWidget {
           const SizedBox(height: 14),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: TkButton(label: 'Review and submit', icon: LucideIcons.listChecks, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onReview),
+            child: TkButton(label: l.reviewSubmit, icon: LucideIcons.listChecks, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onReview),
           ),
           const SizedBox(height: 12),
           Text(
-            due == null ? 'Your answers save as you go. You can leave and come back any time.' : 'Your answers save as you go. You can leave and come back before ${tkDate(due)}.',
+            due == null ? l.saves : l.savesBefore(date: tkDate(due)),
             style: TkType.sans(fontSize: 12, color: tk.inkMuted).copyWith(height: 1.45),
           ),
         ],
@@ -112,7 +117,8 @@ class NavTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final label = ['Question $number', answered ? 'answered' : 'not answered', if (flagged) 'flagged', if (current) 'current'].join(', ');
+    final l = context.t.student.work.attempt;
+    final label = [l.tileQuestion(n: number), answered ? l.tileAnswered : l.tileNotAnswered, if (flagged) l.tileFlagged, if (current) l.tileCurrent].join(', ');
     return Semantics(
       selected: current,
       child: TkPressable(
@@ -151,6 +157,7 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.attempt;
     final style = TkType.sans(fontSize: 12.5, color: tk.inkMuted);
     Widget row(Widget mark, String text) => Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -174,9 +181,9 @@ class _Legend extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        row(box(fill: tk.cobaltSoft), 'Answered'),
-        row(box(border: tk.ruleStrong), 'Not answered'),
-        row(Icon(LucideIcons.flag, size: 12, color: tk.ink), 'Flagged to check'),
+        row(box(fill: tk.cobaltSoft), l.legendAnswered),
+        row(box(border: tk.ruleStrong), l.legendNotAnswered),
+        row(Icon(LucideIcons.flag, size: 12, color: tk.ink), l.legendFlagged),
       ],
     );
   }

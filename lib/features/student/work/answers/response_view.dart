@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_logic.dart';
@@ -35,7 +36,7 @@ class ResponseView extends StatelessWidget {
 
     final Widget body;
     if (!answered) {
-      body = Text('No answer', style: sans.copyWith(color: tk.inkMuted));
+      body = Text(context.t.student.work.answers.response.none, style: sans.copyWith(color: tk.inkMuted));
     } else {
       body = switch (q.type) {
         QuestionType.mcq => Text(option(r.choice!), style: mono),
@@ -51,7 +52,7 @@ class ResponseView extends StatelessWidget {
                   TextSpan(text: p.text)
                 else
                   TextSpan(
-                    text: ' ${(r.blanks[p.blankId] ?? '').trim().isEmpty ? '____' : r.blanks[p.blankId]!.trim()} ',
+                    text: ' ${(r.blanks[p.blankId] ?? '').trim().isEmpty ? '____' : r.blanks[p.blankId]!.trim()} ', // i18n-ignore: the student's own answer
                     style: TkType.mono(fontSize: 14.5, color: tk.cobalt).copyWith(backgroundColor: tk.cobaltSoft),
                   ),
             ],
@@ -60,7 +61,7 @@ class ResponseView extends StatelessWidget {
         QuestionType.match => Text(
           [
             for (var i = 0; i < q.left.length; i++)
-              '${rowLetter(i)}  ${q.left[i]} → ${r.pairs.where((p) => p.left == i).map((p) => '${rightLabel(q, p.right)} ${q.right.where((x) => x.index == p.right).map((x) => x.text).firstOrNull ?? ''}').join(', ')}',
+              '${rowLetter(i)}  ${q.left[i]} → ${r.pairs.where((p) => p.left == i).map((p) => '${rightLabel(q, p.right)} ${q.right.where((x) => x.index == p.right).map((x) => x.text).firstOrNull ?? ''}').join(', ')}', // i18n-ignore: the student's own answer
           ].join('\n'),
           style: mono,
         ),
@@ -81,7 +82,10 @@ class ResponseView extends StatelessWidget {
           Wrap(
             spacing: 8,
             runSpacing: 6,
-            children: [for (final id in photos) TkPill(icon: LucideIcons.paperclip, label: uploads[id]?.name.isNotEmpty == true ? uploads[id]!.name : 'Photo of your working')],
+            children: [
+              for (final id in photos)
+                TkPill(icon: LucideIcons.paperclip, label: uploads[id]?.name.isNotEmpty == true ? uploads[id]!.name : context.t.student.work.answers.working.photo),
+            ],
           ),
         ],
       ],

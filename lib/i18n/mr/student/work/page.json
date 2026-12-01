@@ -1,0 +1,11 @@
+{
+  "loading": "तुमचे काम उघडत आहे…",
+  "handedIn": "जमा झाले",
+  "handedInOn": "{date} ला जमा केले",
+  "backToHomework": "गृहपाठाकडे परत",
+  "noQuestionsTitle": "इथे अजून प्रश्न नाहीत.",
+  "noQuestionsBody": "तुमच्या शिक्षकांनी यात अजून प्रश्न जोडलेले नाहीत.",
+  "missedUntil": "राहिले · {teacher} यांच्याकडे {date} पर्यंत जमा करता येईल",
+  "missedStill": "राहिले · तुम्ही अजूनही जमा करू शकता",
+  "piloOff": "या {kind} मध्ये Pilo बंद आहे"
+}

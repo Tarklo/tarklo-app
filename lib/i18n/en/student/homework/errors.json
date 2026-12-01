@@ -1,0 +1,7 @@
+{
+  "load": "Couldn't load your homework. Check your connection and try again.",
+  "ask": "Couldn't send your message. Check your connection and try again.",
+  "writeFirst": "Write a short message first.",
+  "instructions": "Couldn't load the teacher's instructions.",
+  "tryAgain": "Try again"
+}

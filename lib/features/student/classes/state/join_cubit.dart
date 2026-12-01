@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'classes_logic.dart';
 
@@ -74,7 +75,7 @@ class JoinCubit extends Cubit<JoinState> {
       final message = e.statusCode == 404 ? noClassForCode : e.message;
       emit(state.copyWith(step: JoinStep.code, error: message, errorCount: state.errorCount + 1));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(step: JoinStep.code, error: offlineMessage, errorCount: state.errorCount + 1));
+      if (!isClosed) emit(state.copyWith(step: JoinStep.code, error: t.student.classes.errors.offline, errorCount: state.errorCount + 1));
     }
   }
 
@@ -86,12 +87,18 @@ class JoinCubit extends Cubit<JoinState> {
       k = await _api.classes.joinClass(state.code);
     } on ApiException catch (e) {
       if (isClosed) return;
-      final message = e.statusCode == 404 ? noClassForCode : "Couldn't join ${state.preview!.name}. Check your connection and try again.";
+      final message = e.statusCode == 404 ? noClassForCode : t.student.classes.errors.join(name: state.preview!.name);
       emit(state.copyWith(step: JoinStep.found, error: message, errorCount: state.errorCount + 1));
       return;
     } catch (_) {
       if (isClosed) return;
-      emit(state.copyWith(step: JoinStep.found, error: "Couldn't join ${state.preview!.name}. Check your connection and try again.", errorCount: state.errorCount + 1));
+      emit(
+        state.copyWith(
+          step: JoinStep.found,
+          error: t.student.classes.errors.join(name: state.preview!.name),
+          errorCount: state.errorCount + 1,
+        ),
+      );
       return;
     }
     List<StudentAssignment>? work;

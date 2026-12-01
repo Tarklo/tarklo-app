@@ -3,6 +3,9 @@
 
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
+
+import '../state/work_text.dart';
 
 /// Option letters: a, b, c…
 String optionLetter(int i) => i < 26 ? String.fromCharCode(97 + i) : '${i + 1}';
@@ -61,11 +64,12 @@ int wordCount(String text) => text.trim().isEmpty ? 0 : text.trim().split(RegExp
 
 /// "120 words · aim for 150–200", or just the count when there is no range.
 String wordCountLabel(int words, WordRange? range) {
-  final count = '$words ${words == 1 ? 'word' : 'words'}';
+  final count = wordsText(words);
+  final l = t.student.work.counts;
   if (range == null || (range.min == 0 && range.max == 0)) return count;
-  if (range.max <= 0) return '$count · aim for at least ${range.min}';
-  if (range.min <= 0) return '$count · aim for up to ${range.max}';
-  return '$count · aim for ${range.min}–${range.max}';
+  if (range.max <= 0) return l.wordsAtLeast(words: count, min: range.min);
+  if (range.min <= 0) return l.wordsUpTo(words: count, max: range.max);
+  return l.wordsRange(words: count, min: range.min, max: range.max);
 }
 
 final _leadingNumber = RegExp(r'^\s*([-+]?(?:\d[\d,]*)?(?:\.\d*)?(?:[eE][-+]?\d+)?)\s*(.*?)\s*$');
@@ -173,7 +177,7 @@ List<MatchPair> pickMatch(List<MatchPair> pairs, int left, int right, {required 
 /// A short, single-line description of a student's answer (review tables, the Pilo hand-off).
 String answerSummary(StudentQuestion q, Json? response) {
   if (response == null || !isAnswered(q, response)) {
-    return attachmentsOf(response).isNotEmpty ? 'A photo of your working' : '';
+    return attachmentsOf(response).isNotEmpty ? t.student.work.answers.working.photo : '';
   }
   final r = AnswerResponse(response);
   String optionText(int index) {
@@ -188,7 +192,8 @@ String answerSummary(StudentQuestion q, Json? response) {
     QuestionType.subjective => (r.text ?? '').trim(),
     QuestionType.fillBlank => blankIdsOf(q).map((id) => r.blanks[id] ?? '').join(', '),
     QuestionType.match => [
-      for (var i = 0; i < q.left.length; i++) '${rowLetter(i)} → ${r.pairs.where((p) => p.left == i).map((p) => _rightLabel(q, p.right)).join(', ')}',
+      for (var i = 0; i < q.left.length; i++)
+        '${rowLetter(i)} → ${r.pairs.where((p) => p.left == i).map((p) => _rightLabel(q, p.right)).join(', ')}', // i18n-ignore: the student's own answer
     ].join('; '),
     QuestionType.ordering => r.order.map((i) => q.items.where((it) => it.index == i).map((it) => it.text).firstOrNull ?? '').join(' → '),
   };

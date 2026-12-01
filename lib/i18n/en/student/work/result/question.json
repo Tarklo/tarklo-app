@@ -1,0 +1,22 @@
+{
+  "notMarked": "Not marked",
+  "yourAnswer": "Your answer",
+  "markingPoints": "Marking points",
+  "notMarkedYet": "Not marked yet.",
+  "rightAnswer": "Right answer",
+  "partRight": "Part of it is right: {marks} of {points}",
+  "partNotAll": "Not all of it matched the answer",
+  "noMatch": "Didn't match the answer this time",
+  "answerKey": "Answer: {answer}",
+  "practiseThis": "Practise this with Pilo",
+  "askAbout": "Ask about this mark",
+  "askTitle": "Ask {teacher} about {label}",
+  "askBody": "{teacher} sees your answer and the marking points with your question. The mark only changes if your teacher decides.",
+  "askSeed": "Can you explain why this lost a mark?",
+  "askHint": "What do you want to ask?",
+  "cancel": "Cancel",
+  "send": "Send to {teacher}",
+  "sending": "Sending…",
+  "sent": "Sent to {teacher}. You'll see the reply in Doubts.",
+  "openDoubts": "Open in Doubts"
+}

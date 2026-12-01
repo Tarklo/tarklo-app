@@ -1,0 +1,7 @@
+{
+  "started": "{total} पैकी {done} पूर्ण",
+  "notStarted": "सुरू झाले नाही",
+  "marked": "तपासले",
+  "waiting": "गुणांची प्रतीक्षा",
+  "missed": "राहिले"
+}

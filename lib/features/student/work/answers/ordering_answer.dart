@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_logic.dart';
@@ -45,6 +46,7 @@ class _OrderingAnswerState extends State<OrderingAnswer> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.ordering;
     final q = widget.question;
     final order = initialOrder(q, widget.response);
     final confirmed = AnswerResponse(widget.response ?? const {}).order.length == q.items.length;
@@ -77,8 +79,18 @@ class _OrderingAnswerState extends State<OrderingAnswer> {
                   child: Text(text(order[p]), style: TkType.sans(fontSize: 15, color: tk.ink)),
                 ),
                 if (!widget.readOnly) ...[
-                  TkIconButton(icon: LucideIcons.arrowUp, label: 'Move "${text(order[p])}" up', size: 30, onPressed: p == 0 ? null : () => _move(order, p, -1)),
-                  TkIconButton(icon: LucideIcons.arrowDown, label: 'Move "${text(order[p])}" down', size: 30, onPressed: p == order.length - 1 ? null : () => _move(order, p, 1)),
+                  TkIconButton(
+                    icon: LucideIcons.arrowUp,
+                    label: l.up(item: text(order[p])),
+                    size: 30,
+                    onPressed: p == 0 ? null : () => _move(order, p, -1),
+                  ),
+                  TkIconButton(
+                    icon: LucideIcons.arrowDown,
+                    label: l.down(item: text(order[p])),
+                    size: 30,
+                    onPressed: p == order.length - 1 ? null : () => _move(order, p, 1),
+                  ),
                 ],
               ],
             ),
@@ -91,8 +103,8 @@ class _OrderingAnswerState extends State<OrderingAnswer> {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text('Use the arrows to move a step up or down.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
-              if (!confirmed) TkLink(label: 'This order is right', fontSize: 14, onPressed: () => widget.onChanged({'order': order})),
+              Text(l.help, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+              if (!confirmed) TkLink(label: l.right, fontSize: 14, onPressed: () => widget.onChanged({'order': order})),
             ],
           ),
         ],

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../blocs/auth/auth_bloc.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import 'state/today_copy.dart';
 import 'state/today_cubit.dart';
@@ -26,7 +27,7 @@ class StudentTodayView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<TodayCubit, TodayState>(
       builder: (context, state) => switch (state) {
-        TodayLoading() => const TkLoading(label: 'Getting your day ready…'),
+        TodayLoading() => TkLoading(label: context.t.student.today.page.loading),
         TodayError(:final message) => TkErrorState(message: message, onRetry: () => context.read<TodayCubit>().load()),
         TodayLoaded() => _Today(state: state),
       },
@@ -68,7 +69,7 @@ class _Today extends StatelessWidget {
               TkEntrance(
                 offset: -8,
                 child: TkPageTitle(
-                  title: name.isEmpty ? 'Namaste' : 'Namaste, $name',
+                  title: name.isEmpty ? context.t.student.today.page.namaste : context.t.student.today.page.namasteName(name: name),
                   size: MediaQuery.sizeOf(context).width < 600 ? 32 : 40,
                   subtitle: Text(todayLine(today), style: TkType.sans(fontSize: 17, color: tk.inkMuted)),
                 ),

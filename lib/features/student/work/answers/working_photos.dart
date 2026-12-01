@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 /// A picked file's name and bytes.
@@ -11,7 +12,11 @@ typedef PickedFile = ({String name, Uint8List bytes});
 
 /// Opens the file picker for a photo or PDF of the student's working. Null when cancelled.
 Future<PickedFile?> pickWorkingFile() async {
-  final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: const ['png', 'jpg', 'jpeg', 'webp', 'heic', 'pdf'], dialogTitle: 'Add a photo of your working');
+  final file = await FilePicker.pickFile(
+    type: FileType.custom,
+    allowedExtensions: const ['png', 'jpg', 'jpeg', 'webp', 'heic', 'pdf'],
+    dialogTitle: t.student.work.answers.working.pickerTitle,
+  );
   if (file == null) return null;
   return (name: file.name, bytes: await file.readAsBytes());
 }
@@ -63,10 +68,11 @@ class WorkingPhotos extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.working;
     final help = switch (policy.policy) {
-      WorkingMode.required => '$teacher asks for your working on this one.',
-      _ when policy.methodMarks > 0 => '$teacher marks the method too, so a photo of your rough work helps.',
-      _ => 'A photo of your rough work helps $teacher see your method.',
+      WorkingMode.required => l.required(teacher: teacher),
+      _ when policy.methodMarks > 0 => l.method(teacher: teacher),
+      _ => l.optional(teacher: teacher),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,12 +84,12 @@ class WorkingPhotos extends StatelessWidget {
           children: [
             if (!readOnly)
               TkButton(
-                label: attachments.isEmpty ? 'Add a photo of your working' : 'Add another photo',
+                label: attachments.isEmpty ? l.add : l.another,
                 icon: LucideIcons.camera,
                 variant: TkButtonVariant.outline,
                 size: TkButtonSize.sm,
                 busy: busy,
-                busyLabel: 'Adding the photo…',
+                busyLabel: l.adding,
                 onPressed: onAdd == null ? null : () => _pick(context),
               ),
             for (final id in attachments) _Thumb(upload: uploads[id], onRemove: readOnly || onRemove == null ? null : () => onRemove!(id)),
@@ -126,8 +132,9 @@ class _Thumb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.working;
     final u = upload;
-    final name = u == null || u.name.isEmpty ? 'Photo of your working' : u.name;
+    final name = u == null || u.name.isEmpty ? l.photo : u.name;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: TkMotion.reduced(context) ? 1 : .7, end: 1),
       duration: TkMotion.of(context, const Duration(milliseconds: 260)),
@@ -165,7 +172,13 @@ class _Thumb extends StatelessWidget {
                 ],
               ),
             ),
-            if (onRemove != null) TkIconButton(icon: LucideIcons.x, label: 'Remove $name', size: 26, onPressed: onRemove),
+            if (onRemove != null)
+              TkIconButton(
+                icon: LucideIcons.x,
+                label: l.remove(name: name),
+                size: 26,
+                onPressed: onRemove,
+              ),
           ],
         ),
       ),

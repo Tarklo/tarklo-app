@@ -2,12 +2,14 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../answers/answer_input.dart';
 import '../answers/answer_logic.dart';
 import '../answers/response_view.dart';
 import '../state/work_state.dart';
+import '../state/work_text.dart';
 import 'work_header.dart';
 
 /// One marked question for the result: what the student wrote, the marking points met (mint)
@@ -39,7 +41,7 @@ class ResultQuestion extends StatefulWidget {
 
 class _ResultQuestionState extends State<ResultQuestion> {
   bool _asking = false;
-  final _text = TextEditingController(text: 'Can you explain why this lost a mark?');
+  final _text = TextEditingController(text: t.student.work.result.question.askSeed);
 
   @override
   void dispose() {
@@ -50,6 +52,7 @@ class _ResultQuestionState extends State<ResultQuestion> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.result.question;
     final row = widget.row;
     final q = row.question;
     final d = widget.state.detail!;
@@ -63,24 +66,29 @@ class _ResultQuestionState extends State<ResultQuestion> {
         : score >= q.points
         ? (tk.mintSoft, tk.mintInk)
         : (tk.coralSoft, tk.coralInk);
-    final markPill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10)),
-      child: Text(
-        score == null ? 'Not marked' : '${tkMarks(score)} / ${q.points}',
-        style: TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: fg),
+    final markPill = ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 120),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10)),
+        child: Text(
+          score == null ? l.notMarked : '${tkMarks(score)} / ${q.points}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: fg),
+        ),
       ),
     );
 
     final yours = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const TkOverline('Your answer'),
+        TkOverline(l.yourAnswer),
         const SizedBox(height: 6),
         ResponseView(question: q, response: row.answer?.response, uploads: widget.state.uploads),
       ],
     );
-    final points = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [const TkOverline('Marking points'), const SizedBox(height: 6), ..._points(context)]);
+    final points = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TkOverline(l.markingPoints), const SizedBox(height: 6), ..._points(context)]);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
@@ -172,14 +180,14 @@ class _ResultQuestionState extends State<ResultQuestion> {
                     runSpacing: 8,
                     children: [
                       TkButton(
-                        label: 'Practise this with Pilo',
+                        label: l.practiseThis,
                         variant: TkButtonVariant.outline,
                         size: TkButtonSize.sm,
                         onPressed: () => context.go('/student/pilo/question?assignment=${d.id}&question=${q.id}&mode=chat'),
                       ),
                       if (query?.sent != true)
                         TkButton(
-                          label: 'Ask about this mark',
+                          label: l.askAbout,
                           icon: LucideIcons.messageCircleQuestion,
                           variant: TkButtonVariant.outline,
                           size: TkButtonSize.sm,
@@ -205,6 +213,7 @@ class _ResultQuestionState extends State<ResultQuestion> {
   /// Marking points, what went right first.
   List<Widget> _points(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.result.question;
     final row = widget.row;
     final q = row.question;
     final a = row.answer;
@@ -233,20 +242,23 @@ class _ResultQuestionState extends State<ResultQuestion> {
     final keyText = key == null ? null : _keyText(q, key);
     final out = <Widget>[];
     if (score == null) {
-      out.add(Text('Not marked yet.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)));
+      out.add(Text(l.notMarkedYet, style: TkType.sans(fontSize: 14, color: tk.inkMuted)));
     } else if (score >= q.points) {
-      out.add(line(true, 'Right answer'));
+      out.add(line(true, l.rightAnswer));
     } else if (score > 0) {
-      out.add(line(true, 'Part of it is right: ${tkMarksLabel(score)} of ${q.points}'));
-      out.add(line(false, 'Not all of it matched the answer'));
+      out.add(line(true, l.partRight(marks: marksText(score), points: q.points)));
+      out.add(line(false, l.partNotAll));
     } else {
-      out.add(line(false, "Didn't match the answer this time"));
+      out.add(line(false, l.noMatch));
     }
     if (keyText != null && keyText.isNotEmpty) {
       out.add(
         Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: Text('Answer: $keyText', style: TkType.mono(fontSize: 13.5, color: tk.ink)),
+          child: Text(
+            l.answerKey(answer: keyText),
+            style: TkType.mono(fontSize: 13.5, color: tk.ink),
+          ),
         ),
       );
     }
@@ -269,6 +281,7 @@ class _ResultQuestionState extends State<ResultQuestion> {
 
   Widget _composer(BuildContext context, String teacher, MarkQuery? query) {
     final tk = context.tk;
+    final l = context.t.student.work.result.question;
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Container(
@@ -281,29 +294,29 @@ class _ResultQuestionState extends State<ResultQuestion> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Ask $teacher about ${widget.row.label}',
+              l.askTitle(teacher: teacher, label: widget.row.label),
               style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
             ),
             const SizedBox(height: 4),
             Text(
-              '$teacher sees your answer and the marking points with your question. The mark only changes if your teacher decides.',
+              l.askBody(teacher: teacher),
               style: TkType.sans(fontSize: 13, color: tk.inkMuted),
             ),
             const SizedBox(height: 10),
-            TkTextField(controller: _text, label: null, hint: 'What do you want to ask?', maxLines: 4, minLines: 2, error: query?.error),
+            TkTextField(controller: _text, label: null, hint: l.askHint, maxLines: 4, minLines: 2, error: query?.error),
             const SizedBox(height: 10),
             Wrap(
               alignment: WrapAlignment.end,
               spacing: 8,
               runSpacing: 8,
               children: [
-                TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: () => setState(() => _asking = false)),
+                TkButton(label: l.cancel, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: () => setState(() => _asking = false)),
                 TkButton(
-                  label: 'Send to $teacher',
+                  label: l.send(teacher: teacher),
                   icon: LucideIcons.send,
                   size: TkButtonSize.sm,
                   busy: query?.sending == true,
-                  busyLabel: 'Sending…',
+                  busyLabel: l.sending,
                   onPressed: () {
                     if (_text.text.trim().isEmpty) return;
                     widget.onAsk(widget.row.question.id, _text.text);
@@ -319,6 +332,7 @@ class _ResultQuestionState extends State<ResultQuestion> {
 
   Widget _sent(BuildContext context, String teacher, int doubtId) {
     final tk = context.tk;
+    final l = context.t.student.work.result.question;
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Container(
@@ -331,10 +345,10 @@ class _ResultQuestionState extends State<ResultQuestion> {
           children: [
             Icon(LucideIcons.circleCheck, size: 17, color: tk.mintInk),
             Text(
-              "Sent to $teacher. You'll see the reply in Doubts.",
+              l.sent(teacher: teacher),
               style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.mintInk),
             ),
-            TkLink(label: 'Open in Doubts', icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => context.go('/student/doubts?doubt=$doubtId')),
+            TkLink(label: l.openDoubts, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => context.go('/student/doubts?doubt=$doubtId')),
           ],
         ),
       ),

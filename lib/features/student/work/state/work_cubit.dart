@@ -3,17 +3,18 @@ import 'dart:typed_data';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../answers/answer_logic.dart';
 import 'draft_saver.dart';
 import 'work_items.dart';
 import 'work_state.dart';
 
-const loadFailed = "Couldn't load this work. Check your connection and try again.";
-const saveFailed = "Couldn't save your answer. Check your connection; it stays here and saves when you're back.";
-const photoFailed = "Couldn't add the photo. Check your connection and try again.";
-const submitFailed = "Couldn't hand it in. Check your connection and try again.";
-const askFailed = "Couldn't send your message. Check your connection and try again.";
+String get loadFailed => t.student.work.errors.load;
+String get saveFailed => t.student.work.errors.save;
+String get photoFailed => t.student.work.errors.photo;
+String get submitFailed => t.student.work.errors.submit;
+String get askFailed => t.student.work.errors.ask;
 
 /// One piece of the student's work: the attempt with answers saved as they go, hand-in, and the
 /// marked result with "Ask about this mark".
@@ -40,7 +41,7 @@ class WorkCubit extends Cubit<WorkState> {
     try {
       detail = await _api.assignments.myAssignment(assignmentId);
     } on ApiException catch (e) {
-      if (!isClosed) emit(state.copyWith(load: WorkLoad.error, loadError: e.statusCode == 404 ? "This work isn't here any more. Your teacher may have removed it." : loadFailed));
+      if (!isClosed) emit(state.copyWith(load: WorkLoad.error, loadError: e.statusCode == 404 ? t.student.work.errors.gone : loadFailed));
       return;
     }
     if (isClosed) return;
@@ -182,7 +183,7 @@ class WorkCubit extends Cubit<WorkState> {
     if (isClosed) return false;
     if (!saved) {
       if (state.view != WorkView.attempt) return false;
-      emit(state.copyWith(submitting: false, submitError: () => "Some answers haven't saved yet, so nothing was handed in. Check your connection and try again."));
+      emit(state.copyWith(submitting: false, submitError: () => t.student.work.errors.unsaved));
       return false;
     }
     try {
@@ -229,7 +230,7 @@ class WorkCubit extends Cubit<WorkState> {
         state.copyWith(
           queries: {
             ...state.queries,
-            questionId: const MarkQuery(error: askFailed),
+            questionId: MarkQuery(error: askFailed),
           },
         ),
       );

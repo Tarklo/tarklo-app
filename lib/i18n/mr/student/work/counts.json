@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "one": "{n} प्रश्न",
+    "other": "{n} प्रश्न"
+  },
+  "marks": {
+    "one": "{n} गुण",
+    "other": "{n} गुण"
+  },
+  "words": {
+    "one": "{n} शब्द",
+    "other": "{n} शब्द"
+  },
+  "wordsRange": "{words} · {min}–{max} शब्दांचे लक्ष्य ठेवा",
+  "wordsAtLeast": "{words} · किमान {min} चे लक्ष्य ठेवा",
+  "wordsUpTo": "{words} · जास्तीत जास्त {max} पर्यंत लक्ष्य ठेवा"
+}

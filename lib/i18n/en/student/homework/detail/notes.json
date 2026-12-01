@@ -1,0 +1,9 @@
+{
+  "yourTeacher": "your teacher",
+  "yourTeacherCap": "Your teacher",
+  "from": "From {teacher}",
+  "noteFrom": "Note from {teacher}",
+  "piloOn": "Pilo can help with hints on this. It won’t give answers.",
+  "piloOffTest": "Pilo is off for this test.",
+  "piloOff": "Pilo is off for this one."
+}

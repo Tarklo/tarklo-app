@@ -1,0 +1,6 @@
+{
+  "up": "Move \"{item}\" up",
+  "down": "Move \"{item}\" down",
+  "help": "Use the arrows to move a step up or down.",
+  "right": "This order is right"
+}

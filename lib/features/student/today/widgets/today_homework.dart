@@ -3,8 +3,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/today_copy.dart';
+import '../state/today_text.dart';
 import 'today_parts.dart';
 
 /// The next three pieces of homework. In-progress work shows how far along it is; the first one
@@ -17,12 +19,13 @@ class HomeworkSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.student.today.homework;
     return TodayBox(
-      title: 'Homework',
-      linkLabel: 'All homework',
+      title: l.title,
+      linkLabel: l.all,
       linkTo: '/student/homework',
       child: homework.isEmpty
-          ? const TodayEmpty(text: 'Nothing to do right now. New homework shows up here.')
+          ? TodayEmpty(text: l.empty)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [for (var i = 0; i < homework.length; i++) _HomeworkRow(item: homework[i], first: i == 0, resume: i == 0 ? resume : null)],
@@ -41,8 +44,9 @@ class _HomeworkRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.today.homework;
     final doing = item.status == StudentAssignmentStatus.inProgress;
-    final TodayAction action = first ? primaryActionFor(item, resume) : (label: doing ? 'Continue' : 'Start', location: '/student/assignments/${item.id}');
+    final TodayAction action = first ? primaryActionFor(item, resume) : (label: doing ? l.continueWork : l.start, location: '/student/assignments/${item.id}');
     final button = TkButton(
       label: action.label,
       trailingIcon: first ? LucideIcons.arrowRight : null,
@@ -119,7 +123,8 @@ class JustMarkedSection extends StatelessWidget {
     final tk = context.tk;
     final score = item.score;
     final ratio = score == null || item.points == 0 ? 0.0 : score / item.points;
-    final teacher = item.teacherName.isEmpty ? 'Your teacher' : item.teacherName;
+    final l = context.t.student.today.marked;
+    final teacher = item.teacherName.isEmpty ? l.yourTeacher : item.teacherName;
     final note = item.note.trim();
     final ring = TkProgressRing(
       value: ratio,
@@ -141,10 +146,10 @@ class JustMarkedSection extends StatelessWidget {
         const SizedBox(height: 4),
         Text.rich(
           note.isEmpty
-              ? TextSpan(text: '$teacher marked it. Open it to see where your marks came from.')
+              ? TextSpan(text: l.markedIt(teacher: teacher))
               : TextSpan(
                   children: [
-                    TextSpan(text: '$teacher: '),
+                    TextSpan(text: l.teacherSays(teacher: teacher)),
                     TextSpan(
                       text: '“$note”',
                       style: const TextStyle(fontStyle: FontStyle.italic),
@@ -155,9 +160,9 @@ class JustMarkedSection extends StatelessWidget {
         ),
       ],
     );
-    final button = TkButton(label: 'See feedback', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => context.go('/student/assignments/${item.id}'));
+    final button = TkButton(label: l.seeFeedback, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => context.go('/student/assignments/${item.id}'));
     return TodayBox(
-      title: 'Just marked',
+      title: l.title,
       child: LayoutBuilder(
         builder: (context, c) {
           if (c.maxWidth < 460) {
@@ -200,19 +205,20 @@ class PostsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.today.posts;
     return TodayBox(
-      title: 'From your classes',
-      linkLabel: 'All classes',
+      title: l.title,
+      linkLabel: l.all,
       linkTo: '/student/classes',
       child: posts.isEmpty
-          ? const TodayEmpty(text: 'No new posts from your classes.', icon: LucideIcons.usersRound)
+          ? TodayEmpty(text: l.empty, icon: LucideIcons.usersRound)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (var i = 0; i < posts.length; i++)
                   TodayRow(
                     first: i == 0,
-                    label: 'Open ${posts[i].classInfo.name}',
+                    label: l.open(name: posts[i].classInfo.name),
                     onTap: () => context.go('/student/classes?class=${posts[i].classInfo.id}'),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,6 +247,7 @@ class _PostText extends StatelessWidget {
   Widget build(BuildContext context) {
     final post = item.post;
     final title = post.title.trim();
+    final pinned = context.t.student.today.posts.pinned;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -252,12 +259,12 @@ class _PostText extends StatelessWidget {
                 style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
               ),
               TextSpan(
-                text: '  ·  ${classLabel(item.classInfo.subject, item.classInfo.name)} · ${tkAgo(post.createdAt)}',
+                text: '  ·  ${classLabel(item.classInfo.subject, item.classInfo.name)} · ${todayAgo(post.createdAt)}',
                 style: TkType.sans(fontSize: 12.5, color: tk.inkMuted),
               ),
               if (post.pinned)
                 TextSpan(
-                  text: ' · Pinned',
+                  text: ' · $pinned',
                   style: TkType.sans(fontSize: 12.5, color: tk.inkMuted),
                 ),
             ],

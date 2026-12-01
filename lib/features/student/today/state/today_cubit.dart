@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import 'today_copy.dart';
 
 /// What the student's Today shows: loading, an error with a message, or the day.
@@ -47,7 +48,7 @@ class TodayCubit extends Cubit<TodayState> {
 
   final TarkloApi _api;
 
-  static const loadFailedMessage = "Couldn't load your day. Check your connection and try again.";
+  static String get loadFailedMessage => t.student.today.errors.load;
 
   Future<void> load() async {
     if (state is! TodayLoaded) emit(const TodayLoading());
@@ -61,7 +62,7 @@ class TodayCubit extends Cubit<TodayState> {
       return;
     } catch (_) {
       if (isClosed) return;
-      emit(const TodayError(loadFailedMessage));
+      emit(TodayError(loadFailedMessage));
       return;
     }
     if (isClosed) return;

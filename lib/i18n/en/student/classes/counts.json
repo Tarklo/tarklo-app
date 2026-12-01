@@ -1,0 +1,10 @@
+{
+  "questions": {
+    "one": "{n} question",
+    "other": "{n} questions"
+  },
+  "marks": {
+    "one": "{n} mark",
+    "other": "{n} marks"
+  }
+}

@@ -3,25 +3,36 @@
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-const loadClassesError = "Couldn't load your classes. Check your connection and try again.";
-const noClassForCode = 'No class with that code. Check it with your teacher.';
-const codeTooShort = 'Type all 6 letters of the code.';
+import 'classes_text.dart';
+
+String get loadClassesError => t.student.classes.errors.loadClasses;
+String get noClassForCode => t.student.classes.errors.noClassForCode;
+String get codeTooShort => t.student.classes.errors.codeTooShort;
 
 /// The class page's tabs, as they appear in `?tab=`.
 enum StudentClassTab {
-  stream('stream', 'Stream', LucideIcons.messagesSquare),
-  classwork('classwork', 'Classwork', LucideIcons.clipboardList),
-  materials('materials', 'Materials', LucideIcons.folderOpen),
-  people('people', 'People', LucideIcons.users);
+  stream('stream', LucideIcons.messagesSquare),
+  classwork('classwork', LucideIcons.clipboardList),
+  materials('materials', LucideIcons.folderOpen),
+  people('people', LucideIcons.users);
 
-  const StudentClassTab(this.wire, this.label, this.icon);
+  const StudentClassTab(this.wire, this.icon);
 
   final String wire;
-  final String label;
   final IconData icon;
+
+  /// The tab's name in the language showing now.
+  String get label => switch (this) {
+    stream => t.student.classes.tabs.stream,
+    classwork => t.student.classes.tabs.classwork,
+    materials => t.student.classes.tabs.materials,
+    people => t.student.classes.tabs.people,
+  };
 
   static StudentClassTab fromWire(String? wire) => values.firstWhere((t) => t.wire == wire, orElse: () => stream);
 }
@@ -87,7 +98,7 @@ bool isOpenWork(StudentAssignment a) => a.status == StudentAssignmentStatus.todo
 int toDoCount(List<StudentAssignment> all, int classId) => all.where((a) => a.classId == classId && isOpenWork(a)).length;
 
 /// "2 to do" or "All done".
-String toDoLabel(int n) => n == 0 ? 'All done' : '$n to do';
+String toDoLabel(int n) => n == 0 ? t.student.classes.list.allDone : t.student.classes.list.toDo(n: n);
 
 int _byDue(StudentAssignment a, StudentAssignment b) {
   final x = a.dueAt, y = b.dueAt;
@@ -109,8 +120,7 @@ List<StudentAssignment> classworkFor(List<StudentAssignment> all, int classId) {
 }
 
 /// "Worksheet · 10 questions · 20 marks".
-String classworkMeta(StudentAssignment a) =>
-    [a.kind.label, if (a.questionCount > 0) tkCount(a.questionCount, 'question', 'questions'), if (a.points > 0) tkMarksLabel(a.points)].join(' · ');
+String classworkMeta(StudentAssignment a) => [kindText(a.kind), if (a.questionCount > 0) questionsText(a.questionCount), if (a.points > 0) marksText(a.points)].join(' · ');
 
 /// How a piece of work stands for the student. Calm words only: never "overdue".
 class WorkStatus {
@@ -127,47 +137,49 @@ class WorkStatus {
 
 WorkStatus workStatus(StudentAssignment a, {DateTime? now}) {
   final n = now ?? DateTime.now();
+  final l = t.student.classes.status;
   switch (a.status) {
     case StudentAssignmentStatus.todo:
-      return const WorkStatus('To do', LucideIcons.circle, TkTone.cobalt);
+      return WorkStatus(l.todo, LucideIcons.circle, TkTone.cobalt);
     case StudentAssignmentStatus.inProgress:
-      final of = a.questionCount > 0 ? ' · ${a.answered} of ${a.questionCount}' : '';
-      return WorkStatus('Started$of', LucideIcons.penLine, TkTone.cobalt);
+      return WorkStatus(a.questionCount > 0 ? l.startedOf(done: a.answered, total: a.questionCount) : l.started, LucideIcons.penLine, TkTone.cobalt);
     case StudentAssignmentStatus.handedIn:
-      return const WorkStatus('Waiting for marks', LucideIcons.clock, TkTone.neutral);
+      return WorkStatus(l.waiting, LucideIcons.clock, TkTone.neutral);
     case StudentAssignmentStatus.late:
-      return const WorkStatus('Handed in late', LucideIcons.clock, TkTone.neutral);
+      return WorkStatus(l.handedLate, LucideIcons.clock, TkTone.neutral);
     case StudentAssignmentStatus.missing:
       final until = a.lateUntil;
-      final note = until != null && until.isAfter(n) ? 'You can still hand it in until ${tkDate(until)}.' : null;
-      return WorkStatus('Missed', LucideIcons.calendar, TkTone.neutral, note: note);
+      final note = until != null && until.isAfter(n) ? l.canHandIn(date: tkDate(until)) : null;
+      return WorkStatus(l.missed, LucideIcons.calendar, TkTone.neutral, note: note);
     case StudentAssignmentStatus.marked:
       final score = a.score;
-      return WorkStatus(score == null ? 'Marked' : '${tkMarks(score)} / ${tkMarks(a.points)}', LucideIcons.check, TkTone.mint, mono: score != null);
+      return WorkStatus(score == null ? l.marked : '${tkMarks(score)} / ${tkMarks(a.points)}', LucideIcons.check, TkTone.mint, mono: score != null);
   }
 }
 
 /// The due column: "Today, 23:59" for work due today, else "Thu, 3 Dec".
 String dueShort(DateTime? due, {DateTime? now}) {
-  if (due == null) return 'No due date';
-  final rel = tkRelDay(due, now: now);
-  if (rel == 'Today') return 'Today, ${tkTime(due)}';
-  if (rel == 'Tomorrow') return 'Tomorrow, ${tkTime(due)}';
+  final l = t.student.classes.status;
+  if (due == null) return l.noDueDate;
+  final diff = dayDiff(due, now: now);
+  if (diff == 0) return l.todayAt(time: tkTime(due));
+  if (diff == 1) return l.tomorrowAt(time: tkTime(due));
   return tkDate(due);
 }
 
 /// "Ohm's law practice is waiting, due today." — the line under "You're in 10 B".
 String waitingLine(List<StudentAssignment> waiting, String teacher, {DateTime? now}) {
-  if (waiting.isEmpty) {
-    return teacher.isEmpty ? 'Nothing is waiting yet. New homework shows up here.' : 'Nothing is waiting yet. Homework from $teacher shows up here.';
-  }
+  final l = t.student.classes.waiting;
+  if (waiting.isEmpty) return teacher.isEmpty ? l.none : l.noneTeacher(teacher: teacher);
   final first = waiting.first;
-  final due = first.dueAt == null ? '' : ', ${_lowerFirst(tkDue(first.dueAt, now: now))}';
-  final more = waiting.length > 1 ? ' ${waiting.length - 1} more after that.' : '';
-  return '${first.title} is waiting$due.$more';
+  final line = first.dueAt == null
+      ? l.one(title: first.title)
+      : l.oneDue(
+          title: first.title,
+          due: lowerFirst(dueText(first.dueAt, now: now)),
+        );
+  return waiting.length > 1 ? '$line ${l.more(n: waiting.length - 1)}' : line;
 }
-
-String _lowerFirst(String s) => s.isEmpty ? s : '${s[0].toLowerCase()}${s.substring(1)}';
 
 /// Upper-case letters and digits only, at most 6.
 String normaliseCode(String raw) {
@@ -188,13 +200,12 @@ List<Post> pinnedFirst(List<Post> posts) {
 /// "08:10" today, else "Yesterday", "Mon" or "24 Nov".
 String postWhen(DateTime d, {DateTime? now}) {
   final local = d.toLocal();
-  final rel = tkRelDay(local, now: now);
-  return rel == 'Today' ? tkTime(local) : rel;
+  return dayDiff(local, now: now) == 0 ? tkTime(local) : relDayText(local, now: now);
 }
 
 /// Teachers keep their full name; classmates show by first name only.
 String commenterName(UserRef author, ClassSummary k, {String? meId}) {
-  if (meId != null && author.id == meId) return 'You';
+  if (meId != null && author.id == meId) return t.student.classes.page.you;
   final teacherIds = {k.teacher.id, for (final c in k.coTeachers) c.user.id};
   if (teacherIds.contains(author.id)) return author.name;
   final first = author.name.trim().split(RegExp(r'\s+')).first;
@@ -218,7 +229,8 @@ class TimetableRow {
   String toString() => '$label $time';
 }
 
-const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/// "Mon" to "Sun" in the language showing now (1 is Monday, as in [DateTime.weekday]).
+String _weekday(int weekday) => DateFormat('EEE').format(DateTime(2024, 1, weekday));
 
 /// The class's sessions folded into a week: sessions at the same time of day share a row
 /// ("Mon, Wed, Fri · 10:00"); a lone session keeps its title ("Lab · Thu · 12:00").
@@ -230,7 +242,7 @@ List<TimetableRow> timetableFor(List<Session> sessions, int classId) {
   final rows = <(int, String, TimetableRow)>[];
   byTime.forEach((time, list) {
     final weekdays = {for (final s in list) s.startsAt.toLocal().weekday}.toList()..sort();
-    final days = weekdays.map((w) => _days[w - 1]).join(', ');
+    final days = weekdays.map(_weekday).join(', ');
     final title = list.first.title.trim();
     final label = list.length == 1 && title.isNotEmpty ? '$title · $days' : days;
     rows.add((weekdays.first, time, TimetableRow(label, time)));
@@ -241,17 +253,18 @@ List<TimetableRow> timetableFor(List<Session> sessions, int classId) {
 
 /// "PDF · 2.4 MB · Mon", "Video · Ms Iyer · Yesterday", "Link · example.org · 24 Nov".
 String materialMeta(ClassMaterial m, {DateTime? now}) {
-  final when = tkRelDay(m.createdAt.toLocal(), now: now);
+  final when = relDayText(m.createdAt.toLocal(), now: now);
+  final l = t.student.classes.materials;
   switch (m.kind) {
     case MaterialKind.file:
       final u = m.upload;
-      final type = u == null ? 'File' : (u.isPdf ? 'PDF' : (u.isImage ? 'Image' : 'File'));
+      final type = u == null ? l.kindFile : (u.isPdf ? l.kindPdf : (u.isImage ? l.kindImage : l.kindFile));
       return [type, if (u != null && u.sizeBytes > 0) fileSize(u.sizeBytes), when].join(' · ');
     case MaterialKind.video:
-      return ['Video', if (m.author.name.isNotEmpty) m.author.name, when].join(' · ');
+      return [l.kindVideo, if (m.author.name.isNotEmpty) m.author.name, when].join(' · ');
     case MaterialKind.link:
       final host = Uri.tryParse(m.url)?.host ?? '';
-      return ['Link', if (host.isNotEmpty) host.replaceFirst(RegExp(r'^www\.'), ''), when].join(' · ');
+      return [l.kindLink, if (host.isNotEmpty) host.replaceFirst(RegExp(r'^www\.'), ''), when].join(' · ');
   }
 }
 

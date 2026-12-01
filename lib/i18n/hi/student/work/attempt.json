@@ -1,0 +1,15 @@
+{
+  "questions": "प्रश्न",
+  "answeredOf": "{total} में से {answered} के उत्तर दिए",
+  "reviewSubmit": "देखें और जमा करें",
+  "saves": "आपके उत्तर साथ-साथ सहेजे जाते हैं। आप जब चाहें जाकर वापस आ सकते हैं।",
+  "savesBefore": "आपके उत्तर साथ-साथ सहेजे जाते हैं। आप {date} से पहले कभी भी जाकर वापस आ सकते हैं।",
+  "legendAnswered": "उत्तर दिया",
+  "legendNotAnswered": "उत्तर नहीं दिया",
+  "legendFlagged": "जाँचने के लिए चिह्नित",
+  "tileQuestion": "प्रश्न {n}",
+  "tileAnswered": "उत्तर दिया",
+  "tileNotAnswered": "उत्तर नहीं दिया",
+  "tileFlagged": "चिह्नित",
+  "tileCurrent": "अभी यही"
+}

@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../api/api.dart';
+import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/today_copy.dart';
 import 'today_parts.dart';
@@ -14,17 +15,18 @@ class PiloSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.today.pilo;
     void open() => context.go('/student/pilo');
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Stuck? Ask Pilo.',
+          l.title,
           style: TkType.sans(fontSize: 18, fontWeight: FontWeight.w600, color: tk.marigoldInk),
         ),
         const SizedBox(height: 4),
         Text(
-          'Type or talk in Hindi, Hinglish, Tamil or English. Pilo gives hints, not answers.',
+          l.body,
           style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
         ),
         const SizedBox(height: 12),
@@ -32,8 +34,8 @@ class PiloSection extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            TkButton(label: 'Talk to Pilo', icon: LucideIcons.mic, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: open),
-            TkButton(label: 'Type instead', icon: LucideIcons.messageCircle, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: open),
+            TkButton(label: l.talk, icon: LucideIcons.mic, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: open),
+            TkButton(label: l.type, icon: LucideIcons.messageCircle, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: open),
           ],
         ),
       ],
@@ -61,10 +63,11 @@ class TimetableSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.today.timetable;
     return TodayBox(
-      title: 'Today’s classes',
+      title: l.title,
       child: entries.isEmpty
-          ? const TodayEmpty(text: 'No classes on the timetable today.', icon: LucideIcons.calendar)
+          ? TodayEmpty(text: l.empty, icon: LucideIcons.calendar)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -90,6 +93,7 @@ class _SessionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.today.timetable;
     final s = entry.session;
     final name = classLabel(s.subject, s.className);
     final sub = [
@@ -98,9 +102,9 @@ class _SessionRow extends StatelessWidget {
       if (s.material.trim().isNotEmpty) s.material.trim(),
     ].join(' · ');
     final attendance = switch (entry.attendance) {
-      AttendanceStatus.present => const TkPill(label: 'Present', icon: LucideIcons.check, tone: TkTone.mint),
-      AttendanceStatus.late => const TkPill(label: 'Late', icon: LucideIcons.clock),
-      AttendanceStatus.absent => const TkPill(label: 'Absent', icon: LucideIcons.userX),
+      AttendanceStatus.present => TkPill(label: l.present, icon: LucideIcons.check, tone: TkTone.mint),
+      AttendanceStatus.late => TkPill(label: l.late, icon: LucideIcons.clock),
+      AttendanceStatus.absent => TkPill(label: l.absent, icon: LucideIcons.userX),
       null => null,
     };
     return Row(
@@ -126,7 +130,7 @@ class _SessionRow extends StatelessWidget {
             ],
           ),
         ),
-        if (entry.now) ...[const SizedBox(width: 8), const TkPill(label: 'Now', tone: TkTone.cobalt)],
+        if (entry.now) ...[const SizedBox(width: 8), TkPill(label: l.now, tone: TkTone.cobalt)],
         if (attendance != null) ...[const SizedBox(width: 6), attendance],
       ],
     );
@@ -142,10 +146,11 @@ class DoubtsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.today.doubts;
     final latest = doubts.latest;
     return TodayBox(
-      title: 'My doubts',
-      linkLabel: 'All',
+      title: l.title,
+      linkLabel: l.all,
       linkTo: '/student/doubts',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -154,18 +159,25 @@ class DoubtsSection extends StatelessWidget {
             spacing: 8,
             runSpacing: 6,
             children: [
-              TkPill(label: '${doubts.answered} answered', icon: LucideIcons.check, tone: doubts.answered > 0 ? TkTone.mint : TkTone.neutral),
-              TkPill(label: '${doubts.open} open', icon: LucideIcons.clock),
+              TkPill(
+                label: l.answered(n: doubts.answered),
+                icon: LucideIcons.check,
+                tone: doubts.answered > 0 ? TkTone.mint : TkTone.neutral,
+              ),
+              TkPill(
+                label: l.open(n: doubts.open),
+                icon: LucideIcons.clock,
+              ),
             ],
           ),
           const SizedBox(height: 10),
           if (latest.isEmpty)
-            const TodayEmpty(text: 'No doubts yet. When you’re stuck, ask Pilo or your teacher.', icon: LucideIcons.messageCircleQuestion)
+            TodayEmpty(text: l.empty, icon: LucideIcons.messageCircleQuestion)
           else
             for (var i = 0; i < latest.length; i++)
               TodayRow(
                 first: i == 0,
-                label: 'Open doubt: ${latest[i].text}',
+                label: l.openDoubt(text: latest[i].text),
                 onTap: () => context.go('/student/doubts?doubt=${latest[i].id}'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,14 +225,15 @@ class WeekSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.student.today.week;
     final tiles = [
-      _Tile(value: '${week.handedIn}', label: 'Handed in'),
-      _Tile(value: '${week.due}', label: 'Due this week'),
-      _Tile(value: tkPct(week.average), label: week.average == null ? 'Average, once marked' : 'Average'),
-      const _Tile(value: 'Not tracked yet', label: 'With Pilo', small: true),
+      _Tile(value: '${week.handedIn}', label: l.handedIn),
+      _Tile(value: '${week.due}', label: l.due),
+      _Tile(value: tkPct(week.average), label: week.average == null ? l.averageOnceMarked : l.average),
+      _Tile(value: l.notTracked, label: l.withPilo, small: true),
     ];
     return TodayBox(
-      title: 'This week',
+      title: l.title,
       child: LayoutBuilder(
         builder: (context, c) {
           final cols = c.maxWidth >= 520 ? 4 : 2;

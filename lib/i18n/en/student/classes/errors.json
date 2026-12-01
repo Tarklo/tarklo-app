@@ -1,0 +1,17 @@
+{
+  "loadClasses": "Couldn't load your classes. Check your connection and try again.",
+  "noClassForCode": "No class with that code. Check it with your teacher.",
+  "codeTooShort": "Type all 6 letters of the code.",
+  "offline": "Couldn't reach Tarklo. Check your connection and try again.",
+  "join": "Couldn't join {name}. Check your connection and try again.",
+  "mute": "Couldn't mute {title}. Check your connection and try again.",
+  "unmute": "Couldn't unmute {title}. Check your connection and try again.",
+  "leave": "Couldn't leave {title}. Check your connection and try again.",
+  "stream": "Couldn't load the class stream. Check your connection and try again.",
+  "materials": "Couldn't load the materials. Check your connection and try again.",
+  "people": "Couldn't load who's in this class. Check your connection and try again.",
+  "comment": "Couldn't post your comment. Check your connection and try again.",
+  "openFile": "Couldn't open {name}. Check your connection and try again.",
+  "openLink": "Couldn't open this link. Ask your teacher to check it.",
+  "timetable": "Couldn't load the timetable."
+}

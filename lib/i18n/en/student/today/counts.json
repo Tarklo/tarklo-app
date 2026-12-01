@@ -1,0 +1,7 @@
+{
+  "questions": {
+    "one": "{n} question",
+    "other": "{n} questions"
+  },
+  "done": "{done} of {total} done"
+}

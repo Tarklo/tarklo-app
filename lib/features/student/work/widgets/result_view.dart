@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/work_items.dart';
 import '../state/work_state.dart';
+import '../state/work_text.dart';
 import 'result_question.dart';
 import 'work_header.dart';
 
@@ -40,6 +42,7 @@ class _ResultViewState extends State<ResultView> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.result.list;
     final s = widget.state;
     final rows = resultRows(s);
     final lostRows = rows.where((r) => r.lost > 0).toList();
@@ -80,7 +83,7 @@ class _ResultViewState extends State<ResultView> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Question by question',
+                  l.title,
                   style: TkType.sans(fontSize: 18, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
                 TkTabs<bool>(
@@ -88,8 +91,8 @@ class _ResultViewState extends State<ResultView> {
                   selected: _lostOnly,
                   onChanged: (v) => setState(() => _lostOnly = v),
                   tabs: [
-                    TkTab(value: false, label: 'All ${rows.length}'),
-                    const TkTab(value: true, label: 'Where I lost marks'),
+                    TkTab(value: false, label: l.all(n: rows.length)),
+                    TkTab(value: true, label: l.lostOnly),
                   ],
                 ),
               ],
@@ -97,7 +100,7 @@ class _ResultViewState extends State<ResultView> {
             const SizedBox(height: 12),
             if (shown.isEmpty)
               WorkBox(
-                child: TkEmptyState(title: 'No marks lost', body: 'Full marks on every question. Well done.', padding: const EdgeInsets.all(20)),
+                child: TkEmptyState(title: l.noLostTitle, body: l.noLostBody, padding: const EdgeInsets.all(20)),
               ),
             for (var i = 0; i < shown.length; i++)
               Padding(
@@ -123,6 +126,7 @@ class _ScoreBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.result.box;
     final d = state.detail!;
     final score = d.score ?? d.submission?.answers.fold<double>(0, (sum, a) => sum + (a.score ?? 0)) ?? 0;
     final pct = d.percent ?? (d.points == 0 ? 0 : score / d.points * 100);
@@ -149,7 +153,7 @@ class _ScoreBox extends StatelessWidget {
           if (last.length >= 2) ...[
             const SizedBox(height: 2),
             Text(
-              'Your last ${last.length} in ${subjectOf(d)}',
+              l.lastN(n: last.length, subject: subjectOf(d)),
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 13, color: tk.inkMuted),
             ),
@@ -186,6 +190,7 @@ class _NoteBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.result.box;
     final d = state.detail!;
     final note = (d.submission?.note.trim().isNotEmpty == true ? d.submission!.note : d.note).trim();
     final teacher = teacherOf(d, capital: true);
@@ -210,7 +215,10 @@ class _NoteBox extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (note.isNotEmpty) ...[
-                  Text('${teacherOf(d, capital: true)}’s note', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                  Text(
+                    l.noteFrom(teacher: teacherOf(d, capital: true)),
+                    style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     '“$note”',
@@ -220,11 +228,14 @@ class _NoteBox extends StatelessWidget {
                 ],
                 if (totalLost == 0)
                   Text(
-                    'Full marks on every question.',
+                    l.fullMarks,
                     style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.mintInk),
                   )
                 else ...[
-                  Text('Where the ${tkMarksLabel(totalLost)} went', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                  Text(
+                    l.whereWent(marks: marksText(totalLost)),
+                    style: TkType.sans(fontSize: 12, color: tk.inkMuted),
+                  ),
                   const SizedBox(height: 6),
                   for (final r in lostRows.take(6))
                     Padding(
@@ -232,7 +243,7 @@ class _NoteBox extends StatelessWidget {
                       child: Row(
                         children: [
                           SizedBox(
-                            width: 150,
+                            width: MediaQuery.sizeOf(context).width < 720 ? 120 : 150,
                             child: Text(
                               '${r.label} · ${typeLabelOf(r.question)}',
                               maxLines: 1,
@@ -245,7 +256,15 @@ class _NoteBox extends StatelessWidget {
                             child: TkMeter(value: r.lost / totalLost, height: 8, color: tk.coral),
                           ),
                           const SizedBox(width: 10),
-                          Text(tkMarksLabel(r.lost), style: TkType.mono(fontSize: 12.5, color: tk.inkMuted)),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 90),
+                            child: Text(
+                              marksText(r.lost),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TkType.mono(fontSize: 12.5, color: tk.inkMuted),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -269,6 +288,7 @@ class _PiloBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.result.box;
     return WorkBox(
       color: tk.marigoldSoft,
       child: Column(
@@ -280,21 +300,21 @@ class _PiloBox extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Get those ${tkMarksLabel(lost)} back',
+                  l.getBack(marks: marksText(lost)),
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
-          Text('Pilo can make a short practice on exactly what you lost.', style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 1.45)),
+          Text(l.piloOffer, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 1.45)),
           const SizedBox(height: 12),
-          TkButton(label: 'Practise with Pilo', variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: onPractise),
+          TkButton(label: l.practise, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: onPractise),
           RevealSize(
             child: open
-                ? const Padding(
-                    padding: EdgeInsets.only(top: 12),
-                    child: PiloNotConnected(compact: true, message: "Pilo isn't connected yet, so it can't make this practice. You can still ask your teacher about a mark below."),
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: PiloNotConnected(compact: true, message: l.piloOff),
                   )
                 : const SizedBox(width: double.infinity),
           ),

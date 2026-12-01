@@ -1,0 +1,7 @@
+{
+  "none": "Nothing is waiting yet. New homework shows up here.",
+  "noneTeacher": "Nothing is waiting yet. Homework from {teacher} shows up here.",
+  "one": "{title} is waiting.",
+  "oneDue": "{title} is waiting, {due}.",
+  "more": "{n} more after that."
+}

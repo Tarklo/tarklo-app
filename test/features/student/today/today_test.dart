@@ -115,7 +115,7 @@ void main() {
       final (api, _) = fakeApi((o) async => throw DioException.connectionError(requestOptions: o, reason: 'refused'));
       final cubit = TodayCubit(api: api);
       await cubit.load();
-      expect(cubit.state, const TodayError(TodayCubit.loadFailedMessage));
+      expect(cubit.state, TodayError(TodayCubit.loadFailedMessage));
       await cubit.close();
     });
 

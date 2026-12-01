@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "one": "{n} வினா",
+    "other": "{n} வினாக்கள்"
+  },
+  "marks": {
+    "one": "{n} மதிப்பெண்",
+    "other": "{n} மதிப்பெண்கள்"
+  },
+  "things": {
+    "one": "{n} வேலை",
+    "other": "{n} வேலைகள்"
+  },
+  "aboutMinutes": "சுமார் {n} நிமிடம்",
+  "aboutHours": "சுமார் {h} மணி",
+  "aboutHoursMinutes": "சுமார் {h} மணி {m} நிமிடம்"
+}

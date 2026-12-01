@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
@@ -18,8 +19,9 @@ class ClassworkTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const PaperBox(
-        child: QuietEmpty(icon: LucideIcons.clipboardList, title: 'No classwork yet', body: 'Homework, tests and practice from this class show up here.'),
+      final l = context.t.student.classes.classwork;
+      return PaperBox(
+        child: QuietEmpty(icon: LucideIcons.clipboardList, title: l.emptyTitle, body: l.emptyBody),
       );
     }
     return PaperBox(

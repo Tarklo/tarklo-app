@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/class_detail_cubit.dart';
@@ -21,6 +22,7 @@ class MaterialsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final list = materials.data ?? const <ClassMaterial>[];
+    final l = context.t.student.classes.materials;
     return PaperBox(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
       child: sectionBody(
@@ -28,7 +30,7 @@ class MaterialsTab extends StatelessWidget {
         error: materials.status == LoadStatus.error ? materials.error : null,
         onRetry: onRetry,
         empty: list.isEmpty,
-        emptyState: const QuietEmpty(icon: LucideIcons.folderOpen, title: 'No materials yet', body: 'Notes, videos and links from your teacher show up here.'),
+        emptyState: QuietEmpty(icon: LucideIcons.folderOpen, title: l.emptyTitle, body: l.emptyBody),
         loaded: () => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -75,7 +77,7 @@ class _MaterialRowState extends State<MaterialRow> {
       final m = widget.material;
       setState(() {
         _errors++;
-        _error = m.kind == MaterialKind.file ? "Couldn't open ${m.title}. Check your connection and try again." : "Couldn't open this link. Ask your teacher to check it.";
+        _error = m.kind == MaterialKind.file ? t.student.classes.errors.openFile(name: m.title) : t.student.classes.errors.openLink;
       });
     } finally {
       if (mounted) setState(() => _opening = false);
@@ -86,16 +88,17 @@ class _MaterialRowState extends State<MaterialRow> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final m = widget.material;
+    final l = context.t.student.classes.materials;
     final actions = Wrap(
       spacing: 6,
       runSpacing: 6,
       children: [
         _AskPiloButton(active: _pilo, onPressed: () => setState(() => _pilo = !_pilo)),
         TkButton(
-          label: 'Open',
+          label: l.open,
           icon: m.kind == MaterialKind.file ? LucideIcons.download : LucideIcons.externalLink,
           busy: _opening,
-          busyLabel: 'Opening…',
+          busyLabel: l.opening,
           variant: TkButtonVariant.outline,
           size: TkButtonSize.sm,
           onPressed: _open,
@@ -167,10 +170,7 @@ class _MaterialRowState extends State<MaterialRow> {
                         PiloMascot(state: MascotState.waiting, size: 34, disc: true),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: PiloNotConnected(
-                            compact: true,
-                            message: "Pilo isn't connected yet, so it can't talk you through ${m.title}. Your teacher can still help: ask them from Doubts.",
-                          ),
+                          child: PiloNotConnected(compact: true, message: l.piloOff(title: m.title)),
                         ),
                       ],
                     ),
@@ -192,9 +192,10 @@ class _AskPiloButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final label = context.t.student.classes.materials.askPilo;
     return TkPressable(
       onTap: onPressed,
-      semanticLabel: 'Ask Pilo about it',
+      semanticLabel: label,
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
         curve: TkMotion.easeOut,
@@ -210,9 +211,13 @@ class _AskPiloButton extends StatelessWidget {
           children: [
             TkSpark(size: 16, color: tk.marigoldInk),
             const SizedBox(width: 8),
-            Text(
-              'Ask Pilo about it',
-              style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
+              ),
             ),
           ],
         ),

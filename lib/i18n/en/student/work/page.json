@@ -1,0 +1,11 @@
+{
+  "loading": "Opening your work…",
+  "handedIn": "Handed in",
+  "handedInOn": "handed in {date}",
+  "backToHomework": "Back to homework",
+  "noQuestionsTitle": "No questions here yet.",
+  "noQuestionsBody": "Your teacher hasn’t added any questions to this one.",
+  "missedUntil": "Missed · {teacher} accepts it until {date}",
+  "missedStill": "Missed · you can still hand it in",
+  "piloOff": "Pilo is off for this {kind}"
+}

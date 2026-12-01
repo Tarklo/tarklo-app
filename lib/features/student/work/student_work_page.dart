@@ -3,12 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'state/draft_saver.dart';
 import 'state/work_cubit.dart';
 import 'state/work_items.dart';
 import 'state/work_state.dart';
+import 'state/work_text.dart';
 import 'widgets/attempt_navigator.dart';
 import 'widgets/handed_in_view.dart';
 import 'widgets/question_card.dart';
@@ -55,7 +57,7 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
 
   Future<void> _submit() async {
     if (await _cubit.submit() && mounted) {
-      TkToast.show(context, 'Handed in');
+      TkToast.show(context, context.t.student.work.page.handedIn);
       _go(const DoneStep());
     }
   }
@@ -70,7 +72,7 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
           padding: const EdgeInsets.only(top: 8),
           child: TkPageFrame(
             child: switch (s.load) {
-              WorkLoad.loading => const TkLoading(label: 'Opening your work…'),
+              WorkLoad.loading => TkLoading(label: context.t.student.work.page.loading),
               WorkLoad.error => TkErrorState(message: s.loadError ?? loadFailed, onRetry: _cubit.load),
               WorkLoad.loaded => _loaded(context, s),
             },
@@ -82,6 +84,7 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
 
   Widget _loaded(BuildContext context, WorkState s) {
     final d = s.detail!;
+    final l = context.t.student.work.page;
     final subject = subjectOf(d);
     final teacher = teacherOf(d, capital: true);
     switch (s.view) {
@@ -90,7 +93,10 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            WorkHeader(title: d.title, subtitle: [subject, teacher, if (at != null) 'handed in ${tkDate(at)}'].join(' · ')),
+            WorkHeader(
+              title: d.title,
+              subtitle: [subject, teacher, if (at != null) l.handedInOn(date: tkDate(at))].join(' · '),
+            ),
             ResultView(state: s, onAsk: _cubit.askAboutMark),
           ],
         );
@@ -98,7 +104,7 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            WorkHeader(title: d.title, subtitle: [subject, teacher, tkCount(s.items.length, 'question', 'questions'), tkMarksLabel(d.points)].join(' · ')),
+            WorkHeader(title: d.title, subtitle: [subject, teacher, questionsText(s.items.length), marksText(d.points)].join(' · ')),
             HandedInView(state: s, justNow: widget.step == 'done'),
           ],
         );
@@ -109,12 +115,13 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
 
   Widget _attempt(BuildContext context, WorkState s) {
     final tk = context.tk;
+    final l = context.t.student.work.page;
     final d = s.detail!;
     if (s.items.isEmpty) {
       return Column(
         children: [
           WorkHeader(title: d.title, subtitle: subjectOf(d)),
-          const TkEmptyState(title: 'No questions here yet.', body: 'Your teacher hasn’t added any questions to this one.'),
+          TkEmptyState(title: l.noQuestionsTitle, body: l.noQuestionsBody),
         ],
       );
     }
@@ -125,18 +132,19 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
     final subtitle = [
       subjectOf(d),
       teacherOf(d, capital: true),
-      tkCount(s.items.length, 'question', 'questions'),
-      tkMarksLabel(d.points),
-      if (missed)
-        late != null && late.isAfter(DateTime.now()) ? 'Missed · ${teacherOf(d, capital: true)} accepts it until ${tkDate(late)}' : 'Missed · you can still hand it in'
-      else
-        tkDue(d.dueAt),
+      questionsText(s.items.length),
+      marksText(d.points),
+      if (missed) late != null && late.isAfter(DateTime.now()) ? l.missedUntil(teacher: teacherOf(d, capital: true), date: tkDate(late)) : l.missedStill else dueText(d.dueAt),
     ].join(' · ');
     final header = WorkHeader(
       title: d.title,
       subtitle: subtitle,
       trailing: [
-        if (!d.piloHints) TkPill(icon: LucideIcons.lock, label: 'Pilo is off for this ${d.kind.label.toLowerCase()}'),
+        if (!d.piloHints)
+          TkPill(
+            icon: LucideIcons.lock,
+            label: l.piloOff(kind: kindText(d.kind).toLowerCase()),
+          ),
         SaveIndicator(status: s.save, anySaved: s.responses.isNotEmpty, onRetry: _cubit.saveNow),
       ],
     );
@@ -173,7 +181,7 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
                     Expanded(
                       child: Text(s.saveError!, style: TkType.sans(fontSize: 14, color: tk.ink)),
                     ),
-                    TkLink(label: 'Try again', fontSize: 14, onPressed: _cubit.saveNow),
+                    TkLink(label: context.t.student.work.save.tryAgain, fontSize: 14, onPressed: _cubit.saveNow),
                   ],
                 ),
               ),

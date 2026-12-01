@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "one": "{n} question",
+    "other": "{n} questions"
+  },
+  "marks": {
+    "one": "{n} mark",
+    "other": "{n} marks"
+  },
+  "things": {
+    "one": "{n} thing",
+    "other": "{n} things"
+  },
+  "aboutMinutes": "about {n} min",
+  "aboutHours": "about {h} h",
+  "aboutHoursMinutes": "about {h} h {m} min"
+}

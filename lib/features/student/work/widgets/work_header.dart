@@ -2,12 +2,14 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/draft_saver.dart';
+import '../state/work_text.dart';
 
 /// "Ms Iyer", or "your teacher" when the server has no name.
-String teacherOf(StudentAssignment a, {bool capital = false}) => a.teacherName.trim().isNotEmpty ? a.teacherName.trim() : (capital ? 'Your teacher' : 'your teacher');
+String teacherOf(StudentAssignment a, {bool capital = false}) => a.teacherName.trim().isNotEmpty ? a.teacherName.trim() : teacherFallback(capital: capital);
 
 /// "Physics", falling back to the class name.
 String subjectOf(StudentAssignment a) => a.classSubject.trim().isNotEmpty ? a.classSubject.trim() : a.className;
@@ -27,7 +29,7 @@ class WorkHeader extends StatelessWidget {
     final heading = Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        TkIconButton(icon: LucideIcons.arrowLeft, label: 'Back to homework', onPressed: () => context.go('/student/homework')),
+        TkIconButton(icon: LucideIcons.arrowLeft, label: context.t.student.work.page.backToHomework, onPressed: () => context.go('/student/homework')),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
@@ -87,6 +89,7 @@ class SaveIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.save;
     final style = TkType.sans(fontSize: 13, color: tk.inkMuted);
     final Widget child = switch (status) {
       SaveStatus.saving => Row(
@@ -95,7 +98,7 @@ class SaveIndicator extends StatelessWidget {
         children: [
           SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2, color: tk.inkMuted)),
           const SizedBox(width: 6),
-          Text('Saving…', style: style),
+          Text(l.saving, style: style),
         ],
       ),
       SaveStatus.failed => Row(
@@ -104,8 +107,8 @@ class SaveIndicator extends StatelessWidget {
         children: [
           Icon(LucideIcons.cloudOff, size: 15, color: tk.danger),
           const SizedBox(width: 6),
-          Text('Not saved yet', style: style.copyWith(color: tk.danger)),
-          if (onRetry != null) ...[const SizedBox(width: 8), TkLink(label: 'Try again', fontSize: 13, onPressed: onRetry)],
+          Text(l.notSaved, style: style.copyWith(color: tk.danger)),
+          if (onRetry != null) ...[const SizedBox(width: 8), TkLink(label: l.tryAgain, fontSize: 13, onPressed: onRetry)],
         ],
       ),
       _ when status == SaveStatus.saved || anySaved => Row(
@@ -114,7 +117,7 @@ class SaveIndicator extends StatelessWidget {
         children: [
           Icon(LucideIcons.cloudCheck, size: 15, color: tk.mintInk),
           const SizedBox(width: 6),
-          Text('Saved', style: style),
+          Text(l.saved, style: style),
         ],
       ),
       _ => const SizedBox.shrink(key: ValueKey('none')),

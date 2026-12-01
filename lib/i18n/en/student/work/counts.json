@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "one": "{n} question",
+    "other": "{n} questions"
+  },
+  "marks": {
+    "one": "{n} mark",
+    "other": "{n} marks"
+  },
+  "words": {
+    "one": "{n} word",
+    "other": "{n} words"
+  },
+  "wordsRange": "{words} · aim for {min}–{max}",
+  "wordsAtLeast": "{words} · aim for at least {min}",
+  "wordsUpTo": "{words} · aim for up to {max}"
+}

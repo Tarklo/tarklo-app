@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'answer_field.dart';
@@ -53,6 +54,7 @@ class _WrittenAnswerState extends State<WrittenAnswer> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.answers.written;
     final range = widget.question.expectedWords;
     final hasRange = range != null && (range.min > 0 || range.max > 0);
     final essay = widget.question.preset == Preset.essay || hasRange;
@@ -64,8 +66,8 @@ class _WrittenAnswerState extends State<WrittenAnswer> {
       children: [
         AnswerField(
           controller: _text,
-          label: 'Your answer',
-          hint: widget.compact ? 'Working and answer' : 'Write your answer',
+          label: l.label,
+          hint: widget.compact ? l.hintCompact : l.hint,
           minLines: essay ? 10 : (widget.compact ? 3 : 6),
           maxLines: null,
           radius: 16,

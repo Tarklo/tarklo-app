@@ -1,0 +1,13 @@
+{
+  "todo": "करायचे",
+  "started": "सुरू केले",
+  "startedOf": "सुरू केले · {total} पैकी {done}",
+  "waiting": "गुणांची प्रतीक्षा",
+  "handedLate": "उशिरा जमा केले",
+  "missed": "राहिले",
+  "marked": "तपासले",
+  "canHandIn": "तुम्ही हे {date} पर्यंत अजूनही जमा करू शकता.",
+  "noDueDate": "अंतिम तारीख नाही",
+  "todayAt": "आज, {time}",
+  "tomorrowAt": "उद्या, {time}"
+}

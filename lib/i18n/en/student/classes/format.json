@@ -1,0 +1,15 @@
+{
+  "relDay": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday"
+  },
+  "due": {
+    "none": "No due date",
+    "todayAt": "Due today, {time}",
+    "tomorrowAt": "Due tomorrow, {time}",
+    "on": "Due {date}",
+    "closedYesterday": "Closed yesterday",
+    "closed": "Closed {date}"
+  }
+}

@@ -4,12 +4,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../answers/answer_input.dart';
 import '../answers/answer_logic.dart';
 import '../answers/working_photos.dart';
 import '../state/work_items.dart';
+import '../state/work_text.dart';
 import '../state/work_state.dart';
 import 'work_header.dart';
 
@@ -77,7 +79,7 @@ class QuestionCard extends StatelessWidget {
                 child: Text('· ${item.typeLabel}', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
               ),
               const Spacer(),
-              Text(tkMarksLabel(item.points), style: TkType.mono(fontSize: 13, color: tk.ink)),
+              Text(marksText(item.points), style: TkType.mono(fontSize: 13, color: tk.ink)),
             ],
           ),
           if (item.isGroup) ..._group(context, teacher) else ..._single(context, item.first, teacher),
@@ -85,7 +87,7 @@ class QuestionCard extends StatelessWidget {
             const SizedBox(height: 18),
             Align(
               alignment: Alignment.centerLeft,
-              child: PiloChip(label: 'Get a hint from Pilo', onTap: () => onHint!(item.first.id)),
+              child: PiloChip(label: context.t.student.work.question.hint, onTap: () => onHint!(item.first.id)),
             ),
           ],
           const SizedBox(height: 20),
@@ -155,7 +157,7 @@ class QuestionCard extends StatelessWidget {
                         : Text(item.parts[i].text, style: TkType.sans(fontSize: 17, color: tk.ink).copyWith(height: 1.5)),
                   ),
                   const SizedBox(width: 10),
-                  Text(tkMarksLabel(item.parts[i].points), style: TkType.mono(fontSize: 13, color: tk.inkMuted).copyWith(height: 1.9)),
+                  Text(marksText(item.parts[i].points), style: TkType.mono(fontSize: 13, color: tk.inkMuted).copyWith(height: 1.9)),
                 ],
               ),
               const SizedBox(height: 10),
@@ -197,15 +199,24 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final prev = TkButton(label: 'Previous', icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: onPrev);
+    final l = context.t.student.work;
+    final prev = TkButton(label: l.question.previous, icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: onPrev);
     final flag = _FlagButton(flagged: flagged, onTap: onFlag);
-    final next = TkButton(label: isLast ? 'Review and submit' : 'Next', trailingIcon: LucideIcons.arrowRight, onPressed: onNext);
+    final next = TkButton(label: isLast ? l.attempt.reviewSubmit : l.question.next, trailingIcon: LucideIcons.arrowRight, onPressed: onNext);
     return LayoutBuilder(
       builder: (context, c) {
         if (c.maxWidth < 520) {
           return Wrap(spacing: 10, runSpacing: 10, alignment: WrapAlignment.spaceBetween, children: [prev, flag, next]);
         }
-        return Row(children: [prev, const SizedBox(width: 10), flag, const Spacer(), next]);
+        return Row(
+          children: [
+            prev,
+            const SizedBox(width: 10),
+            Flexible(child: flag),
+            const Spacer(),
+            next,
+          ],
+        );
       },
     );
   }
@@ -220,11 +231,12 @@ class _FlagButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.student.work.question;
     return Semantics(
       toggled: flagged,
       child: TkPressable(
         onTap: onTap,
-        semanticLabel: flagged ? 'Flagged to check. Remove the flag' : 'Flag to check',
+        semanticLabel: flagged ? l.flagOff : l.flag,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
           height: 42,
@@ -239,9 +251,13 @@ class _FlagButton extends StatelessWidget {
             children: [
               Icon(LucideIcons.flag, size: 18, color: tk.ink),
               const SizedBox(width: 8),
-              Text(
-                flagged ? 'Flagged' : 'Flag to check',
-                style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
+              Flexible(
+                child: Text(
+                  flagged ? l.flagged : l.flag,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
+                ),
               ),
             ],
           ),

@@ -1,0 +1,12 @@
+{
+  "type": "Type",
+  "questions": "Questions",
+  "time": "Time",
+  "timeValue": "About {n} minutes",
+  "score": "Score",
+  "why": "Why",
+  "whyValue": "Sent after one of your doubts",
+  "lateWork": "Late work",
+  "lateStill": "{teacher} still accepts it",
+  "lateUntil": "{teacher} accepts it until {date}"
+}

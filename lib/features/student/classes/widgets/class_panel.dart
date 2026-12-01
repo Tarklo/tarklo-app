@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/class_detail_cubit.dart';
@@ -79,7 +80,7 @@ class _ClassPanelState extends State<ClassPanel> {
     try {
       await widget.opener(m);
     } catch (_) {
-      if (mounted) setState(() => _attachmentError = "Couldn't open $name. Check your connection and try again.");
+      if (mounted) setState(() => _attachmentError = t.student.classes.errors.openFile(name: name));
     }
   }
 
