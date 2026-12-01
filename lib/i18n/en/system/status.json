@@ -1,0 +1,41 @@
+{
+  "goToToday": "Go to Today",
+  "tryAgain": "Try again",
+  "trying": "Trying",
+  "goBack": "Go back",
+  "continueButton": "Continue",
+  "copy": "Copy",
+  "copyCode": "Copy error code",
+  "codeCopied": "Error code copied",
+  "errorId": "Error {id}",
+  "typeAll": "Type all {n} letters",
+  "joinWithCode": "Join with code",
+  "notFound": {
+    "title": "This page isn't here",
+    "body": "The link may be old, or the page was moved or deleted. Nothing you did went wrong."
+  },
+  "serverError": {
+    "title": "Something went wrong on our side",
+    "body": "We couldn't load this page. Try again in a moment.",
+    "contact": "If it keeps happening, send this code to support@tarklo.app."
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "This page needs the internet. Check your connection, then try again.",
+    "backTitle": "You're back online",
+    "backBody": "Tarklo can reach the server again."
+  },
+  "maintenance": {
+    "title": "Tarklo is being updated",
+    "soon": "We'll be back soon. Nothing is lost.",
+    "by": "We'll be back by {time}. Nothing is lost."
+  },
+  "noAccess": {
+    "title": "You don't have access to this",
+    "body": "It belongs to a class you're not in, or its owner hasn't shared it with you."
+  },
+  "expiredLink": {
+    "title": "This invite link has expired",
+    "body": "Class links stop working after 7 days, or when the teacher makes a new code. Ask for a new one, or type the code from the board."
+  }
+}

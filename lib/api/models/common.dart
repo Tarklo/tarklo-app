@@ -1,4 +1,5 @@
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 
 /// Anything a bank, paper or assignment can hold: a [QuestionType] or [ItemType.group].
 ///
@@ -42,20 +43,33 @@ sealed class ItemType {
 }
 
 enum QuestionType implements ItemType {
-  mcq('mcq', 'MCQ', 'circle-dot'),
-  msq('msq', 'MSQ', 'square-check'),
-  nat('nat', 'Numerical', 'hash'),
-  subjective('subjective', 'Written', 'align-left'),
-  fillBlank('fill_blank', 'Fill in the blanks', 'text-cursor-input'),
-  match('match', 'Match the following', 'git-compare-arrows'),
-  ordering('ordering', 'Put in order', 'list-ordered');
+  mcq('mcq', 'circle-dot'),
+  msq('msq', 'square-check'),
+  nat('nat', 'hash'),
+  subjective('subjective', 'align-left'),
+  fillBlank('fill_blank', 'text-cursor-input'),
+  match('match', 'git-compare-arrows'),
+  ordering('ordering', 'list-ordered');
 
-  const QuestionType(this.wire, this.label, this.iconName);
+  const QuestionType(this.wire, this.iconName);
 
   @override
   final String wire;
+
+  /// "MCQ", "Numerical", "Fill in the blanks"…: in the language showing now.
   @override
-  final String label;
+  String get label {
+    final l = t.common.enums.questionType;
+    return switch (this) {
+      mcq => l.mcq,
+      msq => l.msq,
+      nat => l.nat,
+      subjective => l.subjective,
+      fillBlank => l.fillBlank,
+      match => l.match,
+      ordering => l.ordering,
+    };
+  }
 
   /// Lucide icon name, e.g. "circle-dot".
   @override
@@ -82,14 +96,16 @@ enum QuestionType implements ItemType {
 
 /// The one non-question [ItemType]; use [ItemType.group].
 enum GroupItemType implements ItemType {
-  group('group', 'Question group', 'layers');
+  group('group', 'layers');
 
-  const GroupItemType(this.wire, this.label, this.iconName);
+  const GroupItemType(this.wire, this.iconName);
 
   @override
   final String wire;
+
+  /// "Question group", in the language showing now.
   @override
-  final String label;
+  String get label => t.common.enums.questionType.group;
   @override
   final String iconName;
 
@@ -108,15 +124,22 @@ enum GroupItemType implements ItemType {
 
 /// Stored difficulty normalised to lower case; [none] is the empty string.
 enum Difficulty {
-  easy('easy', 'Easy'),
-  medium('medium', 'Medium'),
-  hard('hard', 'Hard'),
-  none('', '');
+  easy('easy'),
+  medium('medium'),
+  hard('hard'),
+  none('');
 
-  const Difficulty(this.wire, this.label);
+  const Difficulty(this.wire);
 
   final String wire;
-  final String label;
+
+  /// "Easy", "Medium", "Hard" (empty for [none]), in the language showing now.
+  String get label => switch (this) {
+    easy => t.common.enums.difficulty.easy,
+    medium => t.common.enums.difficulty.medium,
+    hard => t.common.enums.difficulty.hard,
+    none => '',
+  };
 
   static Difficulty fromWire(Object? wire) {
     final normalised = wire?.toString().trim().toLowerCase();
@@ -140,21 +163,28 @@ enum SubmissionStatus {
 
 /// A ready-made format on an existing type; [none] is the empty string.
 enum Preset {
-  none('', ''),
+  none(''),
 
   /// MCQ with exactly two options.
-  trueFalse('true_false', 'True or false'),
+  trueFalse('true_false'),
 
   /// MCQ with the four standard options.
-  assertionReason('assertion_reason', 'Assertion and reason'),
+  assertionReason('assertion_reason'),
 
   /// Subjective with expected words.
-  essay('essay', 'Essay');
+  essay('essay');
 
-  const Preset(this.wire, this.label);
+  const Preset(this.wire);
 
   final String wire;
-  final String label;
+
+  /// "True or false", "Essay"… (empty for [none]), in the language showing now.
+  String get label => switch (this) {
+    none => '',
+    trueFalse => t.common.enums.preset.trueFalse,
+    assertionReason => t.common.enums.preset.assertionReason,
+    essay => t.common.enums.preset.essay,
+  };
 
   static Preset fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => none);
 }

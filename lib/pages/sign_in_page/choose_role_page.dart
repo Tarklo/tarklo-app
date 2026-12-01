@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/theme/tarklo_theme.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -63,7 +64,10 @@ class ChooseRolePage extends StatelessWidget {
                             child: Icon(LucideIcons.userRound, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
-                          Text('Teacher', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
+                          Text(
+                            context.t.shell.roles.teacher,
+                            style: LocaleSettings.currentLocale.script(GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
+                          ),
                         ],
                       ),
                     ),
@@ -92,7 +96,10 @@ class ChooseRolePage extends StatelessWidget {
                             child: Icon(LucideIcons.graduationCap, size: 100, color: Colors.white),
                           ),
                           const SizedBox(height: 20),
-                          Text('Student', style: GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
+                          Text(
+                            context.t.shell.roles.student,
+                            style: LocaleSettings.currentLocale.script(GoogleFonts.bricolageGrotesque(fontSize: 32, fontWeight: FontWeight.w400)),
+                          ),
                         ],
                       ),
                     ),

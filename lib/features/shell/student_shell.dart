@@ -4,20 +4,25 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../blocs/auth/auth_bloc.dart';
+import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
 import 'app_shell.dart';
 import 'notifications_bell.dart';
 
-/// The student's sections, in dock order. Pilo's tab carries the marigold dot.
+/// The student's sections, in dock order. Pilo's tab carries the marigold dot. Read while a screen
+/// draws: the names are in the language showing at that moment.
 abstract final class StudentSection {
-  static const all = [
-    ShellSection('/student', 'Today', LucideIcons.house),
-    ShellSection('/student/homework', 'Homework', LucideIcons.clipboardList),
-    ShellSection('/student/classes', 'Classes', LucideIcons.usersRound),
-    ShellSection('/student/progress', 'Progress', LucideIcons.chartLine, onPhone: false),
-    ShellSection('/student/pilo', 'Pilo', LucideIcons.messageCircle, dot: true),
-    ShellSection('/student/doubts', 'Doubts', LucideIcons.messageCircleQuestion),
-  ];
+  static List<ShellSection> get all {
+    final l = t.shell.nav;
+    return [
+      ShellSection('/student', l.today, LucideIcons.house),
+      ShellSection('/student/homework', l.homework, LucideIcons.clipboardList),
+      ShellSection('/student/classes', l.classes, LucideIcons.usersRound),
+      ShellSection('/student/progress', l.progress, LucideIcons.chartLine, onPhone: false),
+      ShellSection('/student/pilo', 'Pilo', LucideIcons.messageCircle, dot: true), // i18n-ignore
+      ShellSection('/student/doubts', l.doubts, LucideIcons.messageCircleQuestion),
+    ];
+  }
 
   /// The section a location belongs to. A piece of work (`/student/assignments/…`) lives under
   /// Homework; the profile under Today.
@@ -57,23 +62,29 @@ class _StudentAccount extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthBloc>().state;
     final student = auth is AuthSignedInAsStudent ? auth.student : null;
-    final name = student?.name.trim().isNotEmpty == true ? student!.name.trim() : (student?.email ?? 'Student');
+    final t = context.t.shell;
+    final name = student?.name.trim().isNotEmpty == true ? student!.name.trim() : (student?.email ?? t.roles.student);
+    // The Language row goes after these (AccountAvatarMenu builds it, and the chooser it opens).
+    final top = [
+      TkMenuItem.header(name, subtitle: student?.email),
+      TkMenuItem(label: t.account.profile, icon: LucideIcons.userRound, onTap: () => context.go('/student/profile')),
+      TkMenuItem(label: t.account.myProgress, icon: LucideIcons.chartLine, onTap: () => context.go('/student/progress')),
+    ];
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: ThemeController.instance,
       builder: (context, mode, _) => AccountAvatarMenu(
         initials: AccountAvatarMenu.initialsOf(name),
         tone: TkTone.cobalt,
+        languageAt: top.length,
         items: [
-          TkMenuItem.header(name, subtitle: student?.email),
-          TkMenuItem(label: 'Profile and settings', icon: LucideIcons.userRound, onTap: () => context.go('/student/profile')),
-          TkMenuItem(label: 'My progress', icon: LucideIcons.chartLine, onTap: () => context.go('/student/progress')),
+          ...top,
           TkMenuItem(
-            label: mode == ThemeMode.dark ? 'Day theme' : 'Evening theme',
+            label: mode == ThemeMode.dark ? t.account.dayTheme : t.account.eveningTheme,
             icon: mode == ThemeMode.dark ? LucideIcons.sun : LucideIcons.moon,
             onTap: ThemeController.instance.toggle,
           ),
           const TkMenuItem.divider(),
-          TkMenuItem(label: 'Sign out', icon: LucideIcons.logOut, onTap: () => context.read<AuthBloc>().add(SignOut())),
+          TkMenuItem(label: t.account.signOut, icon: LucideIcons.logOut, onTap: () => context.read<AuthBloc>().add(SignOut())),
         ],
       ),
     );

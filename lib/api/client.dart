@@ -3,12 +3,15 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:tarklo/api/connection_status.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 import 'package:tarklo/repositories/api_exception.dart';
 import 'package:tarklo/repositories/dio_helpers.dart';
 
-const String offlineMessage = "Couldn't reach Tarklo. Check your connection and try again.";
-const String serverErrorMessage = 'Tarklo ran into a problem. Please try again in a moment.';
-const String requestFailedMessage = 'Something went wrong. Please try again.';
+/// The messages a person sees when a request fails, in the language showing when the request fails.
+/// (Read them as values, like the constants they used to be.)
+String get offlineMessage => t.errors.api.offline;
+String get serverErrorMessage => t.errors.api.server;
+String get requestFailedMessage => t.errors.api.failed;
 
 /// Turns a decoded JSON body into a model.
 typedef JsonParse<T> = T Function(dynamic data);
@@ -61,7 +64,7 @@ Future<void> deleteJson(Dio dio, String path, {Map<String, dynamic>? query}) => 
 ApiException apiExceptionFrom(DioException error) {
   final response = error.response;
   if (response == null) {
-    if (error.type == DioExceptionType.cancel) return ApiException('Request cancelled.');
+    if (error.type == DioExceptionType.cancel) return ApiException(t.errors.api.cancelled);
     ConnectionStatus.instance.lost();
     return ApiException(offlineMessage);
   }

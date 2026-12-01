@@ -1,5 +1,6 @@
 import 'package:tarklo/api/models/common.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 
 /// draft: not assigned. coming_up: due in the future (or no due date). to_mark: due passed with work to mark. done: otherwise.
 enum AssignmentStatus {
@@ -16,18 +17,26 @@ enum AssignmentStatus {
 }
 
 enum AssignmentKind {
-  practice('practice', 'Practice'),
-  worksheet('worksheet', 'Worksheet'),
-  test('test', 'Test'),
-  quiz('quiz', 'Quiz'),
+  practice('practice'),
+  worksheet('worksheet'),
+  test('test'),
+  quiz('quiz'),
 
   /// Sent after a doubt.
-  practiceSet('practice_set', 'Practice set');
+  practiceSet('practice_set');
 
-  const AssignmentKind(this.wire, this.label);
+  const AssignmentKind(this.wire);
 
   final String wire;
-  final String label;
+
+  /// "Practice", "Worksheet", "Test"…: in the language showing now.
+  String get label => switch (this) {
+    practice => t.common.enums.assignmentKind.practice,
+    worksheet => t.common.enums.assignmentKind.worksheet,
+    test => t.common.enums.assignmentKind.test,
+    quiz => t.common.enums.assignmentKind.quiz,
+    practiceSet => t.common.enums.assignmentKind.practiceSet,
+  };
 
   static AssignmentKind fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => worksheet);
 }

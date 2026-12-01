@@ -1,0 +1,49 @@
+{
+  "questionType": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "எண் விடை",
+    "subjective": "எழுத்து",
+    "fillBlank": "கோடிட்ட இடங்களை நிரப்புக",
+    "match": "பொருத்துக",
+    "ordering": "வரிசைப்படுத்துக",
+    "group": "வினாக் குழு"
+  },
+  "typeShort": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "எண்",
+    "subjective": "எழுத்து",
+    "fillBlank": "கோடிட்ட இடம்",
+    "match": "பொருத்துக",
+    "ordering": "வரிசை",
+    "group": "குழு"
+  },
+  "difficulty": {
+    "easy": "எளிது",
+    "medium": "நடுத்தரம்",
+    "hard": "கடினம்"
+  },
+  "preset": {
+    "trueFalse": "சரியா தவறா",
+    "assertionReason": "கூற்று மற்றும் காரணம்",
+    "essay": "கட்டுரை"
+  },
+  "assignmentKind": {
+    "practice": "பயிற்சி",
+    "worksheet": "பணித்தாள்",
+    "test": "தேர்வு",
+    "quiz": "வினாடி வினா",
+    "practiceSet": "பயிற்சித் தொகுப்பு"
+  },
+  "attendance": {
+    "present": "வருகை",
+    "late": "தாமதம்",
+    "absent": "வரவில்லை"
+  },
+  "doubtKind": {
+    "doubt": "சந்தேகம்",
+    "moreTime": "கூடுதல் நேரம்",
+    "markQuery": "மதிப்பெண் கேள்வி"
+  }
+}

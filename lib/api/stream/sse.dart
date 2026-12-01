@@ -20,7 +20,7 @@ class SseEvent {
   }
 
   @override
-  String toString() => 'SseEvent($event, $data)';
+  String toString() => 'SseEvent($event, $data)'; // i18n-ignore
 }
 
 /// Parses an SSE text stream fed in arbitrary chunks (a line, or even a CRLF, may be split

@@ -27,8 +27,12 @@ class ContextChip {
   Json toJson() => {'kind': kind.wire, 'id': id, 'label': label};
 }
 
+/// The title the server gives a chat that has none yet. It is data (the Zuro screens show it
+/// translated), so it stays as the server writes it.
+const _serverChatTitle = 'New chat'; // i18n-ignore
+
 class ChatSummary {
-  const ChatSummary({required this.id, this.title = 'New chat', this.context = const [], this.preview = '', required this.lastMessageAt, required this.createdAt});
+  const ChatSummary({required this.id, this.title = _serverChatTitle, this.context = const [], this.preview = '', required this.lastMessageAt, required this.createdAt});
 
   factory ChatSummary.fromJson(Json json) => ChatSummary(
     id: readInt(json['id']),

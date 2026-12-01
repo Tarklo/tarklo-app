@@ -3592,7 +3592,7 @@ class _Translations$system$soon$ta extends Translations$system$soon$en {
 	// Translations
 	@override String get badge => 'விரைவில் வருகிறது';
 	@override String planned({required Object when}) => 'திட்டம்: ${when}. திட்டங்கள் மாறலாம்.';
-	@override String get back => 'இன்றைய பக்கத்துக்குத் திரும்பு';
+	@override String get back => 'இன்றுக்குத் திரும்பு';
 	@override late final _Translations$system$soon$liveClasses$ta liveClasses = _Translations$system$soon$liveClasses$ta._(_root);
 }
 
@@ -3603,7 +3603,7 @@ class _Translations$system$status$ta extends Translations$system$status$en {
 	final TranslationsTa _root; // ignore: unused_field
 
 	// Translations
-	@override String get goToToday => 'இன்றைய பக்கத்துக்குச் செல்';
+	@override String get goToToday => 'இன்றுக்குச் செல்';
 	@override String get tryAgain => 'மீண்டும் முயலவும்';
 	@override String get trying => 'முயல்கிறது';
 	@override String get goBack => 'பின்செல்';
@@ -11557,7 +11557,7 @@ extension on TranslationsTa {
 			'system.banner.tryNow' => 'இப்போது முயல்',
 			'system.soon.badge' => 'விரைவில் வருகிறது',
 			'system.soon.planned' => ({required Object when}) => 'திட்டம்: ${when}. திட்டங்கள் மாறலாம்.',
-			'system.soon.back' => 'இன்றைய பக்கத்துக்குத் திரும்பு',
+			'system.soon.back' => 'இன்றுக்குத் திரும்பு',
 			'system.soon.liveClasses.title' => 'நேரலை வகுப்புகள்',
 			'system.soon.liveClasses.lead' => 'Tarklo-விலிருந்து ஆன்லைனில் கற்பியுங்கள். வருகைப் பதிவு, வகுப்பின் பதிவு, வகுப்பில் எழுந்த சந்தேகங்கள் எல்லாம் ஒரே இடத்தில்.',
 			'system.soon.liveClasses.planned' => '2027 தொடக்கம்',
@@ -11567,7 +11567,7 @@ extension on TranslationsTa {
 			'system.soon.liveClasses.attendanceBody' => 'சேர்பவர்கள் வருகை எனக் குறிக்கப்படுவார்கள். மீதியை நீங்கள் சரிசெய்வீர்கள்.',
 			'system.soon.liveClasses.doubtsTitle' => 'வகுப்புக்குப் பின் சந்தேகங்கள்',
 			'system.soon.liveClasses.doubtsBody' => 'அரட்டையில் வரும் கேள்விகள் Zuro குழுவாக்கி சந்தேகங்கள் பகுதிக்குச் செல்லும்.',
-			'system.status.goToToday' => 'இன்றைய பக்கத்துக்குச் செல்',
+			'system.status.goToToday' => 'இன்றுக்குச் செல்',
 			'system.status.tryAgain' => 'மீண்டும் முயலவும்',
 			'system.status.trying' => 'முயல்கிறது',
 			'system.status.goBack' => 'பின்செல்',

@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/api.dart';
+import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
 
 /// The dock's bell: a coral dot while anything is unread, and a menu of the latest
@@ -68,12 +69,13 @@ class _NotificationsBellState extends State<NotificationsBell> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.shell.notifications;
     final items = <TkMenuItem>[
-      const TkMenuItem.header('Notifications'),
+      TkMenuItem.header(l.title),
       if (_failed && _feed.items.isEmpty)
-        const TkMenuItem(label: "Couldn't load notifications.", subtitle: 'Check your connection and try again.', icon: LucideIcons.circleAlert)
+        TkMenuItem(label: l.failedTitle, subtitle: l.failedBody, icon: LucideIcons.circleAlert)
       else if (_feed.items.isEmpty)
-        const TkMenuItem(label: 'Nothing new.', subtitle: 'Hand-ins and reminders show up here.')
+        TkMenuItem(label: l.emptyTitle, subtitle: l.emptyBody)
       else
         for (final n in _feed.items)
           TkMenuItem(
@@ -93,7 +95,7 @@ class _NotificationsBellState extends State<NotificationsBell> {
       items: items,
       builder: (context, open, isOpen) => TkIconButton(
         icon: LucideIcons.bell,
-        label: _feed.unread == 0 ? 'Notifications' : 'Notifications, ${_feed.unread} unread',
+        label: _feed.unread == 0 ? l.title : l.unread(n: _feed.unread),
         style: TkIconButtonStyle.round,
         badge: _feed.unread > 0,
         active: isOpen,

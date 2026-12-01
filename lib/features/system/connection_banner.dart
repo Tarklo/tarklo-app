@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/connection_status.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 enum _Phase { hidden, offline, checking, back }
@@ -89,11 +90,12 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.system.banner;
     final back = phase == _Phase.back;
     final (icon, text) = switch (phase) {
-      _Phase.back => (LucideIcons.wifi, 'Back online.'),
-      _Phase.checking => (LucideIcons.loaderCircle, 'Checking…'),
-      _ => (LucideIcons.wifiOff, "You're offline. We'll keep trying to reach Tarklo."),
+      _Phase.back => (LucideIcons.wifi, l.back),
+      _Phase.checking => (LucideIcons.loaderCircle, l.checking),
+      _ => (LucideIcons.wifiOff, l.offline),
     };
     return Semantics(
       liveRegion: true,
@@ -115,7 +117,7 @@ class _Bar extends StatelessWidget {
                   const SizedBox(width: 12),
                   TkPressable(
                     onTap: onTryNow,
-                    semanticLabel: 'Try now',
+                    semanticLabel: l.tryNow,
                     builder: (context, s) => Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
@@ -123,7 +125,7 @@ class _Bar extends StatelessWidget {
                         borderRadius: BorderRadius.circular(TkSize.radiusPill),
                       ),
                       child: Text(
-                        'Try now',
+                        l.tryNow,
                         style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.paper),
                       ),
                     ),

@@ -2,7 +2,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 
 class AppConstants {
-  static const String appName = 'Tarklo';
+  static const String appName = 'Tarklo'; // i18n-ignore
   static const double desktopScaleWidth = 1960;
   static const double mobileScaleWidth = 450;
 
@@ -38,7 +38,7 @@ class AppConstants {
   static bool get showJudgeBanner => judgeBannerOverride ?? (_judgeBannerDefine || kDebugMode);
   static const String demoTeacherEmail = 'meera.iyer@example.com';
   static const String demoStudentEmail = 'aarav.shah@email.com';
-  static const String demoPassword = 'Password123!';
+  static const String demoPassword = 'Password123!'; // i18n-ignore
 
   static Duration otpTimeOutDuration = const Duration(minutes: 2);
 }

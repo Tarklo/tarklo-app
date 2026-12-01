@@ -3,6 +3,7 @@ import 'dart:ui' show PathMetric;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_motion.dart';
 
@@ -78,9 +79,10 @@ class TkPill extends StatelessWidget {
 /// The "Soon" tag for something that is planned but not built: a paper-sunk pill with a dashed
 /// outline, so it reads as unfinished rather than broken.
 class TkSoonPill extends StatelessWidget {
-  const TkSoonPill({super.key, this.label = 'Soon'});
+  const TkSoonPill({super.key, this.label});
 
-  final String label;
+  /// Defaults to "Soon" in the language showing.
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +92,7 @@ class TkSoonPill extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
         child: Text(
-          label,
+          label ?? context.t.common.ui.soon,
           style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.ink),
         ),
       ),
@@ -175,7 +177,7 @@ class TkRemovableChip extends StatelessWidget {
               const SizedBox(width: 4),
               TkPressable(
                 onTap: onRemove,
-                semanticLabel: 'Remove $label',
+                semanticLabel: context.t.common.ui.remove(label: label),
                 pressScale: .9,
                 builder: (context, s) => Container(
                   width: 18,
@@ -348,16 +350,20 @@ abstract final class TkQuestionTypes {
     _ => LucideIcons.alignLeft,
   };
 
-  static String label(String wire) => switch (wire) {
-    'mcq' => 'MCQ',
-    'msq' => 'MSQ',
-    'nat' => 'Numerical',
-    'fill_blank' => 'Blanks',
-    'match' => 'Match',
-    'ordering' => 'Ordering',
-    'group' => 'Group',
-    _ => 'Written',
-  };
+  /// The short name in the language showing now ("Numerical", "Blanks").
+  static String label(String wire) {
+    final l = t.common.enums.typeShort;
+    return switch (wire) {
+      'mcq' => l.mcq,
+      'msq' => l.msq,
+      'nat' => l.nat,
+      'fill_blank' => l.fillBlank,
+      'match' => l.match,
+      'ordering' => l.ordering,
+      'group' => l.group,
+      _ => l.subjective,
+    };
+  }
 }
 
 /// A question type label with its icon ("MCQ", "Numerical").
@@ -410,10 +416,21 @@ class TkDifficulty extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Text(
-          '${d[0].toUpperCase()}${d.substring(1)}',
+          _word(context, d),
           style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w500, color: tk.inkMuted),
         ),
       ],
     );
+  }
+
+  /// Easy, Medium and Hard in the language showing; any other word is shown as it came, capitalised.
+  static String _word(BuildContext context, String d) {
+    final l = context.t.common.enums.difficulty;
+    return switch (d) {
+      'easy' => l.easy,
+      'medium' => l.medium,
+      'hard' => l.hard,
+      _ => '${d[0].toUpperCase()}${d.substring(1)}',
+    };
   }
 }

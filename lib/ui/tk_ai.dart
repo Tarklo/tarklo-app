@@ -9,6 +9,7 @@ import 'dart:math' as math;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_motion.dart';
 
@@ -113,7 +114,7 @@ class ZuroMascot extends StatelessWidget {
   Widget build(BuildContext context) => _Mascot(
     state: state,
     size: size,
-    label: 'Zuro',
+    label: 'Zuro', // i18n-ignore
     disc: disc ? context.tk.marigold : null,
     asset: (s, evening) => TkMascots.zuro(switch (s) {
       MascotState.ready || MascotState.waiting => ZuroMood.ready,
@@ -145,7 +146,7 @@ class PiloMascot extends StatelessWidget {
   Widget build(BuildContext context) => _Mascot(
     state: state,
     size: size,
-    label: 'Pilo',
+    label: 'Pilo', // i18n-ignore
     disc: disc ? context.tk.marigoldSoft : null,
     workingLimit: const Duration(seconds: 6),
     asset: (s, evening) => TkMascots.pilo(switch (s) {
@@ -273,9 +274,10 @@ class _MascotState extends State<_Mascot> with TickerProviderStateMixin {
 /// The inline line every AI-only action shows until the Zuro service is connected.
 /// Never fake Zuro's output.
 class ZuroNotConnected extends StatelessWidget {
-  const ZuroNotConnected({super.key, this.message = "Zuro isn't connected yet. This will work once the Zuro service is live.", this.compact = false});
+  const ZuroNotConnected({super.key, this.message, this.compact = false});
 
-  final String message;
+  /// Defaults to the "isn't connected yet" line in the language showing.
+  final String? message;
   final bool compact;
 
   @override
@@ -290,7 +292,7 @@ class ZuroNotConnected extends StatelessWidget {
           const TkSparkDisc(size: 22),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),
+            child: Text(message ?? context.t.common.ui.zuroNotConnected, style: TkType.sans(fontSize: 14, color: tk.ink)),
           ),
         ],
       ),
@@ -301,9 +303,10 @@ class ZuroNotConnected extends StatelessWidget {
 /// The student-side counterpart: Pilo's features that need the AI service say so plainly, on
 /// marigold-soft with a marigold-ink spark. Never fake Pilo's hints.
 class PiloNotConnected extends StatelessWidget {
-  const PiloNotConnected({super.key, this.message = "Pilo isn't connected yet. Your teacher can still help: ask them from Doubts.", this.compact = false});
+  const PiloNotConnected({super.key, this.message, this.compact = false});
 
-  final String message;
+  /// Defaults to the "isn't connected yet" line in the language showing.
+  final String? message;
   final bool compact;
 
   @override
@@ -324,7 +327,7 @@ class PiloNotConnected extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),
+            child: Text(message ?? context.t.common.ui.piloNotConnected, style: TkType.sans(fontSize: 14, color: tk.ink)),
           ),
         ],
       ),

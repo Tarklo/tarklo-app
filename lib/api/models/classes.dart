@@ -1,5 +1,6 @@
 import 'package:tarklo/api/models/common.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 
 enum StudentFlag {
   missing('missing'),
@@ -476,14 +477,20 @@ class MarksGrid {
 // ---- Attendance ----
 
 enum AttendanceStatus {
-  present('present', 'Present'),
-  late('late', 'Late'),
-  absent('absent', 'Absent');
+  present('present'),
+  late('late'),
+  absent('absent');
 
-  const AttendanceStatus(this.wire, this.label);
+  const AttendanceStatus(this.wire);
 
   final String wire;
-  final String label;
+
+  /// "Present", "Late", "Absent": in the language showing now.
+  String get label => switch (this) {
+    present => t.common.enums.attendance.present,
+    late => t.common.enums.attendance.late,
+    absent => t.common.enums.attendance.absent,
+  };
 
   /// Null = not marked.
   static AttendanceStatus? fromWireOrNull(Object? wire) {

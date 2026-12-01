@@ -3592,7 +3592,7 @@ class _Translations$system$soon$hi extends Translations$system$soon$en {
 	// Translations
 	@override String get badge => 'जल्द आ रहा है';
 	@override String planned({required Object when}) => 'योजना: ${when}। योजनाएँ बदल सकती हैं।';
-	@override String get back => 'आज के पेज पर वापस';
+	@override String get back => 'आज पर वापस';
 	@override late final _Translations$system$soon$liveClasses$hi liveClasses = _Translations$system$soon$liveClasses$hi._(_root);
 }
 
@@ -3603,7 +3603,7 @@ class _Translations$system$status$hi extends Translations$system$status$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get goToToday => 'आज के पेज पर जाएँ';
+	@override String get goToToday => 'आज पर जाएँ';
 	@override String get tryAgain => 'फिर से कोशिश करें';
 	@override String get trying => 'कोशिश जारी है';
 	@override String get goBack => 'वापस जाएँ';
@@ -11557,7 +11557,7 @@ extension on TranslationsHi {
 			'system.banner.tryNow' => 'अभी आज़माएँ',
 			'system.soon.badge' => 'जल्द आ रहा है',
 			'system.soon.planned' => ({required Object when}) => 'योजना: ${when}। योजनाएँ बदल सकती हैं।',
-			'system.soon.back' => 'आज के पेज पर वापस',
+			'system.soon.back' => 'आज पर वापस',
 			'system.soon.liveClasses.title' => 'लाइव कक्षाएँ',
 			'system.soon.liveClasses.lead' => 'Tarklo से ऑनलाइन पढ़ाएँ। उपस्थिति, रिकॉर्डिंग और कक्षा के सवाल, सब एक ही जगह।',
 			'system.soon.liveClasses.planned' => '2027 की शुरुआत',
@@ -11567,7 +11567,7 @@ extension on TranslationsHi {
 			'system.soon.liveClasses.attendanceBody' => 'जो जुड़ता है, उसकी उपस्थिति लग जाती है। बाकी आप ठीक करते हैं।',
 			'system.soon.liveClasses.doubtsTitle' => 'कक्षा के बाद के सवाल',
 			'system.soon.liveClasses.doubtsBody' => 'चैट के सवाल Zuro के समूह बनाकर सवाल में पहुँचते हैं।',
-			'system.status.goToToday' => 'आज के पेज पर जाएँ',
+			'system.status.goToToday' => 'आज पर जाएँ',
 			'system.status.tryAgain' => 'फिर से कोशिश करें',
 			'system.status.trying' => 'कोशिश जारी है',
 			'system.status.goBack' => 'वापस जाएँ',

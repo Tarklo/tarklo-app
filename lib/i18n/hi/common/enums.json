@@ -1,0 +1,49 @@
+{
+  "questionType": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लिखित",
+    "fillBlank": "रिक्त स्थान भरें",
+    "match": "मिलान करें",
+    "ordering": "क्रम में लगाएँ",
+    "group": "प्रश्न समूह"
+  },
+  "typeShort": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लिखित",
+    "fillBlank": "रिक्त स्थान",
+    "match": "मिलान",
+    "ordering": "क्रम",
+    "group": "समूह"
+  },
+  "difficulty": {
+    "easy": "आसान",
+    "medium": "मध्यम",
+    "hard": "कठिन"
+  },
+  "preset": {
+    "trueFalse": "सही या ग़लत",
+    "assertionReason": "कथन और कारण",
+    "essay": "निबंध"
+  },
+  "assignmentKind": {
+    "practice": "अभ्यास",
+    "worksheet": "वर्कशीट",
+    "test": "टेस्ट",
+    "quiz": "क्विज़",
+    "practiceSet": "अभ्यास सेट"
+  },
+  "attendance": {
+    "present": "उपस्थित",
+    "late": "देर से",
+    "absent": "अनुपस्थित"
+  },
+  "doubtKind": {
+    "doubt": "सवाल",
+    "moreTime": "ज़्यादा समय",
+    "markQuery": "अंक पर सवाल"
+  }
+}

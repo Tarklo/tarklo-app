@@ -1,0 +1,13 @@
+{
+  "tryAgain": "Try again",
+  "cancel": "Cancel",
+  "undo": "Undo",
+  "close": "Close",
+  "soon": "Soon",
+  "search": "Search",
+  "stepLess": "One step less",
+  "stepMore": "One step more",
+  "remove": "Remove {label}",
+  "zuroNotConnected": "Zuro isn't connected yet. This will work once the Zuro service is live.",
+  "piloNotConnected": "Pilo isn't connected yet. Your teacher can still help: ask them from Doubts."
+}

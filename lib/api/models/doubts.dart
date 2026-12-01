@@ -2,20 +2,27 @@ import 'package:tarklo/api/models/classes.dart';
 import 'package:tarklo/api/models/common.dart';
 import 'package:tarklo/api/models/json.dart';
 import 'package:tarklo/api/models/pilo.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 
 enum DoubtKind {
-  doubt('doubt', 'Doubt'),
+  doubt('doubt'),
 
   /// "Ask for more time".
-  extension('extension', 'More time'),
+  extension('extension'),
 
   /// "Ask about this mark".
-  markQuery('mark_query', 'Mark query');
+  markQuery('mark_query');
 
-  const DoubtKind(this.wire, this.label);
+  const DoubtKind(this.wire);
 
   final String wire;
-  final String label;
+
+  /// "Doubt", "More time", "Mark query": in the language showing now.
+  String get label => switch (this) {
+    doubt => t.common.enums.doubtKind.doubt,
+    extension => t.common.enums.doubtKind.moreTime,
+    markQuery => t.common.enums.doubtKind.markQuery,
+  };
 
   static DoubtKind fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => doubt);
 }

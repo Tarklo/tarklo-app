@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'status_page.dart';
@@ -25,19 +26,23 @@ class ComingSoonInfo {
 }
 
 /// The planned sections that have a page, by the segment in `/soon/:feature`. A section only
-/// gets an entry once there is a plan for it: nothing unplanned shows a Soon tag.
-const Map<String, ComingSoonInfo> comingSoonFeatures = {
-  'live-classes': ComingSoonInfo(
-    title: 'Live classes',
-    lead: 'Teach online from Tarklo, with attendance, the recording and the doubts from class kept in one place.',
-    planned: 'early 2027',
-    points: [
-      ComingSoonPoint(LucideIcons.video, 'Start from a class', 'One click from the class page. Students join from their homework list.'),
-      ComingSoonPoint(LucideIcons.calendarCheck, 'Attendance on its own', 'Whoever joins is marked present. You fix the rest.'),
-      ComingSoonPoint(LucideIcons.messageCircleQuestionMark, 'Doubts after class', 'Questions in the chat go to Doubts, grouped by Zuro.'),
-    ],
-  ),
-};
+/// gets an entry once there is a plan for it: nothing unplanned shows a Soon tag. The words are
+/// in the language showing when this is read, so read it while the page is built.
+Map<String, ComingSoonInfo> get comingSoonFeatures {
+  final live = t.system.soon.liveClasses;
+  return {
+    'live-classes': ComingSoonInfo(
+      title: live.title,
+      lead: live.lead,
+      planned: live.planned,
+      points: [
+        ComingSoonPoint(LucideIcons.video, live.startTitle, live.startBody),
+        ComingSoonPoint(LucideIcons.calendarCheck, live.attendanceTitle, live.attendanceBody),
+        ComingSoonPoint(LucideIcons.messageCircleQuestionMark, live.doubtsTitle, live.doubtsBody),
+      ],
+    ),
+  };
+}
 
 /// A whole section that isn't built yet: what it will do and roughly when. It is the page a
 /// nav item with a Soon tag opens. For one unbuilt action, use a [TkSoonPill] and a short note
@@ -50,6 +55,9 @@ class ComingSoonPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.system.soon;
+    // Spaced capitals suit English only; the Indic scripts join their letters.
+    final spaced = LocaleSettings.currentLocale == AppLocale.en;
     final phone = MediaQuery.sizeOf(context).width < 720;
     final headline = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,8 +68,8 @@ class ComingSoonPage extends StatelessWidget {
             Icon(LucideIcons.hourglass, size: 14, color: tk.inkMuted),
             const SizedBox(width: 6),
             Text(
-              'COMING SOON',
-              style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.inkMuted).copyWith(letterSpacing: 1.3),
+              l.badge,
+              style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.inkMuted).copyWith(letterSpacing: spaced ? 1.3 : 0),
             ),
           ],
         ),
@@ -74,6 +82,7 @@ class ComingSoonPage extends StatelessWidget {
         Text(info.lead, style: TkType.sans(fontSize: 16, color: tk.inkMuted).copyWith(height: 1.5)),
       ],
     );
+    final planned = around((v) => l.planned(when: v));
     final points = [
       for (final p in info.points)
         Container(
@@ -136,12 +145,13 @@ class ComingSoonPage extends StatelessWidget {
                       TextSpan(
                         style: TkType.sans(fontSize: 14, color: tk.inkMuted),
                         children: [
-                          const TextSpan(text: 'Planned for '),
+                          // The date is set in mono, so the line is split around it.
+                          TextSpan(text: planned.$1),
                           TextSpan(
                             text: info.planned,
                             style: TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
                           ),
-                          const TextSpan(text: '. Plans can change.'),
+                          TextSpan(text: planned.$2),
                         ],
                       ),
                     ),
@@ -152,7 +162,7 @@ class ComingSoonPage extends StatelessWidget {
             const SizedBox(height: 18),
             Align(
               alignment: Alignment.centerLeft,
-              child: TkButton(label: 'Back to Today', variant: TkButtonVariant.outline, onPressed: () => context.go('/')),
+              child: TkButton(label: l.back, variant: TkButtonVariant.outline, onPressed: () => context.go('/')),
             ),
           ],
         ),

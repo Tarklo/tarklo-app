@@ -3,6 +3,7 @@ import 'package:logger/logger.dart';
 
 import '../dto/rest/json_helpers.dart';
 import '../dto/rest/user_dto.dart';
+import '../i18n/strings.g.dart';
 import '../models/tarklo_user.dart';
 import '../services/auth_session.dart';
 import 'api_client.dart';
@@ -47,12 +48,12 @@ class AuthRepository {
             'role': ?role,
           },
         ),
-        fallback: 'Failed to register.',
+        fallback: t.errors.auth.register,
       );
       return UserDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error registering', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to register.', statusCode: error.response?.statusCode);
+      throw ApiException(error.message ?? t.errors.auth.register, statusCode: error.response?.statusCode);
     }
   }
 
@@ -60,12 +61,12 @@ class AuthRepository {
     try {
       final response = requireSuccess(
         await _client.post('/auth/login', data: {'email': email, 'password': password}),
-        fallback: 'Failed to sign in.',
+        fallback: t.errors.auth.signIn,
       );
       return _storeSession(response);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error signing in', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to sign in.', statusCode: error.response?.statusCode);
+      throw ApiException(error.message ?? t.errors.auth.signIn, statusCode: error.response?.statusCode);
     }
   }
 
@@ -73,12 +74,12 @@ class AuthRepository {
     try {
       final response = requireSuccess(
         await _client.post('/auth/google', data: {'idToken': idToken}),
-        fallback: 'Failed to sign in with Google.',
+        fallback: t.errors.auth.google,
       );
       return _storeSession(response);
     } on DioException catch (error, stackTrace) {
       _logger.e('Error signing in with Google', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to sign in with Google.', statusCode: error.response?.statusCode);
+      throw ApiException(error.message ?? t.errors.auth.google, statusCode: error.response?.statusCode);
     }
   }
 
@@ -97,12 +98,12 @@ class AuthRepository {
   Future<void> refresh() async {
     final refreshToken = AuthSession.instance.refreshToken;
     if (refreshToken == null || refreshToken.isEmpty) {
-      throw ApiException('Missing refresh token.', statusCode: 401);
+      throw ApiException(t.errors.auth.noRefreshToken, statusCode: 401);
     }
     try {
       final response = requireSuccess(
         await _client.post('/auth/refresh', data: {'refreshToken': refreshToken}),
-        fallback: 'Failed to refresh session.',
+        fallback: t.errors.auth.refresh,
       );
       final data = asJsonMap(response.data);
       AuthSession.instance.setTokens(
@@ -111,17 +112,17 @@ class AuthRepository {
       );
     } on DioException catch (error, stackTrace) {
       _logger.e('Error refreshing session', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to refresh session.', statusCode: error.response?.statusCode);
+      throw ApiException(error.message ?? t.errors.auth.refresh, statusCode: error.response?.statusCode);
     }
   }
 
   Future<TarkloUser> me() async {
     try {
-      final response = requireSuccess(await _client.get('/auth/me'), fallback: 'Failed to fetch current user.');
+      final response = requireSuccess(await _client.get('/auth/me'), fallback: t.errors.auth.me);
       return UserDto.fromJson(asJsonMap(response.data));
     } on DioException catch (error, stackTrace) {
       _logger.e('Error fetching current user', error: error, stackTrace: stackTrace);
-      throw ApiException(error.message ?? 'Failed to fetch current user.', statusCode: error.response?.statusCode);
+      throw ApiException(error.message ?? t.errors.auth.me, statusCode: error.response?.statusCode);
     }
   }
 

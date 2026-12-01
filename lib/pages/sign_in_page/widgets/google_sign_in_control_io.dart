@@ -33,7 +33,7 @@ class GoogleSignInControl extends StatelessWidget {
         children: [
           SvgPicture.asset('assets/google.svg', width: iconSize),
           const SizedBox(width: 10),
-          Text('Google', style: GoogleFonts.lexend(fontSize: fontSize, color: Tk.ink)),
+          Text('Google', style: GoogleFonts.lexend(fontSize: fontSize, color: Tk.ink)), // i18n-ignore
           const SizedBox(width: 15),
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {

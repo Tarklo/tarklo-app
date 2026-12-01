@@ -1,0 +1,11 @@
+{
+  "account": "Account",
+  "profile": "Profile and settings",
+  "myProgress": "My progress",
+  "searchQuestions": "Search questions",
+  "language": "Language · {name}",
+  "languageTitle": "Language",
+  "dayTheme": "Day theme",
+  "eveningTheme": "Evening theme",
+  "signOut": "Sign out"
+}

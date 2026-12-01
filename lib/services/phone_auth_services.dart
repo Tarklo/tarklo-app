@@ -22,13 +22,13 @@ class PhoneAuth {
             await _auth.signInWithCredential(credential);
           },
           verificationFailed: (FirebaseAuthException exception) =>
-              logger.w('Your phone number is not valid. ${exception.message}'),
+              logger.w('Your phone number is not valid. ${exception.message}'), // i18n-ignore
           codeSent: (String verificationId, int? resendToken) {
-            logger.i('OTP sent to ${countryCode + phoneNumber}');
+            logger.i('OTP sent to ${countryCode + phoneNumber}'); // i18n-ignore
             _verificationId = verificationId;
           },
           codeAutoRetrievalTimeout: (String verificationId) {
-            logger.w('OTP timeout for ${countryCode + phoneNumber}');
+            logger.w('OTP timeout for ${countryCode + phoneNumber}'); // i18n-ignore
           },
           timeout: Duration(
             seconds: 120,
@@ -38,10 +38,10 @@ class PhoneAuth {
         _confirmationResult = await _auth.signInWithPhoneNumber(
           countryCode + phoneNumber,
         );
-        logger.i('OTP sent to ${countryCode + phoneNumber}');
+        logger.i('OTP sent to ${countryCode + phoneNumber}'); // i18n-ignore
       }
     } catch (e) {
-      logger.e('Failed to send OTP: $e');
+      logger.e('Failed to send OTP: $e'); // i18n-ignore
     }
   }
 
@@ -72,10 +72,10 @@ class PhoneAuth {
         }
       }
 
-      logger.w('Failed to verify OTP for $phoneNumber');
+      logger.w('Failed to verify OTP for $phoneNumber'); // i18n-ignore
       return null;
     } catch (e) {
-      logger.e('Failed to verify OTP: $e');
+      logger.e('Failed to verify OTP: $e'); // i18n-ignore
       return null;
     }
   }

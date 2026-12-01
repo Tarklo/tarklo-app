@@ -261,7 +261,7 @@ void main() {
             await tester.tap(find.text(l.detail.delete));
             await tester.pumpAndSettle();
             expect(find.text(l.page.deleteTitle), findsOneWidget);
-            await tester.tap(find.text('Cancel')); // the shared confirm dialog (lib/ui) is still English
+            await tester.tap(find.text(lang.strings.common.ui.cancel)); // the shared confirm dialog (lib/ui)
             await tester.pumpAndSettle();
           }
 

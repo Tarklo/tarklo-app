@@ -1,10 +1,14 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../i18n/app_language.dart';
+import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
 
-/// One section in a dock.
+/// One section in a dock. The labels are plain text: a shell builds its sections while it draws
+/// (see [TeacherSection.all]), from the translations in the language showing then.
 class ShellSection {
   const ShellSection(this.path, this.label, this.icon, {this.dot = false, this.short, this.onPhone = true});
 
@@ -96,25 +100,31 @@ class _Dock extends StatelessWidget {
             children: [
               TkPressable(
                 onTap: () => context.go(homePath),
-                semanticLabel: 'Tarklo, go to Today',
+                semanticLabel: context.t.shell.nav.home,
                 focusRadius: TkSize.radiusSm,
-                builder: (context, s) => SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: phone ? 26 : 30, semanticsLabel: 'Tarklo'),
+                builder: (context, s) => SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: phone ? 26 : 30, semanticsLabel: 'Tarklo'), // i18n-ignore
               ),
-              const Spacer(),
-              if (!phone)
-                Flexible(
-                  flex: 0,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: TkTabs<String>(
-                      style: TkTabsStyle.cobalt,
-                      selected: section,
-                      onChanged: (p) => context.go(p),
-                      tabs: [for (final s in sections) TkTab(value: s.path, label: s.label, dot: s.dot)],
+              // The tabs sit in the middle of what the lockup and the actions leave. When a longer
+              // language, or a narrow window, leaves them too little, they scroll sideways.
+              if (phone)
+                const Spacer()
+              else
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Center(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: TkTabs<String>(
+                          style: TkTabsStyle.cobalt,
+                          selected: section,
+                          onChanged: (p) => context.go(p),
+                          tabs: [for (final s in sections) TkTab(value: s.path, label: s.label, dot: s.dot)],
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              const Spacer(),
               for (var i = 0; i < actions.length; i++) ...[if (i > 0) const SizedBox(width: 10), actions[i]],
             ],
           ),
@@ -167,6 +177,7 @@ class _BottomPills extends StatelessWidget {
                             s.short ?? s.label,
                             style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w500, color: on ? tk.onCobalt : tk.inkMuted),
                             maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
@@ -181,35 +192,22 @@ class _BottomPills extends StatelessWidget {
   }
 }
 
-/// The account avatar button that opens a menu. Shared by both shells.
-class AccountAvatarMenu extends StatelessWidget {
-  const AccountAvatarMenu({super.key, required this.initials, required this.items, this.tone = TkTone.marigold});
+/// The account avatar button that opens a menu. Shared by both shells. [languageAt] puts a
+/// Language row in the menu: it shows the language in use ("Language · हिन्दी") and swaps the
+/// account menu for a chooser of the four languages, each in its own script with the current one
+/// checked. Choosing one switches the whole app, and the choice is kept.
+class AccountAvatarMenu extends StatefulWidget {
+  const AccountAvatarMenu({super.key, required this.initials, required this.items, this.tone = TkTone.marigold, this.languageAt});
 
   final String initials;
   final List<TkMenuItem> items;
   final TkTone tone;
 
+  /// Where in [items] the Language row goes; null leaves it out.
+  final int? languageAt;
+
   @override
-  Widget build(BuildContext context) {
-    final tk = context.tk;
-    return TkMenu(
-      width: 260,
-      items: items,
-      builder: (context, open, isOpen) => TkPressable(
-        onTap: open,
-        semanticLabel: 'Account',
-        builder: (context, s) => AnimatedContainer(
-          duration: TkMotion.of(context, TkMotion.hover),
-          padding: const EdgeInsets.all(2),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: s.hovered || isOpen ? tone.ink(tk) : Colors.transparent, width: 2),
-          ),
-          child: TkAvatar(initials: initials, size: 36, tone: tone),
-        ),
-      ),
-    );
-  }
+  State<AccountAvatarMenu> createState() => _AccountAvatarMenuState();
 
   /// "Meera Iyer" → "MI".
   static String initialsOf(String name) {
@@ -217,5 +215,56 @@ class AccountAvatarMenu extends StatelessWidget {
     if (parts.isEmpty) return '?';
     if (parts.length == 1) return parts.first.substring(0, parts.first.length >= 2 ? 2 : 1).toUpperCase();
     return (parts.first[0] + parts.last[0]).toUpperCase();
+  }
+}
+
+class _AccountAvatarMenuState extends State<AccountAvatarMenu> {
+  /// Opens the language chooser; set while the avatar builds, called by the Language row.
+  VoidCallback? _openLanguages;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final l = context.t.shell.account;
+    final current = AppLanguage.current;
+    final at = widget.languageAt?.clamp(0, widget.items.length);
+    final items = at == null
+        ? widget.items
+        : [
+            ...widget.items.take(at),
+            TkMenuItem(
+              label: l.language(name: current.native),
+              icon: LucideIcons.languages,
+              onTap: () => _openLanguages?.call(),
+            ),
+            ...widget.items.skip(at),
+          ];
+    return TkMenu(
+      width: 260,
+      items: items,
+      builder: (context, open, isOpen) => TkMenu(
+        width: 240,
+        items: [
+          TkMenuItem.header(l.languageTitle),
+          for (final lang in AppLocale.values) TkMenuItem(label: lang.native, trailing: lang.english, checked: lang == current, onTap: () => AppLanguage.choose(lang)),
+        ],
+        builder: (context, openLanguages, languagesOpen) {
+          _openLanguages = openLanguages;
+          return TkPressable(
+            onTap: open,
+            semanticLabel: l.account,
+            builder: (context, s) => AnimatedContainer(
+              duration: TkMotion.of(context, TkMotion.hover),
+              padding: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: s.hovered || isOpen || languagesOpen ? widget.tone.ink(tk) : Colors.transparent, width: 2),
+              ),
+              child: TkAvatar(initials: widget.initials, size: 36, tone: widget.tone),
+            ),
+          );
+        },
+      ),
+    );
   }
 }

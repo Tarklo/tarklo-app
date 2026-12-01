@@ -77,10 +77,10 @@ class FetchSseTransport implements SseTransport {
 
   Future<web.Response> _fetch(String path, Object? body, web.AbortController abort) async {
     final headers = web.Headers()
-      ..append('Content-Type', 'application/json')
-      ..append('Accept', 'text/event-stream');
+      ..append('Content-Type', 'application/json') // i18n-ignore
+      ..append('Accept', 'text/event-stream'); // i18n-ignore
     final token = AuthSession.instance.accessToken;
-    if (token != null && token.isNotEmpty) headers.append('Authorization', 'Bearer $token');
+    if (token != null && token.isNotEmpty) headers.append('Authorization', 'Bearer $token'); // i18n-ignore
     try {
       final response = await web.window
           .fetch(

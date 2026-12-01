@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/connection_status.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../student/classes/widgets/code_boxes.dart';
@@ -63,9 +64,21 @@ class StatusFrame extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: phone ? 16 : 32, vertical: 16),
               child: Row(
                 children: [
-                  Semantics(label: 'Tarklo', child: SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: 30)),
-                  const Spacer(),
-                  TkButton(label: 'Go to Today', icon: LucideIcons.house, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => _goHome(context)),
+                  Semantics(label: 'Tarklo', child: SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: 30)), // i18n-ignore
+                  const SizedBox(width: 12),
+                  // Flexible: a longer word for "Go to Today" shortens with an ellipsis rather than pushing past the edge.
+                  Flexible(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: TkButton(
+                        label: context.t.system.status.goToToday,
+                        icon: LucideIcons.house,
+                        variant: TkButtonVariant.outline,
+                        size: TkButtonSize.sm,
+                        onPressed: () => _goHome(context),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -213,9 +226,12 @@ class _StatusPageState extends State<StatusPage> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.system.status;
     final phone = MediaQuery.sizeOf(context).width < 600;
-    final home = TkButton(label: 'Go to Today', variant: TkButtonVariant.outline, onPressed: () => _goHome(context));
-    final retry = TkButton(label: 'Try again', icon: LucideIcons.refreshCw, busy: _busy, busyLabel: 'Trying', onPressed: _retry);
+    // Tight letter-spacing suits the Latin display face; the Indic scripts keep their letters apart.
+    final tracking = LocaleSettings.currentLocale == AppLocale.en ? -.025 * (phone ? 32 : 44) : 0.0;
+    final home = TkButton(label: l.goToToday, variant: TkButtonVariant.outline, onPressed: () => _goHome(context));
+    final retry = TkButton(label: l.tryAgain, icon: LucideIcons.refreshCw, busy: _busy, busyLabel: l.trying, onPressed: _retry);
 
     late final IconData icon;
     TkTone tone = TkTone.neutral;
@@ -229,18 +245,18 @@ class _StatusPageState extends State<StatusPage> {
       case StatusKind.notFound:
         icon = LucideIcons.fileQuestionMark;
         code = '404';
-        title = "This page isn't here";
-        body = 'The link may be old, or the page was moved or deleted. Nothing you did went wrong.';
+        title = l.notFound.title;
+        body = l.notFound.body;
         actions = [
-          TkButton(label: 'Go to Today', onPressed: () => _goHome(context)),
-          TkButton(label: 'Go back', icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: _back),
+          TkButton(label: l.goToToday, onPressed: () => _goHome(context)),
+          TkButton(label: l.goBack, icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: _back),
         ];
       case StatusKind.serverError:
         icon = LucideIcons.cloudAlert;
         tone = TkTone.coral;
         code = '500';
-        title = 'Something went wrong on our side';
-        body = "We couldn't load this page. Try again in a moment.";
+        title = l.serverError.title;
+        body = l.serverError.body;
         actions = [retry, home];
         final id = widget.errorId;
         if (id != null) {
@@ -249,7 +265,7 @@ class _StatusPageState extends State<StatusPage> {
             _ErrorId(id: id),
             const SizedBox(height: 10),
             Text(
-              'If it keeps happening, send this code to support@tarklo.app.',
+              l.serverError.contact,
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 14, color: tk.inkMuted),
             ),
@@ -259,21 +275,21 @@ class _StatusPageState extends State<StatusPage> {
         if (_recovered) {
           icon = LucideIcons.wifi;
           tone = TkTone.mint;
-          title = "You're back online";
-          body = 'Tarklo can reach the server again.';
-          actions = [TkButton(label: 'Continue', onPressed: _back)];
+          title = l.offline.backTitle;
+          body = l.offline.backBody;
+          actions = [TkButton(label: l.continueButton, onPressed: _back)];
         } else {
           icon = LucideIcons.wifiOff;
-          title = "You're offline";
-          body = "This page needs the internet. Check your connection, then try again.";
+          title = l.offline.title;
+          body = l.offline.body;
           actions = [retry];
         }
       case StatusKind.maintenance:
         icon = LucideIcons.wrench;
         tone = TkTone.marigold;
-        title = 'Tarklo is being updated';
+        title = l.maintenance.title;
         final until = widget.backBy;
-        body = until == null ? "We'll be back soon. Nothing is lost." : "We'll be back by ${DateFormat('h:mm a').format(until)}. Nothing is lost.";
+        body = until == null ? l.maintenance.soon : l.maintenance.by(time: DateFormat('h:mm a').format(until));
         if (until != null && _left > Duration.zero) {
           extra = [
             const SizedBox(height: 4),
@@ -288,13 +304,13 @@ class _StatusPageState extends State<StatusPage> {
         icon = LucideIcons.lock;
         tone = TkTone.cobalt;
         code = '403';
-        title = "You don't have access to this";
-        body = "It belongs to a class you're not in, or its owner hasn't shared it with you.";
-        actions = [TkButton(label: 'Go to Today', onPressed: () => _goHome(context))];
+        title = l.noAccess.title;
+        body = l.noAccess.body;
+        actions = [TkButton(label: l.goToToday, onPressed: () => _goHome(context))];
       case StatusKind.expiredLink:
         icon = LucideIcons.link2Off;
-        title = 'This invite link has expired';
-        body = 'Class links stop working after 7 days, or when the teacher makes a new code. Ask for a new one, or type the code from the board.';
+        title = l.expiredLink.title;
+        body = l.expiredLink.body;
         extra = [_JoinWithCode(phone: phone)];
     }
 
@@ -317,7 +333,7 @@ class _StatusPageState extends State<StatusPage> {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: TkType.display(fontSize: phone ? 32 : 44, color: tk.ink).copyWith(height: 1.05, letterSpacing: -.025 * (phone ? 32 : 44)),
+              style: TkType.display(fontSize: phone ? 32 : 44, color: tk.ink).copyWith(height: 1.05, letterSpacing: tracking),
             ),
             const SizedBox(height: 10),
             Text(
@@ -351,19 +367,26 @@ class _ErrorId extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Error $id', style: TkType.mono(fontSize: 12.5, color: tk.inkMuted)),
+          Flexible(
+            child: Text(
+              context.t.system.status.errorId(id: id),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TkType.mono(fontSize: 12.5, color: tk.inkMuted),
+            ),
+          ),
           const SizedBox(width: 8),
           TkPressable(
-            semanticLabel: 'Copy error code',
+            semanticLabel: context.t.system.status.copyCode,
             onTap: () async {
               await Clipboard.setData(ClipboardData(text: id));
-              if (context.mounted) TkToast.show(context, 'Error code copied');
+              if (context.mounted) TkToast.show(context, context.t.system.status.codeCopied);
             },
             builder: (context, s) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(color: tk.paperRaised, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
               child: Text(
-                'Copy',
+                context.t.system.status.copy,
                 style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.ink),
               ),
             ),
@@ -390,7 +413,7 @@ class _JoinWithCodeState extends State<_JoinWithCode> {
 
   void _join() {
     if (_code.length < CodeBoxes.length) {
-      TkToast.show(context, 'Type all ${CodeBoxes.length} letters', icon: LucideIcons.circleAlert);
+      TkToast.show(context, context.t.system.status.typeAll(n: CodeBoxes.length), icon: LucideIcons.circleAlert);
       return;
     }
     context.go('/student/classes?code=$_code');
@@ -405,7 +428,7 @@ class _JoinWithCodeState extends State<_JoinWithCode> {
           child: CodeBoxes(value: _code, onChanged: (v) => setState(() => _code = v), onSubmit: _join, height: 54),
         ),
         const SizedBox(height: 16),
-        TkButton(label: 'Join with code', onPressed: _join),
+        TkButton(label: context.t.system.status.joinWithCode, onPressed: _join),
       ],
     );
   }

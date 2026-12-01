@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 
 import '../../models/tarklo_user.dart';
 import '../../models/students.dart';
@@ -47,7 +48,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       try {
         final idToken = await _idTokenFromGoogle(event.account);
         if (idToken == null || idToken.isEmpty) {
-          emit(AuthFailure('Google sign-in did not return an ID token.'));
+          emit(AuthFailure(t.errors.auth.googleToken));
           return;
         }
 
@@ -107,7 +108,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         final user = await _hydrateUser(session.user);
         await _emitSignedIn(user, emit);
       } catch (e) {
-        Logger().e('Email sign in error: $e');
+        Logger().e('Email sign in error: $e'); // i18n-ignore
         emit(AuthFailure(e.toString()));
       }
     });
@@ -122,11 +123,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           email: event.email,
           password: event.password,
         );
-        Logger().d('User created successfully');
+        Logger().d('User created successfully'); // i18n-ignore
         emit(EmailAccountCreationSuccess(event.email));
         emit(AuthNotSignedIn());
       } catch (e) {
-        Logger().e('Email sign up error: $e');
+        Logger().e('Email sign up error: $e'); // i18n-ignore
         emit(AuthFailure(e.toString()));
       }
     });
@@ -136,7 +137,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await emailAuthService.sendPasswordResetEmail(email: event.email);
         emit(PasswordResetEmailSent(event.email));
       } catch (e) {
-        Logger().e('Password reset error: $e');
+        Logger().e('Password reset error: $e'); // i18n-ignore
         emit(AuthFailure(e.toString()));
       }
     });
@@ -184,7 +185,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _emitSignedIn(TarkloUser user, Emitter<AuthState> emit) async {
     if (user.role == null) {
-      Logger().w('User role is null for user: ${user.id}');
+      Logger().w('User role is null for user: ${user.id}'); // i18n-ignore
       emit(AuthSignedInAsAnonymous(user));
       return;
     }

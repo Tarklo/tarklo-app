@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 
 /// Service for managing Firebase Crashlytics and Performance Monitoring
 class FirebaseMonitoringService {
-  static const String _tag = 'FirebaseMonitoringService';
+  static const String _tag = 'FirebaseMonitoringService'; // i18n-ignore
 
   static FirebaseCrashlytics? _crashlytics;
   static FirebasePerformance? _performance;
@@ -21,7 +21,7 @@ class FirebaseMonitoringService {
       if (kDebugMode) {
         if (kDebugMode) {
           print(
-            '$_tag: Skipping Firebase monitoring initialization in debug mode',
+            '$_tag: Skipping Firebase monitoring initialization in debug mode', // i18n-ignore
           );
         }
         _initialized = true;
@@ -119,7 +119,7 @@ class FirebaseMonitoringService {
     if (_crashlytics == null) {
       if (kDebugMode) {
         print(
-          '$_tag: Crashlytics not initialized, cannot record error: $exception',
+          '$_tag: Crashlytics not initialized, cannot record error: $exception', // i18n-ignore
         );
       }
       return;
@@ -157,7 +157,7 @@ class FirebaseMonitoringService {
     if (_crashlytics == null) {
       if (kDebugMode) {
         print(
-          '$_tag: Crashlytics not initialized, cannot log message: $message',
+          '$_tag: Crashlytics not initialized, cannot log message: $message', // i18n-ignore
         );
       }
       return;
@@ -223,7 +223,7 @@ class FirebaseMonitoringService {
     if (_performance == null) {
       if (kDebugMode) {
         print(
-          '$_tag: Performance monitoring not initialized, cannot create trace: $traceName',
+          '$_tag: Performance monitoring not initialized, cannot create trace: $traceName', // i18n-ignore
         );
       }
       return null;
@@ -248,7 +248,7 @@ class FirebaseMonitoringService {
     if (_performance == null) {
       if (kDebugMode) {
         print(
-          '$_tag: Performance monitoring not initialized, cannot create HTTP metric: $url',
+          '$_tag: Performance monitoring not initialized, cannot create HTTP metric: $url', // i18n-ignore
         );
       }
       return null;
@@ -313,7 +313,7 @@ class FirebaseMonitoringService {
       await recordError(
         e,
         stackTrace,
-        reason: 'Error in performance trace: $traceName',
+        reason: 'Error in performance trace: $traceName', // i18n-ignore
       );
 
       if (kDebugMode) {
@@ -331,7 +331,7 @@ class FirebaseMonitoringService {
   }) async {
     try {
       final message = parameters != null
-          ? '$event: ${parameters.entries.map((e) => '${e.key}=${e.value}').join(', ')}'
+          ? '$event: ${parameters.entries.map((e) => '${e.key}=${e.value}').join(', ')}' // i18n-ignore
           : event;
 
       await log(message);

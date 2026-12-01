@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_buttons.dart';
 import 'tk_motion.dart';
@@ -60,7 +61,7 @@ class TkErrorState extends StatelessWidget {
               ),
               if (onRetry != null) ...[
                 const SizedBox(height: 14),
-                TkButton(label: 'Try again', icon: LucideIcons.refreshCw, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onRetry),
+                TkButton(label: context.t.common.ui.tryAgain, icon: LucideIcons.refreshCw, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onRetry),
               ],
             ],
           ),

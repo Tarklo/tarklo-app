@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:logger/logger.dart';
+import 'package:tarklo/i18n/strings.g.dart';
 
 class EmailAuthService {
   FirebaseAuth get _auth => FirebaseAuth.instance;
@@ -37,7 +38,7 @@ class EmailAuthService {
       throw _handleAuthException(e);
     } catch (e) {
       _logger.e('Unexpected sign up error: $e');
-      throw 'An unexpected error occurred during sign up';
+      throw t.errors.auth.signUpUnexpected;
     }
   }
 
@@ -67,7 +68,7 @@ class EmailAuthService {
       throw _handleAuthException(e);
     } catch (e) {
       _logger.e('Unexpected sign in error: $e');
-      throw 'An unexpected error occurred during sign in';
+      throw t.errors.auth.signInUnexpected;
     }
   }
 
@@ -80,7 +81,7 @@ class EmailAuthService {
       throw _handleAuthException(e);
     } catch (e) {
       _logger.e('Unexpected password reset error: $e');
-      throw 'An unexpected error occurred while sending password reset email';
+      throw t.errors.auth.resetUnexpected;
     }
   }
 
@@ -90,7 +91,7 @@ class EmailAuthService {
       await _auth.signOut();
     } catch (e) {
       _logger.e('Sign out error: $e');
-      throw 'An error occurred while signing out';
+      throw t.errors.auth.signOutFailed;
     }
   }
 
@@ -101,25 +102,25 @@ class EmailAuthService {
   String _handleAuthException(FirebaseAuthException e) {
     switch (e.code) {
       case 'weak-password':
-        return 'The password provided is too weak.';
+        return t.errors.auth.weakPassword;
       case 'email-already-in-use':
-        return 'The account already exists for that email.';
+        return t.errors.auth.emailInUse;
       case 'user-not-found':
-        return 'No user found for that email.';
+        return t.errors.auth.userNotFound;
       case 'wrong-password':
-        return 'Wrong password provided for that user.';
+        return t.errors.auth.wrongPassword;
       case 'invalid-email':
-        return 'The email address is not valid.';
+        return t.errors.auth.invalidEmail;
       case 'user-disabled':
-        return 'The user account has been disabled.';
+        return t.errors.auth.userDisabled;
       case 'too-many-requests':
-        return 'Too many requests. Try again later.';
+        return t.errors.auth.tooManyRequests;
       case 'operation-not-allowed':
-        return 'Signing in with Email and Password is not enabled.';
+        return t.errors.auth.notEnabled;
       case 'invalid-credential':
-        return 'The supplied account is malformed or has expired.';
+        return t.errors.auth.invalidCredential;
       default:
-        return e.message ?? 'An unknown error occurred.';
+        return e.message ?? t.errors.auth.unknown;
     }
   }
 }

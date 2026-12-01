@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_motion.dart';
 
@@ -189,10 +190,12 @@ class _TkTextFieldState extends State<TkTextField> {
 
 /// A search box: magnifier, placeholder, and an optional `/` key hint.
 class TkSearchField extends StatelessWidget {
-  const TkSearchField({super.key, this.controller, this.hint = 'Search', this.onChanged, this.focusNode, this.shortcutHint = false});
+  const TkSearchField({super.key, this.controller, this.hint, this.onChanged, this.focusNode, this.shortcutHint = false});
 
   final TextEditingController? controller;
-  final String hint;
+
+  /// Defaults to "Search" in the language showing.
+  final String? hint;
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
   final bool shortcutHint;
@@ -203,7 +206,7 @@ class TkSearchField extends StatelessWidget {
     return TkTextField(
       controller: controller,
       focusNode: focusNode,
-      hint: hint,
+      hint: hint ?? context.t.common.ui.search,
       icon: LucideIcons.search,
       onChanged: onChanged,
       dense: true,
@@ -320,7 +323,7 @@ class TkMarkStepper extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          btn(LucideIcons.minus, 'One step less', v == null ? 0 : (v - step < 0 ? null : v - step)),
+          btn(LucideIcons.minus, context.t.common.ui.stepLess, v == null ? 0 : (v - step < 0 ? null : v - step)),
           SizedBox(
             width: 64,
             child: Text.rich(
@@ -339,7 +342,7 @@ class TkMarkStepper extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
-          btn(LucideIcons.plus, 'One step more', v == null ? step.clamp(0, max).toDouble() : (v + step > max ? null : v + step)),
+          btn(LucideIcons.plus, context.t.common.ui.stepMore, v == null ? step.clamp(0, max).toDouble() : (v + step > max ? null : v + step)),
         ],
       ),
     );

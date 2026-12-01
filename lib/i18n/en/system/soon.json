@@ -1,0 +1,16 @@
+{
+  "badge": "COMING SOON",
+  "planned": "Planned for {when}. Plans can change.",
+  "back": "Back to Today",
+  "liveClasses": {
+    "title": "Live classes",
+    "lead": "Teach online from Tarklo, with attendance, the recording and the doubts from class kept in one place.",
+    "planned": "early 2027",
+    "startTitle": "Start from a class",
+    "startBody": "One click from the class page. Students join from their homework list.",
+    "attendanceTitle": "Attendance on its own",
+    "attendanceBody": "Whoever joins is marked present. You fix the rest.",
+    "doubtsTitle": "Doubts after class",
+    "doubtsBody": "Questions in the chat go to Doubts, grouped by Zuro."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "relDay": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday"
+  },
+  "due": {
+    "none": "No due date",
+    "todayAt": "Due today, {time}",
+    "tomorrowAt": "Due tomorrow, {time}",
+    "closedYesterday": "Closed yesterday",
+    "closed": "Closed {date}",
+    "on": "Due {date}"
+  },
+  "ago": {
+    "now": "Just now",
+    "minutes": "{n} min ago",
+    "hours": "{n} h ago"
+  },
+  "about": {
+    "minutes": "about {n} min",
+    "hours": "about {h} h",
+    "hoursMinutes": "about {h} h {m} min"
+  },
+  "duration": {
+    "minutes": "{m}m",
+    "hours": "{h}h",
+    "hoursMinutes": "{h}h {m}m"
+  },
+  "marks": {
+    "one": "{n} mark",
+    "other": "{n} marks"
+  }
+}

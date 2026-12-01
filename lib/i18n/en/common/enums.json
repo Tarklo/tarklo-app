@@ -1,0 +1,49 @@
+{
+  "questionType": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "subjective": "Written",
+    "fillBlank": "Fill in the blanks",
+    "match": "Match the following",
+    "ordering": "Put in order",
+    "group": "Question group"
+  },
+  "typeShort": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "subjective": "Written",
+    "fillBlank": "Blanks",
+    "match": "Match",
+    "ordering": "Ordering",
+    "group": "Group"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "preset": {
+    "trueFalse": "True or false",
+    "assertionReason": "Assertion and reason",
+    "essay": "Essay"
+  },
+  "assignmentKind": {
+    "practice": "Practice",
+    "worksheet": "Worksheet",
+    "test": "Test",
+    "quiz": "Quiz",
+    "practiceSet": "Practice set"
+  },
+  "attendance": {
+    "present": "Present",
+    "late": "Late",
+    "absent": "Absent"
+  },
+  "doubtKind": {
+    "doubt": "Doubt",
+    "moreTime": "More time",
+    "markQuery": "Mark query"
+  }
+}

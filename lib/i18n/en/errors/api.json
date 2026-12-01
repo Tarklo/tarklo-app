@@ -1,0 +1,7 @@
+{
+  "offline": "Couldn't reach Tarklo. Check your connection and try again.",
+  "server": "Tarklo ran into a problem. Please try again in a moment.",
+  "failed": "Something went wrong. Please try again.",
+  "cancelled": "Request cancelled.",
+  "requestFailed": "Request failed"
+}

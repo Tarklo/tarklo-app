@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_buttons.dart';
 import 'tk_chips.dart';
@@ -48,7 +50,7 @@ abstract final class TkToast {
   }
 
   /// A toast with an Undo button.
-  static void undo(BuildContext context, String message, VoidCallback onUndo) => show(context, message, actionLabel: 'Undo', onAction: onUndo);
+  static void undo(BuildContext context, String message, VoidCallback onUndo) => show(context, message, actionLabel: context.t.common.ui.undo, onAction: onUndo);
 
   static void _dismiss() {
     _timer?.cancel();
@@ -168,7 +170,7 @@ Future<T?> showTkDrawer<T>(BuildContext context, {required WidgetBuilder builder
     PageRouteBuilder<T>(
       opaque: false,
       barrierDismissible: true,
-      barrierLabel: 'Close',
+      barrierLabel: context.t.common.ui.close,
       barrierColor: Tk.ink.withValues(alpha: .28),
       transitionDuration: TkMotion.of(context, const Duration(milliseconds: 380)),
       reverseTransitionDuration: TkMotion.of(context, const Duration(milliseconds: 260)),
@@ -239,7 +241,7 @@ class TkDrawerScaffold extends StatelessWidget {
                           ],
                         ),
                       ),
-                      TkIconButton(icon: LucideIcons.x, label: 'Close', onPressed: () => Navigator.of(context).maybePop()),
+                      TkIconButton(icon: LucideIcons.x, label: context.t.common.ui.close, onPressed: () => Navigator.of(context).maybePop()),
                     ],
                   ),
                 ),
@@ -386,20 +388,60 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
     );
   }
 
-  /// The room between the anchor and the screen edge it opens towards, so a long menu scrolls
-  /// instead of running off the screen. Null until the anchor has a size.
-  double? _roomForMenu(BuildContext context) {
+  /// The screen (the overlay the menu is drawn in) and the anchor's place in it. The anchor is null
+  /// until it has a size.
+  (Size, Rect?) _stage(BuildContext context) {
+    final overlay = Overlay.maybeOf(context)?.context.findRenderObject();
+    final screen = overlay is RenderBox && overlay.hasSize ? overlay.size : MediaQuery.sizeOf(context);
     final box = _anchorKey.currentContext?.findRenderObject();
-    if (box is! RenderBox || !box.hasSize || !box.attached) return null;
-    final top = box.localToGlobal(Offset.zero).dy;
-    final screen = MediaQuery.sizeOf(context).height;
-    final room = widget.above ? top - 8 : screen - (top + box.size.height) - 8;
-    return (room - 16).clamp(160.0, screen).toDouble();
+    if (box is! RenderBox || !box.hasSize || !box.attached) return (screen, null);
+    return (screen, (box.localToGlobal(Offset.zero, ancestor: overlay is RenderBox ? overlay : null)) & box.size);
   }
+
+  /// About how tall the rows are, to tell whether the menu fits in the room it has.
+  double get _naturalHeight {
+    var h = 14.0; // the panel's padding and border
+    for (final item in widget.items) {
+      h += item.divider ? 9 : (item.header ? 34 : 38) + (item.subtitle != null ? 17 : 0);
+    }
+    return h;
+  }
+
+  /// Which way the menu opens, and the room it has that way, so a long menu scrolls instead of
+  /// running off the screen. It opens the way it was asked to ([TkMenu.above]) unless that side is
+  /// too short for it and the other side has more room: a button near the bottom of a phone opens
+  /// its menu upward. The room is null until the anchor has a size.
+  (bool, double?) _vertical(BuildContext context) {
+    final (screen, anchor) = _stage(context);
+    if (anchor == null) return (widget.above, null);
+    final below = screen.height - anchor.bottom - 8 - 16;
+    final above = anchor.top - 8 - 16;
+    final wanted = _naturalHeight;
+    final up = widget.above ? !(above < wanted && below > above) : (below < wanted && above > below);
+    final room = up ? above : below;
+    return (up, math.max(room, math.min(160.0, wanted)).clamp(0.0, screen.height).toDouble());
+  }
+
+  /// How wide the menu is and how far it has to slide sideways to stay on the screen. The menu
+  /// hangs from the anchor's right (or left) edge, so an anchor near the opposite side of a phone
+  /// would otherwise push it off the screen: it slides back, keeping [_edge] clear on both sides,
+  /// and shrinks when the screen is narrower than the menu.
+  (double, double) _across(BuildContext context) {
+    final (screen, anchor) = _stage(context);
+    final width = math.min(widget.width, math.max(0.0, screen.width - _edge * 2));
+    if (anchor == null) return (width, 0);
+    final wanted = widget.alignRight ? anchor.right - width : anchor.left;
+    final lowest = _edge, highest = math.max(_edge, screen.width - width - _edge);
+    return (width, wanted.clamp(lowest, highest) - wanted);
+  }
+
+  /// The space kept between the menu and the sides of the screen.
+  static const _edge = 8.0;
 
   Widget _menuOverlay(BuildContext context) {
     final tk = context.tk;
-    final maxHeight = _roomForMenu(context);
+    final (above, maxHeight) = _vertical(context);
+    final (menuWidth, shift) = _across(context);
     final a = CurvedAnimation(parent: _c, curve: TkMotion.spring, reverseCurve: Curves.easeIn);
     var i = 0;
     return Stack(
@@ -409,9 +451,9 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
         ),
         CompositedTransformFollower(
           link: _link,
-          targetAnchor: widget.above ? (widget.alignRight ? Alignment.topRight : Alignment.topLeft) : (widget.alignRight ? Alignment.bottomRight : Alignment.bottomLeft),
-          followerAnchor: widget.above ? (widget.alignRight ? Alignment.bottomRight : Alignment.bottomLeft) : (widget.alignRight ? Alignment.topRight : Alignment.topLeft),
-          offset: Offset(0, widget.above ? -8 : 8),
+          targetAnchor: above ? (widget.alignRight ? Alignment.topRight : Alignment.topLeft) : (widget.alignRight ? Alignment.bottomRight : Alignment.bottomLeft),
+          followerAnchor: above ? (widget.alignRight ? Alignment.bottomRight : Alignment.bottomLeft) : (widget.alignRight ? Alignment.topRight : Alignment.topLeft),
+          offset: Offset(shift, above ? -8 : 8),
           child: CallbackShortcuts(
             bindings: {const SingleActivator(LogicalKeyboardKey.escape): _close},
             child: FocusScope(
@@ -422,10 +464,10 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
                 builder: (context, child) => Opacity(
                   opacity: _c.value.clamp(0, 1),
                   child: Transform.translate(
-                    offset: Offset(0, (widget.above ? -6 : 6) * (1 - a.value)),
+                    offset: Offset(0, (above ? -6 : 6) * (1 - a.value)),
                     child: Transform.scale(
                       scale: .97 + .03 * a.value,
-                      alignment: widget.above ? (widget.alignRight ? Alignment.bottomRight : Alignment.bottomLeft) : (widget.alignRight ? Alignment.topRight : Alignment.topLeft),
+                      alignment: above ? (widget.alignRight ? Alignment.bottomRight : Alignment.bottomLeft) : (widget.alignRight ? Alignment.topRight : Alignment.topLeft),
                       child: child,
                     ),
                   ),
@@ -433,7 +475,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
                 child: Material(
                   color: Colors.transparent,
                   child: Container(
-                    width: widget.width,
+                    width: menuWidth,
                     constraints: maxHeight == null ? null : BoxConstraints(maxHeight: maxHeight),
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
@@ -566,11 +608,15 @@ Future<bool> confirmTk(BuildContext context, {required String title, required St
               const SizedBox(height: 8),
               Text(body, style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
               const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              // A Wrap, so on a narrow phone, or with a longer word in another language, the second
+              // button drops to its own line instead of running off the dialog.
+              Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
                 children: [
-                  TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, onPressed: () => Navigator.of(context).pop(false)),
-                  const SizedBox(width: 8),
+                  TkButton(label: context.t.common.ui.cancel, variant: TkButtonVariant.ghost, onPressed: () => Navigator.of(context).pop(false)),
                   TkButton(label: confirmLabel, variant: danger ? TkButtonVariant.danger : TkButtonVariant.primary, onPressed: () => Navigator.of(context).pop(true)),
                 ],
               ),

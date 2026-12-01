@@ -12,7 +12,7 @@ class SseHttpException implements Exception {
   final String message;
 
   @override
-  String toString() => 'SseHttpException($statusCode, $message)';
+  String toString() => 'SseHttpException($statusCode, $message)'; // i18n-ignore
 }
 
 /// POSTs JSON and returns the response as Server-Sent Events, as they arrive.
@@ -43,7 +43,7 @@ class DioSseTransport implements SseTransport {
         path,
         data: body,
         cancelToken: cancel,
-        options: Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}),
+        options: Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}), // i18n-ignore
       );
     } on DioException catch (error) {
       throw platform.apiError(error);
@@ -57,7 +57,7 @@ class DioSseTransport implements SseTransport {
       yield* sseEvents(stream);
     } finally {
       // Runs when the listener cancels, too: stop the download.
-      if (!cancel.isCancelled) cancel.cancel('stream closed');
+      if (!cancel.isCancelled) cancel.cancel('stream closed'); // i18n-ignore
     }
   }
 }

@@ -211,7 +211,7 @@ void main() {
         await tester.tap(find.text(l.nextUp.later));
         await tester.pumpAndSettle();
         expect(find.text(l.page.later), findsOneWidget);
-        await tester.tap(find.text('Undo'));
+        await tester.tap(find.text(lang.strings.common.ui.undo));
         await tester.pumpAndSettle();
         await pumpHome(tester, (o) async => throw DioException.connectionError(requestOptions: o, reason: 'refused'));
         expect(find.text(l.page.loadFailed), findsOneWidget);

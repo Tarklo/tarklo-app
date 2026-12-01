@@ -42,7 +42,7 @@ class UploadsApi {
   /// Absolute URL of the file. It needs the `Authorization` header, so prefer [download] for display.
   String uploadUrl(int uploadId) {
     final base = _dio.options.baseUrl;
-    return '${base.endsWith('/') ? base.substring(0, base.length - 1) : base}/uploads/$uploadId';
+    return '${base.endsWith('/') ? base.substring(0, base.length - 1) : base}/uploads/$uploadId'; // i18n-ignore
   }
 
   /// The file's bytes.

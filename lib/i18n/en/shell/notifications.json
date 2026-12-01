@@ -1,0 +1,8 @@
+{
+  "title": "Notifications",
+  "unread": "Notifications, {n} unread",
+  "failedTitle": "Couldn't load notifications.",
+  "failedBody": "Check your connection and try again.",
+  "emptyTitle": "Nothing new.",
+  "emptyBody": "Hand-ins and reminders show up here."
+}

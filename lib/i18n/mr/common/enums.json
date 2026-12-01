@@ -1,0 +1,49 @@
+{
+  "questionType": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लेखी",
+    "fillBlank": "रिकाम्या जागा भरा",
+    "match": "जोड्या लावा",
+    "ordering": "क्रमाने लावा",
+    "group": "प्रश्न गट"
+  },
+  "typeShort": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लेखी",
+    "fillBlank": "रिकाम्या जागा",
+    "match": "जोड्या",
+    "ordering": "क्रम",
+    "group": "गट"
+  },
+  "difficulty": {
+    "easy": "सोपे",
+    "medium": "मध्यम",
+    "hard": "कठीण"
+  },
+  "preset": {
+    "trueFalse": "बरोबर की चूक",
+    "assertionReason": "विधान आणि कारण",
+    "essay": "निबंध"
+  },
+  "assignmentKind": {
+    "practice": "सराव",
+    "worksheet": "वर्कशीट",
+    "test": "चाचणी",
+    "quiz": "क्विझ",
+    "practiceSet": "सराव संच"
+  },
+  "attendance": {
+    "present": "हजर",
+    "late": "उशिरा",
+    "absent": "गैरहजर"
+  },
+  "doubtKind": {
+    "doubt": "शंका",
+    "moreTime": "जास्त वेळ",
+    "markQuery": "गुणांबद्दल शंका"
+  }
+}
