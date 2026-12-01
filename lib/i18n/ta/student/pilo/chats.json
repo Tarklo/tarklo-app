@@ -1,0 +1,12 @@
+{
+  "empty": "இன்னும் உரையாடல்கள் இல்லை. நீங்கள் Pilo-விடம் கேட்பது இங்கே தெரியும்.",
+  "newChat": "புதிய உரையாடல்",
+  "groups": {
+    "today": "இன்று",
+    "yesterday": "நேற்று",
+    "earlier": "முன்பு"
+  },
+  "untitledVoice": "Pilo உடன் பேச்சு",
+  "untitledChat": "Pilo உடன் உரையாடல்",
+  "talkWhen": "பேச்சு · {when}"
+}

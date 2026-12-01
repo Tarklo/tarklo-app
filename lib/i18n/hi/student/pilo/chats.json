@@ -1,0 +1,12 @@
+{
+  "empty": "अभी कोई चैट नहीं। आप Pilo से जो पूछेंगे, वह यहाँ दिखेगा।",
+  "newChat": "नई चैट",
+  "groups": {
+    "today": "आज",
+    "yesterday": "बीता कल",
+    "earlier": "इससे पहले"
+  },
+  "untitledVoice": "Pilo से बातचीत",
+  "untitledChat": "Pilo से चैट",
+  "talkWhen": "बातचीत · {when}"
+}

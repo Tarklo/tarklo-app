@@ -1,0 +1,14 @@
+{
+  "you": "You",
+  "me": "Me",
+  "yourTeacher": "your teacher",
+  "theQuestion": "The question",
+  "opening": "Opening the doubt…",
+  "noneTitle": "No doubt open",
+  "noneBody": "Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.",
+  "nonePick": "Pick one from the list to see the replies.",
+  "openChat": "Open your chat with Pilo",
+  "sending": "Sending…",
+  "piloAdded": " added, for {teacher}",
+  "piloAddedYours": " added, for your teacher"
+}

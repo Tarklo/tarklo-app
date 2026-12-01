@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:universal_html/html.dart' as html;
 
 /// Writes [bytes] as [fileName] and returns where it went, for the confirmation.
@@ -23,7 +24,7 @@ Future<String> saveDataFile(List<int> bytes, String fileName, String mimeType) a
     anchor.click();
     html.document.body?.children.remove(anchor);
     html.Url.revokeObjectUrl(url);
-    return 'Downloads';
+    return t.student.profile.account.downloads;
   }
   final dir = await getApplicationDocumentsDirectory();
   final file = File('${dir.path}/$fileName');

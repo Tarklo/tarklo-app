@@ -1,0 +1,31 @@
+{
+  "average": "My average",
+  "subjectAverage": "{subject} average",
+  "onTime": "Handed in on time",
+  "notTracked": "Not tracked yet",
+  "withPilo": "With Pilo this week",
+  "withPiloOn": "With Pilo on {subject}",
+  "connectedNote": "Shows once Pilo is connected",
+  "inARow": "In a row",
+  "changeSame": "Same as the 3 months before",
+  "changeUp": {
+    "one": "Up {n} point on the 3 months before",
+    "other": "Up {n} points on the 3 months before"
+  },
+  "changeDown": {
+    "one": "Down {n} point on the 3 months before",
+    "other": "Down {n} points on the 3 months before"
+  },
+  "days": {
+    "one": "{n} day",
+    "other": "{n} days"
+  },
+  "onTimeNone": "Nothing due yet",
+  "onTimeMissed": "Missed {n}",
+  "onTimeAll": "Every one so far",
+  "onTimeLate": "{n} handed in late",
+  "streakNone": "Hand in or save an answer to start one",
+  "streakToday": "Start one today",
+  "streakBest": "Your best yet",
+  "streakBestDays": "Best: {days}"
+}

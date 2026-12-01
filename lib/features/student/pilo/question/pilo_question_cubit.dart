@@ -4,16 +4,17 @@ import 'dart:typed_data';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../work/answers/answer_logic.dart';
 import '../../work/state/draft_saver.dart';
 import '../../work/state/work_items.dart';
 import 'pilo_question_state.dart';
 
-const _loadFailed = "Couldn't load this question. Check your connection and try again.";
-const _sendFailed = "Couldn't send that. Check your connection and try again.";
-const _doubtFailed = "Couldn't send it to your teacher. Check your connection and try again.";
-const _photoFailed = "Couldn't add the photo. Check your connection and try again.";
+String get _loadFailed => t.student.pilo.errors.question;
+String get _sendFailed => t.student.pilo.errors.sendFailed;
+String get _doubtFailed => t.student.pilo.errors.doubt;
+String get _photoFailed => t.student.pilo.errors.photo;
 
 /// What "Pilo adds" to a doubt: facts the app knows (the answer so far, a photo of the working,
 /// hints had). Empty when there is nothing to add. Never anything Pilo would have to make up.
@@ -22,10 +23,11 @@ List<String> piloNoteFor(PiloQuestionState s) {
   if (q == null) return const [];
   final response = s.responses[q.id];
   final summary = answerSummary(q, response);
+  final f = t.student.pilo.question.note;
   return [
-    if (isAnswered(q, response) && summary.isNotEmpty) 'Answer so far: $summary',
-    if (attachmentsOf(response).isNotEmpty) 'With a photo of the working',
-    if (s.hints > 0) 'Had ${s.hints} ${s.hints == 1 ? 'hint' : 'hints'} from Pilo',
+    if (isAnswered(q, response) && summary.isNotEmpty) f.answerSoFar(summary: summary),
+    if (attachmentsOf(response).isNotEmpty) f.photo,
+    if (s.hints > 0) f.hints(n: s.hints),
   ];
 }
 
@@ -275,7 +277,7 @@ class PiloQuestionCubit extends Cubit<PiloQuestionState> {
     final body = text.trim();
     if (d == null || state.handoffSending) return false;
     if (body.isEmpty) {
-      emit(state.copyWith(handoffError: () => 'Write what you want to ask.'));
+      emit(state.copyWith(handoffError: () => t.student.pilo.errors.writeQuestion));
       return false;
     }
     emit(state.copyWith(handoffSending: true, handoffError: () => null));

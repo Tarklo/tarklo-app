@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'package:tarklo/ui/ui.dart';
 
@@ -100,13 +101,13 @@ class _Body extends StatelessWidget {
     if (s.load == ProgressLoad.failed) {
       content = TkErrorState(message: s.error ?? ProgressCubit.loadErrorText, onRetry: cubit.retry);
     } else if (s.load == ProgressLoad.loading || s.progress == null) {
-      content = const TkLoading(label: 'Loading your progress…');
+      content = TkLoading(label: context.t.student.progress.page.loading);
     } else if (s.classes.isEmpty) {
       content = TkEmptyState(
         art: Icon(LucideIcons.chartLine, size: 32, color: context.tk.inkMuted),
-        title: 'Nothing to show yet',
-        body: 'Join a class and hand in some work. Your progress shows here, against your own past.',
-        action: TkButton(label: 'Join a class', icon: LucideIcons.plus, onPressed: () => GoRouter.maybeOf(context)?.go('/student/classes')),
+        title: context.t.student.progress.page.emptyTitle,
+        body: context.t.student.progress.page.emptyBody,
+        action: TkButton(label: context.t.student.progress.page.join, icon: LucideIcons.plus, onPressed: () => GoRouter.maybeOf(context)?.go('/student/classes')),
       );
     } else {
       content = _Loaded(state: s, cubit: cubit, today: today);
@@ -148,7 +149,7 @@ class _Header extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: TkTabs<int?>(
               tabs: [
-                const TkTab(value: null, label: 'All subjects'),
+                TkTab(value: null, label: context.t.student.progress.page.allSubjects),
                 for (final c in classes) TkTab(value: c.id, label: subjectLabel(c, classes)),
               ],
               selected: classes.any((c) => c.id == state.classId) ? state.classId : null,
@@ -158,7 +159,7 @@ class _Header extends StatelessWidget {
     final title = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('My progress', style: TkType.display(fontSize: 40, color: tk.ink).copyWith(height: 1.05)),
+        Text(context.t.student.progress.page.title, style: TkType.display(fontSize: 40, color: tk.ink).copyWith(height: 1.05)),
         const SizedBox(height: 6),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,7 +170,7 @@ class _Header extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Flexible(
-              child: Text('How you’re doing against yourself. Only you, your teachers and family you choose see this.', style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
+              child: Text(context.t.student.progress.page.sub, style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
             ),
           ],
         ),
@@ -210,13 +211,13 @@ class _Loaded extends StatelessWidget {
     final cls = state.classes.where((c) => c.id == state.classId).firstOrNull;
     final subject = cls == null ? null : subjectLabel(cls, state.classes);
     final marks = ProgressBox(
-      title: 'My marks',
-      trailing: p.marks.isEmpty ? null : Text(p.marks.length == 1 ? 'your last piece of work' : 'last ${p.marks.length} pieces of work'),
+      title: context.t.student.progress.marks.title,
+      trailing: p.marks.isEmpty ? null : Text(context.t.student.progress.marks.last(n: p.marks.length)),
       child: p.marks.isEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(vertical: 40),
               child: Text(
-                'No marked work yet. Your marks show here once a teacher releases them.',
+                context.t.student.progress.marks.empty,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 14, color: context.tk.inkMuted),
               ),
@@ -309,7 +310,7 @@ class _SwitchError extends StatelessWidget {
               child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),
             ),
             const SizedBox(width: 8),
-            TkButton(label: 'Try again', icon: LucideIcons.refreshCw, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: onRetry),
+            TkButton(label: context.t.student.progress.page.tryAgain, icon: LucideIcons.refreshCw, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: onRetry),
           ],
         ),
       ),

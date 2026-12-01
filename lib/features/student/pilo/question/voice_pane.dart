@@ -1,5 +1,6 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 /// Talking to Pilo. Voice needs the Pilo service, so the layout is here (transcript, mic, the
@@ -19,6 +20,7 @@ class _VoicePaneState extends State<VoicePane> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.pilo.question.voice;
     return Column(
       children: [
         Expanded(
@@ -28,21 +30,21 @@ class _VoicePaneState extends State<VoicePane> {
               Center(child: PiloMascot(state: _tried ? MascotState.waiting : MascotState.ready, size: 72)),
               const SizedBox(height: 12),
               Text(
-                'Talk it through with Pilo',
+                f.title,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
               ),
               const SizedBox(height: 4),
               Text(
-                'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.',
+                f.body,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 13, color: tk.inkMuted).copyWith(height: 1.45),
               ),
               const SizedBox(height: 16),
-              const PiloNotConnected(message: "Pilo's voice isn't connected yet, so it can't listen or speak. Use Chat to save your questions, or ask your teacher."),
+              PiloNotConnected(message: context.t.student.pilo.connection.voicePane),
               const SizedBox(height: 10),
               Center(
-                child: TkLink(label: 'Use Chat instead', icon: LucideIcons.arrowRight, onPressed: widget.onUseChat),
+                child: TkLink(label: f.useChat, icon: LucideIcons.arrowRight, onPressed: widget.onUseChat),
               ),
             ],
           ),
@@ -64,7 +66,7 @@ class _VoicePaneState extends State<VoicePane> {
           child: AnimatedSwitcher(
             duration: TkMotion.of(context, const Duration(milliseconds: 200)),
             child: Text(
-              _tried ? "Pilo can't listen yet. Nothing was recorded or sent." : 'Tap to talk, in any language. Nothing is submitted without your yes.',
+              _tried ? f.tried : f.prompt,
               key: ValueKey(_tried),
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 12, color: tk.inkMuted),
@@ -86,7 +88,7 @@ class _Mic extends StatelessWidget {
     final tk = context.tk;
     return TkPressable(
       onTap: onTap,
-      semanticLabel: 'Talk to Pilo',
+      semanticLabel: context.t.student.pilo.question.voice.mic,
       pressScale: .94,
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),

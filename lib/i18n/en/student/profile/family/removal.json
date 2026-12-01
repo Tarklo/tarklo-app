@@ -1,0 +1,7 @@
+{
+  "title": "Remove {name}?",
+  "titleThem": "Remove them?",
+  "body": "They’ll stop getting your weekly summary. You can add them again later.",
+  "toast": "{name} won’t get your summary now",
+  "toastThey": "They won’t get your summary now"
+}

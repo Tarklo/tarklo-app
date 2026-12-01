@@ -1,0 +1,13 @@
+{
+  "chats": "Couldn't load your chats. Check your connection and try again.",
+  "thread": "Couldn't open this chat. Check your connection and try again.",
+  "chatMissing": "This chat isn't here any more.",
+  "send": "Couldn't send your message. Check your connection and try again.",
+  "context": "Couldn't load your practice sets. Check your connection and try again.",
+  "question": "Couldn't load this question. Check your connection and try again.",
+  "questionMissing": "This question isn't here any more.",
+  "sendFailed": "Couldn't send that. Check your connection and try again.",
+  "doubt": "Couldn't send it to your teacher. Check your connection and try again.",
+  "photo": "Couldn't add the photo. Check your connection and try again.",
+  "writeQuestion": "Write what you want to ask."
+}

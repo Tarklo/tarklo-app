@@ -1,0 +1,10 @@
+{
+  "aboutMark": "एक अंक के बारे में",
+  "aboutMarkOf": "{base} · अंक के बारे में",
+  "moreTime": "ज़्यादा समय माँगा",
+  "moreTimeFor": "{title} के लिए ज़्यादा समय",
+  "fromPilo": "Pilo के साथ चैट से",
+  "notHomework": "होमवर्क से नहीं",
+  "todayAt": "आज, {time}",
+  "yesterday": "बीता कल"
+}

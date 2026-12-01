@@ -1,0 +1,31 @@
+{
+  "average": "मेरा औसत",
+  "subjectAverage": "{subject} में औसत",
+  "onTime": "समय पर जमा किया",
+  "notTracked": "अभी गिना नहीं जाता",
+  "withPilo": "इस हफ़्ते Pilo के साथ",
+  "withPiloOn": "{subject} पर Pilo के साथ",
+  "connectedNote": "Pilo के जुड़ते ही दिखेगा",
+  "inARow": "लगातार",
+  "changeSame": "पिछले 3 महीनों जैसा ही",
+  "changeUp": {
+    "one": "पिछले 3 महीनों से {n} अंक ऊपर",
+    "other": "पिछले 3 महीनों से {n} अंक ऊपर"
+  },
+  "changeDown": {
+    "one": "पिछले 3 महीनों से {n} अंक नीचे",
+    "other": "पिछले 3 महीनों से {n} अंक नीचे"
+  },
+  "days": {
+    "one": "{n} दिन",
+    "other": "{n} दिन"
+  },
+  "onTimeNone": "अभी कुछ जमा करना बाकी नहीं",
+  "onTimeMissed": "{n} छूटे",
+  "onTimeAll": "अब तक सभी",
+  "onTimeLate": "{n} देर से जमा हुए",
+  "streakNone": "शुरू करने के लिए कोई काम जमा करें या कोई उत्तर सेव करें",
+  "streakToday": "आज से शुरू करें",
+  "streakBest": "अब तक का आपका सबसे अच्छा",
+  "streakBestDays": "सबसे अच्छा: {days}"
+}

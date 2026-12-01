@@ -1,0 +1,19 @@
+{
+  "setsTitle": "Practice sets",
+  "setsSub": "From your teachers, sent for you.",
+  "setsEmpty": "No practice sets from your teachers right now.",
+  "today": "Today",
+  "notTracked": "Not tracked yet",
+  "todayHelp": "Your minutes with Pilo, against your school's daily limit, show here once Pilo is connected.",
+  "how": "How Pilo works",
+  "rules": [
+    "On homework, Pilo gives hints and asks questions. It doesn't give answers.",
+    "In a test, Pilo is off if your teacher says so.",
+    "When hints aren't enough, Pilo offers to pass your doubt to your teacher. Nothing goes without your OK.",
+    "Your chats are private. A teacher only sees one if you share it with a doubt."
+  ],
+  "from": "From {teacher}",
+  "fromYours": "From your teacher",
+  "resume": "Continue",
+  "start": "Start"
+}

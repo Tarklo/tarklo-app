@@ -1,0 +1,11 @@
+{
+  "title": "Who sees what",
+  "teacherChats": "Teachers can read my Pilo chats",
+  "teacherChatsOn": "Your teachers can open your chats with Pilo.",
+  "teacherChatsOff": "Off: they see time spent with Pilo, not the chats.",
+  "classmateFull": "Classmates see my full name",
+  "seeName": "They see {name}.",
+  "seeFull": "They see your full name.",
+  "offName": "Off: they see {name}.",
+  "offChosen": "Off: they see the name you chose."
+}

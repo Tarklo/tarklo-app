@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../profile_fields.dart';
@@ -16,7 +17,7 @@ import 'profile_parts.dart';
 const relations = ['Mother', 'Father', 'Guardian', 'Other'];
 
 String guardianTitle(Guardian g) {
-  final name = g.name.trim(), rel = g.relation.trim();
+  final name = g.name.trim(), rel = relationLabel(g.relation);
   if (rel.isEmpty) return name;
   if (name.isEmpty) return rel;
   return '$rel · $name';
@@ -60,10 +61,9 @@ class _FamilySectionState extends State<FamilySection> {
   Future<void> _submit() async {
     final name = _name.text.trim(), contact = _contact.text.trim();
     setState(() {
-      _nameError = name.isEmpty ? 'Add their name.' : null;
-      _contactError = contact.isEmpty
-          ? 'Add their phone number or email.'
-          : (contact.contains('@') || validatePhone(contact) == null ? null : 'Check the number or email and try again.');
+      final f = context.t.student.profile.family.form;
+      _nameError = name.isEmpty ? f.nameRequired : null;
+      _contactError = contact.isEmpty ? f.contactRequired : (contact.contains('@') || validatePhone(contact) == null ? null : f.contactCheck);
     });
     if (_nameError != null || _contactError != null) return;
     final g = await context.read<ProfileCubit>().addGuardian(name: name, relation: _relation, contact: contact);
@@ -75,16 +75,18 @@ class _FamilySectionState extends State<FamilySection> {
   }
 
   Future<void> _remove(Guardian g) async {
+    final f = context.t.student.profile.family;
+    final who = g.name.trim();
     final ok = await confirmTk(
       context,
-      title: 'Remove ${g.name.trim().isEmpty ? 'them' : g.name.trim()}?',
-      body: 'They’ll stop getting your weekly summary. You can add them again later.',
-      confirmLabel: 'Remove',
+      title: who.isEmpty ? f.removal.titleThem : f.removal.title(name: who),
+      body: f.removal.body,
+      confirmLabel: f.list.remove,
       danger: true,
     );
     if (!ok || !mounted) return;
     final done = await context.read<ProfileCubit>().removeGuardian(g.id);
-    if (done && mounted) TkToast.show(context, '${g.name.trim().isEmpty ? 'They' : g.name.trim()} won’t get your summary now');
+    if (done && mounted) TkToast.show(context, who.isEmpty ? f.removal.toastThey : f.removal.toast(name: who));
   }
 
   @override
@@ -95,9 +97,10 @@ class _FamilySectionState extends State<FamilySection> {
       _Step.form => _form(context, s),
       _Step.code => _code(context, _added!),
     };
+    final f = context.t.student.profile.family.list;
     return SectionBox(
-      title: 'Family',
-      sub: 'People who get your weekly summary. They never see your Pilo chats.',
+      title: f.title,
+      sub: f.sub,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -118,8 +121,8 @@ class _FamilySectionState extends State<FamilySection> {
           const RowRule(),
           SavingSwitch(
             field: ProfileField.weeklySummary,
-            label: 'Weekly summary',
-            help: 'Your marks and work handed in, once a week, to everyone linked here.',
+            label: f.weekly,
+            help: f.weeklyHelp,
             value: s.settings.family.weeklySummary,
             apply: (s, v) => s.copyWith(family: FamilySettings(weeklySummary: v)),
           ),
@@ -130,6 +133,7 @@ class _FamilySectionState extends State<FamilySection> {
 
   Widget _list(BuildContext context, ProfileState s) {
     final tk = context.tk;
+    final f = context.t.student.profile.family.list;
     final cubit = context.read<ProfileCubit>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -144,14 +148,20 @@ class _FamilySectionState extends State<FamilySection> {
                 Expanded(
                   child: Text(ProfileCubit.guardiansErrorText, style: TkType.sans(fontSize: 13.5, color: tk.ink)),
                 ),
-                TkButton(label: 'Try again', icon: LucideIcons.refreshCw, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: cubit.retryGuardians),
+                TkButton(
+                  label: context.t.student.profile.shared.tryAgain,
+                  icon: LucideIcons.refreshCw,
+                  variant: TkButtonVariant.ghost,
+                  size: TkButtonSize.sm,
+                  onPressed: cubit.retryGuardians,
+                ),
               ],
             ),
           )
         else if (s.guardians.isEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text('No one added yet.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            child: Text(f.noOne, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
           ),
         for (final g in s.guardians) ...[_GuardianRow(guardian: g, busy: s.removing.contains(g.id), error: s.removeErrors[g.id], onRemove: () => _remove(g)), const RowRule()],
         Padding(
@@ -170,14 +180,14 @@ class _FamilySectionState extends State<FamilySection> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Add someone',
+                      f.addTitle,
                       style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: tk.ink),
                     ),
-                    Text('They get a code to enter in Tarklo', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                    Text(f.addHelp, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                   ],
                 ),
               ),
-              TkButton(label: 'Add', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _openForm),
+              TkButton(label: f.add, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _openForm),
             ],
           ),
         ),
@@ -187,28 +197,29 @@ class _FamilySectionState extends State<FamilySection> {
 
   Widget _form(BuildContext context, ProfileState s) {
     final tk = context.tk;
+    final f = context.t.student.profile.family.form;
     return FocusTraversalGroup(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Add a family member',
+            f.title,
             style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
           ),
           const SizedBox(height: 10),
           Text(
-            'Who',
+            f.who,
             style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
           ),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final r in relations) TkChoiceChip(label: r, selected: r == _relation, onTap: () => setState(() => _relation = r))],
+            children: [for (final r in relations) TkChoiceChip(label: relationLabel(r), selected: r == _relation, onTap: () => setState(() => _relation = r))],
           ),
           const SizedBox(height: 12),
           TkTextField(
-            label: 'Their name',
+            label: f.theirName,
             controller: _name,
             autofocus: true,
             error: _nameError,
@@ -219,7 +230,7 @@ class _FamilySectionState extends State<FamilySection> {
           ),
           const SizedBox(height: 10),
           TkTextField(
-            label: 'Phone or email',
+            label: f.phoneOrEmail,
             controller: _contact,
             hint: '+91',
             error: _contactError ?? s.addError,
@@ -236,8 +247,8 @@ class _FamilySectionState extends State<FamilySection> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, onPressed: s.adding ? null : () => _go(_Step.list)),
-              TkButton(label: 'Add and get their code', busy: s.adding, busyLabel: 'Adding…', onPressed: _submit),
+              TkButton(label: f.cancel, variant: TkButtonVariant.ghost, onPressed: s.adding ? null : () => _go(_Step.list)),
+              TkButton(label: f.addGetCode, busy: s.adding, busyLabel: f.adding, onPressed: _submit),
             ],
           ),
         ],
@@ -247,6 +258,7 @@ class _FamilySectionState extends State<FamilySection> {
 
   Widget _code(BuildContext context, Guardian g) {
     final tk = context.tk;
+    final f = context.t.student.profile.family.code;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -256,7 +268,7 @@ class _FamilySectionState extends State<FamilySection> {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                '${guardianTitle(g)} added',
+                f.added(title: guardianTitle(g)),
                 style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
               ),
             ),
@@ -265,14 +277,14 @@ class _FamilySectionState extends State<FamilySection> {
         const SizedBox(height: 12),
         _CodeChip(code: g.code, big: true),
         const SizedBox(height: 10),
-        Text('Ask them to enter this in Tarklo.', style: TkType.sans(fontSize: 15, color: tk.ink)),
+        Text(f.askEnter, style: TkType.sans(fontSize: 15, color: tk.ink)),
         const SizedBox(height: 4),
         Text(
-          'Tarklo can’t send it to ${g.contact.trim().isEmpty ? 'them' : g.contact.trim()} yet, so share it yourself. Once they enter it, they get your weekly summary.',
+          g.contact.trim().isEmpty ? f.cantSendThem : f.cantSend(contact: g.contact.trim()),
           style: TkType.sans(fontSize: 13.5, color: tk.inkMuted),
         ),
         const SizedBox(height: 14),
-        TkButton(label: 'Done', variant: TkButtonVariant.outline, onPressed: () => _go(_Step.list)),
+        TkButton(label: f.done, variant: TkButtonVariant.outline, onPressed: () => _go(_Step.list)),
       ],
     );
   }
@@ -290,6 +302,7 @@ class _GuardianRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final g = guardian;
+    final f = context.t.student.profile.family.list;
     final name = g.name.trim().isEmpty ? g.relation : g.name;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -322,25 +335,25 @@ class _GuardianRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              TkButton(label: 'Remove', variant: TkButtonVariant.outline, size: TkButtonSize.sm, busy: busy, busyLabel: 'Removing…', onPressed: onRemove),
+              TkButton(label: f.remove, variant: TkButtonVariant.outline, size: TkButtonSize.sm, busy: busy, busyLabel: f.removing, onPressed: onRemove),
             ],
           ),
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.only(left: 52),
             child: g.linked
-                ? const Align(
+                ? Align(
                     alignment: Alignment.centerLeft,
-                    child: TkPill(label: 'Linked', icon: LucideIcons.check, tone: TkTone.mint),
+                    child: TkPill(label: f.linked, icon: LucideIcons.check, tone: TkTone.mint),
                   )
                 : Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      const TkPill(label: 'Waiting for their code', icon: LucideIcons.hourglass),
+                      TkPill(label: f.waitingCode, icon: LucideIcons.hourglass),
                       _CodeChip(code: g.code),
-                      Text('Ask them to enter this in Tarklo', style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)),
+                      Text(f.askEnter, style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)),
                     ],
                   ),
           ),
@@ -391,12 +404,12 @@ class _CodeChip extends StatelessWidget {
           const SizedBox(width: 4),
           TkIconButton(
             icon: LucideIcons.copy,
-            label: 'Copy the code',
+            label: context.t.student.profile.family.code.copy,
             color: tk.cobalt,
             size: big ? 34 : 26,
             onPressed: () {
               Clipboard.setData(ClipboardData(text: code));
-              TkToast.show(context, 'Code copied');
+              TkToast.show(context, context.t.student.profile.family.code.copied);
             },
           ),
         ],

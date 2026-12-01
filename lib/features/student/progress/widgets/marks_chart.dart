@@ -9,6 +9,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../progress_logic.dart';
@@ -104,9 +105,10 @@ class _MarksChartState extends State<MarksChart> with SingleTickerProviderStateM
   }
 
   String get _summary {
+    final f = context.t.student.progress.marks;
     final parts = [for (final m in widget.marks) '${m.title} ${tkPct(m.percent)}'];
-    final avg = widget.ownAverage == null ? '' : ' Your average is ${tkPct(widget.ownAverage)}.';
-    return 'My marks on the last ${_n == 1 ? 'piece' : '$_n pieces'} of work, oldest first: ${parts.join(', ')}.$avg';
+    final avg = widget.ownAverage == null ? '' : f.summaryAverage(pct: tkPct(widget.ownAverage));
+    return f.summary(n: _n, parts: parts.join(', ')) + avg;
   }
 
   @override
@@ -167,6 +169,7 @@ class _MarksChartState extends State<MarksChart> with SingleTickerProviderStateM
                               painter: _MarksPainter(
                                 marks: widget.marks,
                                 average: widget.ownAverage,
+                                averageLabel: widget.ownAverage == null ? null : context.t.student.progress.marks.myAverage(pct: tkPct(widget.ownAverage)),
                                 progress: TkMotion.easeOut.transform(_draw.value),
                                 hover: hover,
                                 padL: _padL,
@@ -210,7 +213,7 @@ class _Tip extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            mark.dueAt == null ? 'Marked work' : tkDate(mark.dueAt!.toLocal()),
+            mark.dueAt == null ? context.t.student.progress.marks.tipFallback : tkDate(mark.dueAt!.toLocal()),
             style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w500, color: tk.paper.withValues(alpha: .72)),
           ),
           const SizedBox(height: 3),
@@ -241,6 +244,7 @@ class _MarksPainter extends CustomPainter {
   _MarksPainter({
     required this.marks,
     required this.average,
+    required this.averageLabel,
     required this.progress,
     required this.hover,
     required this.padL,
@@ -252,6 +256,9 @@ class _MarksPainter extends CustomPainter {
 
   final List<ProgressMark> marks;
   final double? average;
+
+  /// "my average 72%", drawn on the dashed line.
+  final String? averageLabel;
   final double progress;
   final int? hover;
   final double padL, padR, padT, padB;
@@ -333,7 +340,7 @@ class _MarksPainter extends CustomPainter {
           ..style = PaintingStyle.stroke,
       );
       final above = y - 9 > padT + 4;
-      _text(canvas, 'my average ${tkPct(avg)}', TkType.sans(fontSize: 11, color: tk.inkMuted), Offset(size.width - padR, above ? y - 9 : y + 9), align: TextAlign.right);
+      _text(canvas, averageLabel ?? '', TkType.sans(fontSize: 11, color: tk.inkMuted), Offset(size.width - padR, above ? y - 9 : y + 9), align: TextAlign.right);
     }
 
     // The line wipes in from the left once.
@@ -396,5 +403,6 @@ class _MarksPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MarksPainter old) => old.marks != marks || old.average != average || old.progress != progress || old.hover != hover || old.tk != tk;
+  bool shouldRepaint(covariant _MarksPainter old) =>
+      old.marks != marks || old.average != average || old.averageLabel != averageLabel || old.progress != progress || old.hover != hover || old.tk != tk;
 }

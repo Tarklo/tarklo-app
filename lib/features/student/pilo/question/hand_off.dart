@@ -1,13 +1,14 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../../work/answers/answer_logic.dart';
 import '../../work/state/work_items.dart';
-import '../../work/widgets/work_header.dart';
 import 'pilo_question_cubit.dart';
 import 'pilo_question_state.dart';
+import 'question_text.dart';
 
 /// Asking the teacher, inline in the chat: the question, what the student wants to ask in their
 /// own words, what Pilo adds (only when there is something), sharing the chat, and Send. Nothing
@@ -38,7 +39,8 @@ class _HandOffCardState extends State<HandOffCard> {
     final tk = context.tk;
     final s = widget.state;
     final q = s.question!;
-    final teacher = teacherOf(s.detail!, capital: true);
+    final f = context.t.student.pilo.question.handoff;
+    final named = piloTeacherName(s.detail!);
     final note = piloNoteFor(s);
     final hasChat = s.chat != null && s.messages.isNotEmpty;
     final index = itemIndexOf(s.items, q.id);
@@ -60,7 +62,7 @@ class _HandOffCardState extends State<HandOffCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const TkOverline('Your question'),
+            TkOverline(f.yourQuestion),
             const SizedBox(height: 4),
             Text(
               'Q${index + 1} · ${plainQuestionText(q.text)}',
@@ -69,7 +71,13 @@ class _HandOffCardState extends State<HandOffCard> {
               style: TkType.sans(fontSize: 13, color: tk.inkMuted),
             ),
             const SizedBox(height: 10),
-            TkTextField(controller: _text, hint: 'What do you want to ask $teacher?', maxLines: 5, minLines: 3, error: s.handoffError),
+            TkTextField(
+              controller: _text,
+              hint: named == null ? f.askYours : f.ask(teacher: named),
+              maxLines: 5,
+              minLines: 3,
+              error: s.handoffError,
+            ),
             if (note.isNotEmpty) ...[
               const SizedBox(height: 10),
               Container(
@@ -79,7 +87,7 @@ class _HandOffCardState extends State<HandOffCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     TkOverline(
-                      'Pilo adds',
+                      f.piloAdds,
                       color: tk.marigoldInk,
                       leading: TkSpark(size: 14, color: tk.marigoldInk),
                     ),
@@ -93,25 +101,20 @@ class _HandOffCardState extends State<HandOffCard> {
                 ),
               ),
             ],
-            TkSwitchRow(
-              label: 'Share my chat with Pilo for this question',
-              help: hasChat ? null : 'Nothing to share yet.',
-              value: hasChat && _share,
-              onChanged: hasChat ? (v) => setState(() => _share = v) : null,
-            ),
+            TkSwitchRow(label: f.share, help: hasChat ? null : f.nothingToShare, value: hasChat && _share, onChanged: hasChat ? (v) => setState(() => _share = v) : null),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
                 TkButton(
-                  label: 'Send to $teacher',
+                  label: named == null ? f.sendToYours : f.sendTo(teacher: named),
                   icon: LucideIcons.send,
                   size: TkButtonSize.sm,
                   busy: s.handoffSending,
-                  busyLabel: 'Sending…',
+                  busyLabel: f.sending,
                   onPressed: () => widget.cubit.sendDoubt(_text.text, shareChat: hasChat && _share),
                 ),
-                TkButton(label: 'Not now', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: s.handoffSending ? null : widget.cubit.closeHandoff),
+                TkButton(label: f.notNow, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: s.handoffSending ? null : widget.cubit.closeHandoff),
               ],
             ),
           ],
@@ -126,13 +129,17 @@ class DoubtSentCard extends StatelessWidget {
   const DoubtSentCard({super.key, required this.doubt, required this.teacher, this.onNext});
 
   final DoubtDetail doubt;
-  final String teacher;
+
+  /// The teacher's name, or null when there is none ("your teacher").
+  final String? teacher;
   final VoidCallback? onNext;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     final answered = doubt.thread.any((m) => m.role == AuthorRole.teacher);
+    final f = context.t.student.pilo.question.handoff;
+    final named = teacher;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(color: tk.mintSoft, borderRadius: BorderRadius.circular(14)),
@@ -146,7 +153,7 @@ class DoubtSentCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  answered ? '$teacher replied. Read it below.' : "Sent to $teacher. Their reply shows up here.",
+                  named == null ? (answered ? f.repliedYours : f.sentYours) : (answered ? f.replied(teacher: named) : f.sent(teacher: named)),
                   style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.mintInk),
                 ),
               ),
@@ -159,7 +166,7 @@ class DoubtSentCard extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: TkLink(label: 'Try the next question meanwhile', icon: LucideIcons.arrowRight, fontSize: 13, onPressed: onNext),
+                child: TkLink(label: f.tryNext, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: onNext),
               ),
             ),
           ],

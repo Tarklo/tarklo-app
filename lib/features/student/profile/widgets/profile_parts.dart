@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../profile_fields.dart';
@@ -66,7 +67,7 @@ class SaveNote extends StatelessWidget {
           children: [
             SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.75, color: tk.inkMuted)),
             const SizedBox(width: 6),
-            Text('Saving…', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+            Text(context.t.student.profile.shared.saving, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
           ],
         ),
       ),
@@ -78,7 +79,7 @@ class SaveNote extends StatelessWidget {
             Icon(LucideIcons.check, size: 15, color: tk.mintInk),
             const SizedBox(width: 6),
             Text(
-              'Saved',
+              context.t.student.profile.shared.saved,
               style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: tk.mintInk),
             ),
           ],
@@ -237,7 +238,7 @@ class SelectField extends StatelessWidget {
       items: [for (final c in choices) TkMenuItem(label: show(c), checked: c == value, onTap: () => onChanged(c))],
       builder: (context, open, isOpen) => TkPressable(
         onTap: open,
-        semanticLabel: '$label: ${value.isEmpty ? 'not set' : show(value)}',
+        semanticLabel: context.t.student.profile.shared.selectLabel(label: label, value: value.isEmpty ? context.t.student.profile.shared.notSet : show(value)),
         focusRadius: 14,
         pressScale: .99,
         builder: (context, s) => AnimatedContainer(
@@ -254,7 +255,7 @@ class SelectField extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  value.isEmpty ? 'Choose' : show(value),
+                  value.isEmpty ? context.t.student.profile.shared.choose : show(value),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: (mono ? TkType.mono(fontSize: 15, color: tk.ink) : TkType.sans(fontSize: 15, color: tk.ink)).copyWith(color: value.isEmpty ? tk.inkMuted : tk.ink),
@@ -276,7 +277,7 @@ class SelectField extends StatelessWidget {
 
 /// A labelled [SelectField] that saves [field] with its own note.
 class SavingSelect extends StatelessWidget {
-  const SavingSelect({super.key, required this.field, required this.label, required this.value, required this.choices, required this.apply, this.mono = false});
+  const SavingSelect({super.key, required this.field, required this.label, required this.value, required this.choices, required this.apply, this.mono = false, this.display});
 
   final ProfileField field;
   final String label;
@@ -284,6 +285,9 @@ class SavingSelect extends StatelessWidget {
   final List<String> choices;
   final UserSettings Function(UserSettings s, String v) apply;
   final bool mono;
+
+  /// How a stored choice reads (when it is not shown as it is stored).
+  final String Function(String v)? display;
 
   @override
   Widget build(BuildContext context) {
@@ -303,6 +307,7 @@ class SavingSelect extends StatelessWidget {
           value: value,
           choices: choices,
           mono: mono,
+          display: display,
           onChanged: (v) {
             if (v == value) return;
             final cubit = context.read<ProfileCubit>();

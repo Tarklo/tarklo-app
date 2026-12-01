@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/pilo_home_cubit.dart';
@@ -10,7 +11,7 @@ import '../state/pilo_home_logic.dart';
 import '../state/pilo_home_state.dart';
 import 'pilo_bits.dart';
 
-const piloSetsNotConnected = 'Pilo can make practice sets from the marks you lost once it is connected.';
+String get piloSetsNotConnected => t.student.pilo.connection.sets;
 
 /// The right column: practice sets, today's Pilo time and how Pilo works.
 class PiloSidePane extends StatelessWidget {
@@ -19,6 +20,7 @@ class PiloSidePane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.pilo.side;
     return BlocBuilder<PiloHomeCubit, PiloHomeState>(
       buildWhen: (a, b) => a.assignments != b.assignments || a.contextStatus != b.contextStatus,
       builder: (context, state) {
@@ -26,14 +28,14 @@ class PiloSidePane extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const PiloHeading('Practice sets', sub: 'From your teachers, sent for you.'),
+            PiloHeading(f.setsTitle, sub: f.setsSub),
             const SizedBox(height: 10),
             if (state.contextStatus == PiloLoad.loading)
               const TkLoading(padding: EdgeInsets.all(12))
             else if (state.contextStatus == PiloLoad.error)
               TkErrorState(message: piloContextError, onRetry: context.read<PiloHomeCubit>().loadContext, padding: const EdgeInsets.symmetric(vertical: 8))
             else if (sets.isEmpty)
-              Text('No practice sets from your teachers right now.', style: TkType.sans(fontSize: 13, color: tk.inkMuted))
+              Text(f.setsEmpty, style: TkType.sans(fontSize: 13, color: tk.inkMuted))
             else
               for (final a in sets.take(4))
                 Padding(
@@ -41,33 +43,26 @@ class PiloSidePane extends StatelessWidget {
                   child: _PracticeSet(assignment: a),
                 ),
             const SizedBox(height: 4),
-            const PiloNotConnected(message: piloSetsNotConnected, compact: true),
+            PiloNotConnected(message: piloSetsNotConnected, compact: true),
             const _Rule(),
-            const PiloHeading('Today'),
+            PiloHeading(f.today),
             const SizedBox(height: 6),
             Text(
-              'Not tracked yet',
+              f.notTracked,
               style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
             ),
             const SizedBox(height: 2),
-            Text("Your minutes with Pilo, against your school's daily limit, show here once Pilo is connected.", style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+            Text(f.todayHelp, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             const _Rule(),
-            const PiloHeading('How Pilo works'),
+            PiloHeading(f.how),
             const SizedBox(height: 8),
-            for (final rule in _rules) _RuleLine(rule),
+            for (final rule in f.rules) _RuleLine(rule),
           ],
         );
       },
     );
   }
 }
-
-const _rules = [
-  "On homework, Pilo gives hints and asks questions. It doesn't give answers.",
-  'In a test, Pilo is off if your teacher says so.',
-  "When hints aren't enough, Pilo offers to pass your doubt to your teacher. Nothing goes without your OK.",
-  'Your chats are private. A teacher only sees one if you share it with a doubt.',
-];
 
 class _PracticeSet extends StatelessWidget {
   const _PracticeSet({required this.assignment});
@@ -78,7 +73,8 @@ class _PracticeSet extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final a = assignment;
-    final from = a.teacherName.trim().isEmpty ? 'From your teacher' : 'From ${a.teacherName.trim()}';
+    final f = context.t.student.pilo.side;
+    final from = a.teacherName.trim().isEmpty ? f.fromYours : f.from(teacher: a.teacherName.trim());
     final started = a.status == StudentAssignmentStatus.inProgress;
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -108,7 +104,7 @@ class _PracticeSet extends StatelessWidget {
           Text(practiceSetLine(a), style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)),
           const SizedBox(height: 8),
           TkButton(
-            label: started ? 'Continue' : 'Start',
+            label: started ? f.resume : f.start,
             icon: LucideIcons.arrowRight,
             variant: TkButtonVariant.outline,
             size: TkButtonSize.sm,

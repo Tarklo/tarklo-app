@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../../profile/profile_fields.dart' show relationLabel;
 import '../progress_logic.dart';
 import '../state/progress_cubit.dart';
 import 'progress_parts.dart';
@@ -23,30 +25,31 @@ class GoalPanel extends StatelessWidget {
     final tk = context.tk;
     final goal = state.goal;
     final average = state.progress?.average;
+    final f = context.t.student.progress.goal;
     if (state.settings == null && state.settingsFailed) {
       return ProgressBox(
-        title: 'My goal',
-        child: _InlineError(message: "Couldn't load your goal. Check your connection and try again.", onRetry: cubit.retrySettings),
+        title: f.title,
+        child: _InlineError(message: f.loadError, onRetry: cubit.retrySettings),
       );
     }
     return ProgressBox(
-      title: 'My goal',
-      trailing: goal == null || state.goalSave == SaveStatus.saving ? null : ProgressLink(label: 'Remove', onTap: cubit.removeGoal),
+      title: f.title,
+      trailing: goal == null || state.goalSave == SaveStatus.saving ? null : ProgressLink(label: f.remove, onTap: cubit.removeGoal),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (goal == null) ...[
-            Text('Pick an average to aim for, against your own marks.', style: TkType.sans(fontSize: 14.5, color: tk.ink)),
+            Text(f.pick, style: TkType.sans(fontSize: 14.5, color: tk.ink)),
             const SizedBox(height: 12),
             Align(
               alignment: Alignment.centerLeft,
-              child: TkButton(label: 'Set a goal', icon: LucideIcons.plus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: cubit.startGoal),
+              child: TkButton(label: f.set, icon: LucideIcons.plus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: cubit.startGoal),
             ),
           ] else ...[
             Row(
               children: [
                 Expanded(
-                  child: Text('Average I’m aiming for', style: TkType.sans(fontSize: 14.5, color: tk.ink)),
+                  child: Text(f.aiming, style: TkType.sans(fontSize: 14.5, color: tk.ink)),
                 ),
                 _GoalStepper(value: goal, onChanged: cubit.setGoal),
               ],
@@ -76,6 +79,7 @@ class _GoalStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.progress.goal;
     Widget step(IconData icon, String label, int? next) => TkPressable(
       onTap: next == null ? null : () => onChanged(next),
       semanticLabel: label,
@@ -98,10 +102,10 @@ class _GoalStepper extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          step(LucideIcons.minus, 'Lower my goal by 5', value - goalStep < goalMin ? null : value - goalStep),
+          step(LucideIcons.minus, f.lower, value - goalStep < goalMin ? null : value - goalStep),
           Semantics(
             liveRegion: true,
-            label: 'Goal $value%',
+            label: f.current(value: value),
             excludeSemantics: true,
             child: SizedBox(
               width: 58,
@@ -112,7 +116,7 @@ class _GoalStepper extends StatelessWidget {
               ),
             ),
           ),
-          step(LucideIcons.plus, 'Raise my goal by 5', value + goalStep > goalMax ? null : value + goalStep),
+          step(LucideIcons.plus, f.raise, value + goalStep > goalMax ? null : value + goalStep),
         ],
       ),
     );
@@ -169,29 +173,31 @@ class FamilyPanel extends StatelessWidget {
   final ProgressState state;
   final ProgressCubit cubit;
 
-  String _who(List<Guardian> guardians) {
+  String _who(BuildContext context, List<Guardian> guardians) {
+    final f = context.t.student.progress.family;
     final linked = guardians.where((g) => g.linked).toList();
-    String name(Guardian g) => g.relation.trim().isNotEmpty ? g.relation.trim() : g.name.trim();
-    if (guardians.isEmpty) return 'No one added yet.';
-    if (linked.isEmpty) return 'Waiting for ${guardians.map(name).join(', ')} to enter their code.';
-    return 'Goes to ${linked.map(name).join(', ')}.';
+    String name(Guardian g) => g.relation.trim().isNotEmpty ? relationLabel(g.relation) : g.name.trim();
+    if (guardians.isEmpty) return f.none;
+    if (linked.isEmpty) return f.waiting(names: guardians.map(name).join(', '));
+    return f.goesTo(names: linked.map(name).join(', '));
   }
 
   @override
   Widget build(BuildContext context) {
     final settings = state.settings;
+    final f = context.t.student.progress.family;
     void toProfile() => GoRouter.maybeOf(context)?.go('/student/profile?section=family');
     return ProgressBox(
-      title: 'Share with my family',
+      title: f.title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (settings == null && state.settingsFailed)
-            _InlineError(message: "Couldn't load your sharing settings. Check your connection and try again.", onRetry: cubit.retrySettings)
+            _InlineError(message: f.loadError, onRetry: cubit.retrySettings)
           else ...[
             TkSwitchRow(
-              label: 'Weekly summary',
-              help: state.guardians == null ? 'Your marks and work handed in, once a week. Never your Pilo chats.' : '${_who(state.guardians!)} Never your Pilo chats.',
+              label: f.weekly,
+              help: state.guardians == null ? f.help : f.helpWho(who: _who(context, state.guardians!)),
               value: state.weeklySummary,
               onChanged: settings == null ? null : cubit.setWeeklySummary,
             ),
@@ -200,7 +206,7 @@ class FamilyPanel extends StatelessWidget {
           const SizedBox(height: 6),
           Align(
             alignment: Alignment.centerLeft,
-            child: ProgressLink(label: 'Add or remove family in Profile', trailingIcon: LucideIcons.arrowRight, onTap: toProfile),
+            child: ProgressLink(label: f.link, trailingIcon: LucideIcons.arrowRight, onTap: toProfile),
           ),
         ],
       ),
@@ -231,7 +237,7 @@ class _InlineError extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        TkButton(label: 'Try again', icon: LucideIcons.refreshCw, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onRetry),
+        TkButton(label: context.t.student.progress.page.tryAgain, icon: LucideIcons.refreshCw, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onRetry),
       ],
     );
   }

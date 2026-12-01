@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/pilo_home_cubit.dart';
@@ -32,7 +33,7 @@ class PiloChatsPane extends StatelessWidget {
         } else if (state.chats.isEmpty) {
           list = Padding(
             padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
-            child: Text('No chats yet. What you ask Pilo shows up here.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            child: Text(context.t.student.pilo.chats.empty, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
           );
         } else {
           final groups = groupChats(state.chats);
@@ -53,7 +54,7 @@ class PiloChatsPane extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TkButton(label: 'New chat', icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: onNewChat, expand: true),
+            TkButton(label: context.t.student.pilo.chats.newChat, icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: onNewChat, expand: true),
             const SizedBox(height: 4),
             if (scrolls) Expanded(child: SingleChildScrollView(child: list)) else list,
           ],

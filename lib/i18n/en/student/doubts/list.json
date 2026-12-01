@@ -1,0 +1,10 @@
+{
+  "openTab": "Open",
+  "solvedTab": "Solved",
+  "loading": "Loading your doubts…",
+  "openTitle": "Nothing open",
+  "openBody": "When Pilo passes a doubt to your teacher, it shows up here with their reply.",
+  "solvedTitle": "Nothing solved yet",
+  "solvedBody": "Doubts you mark as solved move here.",
+  "foot": "Ask Pilo first. If hints aren't enough, Pilo offers to pass your doubt on, with where you got stuck. Only that teacher sees it."
+}

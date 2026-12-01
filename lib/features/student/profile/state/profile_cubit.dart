@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../export/file_saver.dart';
 import '../profile_fields.dart';
@@ -115,12 +116,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   /// The last settings the server confirmed (what a failed save rolls back to).
   UserSettings _confirmed = const UserSettings();
 
-  static const loadErrorText = "Couldn't load your settings. Check your connection and try again.";
-  static const saveErrorText = "Couldn't save that. Check your connection and try again.";
-  static const guardiansErrorText = "Couldn't load your family. Check your connection and try again.";
-  static const addErrorText = "Couldn't add them. Check your connection and try again.";
-  static const removeErrorText = "Couldn't remove them. Check your connection and try again.";
-  static const exportErrorText = "Couldn't download your data. Check your connection and try again.";
+  static String get loadErrorText => t.student.profile.errors.load;
+  static String get saveErrorText => t.student.profile.errors.save;
+  static String get guardiansErrorText => t.student.profile.errors.guardians;
+  static String get addErrorText => t.student.profile.errors.add;
+  static String get removeErrorText => t.student.profile.errors.remove;
+  static String get exportErrorText => t.student.profile.errors.export;
 
   @override
   void emit(ProfileState state) {

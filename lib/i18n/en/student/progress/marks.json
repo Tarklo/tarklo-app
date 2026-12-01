@@ -1,0 +1,15 @@
+{
+  "title": "My marks",
+  "last": {
+    "one": "your last piece of work",
+    "other": "last {n} pieces of work"
+  },
+  "empty": "No marked work yet. Your marks show here once a teacher releases them.",
+  "tipFallback": "Marked work",
+  "summary": {
+    "one": "My marks on the last piece of work, oldest first: {parts}.",
+    "other": "My marks on the last {n} pieces of work, oldest first: {parts}."
+  },
+  "summaryAverage": " Your average is {pct}.",
+  "myAverage": "my average {pct}"
+}

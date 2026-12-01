@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'export/file_saver.dart';
@@ -140,7 +141,7 @@ class _StudentProfileViewState extends State<StudentProfileView> {
         buildWhen: (a, b) => a.load != b.load || a.settings != b.settings,
         builder: (context, s) {
           final Widget? state = switch (s.load) {
-            ProfileLoad.loading => const TkLoading(label: 'Loading your settings…'),
+            ProfileLoad.loading => TkLoading(label: context.t.student.profile.page.loading),
             ProfileLoad.failed => TkErrorState(message: s.error ?? ProfileCubit.loadErrorText, onRetry: _cubit.start),
             ProfileLoad.ready => null,
           };
@@ -150,7 +151,7 @@ class _StudentProfileViewState extends State<StudentProfileView> {
             builder: (context, c) {
               final wide = c.maxWidth >= 900;
               final title = TkEntrance(
-                child: TkPageTitle(title: 'Profile and settings', size: 40, subtitle: const Text('Your details, your language, and who sees what.')),
+                child: TkPageTitle(title: context.t.student.profile.page.title, size: 40, subtitle: Text(context.t.student.profile.page.sub)),
               );
               if (wide) {
                 return TkPageFrame(
@@ -249,7 +250,7 @@ class _SideNav extends StatelessWidget {
     final tk = context.tk;
     return Semantics(
       container: true,
-      label: 'Settings sections',
+      label: context.t.student.profile.page.navLabel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

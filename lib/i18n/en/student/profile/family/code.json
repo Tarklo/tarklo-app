@@ -1,0 +1,9 @@
+{
+  "added": "{title} added",
+  "askEnter": "Ask them to enter this in Tarklo.",
+  "cantSend": "Tarklo can’t send it to {contact} yet, so share it yourself. Once they enter it, they get your weekly summary.",
+  "cantSendThem": "Tarklo can’t send it to them yet, so share it yourself. Once they enter it, they get your weekly summary.",
+  "copy": "Copy the code",
+  "copied": "Code copied",
+  "done": "Done"
+}

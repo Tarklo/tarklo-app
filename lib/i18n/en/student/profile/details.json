@@ -1,0 +1,11 @@
+{
+  "yourName": "Your name",
+  "signedInAs": "Signed in as {email}",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "lastNameHelp": "Your teachers see your first and last name.",
+  "classmateName": "Name classmates see",
+  "phone": "Phone",
+  "board": "Board",
+  "stateBoard": "State board"
+}

@@ -1,14 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'pilo_home_logic.dart';
 import 'pilo_home_state.dart';
 
-const piloChatsError = "Couldn't load your chats. Check your connection and try again.";
-const piloThreadError = "Couldn't open this chat. Check your connection and try again.";
-const piloChatMissing = "This chat isn't here any more.";
-const piloSendError = "Couldn't send your message. Check your connection and try again.";
-const piloContextError = "Couldn't load your practice sets. Check your connection and try again.";
+String get piloChatsError => t.student.pilo.errors.chats;
+String get piloThreadError => t.student.pilo.errors.thread;
+String get piloChatMissing => t.student.pilo.errors.chatMissing;
+String get piloSendError => t.student.pilo.errors.send;
+String get piloContextError => t.student.pilo.errors.context;
 
 /// The Pilo tab: past chats, the open chat and the student's work around it.
 ///
@@ -112,7 +113,13 @@ class PiloHomeCubit extends Cubit<PiloHomeState> {
               ),
             );
           case StreamEscalation(:final summary):
-            if (here && summary.trim().isNotEmpty) emit(state.copyWith(escalation: PiloEscalation(summary: summary.trim(), chatId: chatId)));
+            if (here && summary.trim().isNotEmpty) {
+              emit(
+                state.copyWith(
+                  escalation: PiloEscalation(summary: summary.trim(), chatId: chatId),
+                ),
+              );
+            }
           case StreamDone(:final message):
             if (here) {
               final exists = state.lines.any((l) => l.id == replyId);
@@ -153,7 +160,15 @@ class PiloHomeCubit extends Cubit<PiloHomeState> {
     emit(state.copyWith(escalation: e.copyWith(status: EscalationStatus.sending)));
     try {
       await api.doubts.createDoubt(
-        NewDoubtInput(classId: classId, text: e.summary, kind: DoubtKind.doubt, assignmentId: chat?.assignmentId, questionId: chat?.questionId, piloChatId: e.chatId, shareChat: true),
+        NewDoubtInput(
+          classId: classId,
+          text: e.summary,
+          kind: DoubtKind.doubt,
+          assignmentId: chat?.assignmentId,
+          questionId: chat?.questionId,
+          piloChatId: e.chatId,
+          shareChat: true,
+        ),
       );
       if (!isClosed) emit(state.copyWith(escalation: e.copyWith(status: EscalationStatus.sent)));
       return true;

@@ -1,0 +1,8 @@
+{
+  "load": "Couldn't load your settings. Check your connection and try again.",
+  "save": "Couldn't save that. Check your connection and try again.",
+  "guardians": "Couldn't load your family. Check your connection and try again.",
+  "add": "Couldn't add them. Check your connection and try again.",
+  "remove": "Couldn't remove them. Check your connection and try again.",
+  "export": "Couldn't download your data. Check your connection and try again."
+}

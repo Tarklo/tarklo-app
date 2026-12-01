@@ -1,0 +1,10 @@
+{
+  "aboutMark": "ஒரு மதிப்பெண் பற்றி",
+  "aboutMarkOf": "{base} · மதிப்பெண் பற்றி",
+  "moreTime": "கூடுதல் நேரம் கேட்டது",
+  "moreTimeFor": "{title}-க்கு கூடுதல் நேரம்",
+  "fromPilo": "Pilo உடனான உரையாடலிலிருந்து",
+  "notHomework": "வீட்டுப்பாடத்திலிருந்து அல்ல",
+  "todayAt": "இன்று, {time}",
+  "yesterday": "நேற்று"
+}

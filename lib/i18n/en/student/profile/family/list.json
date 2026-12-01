@@ -1,0 +1,21 @@
+{
+  "title": "Family",
+  "sub": "People who get your weekly summary. They never see your Pilo chats.",
+  "weekly": "Weekly summary",
+  "weeklyHelp": "Your marks and work handed in, once a week, to everyone linked here.",
+  "noOne": "No one added yet.",
+  "addTitle": "Add someone",
+  "addHelp": "They get a code to enter in Tarklo",
+  "add": "Add",
+  "remove": "Remove",
+  "removing": "Removing…",
+  "linked": "Linked",
+  "waitingCode": "Waiting for their code",
+  "askEnter": "Ask them to enter this in Tarklo",
+  "relations": {
+    "mother": "Mother",
+    "father": "Father",
+    "guardian": "Guardian",
+    "other": "Other"
+  }
+}

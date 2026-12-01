@@ -43,12 +43,16 @@ class TranslationsTa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ta auth = _Translations$auth$ta._(_root);
 	@override late final _Translations$banks$ta banks = _Translations$banks$ta._(_root);
 	@override late final _Translations$classes$ta classes = _Translations$classes$ta._(_root);
+	@override late final _Translations$common$ta common = _Translations$common$ta._(_root);
 	@override late final _Translations$doubts$ta doubts = _Translations$doubts$ta._(_root);
+	@override late final _Translations$errors$ta errors = _Translations$errors$ta._(_root);
 	@override late final _Translations$home$ta home = _Translations$home$ta._(_root);
 	@override late final _Translations$landing$ta landing = _Translations$landing$ta._(_root);
 	@override late final _Translations$papers$ta papers = _Translations$papers$ta._(_root);
 	@override late final _Translations$reports$ta reports = _Translations$reports$ta._(_root);
+	@override late final _Translations$shell$ta shell = _Translations$shell$ta._(_root);
 	@override late final _Translations$student$ta student = _Translations$student$ta._(_root);
+	@override late final _Translations$system$ta system = _Translations$system$ta._(_root);
 	@override late final _Translations$teacherProfile$ta teacherProfile = _Translations$teacherProfile$ta._(_root);
 	@override late final _Translations$zuro$ta zuro = _Translations$zuro$ta._(_root);
 	@override late final _Translations$zuroVoice$ta zuroVoice = _Translations$zuroVoice$ta._(_root);
@@ -161,6 +165,18 @@ class _Translations$classes$ta extends Translations$classes$en {
 	@override late final _Translations$classes$zuro$ta zuro = _Translations$classes$zuro$ta._(_root);
 }
 
+// Path: common
+class _Translations$common$ta extends Translations$common$en {
+	_Translations$common$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$common$enums$ta enums = _Translations$common$enums$ta._(_root);
+	@override late final _Translations$common$format$ta format = _Translations$common$format$ta._(_root);
+	@override late final _Translations$common$ui$ta ui = _Translations$common$ui$ta._(_root);
+}
+
 // Path: doubts
 class _Translations$doubts$ta extends Translations$doubts$en {
 	_Translations$doubts$ta._(TranslationsTa root) : this._root = root, super.internal(root);
@@ -180,6 +196,17 @@ class _Translations$doubts$ta extends Translations$doubts$en {
 	@override late final _Translations$doubts$stats$ta stats = _Translations$doubts$stats$ta._(_root);
 	@override late final _Translations$doubts$summary$ta summary = _Translations$doubts$summary$ta._(_root);
 	@override late final _Translations$doubts$toasts$ta toasts = _Translations$doubts$toasts$ta._(_root);
+}
+
+// Path: errors
+class _Translations$errors$ta extends Translations$errors$en {
+	_Translations$errors$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$errors$api$ta api = _Translations$errors$api$ta._(_root);
+	@override late final _Translations$errors$auth$ta auth = _Translations$errors$auth$ta._(_root);
 }
 
 // Path: home
@@ -277,6 +304,19 @@ class _Translations$reports$ta extends Translations$reports$en {
 	@override late final _Translations$reports$zuro$ta zuro = _Translations$reports$zuro$ta._(_root);
 }
 
+// Path: shell
+class _Translations$shell$ta extends Translations$shell$en {
+	_Translations$shell$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$shell$account$ta account = _Translations$shell$account$ta._(_root);
+	@override late final _Translations$shell$nav$ta nav = _Translations$shell$nav$ta._(_root);
+	@override late final _Translations$shell$notifications$ta notifications = _Translations$shell$notifications$ta._(_root);
+	@override late final _Translations$shell$roles$ta roles = _Translations$shell$roles$ta._(_root);
+}
+
 // Path: student
 class _Translations$student$ta extends Translations$student$en {
 	_Translations$student$ta._(TranslationsTa root) : this._root = root, super.internal(root);
@@ -292,6 +332,18 @@ class _Translations$student$ta extends Translations$student$en {
 	@override late final _Translations$student$progress$ta progress = _Translations$student$progress$ta._(_root);
 	@override late final _Translations$student$today$ta today = _Translations$student$today$ta._(_root);
 	@override late final _Translations$student$work$ta work = _Translations$student$work$ta._(_root);
+}
+
+// Path: system
+class _Translations$system$ta extends Translations$system$en {
+	_Translations$system$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$system$banner$ta banner = _Translations$system$banner$ta._(_root);
+	@override late final _Translations$system$soon$ta soon = _Translations$system$soon$ta._(_root);
+	@override late final _Translations$system$status$ta status = _Translations$system$status$ta._(_root);
 }
 
 // Path: teacherProfile
@@ -1831,6 +1883,60 @@ class _Translations$classes$zuro$ta extends Translations$classes$zuro$en {
 	@override String get sending => 'அனுப்புகிறது…';
 }
 
+// Path: common.enums
+class _Translations$common$enums$ta extends Translations$common$enums$en {
+	_Translations$common$enums$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$common$enums$questionType$ta questionType = _Translations$common$enums$questionType$ta._(_root);
+	@override late final _Translations$common$enums$typeShort$ta typeShort = _Translations$common$enums$typeShort$ta._(_root);
+	@override late final _Translations$common$enums$difficulty$ta difficulty = _Translations$common$enums$difficulty$ta._(_root);
+	@override late final _Translations$common$enums$preset$ta preset = _Translations$common$enums$preset$ta._(_root);
+	@override late final _Translations$common$enums$assignmentKind$ta assignmentKind = _Translations$common$enums$assignmentKind$ta._(_root);
+	@override late final _Translations$common$enums$attendance$ta attendance = _Translations$common$enums$attendance$ta._(_root);
+	@override late final _Translations$common$enums$doubtKind$ta doubtKind = _Translations$common$enums$doubtKind$ta._(_root);
+}
+
+// Path: common.format
+class _Translations$common$format$ta extends Translations$common$format$en {
+	_Translations$common$format$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$common$format$relDay$ta relDay = _Translations$common$format$relDay$ta._(_root);
+	@override late final _Translations$common$format$due$ta due = _Translations$common$format$due$ta._(_root);
+	@override late final _Translations$common$format$ago$ta ago = _Translations$common$format$ago$ta._(_root);
+	@override late final _Translations$common$format$about$ta about = _Translations$common$format$about$ta._(_root);
+	@override late final _Translations$common$format$duration$ta duration = _Translations$common$format$duration$ta._(_root);
+	@override String marks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n,
+		one: '${n} மதிப்பெண்',
+		other: '${n} மதிப்பெண்கள்',
+	);
+}
+
+// Path: common.ui
+class _Translations$common$ui$ta extends Translations$common$ui$en {
+	_Translations$common$ui$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get tryAgain => 'மீண்டும் முயலவும்';
+	@override String get cancel => 'ரத்து செய்';
+	@override String get undo => 'செயல்தவிர்';
+	@override String get close => 'மூடு';
+	@override String get soon => 'விரைவில்';
+	@override String get search => 'தேடு';
+	@override String get stepLess => 'ஒரு படி குறை';
+	@override String get stepMore => 'ஒரு படி கூட்டு';
+	@override String remove({required Object label}) => '${label} நீக்கு';
+	@override String get zuroNotConnected => 'Zuro இன்னும் இணைக்கப்படவில்லை. Zuro சேவை தொடங்கியதும் இது செயல்படும்.';
+	@override String get piloNotConnected => 'Pilo இன்னும் இணைக்கப்படவில்லை. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியில் அவரிடம் கேளுங்கள்.';
+}
+
 // Path: doubts.common
 class _Translations$doubts$common$ta extends Translations$doubts$common$en {
 	_Translations$doubts$common$ta._(TranslationsTa root) : this._root = root, super.internal(root);
@@ -2045,6 +2151,55 @@ class _Translations$doubts$toasts$ta extends Translations$doubts$toasts$en {
 		one: 'அனுப்பப்பட்டது. ${n} மாணவர் உங்கள் பதிலைத் தன் சந்தேகங்களில் பார்ப்பார்',
 		other: 'அனுப்பப்பட்டது. ${n} மாணவர்கள் உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்கள்',
 	);
+}
+
+// Path: errors.api
+class _Translations$errors$api$ta extends Translations$errors$api$en {
+	_Translations$errors$api$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get offline => 'Tarklo-வை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.';
+	@override String get server => 'Tarklo-வில் சிக்கல் ஏற்பட்டது. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.';
+	@override String get failed => 'ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயலுங்கள்.';
+	@override String get cancelled => 'கோரிக்கை ரத்து செய்யப்பட்டது.';
+	@override String get requestFailed => 'கோரிக்கை தோல்வியடைந்தது';
+}
+
+// Path: errors.auth
+class _Translations$errors$auth$ta extends Translations$errors$auth$en {
+	_Translations$errors$auth$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get register => 'பதிவு செய்ய முடியவில்லை.';
+	@override String get signIn => 'உள்நுழைய முடியவில்லை.';
+	@override String get google => 'Google மூலம் உள்நுழைய முடியவில்லை.';
+	@override String get googleToken => 'Google உள்நுழைவு ID டோக்கனைத் தரவில்லை.';
+	@override String get refresh => 'அமர்வைப் புதுப்பிக்க முடியவில்லை.';
+	@override String get noRefreshToken => 'புதுப்பிப்பு டோக்கன் இல்லை.';
+	@override String get me => 'தற்போதைய பயனரின் தகவலைப் பெற முடியவில்லை.';
+	@override String get createUser => 'பயனரை உருவாக்க முடியவில்லை.';
+	@override String get getUser => 'பயனரின் தகவலைப் பெற முடியவில்லை.';
+	@override String get deleteUser => 'பயனரை நீக்க முடியவில்லை.';
+	@override String get getUsers => 'பயனர்களின் பட்டியலைப் பெற முடியவில்லை.';
+	@override String get updateUser => 'பயனரின் தகவலைப் புதுப்பிக்க முடியவில்லை.';
+	@override String get weakPassword => 'கொடுத்த கடவுச்சொல் மிகவும் எளிதாக உள்ளது.';
+	@override String get emailInUse => 'இந்த மின்னஞ்சலுக்குக் கணக்கு ஏற்கனவே உள்ளது.';
+	@override String get userNotFound => 'இந்த மின்னஞ்சலுக்குப் பயனர் யாரும் இல்லை.';
+	@override String get wrongPassword => 'இந்தப் பயனருக்குத் தவறான கடவுச்சொல் கொடுக்கப்பட்டது.';
+	@override String get invalidEmail => 'மின்னஞ்சல் முகவரி சரியானதல்ல.';
+	@override String get userDisabled => 'இந்தப் பயனர் கணக்கு முடக்கப்பட்டுள்ளது.';
+	@override String get tooManyRequests => 'மிக அதிகக் கோரிக்கைகள். பிறகு மீண்டும் முயலுங்கள்.';
+	@override String get notEnabled => 'மின்னஞ்சல், கடவுச்சொல் மூலம் உள்நுழைவது இயக்கப்படவில்லை.';
+	@override String get invalidCredential => 'கொடுத்த கணக்குத் தகவல் தவறானது அல்லது காலாவதியாகிவிட்டது.';
+	@override String get unknown => 'அறியப்படாத பிழை ஏற்பட்டது.';
+	@override String get signUpUnexpected => 'பதிவு செய்யும்போது எதிர்பாராத பிழை ஏற்பட்டது';
+	@override String get signInUnexpected => 'உள்நுழையும்போது எதிர்பாராத பிழை ஏற்பட்டது';
+	@override String get resetUnexpected => 'கடவுச்சொல் மீட்டமைப்பு மின்னஞ்சலை அனுப்பும்போது எதிர்பாராத பிழை ஏற்பட்டது';
+	@override String get signOutFailed => 'வெளியேறும்போது பிழை ஏற்பட்டது';
 }
 
 // Path: home.doubts
@@ -3184,6 +3339,69 @@ class _Translations$reports$zuro$ta extends Translations$reports$zuro$en {
 	@override String studentBody({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை இங்கே வரும்: எது நன்றாக நடக்கிறது, எந்த அத்தியாயத்தில் உழைக்க வேண்டும், அதற்கேற்ற ஒரு பயிற்சித் தொகுப்பு.';
 }
 
+// Path: shell.account
+class _Translations$shell$account$ta extends Translations$shell$account$en {
+	_Translations$shell$account$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get account => 'கணக்கு';
+	@override String get profile => 'சுயவிவரமும் அமைப்புகளும்';
+	@override String get myProgress => 'என் முன்னேற்றம்';
+	@override String get searchQuestions => 'வினாக்களைத் தேடுங்கள்';
+	@override String language({required Object name}) => 'மொழி · ${name}';
+	@override String get languageTitle => 'மொழி';
+	@override String get dayTheme => 'பகல் தீம்';
+	@override String get eveningTheme => 'மாலை தீம்';
+	@override String get signOut => 'வெளியேறு';
+}
+
+// Path: shell.nav
+class _Translations$shell$nav$ta extends Translations$shell$nav$en {
+	_Translations$shell$nav$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'இன்று';
+	@override String get classes => 'வகுப்புகள்';
+	@override String get doubts => 'சந்தேகங்கள்';
+	@override String get banks => 'வினா வங்கிகள்';
+	@override String get banksShort => 'வங்கிகள்';
+	@override String get papers => 'தாள்கள்';
+	@override String get reports => 'அறிக்கைகள்';
+	@override String get homework => 'வீட்டுப்பாடம்';
+	@override String get progress => 'முன்னேற்றம்';
+	@override String get home => 'Tarklo, இன்றைய பக்கத்துக்குச் செல்';
+}
+
+// Path: shell.notifications
+class _Translations$shell$notifications$ta extends Translations$shell$notifications$en {
+	_Translations$shell$notifications$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'அறிவிப்புகள்';
+	@override String unread({required Object n}) => 'அறிவிப்புகள், ${n} படிக்காதவை';
+	@override String get failedTitle => 'அறிவிப்புகளை ஏற்ற முடியவில்லை.';
+	@override String get failedBody => 'இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.';
+	@override String get emptyTitle => 'புதிதாக எதுவும் இல்லை.';
+	@override String get emptyBody => 'சமர்ப்பிப்புகளும் நினைவூட்டல்களும் இங்கே தோன்றும்.';
+}
+
+// Path: shell.roles
+class _Translations$shell$roles$ta extends Translations$shell$roles$en {
+	_Translations$shell$roles$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get teacher => 'ஆசிரியர்';
+	@override String get student => 'மாணவர்';
+}
+
 // Path: student.classes
 class _Translations$student$classes$ta extends Translations$student$classes$en {
 	_Translations$student$classes$ta._(TranslationsTa root) : this._root = root, super.internal(root);
@@ -3350,6 +3568,58 @@ class _Translations$student$work$ta extends Translations$student$work$en {
 	@override late final _Translations$student$work$save$ta save = _Translations$student$work$save$ta._(_root);
 	@override late final _Translations$student$work$teacher$ta teacher = _Translations$student$work$teacher$ta._(_root);
 	@override late final _Translations$student$work$types$ta types = _Translations$student$work$types$ta._(_root);
+}
+
+// Path: system.banner
+class _Translations$system$banner$ta extends Translations$system$banner$en {
+	_Translations$system$banner$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get back => 'மீண்டும் ஆன்லைனில்.';
+	@override String get checking => 'சரிபார்க்கிறது…';
+	@override String get offline => 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். Tarklo-வை அடைய தொடர்ந்து முயல்வோம்.';
+	@override String get tryNow => 'இப்போது முயல்';
+}
+
+// Path: system.soon
+class _Translations$system$soon$ta extends Translations$system$soon$en {
+	_Translations$system$soon$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get badge => 'விரைவில் வருகிறது';
+	@override String planned({required Object when}) => 'திட்டம்: ${when}. திட்டங்கள் மாறலாம்.';
+	@override String get back => 'இன்றைய பக்கத்துக்குத் திரும்பு';
+	@override late final _Translations$system$soon$liveClasses$ta liveClasses = _Translations$system$soon$liveClasses$ta._(_root);
+}
+
+// Path: system.status
+class _Translations$system$status$ta extends Translations$system$status$en {
+	_Translations$system$status$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get goToToday => 'இன்றைய பக்கத்துக்குச் செல்';
+	@override String get tryAgain => 'மீண்டும் முயலவும்';
+	@override String get trying => 'முயல்கிறது';
+	@override String get goBack => 'பின்செல்';
+	@override String get continueButton => 'தொடர்க';
+	@override String get copy => 'நகலெடு';
+	@override String get copyCode => 'பிழைக் குறியீட்டை நகலெடு';
+	@override String get codeCopied => 'பிழைக் குறியீடு நகலெடுக்கப்பட்டது';
+	@override String errorId({required Object id}) => 'பிழை ${id}';
+	@override String typeAll({required Object n}) => '${n} எழுத்துகளையும் தட்டச்சு செய்யுங்கள்';
+	@override String get joinWithCode => 'குறியீட்டுடன் சேருங்கள்';
+	@override late final _Translations$system$status$notFound$ta notFound = _Translations$system$status$notFound$ta._(_root);
+	@override late final _Translations$system$status$serverError$ta serverError = _Translations$system$status$serverError$ta._(_root);
+	@override late final _Translations$system$status$offline$ta offline = _Translations$system$status$offline$ta._(_root);
+	@override late final _Translations$system$status$maintenance$ta maintenance = _Translations$system$status$maintenance$ta._(_root);
+	@override late final _Translations$system$status$noAccess$ta noAccess = _Translations$system$status$noAccess$ta._(_root);
+	@override late final _Translations$system$status$expiredLink$ta expiredLink = _Translations$system$status$expiredLink$ta._(_root);
 }
 
 // Path: teacherProfile.account
@@ -4952,6 +5222,165 @@ class _Translations$classes$students$cols$ta extends Translations$classes$studen
 	@override String get lastSeen => 'கடைசியாகப் பார்த்தது';
 }
 
+// Path: common.enums.questionType
+class _Translations$common$enums$questionType$ta extends Translations$common$enums$questionType$en {
+	_Translations$common$enums$questionType$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get mcq => 'MCQ';
+	@override String get msq => 'MSQ';
+	@override String get nat => 'எண் விடை';
+	@override String get subjective => 'எழுத்து';
+	@override String get fillBlank => 'கோடிட்ட இடங்களை நிரப்புக';
+	@override String get match => 'பொருத்துக';
+	@override String get ordering => 'வரிசைப்படுத்துக';
+	@override String get group => 'வினாக் குழு';
+}
+
+// Path: common.enums.typeShort
+class _Translations$common$enums$typeShort$ta extends Translations$common$enums$typeShort$en {
+	_Translations$common$enums$typeShort$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get mcq => 'MCQ';
+	@override String get msq => 'MSQ';
+	@override String get nat => 'எண்';
+	@override String get subjective => 'எழுத்து';
+	@override String get fillBlank => 'கோடிட்ட இடம்';
+	@override String get match => 'பொருத்துக';
+	@override String get ordering => 'வரிசை';
+	@override String get group => 'குழு';
+}
+
+// Path: common.enums.difficulty
+class _Translations$common$enums$difficulty$ta extends Translations$common$enums$difficulty$en {
+	_Translations$common$enums$difficulty$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get easy => 'எளிது';
+	@override String get medium => 'நடுத்தரம்';
+	@override String get hard => 'கடினம்';
+}
+
+// Path: common.enums.preset
+class _Translations$common$enums$preset$ta extends Translations$common$enums$preset$en {
+	_Translations$common$enums$preset$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get trueFalse => 'சரியா தவறா';
+	@override String get assertionReason => 'கூற்று மற்றும் காரணம்';
+	@override String get essay => 'கட்டுரை';
+}
+
+// Path: common.enums.assignmentKind
+class _Translations$common$enums$assignmentKind$ta extends Translations$common$enums$assignmentKind$en {
+	_Translations$common$enums$assignmentKind$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get practice => 'பயிற்சி';
+	@override String get worksheet => 'பணித்தாள்';
+	@override String get test => 'தேர்வு';
+	@override String get quiz => 'வினாடி வினா';
+	@override String get practiceSet => 'பயிற்சித் தொகுப்பு';
+}
+
+// Path: common.enums.attendance
+class _Translations$common$enums$attendance$ta extends Translations$common$enums$attendance$en {
+	_Translations$common$enums$attendance$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get present => 'வருகை';
+	@override String get late => 'தாமதம்';
+	@override String get absent => 'வரவில்லை';
+}
+
+// Path: common.enums.doubtKind
+class _Translations$common$enums$doubtKind$ta extends Translations$common$enums$doubtKind$en {
+	_Translations$common$enums$doubtKind$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get doubt => 'சந்தேகம்';
+	@override String get moreTime => 'கூடுதல் நேரம்';
+	@override String get markQuery => 'மதிப்பெண் கேள்வி';
+}
+
+// Path: common.format.relDay
+class _Translations$common$format$relDay$ta extends Translations$common$format$relDay$en {
+	_Translations$common$format$relDay$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'இன்று';
+	@override String get tomorrow => 'நாளை';
+	@override String get yesterday => 'நேற்று';
+}
+
+// Path: common.format.due
+class _Translations$common$format$due$ta extends Translations$common$format$due$en {
+	_Translations$common$format$due$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get none => 'கடைசி தேதி இல்லை';
+	@override String todayAt({required Object time}) => 'இன்று ${time}-க்குள் சமர்ப்பிக்க வேண்டும்';
+	@override String tomorrowAt({required Object time}) => 'நாளை ${time}-க்குள் சமர்ப்பிக்க வேண்டும்';
+	@override String get closedYesterday => 'நேற்று முடிந்தது';
+	@override String closed({required Object date}) => '${date} அன்று முடிந்தது';
+	@override String on({required Object date}) => '${date} வரை சமர்ப்பிக்கலாம்';
+}
+
+// Path: common.format.ago
+class _Translations$common$format$ago$ta extends Translations$common$format$ago$en {
+	_Translations$common$format$ago$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get now => 'இப்போதுதான்';
+	@override String minutes({required Object n}) => '${n} நிமிடங்களுக்கு முன்';
+	@override String hours({required Object n}) => '${n} மணி நேரத்துக்கு முன்';
+}
+
+// Path: common.format.about
+class _Translations$common$format$about$ta extends Translations$common$format$about$en {
+	_Translations$common$format$about$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String minutes({required Object n}) => 'சுமார் ${n} நிமிடம்';
+	@override String hours({required Object h}) => 'சுமார் ${h} மணி';
+	@override String hoursMinutes({required Object h, required Object m}) => 'சுமார் ${h} மணி ${m} நிமிடம்';
+}
+
+// Path: common.format.duration
+class _Translations$common$format$duration$ta extends Translations$common$format$duration$en {
+	_Translations$common$format$duration$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String minutes({required Object m}) => '${m} நிமி';
+	@override String hours({required Object h}) => '${h} மணி';
+	@override String hoursMinutes({required Object h, required Object m}) => '${h} மணி ${m} நிமி';
+}
+
 // Path: doubts.format.about
 class _Translations$doubts$format$about$ta extends Translations$doubts$format$about$en {
 	_Translations$doubts$format$about$ta._(TranslationsTa root) : this._root = root, super.internal(root);
@@ -6213,15 +6642,9 @@ class _Translations$student$pilo$format$ta extends Translations$student$pilo$for
 	final TranslationsTa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$student$pilo$format$due$ta due = _Translations$student$pilo$format$due$ta._(_root);
-	@override late final _Translations$student$pilo$format$about$ta about = _Translations$student$pilo$format$about$ta._(_root);
 	@override String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n,
 		one: '${n} கேள்வி',
 		other: '${n} கேள்விகள்',
-	);
-	@override String marks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n,
-		one: '${n} மதிப்பெண்',
-		other: '${n} மதிப்பெண்கள்',
 	);
 	@override String get afterDoubt => 'உங்கள் சந்தேகத்துக்குப் பிறகு';
 	@override String get handedIn => 'சமர்ப்பிக்கப்பட்டது';
@@ -7129,6 +7552,94 @@ class _Translations$student$work$types$ta extends Translations$student$work$type
 	@override String get ordering => 'வரிசைப்படுத்துக';
 }
 
+// Path: system.soon.liveClasses
+class _Translations$system$soon$liveClasses$ta extends Translations$system$soon$liveClasses$en {
+	_Translations$system$soon$liveClasses$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'நேரலை வகுப்புகள்';
+	@override String get lead => 'Tarklo-விலிருந்து ஆன்லைனில் கற்பியுங்கள். வருகைப் பதிவு, வகுப்பின் பதிவு, வகுப்பில் எழுந்த சந்தேகங்கள் எல்லாம் ஒரே இடத்தில்.';
+	@override String get planned => '2027 தொடக்கம்';
+	@override String get startTitle => 'வகுப்பிலிருந்து தொடங்குங்கள்';
+	@override String get startBody => 'வகுப்புப் பக்கத்திலிருந்து ஒரே சொடுக்கில். மாணவர்கள் தங்கள் வீட்டுப்பாடப் பட்டியலிலிருந்து சேர்வார்கள்.';
+	@override String get attendanceTitle => 'வருகை தானாகவே';
+	@override String get attendanceBody => 'சேர்பவர்கள் வருகை எனக் குறிக்கப்படுவார்கள். மீதியை நீங்கள் சரிசெய்வீர்கள்.';
+	@override String get doubtsTitle => 'வகுப்புக்குப் பின் சந்தேகங்கள்';
+	@override String get doubtsBody => 'அரட்டையில் வரும் கேள்விகள் Zuro குழுவாக்கி சந்தேகங்கள் பகுதிக்குச் செல்லும்.';
+}
+
+// Path: system.status.notFound
+class _Translations$system$status$notFound$ta extends Translations$system$status$notFound$en {
+	_Translations$system$status$notFound$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'இந்தப் பக்கம் இங்கே இல்லை';
+	@override String get body => 'இணைப்பு பழையதாக இருக்கலாம், அல்லது பக்கம் நகர்த்தப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம். இதில் உங்கள் தவறு எதுவும் இல்லை.';
+}
+
+// Path: system.status.serverError
+class _Translations$system$status$serverError$ta extends Translations$system$status$serverError$en {
+	_Translations$system$status$serverError$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'எங்கள் பக்கம் ஏதோ தவறு நடந்துவிட்டது';
+	@override String get body => 'இந்தப் பக்கத்தை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.';
+	@override String get contact => 'இது தொடர்ந்து நடந்தால், இந்தக் குறியீட்டை support@tarklo.app முகவரிக்கு அனுப்புங்கள்.';
+}
+
+// Path: system.status.offline
+class _Translations$system$status$offline$ta extends Translations$system$status$offline$en {
+	_Translations$system$status$offline$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்';
+	@override String get body => 'இந்தப் பக்கத்துக்கு இணையம் தேவை. இணைப்பைச் சரிபார்த்து, பிறகு மீண்டும் முயலுங்கள்.';
+	@override String get backTitle => 'நீங்கள் மீண்டும் ஆன்லைனில் உள்ளீர்கள்';
+	@override String get backBody => 'Tarklo மீண்டும் சர்வரை அடைய முடிகிறது.';
+}
+
+// Path: system.status.maintenance
+class _Translations$system$status$maintenance$ta extends Translations$system$status$maintenance$en {
+	_Translations$system$status$maintenance$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tarklo புதுப்பிக்கப்படுகிறது';
+	@override String get soon => 'விரைவில் திரும்பி வருவோம். எதுவும் இழக்கப்படவில்லை.';
+	@override String by({required Object time}) => '${time}-க்குள் திரும்பி வருவோம். எதுவும் இழக்கப்படவில்லை.';
+}
+
+// Path: system.status.noAccess
+class _Translations$system$status$noAccess$ta extends Translations$system$status$noAccess$en {
+	_Translations$system$status$noAccess$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'இதை அணுக உங்களுக்கு அனுமதி இல்லை';
+	@override String get body => 'இது நீங்கள் இல்லாத வகுப்புக்குரியது, அல்லது இதன் உரிமையாளர் உங்களுடன் பகிரவில்லை.';
+}
+
+// Path: system.status.expiredLink
+class _Translations$system$status$expiredLink$ta extends Translations$system$status$expiredLink$en {
+	_Translations$system$status$expiredLink$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'இந்த அழைப்பு இணைப்பு காலாவதியாகிவிட்டது';
+	@override String get body => 'வகுப்பு இணைப்புகள் 7 நாட்களுக்குப் பிறகு, அல்லது ஆசிரியர் புதிய குறியீடு உருவாக்கும்போது செயல்படாது. புதிய இணைப்பைக் கேளுங்கள், அல்லது பலகையில் உள்ள குறியீட்டைத் தட்டச்சு செய்யுங்கள்.';
+}
+
 // Path: teacherProfile.notify.groups
 class _Translations$teacherProfile$notify$groups$ta extends Translations$teacherProfile$notify$groups$en {
 	_Translations$teacherProfile$notify$groups$ta._(TranslationsTa root) : this._root = root, super.internal(root);
@@ -7540,33 +8051,6 @@ class _Translations$student$pilo$chats$groups$ta extends Translations$student$pi
 	@override String get today => 'இன்று';
 	@override String get yesterday => 'நேற்று';
 	@override String get earlier => 'முன்பு';
-}
-
-// Path: student.pilo.format.due
-class _Translations$student$pilo$format$due$ta extends Translations$student$pilo$format$due$en {
-	_Translations$student$pilo$format$due$ta._(TranslationsTa root) : this._root = root, super.internal(root);
-
-	final TranslationsTa _root; // ignore: unused_field
-
-	// Translations
-	@override String get none => 'கடைசி தேதி இல்லை';
-	@override String todayAt({required Object time}) => 'இன்று ${time}-க்குள் சமர்ப்பிக்க வேண்டும்';
-	@override String tomorrowAt({required Object time}) => 'நாளை ${time}-க்குள் சமர்ப்பிக்க வேண்டும்';
-	@override String get closedYesterday => 'நேற்று முடிந்தது';
-	@override String closed({required Object date}) => '${date} அன்று முடிந்தது';
-	@override String on({required Object date}) => '${date} வரை சமர்ப்பிக்கலாம்';
-}
-
-// Path: student.pilo.format.about
-class _Translations$student$pilo$format$about$ta extends Translations$student$pilo$format$about$en {
-	_Translations$student$pilo$format$about$ta._(TranslationsTa root) : this._root = root, super.internal(root);
-
-	final TranslationsTa _root; // ignore: unused_field
-
-	// Translations
-	@override String minutes({required Object n}) => 'சுமார் ${n} நிமிடம்';
-	@override String hours({required Object h}) => 'சுமார் ${h} மணி';
-	@override String hoursMinutes({required Object h, required Object m}) => 'சுமார் ${h} மணி ${m} நிமிடம்';
 }
 
 // Path: student.pilo.question.chat
@@ -9337,6 +9821,69 @@ extension on TranslationsTa {
 			'classes.zuro.notNow' => 'இப்போது வேண்டாம்',
 			'classes.zuro.sendReminder' => 'அதற்குப் பதிலாக நினைவூட்டல் அனுப்பு',
 			'classes.zuro.sending' => 'அனுப்புகிறது…',
+			'common.enums.questionType.mcq' => 'MCQ',
+			'common.enums.questionType.msq' => 'MSQ',
+			'common.enums.questionType.nat' => 'எண் விடை',
+			'common.enums.questionType.subjective' => 'எழுத்து',
+			'common.enums.questionType.fillBlank' => 'கோடிட்ட இடங்களை நிரப்புக',
+			'common.enums.questionType.match' => 'பொருத்துக',
+			'common.enums.questionType.ordering' => 'வரிசைப்படுத்துக',
+			'common.enums.questionType.group' => 'வினாக் குழு',
+			'common.enums.typeShort.mcq' => 'MCQ',
+			'common.enums.typeShort.msq' => 'MSQ',
+			'common.enums.typeShort.nat' => 'எண்',
+			'common.enums.typeShort.subjective' => 'எழுத்து',
+			'common.enums.typeShort.fillBlank' => 'கோடிட்ட இடம்',
+			'common.enums.typeShort.match' => 'பொருத்துக',
+			'common.enums.typeShort.ordering' => 'வரிசை',
+			'common.enums.typeShort.group' => 'குழு',
+			'common.enums.difficulty.easy' => 'எளிது',
+			'common.enums.difficulty.medium' => 'நடுத்தரம்',
+			'common.enums.difficulty.hard' => 'கடினம்',
+			'common.enums.preset.trueFalse' => 'சரியா தவறா',
+			'common.enums.preset.assertionReason' => 'கூற்று மற்றும் காரணம்',
+			'common.enums.preset.essay' => 'கட்டுரை',
+			'common.enums.assignmentKind.practice' => 'பயிற்சி',
+			'common.enums.assignmentKind.worksheet' => 'பணித்தாள்',
+			'common.enums.assignmentKind.test' => 'தேர்வு',
+			'common.enums.assignmentKind.quiz' => 'வினாடி வினா',
+			'common.enums.assignmentKind.practiceSet' => 'பயிற்சித் தொகுப்பு',
+			'common.enums.attendance.present' => 'வருகை',
+			'common.enums.attendance.late' => 'தாமதம்',
+			'common.enums.attendance.absent' => 'வரவில்லை',
+			'common.enums.doubtKind.doubt' => 'சந்தேகம்',
+			'common.enums.doubtKind.moreTime' => 'கூடுதல் நேரம்',
+			'common.enums.doubtKind.markQuery' => 'மதிப்பெண் கேள்வி',
+			'common.format.relDay.today' => 'இன்று',
+			'common.format.relDay.tomorrow' => 'நாளை',
+			'common.format.relDay.yesterday' => 'நேற்று',
+			'common.format.due.none' => 'கடைசி தேதி இல்லை',
+			'common.format.due.todayAt' => ({required Object time}) => 'இன்று ${time}-க்குள் சமர்ப்பிக்க வேண்டும்',
+			'common.format.due.tomorrowAt' => ({required Object time}) => 'நாளை ${time}-க்குள் சமர்ப்பிக்க வேண்டும்',
+			'common.format.due.closedYesterday' => 'நேற்று முடிந்தது',
+			'common.format.due.closed' => ({required Object date}) => '${date} அன்று முடிந்தது',
+			'common.format.due.on' => ({required Object date}) => '${date} வரை சமர்ப்பிக்கலாம்',
+			'common.format.ago.now' => 'இப்போதுதான்',
+			'common.format.ago.minutes' => ({required Object n}) => '${n} நிமிடங்களுக்கு முன்',
+			'common.format.ago.hours' => ({required Object n}) => '${n} மணி நேரத்துக்கு முன்',
+			'common.format.about.minutes' => ({required Object n}) => 'சுமார் ${n} நிமிடம்',
+			'common.format.about.hours' => ({required Object h}) => 'சுமார் ${h} மணி',
+			'common.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'சுமார் ${h} மணி ${m} நிமிடம்',
+			'common.format.duration.minutes' => ({required Object m}) => '${m} நிமி',
+			'common.format.duration.hours' => ({required Object h}) => '${h} மணி',
+			'common.format.duration.hoursMinutes' => ({required Object h, required Object m}) => '${h} மணி ${m} நிமி',
+			'common.format.marks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${n} மதிப்பெண்', other: '${n} மதிப்பெண்கள்', ), 
+			'common.ui.tryAgain' => 'மீண்டும் முயலவும்',
+			'common.ui.cancel' => 'ரத்து செய்',
+			'common.ui.undo' => 'செயல்தவிர்',
+			'common.ui.close' => 'மூடு',
+			'common.ui.soon' => 'விரைவில்',
+			'common.ui.search' => 'தேடு',
+			'common.ui.stepLess' => 'ஒரு படி குறை',
+			'common.ui.stepMore' => 'ஒரு படி கூட்டு',
+			'common.ui.remove' => ({required Object label}) => '${label} நீக்கு',
+			'common.ui.zuroNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை. Zuro சேவை தொடங்கியதும் இது செயல்படும்.',
+			'common.ui.piloNotConnected' => 'Pilo இன்னும் இணைக்கப்படவில்லை. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியில் அவரிடம் கேளுங்கள்.',
 			'doubts.common.draft' => 'Zuro-வைக் கொண்டு வரைவு செய்',
 			'doubts.common.draftNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் இந்தப் பதிலை வரைய முடியாது. இப்போதைக்கு நீங்களே எழுதுங்கள்.',
 			'doubts.common.sending' => 'அனுப்பப்படுகிறது…',
@@ -9436,6 +9983,37 @@ extension on TranslationsTa {
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: 'வகுப்புக்காகக் குறிக்கப்பட்டது. நீங்கள் இதை விளக்குவீர்கள் என்ற குறிப்பு ${n} மாணவருக்குச் செல்லும்', other: 'வகுப்புக்காகக் குறிக்கப்பட்டது. நீங்கள் இதை விளக்குவீர்கள் என்ற குறிப்பு ${n} மாணவர்களுக்குச் செல்லும்', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'அனுப்பப்பட்டது. ${name} உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: 'அனுப்பப்பட்டது. ${n} மாணவர் உங்கள் பதிலைத் தன் சந்தேகங்களில் பார்ப்பார்', other: 'அனுப்பப்பட்டது. ${n} மாணவர்கள் உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்கள்', ), 
+			'errors.api.offline' => 'Tarklo-வை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
+			'errors.api.server' => 'Tarklo-வில் சிக்கல் ஏற்பட்டது. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.',
+			'errors.api.failed' => 'ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயலுங்கள்.',
+			'errors.api.cancelled' => 'கோரிக்கை ரத்து செய்யப்பட்டது.',
+			'errors.api.requestFailed' => 'கோரிக்கை தோல்வியடைந்தது',
+			'errors.auth.register' => 'பதிவு செய்ய முடியவில்லை.',
+			'errors.auth.signIn' => 'உள்நுழைய முடியவில்லை.',
+			'errors.auth.google' => 'Google மூலம் உள்நுழைய முடியவில்லை.',
+			'errors.auth.googleToken' => 'Google உள்நுழைவு ID டோக்கனைத் தரவில்லை.',
+			'errors.auth.refresh' => 'அமர்வைப் புதுப்பிக்க முடியவில்லை.',
+			'errors.auth.noRefreshToken' => 'புதுப்பிப்பு டோக்கன் இல்லை.',
+			'errors.auth.me' => 'தற்போதைய பயனரின் தகவலைப் பெற முடியவில்லை.',
+			'errors.auth.createUser' => 'பயனரை உருவாக்க முடியவில்லை.',
+			'errors.auth.getUser' => 'பயனரின் தகவலைப் பெற முடியவில்லை.',
+			'errors.auth.deleteUser' => 'பயனரை நீக்க முடியவில்லை.',
+			'errors.auth.getUsers' => 'பயனர்களின் பட்டியலைப் பெற முடியவில்லை.',
+			'errors.auth.updateUser' => 'பயனரின் தகவலைப் புதுப்பிக்க முடியவில்லை.',
+			'errors.auth.weakPassword' => 'கொடுத்த கடவுச்சொல் மிகவும் எளிதாக உள்ளது.',
+			'errors.auth.emailInUse' => 'இந்த மின்னஞ்சலுக்குக் கணக்கு ஏற்கனவே உள்ளது.',
+			'errors.auth.userNotFound' => 'இந்த மின்னஞ்சலுக்குப் பயனர் யாரும் இல்லை.',
+			'errors.auth.wrongPassword' => 'இந்தப் பயனருக்குத் தவறான கடவுச்சொல் கொடுக்கப்பட்டது.',
+			'errors.auth.invalidEmail' => 'மின்னஞ்சல் முகவரி சரியானதல்ல.',
+			'errors.auth.userDisabled' => 'இந்தப் பயனர் கணக்கு முடக்கப்பட்டுள்ளது.',
+			'errors.auth.tooManyRequests' => 'மிக அதிகக் கோரிக்கைகள். பிறகு மீண்டும் முயலுங்கள்.',
+			'errors.auth.notEnabled' => 'மின்னஞ்சல், கடவுச்சொல் மூலம் உள்நுழைவது இயக்கப்படவில்லை.',
+			'errors.auth.invalidCredential' => 'கொடுத்த கணக்குத் தகவல் தவறானது அல்லது காலாவதியாகிவிட்டது.',
+			'errors.auth.unknown' => 'அறியப்படாத பிழை ஏற்பட்டது.',
+			'errors.auth.signUpUnexpected' => 'பதிவு செய்யும்போது எதிர்பாராத பிழை ஏற்பட்டது',
+			'errors.auth.signInUnexpected' => 'உள்நுழையும்போது எதிர்பாராத பிழை ஏற்பட்டது',
+			'errors.auth.resetUnexpected' => 'கடவுச்சொல் மீட்டமைப்பு மின்னஞ்சலை அனுப்பும்போது எதிர்பாராத பிழை ஏற்பட்டது',
+			'errors.auth.signOutFailed' => 'வெளியேறும்போது பிழை ஏற்பட்டது',
 			'home.doubts.overline' => 'Pilo-விடமிருந்து வந்த சந்தேகங்கள்',
 			'home.doubts.empty' => 'ஒரு மாணவரின் கேள்வியை Pilo குறிப்புகளால் தீர்க்க முடியாதபோது, அந்தச் சந்தேகம் இங்கே உங்களிடம் வரும்.',
 			'home.doubts.open' => 'சந்தேகங்களைத் திற',
@@ -9628,6 +10206,8 @@ extension on TranslationsTa {
 			'landing.hero.headlineTail' => ' மட்டுமல்ல.',
 			'landing.hero.lede' => 'Tarklo வினாத்தாள்களைத் தயாரிக்கிறது, மதிப்பீட்டின் வரைவுகளை எழுதுகிறது, அறிக்கைகளை உருவாக்குகிறது; ஆசிரியர்களுக்கு மாலை நேரங்கள் திரும்பக் கிடைக்கின்றன. மாணவர்களுக்கு, ஒவ்வொரு படியாகச் சிந்திக்க உதவும் பொறுமையான ஆசிரியர் கிடைக்கிறார்.',
 			'landing.hero.getStarted' => 'தொடங்குங்கள்',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.seeHow' => 'இது எப்படி வேலை செய்கிறது என்று பாருங்கள்',
 			'landing.hero.claims.0' => 'தொடங்க இலவசம்',
 			'landing.hero.claims.1' => 'English, हिन्दी, मराठी, தமிழ்',
@@ -9722,8 +10302,6 @@ extension on TranslationsTa {
 			'papers.form.title' => 'புதிய வினாத்தாள்',
 			'papers.form.lead' => 'அடிப்படைகளை அமையுங்கள். பிறகு எதை வேண்டுமானாலும் மாற்றலாம்.',
 			'papers.form.titleLabel' => 'தலைப்பு',
-			_ => null,
-		} ?? switch (path) {
 			'papers.form.titleHint' => 'மாதத் தேர்வு · நவம்பர்',
 			'papers.form.classLabel' => 'வகுப்பு',
 			'papers.form.time' => 'நேரம் (நிமிடம்)',
@@ -10062,6 +10640,33 @@ extension on TranslationsTa {
 			'reports.zuro.none' => 'இன்னும் எந்த அத்தியாயமும் தனித்துத் தெரியவில்லை. மேலும் பதில்கள் மதிப்பிடப்பட்டதும், மீண்டும் பார்க்க வேண்டிய அத்தியாயம் இங்கே தெரியும்.',
 			'reports.zuro.studentRead' => ({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை',
 			'reports.zuro.studentBody' => ({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை இங்கே வரும்: எது நன்றாக நடக்கிறது, எந்த அத்தியாயத்தில் உழைக்க வேண்டும், அதற்கேற்ற ஒரு பயிற்சித் தொகுப்பு.',
+			'shell.account.account' => 'கணக்கு',
+			'shell.account.profile' => 'சுயவிவரமும் அமைப்புகளும்',
+			'shell.account.myProgress' => 'என் முன்னேற்றம்',
+			'shell.account.searchQuestions' => 'வினாக்களைத் தேடுங்கள்',
+			'shell.account.language' => ({required Object name}) => 'மொழி · ${name}',
+			'shell.account.languageTitle' => 'மொழி',
+			'shell.account.dayTheme' => 'பகல் தீம்',
+			'shell.account.eveningTheme' => 'மாலை தீம்',
+			'shell.account.signOut' => 'வெளியேறு',
+			'shell.nav.today' => 'இன்று',
+			'shell.nav.classes' => 'வகுப்புகள்',
+			'shell.nav.doubts' => 'சந்தேகங்கள்',
+			'shell.nav.banks' => 'வினா வங்கிகள்',
+			'shell.nav.banksShort' => 'வங்கிகள்',
+			'shell.nav.papers' => 'தாள்கள்',
+			'shell.nav.reports' => 'அறிக்கைகள்',
+			'shell.nav.homework' => 'வீட்டுப்பாடம்',
+			'shell.nav.progress' => 'முன்னேற்றம்',
+			'shell.nav.home' => 'Tarklo, இன்றைய பக்கத்துக்குச் செல்',
+			'shell.notifications.title' => 'அறிவிப்புகள்',
+			'shell.notifications.unread' => ({required Object n}) => 'அறிவிப்புகள், ${n} படிக்காதவை',
+			'shell.notifications.failedTitle' => 'அறிவிப்புகளை ஏற்ற முடியவில்லை.',
+			'shell.notifications.failedBody' => 'இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
+			'shell.notifications.emptyTitle' => 'புதிதாக எதுவும் இல்லை.',
+			'shell.notifications.emptyBody' => 'சமர்ப்பிப்புகளும் நினைவூட்டல்களும் இங்கே தோன்றும்.',
+			'shell.roles.teacher' => 'ஆசிரியர்',
+			'shell.roles.student' => 'மாணவர்',
 			'student.classes.classwork.emptyTitle' => 'இன்னும் வகுப்புப் பணி இல்லை',
 			'student.classes.classwork.emptyBody' => 'இந்த வகுப்பின் வீட்டுப்பாடம், தேர்வுகள், பயிற்சிகள் இங்கே தெரியும்.',
 			'student.classes.counts.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${n} வினா', other: '${n} வினாக்கள்', ), 
@@ -10115,6 +10720,8 @@ extension on TranslationsTa {
 			'student.classes.kinds.practice' => 'பயிற்சி',
 			'student.classes.kinds.worksheet' => 'பணித்தாள்',
 			'student.classes.kinds.test' => 'தேர்வு',
+			_ => null,
+		} ?? switch (path) {
 			'student.classes.kinds.quiz' => 'வினாடி வினா',
 			'student.classes.kinds.practiceSet' => 'பயிற்சித் தொகுப்பு',
 			'student.classes.leave.title' => ({required Object title}) => '${title} வகுப்பிலிருந்து வெளியேறவா?',
@@ -10236,8 +10843,6 @@ extension on TranslationsTa {
 			'student.doubts.thread.noneBody' => 'எங்காவது தடுமாறுகிறீர்களா? முதலில் Pilo-விடம் கேளுங்கள். குறிப்புகள் போதவில்லை என்றால், Pilo அதை உங்கள் ஆசிரியருக்கு அனுப்பும்.',
 			'student.doubts.thread.nonePick' => 'பதில்களைப் பார்க்க பட்டியலில் ஒன்றைத் தேர்ந்தெடுங்கள்.',
 			'student.doubts.thread.openChat' => 'Pilo உடனான உங்கள் உரையாடலைத் திறவுங்கள்',
-			_ => null,
-		} ?? switch (path) {
 			'student.doubts.thread.sending' => 'அனுப்பப்படுகிறது…',
 			'student.doubts.thread.piloAdded' => ({required Object teacher}) => ' சேர்த்தது, ${teacher} அவர்கள் பார்க்க',
 			'student.doubts.thread.piloAddedYours' => ' சேர்த்தது, உங்கள் ஆசிரியர் பார்க்க',
@@ -10383,17 +10988,7 @@ extension on TranslationsTa {
 			'student.pilo.escalation.notNow' => 'இப்போது வேண்டாம்',
 			'student.pilo.escalation.failed' => 'அனுப்ப முடியவில்லை. மீண்டும் முயலுங்கள்.',
 			'student.pilo.escalation.openDoubts' => 'என் சந்தேகங்களைத் திறவுங்கள்',
-			'student.pilo.format.due.none' => 'கடைசி தேதி இல்லை',
-			'student.pilo.format.due.todayAt' => ({required Object time}) => 'இன்று ${time}-க்குள் சமர்ப்பிக்க வேண்டும்',
-			'student.pilo.format.due.tomorrowAt' => ({required Object time}) => 'நாளை ${time}-க்குள் சமர்ப்பிக்க வேண்டும்',
-			'student.pilo.format.due.closedYesterday' => 'நேற்று முடிந்தது',
-			'student.pilo.format.due.closed' => ({required Object date}) => '${date} அன்று முடிந்தது',
-			'student.pilo.format.due.on' => ({required Object date}) => '${date} வரை சமர்ப்பிக்கலாம்',
-			'student.pilo.format.about.minutes' => ({required Object n}) => 'சுமார் ${n} நிமிடம்',
-			'student.pilo.format.about.hours' => ({required Object h}) => 'சுமார் ${h} மணி',
-			'student.pilo.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'சுமார் ${h} மணி ${m} நிமிடம்',
 			'student.pilo.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${n} கேள்வி', other: '${n} கேள்விகள்', ), 
-			'student.pilo.format.marks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${n} மதிப்பெண்', other: '${n} மதிப்பெண்கள்', ), 
 			'student.pilo.format.afterDoubt' => 'உங்கள் சந்தேகத்துக்குப் பிறகு',
 			'student.pilo.format.handedIn' => 'சமர்ப்பிக்கப்பட்டது',
 			'student.pilo.page.chatsTitle' => 'உங்கள் உரையாடல்கள்',
@@ -10639,6 +11234,8 @@ extension on TranslationsTa {
 			'student.progress.chapters.practise' => 'Pilo உடன் பயிற்சி செய்யுங்கள்',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo இன்னும் இணைக்கப்படவில்லை, அதனால் ${chapter} பற்றிய பயிற்சித் தொகுப்பை உருவாக்க முடியாது. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியிலிருந்து அவரிடம் கேளுங்கள்.',
 			'student.progress.errors.load' => 'உங்கள் முன்னேற்றத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
+			_ => null,
+		} ?? switch (path) {
 			'student.progress.errors.goal' => 'உங்கள் இலக்கைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.errors.family' => 'அதைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.family.title' => 'குடும்பத்துடன் பகிருங்கள்',
@@ -10750,8 +11347,6 @@ extension on TranslationsTa {
 			'student.today.homework.continueWork' => 'தொடர்',
 			'student.today.homework.continueQ' => ({required Object n}) => 'Q${n}-இலிருந்து தொடர்',
 			'student.today.line.join' => '. ',
-			_ => null,
-		} ?? switch (path) {
 			'student.today.line.end' => '.',
 			'student.today.line.none' => 'இந்த வாரம் சமர்ப்பிக்க எதுவும் இல்லை',
 			'student.today.line.allHandedIn' => 'இந்த வாரம் சமர்ப்பிக்க வேண்டியவை அனைத்தும் சமர்ப்பிக்கப்பட்டுவிட்டன',
@@ -10956,6 +11551,49 @@ extension on TranslationsTa {
 			'student.work.types.fillBlank' => 'கோடிட்ட இடங்களை நிரப்புக',
 			'student.work.types.match' => 'பொருத்துக',
 			'student.work.types.ordering' => 'வரிசைப்படுத்துக',
+			'system.banner.back' => 'மீண்டும் ஆன்லைனில்.',
+			'system.banner.checking' => 'சரிபார்க்கிறது…',
+			'system.banner.offline' => 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். Tarklo-வை அடைய தொடர்ந்து முயல்வோம்.',
+			'system.banner.tryNow' => 'இப்போது முயல்',
+			'system.soon.badge' => 'விரைவில் வருகிறது',
+			'system.soon.planned' => ({required Object when}) => 'திட்டம்: ${when}. திட்டங்கள் மாறலாம்.',
+			'system.soon.back' => 'இன்றைய பக்கத்துக்குத் திரும்பு',
+			'system.soon.liveClasses.title' => 'நேரலை வகுப்புகள்',
+			'system.soon.liveClasses.lead' => 'Tarklo-விலிருந்து ஆன்லைனில் கற்பியுங்கள். வருகைப் பதிவு, வகுப்பின் பதிவு, வகுப்பில் எழுந்த சந்தேகங்கள் எல்லாம் ஒரே இடத்தில்.',
+			'system.soon.liveClasses.planned' => '2027 தொடக்கம்',
+			'system.soon.liveClasses.startTitle' => 'வகுப்பிலிருந்து தொடங்குங்கள்',
+			'system.soon.liveClasses.startBody' => 'வகுப்புப் பக்கத்திலிருந்து ஒரே சொடுக்கில். மாணவர்கள் தங்கள் வீட்டுப்பாடப் பட்டியலிலிருந்து சேர்வார்கள்.',
+			'system.soon.liveClasses.attendanceTitle' => 'வருகை தானாகவே',
+			'system.soon.liveClasses.attendanceBody' => 'சேர்பவர்கள் வருகை எனக் குறிக்கப்படுவார்கள். மீதியை நீங்கள் சரிசெய்வீர்கள்.',
+			'system.soon.liveClasses.doubtsTitle' => 'வகுப்புக்குப் பின் சந்தேகங்கள்',
+			'system.soon.liveClasses.doubtsBody' => 'அரட்டையில் வரும் கேள்விகள் Zuro குழுவாக்கி சந்தேகங்கள் பகுதிக்குச் செல்லும்.',
+			'system.status.goToToday' => 'இன்றைய பக்கத்துக்குச் செல்',
+			'system.status.tryAgain' => 'மீண்டும் முயலவும்',
+			'system.status.trying' => 'முயல்கிறது',
+			'system.status.goBack' => 'பின்செல்',
+			'system.status.continueButton' => 'தொடர்க',
+			'system.status.copy' => 'நகலெடு',
+			'system.status.copyCode' => 'பிழைக் குறியீட்டை நகலெடு',
+			'system.status.codeCopied' => 'பிழைக் குறியீடு நகலெடுக்கப்பட்டது',
+			'system.status.errorId' => ({required Object id}) => 'பிழை ${id}',
+			'system.status.typeAll' => ({required Object n}) => '${n} எழுத்துகளையும் தட்டச்சு செய்யுங்கள்',
+			'system.status.joinWithCode' => 'குறியீட்டுடன் சேருங்கள்',
+			'system.status.notFound.title' => 'இந்தப் பக்கம் இங்கே இல்லை',
+			'system.status.notFound.body' => 'இணைப்பு பழையதாக இருக்கலாம், அல்லது பக்கம் நகர்த்தப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம். இதில் உங்கள் தவறு எதுவும் இல்லை.',
+			'system.status.serverError.title' => 'எங்கள் பக்கம் ஏதோ தவறு நடந்துவிட்டது',
+			'system.status.serverError.body' => 'இந்தப் பக்கத்தை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.',
+			'system.status.serverError.contact' => 'இது தொடர்ந்து நடந்தால், இந்தக் குறியீட்டை support@tarklo.app முகவரிக்கு அனுப்புங்கள்.',
+			'system.status.offline.title' => 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்',
+			'system.status.offline.body' => 'இந்தப் பக்கத்துக்கு இணையம் தேவை. இணைப்பைச் சரிபார்த்து, பிறகு மீண்டும் முயலுங்கள்.',
+			'system.status.offline.backTitle' => 'நீங்கள் மீண்டும் ஆன்லைனில் உள்ளீர்கள்',
+			'system.status.offline.backBody' => 'Tarklo மீண்டும் சர்வரை அடைய முடிகிறது.',
+			'system.status.maintenance.title' => 'Tarklo புதுப்பிக்கப்படுகிறது',
+			'system.status.maintenance.soon' => 'விரைவில் திரும்பி வருவோம். எதுவும் இழக்கப்படவில்லை.',
+			'system.status.maintenance.by' => ({required Object time}) => '${time}-க்குள் திரும்பி வருவோம். எதுவும் இழக்கப்படவில்லை.',
+			'system.status.noAccess.title' => 'இதை அணுக உங்களுக்கு அனுமதி இல்லை',
+			'system.status.noAccess.body' => 'இது நீங்கள் இல்லாத வகுப்புக்குரியது, அல்லது இதன் உரிமையாளர் உங்களுடன் பகிரவில்லை.',
+			'system.status.expiredLink.title' => 'இந்த அழைப்பு இணைப்பு காலாவதியாகிவிட்டது',
+			'system.status.expiredLink.body' => 'வகுப்பு இணைப்புகள் 7 நாட்களுக்குப் பிறகு, அல்லது ஆசிரியர் புதிய குறியீடு உருவாக்கும்போது செயல்படாது. புதிய இணைப்பைக் கேளுங்கள், அல்லது பலகையில் உள்ள குறியீட்டைத் தட்டச்சு செய்யுங்கள்.',
 			'teacherProfile.account.title' => 'உள்நுழைவும் சாதனங்களும்',
 			'teacherProfile.account.signedIn' => 'உள்நுழைந்த கணக்கு',
 			'teacherProfile.account.password' => 'கடவுச்சொல்',
@@ -11110,6 +11748,8 @@ extension on TranslationsTa {
 			'teacherProfile.zuro.languageHelp' => 'பதில்களுக்கும் குரலுக்கும். நீங்கள் எந்த மொழியிலும் பேசலாம்.',
 			'teacherProfile.zuro.langEn' => 'ஆங்கிலம்',
 			'teacherProfile.zuro.langHinglish' => 'Hinglish',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.zuro.langHi' => 'இந்தி',
 			'teacherProfile.zuro.readBack' => 'ஒவ்வொரு மாற்றத்துக்கும் முன் திரும்பச் சொல்வது',
 			'teacherProfile.zuro.readBackHelp' => 'Zuro எதை உருவாக்கும், அனுப்பும் அல்லது மதிப்பிடும் என்று சொல்லி, உங்கள் சம்மதத்துக்காகக் காத்திருக்கும். எப்போதும் இயக்கத்தில்.',
@@ -11264,8 +11904,6 @@ extension on TranslationsTa {
 			'zuro.picker.back' => 'பின்செல்',
 			'zuro.picker.tryAgain' => 'மீண்டும் முயலவும்',
 			'zuro.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${n} மாணவர்', other: '${n} மாணவர்கள்', ), 
-			_ => null,
-		} ?? switch (path) {
 			'zuro.status.ready' => 'தயார்',
 			'zuro.status.reading' => 'உங்கள் செய்தியைப் படிக்கிறது',
 			'zuro.status.writing' => 'எழுதுகிறது',

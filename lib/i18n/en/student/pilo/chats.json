@@ -1,0 +1,12 @@
+{
+  "empty": "No chats yet. What you ask Pilo shows up here.",
+  "newChat": "New chat",
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier"
+  },
+  "untitledVoice": "Talk with Pilo",
+  "untitledChat": "Chat with Pilo",
+  "talkWhen": "Talk · {when}"
+}

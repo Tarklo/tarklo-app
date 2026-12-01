@@ -1,0 +1,17 @@
+{
+  "yourQuestion": "Your question",
+  "ask": "What do you want to ask {teacher}?",
+  "askYours": "What do you want to ask Your teacher?",
+  "piloAdds": "Pilo adds",
+  "share": "Share my chat with Pilo for this question",
+  "nothingToShare": "Nothing to share yet.",
+  "sendTo": "Send to {teacher}",
+  "sendToYours": "Send to Your teacher",
+  "sending": "Sending…",
+  "notNow": "Not now",
+  "replied": "{teacher} replied. Read it below.",
+  "repliedYours": "Your teacher replied. Read it below.",
+  "sent": "Sent to {teacher}. Their reply shows up here.",
+  "sentYours": "Sent to Your teacher. Their reply shows up here.",
+  "tryNext": "Try the next question meanwhile"
+}

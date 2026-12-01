@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'question/chat_pane.dart';
@@ -63,9 +64,9 @@ class _PiloQuestionViewState extends State<_PiloQuestionView> {
       value: _cubit,
       child: BlocBuilder<PiloQuestionCubit, PiloQuestionState>(
         builder: (context, s) {
-          if (s.load == PiloLoad.loading) return const TkLoading(label: 'Opening the question…');
+          if (s.load == PiloLoad.loading) return TkLoading(label: context.t.student.pilo.question.page.opening);
           if (s.load == PiloLoad.error || s.question == null) {
-            return TkErrorState(message: s.loadError ?? "This question isn't here any more.", onRetry: _cubit.load);
+            return TkErrorState(message: s.loadError ?? context.t.student.pilo.errors.questionMissing, onRetry: _cubit.load);
           }
           return LayoutBuilder(
             builder: (context, c) {
@@ -121,6 +122,7 @@ class _PiloPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.pilo.question.page;
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -144,10 +146,10 @@ class _PiloPanel extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Pilo',
+                        'Pilo', // i18n-ignore
                         style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                       ),
-                      Text(voice ? 'Tap the mic and talk' : 'Hints, not answers', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                      Text(voice ? f.tapTalk : f.hints, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                     ],
                   ),
                 ),
@@ -155,9 +157,9 @@ class _PiloPanel extends StatelessWidget {
                   dense: true,
                   selected: voice ? 'voice' : 'chat',
                   onChanged: onMode,
-                  tabs: const [
-                    TkTab(value: 'chat', label: 'Chat', icon: LucideIcons.messageCircle),
-                    TkTab(value: 'voice', label: 'Voice', icon: LucideIcons.mic),
+                  tabs: [
+                    TkTab(value: 'chat', label: f.chatTab, icon: LucideIcons.messageCircle),
+                    TkTab(value: 'voice', label: f.voiceTab, icon: LucideIcons.mic),
                   ],
                 ),
               ],

@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 /// A chapter below this percent is a weak one and offers practice with Pilo.
@@ -25,9 +26,9 @@ String subjectLabel(ClassRef c, List<ClassRef> all) {
 String? averageChangeLabel(double? change) {
   if (change == null) return null;
   final n = change.round();
-  if (n == 0) return 'Same as the 3 months before';
-  final pts = n.abs() == 1 ? 'point' : 'points';
-  return n > 0 ? 'Up $n $pts on the 3 months before' : 'Down ${n.abs()} $pts on the 3 months before';
+  final f = t.student.progress.numbers;
+  if (n == 0) return f.changeSame;
+  return n > 0 ? f.changeUp(n: n) : f.changeDown(n: n.abs());
 }
 
 /// "9 / 10" or "–" when nothing was due.
@@ -35,19 +36,21 @@ String onTimeValue(OnTimeStats s) => s.total == 0 ? '–' : '${s.onTime} / ${s.t
 
 /// The line under the on-time number. Missed work is "Missed", never "overdue".
 String onTimeNote(OnTimeStats s) {
-  if (s.total == 0) return 'Nothing due yet';
-  if (s.missed > 0) return 'Missed ${s.missed}';
-  if (s.onTime == s.total) return 'Every one so far';
-  return '${s.total - s.onTime} handed in late';
+  final f = t.student.progress.numbers;
+  if (s.total == 0) return f.onTimeNone;
+  if (s.missed > 0) return f.onTimeMissed(n: s.missed);
+  if (s.onTime == s.total) return f.onTimeAll;
+  return f.onTimeLate(n: s.total - s.onTime);
 }
 
-String daysLabel(int n) => n == 1 ? '1 day' : '$n days';
+String daysLabel(int n) => t.student.progress.numbers.days(n: n);
 
 /// The line under the streak.
 String streakNote(Streak s) {
-  if (s.current == 0 && s.best == 0) return 'Hand in or save an answer to start one';
-  if (s.current >= s.best) return s.current == 0 ? 'Start one today' : 'Your best yet';
-  return 'Best: ${daysLabel(s.best)}';
+  final f = t.student.progress.numbers;
+  if (s.current == 0 && s.best == 0) return f.streakNone;
+  if (s.current >= s.best) return s.current == 0 ? f.streakToday : f.streakBest;
+  return f.streakBestDays(days: daysLabel(s.best));
 }
 
 // ---- Activity grid ----
@@ -101,7 +104,8 @@ List<List<ActivityCell?>> activityWeeks(List<ActivityDay> activity, DateTime tod
 
 /// "Tue, 24 Nov · 3 things done" for a cell's tooltip.
 String activityTip(ActivityCell c) {
-  final what = c.count == 0 ? 'Nothing that day' : (c.count == 1 ? '1 thing done' : '${c.count} things done');
+  final f = t.student.progress.activity;
+  final what = c.count == 0 ? f.nothing : f.things(n: c.count);
   return '${tkDate(c.date)} · $what';
 }
 
@@ -138,7 +142,21 @@ List<LostShare> lostShares(List<LostMarks> lost) {
   return out;
 }
 
-String timesLabel(int n) => n == 1 ? 'once' : '$n times';
+String timesLabel(int n) => t.student.progress.lost.times(n: n);
+
+/// A question type's short name for the marks-lost list ("Numerical").
+String lostTypeLabel(QuestionType type) {
+  final f = t.student.progress.lost.types;
+  return switch (type) {
+    QuestionType.mcq => f.mcq,
+    QuestionType.msq => f.msq,
+    QuestionType.nat => f.nat,
+    QuestionType.fillBlank => f.fillBlank,
+    QuestionType.match => f.match,
+    QuestionType.ordering => f.ordering,
+    QuestionType.subjective => f.subjective,
+  };
+}
 
 // ---- Goal ----
 
@@ -153,12 +171,12 @@ int suggestedGoal(double? average) {
 
 /// The line under the goal bar.
 String goalNote(double? average, int target, {String? subject}) {
-  final where = subject == null ? '' : ' in $subject';
-  if (average == null) return 'Your marks will show against it once some work is marked.';
+  final f = t.student.progress.goal;
+  if (average == null) return f.marksLater;
   final at = average.round();
-  if (at >= target) return 'You’re at $at%$where. That’s at or above your goal.';
+  if (at >= target) return subject == null ? f.reached(at: at) : f.reachedIn(at: at, subject: subject);
   final gap = target - at;
-  return 'You’re at $at%$where. ${gap == 1 ? '1 point' : '$gap points'} to go.';
+  return subject == null ? f.toGo(n: gap, at: at) : f.toGoIn(n: gap, at: at, subject: subject);
 }
 
 /// A short x-axis label for a piece of work.

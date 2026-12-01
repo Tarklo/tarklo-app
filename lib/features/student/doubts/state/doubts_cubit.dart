@@ -1,15 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'doubts_logic.dart';
 import 'doubts_state.dart';
 
-const doubtsLoadError = "Couldn't load your doubts. Check your connection and try again.";
-const doubtLoadError = "Couldn't open this doubt. Check your connection and try again.";
-const doubtMissing = "This doubt isn't here any more.";
-const solveError = "Couldn't mark it as solved. Check your connection and try again.";
-const withdrawError = "Couldn't withdraw the doubt. Check your connection and try again.";
-const replyError = "Couldn't send your reply. Check your connection and try again.";
+String get doubtsLoadError => t.student.doubts.errors.load;
+String get doubtLoadError => t.student.doubts.errors.open;
+String get doubtMissing => t.student.doubts.errors.missing;
+String get solveError => t.student.doubts.errors.solve;
+String get withdrawError => t.student.doubts.errors.withdraw;
+String get replyError => t.student.doubts.errors.reply;
 
 /// My doubts: the student's doubts in two lists (open and solved) and the open thread.
 class DoubtsCubit extends Cubit<DoubtsState> {

@@ -1,0 +1,18 @@
+{
+  "back": "Back to the work",
+  "readOnly": "Handed in, so this answer stays as it is. Pilo and {teacher} can still help you understand it.",
+  "readOnlyYours": "Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.",
+  "check": "Check",
+  "saved": "Saved. Pilo will check it once it’s connected.",
+  "saveFailed": "Couldn't save your answer. Check your connection and try again.",
+  "working": "Your working",
+  "workingAsked": "{teacher} asks for your working on this one. Pilo reads it to see where you are.",
+  "workingAskedYours": "Your teacher asks for your working on this one. Pilo reads it to see where you are.",
+  "workingOptional": "Optional. Pilo reads it to see where you are, and {teacher} sees it if you ask.",
+  "workingOptionalYours": "Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.",
+  "noPhoto": "No photo of your working.",
+  "step": "Question {number}",
+  "stepDone": ", done",
+  "stepCurrent": ", current",
+  "yourTeacher": "Your teacher"
+}

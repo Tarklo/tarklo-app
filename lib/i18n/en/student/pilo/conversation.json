@@ -1,0 +1,12 @@
+{
+  "opening": "Opening your chat…",
+  "hints": "Hints, not answers",
+  "goToQuestion": "Go to the question",
+  "talkInstead": "Talk instead",
+  "helloTitle": "What are we learning today?",
+  "helloTitleName": "What are we learning, {name}?",
+  "helloSub": "Ask about your homework, a chapter, or something you got wrong.",
+  "empty": "Nothing in this chat yet. Ask Pilo below.",
+  "hint": "Hint {hint}",
+  "thinking": "Pilo is thinking"
+}

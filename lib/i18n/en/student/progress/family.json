@@ -1,0 +1,11 @@
+{
+  "title": "Share with my family",
+  "loadError": "Couldn't load your sharing settings. Check your connection and try again.",
+  "weekly": "Weekly summary",
+  "help": "Your marks and work handed in, once a week. Never your Pilo chats.",
+  "helpWho": "{who} Never your Pilo chats.",
+  "none": "No one added yet.",
+  "waiting": "Waiting for {names} to enter their code.",
+  "goesTo": "Goes to {names}.",
+  "link": "Add or remove family in Profile"
+}

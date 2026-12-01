@@ -1,0 +1,14 @@
+{
+  "lostTitle": "Go over what I lost in {title}",
+  "lostDetail": "You got {score} of {total}",
+  "lostPrompt": "Help me understand the marks I lost in {title}.",
+  "reviseTitle": "Revise for {title}",
+  "revisePrompt": "Help me revise for {title}.",
+  "finishTitle": "Help me finish {title}",
+  "startTitle": "Help me start {title}",
+  "finishPrompt": "Help me finish {title}. Give me a hint, not the answer.",
+  "startPrompt": "Help me start {title}. Give me a hint, not the answer.",
+  "explainTitle": "Explain something from class",
+  "explainDetail": "Any chapter, in your language",
+  "explainPrompt": "Can you explain this from class in simple words: "
+}

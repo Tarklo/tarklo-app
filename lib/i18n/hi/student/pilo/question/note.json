@@ -1,0 +1,8 @@
+{
+  "answerSoFar": "अब तक का उत्तर: {summary}",
+  "photo": "हल के फ़ोटो के साथ",
+  "hints": {
+    "one": "Pilo से {n} संकेत मिला",
+    "other": "Pilo से {n} संकेत मिले"
+  }
+}

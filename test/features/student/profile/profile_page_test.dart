@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/features/student/profile/student_profile_page.dart';
+import 'package:tarklo/i18n/app_language.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'profile_cubit_test.dart' show SaveFileFake;
@@ -75,8 +77,23 @@ Future<void> _drain(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Picking Hindi, Marathi or Tamil switches the whole app's language, as it should; every test
+/// starts and ends in English, and the choice is not kept in the browser.
+class _NoStore implements LanguageStore {
+  @override
+  String? read() => null;
+
+  @override
+  void write(String code) {}
+}
+
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUp(() {
+    AppLanguage.store = _NoStore();
+    LocaleSettings.setLocaleSync(AppLocale.en);
+  });
+  tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
   for (final size in const [Size(1440, 1000), Size(1280, 900), Size(1024, 900), Size(760, 1200), Size(380, 900)]) {
     testWidgets('lays out at ${size.width.toInt()}px', (tester) async {
@@ -127,8 +144,21 @@ void main() {
     }
     await tester.tap(find.text('தமிழ்'));
     await _settleRequests(tester);
-    expect(find.text('Saved'), findsOneWidget);
+    // Tamil is a language the app speaks, so the page follows the choice.
+    expect(find.text('Saved'), findsNothing);
+    expect(find.text(AppLocale.ta.strings.student.profile.shared.saved), findsOneWidget);
+    expect(find.text(AppLocale.ta.strings.student.profile.page.title), findsOneWidget);
     expect(h.server.requests.last.data, {'language': 'ta'});
+    await _drain(tester);
+  });
+
+  testWidgets('a language the app is not translated into saves its code and leaves the page as it is', (tester) async {
+    final h = await _pump(tester);
+    await tester.tap(find.text('తెలుగు'));
+    await _settleRequests(tester);
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.text('Profile and settings'), findsOneWidget);
+    expect(h.server.requests.last.data, {'language': 'te'});
     await _drain(tester);
   });
 

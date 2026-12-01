@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'state/doubts_cubit.dart';
@@ -90,13 +91,13 @@ class _StudentDoubtsViewState extends State<StudentDoubtsView> {
                 const SizedBox(height: 10),
                 TkEntrance(
                   child: TkPageTitle(
-                    title: 'My doubts',
+                    title: context.t.student.doubts.page.title,
                     size: c.maxWidth < 720 ? 32 : 40,
-                    subtitle: const Text('Questions Pilo passed to your teachers, and their replies.'),
+                    subtitle: Text(context.t.student.doubts.page.subtitle),
                     trailing: c.maxWidth < 560
                         ? null
                         : TkButton(
-                            label: 'Ask Pilo first',
+                            label: context.t.student.doubts.page.askPilo,
                             icon: LucideIcons.messageCircle,
                             variant: TkButtonVariant.outline,
                             onPressed: () => GoRouter.maybeOf(context)?.go('/student/pilo'),
@@ -108,7 +109,7 @@ class _StudentDoubtsViewState extends State<StudentDoubtsView> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TkButton(
-                      label: 'Ask Pilo first',
+                      label: context.t.student.doubts.page.askPilo,
                       icon: LucideIcons.messageCircle,
                       variant: TkButtonVariant.outline,
                       onPressed: () => GoRouter.maybeOf(context)?.go('/student/pilo'),

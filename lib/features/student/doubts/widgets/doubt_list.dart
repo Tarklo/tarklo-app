@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/doubts_cubit.dart';
@@ -58,14 +59,14 @@ class DoubtList extends StatelessWidget {
       builder: (context, state) {
         final Widget body;
         if (state.status == DoubtsLoad.loading) {
-          body = const TkLoading(label: 'Loading your doubts…', padding: EdgeInsets.all(32));
+          body = TkLoading(label: context.t.student.doubts.list.loading, padding: const EdgeInsets.all(32));
         } else if (state.status == DoubtsLoad.error) {
           body = TkErrorState(message: state.error ?? doubtsLoadError, onRetry: () => context.read<DoubtsCubit>().load(), padding: const EdgeInsets.all(24));
         } else if (state.visible.isEmpty) {
           body = TkEmptyState(
             art: Icon(LucideIcons.circleCheck, size: 28, color: tk.mintInk),
-            title: state.tab == DoubtsTab.open ? 'Nothing open' : 'Nothing solved yet',
-            body: state.tab == DoubtsTab.open ? 'When Pilo passes a doubt to your teacher, it shows up here with their reply.' : 'Doubts you mark as solved move here.',
+            title: state.tab == DoubtsTab.open ? context.t.student.doubts.list.openTitle : context.t.student.doubts.list.solvedTitle,
+            body: state.tab == DoubtsTab.open ? context.t.student.doubts.list.openBody : context.t.student.doubts.list.solvedBody,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 28),
           );
         } else {
@@ -105,10 +106,7 @@ class DoubtList extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
-                child: Text(
-                  "Ask Pilo first. If hints aren't enough, Pilo offers to pass your doubt on, with where you got stuck. Only that teacher sees it.",
-                  style: TkType.sans(fontSize: 12.5, color: tk.inkMuted),
-                ),
+                child: Text(context.t.student.doubts.list.foot, style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)),
               ),
             ],
           ),
@@ -151,7 +149,7 @@ class _DoubtRow extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  DoubtStatusPill(d.status),
+                  Flexible(child: DoubtStatusPill(d.status)),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

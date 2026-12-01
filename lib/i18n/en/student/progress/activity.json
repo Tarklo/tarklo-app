@@ -1,0 +1,22 @@
+{
+  "title": "Last 8 weeks",
+  "sub": "Homework and answers",
+  "none": "No activity in the last 8 weeks.",
+  "some": "Active on {days} of the last 56 days, {total} things done.",
+  "less": "Less",
+  "more": "More",
+  "weekdays": [
+    "M",
+    "",
+    "W",
+    "",
+    "F",
+    "",
+    ""
+  ],
+  "nothing": "Nothing that day",
+  "things": {
+    "one": "{n} thing done",
+    "other": "{n} things done"
+  }
+}

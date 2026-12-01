@@ -45,12 +45,16 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$auth$en auth = Translations$auth$en.internal(_root);
 	late final Translations$banks$en banks = Translations$banks$en.internal(_root);
 	late final Translations$classes$en classes = Translations$classes$en.internal(_root);
+	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$doubts$en doubts = Translations$doubts$en.internal(_root);
+	late final Translations$errors$en errors = Translations$errors$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$landing$en landing = Translations$landing$en.internal(_root);
 	late final Translations$papers$en papers = Translations$papers$en.internal(_root);
 	late final Translations$reports$en reports = Translations$reports$en.internal(_root);
+	late final Translations$shell$en shell = Translations$shell$en.internal(_root);
 	late final Translations$student$en student = Translations$student$en.internal(_root);
+	late final Translations$system$en system = Translations$system$en.internal(_root);
 	late final Translations$teacherProfile$en teacherProfile = Translations$teacherProfile$en.internal(_root);
 	late final Translations$zuro$en zuro = Translations$zuro$en.internal(_root);
 	late final Translations$zuroVoice$en zuroVoice = Translations$zuroVoice$en.internal(_root);
@@ -163,6 +167,18 @@ class Translations$classes$en {
 	late final Translations$classes$zuro$en zuro = Translations$classes$zuro$en.internal(_root);
 }
 
+// Path: common
+class Translations$common$en {
+	Translations$common$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$common$enums$en enums = Translations$common$enums$en.internal(_root);
+	late final Translations$common$format$en format = Translations$common$format$en.internal(_root);
+	late final Translations$common$ui$en ui = Translations$common$ui$en.internal(_root);
+}
+
 // Path: doubts
 class Translations$doubts$en {
 	Translations$doubts$en.internal(this._root);
@@ -182,6 +198,17 @@ class Translations$doubts$en {
 	late final Translations$doubts$stats$en stats = Translations$doubts$stats$en.internal(_root);
 	late final Translations$doubts$summary$en summary = Translations$doubts$summary$en.internal(_root);
 	late final Translations$doubts$toasts$en toasts = Translations$doubts$toasts$en.internal(_root);
+}
+
+// Path: errors
+class Translations$errors$en {
+	Translations$errors$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$errors$api$en api = Translations$errors$api$en.internal(_root);
+	late final Translations$errors$auth$en auth = Translations$errors$auth$en.internal(_root);
 }
 
 // Path: home
@@ -279,6 +306,19 @@ class Translations$reports$en {
 	late final Translations$reports$zuro$en zuro = Translations$reports$zuro$en.internal(_root);
 }
 
+// Path: shell
+class Translations$shell$en {
+	Translations$shell$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$shell$account$en account = Translations$shell$account$en.internal(_root);
+	late final Translations$shell$nav$en nav = Translations$shell$nav$en.internal(_root);
+	late final Translations$shell$notifications$en notifications = Translations$shell$notifications$en.internal(_root);
+	late final Translations$shell$roles$en roles = Translations$shell$roles$en.internal(_root);
+}
+
 // Path: student
 class Translations$student$en {
 	Translations$student$en.internal(this._root);
@@ -294,6 +334,18 @@ class Translations$student$en {
 	late final Translations$student$progress$en progress = Translations$student$progress$en.internal(_root);
 	late final Translations$student$today$en today = Translations$student$today$en.internal(_root);
 	late final Translations$student$work$en work = Translations$student$work$en.internal(_root);
+}
+
+// Path: system
+class Translations$system$en {
+	Translations$system$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$system$banner$en banner = Translations$system$banner$en.internal(_root);
+	late final Translations$system$soon$en soon = Translations$system$soon$en.internal(_root);
+	late final Translations$system$status$en status = Translations$system$status$en.internal(_root);
 }
 
 // Path: teacherProfile
@@ -3226,6 +3278,84 @@ class Translations$classes$zuro$en {
 	String get sending => 'Sending…';
 }
 
+// Path: common.enums
+class Translations$common$enums$en {
+	Translations$common$enums$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$common$enums$questionType$en questionType = Translations$common$enums$questionType$en.internal(_root);
+	late final Translations$common$enums$typeShort$en typeShort = Translations$common$enums$typeShort$en.internal(_root);
+	late final Translations$common$enums$difficulty$en difficulty = Translations$common$enums$difficulty$en.internal(_root);
+	late final Translations$common$enums$preset$en preset = Translations$common$enums$preset$en.internal(_root);
+	late final Translations$common$enums$assignmentKind$en assignmentKind = Translations$common$enums$assignmentKind$en.internal(_root);
+	late final Translations$common$enums$attendance$en attendance = Translations$common$enums$attendance$en.internal(_root);
+	late final Translations$common$enums$doubtKind$en doubtKind = Translations$common$enums$doubtKind$en.internal(_root);
+}
+
+// Path: common.format
+class Translations$common$format$en {
+	Translations$common$format$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$common$format$relDay$en relDay = Translations$common$format$relDay$en.internal(_root);
+	late final Translations$common$format$due$en due = Translations$common$format$due$en.internal(_root);
+	late final Translations$common$format$ago$en ago = Translations$common$format$ago$en.internal(_root);
+	late final Translations$common$format$about$en about = Translations$common$format$about$en.internal(_root);
+	late final Translations$common$format$duration$en duration = Translations$common$format$duration$en.internal(_root);
+
+	/// en: '(one) {{n} mark} (other) {{n} marks}'
+	String marks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} mark',
+		other: '${n} marks',
+	);
+}
+
+// Path: common.ui
+class Translations$common$ui$en {
+	Translations$common$ui$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Try again'
+	String get tryAgain => 'Try again';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Undo'
+	String get undo => 'Undo';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Soon'
+	String get soon => 'Soon';
+
+	/// en: 'Search'
+	String get search => 'Search';
+
+	/// en: 'One step less'
+	String get stepLess => 'One step less';
+
+	/// en: 'One step more'
+	String get stepMore => 'One step more';
+
+	/// en: 'Remove {label}'
+	String remove({required Object label}) => 'Remove ${label}';
+
+	/// en: 'Zuro isn't connected yet. This will work once the Zuro service is live.'
+	String get zuroNotConnected => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.';
+
+	/// en: 'Pilo isn't connected yet. Your teacher can still help: ask them from Doubts.'
+	String get piloNotConnected => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.';
+}
+
 // Path: doubts.common
 class Translations$doubts$common$en {
 	Translations$doubts$common$en.internal(this._root);
@@ -3607,6 +3737,117 @@ class Translations$doubts$toasts$en {
 		one: 'Sent. ${n} student sees your reply in their doubts',
 		other: 'Sent. ${n} students see your reply in their doubts',
 	);
+}
+
+// Path: errors.api
+class Translations$errors$api$en {
+	Translations$errors$api$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Couldn't reach Tarklo. Check your connection and try again.'
+	String get offline => 'Couldn\'t reach Tarklo. Check your connection and try again.';
+
+	/// en: 'Tarklo ran into a problem. Please try again in a moment.'
+	String get server => 'Tarklo ran into a problem. Please try again in a moment.';
+
+	/// en: 'Something went wrong. Please try again.'
+	String get failed => 'Something went wrong. Please try again.';
+
+	/// en: 'Request cancelled.'
+	String get cancelled => 'Request cancelled.';
+
+	/// en: 'Request failed'
+	String get requestFailed => 'Request failed';
+}
+
+// Path: errors.auth
+class Translations$errors$auth$en {
+	Translations$errors$auth$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Failed to register.'
+	String get register => 'Failed to register.';
+
+	/// en: 'Failed to sign in.'
+	String get signIn => 'Failed to sign in.';
+
+	/// en: 'Failed to sign in with Google.'
+	String get google => 'Failed to sign in with Google.';
+
+	/// en: 'Google sign-in did not return an ID token.'
+	String get googleToken => 'Google sign-in did not return an ID token.';
+
+	/// en: 'Failed to refresh session.'
+	String get refresh => 'Failed to refresh session.';
+
+	/// en: 'Missing refresh token.'
+	String get noRefreshToken => 'Missing refresh token.';
+
+	/// en: 'Failed to fetch current user.'
+	String get me => 'Failed to fetch current user.';
+
+	/// en: 'Failed to create user.'
+	String get createUser => 'Failed to create user.';
+
+	/// en: 'Failed to fetch user.'
+	String get getUser => 'Failed to fetch user.';
+
+	/// en: 'Failed to delete user.'
+	String get deleteUser => 'Failed to delete user.';
+
+	/// en: 'Failed to fetch users.'
+	String get getUsers => 'Failed to fetch users.';
+
+	/// en: 'Failed to update user.'
+	String get updateUser => 'Failed to update user.';
+
+	/// en: 'The password provided is too weak.'
+	String get weakPassword => 'The password provided is too weak.';
+
+	/// en: 'The account already exists for that email.'
+	String get emailInUse => 'The account already exists for that email.';
+
+	/// en: 'No user found for that email.'
+	String get userNotFound => 'No user found for that email.';
+
+	/// en: 'Wrong password provided for that user.'
+	String get wrongPassword => 'Wrong password provided for that user.';
+
+	/// en: 'The email address is not valid.'
+	String get invalidEmail => 'The email address is not valid.';
+
+	/// en: 'The user account has been disabled.'
+	String get userDisabled => 'The user account has been disabled.';
+
+	/// en: 'Too many requests. Try again later.'
+	String get tooManyRequests => 'Too many requests. Try again later.';
+
+	/// en: 'Signing in with Email and Password is not enabled.'
+	String get notEnabled => 'Signing in with Email and Password is not enabled.';
+
+	/// en: 'The supplied account is malformed or has expired.'
+	String get invalidCredential => 'The supplied account is malformed or has expired.';
+
+	/// en: 'An unknown error occurred.'
+	String get unknown => 'An unknown error occurred.';
+
+	/// en: 'An unexpected error occurred during sign up'
+	String get signUpUnexpected => 'An unexpected error occurred during sign up';
+
+	/// en: 'An unexpected error occurred during sign in'
+	String get signInUnexpected => 'An unexpected error occurred during sign in';
+
+	/// en: 'An unexpected error occurred while sending password reset email'
+	String get resetUnexpected => 'An unexpected error occurred while sending password reset email';
+
+	/// en: 'An error occurred while signing out'
+	String get signOutFailed => 'An error occurred while signing out';
 }
 
 // Path: home.doubts
@@ -5640,6 +5881,123 @@ class Translations$reports$zuro$en {
 	String studentBody({required Object name}) => 'Zuro\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.';
 }
 
+// Path: shell.account
+class Translations$shell$account$en {
+	Translations$shell$account$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Account'
+	String get account => 'Account';
+
+	/// en: 'Profile and settings'
+	String get profile => 'Profile and settings';
+
+	/// en: 'My progress'
+	String get myProgress => 'My progress';
+
+	/// en: 'Search questions'
+	String get searchQuestions => 'Search questions';
+
+	/// en: 'Language · {name}'
+	String language({required Object name}) => 'Language · ${name}';
+
+	/// en: 'Language'
+	String get languageTitle => 'Language';
+
+	/// en: 'Day theme'
+	String get dayTheme => 'Day theme';
+
+	/// en: 'Evening theme'
+	String get eveningTheme => 'Evening theme';
+
+	/// en: 'Sign out'
+	String get signOut => 'Sign out';
+}
+
+// Path: shell.nav
+class Translations$shell$nav$en {
+	Translations$shell$nav$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Classes'
+	String get classes => 'Classes';
+
+	/// en: 'Doubts'
+	String get doubts => 'Doubts';
+
+	/// en: 'Question banks'
+	String get banks => 'Question banks';
+
+	/// en: 'Banks'
+	String get banksShort => 'Banks';
+
+	/// en: 'Papers'
+	String get papers => 'Papers';
+
+	/// en: 'Reports'
+	String get reports => 'Reports';
+
+	/// en: 'Homework'
+	String get homework => 'Homework';
+
+	/// en: 'Progress'
+	String get progress => 'Progress';
+
+	/// en: 'Tarklo, go to Today'
+	String get home => 'Tarklo, go to Today';
+}
+
+// Path: shell.notifications
+class Translations$shell$notifications$en {
+	Translations$shell$notifications$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Notifications'
+	String get title => 'Notifications';
+
+	/// en: 'Notifications, {n} unread'
+	String unread({required Object n}) => 'Notifications, ${n} unread';
+
+	/// en: 'Couldn't load notifications.'
+	String get failedTitle => 'Couldn\'t load notifications.';
+
+	/// en: 'Check your connection and try again.'
+	String get failedBody => 'Check your connection and try again.';
+
+	/// en: 'Nothing new.'
+	String get emptyTitle => 'Nothing new.';
+
+	/// en: 'Hand-ins and reminders show up here.'
+	String get emptyBody => 'Hand-ins and reminders show up here.';
+}
+
+// Path: shell.roles
+class Translations$shell$roles$en {
+	Translations$shell$roles$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Teacher'
+	String get teacher => 'Teacher';
+
+	/// en: 'Student'
+	String get student => 'Student';
+}
+
 // Path: student.classes
 class Translations$student$classes$en {
 	Translations$student$classes$en.internal(this._root);
@@ -5806,6 +6164,96 @@ class Translations$student$work$en {
 	late final Translations$student$work$save$en save = Translations$student$work$save$en.internal(_root);
 	late final Translations$student$work$teacher$en teacher = Translations$student$work$teacher$en.internal(_root);
 	late final Translations$student$work$types$en types = Translations$student$work$types$en.internal(_root);
+}
+
+// Path: system.banner
+class Translations$system$banner$en {
+	Translations$system$banner$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Back online.'
+	String get back => 'Back online.';
+
+	/// en: 'Checking…'
+	String get checking => 'Checking…';
+
+	/// en: 'You're offline. We'll keep trying to reach Tarklo.'
+	String get offline => 'You\'re offline. We\'ll keep trying to reach Tarklo.';
+
+	/// en: 'Try now'
+	String get tryNow => 'Try now';
+}
+
+// Path: system.soon
+class Translations$system$soon$en {
+	Translations$system$soon$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'COMING SOON'
+	String get badge => 'COMING SOON';
+
+	/// en: 'Planned for {when}. Plans can change.'
+	String planned({required Object when}) => 'Planned for ${when}. Plans can change.';
+
+	/// en: 'Back to Today'
+	String get back => 'Back to Today';
+
+	late final Translations$system$soon$liveClasses$en liveClasses = Translations$system$soon$liveClasses$en.internal(_root);
+}
+
+// Path: system.status
+class Translations$system$status$en {
+	Translations$system$status$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Go to Today'
+	String get goToToday => 'Go to Today';
+
+	/// en: 'Try again'
+	String get tryAgain => 'Try again';
+
+	/// en: 'Trying'
+	String get trying => 'Trying';
+
+	/// en: 'Go back'
+	String get goBack => 'Go back';
+
+	/// en: 'Continue'
+	String get continueButton => 'Continue';
+
+	/// en: 'Copy'
+	String get copy => 'Copy';
+
+	/// en: 'Copy error code'
+	String get copyCode => 'Copy error code';
+
+	/// en: 'Error code copied'
+	String get codeCopied => 'Error code copied';
+
+	/// en: 'Error {id}'
+	String errorId({required Object id}) => 'Error ${id}';
+
+	/// en: 'Type all {n} letters'
+	String typeAll({required Object n}) => 'Type all ${n} letters';
+
+	/// en: 'Join with code'
+	String get joinWithCode => 'Join with code';
+
+	late final Translations$system$status$notFound$en notFound = Translations$system$status$notFound$en.internal(_root);
+	late final Translations$system$status$serverError$en serverError = Translations$system$status$serverError$en.internal(_root);
+	late final Translations$system$status$offline$en offline = Translations$system$status$offline$en.internal(_root);
+	late final Translations$system$status$maintenance$en maintenance = Translations$system$status$maintenance$en.internal(_root);
+	late final Translations$system$status$noAccess$en noAccess = Translations$system$status$noAccess$en.internal(_root);
+	late final Translations$system$status$expiredLink$en expiredLink = Translations$system$status$expiredLink$en.internal(_root);
 }
 
 // Path: teacherProfile.account
@@ -8893,6 +9341,267 @@ class Translations$classes$students$cols$en {
 	String get lastSeen => 'Last seen';
 }
 
+// Path: common.enums.questionType
+class Translations$common$enums$questionType$en {
+	Translations$common$enums$questionType$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'MCQ'
+	String get mcq => 'MCQ';
+
+	/// en: 'MSQ'
+	String get msq => 'MSQ';
+
+	/// en: 'Numerical'
+	String get nat => 'Numerical';
+
+	/// en: 'Written'
+	String get subjective => 'Written';
+
+	/// en: 'Fill in the blanks'
+	String get fillBlank => 'Fill in the blanks';
+
+	/// en: 'Match the following'
+	String get match => 'Match the following';
+
+	/// en: 'Put in order'
+	String get ordering => 'Put in order';
+
+	/// en: 'Question group'
+	String get group => 'Question group';
+}
+
+// Path: common.enums.typeShort
+class Translations$common$enums$typeShort$en {
+	Translations$common$enums$typeShort$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'MCQ'
+	String get mcq => 'MCQ';
+
+	/// en: 'MSQ'
+	String get msq => 'MSQ';
+
+	/// en: 'Numerical'
+	String get nat => 'Numerical';
+
+	/// en: 'Written'
+	String get subjective => 'Written';
+
+	/// en: 'Blanks'
+	String get fillBlank => 'Blanks';
+
+	/// en: 'Match'
+	String get match => 'Match';
+
+	/// en: 'Ordering'
+	String get ordering => 'Ordering';
+
+	/// en: 'Group'
+	String get group => 'Group';
+}
+
+// Path: common.enums.difficulty
+class Translations$common$enums$difficulty$en {
+	Translations$common$enums$difficulty$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Easy'
+	String get easy => 'Easy';
+
+	/// en: 'Medium'
+	String get medium => 'Medium';
+
+	/// en: 'Hard'
+	String get hard => 'Hard';
+}
+
+// Path: common.enums.preset
+class Translations$common$enums$preset$en {
+	Translations$common$enums$preset$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'True or false'
+	String get trueFalse => 'True or false';
+
+	/// en: 'Assertion and reason'
+	String get assertionReason => 'Assertion and reason';
+
+	/// en: 'Essay'
+	String get essay => 'Essay';
+}
+
+// Path: common.enums.assignmentKind
+class Translations$common$enums$assignmentKind$en {
+	Translations$common$enums$assignmentKind$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Practice'
+	String get practice => 'Practice';
+
+	/// en: 'Worksheet'
+	String get worksheet => 'Worksheet';
+
+	/// en: 'Test'
+	String get test => 'Test';
+
+	/// en: 'Quiz'
+	String get quiz => 'Quiz';
+
+	/// en: 'Practice set'
+	String get practiceSet => 'Practice set';
+}
+
+// Path: common.enums.attendance
+class Translations$common$enums$attendance$en {
+	Translations$common$enums$attendance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Present'
+	String get present => 'Present';
+
+	/// en: 'Late'
+	String get late => 'Late';
+
+	/// en: 'Absent'
+	String get absent => 'Absent';
+}
+
+// Path: common.enums.doubtKind
+class Translations$common$enums$doubtKind$en {
+	Translations$common$enums$doubtKind$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Doubt'
+	String get doubt => 'Doubt';
+
+	/// en: 'More time'
+	String get moreTime => 'More time';
+
+	/// en: 'Mark query'
+	String get markQuery => 'Mark query';
+}
+
+// Path: common.format.relDay
+class Translations$common$format$relDay$en {
+	Translations$common$format$relDay$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Tomorrow'
+	String get tomorrow => 'Tomorrow';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+}
+
+// Path: common.format.due
+class Translations$common$format$due$en {
+	Translations$common$format$due$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No due date'
+	String get none => 'No due date';
+
+	/// en: 'Due today, {time}'
+	String todayAt({required Object time}) => 'Due today, ${time}';
+
+	/// en: 'Due tomorrow, {time}'
+	String tomorrowAt({required Object time}) => 'Due tomorrow, ${time}';
+
+	/// en: 'Closed yesterday'
+	String get closedYesterday => 'Closed yesterday';
+
+	/// en: 'Closed {date}'
+	String closed({required Object date}) => 'Closed ${date}';
+
+	/// en: 'Due {date}'
+	String on({required Object date}) => 'Due ${date}';
+}
+
+// Path: common.format.ago
+class Translations$common$format$ago$en {
+	Translations$common$format$ago$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Just now'
+	String get now => 'Just now';
+
+	/// en: '{n} min ago'
+	String minutes({required Object n}) => '${n} min ago';
+
+	/// en: '{n} h ago'
+	String hours({required Object n}) => '${n} h ago';
+}
+
+// Path: common.format.about
+class Translations$common$format$about$en {
+	Translations$common$format$about$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'about {n} min'
+	String minutes({required Object n}) => 'about ${n} min';
+
+	/// en: 'about {h} h'
+	String hours({required Object h}) => 'about ${h} h';
+
+	/// en: 'about {h} h {m} min'
+	String hoursMinutes({required Object h, required Object m}) => 'about ${h} h ${m} min';
+}
+
+// Path: common.format.duration
+class Translations$common$format$duration$en {
+	Translations$common$format$duration$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{m}m'
+	String minutes({required Object m}) => '${m}m';
+
+	/// en: '{h}h'
+	String hours({required Object h}) => '${h}h';
+
+	/// en: '{h}h {m}m'
+	String hoursMinutes({required Object h, required Object m}) => '${h}h ${m}m';
+}
+
 // Path: doubts.format.about
 class Translations$doubts$format$about$en {
 	Translations$doubts$format$about$en.internal(this._root);
@@ -11008,19 +11717,11 @@ class Translations$student$pilo$format$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final Translations$student$pilo$format$due$en due = Translations$student$pilo$format$due$en.internal(_root);
-	late final Translations$student$pilo$format$about$en about = Translations$student$pilo$format$about$en.internal(_root);
 
 	/// en: '(one) {{n} question} (other) {{n} questions}'
 	String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} question',
 		other: '${n} questions',
-	);
-
-	/// en: '(one) {{n} mark} (other) {{n} marks}'
-	String marks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} mark',
-		other: '${n} marks',
 	);
 
 	/// en: 'after your doubt'
@@ -12635,6 +13336,144 @@ class Translations$student$work$types$en {
 	String get ordering => 'Put in order';
 }
 
+// Path: system.soon.liveClasses
+class Translations$system$soon$liveClasses$en {
+	Translations$system$soon$liveClasses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Live classes'
+	String get title => 'Live classes';
+
+	/// en: 'Teach online from Tarklo, with attendance, the recording and the doubts from class kept in one place.'
+	String get lead => 'Teach online from Tarklo, with attendance, the recording and the doubts from class kept in one place.';
+
+	/// en: 'early 2027'
+	String get planned => 'early 2027';
+
+	/// en: 'Start from a class'
+	String get startTitle => 'Start from a class';
+
+	/// en: 'One click from the class page. Students join from their homework list.'
+	String get startBody => 'One click from the class page. Students join from their homework list.';
+
+	/// en: 'Attendance on its own'
+	String get attendanceTitle => 'Attendance on its own';
+
+	/// en: 'Whoever joins is marked present. You fix the rest.'
+	String get attendanceBody => 'Whoever joins is marked present. You fix the rest.';
+
+	/// en: 'Doubts after class'
+	String get doubtsTitle => 'Doubts after class';
+
+	/// en: 'Questions in the chat go to Doubts, grouped by Zuro.'
+	String get doubtsBody => 'Questions in the chat go to Doubts, grouped by Zuro.';
+}
+
+// Path: system.status.notFound
+class Translations$system$status$notFound$en {
+	Translations$system$status$notFound$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'This page isn't here'
+	String get title => 'This page isn\'t here';
+
+	/// en: 'The link may be old, or the page was moved or deleted. Nothing you did went wrong.'
+	String get body => 'The link may be old, or the page was moved or deleted. Nothing you did went wrong.';
+}
+
+// Path: system.status.serverError
+class Translations$system$status$serverError$en {
+	Translations$system$status$serverError$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Something went wrong on our side'
+	String get title => 'Something went wrong on our side';
+
+	/// en: 'We couldn't load this page. Try again in a moment.'
+	String get body => 'We couldn\'t load this page. Try again in a moment.';
+
+	/// en: 'If it keeps happening, send this code to support@tarklo.app.'
+	String get contact => 'If it keeps happening, send this code to support@tarklo.app.';
+}
+
+// Path: system.status.offline
+class Translations$system$status$offline$en {
+	Translations$system$status$offline$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'You're offline'
+	String get title => 'You\'re offline';
+
+	/// en: 'This page needs the internet. Check your connection, then try again.'
+	String get body => 'This page needs the internet. Check your connection, then try again.';
+
+	/// en: 'You're back online'
+	String get backTitle => 'You\'re back online';
+
+	/// en: 'Tarklo can reach the server again.'
+	String get backBody => 'Tarklo can reach the server again.';
+}
+
+// Path: system.status.maintenance
+class Translations$system$status$maintenance$en {
+	Translations$system$status$maintenance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tarklo is being updated'
+	String get title => 'Tarklo is being updated';
+
+	/// en: 'We'll be back soon. Nothing is lost.'
+	String get soon => 'We\'ll be back soon. Nothing is lost.';
+
+	/// en: 'We'll be back by {time}. Nothing is lost.'
+	String by({required Object time}) => 'We\'ll be back by ${time}. Nothing is lost.';
+}
+
+// Path: system.status.noAccess
+class Translations$system$status$noAccess$en {
+	Translations$system$status$noAccess$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'You don't have access to this'
+	String get title => 'You don\'t have access to this';
+
+	/// en: 'It belongs to a class you're not in, or its owner hasn't shared it with you.'
+	String get body => 'It belongs to a class you\'re not in, or its owner hasn\'t shared it with you.';
+}
+
+// Path: system.status.expiredLink
+class Translations$system$status$expiredLink$en {
+	Translations$system$status$expiredLink$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'This invite link has expired'
+	String get title => 'This invite link has expired';
+
+	/// en: 'Class links stop working after 7 days, or when the teacher makes a new code. Ask for a new one, or type the code from the board.'
+	String get body => 'Class links stop working after 7 days, or when the teacher makes a new code. Ask for a new one, or type the code from the board.';
+}
+
 // Path: teacherProfile.notify.groups
 class Translations$teacherProfile$notify$groups$en {
 	Translations$teacherProfile$notify$groups$en.internal(this._root);
@@ -13338,51 +14177,6 @@ class Translations$student$pilo$chats$groups$en {
 
 	/// en: 'Earlier'
 	String get earlier => 'Earlier';
-}
-
-// Path: student.pilo.format.due
-class Translations$student$pilo$format$due$en {
-	Translations$student$pilo$format$due$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'No due date'
-	String get none => 'No due date';
-
-	/// en: 'Due today, {time}'
-	String todayAt({required Object time}) => 'Due today, ${time}';
-
-	/// en: 'Due tomorrow, {time}'
-	String tomorrowAt({required Object time}) => 'Due tomorrow, ${time}';
-
-	/// en: 'Closed yesterday'
-	String get closedYesterday => 'Closed yesterday';
-
-	/// en: 'Closed {date}'
-	String closed({required Object date}) => 'Closed ${date}';
-
-	/// en: 'Due {date}'
-	String on({required Object date}) => 'Due ${date}';
-}
-
-// Path: student.pilo.format.about
-class Translations$student$pilo$format$about$en {
-	Translations$student$pilo$format$about$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'about {n} min'
-	String minutes({required Object n}) => 'about ${n} min';
-
-	/// en: 'about {h} h'
-	String hours({required Object h}) => 'about ${h} h';
-
-	/// en: 'about {h} h {m} min'
-	String hoursMinutes({required Object h, required Object m}) => 'about ${h} h ${m} min';
 }
 
 // Path: student.pilo.question.chat
@@ -15599,6 +16393,69 @@ extension on Translations {
 			'classes.zuro.notNow' => 'Not now',
 			'classes.zuro.sendReminder' => 'Send a reminder instead',
 			'classes.zuro.sending' => 'Sending…',
+			'common.enums.questionType.mcq' => 'MCQ',
+			'common.enums.questionType.msq' => 'MSQ',
+			'common.enums.questionType.nat' => 'Numerical',
+			'common.enums.questionType.subjective' => 'Written',
+			'common.enums.questionType.fillBlank' => 'Fill in the blanks',
+			'common.enums.questionType.match' => 'Match the following',
+			'common.enums.questionType.ordering' => 'Put in order',
+			'common.enums.questionType.group' => 'Question group',
+			'common.enums.typeShort.mcq' => 'MCQ',
+			'common.enums.typeShort.msq' => 'MSQ',
+			'common.enums.typeShort.nat' => 'Numerical',
+			'common.enums.typeShort.subjective' => 'Written',
+			'common.enums.typeShort.fillBlank' => 'Blanks',
+			'common.enums.typeShort.match' => 'Match',
+			'common.enums.typeShort.ordering' => 'Ordering',
+			'common.enums.typeShort.group' => 'Group',
+			'common.enums.difficulty.easy' => 'Easy',
+			'common.enums.difficulty.medium' => 'Medium',
+			'common.enums.difficulty.hard' => 'Hard',
+			'common.enums.preset.trueFalse' => 'True or false',
+			'common.enums.preset.assertionReason' => 'Assertion and reason',
+			'common.enums.preset.essay' => 'Essay',
+			'common.enums.assignmentKind.practice' => 'Practice',
+			'common.enums.assignmentKind.worksheet' => 'Worksheet',
+			'common.enums.assignmentKind.test' => 'Test',
+			'common.enums.assignmentKind.quiz' => 'Quiz',
+			'common.enums.assignmentKind.practiceSet' => 'Practice set',
+			'common.enums.attendance.present' => 'Present',
+			'common.enums.attendance.late' => 'Late',
+			'common.enums.attendance.absent' => 'Absent',
+			'common.enums.doubtKind.doubt' => 'Doubt',
+			'common.enums.doubtKind.moreTime' => 'More time',
+			'common.enums.doubtKind.markQuery' => 'Mark query',
+			'common.format.relDay.today' => 'Today',
+			'common.format.relDay.tomorrow' => 'Tomorrow',
+			'common.format.relDay.yesterday' => 'Yesterday',
+			'common.format.due.none' => 'No due date',
+			'common.format.due.todayAt' => ({required Object time}) => 'Due today, ${time}',
+			'common.format.due.tomorrowAt' => ({required Object time}) => 'Due tomorrow, ${time}',
+			'common.format.due.closedYesterday' => 'Closed yesterday',
+			'common.format.due.closed' => ({required Object date}) => 'Closed ${date}',
+			'common.format.due.on' => ({required Object date}) => 'Due ${date}',
+			'common.format.ago.now' => 'Just now',
+			'common.format.ago.minutes' => ({required Object n}) => '${n} min ago',
+			'common.format.ago.hours' => ({required Object n}) => '${n} h ago',
+			'common.format.about.minutes' => ({required Object n}) => 'about ${n} min',
+			'common.format.about.hours' => ({required Object h}) => 'about ${h} h',
+			'common.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'about ${h} h ${m} min',
+			'common.format.duration.minutes' => ({required Object m}) => '${m}m',
+			'common.format.duration.hours' => ({required Object h}) => '${h}h',
+			'common.format.duration.hoursMinutes' => ({required Object h, required Object m}) => '${h}h ${m}m',
+			'common.format.marks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} mark', other: '${n} marks', ), 
+			'common.ui.tryAgain' => 'Try again',
+			'common.ui.cancel' => 'Cancel',
+			'common.ui.undo' => 'Undo',
+			'common.ui.close' => 'Close',
+			'common.ui.soon' => 'Soon',
+			'common.ui.search' => 'Search',
+			'common.ui.stepLess' => 'One step less',
+			'common.ui.stepMore' => 'One step more',
+			'common.ui.remove' => ({required Object label}) => 'Remove ${label}',
+			'common.ui.zuroNotConnected' => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.',
+			'common.ui.piloNotConnected' => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.',
 			'doubts.common.draft' => 'Draft with Zuro',
 			'doubts.common.draftNotConnected' => 'Zuro isn\'t connected yet, so it can\'t draft this reply. Write it yourself for now.',
 			'doubts.common.sending' => 'Sending…',
@@ -15698,6 +16555,37 @@ extension on Translations {
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Marked for class. The ${n} student gets a note that you’ll go over it', other: 'Marked for class. The ${n} students get a note that you’ll go over it', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'Sent. ${name} sees your reply in their doubts',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Sent. ${n} student sees your reply in their doubts', other: 'Sent. ${n} students see your reply in their doubts', ), 
+			'errors.api.offline' => 'Couldn\'t reach Tarklo. Check your connection and try again.',
+			'errors.api.server' => 'Tarklo ran into a problem. Please try again in a moment.',
+			'errors.api.failed' => 'Something went wrong. Please try again.',
+			'errors.api.cancelled' => 'Request cancelled.',
+			'errors.api.requestFailed' => 'Request failed',
+			'errors.auth.register' => 'Failed to register.',
+			'errors.auth.signIn' => 'Failed to sign in.',
+			'errors.auth.google' => 'Failed to sign in with Google.',
+			'errors.auth.googleToken' => 'Google sign-in did not return an ID token.',
+			'errors.auth.refresh' => 'Failed to refresh session.',
+			'errors.auth.noRefreshToken' => 'Missing refresh token.',
+			'errors.auth.me' => 'Failed to fetch current user.',
+			'errors.auth.createUser' => 'Failed to create user.',
+			'errors.auth.getUser' => 'Failed to fetch user.',
+			'errors.auth.deleteUser' => 'Failed to delete user.',
+			'errors.auth.getUsers' => 'Failed to fetch users.',
+			'errors.auth.updateUser' => 'Failed to update user.',
+			'errors.auth.weakPassword' => 'The password provided is too weak.',
+			'errors.auth.emailInUse' => 'The account already exists for that email.',
+			'errors.auth.userNotFound' => 'No user found for that email.',
+			'errors.auth.wrongPassword' => 'Wrong password provided for that user.',
+			'errors.auth.invalidEmail' => 'The email address is not valid.',
+			'errors.auth.userDisabled' => 'The user account has been disabled.',
+			'errors.auth.tooManyRequests' => 'Too many requests. Try again later.',
+			'errors.auth.notEnabled' => 'Signing in with Email and Password is not enabled.',
+			'errors.auth.invalidCredential' => 'The supplied account is malformed or has expired.',
+			'errors.auth.unknown' => 'An unknown error occurred.',
+			'errors.auth.signUpUnexpected' => 'An unexpected error occurred during sign up',
+			'errors.auth.signInUnexpected' => 'An unexpected error occurred during sign in',
+			'errors.auth.resetUnexpected' => 'An unexpected error occurred while sending password reset email',
+			'errors.auth.signOutFailed' => 'An error occurred while signing out',
 			'home.doubts.overline' => 'Doubts from Pilo',
 			'home.doubts.empty' => 'When Pilo can\'t settle a student\'s question with hints, the doubt comes to you here.',
 			'home.doubts.open' => 'Open Doubts',
@@ -15890,6 +16778,8 @@ extension on Translations {
 			'landing.hero.headlineTail' => '',
 			'landing.hero.lede' => 'Tarklo makes the papers, drafts the marking and writes the reports, so teachers get their evenings back. Students get a patient tutor that helps them reason it out, one step at a time.',
 			'landing.hero.getStarted' => 'Get started',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.seeHow' => 'See how it works',
 			'landing.hero.claims.0' => 'Free to start',
 			'landing.hero.claims.1' => 'English, हिन्दी, मराठी, தமிழ்',
@@ -15984,8 +16874,6 @@ extension on Translations {
 			'papers.form.title' => 'New paper',
 			'papers.form.lead' => 'Set the basics. You can change anything later.',
 			'papers.form.titleLabel' => 'Title',
-			_ => null,
-		} ?? switch (path) {
 			'papers.form.titleHint' => 'Monthly test · November',
 			'papers.form.classLabel' => 'Class',
 			'papers.form.time' => 'Time (min)',
@@ -16324,6 +17212,33 @@ extension on Translations {
 			'reports.zuro.none' => 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.',
 			'reports.zuro.studentRead' => ({required Object name}) => 'Zuro\'s read on ${name}',
 			'reports.zuro.studentBody' => ({required Object name}) => 'Zuro\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.',
+			'shell.account.account' => 'Account',
+			'shell.account.profile' => 'Profile and settings',
+			'shell.account.myProgress' => 'My progress',
+			'shell.account.searchQuestions' => 'Search questions',
+			'shell.account.language' => ({required Object name}) => 'Language · ${name}',
+			'shell.account.languageTitle' => 'Language',
+			'shell.account.dayTheme' => 'Day theme',
+			'shell.account.eveningTheme' => 'Evening theme',
+			'shell.account.signOut' => 'Sign out',
+			'shell.nav.today' => 'Today',
+			'shell.nav.classes' => 'Classes',
+			'shell.nav.doubts' => 'Doubts',
+			'shell.nav.banks' => 'Question banks',
+			'shell.nav.banksShort' => 'Banks',
+			'shell.nav.papers' => 'Papers',
+			'shell.nav.reports' => 'Reports',
+			'shell.nav.homework' => 'Homework',
+			'shell.nav.progress' => 'Progress',
+			'shell.nav.home' => 'Tarklo, go to Today',
+			'shell.notifications.title' => 'Notifications',
+			'shell.notifications.unread' => ({required Object n}) => 'Notifications, ${n} unread',
+			'shell.notifications.failedTitle' => 'Couldn\'t load notifications.',
+			'shell.notifications.failedBody' => 'Check your connection and try again.',
+			'shell.notifications.emptyTitle' => 'Nothing new.',
+			'shell.notifications.emptyBody' => 'Hand-ins and reminders show up here.',
+			'shell.roles.teacher' => 'Teacher',
+			'shell.roles.student' => 'Student',
 			'student.classes.classwork.emptyTitle' => 'No classwork yet',
 			'student.classes.classwork.emptyBody' => 'Homework, tests and practice from this class show up here.',
 			'student.classes.counts.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} question', other: '${n} questions', ), 
@@ -16377,6 +17292,8 @@ extension on Translations {
 			'student.classes.kinds.practice' => 'Practice',
 			'student.classes.kinds.worksheet' => 'Worksheet',
 			'student.classes.kinds.test' => 'Test',
+			_ => null,
+		} ?? switch (path) {
 			'student.classes.kinds.quiz' => 'Quiz',
 			'student.classes.kinds.practiceSet' => 'Practice set',
 			'student.classes.leave.title' => ({required Object title}) => 'Leave ${title}?',
@@ -16498,8 +17415,6 @@ extension on Translations {
 			'student.doubts.thread.noneBody' => 'Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.',
 			'student.doubts.thread.nonePick' => 'Pick one from the list to see the replies.',
 			'student.doubts.thread.openChat' => 'Open your chat with Pilo',
-			_ => null,
-		} ?? switch (path) {
 			'student.doubts.thread.sending' => 'Sending…',
 			'student.doubts.thread.piloAdded' => ({required Object teacher}) => ' added, for ${teacher}',
 			'student.doubts.thread.piloAddedYours' => ' added, for your teacher',
@@ -16645,17 +17560,7 @@ extension on Translations {
 			'student.pilo.escalation.notNow' => 'Not now',
 			'student.pilo.escalation.failed' => 'Couldn\'t send it. Try again.',
 			'student.pilo.escalation.openDoubts' => 'Open My doubts',
-			'student.pilo.format.due.none' => 'No due date',
-			'student.pilo.format.due.todayAt' => ({required Object time}) => 'Due today, ${time}',
-			'student.pilo.format.due.tomorrowAt' => ({required Object time}) => 'Due tomorrow, ${time}',
-			'student.pilo.format.due.closedYesterday' => 'Closed yesterday',
-			'student.pilo.format.due.closed' => ({required Object date}) => 'Closed ${date}',
-			'student.pilo.format.due.on' => ({required Object date}) => 'Due ${date}',
-			'student.pilo.format.about.minutes' => ({required Object n}) => 'about ${n} min',
-			'student.pilo.format.about.hours' => ({required Object h}) => 'about ${h} h',
-			'student.pilo.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'about ${h} h ${m} min',
 			'student.pilo.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} question', other: '${n} questions', ), 
-			'student.pilo.format.marks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} mark', other: '${n} marks', ), 
 			'student.pilo.format.afterDoubt' => 'after your doubt',
 			'student.pilo.format.handedIn' => 'Handed in',
 			'student.pilo.page.chatsTitle' => 'Your chats',
@@ -16901,6 +17806,8 @@ extension on Translations {
 			'student.progress.chapters.practise' => 'Practise with Pilo',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.',
 			'student.progress.errors.load' => 'Couldn\'t load your progress. Check your connection and try again.',
+			_ => null,
+		} ?? switch (path) {
 			'student.progress.errors.goal' => 'Couldn\'t save your goal. Check your connection and try again.',
 			'student.progress.errors.family' => 'Couldn\'t save that. Check your connection and try again.',
 			'student.progress.family.title' => 'Share with my family',
@@ -17012,8 +17919,6 @@ extension on Translations {
 			'student.today.homework.continueWork' => 'Continue',
 			'student.today.homework.continueQ' => ({required Object n}) => 'Continue with Q${n}',
 			'student.today.line.join' => '. ',
-			_ => null,
-		} ?? switch (path) {
 			'student.today.line.end' => '.',
 			'student.today.line.none' => 'Nothing due this week',
 			'student.today.line.allHandedIn' => 'Everything due this week is handed in',
@@ -17218,6 +18123,49 @@ extension on Translations {
 			'student.work.types.fillBlank' => 'Fill in the blanks',
 			'student.work.types.match' => 'Match the following',
 			'student.work.types.ordering' => 'Put in order',
+			'system.banner.back' => 'Back online.',
+			'system.banner.checking' => 'Checking…',
+			'system.banner.offline' => 'You\'re offline. We\'ll keep trying to reach Tarklo.',
+			'system.banner.tryNow' => 'Try now',
+			'system.soon.badge' => 'COMING SOON',
+			'system.soon.planned' => ({required Object when}) => 'Planned for ${when}. Plans can change.',
+			'system.soon.back' => 'Back to Today',
+			'system.soon.liveClasses.title' => 'Live classes',
+			'system.soon.liveClasses.lead' => 'Teach online from Tarklo, with attendance, the recording and the doubts from class kept in one place.',
+			'system.soon.liveClasses.planned' => 'early 2027',
+			'system.soon.liveClasses.startTitle' => 'Start from a class',
+			'system.soon.liveClasses.startBody' => 'One click from the class page. Students join from their homework list.',
+			'system.soon.liveClasses.attendanceTitle' => 'Attendance on its own',
+			'system.soon.liveClasses.attendanceBody' => 'Whoever joins is marked present. You fix the rest.',
+			'system.soon.liveClasses.doubtsTitle' => 'Doubts after class',
+			'system.soon.liveClasses.doubtsBody' => 'Questions in the chat go to Doubts, grouped by Zuro.',
+			'system.status.goToToday' => 'Go to Today',
+			'system.status.tryAgain' => 'Try again',
+			'system.status.trying' => 'Trying',
+			'system.status.goBack' => 'Go back',
+			'system.status.continueButton' => 'Continue',
+			'system.status.copy' => 'Copy',
+			'system.status.copyCode' => 'Copy error code',
+			'system.status.codeCopied' => 'Error code copied',
+			'system.status.errorId' => ({required Object id}) => 'Error ${id}',
+			'system.status.typeAll' => ({required Object n}) => 'Type all ${n} letters',
+			'system.status.joinWithCode' => 'Join with code',
+			'system.status.notFound.title' => 'This page isn\'t here',
+			'system.status.notFound.body' => 'The link may be old, or the page was moved or deleted. Nothing you did went wrong.',
+			'system.status.serverError.title' => 'Something went wrong on our side',
+			'system.status.serverError.body' => 'We couldn\'t load this page. Try again in a moment.',
+			'system.status.serverError.contact' => 'If it keeps happening, send this code to support@tarklo.app.',
+			'system.status.offline.title' => 'You\'re offline',
+			'system.status.offline.body' => 'This page needs the internet. Check your connection, then try again.',
+			'system.status.offline.backTitle' => 'You\'re back online',
+			'system.status.offline.backBody' => 'Tarklo can reach the server again.',
+			'system.status.maintenance.title' => 'Tarklo is being updated',
+			'system.status.maintenance.soon' => 'We\'ll be back soon. Nothing is lost.',
+			'system.status.maintenance.by' => ({required Object time}) => 'We\'ll be back by ${time}. Nothing is lost.',
+			'system.status.noAccess.title' => 'You don\'t have access to this',
+			'system.status.noAccess.body' => 'It belongs to a class you\'re not in, or its owner hasn\'t shared it with you.',
+			'system.status.expiredLink.title' => 'This invite link has expired',
+			'system.status.expiredLink.body' => 'Class links stop working after 7 days, or when the teacher makes a new code. Ask for a new one, or type the code from the board.',
 			'teacherProfile.account.title' => 'Sign-in and devices',
 			'teacherProfile.account.signedIn' => 'Signed in as',
 			'teacherProfile.account.password' => 'Password',
@@ -17372,6 +18320,8 @@ extension on Translations {
 			'teacherProfile.zuro.languageHelp' => 'For replies and voice. You can still speak any language.',
 			'teacherProfile.zuro.langEn' => 'English',
 			'teacherProfile.zuro.langHinglish' => 'Hinglish',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.zuro.langHi' => 'Hindi',
 			'teacherProfile.zuro.readBack' => 'Read back before every change',
 			'teacherProfile.zuro.readBackHelp' => 'Zuro says what it will create, send or mark, and waits for your yes. Always on.',
@@ -17526,8 +18476,6 @@ extension on Translations {
 			'zuro.picker.back' => 'Back',
 			'zuro.picker.tryAgain' => 'Try again',
 			'zuro.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} student', other: '${n} students', ), 
-			_ => null,
-		} ?? switch (path) {
 			'zuro.status.ready' => 'Ready',
 			'zuro.status.reading' => 'Reading your message',
 			'zuro.status.writing' => 'Writing',

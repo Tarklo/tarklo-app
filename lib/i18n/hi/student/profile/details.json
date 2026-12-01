@@ -1,0 +1,11 @@
+{
+  "yourName": "आपका नाम",
+  "signedInAs": "{email} से साइन इन",
+  "firstName": "पहला नाम",
+  "lastName": "उपनाम",
+  "lastNameHelp": "आपके शिक्षक आपका पहला और उपनाम देखते हैं।",
+  "classmateName": "सहपाठियों को दिखने वाला नाम",
+  "phone": "फ़ोन",
+  "board": "बोर्ड",
+  "stateBoard": "राज्य बोर्ड"
+}

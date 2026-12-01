@@ -1,0 +1,14 @@
+{
+  "teachers": "Your teachers see",
+  "answers": "Your answers, marks and working",
+  "doubts": "Doubts you send them",
+  "chats": "Your Pilo chats",
+  "time": "Time spent with Pilo, not the chats",
+  "attendance": "Attendance",
+  "you": "Only you see",
+  "yourChats": "Your Pilo chats, unless you share one with a doubt",
+  "yourData": "Your settings and your downloaded data",
+  "classmates": "Classmates see",
+  "fullName": "Your full name in class lists and comments",
+  "chosenName": "The name you chose, in class lists and comments"
+}

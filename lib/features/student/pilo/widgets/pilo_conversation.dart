@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/pilo_home_cubit.dart';
@@ -47,7 +48,7 @@ class PiloConversation extends StatelessWidget {
         final hello = state.selectedChatId == null && state.lines.isEmpty;
         final Widget body;
         if (state.threadStatus == PiloLoad.loading) {
-          body = const TkLoading(label: 'Opening your chat…');
+          body = TkLoading(label: context.t.student.pilo.conversation.opening);
         } else if (state.threadStatus == PiloLoad.error) {
           body = TkErrorState(
             message: state.threadError ?? piloThreadError,
@@ -90,7 +91,8 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final c = chat;
-    final sub = c == null || hello ? 'Hints, not answers' : chatTitle(c);
+    final f = context.t.student.pilo.conversation;
+    final sub = c == null || hello ? f.hints : chatTitle(c);
     return LayoutBuilder(
       builder: (context, box) {
         // Icon buttons when the column is too tight for labelled ones.
@@ -110,7 +112,7 @@ class _Header extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Pilo',
+                      'Pilo', // i18n-ignore
                       style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
                     ),
                     Text(
@@ -124,7 +126,7 @@ class _Header extends StatelessWidget {
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
-                        child: TkLink(label: 'Go to the question', icon: LucideIcons.arrowRight, fontSize: 12.5, onPressed: () => onOpenQuestion(c)),
+                        child: TkLink(label: f.goToQuestion, icon: LucideIcons.arrowRight, fontSize: 12.5, onPressed: () => onOpenQuestion(c)),
                       ),
                     ],
                   ],
@@ -132,9 +134,9 @@ class _Header extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               compact
-                  ? TkIconButton(icon: LucideIcons.mic, label: 'Talk instead', onPressed: () => context.read<PiloHomeCubit>().showNotice(PiloNotice.voice))
+                  ? TkIconButton(icon: LucideIcons.mic, label: f.talkInstead, onPressed: () => context.read<PiloHomeCubit>().showNotice(PiloNotice.voice))
                   : TkButton(
-                      label: 'Talk instead',
+                      label: f.talkInstead,
                       icon: LucideIcons.mic,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
@@ -159,6 +161,7 @@ class _Hello extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.pilo.conversation;
     final name = state.firstName;
     final suggestions = state.suggestions;
     return LayoutBuilder(
@@ -180,7 +183,7 @@ class _Hello extends StatelessWidget {
                     TkEntrance(
                       index: 1,
                       child: Text(
-                        name.isEmpty ? 'What are we learning today?' : 'What are we learning, $name?',
+                        name.isEmpty ? f.helloTitle : f.helloTitleName(name: name),
                         textAlign: TextAlign.center,
                         style: TkType.display(fontSize: two ? 30 : 24, color: tk.ink).copyWith(height: 1.1),
                       ),
@@ -189,7 +192,7 @@ class _Hello extends StatelessWidget {
                     TkEntrance(
                       index: 1,
                       child: Text(
-                        'Ask about your homework, a chapter, or something you got wrong.',
+                        f.helloSub,
                         textAlign: TextAlign.center,
                         style: TkType.sans(fontSize: 15, color: tk.inkMuted),
                       ),
@@ -292,7 +295,7 @@ class _Messages extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            'Nothing in this chat yet. Ask Pilo below.',
+            context.t.student.pilo.conversation.empty,
             textAlign: TextAlign.center,
             style: TkType.sans(fontSize: 14, color: context.tk.inkMuted),
           ),
@@ -300,7 +303,12 @@ class _Messages extends StatelessWidget {
       if (state.sending && state.lines.isNotEmpty && state.lines.last.role == PiloRole.student && !state.lines.last.pending)
         const TkEntrance(key: ValueKey('pilo-writing'), offset: 12, child: _PiloWriting()),
       if (state.piloTurn) const TkEntrance(key: ValueKey('pilo-turn'), offset: 12, child: _PiloTurn()),
-      if (state.escalation != null) TkEntrance(key: const ValueKey('pilo-escalation'), offset: 12, child: _Escalation(escalation: state.escalation!)),
+      if (state.escalation != null)
+        TkEntrance(
+          key: const ValueKey('pilo-escalation'),
+          offset: 12,
+          child: _Escalation(escalation: state.escalation!),
+        ),
     ];
     return ListView(
       reverse: true,
@@ -379,11 +387,11 @@ class _PiloBubble extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TkOverline('Pilo', color: tk.marigoldInk, leading: const PiloMascot(size: 18)),
+                    TkOverline('Pilo', color: tk.marigoldInk, leading: const PiloMascot(size: 18)), // i18n-ignore
                     if (line.hint != null) ...[
                       const SizedBox(width: 10),
                       Text(
-                        'Hint ${line.hint}',
+                        context.t.student.pilo.conversation.hint(hint: line.hint!),
                         style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w500, color: tk.marigoldInk),
                       ),
                     ],
@@ -411,7 +419,7 @@ class _PiloWriting extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       liveRegion: true,
-      label: 'Pilo is thinking',
+      label: context.t.student.pilo.conversation.thinking,
       child: const Align(
         alignment: Alignment.centerLeft,
         child: Row(
@@ -439,6 +447,7 @@ class _Escalation extends StatelessWidget {
     final cubit = context.read<PiloHomeCubit>();
     final known = cubit.escalationClassId(escalation.chatId) != null;
     final e = escalation;
+    final f = context.t.student.pilo.escalation;
     return Align(
       alignment: Alignment.centerLeft,
       child: ConstrainedBox(
@@ -459,17 +468,20 @@ class _Escalation extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      e.status == EscalationStatus.sent ? 'Sent to your teacher' : 'Your teacher can help with this',
+                      e.status == EscalationStatus.sent ? f.sent : f.canHelp,
                       style: TkType.sans(fontSize: 14.5, fontWeight: FontWeight.w600, color: tk.ink),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Text(e.summary, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14)),
+              Text(
+                e.summary,
+                style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
+              ),
               const SizedBox(height: 10),
               if (e.status == EscalationStatus.sent)
-                TkLink(label: 'Open My doubts', icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => GoRouter.maybeOf(context)?.go('/student/doubts'))
+                TkLink(label: f.openDoubts, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => GoRouter.maybeOf(context)?.go('/student/doubts'))
               else
                 Wrap(
                   spacing: 8,
@@ -478,21 +490,15 @@ class _Escalation extends StatelessWidget {
                   children: [
                     if (known)
                       TkButton(
-                        label: e.status == EscalationStatus.sending ? 'Sending…' : 'Send to my teacher',
+                        label: e.status == EscalationStatus.sending ? f.sending : f.sendMine,
                         icon: LucideIcons.send,
                         size: TkButtonSize.sm,
                         onPressed: e.status == EscalationStatus.sending ? null : cubit.sendEscalation,
                       )
                     else
-                      TkButton(
-                        label: 'Ask in Doubts',
-                        icon: LucideIcons.arrowRight,
-                        size: TkButtonSize.sm,
-                        onPressed: () => GoRouter.maybeOf(context)?.go('/student/doubts'),
-                      ),
-                    TkButton(label: 'Not now', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: cubit.dismissEscalation),
-                    if (e.status == EscalationStatus.failed)
-                      Text("Couldn't send it. Try again.", style: TkType.sans(fontSize: 12.5, color: tk.coralInk)),
+                      TkButton(label: f.askDoubts, icon: LucideIcons.arrowRight, size: TkButtonSize.sm, onPressed: () => GoRouter.maybeOf(context)?.go('/student/doubts')),
+                    TkButton(label: f.notNow, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: cubit.dismissEscalation),
+                    if (e.status == EscalationStatus.failed) Text(f.failed, style: TkType.sans(fontSize: 12.5, color: tk.coralInk)),
                   ],
                 ),
             ],
@@ -512,11 +518,11 @@ class _PiloTurn extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
-        child: const Row(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            PiloMascot(state: MascotState.waiting, size: 30, disc: true),
-            SizedBox(width: 10),
+            const PiloMascot(state: MascotState.waiting, size: 30, disc: true),
+            const SizedBox(width: 10),
             Expanded(child: PiloNotConnected(message: piloReplyNotConnected, compact: true)),
           ],
         ),

@@ -1,0 +1,18 @@
+{
+  "askAbout": "Ask Pilo about this question.",
+  "hintsNot": "Pilo gives hints, not answers.",
+  "thinking": "Pilo is thinking",
+  "canHelp": "{teacher} can help with this",
+  "canHelpYours": "Your teacher can help with this",
+  "ask": "Ask {teacher}",
+  "askYours": "Ask Your teacher",
+  "notNow": "Not now",
+  "hint": "hint {hint}",
+  "input": "Pilo se poocho…",
+  "sendToPilo": "Send to Pilo",
+  "quick": {
+    "hint": "Ek aur hint",
+    "why": "Yeh kyun?",
+    "ask": "Teacher se poochna hai"
+  }
+}

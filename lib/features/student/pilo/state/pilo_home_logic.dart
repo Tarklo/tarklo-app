@@ -1,7 +1,10 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
+
+import 'pilo_text.dart';
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -9,29 +12,31 @@ DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 List<(String, List<PiloChat>)> groupChats(List<PiloChat> chats, {DateTime? now}) {
   final today = _day(now ?? DateTime.now());
   final sorted = [...chats]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
-  final groups = <String, List<PiloChat>>{'Today': [], 'Yesterday': [], 'Earlier': []};
+  final groups = <int, List<PiloChat>>{0: [], 1: [], 2: []};
   for (final c in sorted) {
     final diff = today.difference(_day(c.lastMessageAt.toLocal())).inDays;
     groups[diff <= 0
-            ? 'Today'
+            ? 0
             : diff == 1
-            ? 'Yesterday'
-            : 'Earlier']!
+            ? 1
+            : 2]!
         .add(c);
   }
+  final f = t.student.pilo.chats.groups;
+  final labels = [f.today, f.yesterday, f.earlier];
   return [
     for (final e in groups.entries)
-      if (e.value.isNotEmpty) (e.key, e.value),
+      if (e.value.isNotEmpty) (labels[e.key], e.value),
   ];
 }
 
 /// A chat's title, or a fallback for an untitled one.
 String chatTitle(PiloChat chat) {
-  final t = chat.title.trim();
-  if (t.isNotEmpty) return t;
+  final title = chat.title.trim();
+  if (title.isNotEmpty) return title;
   final p = chat.preview.trim();
   if (p.isNotEmpty) return shortTitle(p);
-  return chat.kind == PiloChatKind.voice ? 'Talk with Pilo' : 'Chat with Pilo';
+  return chat.kind == PiloChatKind.voice ? t.student.pilo.chats.untitledVoice : t.student.pilo.chats.untitledChat;
 }
 
 /// The line under a chat in the list: what came of it (from the server), else when it was.
@@ -39,15 +44,16 @@ String chatOutcome(PiloChat chat, {DateTime? now}) {
   final o = chat.outcome.trim();
   if (o.isNotEmpty) return o;
   final at = chat.lastMessageAt.toLocal();
-  final when = tkRelDay(at, now: now) == 'Today' ? tkTime(at) : tkDate(at);
-  return chat.kind == PiloChatKind.voice ? 'Talk · $when' : when;
+  final n = now ?? DateTime.now();
+  final when = _day(at) == _day(n) ? tkTime(at) : tkDate(at);
+  return chat.kind == PiloChatKind.voice ? t.student.pilo.chats.talkWhen(when: when) : when;
 }
 
 /// The icon for [chatOutcome]: a doubt that went to a teacher, a hand-in, or the kind of chat.
 IconData chatOutcomeIcon(PiloChat chat) {
   final o = chat.outcome.toLowerCase();
   if (o.contains('doubt')) return LucideIcons.send;
-  if (o.contains('submitted') || o.contains('handed in')) return LucideIcons.check;
+  if (o.contains('submitted') || o.contains('handed in')) return LucideIcons.check; // i18n-ignore
   return chat.kind == PiloChatKind.voice ? LucideIcons.mic : LucideIcons.messageCircle;
 }
 
@@ -84,6 +90,7 @@ String _n(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStrin
 /// one open question so the list is never empty.
 List<PiloSuggestion> buildSuggestions({TodayStudent? today, List<StudentAssignment> assignments = const [], DateTime? now}) {
   final n = now ?? DateTime.now();
+  final f = t.student.pilo.suggestions;
   final out = <PiloSuggestion>[];
   final used = <int>{};
 
@@ -99,9 +106,9 @@ List<PiloSuggestion> buildSuggestions({TodayStudent? today, List<StudentAssignme
     out.add(
       PiloSuggestion(
         icon: LucideIcons.target,
-        title: 'Go over what I lost in ${a.title}',
-        detail: 'You got ${_n(score)} of ${a.points}',
-        prompt: 'Help me understand the marks I lost in ${a.title}.',
+        title: f.lostTitle(title: a.title),
+        detail: f.lostDetail(score: _n(score), total: a.points),
+        prompt: f.lostPrompt(title: a.title),
       ),
     );
     break;
@@ -118,9 +125,9 @@ List<PiloSuggestion> buildSuggestions({TodayStudent? today, List<StudentAssignme
     out.add(
       PiloSuggestion(
         icon: LucideIcons.calendar,
-        title: 'Revise for ${a.title}',
+        title: f.reviseTitle(title: a.title),
         detail: tkDue(a.dueAt!.toLocal(), now: n),
-        prompt: 'Help me revise for ${a.title}.',
+        prompt: f.revisePrompt(title: a.title),
       ),
     );
     break;
@@ -133,22 +140,15 @@ List<PiloSuggestion> buildSuggestions({TodayStudent? today, List<StudentAssignme
     out.add(
       PiloSuggestion(
         icon: LucideIcons.fileText,
-        title: '${started ? 'Help me finish' : 'Help me start'} ${a.title}',
+        title: started ? f.finishTitle(title: a.title) : f.startTitle(title: a.title),
         detail: [if (a.className.isNotEmpty) a.className, tkDue(a.dueAt!.toLocal(), now: n)].join(' · '),
-        prompt: 'Help me ${started ? 'finish' : 'start'} ${a.title}. Give me a hint, not the answer.',
+        prompt: started ? f.finishPrompt(title: a.title) : f.startPrompt(title: a.title),
       ),
     );
     if (out.length >= 3) break;
   }
 
-  out.add(
-    const PiloSuggestion(
-      icon: LucideIcons.messageCircleQuestion,
-      title: 'Explain something from class',
-      detail: 'Any chapter, in your language',
-      prompt: 'Can you explain this from class in simple words: ',
-    ),
-  );
+  out.add(PiloSuggestion(icon: LucideIcons.messageCircleQuestion, title: f.explainTitle, detail: f.explainDetail, prompt: f.explainPrompt));
   return out.take(4).toList();
 }
 
@@ -158,8 +158,8 @@ List<StudentAssignment> practiceSets(List<StudentAssignment> assignments) =>
 
 /// "5 questions · about 8 min · Due Mon, 7 Dec · after your doubt".
 String practiceSetLine(StudentAssignment a, {DateTime? now}) => [
-  tkCount(a.questionCount, 'question', 'questions'),
+  piloQuestions(a.questionCount),
   tkAbout(a.estimatedMinutes),
   if (a.dueAt != null) tkDue(a.dueAt!.toLocal(), now: now),
-  if (a.fromDoubtId != null) 'after your doubt',
+  if (a.fromDoubtId != null) t.student.pilo.format.afterDoubt,
 ].join(' · ');

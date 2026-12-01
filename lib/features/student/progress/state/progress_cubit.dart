@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../progress_logic.dart';
 
@@ -118,9 +119,9 @@ class ProgressCubit extends Cubit<ProgressState> {
   int? _savedGoal;
   int _goalSeq = 0, _familySeq = 0;
 
-  static const loadErrorText = "Couldn't load your progress. Check your connection and try again.";
-  static const goalErrorText = "Couldn't save your goal. Check your connection and try again.";
-  static const familyErrorText = "Couldn't save that. Check your connection and try again.";
+  static String get loadErrorText => t.student.progress.errors.load;
+  static String get goalErrorText => t.student.progress.errors.goal;
+  static String get familyErrorText => t.student.progress.errors.family;
 
   @override
   void emit(ProgressState state) {

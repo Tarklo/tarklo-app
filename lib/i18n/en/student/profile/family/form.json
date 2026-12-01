@@ -1,0 +1,12 @@
+{
+  "title": "Add a family member",
+  "who": "Who",
+  "theirName": "Their name",
+  "phoneOrEmail": "Phone or email",
+  "cancel": "Cancel",
+  "addGetCode": "Add and get their code",
+  "adding": "Adding…",
+  "nameRequired": "Add their name.",
+  "contactRequired": "Add their phone number or email.",
+  "contactCheck": "Check the number or email and try again."
+}

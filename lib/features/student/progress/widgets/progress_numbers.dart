@@ -4,6 +4,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../progress_logic.dart';
@@ -24,26 +25,27 @@ class ProgressNumbers extends StatelessWidget {
     final changeText = averageChangeLabel(change);
     final up = change != null && change.round() > 0;
     final down = change != null && change.round() < 0;
+    final f = context.t.student.progress.numbers;
     final tiles = [
       _Tile(
         value: Text(tkPct(p.average)),
-        label: subject == null ? 'My average' : '$subject average',
+        label: subject == null ? f.average : f.subjectAverage(subject: subject!),
         note: changeText,
         noteIcon: up ? LucideIcons.trendingUp : (down ? LucideIcons.trendingDown : null),
         // Up is a tick in mint; down stays quiet ink (calm side: no red).
         noteColor: up ? tk.mintInk : tk.inkMuted,
       ),
-      _Tile(value: Text(onTimeValue(p.onTime)), label: 'Handed in on time', note: onTimeNote(p.onTime)),
+      _Tile(value: Text(onTimeValue(p.onTime)), label: f.onTime, note: onTimeNote(p.onTime)),
       _Tile(
         value: Text(
-          'Not tracked yet',
+          f.notTracked,
           style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w500, color: tk.inkMuted),
         ),
-        label: subject == null ? 'With Pilo this week' : 'With Pilo on $subject',
-        note: 'Shows once Pilo is connected',
+        label: subject == null ? f.withPilo : f.withPiloOn(subject: subject!),
+        note: f.connectedNote,
         leading: TkSpark(size: 14, color: tk.marigoldInk),
       ),
-      _Tile(value: Text(daysLabel(p.streak.current)), label: 'In a row', note: streakNote(p.streak)),
+      _Tile(value: Text(daysLabel(p.streak.current)), label: f.inARow, note: streakNote(p.streak)),
     ];
     return LayoutBuilder(
       builder: (context, c) {

@@ -1,0 +1,8 @@
+{
+  "load": "Couldn't load your doubts. Check your connection and try again.",
+  "open": "Couldn't open this doubt. Check your connection and try again.",
+  "missing": "This doubt isn't here any more.",
+  "solve": "Couldn't mark it as solved. Check your connection and try again.",
+  "withdraw": "Couldn't withdraw the doubt. Check your connection and try again.",
+  "reply": "Couldn't send your reply. Check your connection and try again."
+}

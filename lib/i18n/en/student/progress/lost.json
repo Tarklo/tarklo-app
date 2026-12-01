@@ -1,0 +1,21 @@
+{
+  "title": "Where I lose marks",
+  "empty": "Nothing lost so far in your marked work.",
+  "points": "Points you miss most",
+  "source": "From your teachers’ marking points this term.",
+  "label": "{type}: {share}% of the marks you lost, {lost} of {possible}",
+  "tip": "Lost {lost} of {possible} marks",
+  "times": {
+    "one": "once",
+    "other": "{n} times"
+  },
+  "types": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "fillBlank": "Blanks",
+    "match": "Match",
+    "ordering": "Ordering",
+    "subjective": "Written"
+  }
+}

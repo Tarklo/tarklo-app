@@ -1,0 +1,22 @@
+{
+  "title": "My goal",
+  "loadError": "Couldn't load your goal. Check your connection and try again.",
+  "remove": "Remove",
+  "pick": "Pick an average to aim for, against your own marks.",
+  "set": "Set a goal",
+  "aiming": "Average I’m aiming for",
+  "lower": "Lower my goal by 5",
+  "raise": "Raise my goal by 5",
+  "current": "Goal {value}%",
+  "marksLater": "Your marks will show against it once some work is marked.",
+  "reached": "You’re at {at}%. That’s at or above your goal.",
+  "reachedIn": "You’re at {at}% in {subject}. That’s at or above your goal.",
+  "toGo": {
+    "one": "You’re at {at}%. {n} point to go.",
+    "other": "You’re at {at}%. {n} points to go."
+  },
+  "toGoIn": {
+    "one": "You’re at {at}% in {subject}. {n} point to go.",
+    "other": "You’re at {at}% in {subject}. {n} points to go."
+  }
+}

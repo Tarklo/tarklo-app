@@ -1,10 +1,11 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-const piloReplyNotConnected = "Pilo isn't connected yet, so it can't reply. Your message is saved here. If you're stuck now, ask your teacher from Doubts.";
-const piloPhotoNotConnected = "Pilo reads photos of your working once it's connected. For now, type where you got stuck, or ask your teacher from Doubts.";
-const piloVoiceNotConnected = "Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.";
+String get piloReplyNotConnected => t.student.pilo.connection.reply;
+String get piloPhotoNotConnected => t.student.pilo.connection.photo;
+String get piloVoiceNotConnected => t.student.pilo.connection.voice;
 
 /// A column of the Pilo tab: raised paper, a rule hairline, 24px corners.
 class PiloPanel extends StatelessWidget {

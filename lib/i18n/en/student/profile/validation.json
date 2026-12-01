@@ -1,0 +1,8 @@
+{
+  "firstNameRequired": "Add your first name. Your teachers see it on your work.",
+  "tooLong": "Keep it under {max} characters.",
+  "classmateRequired": "Add the name classmates see, like your first name.",
+  "phoneChars": "Use digits only, with + and the country code if you like.",
+  "phoneShort": "That number looks too short. Check it and try again.",
+  "phoneLong": "That number looks too long. Check it and try again."
+}

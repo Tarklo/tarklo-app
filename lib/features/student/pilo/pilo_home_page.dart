@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'state/pilo_home_cubit.dart';
@@ -93,8 +94,8 @@ class _PiloHomeViewState extends State<PiloHomeView> {
       builder: (drawer) => BlocProvider.value(
         value: cubit,
         child: TkDrawerScaffold(
-          title: 'Your chats',
-          subtitle: 'Typed and spoken, with what came of each',
+          title: drawer.t.student.pilo.page.chatsTitle,
+          subtitle: drawer.t.student.pilo.page.chatsSub,
           body: PiloChatsPane(
             scrolls: false,
             onOpen: (id) {
@@ -116,13 +117,13 @@ class _PiloHomeViewState extends State<PiloHomeView> {
     showTkDrawer<void>(
       context,
       width: 380,
-      builder: (_) => BlocProvider.value(
+      builder: (drawer) => BlocProvider.value(
         value: cubit,
-        child: const TkDrawerScaffold(
-          title: 'Practice and Pilo',
-          subtitle: 'Practice sets, your time today and how Pilo works',
-          leading: PiloMascot(size: 32, disc: true),
-          body: PiloSidePane(),
+        child: TkDrawerScaffold(
+          title: drawer.t.student.pilo.page.sideTitle,
+          subtitle: drawer.t.student.pilo.page.sideSub,
+          leading: const PiloMascot(size: 32, disc: true),
+          body: const PiloSidePane(),
         ),
       ),
     );
@@ -171,7 +172,7 @@ class _PiloHomeViewState extends State<PiloHomeView> {
     child: PiloChatsPane(onOpen: _open, onNewChat: _newChat),
   );
 
-  Widget get _sideButton => TkIconButton(icon: LucideIcons.panelRight, label: 'Practice sets and how Pilo works', onPressed: _sideDrawer);
+  Widget get _sideButton => TkIconButton(icon: LucideIcons.panelRight, label: context.t.student.pilo.page.sideButton, onPressed: _sideDrawer);
 
   Widget _panes(_Layout layout, {required bool compact}) {
     switch (layout) {
@@ -209,7 +210,7 @@ class _PiloHomeViewState extends State<PiloHomeView> {
         return TkEntrance(
           child: _conversation(
             compact: compact,
-            leading: TkIconButton(icon: LucideIcons.history, label: 'Your chats', onPressed: _chatsDrawer),
+            leading: TkIconButton(icon: LucideIcons.history, label: context.t.student.pilo.page.chatsTitle, onPressed: _chatsDrawer),
             trailing: _sideButton,
           ),
         );

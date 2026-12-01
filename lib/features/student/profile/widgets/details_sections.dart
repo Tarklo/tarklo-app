@@ -27,6 +27,7 @@ class ProfileDetailsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final s = settings;
+    final f = context.t.student.profile.details;
     final name = '${s.firstName} ${s.lastName}'.trim();
     final header = Row(
       children: [
@@ -47,11 +48,17 @@ class ProfileDetailsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                name.isEmpty ? 'Your name' : name,
+                name.isEmpty ? f.yourName : name,
                 style: TkType.sans(fontSize: 20, fontWeight: FontWeight.w600, color: name.isEmpty ? tk.inkMuted : tk.ink),
               ),
               if (className != null && className!.isNotEmpty) Text(className!, style: TkType.sans(fontSize: 13.5, color: tk.inkMuted)),
-              if (email != null && email!.isNotEmpty) ...[const SizedBox(height: 2), Text('Signed in as $email', style: TkType.sans(fontSize: 13.5, color: tk.inkMuted))],
+              if (email != null && email!.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(
+                  f.signedInAs(email: email!),
+                  style: TkType.sans(fontSize: 13.5, color: tk.inkMuted),
+                ),
+              ],
             ],
           ),
         ),
@@ -60,22 +67,22 @@ class ProfileDetailsSection extends StatelessWidget {
     final fields = <Widget>[
       SavingTextField(
         field: ProfileField.firstName,
-        label: 'First name',
+        label: f.firstName,
         value: s.firstName,
         validate: validateFirstName,
         apply: (s, v) => s.copyWith(firstName: v),
       ),
       SavingTextField(
         field: ProfileField.lastName,
-        label: 'Last name',
+        label: f.lastName,
         value: s.lastName,
         validate: validateLastName,
-        help: 'Your teachers see your first and last name.',
+        help: f.lastNameHelp,
         apply: (s, v) => s.copyWith(lastName: v),
       ),
       SavingTextField(
         field: ProfileField.classmateName,
-        label: 'Name classmates see',
+        label: f.classmateName,
         value: s.classmateName,
         hint: suggestedClassmateName(s.firstName, s.lastName),
         validate: validateClassmateName,
@@ -83,7 +90,7 @@ class ProfileDetailsSection extends StatelessWidget {
       ),
       SavingTextField(
         field: ProfileField.phone,
-        label: 'Phone',
+        label: f.phone,
         value: s.phone,
         hint: '+91',
         icon: LucideIcons.phone,
@@ -94,9 +101,10 @@ class ProfileDetailsSection extends StatelessWidget {
       ),
       SavingSelect(
         field: ProfileField.board,
-        label: 'Board',
+        label: f.board,
         value: s.board,
         choices: boardChoices(s.board),
+        display: boardLabel,
         apply: (s, v) => s.copyWith(board: v),
       ),
     ];
@@ -152,6 +160,7 @@ class LanguageSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.profile.language;
     final s = settings;
     final chosen = languageFor(s.language).code;
     final langSave = context.select<ProfileCubit, FieldSave>((c) => c.state.saveOf(ProfileField.language));
@@ -167,8 +176,8 @@ class LanguageSection extends StatelessWidget {
     }
 
     return SectionBox(
-      title: 'Language and voice',
-      sub: 'The language Pilo answers in. Pilo still understands whatever you speak.',
+      title: f.title,
+      sub: f.sub,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -197,7 +206,7 @@ class LanguageSection extends StatelessWidget {
             runSpacing: 8,
             children: [
               Text(
-                'Pilo’s speaking speed',
+                f.speed,
                 style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: tk.ink),
               ),
               TkTabs<PiloSpeed>(
@@ -217,8 +226,8 @@ class LanguageSection extends StatelessWidget {
           const RowRule(),
           SavingSwitch(
             field: ProfileField.englishLines,
-            label: 'Show English under Pilo’s replies',
-            help: 'Helps when the subject’s words are in English',
+            label: f.englishLines,
+            help: f.englishHelp,
             value: s.englishLines,
             apply: (s, v) => s.copyWith(englishLines: v),
           ),

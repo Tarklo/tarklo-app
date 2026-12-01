@@ -1,0 +1,15 @@
+{
+  "thanks": "धन्यवाद, समझ आ गया",
+  "saving": "सेव हो रहा है…",
+  "stillConfused": "अब भी उलझन है",
+  "tryAgain": "Pilo के साथ फिर से करके देखें",
+  "addDetail": "{teacher} के लिए और जानकारी जोड़ें",
+  "addDetailYours": "आपके शिक्षक के लिए और जानकारी जोड़ें",
+  "reply": "{teacher} को जवाब दें",
+  "replyYours": "आपके शिक्षक को जवाब दें",
+  "send": "भेजें",
+  "sending": "भेज रहे हैं…",
+  "withdraw": "मुझे समझ आ गया, यह सवाल वापस लें",
+  "withdrawing": "वापस ले रहे हैं…",
+  "stillConfusedStart": "मुझे अब भी समझ नहीं आया कि "
+}

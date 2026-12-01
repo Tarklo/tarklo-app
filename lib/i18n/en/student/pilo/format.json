@@ -1,0 +1,8 @@
+{
+  "questions": {
+    "one": "{n} question",
+    "other": "{n} questions"
+  },
+  "afterDoubt": "after your doubt",
+  "handedIn": "Handed in"
+}

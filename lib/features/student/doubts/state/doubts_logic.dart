@@ -1,17 +1,22 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 /// The two lists on My doubts.
 enum DoubtsTab {
-  open('open', 'Open'),
-  solved('solved', 'Solved');
+  open('open'),
+  solved('solved');
 
-  const DoubtsTab(this.wire, this.label);
+  const DoubtsTab(this.wire);
 
   final String wire;
-  final String label;
+
+  String get label => switch (this) {
+    open => t.student.doubts.list.openTab,
+    solved => t.student.doubts.list.solvedTab,
+  };
 
   static DoubtsTab? fromWire(String? wire) {
     for (final t in values) {
@@ -29,35 +34,37 @@ bool inTab(Doubt d, DoubtsTab tab) => DoubtsTab.of(d) == tab;
 typedef DoubtLook = ({String label, IconData icon, TkTone tone});
 
 DoubtLook doubtLook(DoubtStatus s) => switch (s) {
-  DoubtStatus.open => (label: 'Waiting', icon: LucideIcons.clock, tone: TkTone.neutral),
-  DoubtStatus.answered => (label: 'Answered', icon: LucideIcons.check, tone: TkTone.mint),
-  DoubtStatus.inClass => (label: 'In class', icon: LucideIcons.presentation, tone: TkTone.cobalt),
-  DoubtStatus.solved => (label: 'Solved', icon: LucideIcons.checkCheck, tone: TkTone.cobalt),
-  DoubtStatus.withdrawn => (label: 'Withdrawn', icon: LucideIcons.undo2, tone: TkTone.neutral),
+  DoubtStatus.open => (label: t.student.doubts.status.waiting, icon: LucideIcons.clock, tone: TkTone.neutral),
+  DoubtStatus.answered => (label: t.student.doubts.status.answered, icon: LucideIcons.check, tone: TkTone.mint),
+  DoubtStatus.inClass => (label: t.student.doubts.status.inClass, icon: LucideIcons.presentation, tone: TkTone.cobalt),
+  DoubtStatus.solved => (label: t.student.doubts.status.solved, icon: LucideIcons.checkCheck, tone: TkTone.cobalt),
+  DoubtStatus.withdrawn => (label: t.student.doubts.status.withdrawn, icon: LucideIcons.undo2, tone: TkTone.neutral),
 };
 
 /// Where the doubt came from: "Q3 · Ohm's law practice", "… · about a mark", or not from homework.
 String whereLabel(Doubt d) {
+  final f = t.student.doubts.where;
   final w = d.where;
   final base = w == null ? null : [if (w.position > 0) 'Q${w.position}', if (w.assignmentTitle.trim().isNotEmpty) w.assignmentTitle.trim()].join(' · ');
   return switch (d.kind) {
-    DoubtKind.markQuery => base == null || base.isEmpty ? 'About a mark' : '$base · about a mark',
-    DoubtKind.extension => w == null || w.assignmentTitle.trim().isEmpty ? 'Asked for more time' : 'More time for ${w.assignmentTitle.trim()}',
+    DoubtKind.markQuery => base == null || base.isEmpty ? f.aboutMark : f.aboutMarkOf(base: base),
+    DoubtKind.extension => w == null || w.assignmentTitle.trim().isEmpty ? f.moreTime : f.moreTimeFor(title: w.assignmentTitle.trim()),
     DoubtKind.doubt =>
       base != null && base.isNotEmpty
           ? base
           : d.piloChatId != null
-          ? 'From a chat with Pilo'
-          : 'Not from homework',
+          ? f.fromPilo
+          : f.notHomework,
   };
 }
 
 /// "Today, 09:55", "Yesterday", "Tue, 24 Nov".
 String whenLabel(DateTime at, {DateTime? now}) {
   final local = at.toLocal();
-  final rel = tkRelDay(local, now: now);
-  if (rel == 'Today') return 'Today, ${tkTime(local)}';
-  if (rel == 'Yesterday') return rel;
+  final today = now ?? DateTime.now();
+  final diff = DateTime(local.year, local.month, local.day).difference(DateTime(today.year, today.month, today.day)).inDays;
+  if (diff == 0) return t.student.doubts.where.todayAt(time: tkTime(local));
+  if (diff == -1) return t.student.doubts.where.yesterday;
   return tkDate(local);
 }
 
@@ -67,15 +74,19 @@ bool hasTeacherReply(Doubt d, [List<DoubtMessage> thread = const []]) =>
 
 bool canWithdraw(Doubt d, [List<DoubtMessage> thread = const []]) => d.status == DoubtStatus.open && !hasTeacherReply(d, thread);
 
-/// The teacher's name for this doubt: from the student's classes, else whoever replied.
-String teacherFor(Doubt d, Map<int, String> teachers, [List<DoubtMessage> thread = const []]) {
+/// The teacher's name for this doubt: from the student's classes, else whoever replied. Null when
+/// neither is known (sentences then say "your teacher" in their own form).
+String? teacherName(Doubt d, Map<int, String> teachers, [List<DoubtMessage> thread = const []]) {
   final fromClass = teachers[d.classInfo.id]?.trim() ?? '';
   if (fromClass.isNotEmpty) return fromClass;
   for (final m in thread.reversed) {
     if (m.role == AuthorRole.teacher && m.author.name.trim().isNotEmpty) return m.author.name.trim();
   }
-  return 'your teacher';
+  return null;
 }
+
+/// [teacherName], or "your teacher" when there is none.
+String teacherFor(Doubt d, Map<int, String> teachers, [List<DoubtMessage> thread = const []]) => teacherName(d, teachers, thread) ?? t.student.doubts.thread.yourTeacher;
 
 /// The thread without a first student message that only repeats the doubt.
 List<DoubtMessage> replies(Doubt d, List<DoubtMessage> thread) {

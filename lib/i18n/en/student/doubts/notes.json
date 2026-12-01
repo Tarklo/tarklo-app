@@ -1,0 +1,8 @@
+{
+  "waiting": "Waiting for {teacher}. You get a notification when they reply.",
+  "waitingYours": "Waiting for your teacher. You get a notification when they reply.",
+  "sent": "Sent to {teacher}. You get a notification when they reply.",
+  "sentYours": "Sent to your teacher. You get a notification when they reply.",
+  "inClass": "{teacher} will go over this in class.",
+  "inClassYours": "your teacher will go over this in class."
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Account",
+  "thisDevice": "Signed in on this device",
+  "deviceHelp": "Signed-in devices aren’t listed yet.",
+  "deviceHelpEmail": "{email}. Signed-in devices aren’t listed yet.",
+  "signOut": "Sign out",
+  "download": "Download my data",
+  "downloadHelp": "Your profile, settings, classes, answers, doubts and Pilo chats as a JSON file.",
+  "savedTo": "Saved to {where}.",
+  "preparing": "Preparing…",
+  "downloaded": "Downloaded",
+  "downloads": "Downloads"
+}

@@ -4,6 +4,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../progress_logic.dart';
@@ -36,10 +37,10 @@ class _ChaptersPanelState extends State<ChaptersPanel> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     return ProgressBox(
-      title: 'Chapters',
-      trailing: const Text('Weakest first'),
+      title: context.t.student.progress.chapters.title,
+      trailing: Text(context.t.student.progress.chapters.sub),
       child: widget.chapters.isEmpty
-          ? _Quiet(icon: LucideIcons.library, text: 'Chapters show here once some of your work is marked.')
+          ? _Quiet(icon: LucideIcons.library, text: context.t.student.progress.chapters.empty)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -93,7 +94,7 @@ class _ChaptersPanelState extends State<ChaptersPanel> {
           if (weak) ...[
             const SizedBox(height: 6),
             ProgressLink(
-              label: 'Practise with Pilo',
+              label: context.t.student.progress.chapters.practise,
               leading: TkSpark(size: 13, color: tk.marigoldInk),
               onTap: () => setState(() => _asked.contains(c.bankId) ? _asked.remove(c.bankId) : _asked.add(c.bankId)),
             ),
@@ -107,10 +108,7 @@ class _ChaptersPanelState extends State<ChaptersPanel> {
                     const PiloMascot(state: MascotState.waiting, size: 34, disc: true),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: PiloNotConnected(
-                        compact: true,
-                        message: "Pilo isn't connected yet, so it can't make a practice set on ${c.name}. Your teacher can still help: ask them from Doubts.",
-                      ),
+                      child: PiloNotConnected(compact: true, message: context.t.student.progress.chapters.notConnected(chapter: c.name)),
                     ),
                   ],
                 ),
@@ -158,10 +156,11 @@ class LostMarksPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final shares = lostShares(lost);
+    final f = context.t.student.progress.lost;
     return ProgressBox(
-      title: 'Where I lose marks',
+      title: f.title,
       child: shares.isEmpty && missed.isEmpty
-          ? _Quiet(icon: LucideIcons.check, iconColor: tk.mintInk, text: 'Nothing lost so far in your marked work.')
+          ? _Quiet(icon: LucideIcons.check, iconColor: tk.mintInk, text: f.empty)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -169,7 +168,7 @@ class LostMarksPanel extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 9),
                     child: Semantics(
-                      label: '${TkQuestionTypes.label(s.type.wire)}: ${s.share}% of the marks you lost, ${tkMarks(s.lost)} of ${tkMarks(s.possible)}',
+                      label: f.label(type: lostTypeLabel(s.type), share: s.share, lost: tkMarks(s.lost), possible: tkMarks(s.possible)),
                       excludeSemantics: true,
                       child: Row(
                         children: [
@@ -178,7 +177,7 @@ class LostMarksPanel extends StatelessWidget {
                           SizedBox(
                             width: 104,
                             child: Text(
-                              TkQuestionTypes.label(s.type.wire),
+                              lostTypeLabel(s.type),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TkType.sans(fontSize: 13.5, color: tk.ink),
@@ -187,7 +186,7 @@ class LostMarksPanel extends StatelessWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Tooltip(
-                              message: 'Lost ${tkMarks(s.lost)} of ${tkMarks(s.possible)} marks',
+                              message: f.tip(lost: tkMarks(s.lost), possible: tkMarks(s.possible)),
                               child: TkMeter(value: s.share / 100, height: 10, color: tk.coral),
                             ),
                           ),
@@ -205,7 +204,7 @@ class LostMarksPanel extends StatelessWidget {
                   ),
                 if (missed.isNotEmpty) ...[
                   const SizedBox(height: 6),
-                  const TkOverline('Points you miss most'),
+                  TkOverline(f.points),
                   const SizedBox(height: 6),
                   for (final m in missed)
                     Padding(
@@ -223,7 +222,7 @@ class LostMarksPanel extends StatelessWidget {
                     ),
                 ],
                 const SizedBox(height: 4),
-                Text('From your teachers’ marking points this term.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                Text(f.source, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
               ],
             ),
     );
@@ -251,14 +250,15 @@ class ActivityPanel extends StatelessWidget {
     final weeks = activityWeeks(activity, today ?? DateTime.now());
     final total = activity.fold<int>(0, (a, d) => a + d.count);
     final days = activity.where((d) => d.count > 0).length;
+    final f = context.t.student.progress.activity;
     return ProgressBox(
-      title: 'Last 8 weeks',
-      trailing: const Text('Homework and answers'),
+      title: f.title,
+      trailing: Text(f.sub),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Semantics(
-            label: days == 0 ? 'No activity in the last 8 weeks.' : 'Active on $days of the last 56 days, $total things done.',
+            label: days == 0 ? f.none : f.some(days: days, total: total),
             excludeSemantics: true,
             child: LayoutBuilder(
               builder: (context, c) {
@@ -272,7 +272,7 @@ class ActivityPanel extends StatelessWidget {
                       width: labelW,
                       child: Column(
                         children: [
-                          for (final d in const ['M', '', 'W', '', 'F', '', ''])
+                          for (final d in f.weekdays)
                             SizedBox(
                               height: h + gap,
                               child: Align(
@@ -312,7 +312,7 @@ class ActivityPanel extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              Text('Less', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+              Text(f.less, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
               for (var l = 0; l < 4; l++) ...[
                 const SizedBox(width: 4),
                 Container(
@@ -322,7 +322,7 @@ class ActivityPanel extends StatelessWidget {
                 ),
               ],
               const SizedBox(width: 4),
-              Text('More', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+              Text(f.more, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
             ],
           ),
         ],

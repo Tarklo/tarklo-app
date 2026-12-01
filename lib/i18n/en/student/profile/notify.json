@@ -1,0 +1,17 @@
+{
+  "title": "Notifications",
+  "newHomework": "New homework",
+  "newHomeworkHelp": "When a teacher sets something",
+  "dueTomorrow": "Due tomorrow",
+  "dueTomorrowHelp": "A reminder the day before",
+  "marks": "Marks and feedback",
+  "marksHelp": "When marked work comes back",
+  "doubtReplies": "Replies to my doubts",
+  "doubtRepliesHelp": "From your teachers",
+  "quiet": "Quiet hours",
+  "quietHelp": "No notifications between these times.",
+  "from": "From",
+  "to": "to",
+  "quietFrom": "Quiet from",
+  "quietUntil": "Quiet until"
+}

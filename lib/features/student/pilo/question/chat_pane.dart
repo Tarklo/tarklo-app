@@ -1,18 +1,14 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../../work/state/work_items.dart';
-import '../../work/widgets/work_header.dart';
 import 'hand_off.dart';
 import 'pilo_question_cubit.dart';
 import 'pilo_question_state.dart';
-
-/// Quick replies under the chat.
-const quickHint = 'Ek aur hint';
-const quickWhy = 'Yeh kyun?';
-const quickAsk = 'Teacher se poochna hai';
+import 'question_text.dart';
 
 /// Chat with Pilo about this question. The student's messages are stored; Pilo's replies need the
 /// Pilo service, so until then the chat says so instead of making anything up.
@@ -38,7 +34,12 @@ class _ChatPaneState extends State<ChatPane> {
   void didUpdateWidget(covariant ChatPane old) {
     super.didUpdateWidget(old);
     final s = widget.state, o = old.state;
-    if (s.messages.length != o.messages.length || s.handoffOpen != o.handoffOpen || s.doubt?.thread.length != o.doubt?.thread.length || s.awaitingReply != o.awaitingReply || (s.replyDraft == null) != (o.replyDraft == null) || s.escalation != o.escalation) {
+    if (s.messages.length != o.messages.length ||
+        s.handoffOpen != o.handoffOpen ||
+        s.doubt?.thread.length != o.doubt?.thread.length ||
+        s.awaitingReply != o.awaitingReply ||
+        (s.replyDraft == null) != (o.replyDraft == null) ||
+        s.escalation != o.escalation) {
       _toEnd();
     }
   }
@@ -79,7 +80,7 @@ class _ChatPaneState extends State<ChatPane> {
   /// The student's own last words, to start the question to the teacher.
   String get _lastOwnWords {
     for (final m in widget.state.messages.reversed) {
-      if (m.role == PiloRole.student && m.text != quickHint && m.text != quickWhy && m.text != quickAsk) return m.text;
+      if (m.role == PiloRole.student && !isQuickReply(m.text)) return m.text;
     }
     return '';
   }
@@ -89,7 +90,9 @@ class _ChatPaneState extends State<ChatPane> {
     final tk = context.tk;
     final s = widget.state;
     final d = s.detail!;
-    final teacher = teacherOf(d, capital: true);
+    final f = context.t.student.pilo.question.chat;
+    final named = piloTeacherName(d);
+    final teacher = named ?? t.student.pilo.question.side.yourTeacher;
     final index = itemIndexOf(s.items, s.questionId);
     final next = index >= 0 && index + 1 < s.items.length ? s.items[index + 1].first.id : null;
     final doubtOpen = s.doubt != null && s.doubt!.status.isOpen;
@@ -103,11 +106,11 @@ class _ChatPaneState extends State<ChatPane> {
               const PiloMascot(size: 56),
               const SizedBox(height: 10),
               Text(
-                'Ask Pilo about this question.',
+                f.askAbout,
                 style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
               ),
               const SizedBox(height: 2),
-              Text('Pilo gives hints, not answers.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+              Text(f.hintsNot, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             ],
           ),
         ),
@@ -117,7 +120,7 @@ class _ChatPaneState extends State<ChatPane> {
       else if (s.sending && s.messages.isNotEmpty && s.messages.last.role == PiloRole.student)
         Semantics(
           liveRegion: true,
-          label: 'Pilo is thinking',
+          label: f.thinking,
           child: const Align(
             alignment: Alignment.centerLeft,
             child: Row(
@@ -141,7 +144,10 @@ class _ChatPaneState extends State<ChatPane> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('$teacher can help with this', style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink)),
+              Text(
+                named == null ? f.canHelpYours : f.canHelp(teacher: named),
+                style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
+              ),
               const SizedBox(height: 4),
               Text(s.escalation!, style: TkType.sans(fontSize: 13.5, color: tk.ink)),
               const SizedBox(height: 8),
@@ -149,8 +155,13 @@ class _ChatPaneState extends State<ChatPane> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  TkButton(label: 'Ask $teacher', icon: LucideIcons.send, size: TkButtonSize.sm, onPressed: widget.cubit.openHandoff),
-                  TkButton(label: 'Not now', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: widget.cubit.dismissEscalation),
+                  TkButton(
+                    label: named == null ? f.askYours : f.ask(teacher: named),
+                    icon: LucideIcons.send,
+                    size: TkButtonSize.sm,
+                    onPressed: widget.cubit.openHandoff,
+                  ),
+                  TkButton(label: f.notNow, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: widget.cubit.dismissEscalation),
                 ],
               ),
             ],
@@ -166,14 +177,12 @@ class _ChatPaneState extends State<ChatPane> {
               children: [
                 const PiloMascot(state: MascotState.waiting, size: 28, disc: true),
                 const SizedBox(width: 8),
-                const Expanded(
-                  child: PiloNotConnected(compact: true, message: "Pilo isn't connected yet, so it can't reply. Your message is saved. You can ask your teacher instead."),
-                ),
+                Expanded(child: PiloNotConnected(compact: true, message: context.t.student.pilo.connection.question)),
               ],
             ),
           ),
         ),
-      if (s.doubt != null) DoubtSentCard(doubt: s.doubt!, teacher: teacher, onNext: next == null ? null : () => widget.onOpen(next)),
+      if (s.doubt != null) DoubtSentCard(doubt: s.doubt!, teacher: named, onNext: next == null ? null : () => widget.onOpen(next)),
       for (final r in s.teacherReplies) _TeacherBubble(name: r.author.name.isEmpty ? teacher : r.author.name, text: r.text),
       if (s.handoffOpen) HandOffCard(state: s, cubit: widget.cubit, initialText: s.escalation ?? _lastOwnWords),
     ];
@@ -219,12 +228,12 @@ class _ChatPaneState extends State<ChatPane> {
           child: Row(
             children: [
               Expanded(
-                child: TkTextField(controller: _msg, focusNode: _focus, hint: 'Pilo se poocho…', dense: true, textInputAction: TextInputAction.send, onSubmitted: (_) => _send()),
+                child: TkTextField(controller: _msg, focusNode: _focus, hint: f.input, dense: true, textInputAction: TextInputAction.send, onSubmitted: (_) => _send()),
               ),
               const SizedBox(width: 6),
               TkPressable(
                 onTap: s.sending ? null : _send,
-                semanticLabel: 'Send to Pilo',
+                semanticLabel: f.sendToPilo,
                 pressScale: .92,
                 builder: (context, st) => AnimatedContainer(
                   duration: TkMotion.of(context, TkMotion.hover),
@@ -300,12 +309,16 @@ class _PiloBubble extends StatelessWidget {
               Row(
                 children: [
                   TkOverline(
-                    'Pilo',
+                    'Pilo', // i18n-ignore
                     color: tk.marigoldInk,
                     leading: TkSpark(size: 13, color: tk.marigoldInk),
                   ),
                   const Spacer(),
-                  if (hint != null) Text('hint $hint', style: TkType.mono(fontSize: 11, color: tk.marigoldInk)),
+                  if (hint != null)
+                    Text(
+                      context.t.student.pilo.question.chat.hint(hint: hint!),
+                      style: TkType.mono(fontSize: 11, color: tk.marigoldInk),
+                    ),
                 ],
               ),
               const SizedBox(height: 2),

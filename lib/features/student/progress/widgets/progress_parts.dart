@@ -3,6 +3,7 @@
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/progress_cubit.dart';
@@ -30,26 +31,32 @@ class ProgressBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              if (leading != null) ...[leading!, const SizedBox(width: 8)],
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
+          // The note on the right may wrap (a longer language) but never takes more than half.
+          LayoutBuilder(
+            builder: (context, c) => Row(
+              children: [
+                if (leading != null) ...[leading!, const SizedBox(width: 8)],
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
+                    ),
                   ),
                 ),
-              ),
-              if (trailing != null) ...[
-                const SizedBox(width: 12),
-                DefaultTextStyle.merge(
-                  style: TkType.sans(fontSize: 13, color: tk.inkMuted),
-                  child: trailing!,
-                ),
+                if (trailing != null) ...[
+                  const SizedBox(width: 12),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: c.maxWidth * .5),
+                    child: DefaultTextStyle.merge(
+                      style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                      child: trailing!,
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
           const SizedBox(height: 14),
           child,
@@ -78,7 +85,7 @@ class SaveNote extends StatelessWidget {
           children: [
             SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.75, color: tk.inkMuted)),
             const SizedBox(width: 6),
-            Text('Saving…', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+            Text(context.t.student.progress.save.saving, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
           ],
         ),
       ),
@@ -90,7 +97,7 @@ class SaveNote extends StatelessWidget {
             Icon(LucideIcons.check, size: 15, color: tk.mintInk),
             const SizedBox(width: 6),
             Text(
-              'Saved',
+              context.t.student.progress.save.saved,
               style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: tk.mintInk),
             ),
           ],
@@ -107,7 +114,7 @@ class SaveNote extends StatelessWidget {
               Icon(LucideIcons.circleAlert, size: 15, color: tk.danger),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(error ?? "Couldn't save that. Try again.", style: TkType.sans(fontSize: 13, color: tk.danger)),
+                child: Text(error ?? context.t.student.progress.save.failed, style: TkType.sans(fontSize: 13, color: tk.danger)),
               ),
             ],
           ),

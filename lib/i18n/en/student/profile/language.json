@@ -1,0 +1,12 @@
+{
+  "title": "Language and voice",
+  "sub": "The language Pilo answers in. Pilo still understands whatever you speak.",
+  "speed": "Pilo’s speaking speed",
+  "englishLines": "Show English under Pilo’s replies",
+  "englishHelp": "Helps when the subject’s words are in English",
+  "speeds": {
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast"
+  }
+}

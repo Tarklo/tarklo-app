@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/pilo_home_cubit.dart';
@@ -78,6 +79,7 @@ class _PiloComposerState extends State<PiloComposer> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.pilo.composer;
     final cubit = context.read<PiloHomeCubit>();
     return BlocBuilder<PiloHomeCubit, PiloHomeState>(
       buildWhen: (a, b) => a.sending != b.sending || a.notice != b.notice || a.sendError != b.sendError || a.threadStatus != b.threadStatus,
@@ -101,7 +103,7 @@ class _PiloComposerState extends State<PiloComposer> {
                           children: [
                             Expanded(child: PiloNotConnected(message: notice == PiloNotice.photo ? piloPhotoNotConnected : piloVoiceNotConnected, compact: true)),
                             const SizedBox(width: 4),
-                            TkIconButton(icon: LucideIcons.x, label: 'Close', onPressed: cubit.dismissNotice),
+                            TkIconButton(icon: LucideIcons.x, label: f.close, onPressed: cubit.dismissNotice),
                           ],
                         ),
                       ),
@@ -121,7 +123,7 @@ class _PiloComposerState extends State<PiloComposer> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(bottom: 3),
-                      child: TkIconButton(icon: LucideIcons.camera, label: 'Add a photo', onPressed: () => cubit.showNotice(PiloNotice.photo)),
+                      child: TkIconButton(icon: LucideIcons.camera, label: f.addPhoto, onPressed: () => cubit.showNotice(PiloNotice.photo)),
                     ),
                     const SizedBox(width: 4),
                     Expanded(
@@ -142,7 +144,7 @@ class _PiloComposerState extends State<PiloComposer> {
                           decoration: InputDecoration(
                             isDense: true,
                             filled: false,
-                            hintText: 'Ask Pilo, in any language',
+                            hintText: f.hint,
                             hintMaxLines: 1,
                             hintStyle: TkType.sans(fontSize: 15, color: tk.inkMuted),
                             border: InputBorder.none,
@@ -157,7 +159,7 @@ class _PiloComposerState extends State<PiloComposer> {
                     const SizedBox(width: 4),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 3),
-                      child: TkIconButton(icon: LucideIcons.mic, label: 'Talk', onPressed: () => cubit.showNotice(PiloNotice.voice)),
+                      child: TkIconButton(icon: LucideIcons.mic, label: f.talk, onPressed: () => cubit.showNotice(PiloNotice.voice)),
                     ),
                     const SizedBox(width: 4),
                     _SendButton(awake: _hasText && ready && !state.sending, busy: state.sending, onSend: _send),
@@ -167,7 +169,7 @@ class _PiloComposerState extends State<PiloComposer> {
               PiloInlineError(message: state.sendError),
               const SizedBox(height: 6),
               Text(
-                'Pilo gives hints, not answers. It asks before passing anything to your teacher.',
+                f.footer,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 12, color: tk.inkMuted),
               ),
@@ -207,12 +209,13 @@ class _SendButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final f = context.t.student.pilo.composer;
     return Tooltip(
-      message: 'Send (Enter)',
+      message: f.sendTip,
       waitDuration: const Duration(milliseconds: 600),
       child: TkPressable(
         onTap: awake ? onSend : null,
-        semanticLabel: 'Send',
+        semanticLabel: f.send,
         pressScale: .92,
         builder: (context, s) => AnimatedScale(
           scale: awake || busy ? 1 : .92,

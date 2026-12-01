@@ -1,0 +1,17 @@
+{
+  "title": "सूचनाएँ",
+  "newHomework": "नया होमवर्क",
+  "newHomeworkHelp": "जब कोई शिक्षक कुछ देते हैं",
+  "dueTomorrow": "कल जमा करना है",
+  "dueTomorrowHelp": "एक दिन पहले याद दिलाना",
+  "marks": "अंक और फ़ीडबैक",
+  "marksHelp": "जब जाँचा हुआ काम वापस आता है",
+  "doubtReplies": "मेरे सवालों के जवाब",
+  "doubtRepliesHelp": "आपके शिक्षकों से",
+  "quiet": "शांत समय",
+  "quietHelp": "इन समयों के बीच कोई सूचना नहीं आएगी।",
+  "from": "शुरू",
+  "to": "खत्म",
+  "quietFrom": "शांत समय शुरू",
+  "quietUntil": "शांत समय खत्म"
+}

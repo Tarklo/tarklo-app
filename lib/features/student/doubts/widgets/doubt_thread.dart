@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/doubts_cubit.dart';
@@ -10,7 +11,8 @@ import '../state/doubts_logic.dart';
 import '../state/doubts_state.dart';
 import 'doubt_list.dart';
 
-const stillConfusedStart = "I'm still not sure why ";
+/// What "Still confused" puts in the reply box for the student to finish.
+String get stillConfusedStart => t.student.doubts.actions.stillConfusedStart;
 
 /// The open doubt: what the student asked, what Pilo added, the teacher's replies and what to
 /// do next.
@@ -36,15 +38,16 @@ class _DoubtThreadState extends State<DoubtThread> {
 
   void _stillConfused() {
     if (_reply.text.trim().isEmpty) {
-      _reply.value = const TextEditingValue(
-        text: stillConfusedStart,
-        selection: TextSelection.collapsed(offset: stillConfusedStart.length),
+      final start = stillConfusedStart;
+      _reply.value = TextEditingValue(
+        text: start,
+        selection: TextSelection.collapsed(offset: start.length),
       );
     }
     _replyFocus.requestFocus();
   }
 
-  Future<void> _send(String teacher) async {
+  Future<void> _send(String? teacher) async {
     final cubit = context.read<DoubtsCubit>();
     final text = _reply.text;
     if (text.trim().isEmpty) {
@@ -55,20 +58,20 @@ class _DoubtThreadState extends State<DoubtThread> {
     if (!mounted) return;
     if (ok) {
       _reply.clear();
-      TkToast.show(context, 'Sent to $teacher');
+      TkToast.show(context, teacher == null ? context.t.student.doubts.toasts.sentYours : context.t.student.doubts.toasts.sent(teacher: teacher));
     }
   }
 
   Future<void> _solve() async {
     final cubit = context.read<DoubtsCubit>();
     await cubit.solve();
-    if (mounted && cubit.state.actionError == null) TkToast.show(context, 'Marked as solved');
+    if (mounted && cubit.state.actionError == null) TkToast.show(context, context.t.student.doubts.toasts.solved);
   }
 
   Future<void> _withdraw() async {
     final cubit = context.read<DoubtsCubit>();
     await cubit.withdraw();
-    if (mounted && cubit.state.actionError == null) TkToast.show(context, 'Doubt withdrawn');
+    if (mounted && cubit.state.actionError == null) TkToast.show(context, context.t.student.doubts.toasts.withdrawn);
   }
 
   @override
@@ -80,17 +83,15 @@ class _DoubtThreadState extends State<DoubtThread> {
         final cubit = context.read<DoubtsCubit>();
         final Widget body;
         if (state.status == DoubtsLoad.loading || state.detailStatus == DoubtsLoad.loading) {
-          body = const TkLoading(label: 'Opening the doubt…');
+          body = TkLoading(label: context.t.student.doubts.thread.opening);
         } else if (state.status == DoubtsLoad.error) {
           body = const SizedBox(height: 120);
         } else if (state.detailStatus == DoubtsLoad.error) {
           body = TkErrorState(message: state.detailError ?? doubtLoadError, onRetry: state.detailError == doubtMissing ? null : () => cubit.select(state.selectedId, force: true));
         } else if (state.detail == null) {
           body = TkEmptyState(
-            title: 'No doubt open',
-            body: state.doubts.isEmpty
-                ? 'Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.'
-                : 'Pick one from the list to see the replies.',
+            title: context.t.student.doubts.thread.noneTitle,
+            body: state.doubts.isEmpty ? context.t.student.doubts.thread.noneBody : context.t.student.doubts.thread.nonePick,
           );
         } else {
           body = _thread(context, state, state.detail!);
@@ -115,12 +116,14 @@ class _DoubtThreadState extends State<DoubtThread> {
 
   Widget _thread(BuildContext context, DoubtsState state, DoubtDetail d) {
     final tk = context.tk;
-    final teacher = teacherFor(d, state.teachers, d.thread);
+    final f = context.t.student.doubts;
+    final named = teacherName(d, state.teachers, d.thread);
+    final teacher = named ?? f.thread.yourTeacher;
     final where = d.where;
     final open = d.status.isOpen;
     final busy = state.busy;
     final subject = d.classInfo.subject.trim();
-    final meta = [if (subject.isNotEmpty && subject != d.classInfo.name) subject, d.classInfo.name, if (teacher != 'your teacher') teacher, whereLabel(d)].join(' · ');
+    final meta = [if (subject.isNotEmpty && subject != d.classInfo.name) subject, d.classInfo.name, ?named, whereLabel(d)].join(' · ');
     final thread = replies(d, d.thread);
 
     return Column(
@@ -138,8 +141,8 @@ class _DoubtThreadState extends State<DoubtThread> {
         const SizedBox(height: 14),
         // What you asked.
         _Message(
-          avatar: TkAvatar(initials: d.student.initials.isEmpty ? 'Me' : d.student.initials, tone: TkTone.cobalt, size: 36),
-          who: 'You',
+          avatar: TkAvatar(initials: d.student.initials.isEmpty ? f.thread.me : d.student.initials, tone: TkTone.cobalt, size: 36),
+          who: f.thread.you,
           when: whenLabel(d.createdAt),
           child: Text(d.text, style: TkType.display(fontSize: 22, color: tk.ink).copyWith(height: 1.25)),
         ),
@@ -153,7 +156,7 @@ class _DoubtThreadState extends State<DoubtThread> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    where.position > 0 ? 'Q${where.position}' : 'The question',
+                    where.position > 0 ? 'Q${where.position}' : f.thread.theQuestion,
                     style: TkType.mono(fontSize: 12, fontWeight: FontWeight.w600, color: tk.inkMuted),
                   ),
                   const SizedBox(height: 2),
@@ -168,8 +171,8 @@ class _DoubtThreadState extends State<DoubtThread> {
         if (d.piloNote.isNotEmpty)
           _Message(
             avatar: const PiloMascot(size: 28, disc: true),
-            who: 'Pilo',
-            whoSuffix: ' added, for $teacher',
+            who: 'Pilo', // i18n-ignore
+            whoSuffix: named == null ? f.thread.piloAddedYours : f.thread.piloAdded(teacher: named),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -195,10 +198,10 @@ class _DoubtThreadState extends State<DoubtThread> {
             offset: 10,
             child: _Message(
               avatar: m.role == AuthorRole.student
-                  ? TkAvatar(initials: m.author.initials.isEmpty ? 'Me' : m.author.initials, tone: TkTone.cobalt, size: 36)
+                  ? TkAvatar(initials: m.author.initials.isEmpty ? f.thread.me : m.author.initials, tone: TkTone.cobalt, size: 36)
                   : TkAvatar(initials: m.author.initials, tone: TkTone.neutral, size: 36),
-              who: m.role == AuthorRole.student ? 'You' : (m.author.name.trim().isEmpty ? teacher : m.author.name.trim()),
-              when: m.id < 0 ? 'Sending…' : whenLabel(m.createdAt),
+              who: m.role == AuthorRole.student ? f.thread.you : (m.author.name.trim().isEmpty ? teacher : m.author.name.trim()),
+              when: m.id < 0 ? f.thread.sending : whenLabel(m.createdAt),
               child: m.role == AuthorRole.teacher
                   ? Container(
                       width: double.infinity,
@@ -216,11 +219,20 @@ class _DoubtThreadState extends State<DoubtThread> {
             ),
           ),
         if (d.status == DoubtStatus.open && !hasTeacherReply(d, d.thread))
-          _Note(icon: LucideIcons.clock, text: 'Waiting for $teacher. You get a notification when they reply.')
+          _Note(
+            icon: LucideIcons.clock,
+            text: named == null ? f.notes.waitingYours : f.notes.waiting(teacher: named),
+          )
         else if (d.status == DoubtStatus.open)
-          _Note(icon: LucideIcons.clock, text: 'Sent to $teacher. You get a notification when they reply.')
+          _Note(
+            icon: LucideIcons.clock,
+            text: named == null ? f.notes.sentYours : f.notes.sent(teacher: named),
+          )
         else if (d.status == DoubtStatus.inClass)
-          _Note(icon: LucideIcons.presentation, text: '$teacher will go over this in class.'),
+          _Note(
+            icon: LucideIcons.presentation,
+            text: named == null ? f.notes.inClassYours : f.notes.inClass(teacher: named),
+          ),
         if (d.piloChatId != null)
           Padding(
             padding: const EdgeInsets.only(left: 48, bottom: 12),
@@ -229,7 +241,7 @@ class _DoubtThreadState extends State<DoubtThread> {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: TkLink(label: 'Open your chat with Pilo', icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => _go('/student/pilo?chat=${d.piloChatId}')),
+                child: TkLink(label: f.thread.openChat, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => _go('/student/pilo?chat=${d.piloChatId}')),
               ),
             ),
           ),
@@ -245,19 +257,25 @@ class _DoubtThreadState extends State<DoubtThread> {
                 children: [
                   if (d.status == DoubtStatus.answered || d.status == DoubtStatus.inClass) ...[
                     TkButton(
-                      label: 'Thanks, got it',
+                      label: f.actions.thanks,
                       icon: LucideIcons.check,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
                       busy: busy == DoubtAction.solve,
-                      busyLabel: 'Saving…',
+                      busyLabel: f.actions.saving,
                       onPressed: busy == null ? _solve : null,
                     ),
-                    TkButton(label: 'Still confused', icon: LucideIcons.messageCircleQuestion, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _stillConfused),
+                    TkButton(
+                      label: f.actions.stillConfused,
+                      icon: LucideIcons.messageCircleQuestion,
+                      variant: TkButtonVariant.outline,
+                      size: TkButtonSize.sm,
+                      onPressed: _stillConfused,
+                    ),
                   ],
                   if (where != null)
                     TkButton(
-                      label: 'Try it again with Pilo',
+                      label: f.actions.tryAgain,
                       icon: LucideIcons.arrowRight,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
@@ -273,7 +291,9 @@ class _DoubtThreadState extends State<DoubtThread> {
                 child: TkTextField(
                   controller: _reply,
                   focusNode: _replyFocus,
-                  hint: d.status == DoubtStatus.open ? 'Add more detail for $teacher' : 'Reply to $teacher',
+                  hint: d.status == DoubtStatus.open
+                      ? (named == null ? f.actions.addDetailYours : f.actions.addDetail(teacher: named))
+                      : (named == null ? f.actions.replyYours : f.actions.reply(teacher: named)),
                   maxLines: 5,
                   minLines: 1,
                   onChanged: (_) {
@@ -282,7 +302,13 @@ class _DoubtThreadState extends State<DoubtThread> {
                 ),
               ),
               const SizedBox(width: 8),
-              TkButton(label: 'Send', icon: LucideIcons.send, busy: busy == DoubtAction.reply, busyLabel: 'Sending…', onPressed: busy == null ? () => _send(teacher) : null),
+              TkButton(
+                label: f.actions.send,
+                icon: LucideIcons.send,
+                busy: busy == DoubtAction.reply,
+                busyLabel: f.actions.sending,
+                onPressed: busy == null ? () => _send(named) : null,
+              ),
             ],
           ),
           if (canWithdraw(d, d.thread))
@@ -291,11 +317,11 @@ class _DoubtThreadState extends State<DoubtThread> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: TkButton(
-                  label: 'I figured it out, withdraw this doubt',
+                  label: f.actions.withdraw,
                   variant: TkButtonVariant.ghost,
                   size: TkButtonSize.sm,
                   busy: busy == DoubtAction.withdraw,
-                  busyLabel: 'Withdrawing…',
+                  busyLabel: f.actions.withdrawing,
                   onPressed: busy == null ? _withdraw : null,
                 ),
               ),
@@ -304,7 +330,7 @@ class _DoubtThreadState extends State<DoubtThread> {
           Align(
             alignment: Alignment.centerLeft,
             child: TkButton(
-              label: 'Try it again with Pilo',
+              label: f.actions.tryAgain,
               icon: LucideIcons.arrowRight,
               variant: TkButtonVariant.outline,
               size: TkButtonSize.sm,
