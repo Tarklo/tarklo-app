@@ -287,6 +287,7 @@ class _Translations$student$mr extends Translations$student$en {
 	@override late final _Translations$student$classes$mr classes = _Translations$student$classes$mr._(_root);
 	@override late final _Translations$student$doubts$mr doubts = _Translations$student$doubts$mr._(_root);
 	@override late final _Translations$student$homework$mr homework = _Translations$student$homework$mr._(_root);
+	@override late final _Translations$student$pilo$mr pilo = _Translations$student$pilo$mr._(_root);
 	@override late final _Translations$student$profile$mr profile = _Translations$student$profile$mr._(_root);
 	@override late final _Translations$student$progress$mr progress = _Translations$student$progress$mr._(_root);
 	@override late final _Translations$student$today$mr today = _Translations$student$today$mr._(_root);
@@ -3247,6 +3248,26 @@ class _Translations$student$homework$mr extends Translations$student$homework$en
 	@override late final _Translations$student$homework$week$mr week = _Translations$student$homework$week$mr._(_root);
 }
 
+// Path: student.pilo
+class _Translations$student$pilo$mr extends Translations$student$pilo$en {
+	_Translations$student$pilo$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$student$pilo$chats$mr chats = _Translations$student$pilo$chats$mr._(_root);
+	@override late final _Translations$student$pilo$composer$mr composer = _Translations$student$pilo$composer$mr._(_root);
+	@override late final _Translations$student$pilo$connection$mr connection = _Translations$student$pilo$connection$mr._(_root);
+	@override late final _Translations$student$pilo$conversation$mr conversation = _Translations$student$pilo$conversation$mr._(_root);
+	@override late final _Translations$student$pilo$errors$mr errors = _Translations$student$pilo$errors$mr._(_root);
+	@override late final _Translations$student$pilo$escalation$mr escalation = _Translations$student$pilo$escalation$mr._(_root);
+	@override late final _Translations$student$pilo$format$mr format = _Translations$student$pilo$format$mr._(_root);
+	@override late final _Translations$student$pilo$page$mr page = _Translations$student$pilo$page$mr._(_root);
+	@override late final _Translations$student$pilo$question$mr question = _Translations$student$pilo$question$mr._(_root);
+	@override late final _Translations$student$pilo$side$mr side = _Translations$student$pilo$side$mr._(_root);
+	@override late final _Translations$student$pilo$suggestions$mr suggestions = _Translations$student$pilo$suggestions$mr._(_root);
+}
+
 // Path: student.profile
 class _Translations$student$profile$mr extends Translations$student$profile$en {
 	_Translations$student$profile$mr._(TranslationsMr root) : this._root = root, super.internal(root);
@@ -6083,6 +6104,205 @@ class _Translations$student$homework$week$mr extends Translations$student$homewo
 	@override late final _Translations$student$homework$week$label$mr label = _Translations$student$homework$week$label$mr._(_root);
 }
 
+// Path: student.pilo.chats
+class _Translations$student$pilo$chats$mr extends Translations$student$pilo$chats$en {
+	_Translations$student$pilo$chats$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get empty => 'अजून चॅट नाहीत. तुम्ही Pilo ला जे विचारता ते इथे दिसेल.';
+	@override String get newChat => 'नवीन चॅट';
+	@override late final _Translations$student$pilo$chats$groups$mr groups = _Translations$student$pilo$chats$groups$mr._(_root);
+	@override String get untitledVoice => 'Pilo शी संभाषण';
+	@override String get untitledChat => 'Pilo शी चॅट';
+	@override String talkWhen({required Object when}) => 'संभाषण · ${when}';
+}
+
+// Path: student.pilo.composer
+class _Translations$student$pilo$composer$mr extends Translations$student$pilo$composer$en {
+	_Translations$student$pilo$composer$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get close => 'बंद करा';
+	@override String get addPhoto => 'फोटो जोडा';
+	@override String get hint => 'Pilo ला विचारा, कोणत्याही भाषेत';
+	@override String get talk => 'बोला';
+	@override String get footer => 'Pilo सूचना देतो, उत्तरे नाही. तुमच्या शिक्षकांकडे काहीही पाठवण्यापूर्वी तो तुम्हाला विचारतो.';
+	@override String get sendTip => 'पाठवा (Enter)';
+	@override String get send => 'पाठवा';
+}
+
+// Path: student.pilo.connection
+class _Translations$student$pilo$connection$mr extends Translations$student$pilo$connection$en {
+	_Translations$student$pilo$connection$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get reply => 'Pilo अजून जोडलेले नाही, त्यामुळे ते उत्तर देऊ शकत नाही. तुमचा संदेश इथे सेव्ह आहे. आत्ता अडला असाल, तर शंका या भागातून तुमच्या शिक्षकांना विचारा.';
+	@override String get photo => 'Pilo जोडले गेले की तुमच्या कृतीचे फोटो वाचेल. आत्ता तुम्ही कुठे अडलात ते लिहा, किंवा शंका या भागातून तुमच्या शिक्षकांना विचारा.';
+	@override String get voice => 'Pilo जोडले गेले की त्याच्याशी बोलता येईल. आत्ता तुमचा प्रश्न लिहा, किंवा शंका या भागातून तुमच्या शिक्षकांना विचारा.';
+	@override String get sets => 'Pilo जोडले गेले की तुमचे गेलेले गुण पाहून सराव संच बनवू शकेल.';
+	@override String get question => 'Pilo अजून जोडलेले नाही, त्यामुळे ते उत्तर देऊ शकत नाही. तुमचा संदेश सेव्ह आहे. तुम्ही त्याऐवजी तुमच्या शिक्षकांना विचारू शकता.';
+	@override String get voicePane => 'Pilo चा आवाज अजून जोडलेला नाही, त्यामुळे तो ऐकू किंवा बोलू शकत नाही. तुमचे प्रश्न सेव्ह करण्यासाठी चॅट वापरा, किंवा तुमच्या शिक्षकांना विचारा.';
+}
+
+// Path: student.pilo.conversation
+class _Translations$student$pilo$conversation$mr extends Translations$student$pilo$conversation$en {
+	_Translations$student$pilo$conversation$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'तुमचे चॅट उघडत आहे…';
+	@override String get hints => 'सूचना, उत्तरे नाही';
+	@override String get goToQuestion => 'प्रश्नाकडे जा';
+	@override String get talkInstead => 'बोलून विचारा';
+	@override String get helloTitle => 'आज आपण काय शिकतोय?';
+	@override String helloTitleName({required Object name}) => '${name}, आज आपण काय शिकतोय?';
+	@override String get helloSub => 'तुमच्या गृहपाठाबद्दल, एखाद्या धड्याबद्दल किंवा जे चुकले त्याबद्दल विचारा.';
+	@override String get empty => 'या चॅटमध्ये अजून काही नाही. खाली Pilo ला विचारा.';
+	@override String hint({required Object hint}) => 'सूचना ${hint}';
+	@override String get thinking => 'Pilo विचार करत आहे';
+}
+
+// Path: student.pilo.errors
+class _Translations$student$pilo$errors$mr extends Translations$student$pilo$errors$en {
+	_Translations$student$pilo$errors$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get chats => 'तुमचे चॅट लोड करता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get thread => 'हे चॅट उघडता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get chatMissing => 'हे चॅट आता इथे नाही.';
+	@override String get send => 'तुमचा संदेश पाठवता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get context => 'तुमचे सराव संच लोड करता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get question => 'हा प्रश्न लोड करता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get questionMissing => 'हा प्रश्न आता इथे नाही.';
+	@override String get sendFailed => 'ते पाठवता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get doubt => 'ते तुमच्या शिक्षकांना पाठवता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get photo => 'फोटो जोडता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get writeQuestion => 'तुम्हाला काय विचारायचे आहे ते लिहा.';
+}
+
+// Path: student.pilo.escalation
+class _Translations$student$pilo$escalation$mr extends Translations$student$pilo$escalation$en {
+	_Translations$student$pilo$escalation$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get sent => 'तुमच्या शिक्षकांना पाठवले';
+	@override String get canHelp => 'तुमचे शिक्षक यात मदत करू शकतात';
+	@override String get sending => 'पाठवत आहे…';
+	@override String get sendMine => 'माझ्या शिक्षकांना पाठवा';
+	@override String get askDoubts => 'शंकांमध्ये विचारा';
+	@override String get notNow => 'आत्ता नाही';
+	@override String get failed => 'पाठवता आले नाही. पुन्हा प्रयत्न करा.';
+	@override String get openDoubts => 'माझ्या शंका उघडा';
+}
+
+// Path: student.pilo.format
+class _Translations$student$pilo$format$mr extends Translations$student$pilo$format$en {
+	_Translations$student$pilo$format$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$student$pilo$format$due$mr due = _Translations$student$pilo$format$due$mr._(_root);
+	@override late final _Translations$student$pilo$format$about$mr about = _Translations$student$pilo$format$about$mr._(_root);
+	@override String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n,
+		one: '${n} प्रश्न',
+		other: '${n} प्रश्न',
+	);
+	@override String marks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n,
+		one: '${n} गुण',
+		other: '${n} गुण',
+	);
+	@override String get afterDoubt => 'तुमच्या शंकेनंतर';
+	@override String get handedIn => 'जमा केले';
+}
+
+// Path: student.pilo.page
+class _Translations$student$pilo$page$mr extends Translations$student$pilo$page$en {
+	_Translations$student$pilo$page$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get chatsTitle => 'तुमचे चॅट';
+	@override String get chatsSub => 'लिहून आणि बोलून केलेले, आणि प्रत्येकाचा निकाल';
+	@override String get sideTitle => 'सराव आणि Pilo';
+	@override String get sideSub => 'सराव संच, आजचा तुमचा वेळ आणि Pilo कसे काम करतो';
+	@override String get sideButton => 'सराव संच आणि Pilo कसे काम करतो';
+}
+
+// Path: student.pilo.question
+class _Translations$student$pilo$question$mr extends Translations$student$pilo$question$en {
+	_Translations$student$pilo$question$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$student$pilo$question$chat$mr chat = _Translations$student$pilo$question$chat$mr._(_root);
+	@override late final _Translations$student$pilo$question$handoff$mr handoff = _Translations$student$pilo$question$handoff$mr._(_root);
+	@override late final _Translations$student$pilo$question$note$mr note = _Translations$student$pilo$question$note$mr._(_root);
+	@override late final _Translations$student$pilo$question$page$mr page = _Translations$student$pilo$question$page$mr._(_root);
+	@override late final _Translations$student$pilo$question$side$mr side = _Translations$student$pilo$question$side$mr._(_root);
+	@override late final _Translations$student$pilo$question$voice$mr voice = _Translations$student$pilo$question$voice$mr._(_root);
+}
+
+// Path: student.pilo.side
+class _Translations$student$pilo$side$mr extends Translations$student$pilo$side$en {
+	_Translations$student$pilo$side$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get setsTitle => 'सराव संच';
+	@override String get setsSub => 'तुमच्या शिक्षकांकडून, तुमच्यासाठी पाठवलेले.';
+	@override String get setsEmpty => 'सध्या तुमच्या शिक्षकांकडून कोणतेही सराव संच नाहीत.';
+	@override String get today => 'आज';
+	@override String get notTracked => 'अजून मोजले जात नाही';
+	@override String get todayHelp => 'Pilo जोडले गेले की तुमच्या शाळेच्या रोजच्या मर्यादेच्या तुलनेत Pilo सोबतचे तुमचे मिनिटे इथे दिसतील.';
+	@override String get how => 'Pilo कसे काम करतो';
+	@override List<String> get rules => [
+		'गृहपाठात Pilo सूचना देतो आणि प्रश्न विचारतो. तो उत्तरे देत नाही.',
+		'चाचणीत शिक्षकांनी सांगितले तर Pilo बंद असतो.',
+		'सूचना पुरेशा नसतील तर Pilo तुमची शंका तुमच्या शिक्षकांकडे पाठवण्याची तयारी दाखवतो. तुमच्या होकाराशिवाय काहीही जात नाही.',
+		'तुमचे चॅट खाजगी आहेत. शिक्षक ते तेव्हाच पाहतात जेव्हा तुम्ही एखाद्या शंकेसोबत ते शेअर करता.',
+	];
+	@override String from({required Object teacher}) => '${teacher} यांच्याकडून';
+	@override String get fromYours => 'तुमच्या शिक्षकांकडून';
+	@override String get resume => 'सुरू ठेवा';
+	@override String get start => 'सुरू करा';
+}
+
+// Path: student.pilo.suggestions
+class _Translations$student$pilo$suggestions$mr extends Translations$student$pilo$suggestions$en {
+	_Translations$student$pilo$suggestions$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String lostTitle({required Object title}) => '${title} मध्ये जे गुण गेले ते पाहूया';
+	@override String lostDetail({required Object total, required Object score}) => 'तुम्हाला ${total} पैकी ${score} मिळाले';
+	@override String lostPrompt({required Object title}) => '${title} मध्ये जे गुण गेले ते समजायला मला मदत करा.';
+	@override String reviseTitle({required Object title}) => '${title} ची उजळणी करा';
+	@override String revisePrompt({required Object title}) => '${title} ची उजळणी करायला मला मदत करा.';
+	@override String finishTitle({required Object title}) => '${title} पूर्ण करायला मदत करा';
+	@override String startTitle({required Object title}) => '${title} सुरू करायला मदत करा';
+	@override String finishPrompt({required Object title}) => '${title} पूर्ण करायला मला मदत करा. मला सूचना द्या, उत्तर नको.';
+	@override String startPrompt({required Object title}) => '${title} सुरू करायला मला मदत करा. मला सूचना द्या, उत्तर नको.';
+	@override String get explainTitle => 'वर्गातले काहीतरी समजावून सांगा';
+	@override String get explainDetail => 'कोणताही धडा, तुमच्या भाषेत';
+	@override String get explainPrompt => 'वर्गातले हे सोप्या शब्दांत समजावून सांगाल का: ';
+}
+
 // Path: student.profile.account
 class _Translations$student$profile$account$mr extends Translations$student$profile$account$en {
 	_Translations$student$profile$account$mr._(TranslationsMr root) : this._root = root, super.internal(root);
@@ -7310,6 +7530,159 @@ class _Translations$student$homework$week$label$mr extends Translations$student$
 	@override String some({required Object count, required Object names}) => '${count} जमा करायचे: ${names}';
 }
 
+// Path: student.pilo.chats.groups
+class _Translations$student$pilo$chats$groups$mr extends Translations$student$pilo$chats$groups$en {
+	_Translations$student$pilo$chats$groups$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'आज';
+	@override String get yesterday => 'काल';
+	@override String get earlier => 'त्याआधी';
+}
+
+// Path: student.pilo.format.due
+class _Translations$student$pilo$format$due$mr extends Translations$student$pilo$format$due$en {
+	_Translations$student$pilo$format$due$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get none => 'अंतिम तारीख नाही';
+	@override String todayAt({required Object time}) => 'आज ${time} पर्यंत जमा करायचे आहे';
+	@override String tomorrowAt({required Object time}) => 'उद्या ${time} पर्यंत जमा करायचे आहे';
+	@override String get closedYesterday => 'काल बंद झाले';
+	@override String closed({required Object date}) => '${date} ला बंद झाले';
+	@override String on({required Object date}) => '${date} पर्यंत जमा करायचे आहे';
+}
+
+// Path: student.pilo.format.about
+class _Translations$student$pilo$format$about$mr extends Translations$student$pilo$format$about$en {
+	_Translations$student$pilo$format$about$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String minutes({required Object n}) => 'सुमारे ${n} मिनिटे';
+	@override String hours({required Object h}) => 'सुमारे ${h} तास';
+	@override String hoursMinutes({required Object h, required Object m}) => 'सुमारे ${h} तास ${m} मिनिटे';
+}
+
+// Path: student.pilo.question.chat
+class _Translations$student$pilo$question$chat$mr extends Translations$student$pilo$question$chat$en {
+	_Translations$student$pilo$question$chat$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get askAbout => 'या प्रश्नाबद्दल Pilo ला विचारा.';
+	@override String get hintsNot => 'Pilo सूचना देतो, उत्तरे नाही.';
+	@override String get thinking => 'Pilo विचार करत आहे';
+	@override String canHelp({required Object teacher}) => '${teacher} यात मदत करू शकतात';
+	@override String get canHelpYours => 'तुमचे शिक्षक यात मदत करू शकतात';
+	@override String ask({required Object teacher}) => '${teacher} यांना विचारा';
+	@override String get askYours => 'तुमच्या शिक्षकांना विचारा';
+	@override String get notNow => 'आत्ता नाही';
+	@override String hint({required Object hint}) => 'सूचना ${hint}';
+	@override String get input => 'Pilo ला विचारा…';
+	@override String get sendToPilo => 'Pilo ला पाठवा';
+	@override late final _Translations$student$pilo$question$chat$quick$mr quick = _Translations$student$pilo$question$chat$quick$mr._(_root);
+}
+
+// Path: student.pilo.question.handoff
+class _Translations$student$pilo$question$handoff$mr extends Translations$student$pilo$question$handoff$en {
+	_Translations$student$pilo$question$handoff$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get yourQuestion => 'तुमचा प्रश्न';
+	@override String ask({required Object teacher}) => 'तुम्हाला ${teacher} यांना काय विचारायचे आहे?';
+	@override String get askYours => 'तुम्हाला तुमच्या शिक्षकांना काय विचारायचे आहे?';
+	@override String get piloAdds => 'Pilo जोडतो';
+	@override String get share => 'या प्रश्नासाठी Pilo सोबतचे माझे चॅट शेअर करा';
+	@override String get nothingToShare => 'शेअर करण्यासारखे अजून काही नाही.';
+	@override String sendTo({required Object teacher}) => '${teacher} यांना पाठवा';
+	@override String get sendToYours => 'तुमच्या शिक्षकांना पाठवा';
+	@override String get sending => 'पाठवत आहे…';
+	@override String get notNow => 'आत्ता नाही';
+	@override String replied({required Object teacher}) => '${teacher} यांनी उत्तर दिले आहे. खाली वाचा.';
+	@override String get repliedYours => 'तुमच्या शिक्षकांनी उत्तर दिले आहे. खाली वाचा.';
+	@override String sent({required Object teacher}) => '${teacher} यांना पाठवले. त्यांचे उत्तर इथे दिसेल.';
+	@override String get sentYours => 'तुमच्या शिक्षकांना पाठवले. त्यांचे उत्तर इथे दिसेल.';
+	@override String get tryNext => 'तोपर्यंत पुढचा प्रश्न करून पहा';
+}
+
+// Path: student.pilo.question.note
+class _Translations$student$pilo$question$note$mr extends Translations$student$pilo$question$note$en {
+	_Translations$student$pilo$question$note$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String answerSoFar({required Object summary}) => 'आतापर्यंतचे उत्तर: ${summary}';
+	@override String get photo => 'कृतीच्या फोटोसह';
+	@override String hints({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n,
+		one: 'Pilo कडून ${n} सूचना मिळाली',
+		other: 'Pilo कडून ${n} सूचना मिळाल्या',
+	);
+}
+
+// Path: student.pilo.question.page
+class _Translations$student$pilo$question$page$mr extends Translations$student$pilo$question$page$en {
+	_Translations$student$pilo$question$page$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'प्रश्न उघडत आहे…';
+	@override String get hints => 'सूचना, उत्तरे नाही';
+	@override String get tapTalk => 'माइक टॅप करा आणि बोला';
+	@override String get chatTab => 'चॅट';
+	@override String get voiceTab => 'आवाज';
+}
+
+// Path: student.pilo.question.side
+class _Translations$student$pilo$question$side$mr extends Translations$student$pilo$question$side$en {
+	_Translations$student$pilo$question$side$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get back => 'कामाकडे परत';
+	@override String readOnly({required Object teacher}) => 'जमा केले आहे, त्यामुळे हे उत्तर तसेच राहील. Pilo आणि ${teacher} तरीही ते समजून घ्यायला तुम्हाला मदत करू शकतात.';
+	@override String get readOnlyYours => 'जमा केले आहे, त्यामुळे हे उत्तर तसेच राहील. Pilo आणि तुमचे शिक्षक तरीही ते समजून घ्यायला तुम्हाला मदत करू शकतात.';
+	@override String get check => 'तपासा';
+	@override String get saved => 'सेव्ह झाले. Pilo जोडले गेले की ते तपासेल.';
+	@override String get saveFailed => 'तुमचे उत्तर सेव्ह होऊ शकले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+	@override String get working => 'तुमची कृती';
+	@override String workingAsked({required Object teacher}) => '${teacher} यांनी यात तुमची कृती मागितली आहे. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो.';
+	@override String get workingAskedYours => 'तुमच्या शिक्षकांनी यात तुमची कृती मागितली आहे. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो.';
+	@override String workingOptional({required Object teacher}) => 'ऐच्छिक. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो, आणि तुम्ही सांगितले तर ${teacher} यांना ती दिसते.';
+	@override String get workingOptionalYours => 'ऐच्छिक. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो, आणि तुम्ही सांगितले तर तुमच्या शिक्षकांना ती दिसते.';
+	@override String get noPhoto => 'तुमच्या कृतीचा फोटो नाही.';
+	@override String step({required Object number}) => 'प्रश्न ${number}';
+	@override String get stepDone => ', पूर्ण';
+	@override String get stepCurrent => ', सध्याचा';
+	@override String get yourTeacher => 'तुमचे शिक्षक';
+}
+
+// Path: student.pilo.question.voice
+class _Translations$student$pilo$question$voice$mr extends Translations$student$pilo$question$voice$en {
+	_Translations$student$pilo$question$voice$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pilo सोबत बोलून समजून घ्या';
+	@override String get body => 'कोणत्याही भाषेत. Pilo तुमची कृती वाचतो, एकावेळी एक सूचना देतो, आणि काहीही जमा होण्यापूर्वी तुमचे उत्तर तुम्हाला वाचून दाखवतो.';
+	@override String get useChat => 'त्याऐवजी चॅट वापरा';
+	@override String get tried => 'Pilo ला अजून ऐकता येत नाही. काहीही रेकॉर्ड किंवा पाठवले गेले नाही.';
+	@override String get prompt => 'बोलण्यासाठी टॅप करा, कोणत्याही भाषेत. तुमच्या होकाराशिवाय काहीही जमा होत नाही.';
+	@override String get mic => 'Pilo शी बोला';
+}
+
 // Path: student.profile.family.code
 class _Translations$student$profile$family$code$mr extends Translations$student$profile$family$code$en {
 	_Translations$student$profile$family$code$mr._(TranslationsMr root) : this._root = root, super.internal(root);
@@ -7774,6 +8147,18 @@ class _Translations$teacherProfile$notify$events$billing$mr extends Translations
 	// Translations
 	@override String get title => 'बिलिंग';
 	@override String get detail => 'पावत्या, अयशस्वी पेमेंट, ट्रायलचा शेवट';
+}
+
+// Path: student.pilo.question.chat.quick
+class _Translations$student$pilo$question$chat$quick$mr extends Translations$student$pilo$question$chat$quick$en {
+	_Translations$student$pilo$question$chat$quick$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'आणखी एक सूचना';
+	@override String get why => 'असे का?';
+	@override String get ask => 'शिक्षकांना विचारायचे आहे';
 }
 
 // Path: student.profile.family.list.relations
@@ -9948,6 +10333,160 @@ extension on TranslationsMr {
 			'student.homework.week.label.dayToday' => ({required Object date, required Object what}) => '${date}, आज: ${what}',
 			'student.homework.week.label.nothing' => 'काही जमा करायचे नाही',
 			'student.homework.week.label.some' => ({required Object count, required Object names}) => '${count} जमा करायचे: ${names}',
+			'student.pilo.chats.empty' => 'अजून चॅट नाहीत. तुम्ही Pilo ला जे विचारता ते इथे दिसेल.',
+			'student.pilo.chats.newChat' => 'नवीन चॅट',
+			'student.pilo.chats.groups.today' => 'आज',
+			'student.pilo.chats.groups.yesterday' => 'काल',
+			'student.pilo.chats.groups.earlier' => 'त्याआधी',
+			'student.pilo.chats.untitledVoice' => 'Pilo शी संभाषण',
+			'student.pilo.chats.untitledChat' => 'Pilo शी चॅट',
+			'student.pilo.chats.talkWhen' => ({required Object when}) => 'संभाषण · ${when}',
+			'student.pilo.composer.close' => 'बंद करा',
+			'student.pilo.composer.addPhoto' => 'फोटो जोडा',
+			'student.pilo.composer.hint' => 'Pilo ला विचारा, कोणत्याही भाषेत',
+			'student.pilo.composer.talk' => 'बोला',
+			'student.pilo.composer.footer' => 'Pilo सूचना देतो, उत्तरे नाही. तुमच्या शिक्षकांकडे काहीही पाठवण्यापूर्वी तो तुम्हाला विचारतो.',
+			'student.pilo.composer.sendTip' => 'पाठवा (Enter)',
+			'student.pilo.composer.send' => 'पाठवा',
+			'student.pilo.connection.reply' => 'Pilo अजून जोडलेले नाही, त्यामुळे ते उत्तर देऊ शकत नाही. तुमचा संदेश इथे सेव्ह आहे. आत्ता अडला असाल, तर शंका या भागातून तुमच्या शिक्षकांना विचारा.',
+			'student.pilo.connection.photo' => 'Pilo जोडले गेले की तुमच्या कृतीचे फोटो वाचेल. आत्ता तुम्ही कुठे अडलात ते लिहा, किंवा शंका या भागातून तुमच्या शिक्षकांना विचारा.',
+			'student.pilo.connection.voice' => 'Pilo जोडले गेले की त्याच्याशी बोलता येईल. आत्ता तुमचा प्रश्न लिहा, किंवा शंका या भागातून तुमच्या शिक्षकांना विचारा.',
+			'student.pilo.connection.sets' => 'Pilo जोडले गेले की तुमचे गेलेले गुण पाहून सराव संच बनवू शकेल.',
+			'student.pilo.connection.question' => 'Pilo अजून जोडलेले नाही, त्यामुळे ते उत्तर देऊ शकत नाही. तुमचा संदेश सेव्ह आहे. तुम्ही त्याऐवजी तुमच्या शिक्षकांना विचारू शकता.',
+			'student.pilo.connection.voicePane' => 'Pilo चा आवाज अजून जोडलेला नाही, त्यामुळे तो ऐकू किंवा बोलू शकत नाही. तुमचे प्रश्न सेव्ह करण्यासाठी चॅट वापरा, किंवा तुमच्या शिक्षकांना विचारा.',
+			'student.pilo.conversation.opening' => 'तुमचे चॅट उघडत आहे…',
+			'student.pilo.conversation.hints' => 'सूचना, उत्तरे नाही',
+			'student.pilo.conversation.goToQuestion' => 'प्रश्नाकडे जा',
+			'student.pilo.conversation.talkInstead' => 'बोलून विचारा',
+			'student.pilo.conversation.helloTitle' => 'आज आपण काय शिकतोय?',
+			'student.pilo.conversation.helloTitleName' => ({required Object name}) => '${name}, आज आपण काय शिकतोय?',
+			'student.pilo.conversation.helloSub' => 'तुमच्या गृहपाठाबद्दल, एखाद्या धड्याबद्दल किंवा जे चुकले त्याबद्दल विचारा.',
+			'student.pilo.conversation.empty' => 'या चॅटमध्ये अजून काही नाही. खाली Pilo ला विचारा.',
+			'student.pilo.conversation.hint' => ({required Object hint}) => 'सूचना ${hint}',
+			'student.pilo.conversation.thinking' => 'Pilo विचार करत आहे',
+			'student.pilo.errors.chats' => 'तुमचे चॅट लोड करता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.thread' => 'हे चॅट उघडता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.chatMissing' => 'हे चॅट आता इथे नाही.',
+			'student.pilo.errors.send' => 'तुमचा संदेश पाठवता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.context' => 'तुमचे सराव संच लोड करता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.question' => 'हा प्रश्न लोड करता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.questionMissing' => 'हा प्रश्न आता इथे नाही.',
+			'student.pilo.errors.sendFailed' => 'ते पाठवता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.doubt' => 'ते तुमच्या शिक्षकांना पाठवता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.photo' => 'फोटो जोडता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.errors.writeQuestion' => 'तुम्हाला काय विचारायचे आहे ते लिहा.',
+			'student.pilo.escalation.sent' => 'तुमच्या शिक्षकांना पाठवले',
+			'student.pilo.escalation.canHelp' => 'तुमचे शिक्षक यात मदत करू शकतात',
+			'student.pilo.escalation.sending' => 'पाठवत आहे…',
+			'student.pilo.escalation.sendMine' => 'माझ्या शिक्षकांना पाठवा',
+			'student.pilo.escalation.askDoubts' => 'शंकांमध्ये विचारा',
+			'student.pilo.escalation.notNow' => 'आत्ता नाही',
+			'student.pilo.escalation.failed' => 'पाठवता आले नाही. पुन्हा प्रयत्न करा.',
+			'student.pilo.escalation.openDoubts' => 'माझ्या शंका उघडा',
+			'student.pilo.format.due.none' => 'अंतिम तारीख नाही',
+			'student.pilo.format.due.todayAt' => ({required Object time}) => 'आज ${time} पर्यंत जमा करायचे आहे',
+			'student.pilo.format.due.tomorrowAt' => ({required Object time}) => 'उद्या ${time} पर्यंत जमा करायचे आहे',
+			'student.pilo.format.due.closedYesterday' => 'काल बंद झाले',
+			'student.pilo.format.due.closed' => ({required Object date}) => '${date} ला बंद झाले',
+			'student.pilo.format.due.on' => ({required Object date}) => '${date} पर्यंत जमा करायचे आहे',
+			'student.pilo.format.about.minutes' => ({required Object n}) => 'सुमारे ${n} मिनिटे',
+			'student.pilo.format.about.hours' => ({required Object h}) => 'सुमारे ${h} तास',
+			'student.pilo.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'सुमारे ${h} तास ${m} मिनिटे',
+			'student.pilo.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n, one: '${n} प्रश्न', other: '${n} प्रश्न', ), 
+			'student.pilo.format.marks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n, one: '${n} गुण', other: '${n} गुण', ), 
+			'student.pilo.format.afterDoubt' => 'तुमच्या शंकेनंतर',
+			'student.pilo.format.handedIn' => 'जमा केले',
+			'student.pilo.page.chatsTitle' => 'तुमचे चॅट',
+			'student.pilo.page.chatsSub' => 'लिहून आणि बोलून केलेले, आणि प्रत्येकाचा निकाल',
+			'student.pilo.page.sideTitle' => 'सराव आणि Pilo',
+			'student.pilo.page.sideSub' => 'सराव संच, आजचा तुमचा वेळ आणि Pilo कसे काम करतो',
+			'student.pilo.page.sideButton' => 'सराव संच आणि Pilo कसे काम करतो',
+			'student.pilo.question.chat.askAbout' => 'या प्रश्नाबद्दल Pilo ला विचारा.',
+			'student.pilo.question.chat.hintsNot' => 'Pilo सूचना देतो, उत्तरे नाही.',
+			'student.pilo.question.chat.thinking' => 'Pilo विचार करत आहे',
+			'student.pilo.question.chat.canHelp' => ({required Object teacher}) => '${teacher} यात मदत करू शकतात',
+			'student.pilo.question.chat.canHelpYours' => 'तुमचे शिक्षक यात मदत करू शकतात',
+			'student.pilo.question.chat.ask' => ({required Object teacher}) => '${teacher} यांना विचारा',
+			'student.pilo.question.chat.askYours' => 'तुमच्या शिक्षकांना विचारा',
+			'student.pilo.question.chat.notNow' => 'आत्ता नाही',
+			'student.pilo.question.chat.hint' => ({required Object hint}) => 'सूचना ${hint}',
+			'student.pilo.question.chat.input' => 'Pilo ला विचारा…',
+			'student.pilo.question.chat.sendToPilo' => 'Pilo ला पाठवा',
+			'student.pilo.question.chat.quick.hint' => 'आणखी एक सूचना',
+			'student.pilo.question.chat.quick.why' => 'असे का?',
+			'student.pilo.question.chat.quick.ask' => 'शिक्षकांना विचारायचे आहे',
+			'student.pilo.question.handoff.yourQuestion' => 'तुमचा प्रश्न',
+			'student.pilo.question.handoff.ask' => ({required Object teacher}) => 'तुम्हाला ${teacher} यांना काय विचारायचे आहे?',
+			'student.pilo.question.handoff.askYours' => 'तुम्हाला तुमच्या शिक्षकांना काय विचारायचे आहे?',
+			'student.pilo.question.handoff.piloAdds' => 'Pilo जोडतो',
+			'student.pilo.question.handoff.share' => 'या प्रश्नासाठी Pilo सोबतचे माझे चॅट शेअर करा',
+			'student.pilo.question.handoff.nothingToShare' => 'शेअर करण्यासारखे अजून काही नाही.',
+			'student.pilo.question.handoff.sendTo' => ({required Object teacher}) => '${teacher} यांना पाठवा',
+			'student.pilo.question.handoff.sendToYours' => 'तुमच्या शिक्षकांना पाठवा',
+			'student.pilo.question.handoff.sending' => 'पाठवत आहे…',
+			'student.pilo.question.handoff.notNow' => 'आत्ता नाही',
+			'student.pilo.question.handoff.replied' => ({required Object teacher}) => '${teacher} यांनी उत्तर दिले आहे. खाली वाचा.',
+			'student.pilo.question.handoff.repliedYours' => 'तुमच्या शिक्षकांनी उत्तर दिले आहे. खाली वाचा.',
+			'student.pilo.question.handoff.sent' => ({required Object teacher}) => '${teacher} यांना पाठवले. त्यांचे उत्तर इथे दिसेल.',
+			'student.pilo.question.handoff.sentYours' => 'तुमच्या शिक्षकांना पाठवले. त्यांचे उत्तर इथे दिसेल.',
+			'student.pilo.question.handoff.tryNext' => 'तोपर्यंत पुढचा प्रश्न करून पहा',
+			'student.pilo.question.note.answerSoFar' => ({required Object summary}) => 'आतापर्यंतचे उत्तर: ${summary}',
+			'student.pilo.question.note.photo' => 'कृतीच्या फोटोसह',
+			'student.pilo.question.note.hints' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n, one: 'Pilo कडून ${n} सूचना मिळाली', other: 'Pilo कडून ${n} सूचना मिळाल्या', ), 
+			'student.pilo.question.page.opening' => 'प्रश्न उघडत आहे…',
+			'student.pilo.question.page.hints' => 'सूचना, उत्तरे नाही',
+			'student.pilo.question.page.tapTalk' => 'माइक टॅप करा आणि बोला',
+			'student.pilo.question.page.chatTab' => 'चॅट',
+			'student.pilo.question.page.voiceTab' => 'आवाज',
+			'student.pilo.question.side.back' => 'कामाकडे परत',
+			'student.pilo.question.side.readOnly' => ({required Object teacher}) => 'जमा केले आहे, त्यामुळे हे उत्तर तसेच राहील. Pilo आणि ${teacher} तरीही ते समजून घ्यायला तुम्हाला मदत करू शकतात.',
+			'student.pilo.question.side.readOnlyYours' => 'जमा केले आहे, त्यामुळे हे उत्तर तसेच राहील. Pilo आणि तुमचे शिक्षक तरीही ते समजून घ्यायला तुम्हाला मदत करू शकतात.',
+			'student.pilo.question.side.check' => 'तपासा',
+			'student.pilo.question.side.saved' => 'सेव्ह झाले. Pilo जोडले गेले की ते तपासेल.',
+			'student.pilo.question.side.saveFailed' => 'तुमचे उत्तर सेव्ह होऊ शकले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
+			'student.pilo.question.side.working' => 'तुमची कृती',
+			'student.pilo.question.side.workingAsked' => ({required Object teacher}) => '${teacher} यांनी यात तुमची कृती मागितली आहे. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो.',
+			'student.pilo.question.side.workingAskedYours' => 'तुमच्या शिक्षकांनी यात तुमची कृती मागितली आहे. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो.',
+			'student.pilo.question.side.workingOptional' => ({required Object teacher}) => 'ऐच्छिक. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो, आणि तुम्ही सांगितले तर ${teacher} यांना ती दिसते.',
+			'student.pilo.question.side.workingOptionalYours' => 'ऐच्छिक. तुम्ही कुठवर आला आहात ते पाहण्यासाठी Pilo ती वाचतो, आणि तुम्ही सांगितले तर तुमच्या शिक्षकांना ती दिसते.',
+			'student.pilo.question.side.noPhoto' => 'तुमच्या कृतीचा फोटो नाही.',
+			'student.pilo.question.side.step' => ({required Object number}) => 'प्रश्न ${number}',
+			'student.pilo.question.side.stepDone' => ', पूर्ण',
+			'student.pilo.question.side.stepCurrent' => ', सध्याचा',
+			'student.pilo.question.side.yourTeacher' => 'तुमचे शिक्षक',
+			'student.pilo.question.voice.title' => 'Pilo सोबत बोलून समजून घ्या',
+			'student.pilo.question.voice.body' => 'कोणत्याही भाषेत. Pilo तुमची कृती वाचतो, एकावेळी एक सूचना देतो, आणि काहीही जमा होण्यापूर्वी तुमचे उत्तर तुम्हाला वाचून दाखवतो.',
+			'student.pilo.question.voice.useChat' => 'त्याऐवजी चॅट वापरा',
+			'student.pilo.question.voice.tried' => 'Pilo ला अजून ऐकता येत नाही. काहीही रेकॉर्ड किंवा पाठवले गेले नाही.',
+			'student.pilo.question.voice.prompt' => 'बोलण्यासाठी टॅप करा, कोणत्याही भाषेत. तुमच्या होकाराशिवाय काहीही जमा होत नाही.',
+			'student.pilo.question.voice.mic' => 'Pilo शी बोला',
+			'student.pilo.side.setsTitle' => 'सराव संच',
+			'student.pilo.side.setsSub' => 'तुमच्या शिक्षकांकडून, तुमच्यासाठी पाठवलेले.',
+			'student.pilo.side.setsEmpty' => 'सध्या तुमच्या शिक्षकांकडून कोणतेही सराव संच नाहीत.',
+			'student.pilo.side.today' => 'आज',
+			'student.pilo.side.notTracked' => 'अजून मोजले जात नाही',
+			'student.pilo.side.todayHelp' => 'Pilo जोडले गेले की तुमच्या शाळेच्या रोजच्या मर्यादेच्या तुलनेत Pilo सोबतचे तुमचे मिनिटे इथे दिसतील.',
+			'student.pilo.side.how' => 'Pilo कसे काम करतो',
+			'student.pilo.side.rules.0' => 'गृहपाठात Pilo सूचना देतो आणि प्रश्न विचारतो. तो उत्तरे देत नाही.',
+			'student.pilo.side.rules.1' => 'चाचणीत शिक्षकांनी सांगितले तर Pilo बंद असतो.',
+			'student.pilo.side.rules.2' => 'सूचना पुरेशा नसतील तर Pilo तुमची शंका तुमच्या शिक्षकांकडे पाठवण्याची तयारी दाखवतो. तुमच्या होकाराशिवाय काहीही जात नाही.',
+			'student.pilo.side.rules.3' => 'तुमचे चॅट खाजगी आहेत. शिक्षक ते तेव्हाच पाहतात जेव्हा तुम्ही एखाद्या शंकेसोबत ते शेअर करता.',
+			'student.pilo.side.from' => ({required Object teacher}) => '${teacher} यांच्याकडून',
+			'student.pilo.side.fromYours' => 'तुमच्या शिक्षकांकडून',
+			'student.pilo.side.resume' => 'सुरू ठेवा',
+			'student.pilo.side.start' => 'सुरू करा',
+			'student.pilo.suggestions.lostTitle' => ({required Object title}) => '${title} मध्ये जे गुण गेले ते पाहूया',
+			'student.pilo.suggestions.lostDetail' => ({required Object total, required Object score}) => 'तुम्हाला ${total} पैकी ${score} मिळाले',
+			'student.pilo.suggestions.lostPrompt' => ({required Object title}) => '${title} मध्ये जे गुण गेले ते समजायला मला मदत करा.',
+			'student.pilo.suggestions.reviseTitle' => ({required Object title}) => '${title} ची उजळणी करा',
+			'student.pilo.suggestions.revisePrompt' => ({required Object title}) => '${title} ची उजळणी करायला मला मदत करा.',
+			'student.pilo.suggestions.finishTitle' => ({required Object title}) => '${title} पूर्ण करायला मदत करा',
+			'student.pilo.suggestions.startTitle' => ({required Object title}) => '${title} सुरू करायला मदत करा',
+			'student.pilo.suggestions.finishPrompt' => ({required Object title}) => '${title} पूर्ण करायला मला मदत करा. मला सूचना द्या, उत्तर नको.',
+			'student.pilo.suggestions.startPrompt' => ({required Object title}) => '${title} सुरू करायला मला मदत करा. मला सूचना द्या, उत्तर नको.',
+			'student.pilo.suggestions.explainTitle' => 'वर्गातले काहीतरी समजावून सांगा',
+			'student.pilo.suggestions.explainDetail' => 'कोणताही धडा, तुमच्या भाषेत',
+			'student.pilo.suggestions.explainPrompt' => 'वर्गातले हे सोप्या शब्दांत समजावून सांगाल का: ',
 			'student.profile.account.title' => 'खाते',
 			'student.profile.account.thisDevice' => 'या डिव्हाइसवर साइन इन',
 			'student.profile.account.deviceHelp' => 'साइन इन केलेल्या डिव्हाइसची यादी अजून उपलब्ध नाही.',
@@ -10211,6 +10750,8 @@ extension on TranslationsMr {
 			'student.today.homework.continueWork' => 'पुढे सुरू ठेवा',
 			'student.today.homework.continueQ' => ({required Object n}) => 'Q${n} पासून पुढे सुरू ठेवा',
 			'student.today.line.join' => '. ',
+			_ => null,
+		} ?? switch (path) {
 			'student.today.line.end' => '.',
 			'student.today.line.none' => 'या आठवड्यात काहीही जमा करायचे नाही',
 			'student.today.line.allHandedIn' => 'या आठवड्यातील सर्व काम जमा झाले आहे',
@@ -10365,8 +10906,6 @@ extension on TranslationsMr {
 			'student.work.result.question.notMarkedYet' => 'अजून तपासलेले नाही.',
 			'student.work.result.question.rightAnswer' => 'बरोबर उत्तर',
 			'student.work.result.question.partRight' => ({required Object points, required Object marks}) => 'यातील काही भाग बरोबर आहे: ${points} पैकी ${marks}',
-			_ => null,
-		} ?? switch (path) {
 			'student.work.result.question.partNotAll' => 'सगळे उत्तराशी जुळले नाही',
 			'student.work.result.question.noMatch' => 'यावेळी उत्तराशी जुळले नाही',
 			'student.work.result.question.answerKey' => ({required Object answer}) => 'उत्तर: ${answer}',
@@ -10725,6 +11264,8 @@ extension on TranslationsMr {
 			'zuro.picker.back' => 'मागे',
 			'zuro.picker.tryAgain' => 'पुन्हा प्रयत्न करा',
 			'zuro.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('mr'))(n, one: '${n} विद्यार्थी', other: '${n} विद्यार्थी', ), 
+			_ => null,
+		} ?? switch (path) {
 			'zuro.status.ready' => 'तयार',
 			'zuro.status.reading' => 'तुमचा संदेश वाचत आहे',
 			'zuro.status.writing' => 'लिहीत आहे',

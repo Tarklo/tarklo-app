@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -85,6 +86,7 @@ class _ZuroComposerState extends State<ZuroComposer> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final cubit = context.read<ZuroCubit>();
+    final l = context.t.zuro.composer;
     return BlocBuilder<ZuroCubit, ZuroState>(
       buildWhen: (a, b) => a.phase != b.phase || a.context != b.context || a.threadStatus != b.threadStatus || a.contextError != b.contextError,
       builder: (context, state) {
@@ -139,7 +141,7 @@ class _ZuroComposerState extends State<ZuroComposer> {
                         ZuroPopover(
                           anchorBuilder: (context, toggle, open) => Padding(
                             padding: const EdgeInsets.only(bottom: 3),
-                            child: TkIconButton(icon: LucideIcons.plus, label: 'Add context', active: open, onPressed: toggle),
+                            child: TkIconButton(icon: LucideIcons.plus, label: l.addContext, active: open, onPressed: toggle),
                           ),
                           contentBuilder: (context, close) => BlocProvider.value(
                             value: cubit,
@@ -176,7 +178,7 @@ class _ZuroComposerState extends State<ZuroComposer> {
                               decoration: InputDecoration(
                                 isDense: true,
                                 filled: false,
-                                hintText: 'Ask Zuro, or attach a class, student or file',
+                                hintText: l.hint,
                                 hintMaxLines: 1,
                                 hintStyle: TkType.sans(fontSize: 15, color: tk.inkMuted),
                                 border: InputBorder.none,
@@ -191,7 +193,7 @@ class _ZuroComposerState extends State<ZuroComposer> {
                         const SizedBox(width: 4),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 3),
-                          child: TkIconButton(icon: LucideIcons.audioLines, label: 'Talk to Zuro', onPressed: () => GoRouter.maybeOf(context)?.go('/zuro/voice')),
+                          child: TkIconButton(icon: LucideIcons.audioLines, label: l.talk, onPressed: () => GoRouter.maybeOf(context)?.go('/zuro/voice')),
                         ),
                         const SizedBox(width: 4),
                         _SendButton(busy: busy, awake: _hasText && ready, onSend: _send, onStop: cubit.stop),
@@ -203,7 +205,7 @@ class _ZuroComposerState extends State<ZuroComposer> {
               if (state.contextError != null) ZuroInlineError(message: state.contextError),
               const SizedBox(height: 6),
               Text(
-                'Zuro drafts; you decide. Nothing goes to students until you send it.',
+                l.disclaimer,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 12, color: tk.inkMuted),
               ),
@@ -226,10 +228,11 @@ class _SendButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final label = busy ? 'Stop' : 'Send';
+    final l = context.t.zuro.composer;
+    final label = busy ? l.stop : l.send;
     final enabled = busy || awake;
     return Tooltip(
-      message: busy ? 'Stop waiting for Zuro' : 'Send (Enter)',
+      message: busy ? l.stopTip : l.sendTip,
       waitDuration: const Duration(milliseconds: 600),
       child: TkPressable(
         onTap: enabled ? (busy ? onStop : onSend) : null,

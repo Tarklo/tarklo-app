@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -19,6 +20,7 @@ class ZuroGreeting extends StatelessWidget {
     final tk = context.tk;
     final state = context.watch<ZuroCubit>().state;
     final name = state.firstName;
+    final l = context.t.zuro.greeting;
     return LayoutBuilder(
       builder: (context, c) {
         final inner = (c.maxWidth - 40).clamp(0, 560).toDouble();
@@ -36,13 +38,13 @@ class ZuroGreeting extends StatelessWidget {
                     ZuroMascot(state: state.phase.mascot, size: c.maxHeight < 520 ? 72 : 100),
                     const SizedBox(height: 12),
                     Text(
-                      name == null ? 'What shall we work on?' : 'What shall we work on, $name?',
+                      name == null ? l.title : l.titleNamed(name: name),
                       textAlign: TextAlign.center,
                       style: TkType.display(fontSize: two ? 32 : 26, color: tk.ink).copyWith(height: 1.1),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Ask anything about your classes, or start with one of these.',
+                      l.sub,
                       textAlign: TextAlign.center,
                       style: TkType.sans(fontSize: 15, color: tk.inkMuted),
                     ),

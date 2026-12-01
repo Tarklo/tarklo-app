@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -41,14 +42,15 @@ class _ZuroChatsPaneState extends State<ZuroChatsPane> {
   Widget build(BuildContext context) {
     final cubit = context.read<ZuroCubit>();
     final state = context.watch<ZuroCubit>().state;
+    final l = context.t.zuro.chats;
     return Padding(
       padding: widget.padding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TkButton(label: 'New chat', icon: LucideIcons.plus, expand: true, onPressed: widget.onNewChat),
+          TkButton(label: l.newChat, icon: LucideIcons.plus, expand: true, onPressed: widget.onNewChat),
           const SizedBox(height: 12),
-          TkSearchField(controller: _search, hint: 'Search chats', onChanged: cubit.search),
+          TkSearchField(controller: _search, hint: l.search, onChanged: cubit.search),
           ZuroInlineError(message: state.listError, onDismiss: cubit.dismissListError),
           const SizedBox(height: 4),
           Expanded(child: _list(context, state)),
@@ -60,18 +62,19 @@ class _ZuroChatsPaneState extends State<ZuroChatsPane> {
   Widget _list(BuildContext context, ZuroState state) {
     final tk = context.tk;
     final cubit = context.read<ZuroCubit>();
-    if (state.chatsStatus == LoadStatus.loading && state.chats.isEmpty) return const TkLoading(label: 'Loading your chats…', padding: EdgeInsets.all(24));
+    final l = context.t.zuro.chats;
+    if (state.chatsStatus == LoadStatus.loading && state.chats.isEmpty) return TkLoading(label: l.loading, padding: const EdgeInsets.all(24));
     if (state.chatsStatus == LoadStatus.error) return TkErrorState(message: state.chatsError ?? chatsLoadError, onRetry: cubit.loadChats, padding: const EdgeInsets.all(16));
     final q = state.query.trim();
     if (state.chats.isEmpty) {
       if (state.searching) return const TkLoading(padding: EdgeInsets.all(24));
       return q.isNotEmpty
           ? _Empty(
-              title: 'No chats match “$q”.',
-              body: 'Try other words from the title or the messages.',
-              action: TkLink(label: 'Clear search', onPressed: _clear),
+              title: l.noMatchTitle(q: q),
+              body: l.noMatchBody,
+              action: TkLink(label: l.clearSearch, onPressed: _clear),
             )
-          : const _Empty(title: 'No chats yet.', body: 'Ask Zuro something and the chat lands here.');
+          : _Empty(title: l.emptyTitle, body: l.emptyBody);
     }
     final groups = groupChats(state.chats, now: DateTime.now());
     return Stack(
@@ -153,7 +156,7 @@ class _ChatRowState extends State<_ChatRow> {
     final cubit = context.read<ZuroCubit>();
     final id = widget.chat.id;
     cubit.deleteChat(id);
-    TkToast.undo(context, 'Chat deleted', () => cubit.undoDelete(id));
+    TkToast.undo(context, context.t.zuro.chats.deleted, () => cubit.undoDelete(id));
   }
 
   @override
@@ -163,7 +166,9 @@ class _ChatRowState extends State<_ChatRow> {
     final cubit = context.read<ZuroCubit>();
     final touch = MediaQuery.sizeOf(context).width < 760;
     if (widget.renaming) return _RenameField(chat: chat);
-    final preview = chat.preview.trim().isEmpty ? 'No messages yet' : chat.preview;
+    final l = context.t.zuro.chats;
+    final title = chatTitleText(chat.title);
+    final preview = chat.preview.trim().isEmpty ? l.noMessages : chat.preview;
     final row = MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
@@ -173,7 +178,7 @@ class _ChatRowState extends State<_ChatRow> {
         onFocusChange: (v) => setState(() => _focusWithin = v),
         child: TkPressable(
           onTap: widget.onOpen,
-          semanticLabel: '${chat.title}${widget.selected ? ', open' : ''}',
+          semanticLabel: widget.selected ? l.rowOpen(title: title) : title,
           pressScale: .98,
           focusRadius: 12,
           builder: (context, s) => AnimatedContainer(
@@ -187,7 +192,7 @@ class _ChatRowState extends State<_ChatRow> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        chat.title.isEmpty ? newChatTitle : chat.title,
+                        chat.title.isEmpty ? l.newChat : title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TkType.sans(fontSize: 14, fontWeight: widget.selected ? FontWeight.w600 : FontWeight.w400, color: widget.selected ? tk.cobalt : tk.ink),
@@ -205,13 +210,19 @@ class _ChatRowState extends State<_ChatRow> {
                 TkMenu(
                   width: 180,
                   items: [
-                    TkMenuItem(label: 'Rename', icon: LucideIcons.penLine, onTap: () => cubit.startRename(chat.id)),
-                    TkMenuItem(label: 'Delete', icon: LucideIcons.trash2, danger: true, onTap: _delete),
+                    TkMenuItem(label: l.rename, icon: LucideIcons.penLine, onTap: () => cubit.startRename(chat.id)),
+                    TkMenuItem(label: l.delete, icon: LucideIcons.trash2, danger: true, onTap: _delete),
                   ],
                   builder: (context, open, isOpen) => AnimatedOpacity(
                     opacity: touch || _hover || _focusWithin || isOpen || widget.selected ? 1 : 0,
                     duration: TkMotion.of(context, TkMotion.hover),
-                    child: TkIconButton(icon: LucideIcons.ellipsis, label: 'More for ${chat.title}', size: 28, active: isOpen, onPressed: open),
+                    child: TkIconButton(
+                      icon: LucideIcons.ellipsis,
+                      label: l.moreFor(title: title),
+                      size: 28,
+                      active: isOpen,
+                      onPressed: open,
+                    ),
                   ),
                 ),
               ],
@@ -293,7 +304,7 @@ class _RenameFieldState extends State<_RenameField> {
               isDense: true,
               filled: false,
               counterText: '',
-              hintText: 'Chat title',
+              hintText: context.t.zuro.chats.titleHint,
               hintStyle: TkType.sans(fontSize: 14, color: tk.inkMuted),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,

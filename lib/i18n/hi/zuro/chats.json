@@ -1,0 +1,23 @@
+{
+  "newChat": "नई चैट",
+  "search": "चैट खोजें",
+  "loading": "आपकी चैट लोड हो रही हैं…",
+  "noMatchTitle": "“{q}” से कोई चैट मेल नहीं खाती।",
+  "noMatchBody": "शीर्षक या संदेशों के दूसरे शब्द आज़माएँ।",
+  "clearSearch": "खोज साफ़ करें",
+  "emptyTitle": "अभी कोई चैट नहीं।",
+  "emptyBody": "Zuro से कुछ पूछिए, चैट यहीं दिखेगी।",
+  "deleted": "चैट हटा दी गई",
+  "noMessages": "अभी कोई संदेश नहीं",
+  "rename": "नाम बदलें",
+  "delete": "हटाएँ",
+  "moreFor": "{title} के और विकल्प",
+  "rowOpen": "{title}, खुली है",
+  "titleHint": "चैट का शीर्षक",
+  "groups": {
+    "today": "आज",
+    "yesterday": "बीता कल",
+    "thisWeek": "इस हफ़्ते",
+    "earlier": "पहले"
+  }
+}

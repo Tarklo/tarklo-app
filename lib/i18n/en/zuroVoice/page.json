@@ -1,0 +1,9 @@
+{
+  "title": "Talk to Zuro",
+  "back": "Back to the Zuro chat",
+  "typeInstead": "Type instead",
+  "languageToast": "Zuro will answer in {language} when you speak it. You can mix languages too.",
+  "languageLabel": "Zuro answers in {language}. Change language",
+  "chatTitle": "Talking to Zuro",
+  "mixed": "Mixed"
+}

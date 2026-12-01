@@ -1,0 +1,27 @@
+{
+  "title": "What shall we work on?",
+  "titleNamed": "What shall we work on, {name}?",
+  "sub": "Ask anything about your classes, or start with one of these.",
+  "suggest": {
+    "testChapter": "Make a 20 mark test on {chapter} for {className}",
+    "testClass": "Make a 20 mark test for {name}",
+    "testAny": "Make a 20 mark test from my banks",
+    "testSub": "Picks from your banks",
+    "mark": "Help me mark {title}",
+    "markWritten": {
+      "one": "{n} written answer waiting",
+      "other": "{n} written answers waiting"
+    },
+    "markCount": "{n} to mark in {className}",
+    "markScheme": "Help me write a marking scheme",
+    "markSchemeSub": "For a written question",
+    "plan": "Plan tomorrow’s lesson: {title}",
+    "planMinutes": "{minutes} minutes, with an exit ticket",
+    "planAny": "Plan a 40 minute lesson",
+    "planAnySub": "With an exit ticket",
+    "student": "Why is {name} slipping on {chapter}?",
+    "studentSub": "Looks at their recent work",
+    "studentAny": "Who needs help this week?",
+    "studentAnySub": "Looks at recent marks across your classes"
+  }
+}

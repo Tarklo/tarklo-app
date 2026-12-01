@@ -2,10 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
 import '../state/zuro_models.dart';
+import '../state/zuro_text.dart';
 import 'zuro_bits.dart';
 import 'zuro_popover.dart';
 
@@ -102,28 +104,30 @@ class _ContextPickerState extends State<ContextPicker> {
 
   Widget _body(BuildContext context, bool Function(ContextChipKind, String) has) {
     final step = _step;
+    final l = context.t.zuro.picker;
+    final errors = context.t.zuro.errors;
     switch (step.kind) {
       case _Kind.root:
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Stagger(index: 0, child: _next('A class', LucideIcons.usersRound, () => _go(const _Step(_Kind.classes, target: ContextChipKind.classroom)))),
-            _Stagger(index: 1, child: _next('A student', LucideIcons.userRound, () => _go(const _Step(_Kind.classes, target: ContextChipKind.student)))),
-            _Stagger(index: 2, child: _next('An assignment', LucideIcons.clipboardList, () => _go(const _Step(_Kind.classes, target: ContextChipKind.assignment)))),
-            _Stagger(index: 3, child: _next('A document', LucideIcons.paperclip, () => _go(const _Step(_Kind.documents)))),
+            _Stagger(index: 0, child: _next(l.aClass, LucideIcons.usersRound, () => _go(const _Step(_Kind.classes, target: ContextChipKind.classroom)))),
+            _Stagger(index: 1, child: _next(l.aStudent, LucideIcons.userRound, () => _go(const _Step(_Kind.classes, target: ContextChipKind.student)))),
+            _Stagger(index: 2, child: _next(l.anAssignment, LucideIcons.clipboardList, () => _go(const _Step(_Kind.classes, target: ContextChipKind.assignment)))),
+            _Stagger(index: 3, child: _next(l.aDocument, LucideIcons.paperclip, () => _go(const _Step(_Kind.documents)))),
           ],
         );
       case _Kind.classes:
         final title = switch (step.target) {
-          ContextChipKind.student => 'A student · pick their class',
-          ContextChipKind.assignment => 'An assignment · pick the class',
-          _ => 'Pick a class',
+          ContextChipKind.student => l.pickClassForStudent,
+          ContextChipKind.assignment => l.pickClassForAssignment,
+          _ => l.pickClass,
         };
         return _list<List<ClassSummary>>(
           title: title,
-          empty: 'No classes yet. Make one in Classes.',
-          error: "Couldn't load your classes. Check your connection and try again.",
+          empty: l.noClasses,
+          error: errors.classesLoad,
           rows: (classes) => [
             for (final c in classes)
               step.target == ContextChipKind.classroom
@@ -145,14 +149,14 @@ class _ContextPickerState extends State<ContextPicker> {
       case _Kind.students:
         final cls = step.cls!;
         return _list<List<ClassStudent>>(
-          title: 'Students in ${cls.name}',
-          empty: 'No students in ${cls.name} yet.',
-          error: "Couldn't load the students. Check your connection and try again.",
+          title: l.studentsIn(name: cls.name),
+          empty: l.noStudents(name: cls.name),
+          error: errors.studentsLoad,
           rows: (students) => [
             for (final s in students)
               ZuroPopoverRow(
                 label: s.student.name,
-                subtitle: s.rollNo.isEmpty ? null : 'Roll no ${s.rollNo}',
+                subtitle: s.rollNo.isEmpty ? null : l.rollNo(rollNo: s.rollNo),
                 leading: TkAvatar(initials: s.student.initials.isEmpty ? initialsOf(s.student.name) : s.student.initials, seed: s.student.id, size: 26),
                 checked: has(ContextChipKind.student, s.student.id),
                 onTap: () => widget.onPick(ContextChip(kind: ContextChipKind.student, id: s.student.id, label: s.student.name)),
@@ -162,14 +166,14 @@ class _ContextPickerState extends State<ContextPicker> {
       case _Kind.assignments:
         final cls = step.cls!;
         return _list<List<AssignmentSummary>>(
-          title: 'Assignments in ${cls.name}',
-          empty: 'No assignments in ${cls.name} yet.',
-          error: "Couldn't load the assignments. Check your connection and try again.",
+          title: l.assignmentsIn(name: cls.name),
+          empty: l.noAssignments(name: cls.name),
+          error: errors.assignmentsLoad,
           rows: (list) => [
             for (final a in list)
               ZuroPopoverRow(
                 label: a.title,
-                subtitle: a.status == AssignmentStatus.draft ? 'Draft' : tkDue(a.dueAt),
+                subtitle: a.status == AssignmentStatus.draft ? l.draft : zuroDue(a.dueAt),
                 icon: LucideIcons.clipboardList,
                 checked: has(ContextChipKind.assignment, '${a.id}'),
                 onTap: () => widget.onPick(ContextChip(kind: ContextChipKind.assignment, id: '${a.id}', label: a.title)),
@@ -183,11 +187,11 @@ class _ContextPickerState extends State<ContextPicker> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _header('Your documents'),
+            _header(l.documents),
             if (docs.isEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
-                child: Text('No documents yet.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                child: Text(l.noDocuments, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
               )
             else
               _scroll([
@@ -201,13 +205,13 @@ class _ContextPickerState extends State<ContextPicker> {
                   ),
               ]),
             Divider(height: 9, color: tk.rule, indent: 6, endIndent: 6),
-            ZuroPopoverRow(label: 'Upload a file', icon: LucideIcons.upload, onTap: widget.onUpload),
+            ZuroPopoverRow(label: l.uploadFile, icon: LucideIcons.upload, onTap: widget.onUpload),
           ],
         );
     }
   }
 
-  static String _classLine(ClassSummary c) => [if (c.subject.isNotEmpty) c.subject, tkCount(c.studentCount, 'student', 'students')].join(' · ');
+  String _classLine(ClassSummary c) => [if (c.subject.isNotEmpty) c.subject, context.t.zuro.picker.students(n: c.studentCount)].join(' · ');
 
   Widget _next(String label, IconData icon, VoidCallback onTap, {String? subtitle}) {
     final tk = context.tk;
@@ -226,7 +230,7 @@ class _ContextPickerState extends State<ContextPicker> {
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         children: [
-          TkIconButton(icon: LucideIcons.chevronLeft, label: 'Back', size: 30, onPressed: _back),
+          TkIconButton(icon: LucideIcons.chevronLeft, label: context.t.zuro.picker.back, size: 30, onPressed: _back),
           const SizedBox(width: 4),
           Expanded(
             child: Text(
@@ -266,7 +270,7 @@ class _ContextPickerState extends State<ContextPicker> {
                   children: [
                     Text(error, style: TkType.sans(fontSize: 13, color: tk.danger)),
                     const SizedBox(height: 6),
-                    TkLink(label: 'Try again', onPressed: _retry, fontSize: 13),
+                    TkLink(label: context.t.zuro.picker.tryAgain, onPressed: _retry, fontSize: 13),
                   ],
                 ),
               );

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 
@@ -145,7 +146,7 @@ class ZuroPopoverRow extends StatelessWidget {
     final fg = checked ? tk.cobalt : tk.ink;
     return TkPressable(
       onTap: checked ? null : onTap,
-      semanticLabel: checked ? '$label, added' : label,
+      semanticLabel: checked ? context.t.zuro.context.added(label: label) : label,
       pressScale: .98,
       focusRadius: 9,
       builder: (context, s) => AnimatedContainer(

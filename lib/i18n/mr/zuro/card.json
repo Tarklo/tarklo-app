@@ -1,0 +1,27 @@
+{
+  "saveToBank": "संचात जतन करा",
+  "addToPaper": "प्रश्नपत्रिकेत जोडा",
+  "edit": "संपादित करा",
+  "report": "अहवाल",
+  "practiceBoth": "दोघांसाठी सराव संच बनवा",
+  "practice": "सराव संच बनवा",
+  "marks": {
+    "one": "{value} गुण",
+    "other": "{value} गुण"
+  },
+  "types": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लेखी",
+    "fillBlank": "रिकाम्या जागा",
+    "match": "जोड्या",
+    "ordering": "क्रम",
+    "group": "गट"
+  },
+  "difficulty": {
+    "easy": "सोपे",
+    "medium": "मध्यम",
+    "hard": "कठीण"
+  }
+}

@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/rendering.dart';
-
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/i18n/app_locale.dart';
@@ -38,11 +35,7 @@ class FeaturesBento extends StatelessWidget {
     );
     final b5 = _Block(index: 2, color: tk.paperRaised, border: tk.rule, builder: (h, inView) => const _Plans());
 
-    Widget row(List<(int, Widget)> cells) => _EqualHeightRow(
-      gap: 20,
-      flexes: [for (final (flex, _) in cells) flex],
-      children: [for (final (_, cell) in cells) cell],
-    );
+    Widget row(List<(int, Widget)> cells) => LandingEqualHeightRow(gap: 20, flexes: [for (final (flex, _) in cells) flex], children: [for (final (_, cell) in cells) cell]);
 
     final List<Widget> grid;
     if (width >= 1000) {
@@ -79,81 +72,6 @@ class FeaturesBento extends StatelessWidget {
       ],
     );
   }
-}
-
-/// A row whose children share the tallest one's height. Unlike IntrinsicHeight + Row it
-/// measures children by really laying them out, so a title that wraps to two lines can't
-/// leave a block shorter than its content.
-class _EqualHeightRow extends MultiChildRenderObjectWidget {
-  const _EqualHeightRow({required this.gap, required this.flexes, required super.children});
-
-  final double gap;
-  final List<int> flexes;
-
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderEqualHeightRow(gap, flexes);
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderEqualHeightRow renderObject) {
-    renderObject
-      ..gap = gap
-      ..flexes = flexes;
-  }
-}
-
-class _RenderEqualHeightRow extends RenderBox with ContainerRenderObjectMixin<RenderBox, ContainerBoxParentData<RenderBox>>, RenderBoxContainerDefaultsMixin<RenderBox, ContainerBoxParentData<RenderBox>> {
-  _RenderEqualHeightRow(this._gap, this._flexes);
-
-  double _gap;
-  List<int> _flexes;
-
-  set gap(double v) {
-    if (v == _gap) return;
-    _gap = v;
-    markNeedsLayout();
-  }
-
-  set flexes(List<int> v) {
-    if (listEquals(v, _flexes)) return;
-    _flexes = v;
-    markNeedsLayout();
-  }
-
-  @override
-  void setupParentData(RenderBox child) {
-    if (child.parentData is! MultiChildLayoutParentData) child.parentData = MultiChildLayoutParentData();
-  }
-
-  List<double> _widths(double maxWidth) {
-    final total = _flexes.fold<int>(0, (a, b) => a + b);
-    final free = maxWidth - _gap * (_flexes.length - 1);
-    return [for (final f in _flexes) free * f / total];
-  }
-
-  @override
-  void performLayout() {
-    final widths = _widths(constraints.maxWidth);
-    var height = 0.0;
-    var i = 0;
-    for (var c = firstChild; c != null; c = childAfter(c), i++) {
-      c.layout(BoxConstraints.tightFor(width: widths[i]), parentUsesSize: true);
-      height = math.max(height, c.size.height);
-    }
-    var x = 0.0;
-    i = 0;
-    for (var c = firstChild; c != null; c = childAfter(c), i++) {
-      if (c.size.height != height) c.layout(BoxConstraints.tight(Size(widths[i], height)), parentUsesSize: true);
-      (c.parentData! as ContainerBoxParentData<RenderBox>).offset = Offset(x, 0);
-      x += widths[i] + _gap;
-    }
-    size = constraints.constrain(Size(constraints.maxWidth, height));
-  }
-
-  @override
-  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
-
-  @override
-  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }
 
 /// A bento block: `radius` 24, 28px padding, at least 280px tall, lifting 4px on hover. It
@@ -240,18 +158,13 @@ class _Banks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.landing.bento.banks;
     return Padding(
       padding: const EdgeInsets.all(28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _BlockHead(
-            icon: LucideIcons.library,
-            overline: 'Question banks',
-            title: "Every question you've ever set, ready to reuse",
-            body: 'Sorted by class, chapter and difficulty. Search it, filter it, or let Zuro pick a balanced set.',
-            accent: tk.cobalt,
-          ),
+          _BlockHead(icon: LucideIcons.library, overline: l.overline, title: l.title, body: l.body, accent: tk.cobalt),
           const SizedBox(height: 22),
           Wrap(
             spacing: 8,
@@ -299,6 +212,7 @@ class _Variants extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.landing.bento.variants;
     Widget variantRow(String label, List<String> values, Duration period) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(color: tk.onCobalt.withValues(alpha: .12), borderRadius: BorderRadius.circular(14)),
@@ -316,19 +230,11 @@ class _Variants extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _BlockHead(
-            icon: LucideIcons.copy,
-            overline: 'Variants',
-            title: 'Same method, fresh numbers',
-            body: "Only the values change, and they're always shown, so marking stays fair.",
-            accent: tk.onCobalt,
-            ink: tk.onCobalt,
-            muted: tk.onCobalt.withValues(alpha: .9),
-          ),
+          _BlockHead(icon: LucideIcons.copy, overline: l.overline, title: l.title, body: l.body, accent: tk.onCobalt, ink: tk.onCobalt, muted: tk.onCobalt.withValues(alpha: .9)),
           const SizedBox(height: 22),
-          variantRow('Resistance', variantResistances, const Duration(milliseconds: 2400)),
+          variantRow(l.resistance, variantResistances, const Duration(milliseconds: 2400)),
           const SizedBox(height: 10),
-          variantRow('Current', variantCurrents, const Duration(milliseconds: 2700)),
+          variantRow(l.current, variantCurrents, const Duration(milliseconds: 2700)),
         ],
       ),
     );
@@ -379,6 +285,7 @@ class _Marking extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.landing.bento.marking;
     Matrix4 at(double deg, double dx, [double dy = 0]) => Matrix4.identity()
       ..rotateZ(deg * math.pi / 180)
       ..translateByDouble(dx, dy, 0, 1);
@@ -387,13 +294,7 @@ class _Marking extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(28, 28, 28, 120),
-          child: _BlockHead(
-            icon: LucideIcons.penLine,
-            overline: 'Marking',
-            title: 'Zuro drafts. You decide.',
-            body: 'Feedback that starts with what went right.',
-            accent: tk.coralInk,
-          ),
+          child: _BlockHead(icon: LucideIcons.penLine, overline: l.overline, title: l.title, body: l.body, accent: tk.coralInk),
         ),
         Positioned(
           right: 24,
@@ -454,12 +355,13 @@ class _Reports extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.landing.bento.reports;
     return Padding(
       padding: const EdgeInsets.all(28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _BlockHead(icon: LucideIcons.chartColumn, overline: 'Reports', title: 'Report cards from real work', body: 'Every mark, every comment, one click.', accent: tk.mintInk),
+          _BlockHead(icon: LucideIcons.chartColumn, overline: l.overline, title: l.title, body: l.body, accent: tk.mintInk),
           const SizedBox(height: 24),
           _Bars(grow: inView),
         ],
@@ -558,12 +460,13 @@ class _Plans extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.landing.bento.plans;
     return Padding(
       padding: const EdgeInsets.all(28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _BlockHead(icon: LucideIcons.clipboardCheck, overline: 'Attendance and plans', title: 'Tomorrow, already sorted', accent: tk.cobalt),
+          _BlockHead(icon: LucideIcons.clipboardCheck, overline: l.overline, title: l.title, accent: tk.cobalt),
           const SizedBox(height: 20),
           for (final (i, slot) in tomorrowPlan.indexed) ...[
             if (i > 0) const SizedBox(height: 10),

@@ -17,6 +17,9 @@ enum AuthMessage {
   errOffline,
   errGeneric,
   errTooSoon,
+  errMismatch,
+  errResetExpired,
+  errResetFailed,
   toastEmail,
   toastCode;
 
@@ -34,6 +37,9 @@ enum AuthMessage {
     errOffline => t.auth.errors.offline,
     errGeneric => t.auth.errors.generic,
     errTooSoon => t.auth.errors.tooSoon,
+    errMismatch => t.auth.reset.mismatch,
+    errResetExpired => t.auth.reset.expired,
+    errResetFailed => t.auth.reset.failed,
     toastEmail => t.auth.toast.emailResent,
     toastCode => t.auth.toast.codeResent,
   };

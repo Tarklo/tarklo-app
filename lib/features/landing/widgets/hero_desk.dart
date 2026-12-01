@@ -223,14 +223,11 @@ class _MarkedAnswer extends StatelessWidget {
                   style: body,
                   children: [
                     TextSpan(
-                      text: 'Q4. ',
+                      text: sheetQuestionLabel,
                       style: body.copyWith(color: tk.inkMuted),
                     ),
-                    const TextSpan(text: 'A wire has resistance '),
-                    WidgetSpan(alignment: PlaceholderAlignment.middle, child: VarChip(variant.resistanceLabel, minWidth: 51)),
-                    const TextSpan(text: ' and carries '),
-                    WidgetSpan(alignment: PlaceholderAlignment.middle, child: VarChip(variant.currentLabel, minWidth: 51)),
-                    const TextSpan(text: '. Find the voltage.'),
+                    for (final (text, isVar) in sheetQuestion(variant))
+                      isVar ? WidgetSpan(alignment: PlaceholderAlignment.middle, child: VarChip(text, minWidth: 51)) : TextSpan(text: text),
                   ],
                 ),
               ),
@@ -457,7 +454,7 @@ class _ZuroCard extends StatelessWidget {
                 child: const LandingMascot.zuro(ZuroMood.ready, size: 30),
               ),
               const SizedBox(width: 8),
-              TkOverline('Zuro', color: tk.onMarigoldMuted),
+              TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
             ],
           ),
           const SizedBox(height: 8),
@@ -521,7 +518,7 @@ class _PiloCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Pilo', style: TkType.display(fontSize: 18, color: tk.ink).copyWith(height: 1.1)),
+                  Text('Pilo', style: TkType.display(fontSize: 18, color: tk.ink).copyWith(height: 1.1)), // i18n-ignore
                   Text(deskPiloWith, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                 ],
               ),

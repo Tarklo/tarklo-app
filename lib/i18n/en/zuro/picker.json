@@ -1,0 +1,25 @@
+{
+  "aClass": "A class",
+  "aStudent": "A student",
+  "anAssignment": "An assignment",
+  "aDocument": "A document",
+  "pickClassForStudent": "A student · pick their class",
+  "pickClassForAssignment": "An assignment · pick the class",
+  "pickClass": "Pick a class",
+  "noClasses": "No classes yet. Make one in Classes.",
+  "studentsIn": "Students in {name}",
+  "noStudents": "No students in {name} yet.",
+  "rollNo": "Roll no {rollNo}",
+  "assignmentsIn": "Assignments in {name}",
+  "noAssignments": "No assignments in {name} yet.",
+  "draft": "Draft",
+  "documents": "Your documents",
+  "noDocuments": "No documents yet.",
+  "uploadFile": "Upload a file",
+  "back": "Back",
+  "tryAgain": "Try again",
+  "students": {
+    "one": "{n} student",
+    "other": "{n} students"
+  }
+}

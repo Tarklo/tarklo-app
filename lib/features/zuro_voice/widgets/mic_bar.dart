@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/voice_cubit.dart';
@@ -45,12 +46,13 @@ class BigMic extends StatelessWidget {
     final tk = context.tk;
     final on = phase == VoicePhase.listening || phase == VoicePhase.speaking;
     final connecting = phase == VoicePhase.connecting;
+    final l = context.t.zuroVoice.mic;
     return Tooltip(
-      message: on ? 'End' : 'Talk',
+      message: on ? l.tipEnd : l.tipTalk,
       waitDuration: const Duration(milliseconds: 600),
       child: TkPressable(
         onTap: connecting ? null : onTap,
-        semanticLabel: on ? 'End the conversation with Zuro' : 'Talk to Zuro',
+        semanticLabel: on ? l.labelEnd : l.labelTalk,
         pressScale: .94,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
@@ -62,7 +64,10 @@ class BigMic extends StatelessWidget {
             boxShadow: s.hovered ? [BoxShadow(color: tk.ink.withValues(alpha: .22), blurRadius: 18, offset: const Offset(0, 6))] : null,
           ),
           child: connecting
-              ? Padding(padding: const EdgeInsets.all(24), child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.paper))
+              ? Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.paper),
+                )
               : Icon(on ? LucideIcons.square : LucideIcons.mic, size: on ? 24 : 28, color: tk.paper),
         ),
       ),

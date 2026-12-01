@@ -289,6 +289,7 @@ class Translations$student$en {
 	late final Translations$student$classes$en classes = Translations$student$classes$en.internal(_root);
 	late final Translations$student$doubts$en doubts = Translations$student$doubts$en.internal(_root);
 	late final Translations$student$homework$en homework = Translations$student$homework$en.internal(_root);
+	late final Translations$student$pilo$en pilo = Translations$student$pilo$en.internal(_root);
 	late final Translations$student$profile$en profile = Translations$student$profile$en.internal(_root);
 	late final Translations$student$progress$en progress = Translations$student$progress$en.internal(_root);
 	late final Translations$student$today$en today = Translations$student$today$en.internal(_root);
@@ -5703,6 +5704,26 @@ class Translations$student$homework$en {
 	late final Translations$student$homework$week$en week = Translations$student$homework$week$en.internal(_root);
 }
 
+// Path: student.pilo
+class Translations$student$pilo$en {
+	Translations$student$pilo$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$student$pilo$chats$en chats = Translations$student$pilo$chats$en.internal(_root);
+	late final Translations$student$pilo$composer$en composer = Translations$student$pilo$composer$en.internal(_root);
+	late final Translations$student$pilo$connection$en connection = Translations$student$pilo$connection$en.internal(_root);
+	late final Translations$student$pilo$conversation$en conversation = Translations$student$pilo$conversation$en.internal(_root);
+	late final Translations$student$pilo$errors$en errors = Translations$student$pilo$errors$en.internal(_root);
+	late final Translations$student$pilo$escalation$en escalation = Translations$student$pilo$escalation$en.internal(_root);
+	late final Translations$student$pilo$format$en format = Translations$student$pilo$format$en.internal(_root);
+	late final Translations$student$pilo$page$en page = Translations$student$pilo$page$en.internal(_root);
+	late final Translations$student$pilo$question$en question = Translations$student$pilo$question$en.internal(_root);
+	late final Translations$student$pilo$side$en side = Translations$student$pilo$side$en.internal(_root);
+	late final Translations$student$pilo$suggestions$en suggestions = Translations$student$pilo$suggestions$en.internal(_root);
+}
+
 // Path: student.profile
 class Translations$student$profile$en {
 	Translations$student$profile$en.internal(this._root);
@@ -10783,6 +10804,365 @@ class Translations$student$homework$week$en {
 	late final Translations$student$homework$week$label$en label = Translations$student$homework$week$label$en.internal(_root);
 }
 
+// Path: student.pilo.chats
+class Translations$student$pilo$chats$en {
+	Translations$student$pilo$chats$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No chats yet. What you ask Pilo shows up here.'
+	String get empty => 'No chats yet. What you ask Pilo shows up here.';
+
+	/// en: 'New chat'
+	String get newChat => 'New chat';
+
+	late final Translations$student$pilo$chats$groups$en groups = Translations$student$pilo$chats$groups$en.internal(_root);
+
+	/// en: 'Talk with Pilo'
+	String get untitledVoice => 'Talk with Pilo';
+
+	/// en: 'Chat with Pilo'
+	String get untitledChat => 'Chat with Pilo';
+
+	/// en: 'Talk · {when}'
+	String talkWhen({required Object when}) => 'Talk · ${when}';
+}
+
+// Path: student.pilo.composer
+class Translations$student$pilo$composer$en {
+	Translations$student$pilo$composer$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Add a photo'
+	String get addPhoto => 'Add a photo';
+
+	/// en: 'Ask Pilo, in any language'
+	String get hint => 'Ask Pilo, in any language';
+
+	/// en: 'Talk'
+	String get talk => 'Talk';
+
+	/// en: 'Pilo gives hints, not answers. It asks before passing anything to your teacher.'
+	String get footer => 'Pilo gives hints, not answers. It asks before passing anything to your teacher.';
+
+	/// en: 'Send (Enter)'
+	String get sendTip => 'Send (Enter)';
+
+	/// en: 'Send'
+	String get send => 'Send';
+}
+
+// Path: student.pilo.connection
+class Translations$student$pilo$connection$en {
+	Translations$student$pilo$connection$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pilo isn't connected yet, so it can't reply. Your message is saved here. If you're stuck now, ask your teacher from Doubts.'
+	String get reply => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved here. If you\'re stuck now, ask your teacher from Doubts.';
+
+	/// en: 'Pilo reads photos of your working once it's connected. For now, type where you got stuck, or ask your teacher from Doubts.'
+	String get photo => 'Pilo reads photos of your working once it\'s connected. For now, type where you got stuck, or ask your teacher from Doubts.';
+
+	/// en: 'Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.'
+	String get voice => 'Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.';
+
+	/// en: 'Pilo can make practice sets from the marks you lost once it is connected.'
+	String get sets => 'Pilo can make practice sets from the marks you lost once it is connected.';
+
+	/// en: 'Pilo isn't connected yet, so it can't reply. Your message is saved. You can ask your teacher instead.'
+	String get question => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved. You can ask your teacher instead.';
+
+	/// en: 'Pilo's voice isn't connected yet, so it can't listen or speak. Use Chat to save your questions, or ask your teacher.'
+	String get voicePane => 'Pilo\'s voice isn\'t connected yet, so it can\'t listen or speak. Use Chat to save your questions, or ask your teacher.';
+}
+
+// Path: student.pilo.conversation
+class Translations$student$pilo$conversation$en {
+	Translations$student$pilo$conversation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Opening your chat…'
+	String get opening => 'Opening your chat…';
+
+	/// en: 'Hints, not answers'
+	String get hints => 'Hints, not answers';
+
+	/// en: 'Go to the question'
+	String get goToQuestion => 'Go to the question';
+
+	/// en: 'Talk instead'
+	String get talkInstead => 'Talk instead';
+
+	/// en: 'What are we learning today?'
+	String get helloTitle => 'What are we learning today?';
+
+	/// en: 'What are we learning, {name}?'
+	String helloTitleName({required Object name}) => 'What are we learning, ${name}?';
+
+	/// en: 'Ask about your homework, a chapter, or something you got wrong.'
+	String get helloSub => 'Ask about your homework, a chapter, or something you got wrong.';
+
+	/// en: 'Nothing in this chat yet. Ask Pilo below.'
+	String get empty => 'Nothing in this chat yet. Ask Pilo below.';
+
+	/// en: 'Hint {hint}'
+	String hint({required Object hint}) => 'Hint ${hint}';
+
+	/// en: 'Pilo is thinking'
+	String get thinking => 'Pilo is thinking';
+}
+
+// Path: student.pilo.errors
+class Translations$student$pilo$errors$en {
+	Translations$student$pilo$errors$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Couldn't load your chats. Check your connection and try again.'
+	String get chats => 'Couldn\'t load your chats. Check your connection and try again.';
+
+	/// en: 'Couldn't open this chat. Check your connection and try again.'
+	String get thread => 'Couldn\'t open this chat. Check your connection and try again.';
+
+	/// en: 'This chat isn't here any more.'
+	String get chatMissing => 'This chat isn\'t here any more.';
+
+	/// en: 'Couldn't send your message. Check your connection and try again.'
+	String get send => 'Couldn\'t send your message. Check your connection and try again.';
+
+	/// en: 'Couldn't load your practice sets. Check your connection and try again.'
+	String get context => 'Couldn\'t load your practice sets. Check your connection and try again.';
+
+	/// en: 'Couldn't load this question. Check your connection and try again.'
+	String get question => 'Couldn\'t load this question. Check your connection and try again.';
+
+	/// en: 'This question isn't here any more.'
+	String get questionMissing => 'This question isn\'t here any more.';
+
+	/// en: 'Couldn't send that. Check your connection and try again.'
+	String get sendFailed => 'Couldn\'t send that. Check your connection and try again.';
+
+	/// en: 'Couldn't send it to your teacher. Check your connection and try again.'
+	String get doubt => 'Couldn\'t send it to your teacher. Check your connection and try again.';
+
+	/// en: 'Couldn't add the photo. Check your connection and try again.'
+	String get photo => 'Couldn\'t add the photo. Check your connection and try again.';
+
+	/// en: 'Write what you want to ask.'
+	String get writeQuestion => 'Write what you want to ask.';
+}
+
+// Path: student.pilo.escalation
+class Translations$student$pilo$escalation$en {
+	Translations$student$pilo$escalation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sent to your teacher'
+	String get sent => 'Sent to your teacher';
+
+	/// en: 'Your teacher can help with this'
+	String get canHelp => 'Your teacher can help with this';
+
+	/// en: 'Sending…'
+	String get sending => 'Sending…';
+
+	/// en: 'Send to my teacher'
+	String get sendMine => 'Send to my teacher';
+
+	/// en: 'Ask in Doubts'
+	String get askDoubts => 'Ask in Doubts';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'Couldn't send it. Try again.'
+	String get failed => 'Couldn\'t send it. Try again.';
+
+	/// en: 'Open My doubts'
+	String get openDoubts => 'Open My doubts';
+}
+
+// Path: student.pilo.format
+class Translations$student$pilo$format$en {
+	Translations$student$pilo$format$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$student$pilo$format$due$en due = Translations$student$pilo$format$due$en.internal(_root);
+	late final Translations$student$pilo$format$about$en about = Translations$student$pilo$format$about$en.internal(_root);
+
+	/// en: '(one) {{n} question} (other) {{n} questions}'
+	String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} question',
+		other: '${n} questions',
+	);
+
+	/// en: '(one) {{n} mark} (other) {{n} marks}'
+	String marks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} mark',
+		other: '${n} marks',
+	);
+
+	/// en: 'after your doubt'
+	String get afterDoubt => 'after your doubt';
+
+	/// en: 'Handed in'
+	String get handedIn => 'Handed in';
+}
+
+// Path: student.pilo.page
+class Translations$student$pilo$page$en {
+	Translations$student$pilo$page$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your chats'
+	String get chatsTitle => 'Your chats';
+
+	/// en: 'Typed and spoken, with what came of each'
+	String get chatsSub => 'Typed and spoken, with what came of each';
+
+	/// en: 'Practice and Pilo'
+	String get sideTitle => 'Practice and Pilo';
+
+	/// en: 'Practice sets, your time today and how Pilo works'
+	String get sideSub => 'Practice sets, your time today and how Pilo works';
+
+	/// en: 'Practice sets and how Pilo works'
+	String get sideButton => 'Practice sets and how Pilo works';
+}
+
+// Path: student.pilo.question
+class Translations$student$pilo$question$en {
+	Translations$student$pilo$question$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$student$pilo$question$chat$en chat = Translations$student$pilo$question$chat$en.internal(_root);
+	late final Translations$student$pilo$question$handoff$en handoff = Translations$student$pilo$question$handoff$en.internal(_root);
+	late final Translations$student$pilo$question$note$en note = Translations$student$pilo$question$note$en.internal(_root);
+	late final Translations$student$pilo$question$page$en page = Translations$student$pilo$question$page$en.internal(_root);
+	late final Translations$student$pilo$question$side$en side = Translations$student$pilo$question$side$en.internal(_root);
+	late final Translations$student$pilo$question$voice$en voice = Translations$student$pilo$question$voice$en.internal(_root);
+}
+
+// Path: student.pilo.side
+class Translations$student$pilo$side$en {
+	Translations$student$pilo$side$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Practice sets'
+	String get setsTitle => 'Practice sets';
+
+	/// en: 'From your teachers, sent for you.'
+	String get setsSub => 'From your teachers, sent for you.';
+
+	/// en: 'No practice sets from your teachers right now.'
+	String get setsEmpty => 'No practice sets from your teachers right now.';
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Not tracked yet'
+	String get notTracked => 'Not tracked yet';
+
+	/// en: 'Your minutes with Pilo, against your school's daily limit, show here once Pilo is connected.'
+	String get todayHelp => 'Your minutes with Pilo, against your school\'s daily limit, show here once Pilo is connected.';
+
+	/// en: 'How Pilo works'
+	String get how => 'How Pilo works';
+
+	List<String> get rules => [
+		'On homework, Pilo gives hints and asks questions. It doesn\'t give answers.',
+		'In a test, Pilo is off if your teacher says so.',
+		'When hints aren\'t enough, Pilo offers to pass your doubt to your teacher. Nothing goes without your OK.',
+		'Your chats are private. A teacher only sees one if you share it with a doubt.',
+	];
+
+	/// en: 'From {teacher}'
+	String from({required Object teacher}) => 'From ${teacher}';
+
+	/// en: 'From your teacher'
+	String get fromYours => 'From your teacher';
+
+	/// en: 'Continue'
+	String get resume => 'Continue';
+
+	/// en: 'Start'
+	String get start => 'Start';
+}
+
+// Path: student.pilo.suggestions
+class Translations$student$pilo$suggestions$en {
+	Translations$student$pilo$suggestions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Go over what I lost in {title}'
+	String lostTitle({required Object title}) => 'Go over what I lost in ${title}';
+
+	/// en: 'You got {score} of {total}'
+	String lostDetail({required Object score, required Object total}) => 'You got ${score} of ${total}';
+
+	/// en: 'Help me understand the marks I lost in {title}.'
+	String lostPrompt({required Object title}) => 'Help me understand the marks I lost in ${title}.';
+
+	/// en: 'Revise for {title}'
+	String reviseTitle({required Object title}) => 'Revise for ${title}';
+
+	/// en: 'Help me revise for {title}.'
+	String revisePrompt({required Object title}) => 'Help me revise for ${title}.';
+
+	/// en: 'Help me finish {title}'
+	String finishTitle({required Object title}) => 'Help me finish ${title}';
+
+	/// en: 'Help me start {title}'
+	String startTitle({required Object title}) => 'Help me start ${title}';
+
+	/// en: 'Help me finish {title}. Give me a hint, not the answer.'
+	String finishPrompt({required Object title}) => 'Help me finish ${title}. Give me a hint, not the answer.';
+
+	/// en: 'Help me start {title}. Give me a hint, not the answer.'
+	String startPrompt({required Object title}) => 'Help me start ${title}. Give me a hint, not the answer.';
+
+	/// en: 'Explain something from class'
+	String get explainTitle => 'Explain something from class';
+
+	/// en: 'Any chapter, in your language'
+	String get explainDetail => 'Any chapter, in your language';
+
+	/// en: 'Can you explain this from class in simple words: '
+	String get explainPrompt => 'Can you explain this from class in simple words: ';
+}
+
 // Path: student.profile.account
 class Translations$student$profile$account$en {
 	Translations$student$profile$account$en.internal(this._root);
@@ -12942,6 +13322,296 @@ class Translations$student$homework$week$label$en {
 	String some({required Object count, required Object names}) => '${count} due, ${names}';
 }
 
+// Path: student.pilo.chats.groups
+class Translations$student$pilo$chats$groups$en {
+	Translations$student$pilo$chats$groups$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+
+	/// en: 'Earlier'
+	String get earlier => 'Earlier';
+}
+
+// Path: student.pilo.format.due
+class Translations$student$pilo$format$due$en {
+	Translations$student$pilo$format$due$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No due date'
+	String get none => 'No due date';
+
+	/// en: 'Due today, {time}'
+	String todayAt({required Object time}) => 'Due today, ${time}';
+
+	/// en: 'Due tomorrow, {time}'
+	String tomorrowAt({required Object time}) => 'Due tomorrow, ${time}';
+
+	/// en: 'Closed yesterday'
+	String get closedYesterday => 'Closed yesterday';
+
+	/// en: 'Closed {date}'
+	String closed({required Object date}) => 'Closed ${date}';
+
+	/// en: 'Due {date}'
+	String on({required Object date}) => 'Due ${date}';
+}
+
+// Path: student.pilo.format.about
+class Translations$student$pilo$format$about$en {
+	Translations$student$pilo$format$about$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'about {n} min'
+	String minutes({required Object n}) => 'about ${n} min';
+
+	/// en: 'about {h} h'
+	String hours({required Object h}) => 'about ${h} h';
+
+	/// en: 'about {h} h {m} min'
+	String hoursMinutes({required Object h, required Object m}) => 'about ${h} h ${m} min';
+}
+
+// Path: student.pilo.question.chat
+class Translations$student$pilo$question$chat$en {
+	Translations$student$pilo$question$chat$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ask Pilo about this question.'
+	String get askAbout => 'Ask Pilo about this question.';
+
+	/// en: 'Pilo gives hints, not answers.'
+	String get hintsNot => 'Pilo gives hints, not answers.';
+
+	/// en: 'Pilo is thinking'
+	String get thinking => 'Pilo is thinking';
+
+	/// en: '{teacher} can help with this'
+	String canHelp({required Object teacher}) => '${teacher} can help with this';
+
+	/// en: 'Your teacher can help with this'
+	String get canHelpYours => 'Your teacher can help with this';
+
+	/// en: 'Ask {teacher}'
+	String ask({required Object teacher}) => 'Ask ${teacher}';
+
+	/// en: 'Ask Your teacher'
+	String get askYours => 'Ask Your teacher';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'hint {hint}'
+	String hint({required Object hint}) => 'hint ${hint}';
+
+	/// en: 'Pilo se poocho…'
+	String get input => 'Pilo se poocho…';
+
+	/// en: 'Send to Pilo'
+	String get sendToPilo => 'Send to Pilo';
+
+	late final Translations$student$pilo$question$chat$quick$en quick = Translations$student$pilo$question$chat$quick$en.internal(_root);
+}
+
+// Path: student.pilo.question.handoff
+class Translations$student$pilo$question$handoff$en {
+	Translations$student$pilo$question$handoff$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your question'
+	String get yourQuestion => 'Your question';
+
+	/// en: 'What do you want to ask {teacher}?'
+	String ask({required Object teacher}) => 'What do you want to ask ${teacher}?';
+
+	/// en: 'What do you want to ask Your teacher?'
+	String get askYours => 'What do you want to ask Your teacher?';
+
+	/// en: 'Pilo adds'
+	String get piloAdds => 'Pilo adds';
+
+	/// en: 'Share my chat with Pilo for this question'
+	String get share => 'Share my chat with Pilo for this question';
+
+	/// en: 'Nothing to share yet.'
+	String get nothingToShare => 'Nothing to share yet.';
+
+	/// en: 'Send to {teacher}'
+	String sendTo({required Object teacher}) => 'Send to ${teacher}';
+
+	/// en: 'Send to Your teacher'
+	String get sendToYours => 'Send to Your teacher';
+
+	/// en: 'Sending…'
+	String get sending => 'Sending…';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: '{teacher} replied. Read it below.'
+	String replied({required Object teacher}) => '${teacher} replied. Read it below.';
+
+	/// en: 'Your teacher replied. Read it below.'
+	String get repliedYours => 'Your teacher replied. Read it below.';
+
+	/// en: 'Sent to {teacher}. Their reply shows up here.'
+	String sent({required Object teacher}) => 'Sent to ${teacher}. Their reply shows up here.';
+
+	/// en: 'Sent to Your teacher. Their reply shows up here.'
+	String get sentYours => 'Sent to Your teacher. Their reply shows up here.';
+
+	/// en: 'Try the next question meanwhile'
+	String get tryNext => 'Try the next question meanwhile';
+}
+
+// Path: student.pilo.question.note
+class Translations$student$pilo$question$note$en {
+	Translations$student$pilo$question$note$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Answer so far: {summary}'
+	String answerSoFar({required Object summary}) => 'Answer so far: ${summary}';
+
+	/// en: 'With a photo of the working'
+	String get photo => 'With a photo of the working';
+
+	/// en: '(one) {Had {n} hint from Pilo} (other) {Had {n} hints from Pilo}'
+	String hints({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Had ${n} hint from Pilo',
+		other: 'Had ${n} hints from Pilo',
+	);
+}
+
+// Path: student.pilo.question.page
+class Translations$student$pilo$question$page$en {
+	Translations$student$pilo$question$page$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Opening the question…'
+	String get opening => 'Opening the question…';
+
+	/// en: 'Hints, not answers'
+	String get hints => 'Hints, not answers';
+
+	/// en: 'Tap the mic and talk'
+	String get tapTalk => 'Tap the mic and talk';
+
+	/// en: 'Chat'
+	String get chatTab => 'Chat';
+
+	/// en: 'Voice'
+	String get voiceTab => 'Voice';
+}
+
+// Path: student.pilo.question.side
+class Translations$student$pilo$question$side$en {
+	Translations$student$pilo$question$side$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Back to the work'
+	String get back => 'Back to the work';
+
+	/// en: 'Handed in, so this answer stays as it is. Pilo and {teacher} can still help you understand it.'
+	String readOnly({required Object teacher}) => 'Handed in, so this answer stays as it is. Pilo and ${teacher} can still help you understand it.';
+
+	/// en: 'Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.'
+	String get readOnlyYours => 'Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.';
+
+	/// en: 'Check'
+	String get check => 'Check';
+
+	/// en: 'Saved. Pilo will check it once it’s connected.'
+	String get saved => 'Saved. Pilo will check it once it’s connected.';
+
+	/// en: 'Couldn't save your answer. Check your connection and try again.'
+	String get saveFailed => 'Couldn\'t save your answer. Check your connection and try again.';
+
+	/// en: 'Your working'
+	String get working => 'Your working';
+
+	/// en: '{teacher} asks for your working on this one. Pilo reads it to see where you are.'
+	String workingAsked({required Object teacher}) => '${teacher} asks for your working on this one. Pilo reads it to see where you are.';
+
+	/// en: 'Your teacher asks for your working on this one. Pilo reads it to see where you are.'
+	String get workingAskedYours => 'Your teacher asks for your working on this one. Pilo reads it to see where you are.';
+
+	/// en: 'Optional. Pilo reads it to see where you are, and {teacher} sees it if you ask.'
+	String workingOptional({required Object teacher}) => 'Optional. Pilo reads it to see where you are, and ${teacher} sees it if you ask.';
+
+	/// en: 'Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.'
+	String get workingOptionalYours => 'Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.';
+
+	/// en: 'No photo of your working.'
+	String get noPhoto => 'No photo of your working.';
+
+	/// en: 'Question {number}'
+	String step({required Object number}) => 'Question ${number}';
+
+	/// en: ', done'
+	String get stepDone => ', done';
+
+	/// en: ', current'
+	String get stepCurrent => ', current';
+
+	/// en: 'Your teacher'
+	String get yourTeacher => 'Your teacher';
+}
+
+// Path: student.pilo.question.voice
+class Translations$student$pilo$question$voice$en {
+	Translations$student$pilo$question$voice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Talk it through with Pilo'
+	String get title => 'Talk it through with Pilo';
+
+	/// en: 'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.'
+	String get body => 'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.';
+
+	/// en: 'Use Chat instead'
+	String get useChat => 'Use Chat instead';
+
+	/// en: 'Pilo can't listen yet. Nothing was recorded or sent.'
+	String get tried => 'Pilo can\'t listen yet. Nothing was recorded or sent.';
+
+	/// en: 'Tap to talk, in any language. Nothing is submitted without your yes.'
+	String get prompt => 'Tap to talk, in any language. Nothing is submitted without your yes.';
+
+	/// en: 'Talk to Pilo'
+	String get mic => 'Talk to Pilo';
+}
+
 // Path: student.profile.family.code
 class Translations$student$profile$family$code$en {
 	Translations$student$profile$family$code$en.internal(this._root);
@@ -13725,6 +14395,24 @@ class Translations$teacherProfile$notify$events$billing$en {
 
 	/// en: 'Receipts, failed payments, trial ending'
 	String get detail => 'Receipts, failed payments, trial ending';
+}
+
+// Path: student.pilo.question.chat.quick
+class Translations$student$pilo$question$chat$quick$en {
+	Translations$student$pilo$question$chat$quick$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ek aur hint'
+	String get hint => 'Ek aur hint';
+
+	/// en: 'Yeh kyun?'
+	String get why => 'Yeh kyun?';
+
+	/// en: 'Teacher se poochna hai'
+	String get ask => 'Teacher se poochna hai';
 }
 
 // Path: student.profile.family.list.relations
@@ -15907,6 +16595,160 @@ extension on Translations {
 			'student.homework.week.label.dayToday' => ({required Object date, required Object what}) => '${date}, today: ${what}',
 			'student.homework.week.label.nothing' => 'nothing due',
 			'student.homework.week.label.some' => ({required Object count, required Object names}) => '${count} due, ${names}',
+			'student.pilo.chats.empty' => 'No chats yet. What you ask Pilo shows up here.',
+			'student.pilo.chats.newChat' => 'New chat',
+			'student.pilo.chats.groups.today' => 'Today',
+			'student.pilo.chats.groups.yesterday' => 'Yesterday',
+			'student.pilo.chats.groups.earlier' => 'Earlier',
+			'student.pilo.chats.untitledVoice' => 'Talk with Pilo',
+			'student.pilo.chats.untitledChat' => 'Chat with Pilo',
+			'student.pilo.chats.talkWhen' => ({required Object when}) => 'Talk · ${when}',
+			'student.pilo.composer.close' => 'Close',
+			'student.pilo.composer.addPhoto' => 'Add a photo',
+			'student.pilo.composer.hint' => 'Ask Pilo, in any language',
+			'student.pilo.composer.talk' => 'Talk',
+			'student.pilo.composer.footer' => 'Pilo gives hints, not answers. It asks before passing anything to your teacher.',
+			'student.pilo.composer.sendTip' => 'Send (Enter)',
+			'student.pilo.composer.send' => 'Send',
+			'student.pilo.connection.reply' => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved here. If you\'re stuck now, ask your teacher from Doubts.',
+			'student.pilo.connection.photo' => 'Pilo reads photos of your working once it\'s connected. For now, type where you got stuck, or ask your teacher from Doubts.',
+			'student.pilo.connection.voice' => 'Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.',
+			'student.pilo.connection.sets' => 'Pilo can make practice sets from the marks you lost once it is connected.',
+			'student.pilo.connection.question' => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved. You can ask your teacher instead.',
+			'student.pilo.connection.voicePane' => 'Pilo\'s voice isn\'t connected yet, so it can\'t listen or speak. Use Chat to save your questions, or ask your teacher.',
+			'student.pilo.conversation.opening' => 'Opening your chat…',
+			'student.pilo.conversation.hints' => 'Hints, not answers',
+			'student.pilo.conversation.goToQuestion' => 'Go to the question',
+			'student.pilo.conversation.talkInstead' => 'Talk instead',
+			'student.pilo.conversation.helloTitle' => 'What are we learning today?',
+			'student.pilo.conversation.helloTitleName' => ({required Object name}) => 'What are we learning, ${name}?',
+			'student.pilo.conversation.helloSub' => 'Ask about your homework, a chapter, or something you got wrong.',
+			'student.pilo.conversation.empty' => 'Nothing in this chat yet. Ask Pilo below.',
+			'student.pilo.conversation.hint' => ({required Object hint}) => 'Hint ${hint}',
+			'student.pilo.conversation.thinking' => 'Pilo is thinking',
+			'student.pilo.errors.chats' => 'Couldn\'t load your chats. Check your connection and try again.',
+			'student.pilo.errors.thread' => 'Couldn\'t open this chat. Check your connection and try again.',
+			'student.pilo.errors.chatMissing' => 'This chat isn\'t here any more.',
+			'student.pilo.errors.send' => 'Couldn\'t send your message. Check your connection and try again.',
+			'student.pilo.errors.context' => 'Couldn\'t load your practice sets. Check your connection and try again.',
+			'student.pilo.errors.question' => 'Couldn\'t load this question. Check your connection and try again.',
+			'student.pilo.errors.questionMissing' => 'This question isn\'t here any more.',
+			'student.pilo.errors.sendFailed' => 'Couldn\'t send that. Check your connection and try again.',
+			'student.pilo.errors.doubt' => 'Couldn\'t send it to your teacher. Check your connection and try again.',
+			'student.pilo.errors.photo' => 'Couldn\'t add the photo. Check your connection and try again.',
+			'student.pilo.errors.writeQuestion' => 'Write what you want to ask.',
+			'student.pilo.escalation.sent' => 'Sent to your teacher',
+			'student.pilo.escalation.canHelp' => 'Your teacher can help with this',
+			'student.pilo.escalation.sending' => 'Sending…',
+			'student.pilo.escalation.sendMine' => 'Send to my teacher',
+			'student.pilo.escalation.askDoubts' => 'Ask in Doubts',
+			'student.pilo.escalation.notNow' => 'Not now',
+			'student.pilo.escalation.failed' => 'Couldn\'t send it. Try again.',
+			'student.pilo.escalation.openDoubts' => 'Open My doubts',
+			'student.pilo.format.due.none' => 'No due date',
+			'student.pilo.format.due.todayAt' => ({required Object time}) => 'Due today, ${time}',
+			'student.pilo.format.due.tomorrowAt' => ({required Object time}) => 'Due tomorrow, ${time}',
+			'student.pilo.format.due.closedYesterday' => 'Closed yesterday',
+			'student.pilo.format.due.closed' => ({required Object date}) => 'Closed ${date}',
+			'student.pilo.format.due.on' => ({required Object date}) => 'Due ${date}',
+			'student.pilo.format.about.minutes' => ({required Object n}) => 'about ${n} min',
+			'student.pilo.format.about.hours' => ({required Object h}) => 'about ${h} h',
+			'student.pilo.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'about ${h} h ${m} min',
+			'student.pilo.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} question', other: '${n} questions', ), 
+			'student.pilo.format.marks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} mark', other: '${n} marks', ), 
+			'student.pilo.format.afterDoubt' => 'after your doubt',
+			'student.pilo.format.handedIn' => 'Handed in',
+			'student.pilo.page.chatsTitle' => 'Your chats',
+			'student.pilo.page.chatsSub' => 'Typed and spoken, with what came of each',
+			'student.pilo.page.sideTitle' => 'Practice and Pilo',
+			'student.pilo.page.sideSub' => 'Practice sets, your time today and how Pilo works',
+			'student.pilo.page.sideButton' => 'Practice sets and how Pilo works',
+			'student.pilo.question.chat.askAbout' => 'Ask Pilo about this question.',
+			'student.pilo.question.chat.hintsNot' => 'Pilo gives hints, not answers.',
+			'student.pilo.question.chat.thinking' => 'Pilo is thinking',
+			'student.pilo.question.chat.canHelp' => ({required Object teacher}) => '${teacher} can help with this',
+			'student.pilo.question.chat.canHelpYours' => 'Your teacher can help with this',
+			'student.pilo.question.chat.ask' => ({required Object teacher}) => 'Ask ${teacher}',
+			'student.pilo.question.chat.askYours' => 'Ask Your teacher',
+			'student.pilo.question.chat.notNow' => 'Not now',
+			'student.pilo.question.chat.hint' => ({required Object hint}) => 'hint ${hint}',
+			'student.pilo.question.chat.input' => 'Pilo se poocho…',
+			'student.pilo.question.chat.sendToPilo' => 'Send to Pilo',
+			'student.pilo.question.chat.quick.hint' => 'Ek aur hint',
+			'student.pilo.question.chat.quick.why' => 'Yeh kyun?',
+			'student.pilo.question.chat.quick.ask' => 'Teacher se poochna hai',
+			'student.pilo.question.handoff.yourQuestion' => 'Your question',
+			'student.pilo.question.handoff.ask' => ({required Object teacher}) => 'What do you want to ask ${teacher}?',
+			'student.pilo.question.handoff.askYours' => 'What do you want to ask Your teacher?',
+			'student.pilo.question.handoff.piloAdds' => 'Pilo adds',
+			'student.pilo.question.handoff.share' => 'Share my chat with Pilo for this question',
+			'student.pilo.question.handoff.nothingToShare' => 'Nothing to share yet.',
+			'student.pilo.question.handoff.sendTo' => ({required Object teacher}) => 'Send to ${teacher}',
+			'student.pilo.question.handoff.sendToYours' => 'Send to Your teacher',
+			'student.pilo.question.handoff.sending' => 'Sending…',
+			'student.pilo.question.handoff.notNow' => 'Not now',
+			'student.pilo.question.handoff.replied' => ({required Object teacher}) => '${teacher} replied. Read it below.',
+			'student.pilo.question.handoff.repliedYours' => 'Your teacher replied. Read it below.',
+			'student.pilo.question.handoff.sent' => ({required Object teacher}) => 'Sent to ${teacher}. Their reply shows up here.',
+			'student.pilo.question.handoff.sentYours' => 'Sent to Your teacher. Their reply shows up here.',
+			'student.pilo.question.handoff.tryNext' => 'Try the next question meanwhile',
+			'student.pilo.question.note.answerSoFar' => ({required Object summary}) => 'Answer so far: ${summary}',
+			'student.pilo.question.note.photo' => 'With a photo of the working',
+			'student.pilo.question.note.hints' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Had ${n} hint from Pilo', other: 'Had ${n} hints from Pilo', ), 
+			'student.pilo.question.page.opening' => 'Opening the question…',
+			'student.pilo.question.page.hints' => 'Hints, not answers',
+			'student.pilo.question.page.tapTalk' => 'Tap the mic and talk',
+			'student.pilo.question.page.chatTab' => 'Chat',
+			'student.pilo.question.page.voiceTab' => 'Voice',
+			'student.pilo.question.side.back' => 'Back to the work',
+			'student.pilo.question.side.readOnly' => ({required Object teacher}) => 'Handed in, so this answer stays as it is. Pilo and ${teacher} can still help you understand it.',
+			'student.pilo.question.side.readOnlyYours' => 'Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.',
+			'student.pilo.question.side.check' => 'Check',
+			'student.pilo.question.side.saved' => 'Saved. Pilo will check it once it’s connected.',
+			'student.pilo.question.side.saveFailed' => 'Couldn\'t save your answer. Check your connection and try again.',
+			'student.pilo.question.side.working' => 'Your working',
+			'student.pilo.question.side.workingAsked' => ({required Object teacher}) => '${teacher} asks for your working on this one. Pilo reads it to see where you are.',
+			'student.pilo.question.side.workingAskedYours' => 'Your teacher asks for your working on this one. Pilo reads it to see where you are.',
+			'student.pilo.question.side.workingOptional' => ({required Object teacher}) => 'Optional. Pilo reads it to see where you are, and ${teacher} sees it if you ask.',
+			'student.pilo.question.side.workingOptionalYours' => 'Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.',
+			'student.pilo.question.side.noPhoto' => 'No photo of your working.',
+			'student.pilo.question.side.step' => ({required Object number}) => 'Question ${number}',
+			'student.pilo.question.side.stepDone' => ', done',
+			'student.pilo.question.side.stepCurrent' => ', current',
+			'student.pilo.question.side.yourTeacher' => 'Your teacher',
+			'student.pilo.question.voice.title' => 'Talk it through with Pilo',
+			'student.pilo.question.voice.body' => 'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.',
+			'student.pilo.question.voice.useChat' => 'Use Chat instead',
+			'student.pilo.question.voice.tried' => 'Pilo can\'t listen yet. Nothing was recorded or sent.',
+			'student.pilo.question.voice.prompt' => 'Tap to talk, in any language. Nothing is submitted without your yes.',
+			'student.pilo.question.voice.mic' => 'Talk to Pilo',
+			'student.pilo.side.setsTitle' => 'Practice sets',
+			'student.pilo.side.setsSub' => 'From your teachers, sent for you.',
+			'student.pilo.side.setsEmpty' => 'No practice sets from your teachers right now.',
+			'student.pilo.side.today' => 'Today',
+			'student.pilo.side.notTracked' => 'Not tracked yet',
+			'student.pilo.side.todayHelp' => 'Your minutes with Pilo, against your school\'s daily limit, show here once Pilo is connected.',
+			'student.pilo.side.how' => 'How Pilo works',
+			'student.pilo.side.rules.0' => 'On homework, Pilo gives hints and asks questions. It doesn\'t give answers.',
+			'student.pilo.side.rules.1' => 'In a test, Pilo is off if your teacher says so.',
+			'student.pilo.side.rules.2' => 'When hints aren\'t enough, Pilo offers to pass your doubt to your teacher. Nothing goes without your OK.',
+			'student.pilo.side.rules.3' => 'Your chats are private. A teacher only sees one if you share it with a doubt.',
+			'student.pilo.side.from' => ({required Object teacher}) => 'From ${teacher}',
+			'student.pilo.side.fromYours' => 'From your teacher',
+			'student.pilo.side.resume' => 'Continue',
+			'student.pilo.side.start' => 'Start',
+			'student.pilo.suggestions.lostTitle' => ({required Object title}) => 'Go over what I lost in ${title}',
+			'student.pilo.suggestions.lostDetail' => ({required Object score, required Object total}) => 'You got ${score} of ${total}',
+			'student.pilo.suggestions.lostPrompt' => ({required Object title}) => 'Help me understand the marks I lost in ${title}.',
+			'student.pilo.suggestions.reviseTitle' => ({required Object title}) => 'Revise for ${title}',
+			'student.pilo.suggestions.revisePrompt' => ({required Object title}) => 'Help me revise for ${title}.',
+			'student.pilo.suggestions.finishTitle' => ({required Object title}) => 'Help me finish ${title}',
+			'student.pilo.suggestions.startTitle' => ({required Object title}) => 'Help me start ${title}',
+			'student.pilo.suggestions.finishPrompt' => ({required Object title}) => 'Help me finish ${title}. Give me a hint, not the answer.',
+			'student.pilo.suggestions.startPrompt' => ({required Object title}) => 'Help me start ${title}. Give me a hint, not the answer.',
+			'student.pilo.suggestions.explainTitle' => 'Explain something from class',
+			'student.pilo.suggestions.explainDetail' => 'Any chapter, in your language',
+			'student.pilo.suggestions.explainPrompt' => 'Can you explain this from class in simple words: ',
 			'student.profile.account.title' => 'Account',
 			'student.profile.account.thisDevice' => 'Signed in on this device',
 			'student.profile.account.deviceHelp' => 'Signed-in devices aren’t listed yet.',
@@ -16170,6 +17012,8 @@ extension on Translations {
 			'student.today.homework.continueWork' => 'Continue',
 			'student.today.homework.continueQ' => ({required Object n}) => 'Continue with Q${n}',
 			'student.today.line.join' => '. ',
+			_ => null,
+		} ?? switch (path) {
 			'student.today.line.end' => '.',
 			'student.today.line.none' => 'Nothing due this week',
 			'student.today.line.allHandedIn' => 'Everything due this week is handed in',
@@ -16324,8 +17168,6 @@ extension on Translations {
 			'student.work.result.question.notMarkedYet' => 'Not marked yet.',
 			'student.work.result.question.rightAnswer' => 'Right answer',
 			'student.work.result.question.partRight' => ({required Object marks, required Object points}) => 'Part of it is right: ${marks} of ${points}',
-			_ => null,
-		} ?? switch (path) {
 			'student.work.result.question.partNotAll' => 'Not all of it matched the answer',
 			'student.work.result.question.noMatch' => 'Didn\'t match the answer this time',
 			'student.work.result.question.answerKey' => ({required Object answer}) => 'Answer: ${answer}',
@@ -16684,6 +17526,8 @@ extension on Translations {
 			'zuro.picker.back' => 'Back',
 			'zuro.picker.tryAgain' => 'Try again',
 			'zuro.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} student', other: '${n} students', ), 
+			_ => null,
+		} ?? switch (path) {
 			'zuro.status.ready' => 'Ready',
 			'zuro.status.reading' => 'Reading your message',
 			'zuro.status.writing' => 'Writing',

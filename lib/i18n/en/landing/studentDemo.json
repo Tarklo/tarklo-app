@@ -1,0 +1,10 @@
+{
+  "place": "Physics · Question 4 of 10",
+  "time": "About 3 min",
+  "question": "A wire has resistance {resistance} and carries {current}. What is the voltage across it?",
+  "reply": {
+    "right": "Yes. 0.5 × 12 = 6, so the voltage is 6 V. Nicely done.",
+    "close": "Close. You divided 12 by 0.5. Try multiplying instead: V = I × R.",
+    "miss": "Not quite. Which formula links V, I and R?"
+  }
+}

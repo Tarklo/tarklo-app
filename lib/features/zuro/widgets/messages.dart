@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -27,6 +28,7 @@ class TeacherBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuro.thread;
     return Align(
       alignment: Alignment.centerRight,
       child: ConstrainedBox(
@@ -55,11 +57,11 @@ class TeacherBubble extends StatelessWidget {
               ),
             ),
             switch (item.status) {
-              SendStatus.sending => _status(context, 'Sending…', spinner: true),
-              SendStatus.stopped => _status(context, 'Stopped. Zuro won’t answer this one.'),
+              SendStatus.sending => _status(context, l.sending, spinner: true),
+              SendStatus.stopped => _status(context, l.stoppedMine),
               SendStatus.failed => Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: ZuroInlineError(message: item.error ?? sendError, actionLabel: 'Try again', onAction: () => context.read<ZuroCubit>().retrySend(item.key)),
+                child: ZuroInlineError(message: item.error ?? sendError, actionLabel: l.tryAgain, onAction: () => context.read<ZuroCubit>().retrySend(item.key)),
               ),
               SendStatus.sent => const SizedBox.shrink(),
             },
@@ -134,6 +136,7 @@ class _ZuroBubbleState extends State<ZuroBubble> {
     final paragraphs = m.text.split(RegExp(r'\n\s*\n')).map((p) => p.trim()).where((p) => p.isNotEmpty).toList();
     final docs = context.select((ZuroCubit c) => c.state.docs);
     final cubit = context.read<ZuroCubit>();
+    final l = context.t.zuro.thread;
     return _ZuroRow(
       available: widget.available,
       child: MouseRegion(
@@ -175,16 +178,16 @@ class _ZuroBubbleState extends State<ZuroBubble> {
                     children: [
                       TkIconButton(
                         icon: LucideIcons.copy,
-                        label: 'Copy',
+                        label: l.copy,
                         size: 30,
                         onPressed: () {
                           Clipboard.setData(ClipboardData(text: m.text));
-                          TkToast.show(context, 'Copied');
+                          TkToast.show(context, l.copied);
                         },
                       ),
                       TkIconButton(
                         icon: LucideIcons.refreshCw,
-                        label: 'Try again',
+                        label: l.tryAgain,
                         size: 30,
                         onPressed: () {
                           setState(() => _notice = true);
@@ -219,6 +222,7 @@ class _SourceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuro.thread;
     Widget chip(bool hovered) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
       decoration: BoxDecoration(color: tk.paperSunk, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
@@ -237,8 +241,17 @@ class _SourceChip extends StatelessWidget {
         ],
       ),
     );
-    if (onTap == null) return Semantics(label: 'Source: $label', child: chip(false));
-    return TkPressable(onTap: onTap, semanticLabel: 'Source: $label. Show the document', builder: (context, s) => chip(s.hovered));
+    if (onTap == null) {
+      return Semantics(
+        label: l.source(label: label),
+        child: chip(false),
+      );
+    }
+    return TkPressable(
+      onTap: onTap,
+      semanticLabel: l.sourceOpen(label: label),
+      builder: (context, s) => chip(s.hovered),
+    );
   }
 }
 
@@ -259,6 +272,7 @@ class _ZuroStepsState extends State<ZuroSteps> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuro.thread;
     final n = widget.steps.length;
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -271,7 +285,7 @@ class _ZuroStepsState extends State<ZuroSteps> {
         children: [
           TkPressable(
             onTap: () => setState(() => _open = !_open),
-            semanticLabel: _open ? 'Hide how Zuro did it' : 'Show how Zuro did it',
+            semanticLabel: _open ? l.hideSteps : l.showSteps,
             pressScale: 1,
             focusRadius: 14,
             builder: (context, s) => AnimatedContainer(
@@ -283,7 +297,10 @@ class _ZuroStepsState extends State<ZuroSteps> {
                   Icon(LucideIcons.listChecks, size: 15, color: tk.inkMuted),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text('How Zuro did it · ${tkCount(n, 'step', 'steps')}', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                    child: Text(
+                      l.stepsHeader(steps: l.steps(n: n)),
+                      style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                    ),
                   ),
                   AnimatedRotation(
                     turns: _open ? .5 : 0,
@@ -359,7 +376,7 @@ class TypingBubble extends StatelessWidget {
     available: available,
     child: Semantics(
       liveRegion: true,
-      label: 'Zuro is reading your message',
+      label: context.t.zuro.thread.readingNote,
       child: const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: TkTypingDots()),
     ),
   );
@@ -377,6 +394,7 @@ class StreamingBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final cubit = context.read<ZuroCubit>();
+    final l = context.t.zuro.thread;
     final writing = item.status == ReplyStatus.streaming;
     return _ZuroRow(
       available: available,
@@ -399,9 +417,9 @@ class StreamingBubble extends StatelessWidget {
             if (item.card != null) ResultCard(card: item.card!, onUnavailable: cubit.zuroUnavailable),
             switch (item.status) {
               ReplyStatus.streaming => const SizedBox.shrink(),
-              ReplyStatus.stopped => _note(context, 'Stopped. Zuro may still finish this in the background; reopen the chat to see it.'),
-              ReplyStatus.cutOff => _note(context, 'The connection dropped before Zuro finished. Reopen the chat in a moment to see the full reply.'),
-              ReplyStatus.failed => const ZuroInlineError(message: "Zuro couldn't finish this reply. Please ask again."),
+              ReplyStatus.stopped => _note(context, l.stoppedNote),
+              ReplyStatus.cutOff => _note(context, l.cutOffNote),
+              ReplyStatus.failed => ZuroInlineError(message: l.failed),
             },
           ],
         ),

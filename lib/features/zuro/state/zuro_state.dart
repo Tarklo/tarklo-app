@@ -1,4 +1,5 @@
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'zuro_models.dart';
 
@@ -89,7 +90,7 @@ class ZuroState {
   /// The chips Zuro uses for the open chat (or the new one).
   List<ContextChip> get context => isNewChat ? draftContext : (current?.context ?? const []);
 
-  String get title => isNewChat ? newChatTitle : (current?.title ?? '');
+  String get title => isNewChat ? t.zuro.chats.newChat : chatTitleText(current?.title ?? '');
 
   /// The greeting shows until the first message of a new chat is on its way.
   bool get showGreeting => isNewChat && items.isEmpty;

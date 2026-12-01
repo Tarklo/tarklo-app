@@ -7,6 +7,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -485,4 +487,80 @@ class LandingRulePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant LandingRulePainter old) => old.line != line || old.gap != gap || old.start != start || old.margin != margin || old.marginX != marginX;
+}
+
+/// A row whose children share the tallest one's height. Unlike IntrinsicHeight + Row it
+/// measures children by really laying them out, so a title that wraps to two lines can't
+/// leave a block shorter than its content.
+class LandingEqualHeightRow extends MultiChildRenderObjectWidget {
+  const LandingEqualHeightRow({super.key, required this.gap, required this.flexes, required super.children});
+
+  final double gap;
+  final List<int> flexes;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderEqualHeightRow(gap, flexes);
+
+  @override
+  void updateRenderObject(BuildContext context, covariant RenderObject renderObject) {
+    (renderObject as _RenderEqualHeightRow)
+      ..gap = gap
+      ..flexes = flexes;
+  }
+}
+
+class _RenderEqualHeightRow extends RenderBox
+    with ContainerRenderObjectMixin<RenderBox, ContainerBoxParentData<RenderBox>>, RenderBoxContainerDefaultsMixin<RenderBox, ContainerBoxParentData<RenderBox>> {
+  _RenderEqualHeightRow(this._gap, this._flexes);
+
+  double _gap;
+  List<int> _flexes;
+
+  set gap(double v) {
+    if (v == _gap) return;
+    _gap = v;
+    markNeedsLayout();
+  }
+
+  set flexes(List<int> v) {
+    if (listEquals(v, _flexes)) return;
+    _flexes = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! MultiChildLayoutParentData) child.parentData = MultiChildLayoutParentData();
+  }
+
+  List<double> _widths(double maxWidth) {
+    final total = _flexes.fold<int>(0, (a, b) => a + b);
+    final free = maxWidth - _gap * (_flexes.length - 1);
+    return [for (final f in _flexes) free * f / total];
+  }
+
+  @override
+  void performLayout() {
+    final widths = _widths(constraints.maxWidth);
+    var height = 0.0;
+    var i = 0;
+    for (var c = firstChild; c != null; c = childAfter(c), i++) {
+      c.layout(BoxConstraints.tightFor(width: widths[i]), parentUsesSize: true);
+      height = math.max(height, c.size.height);
+    }
+    var x = 0.0;
+    i = 0;
+    for (var c = firstChild; c != null; c = childAfter(c), i++) {
+      if (c.size.height != height) c.layout(BoxConstraints.tight(Size(widths[i], height)), parentUsesSize: true);
+      (c.parentData! as ContainerBoxParentData<RenderBox>).offset = Offset(x, 0);
+      x += widths[i] + _gap;
+    }
+    size = constraints.constrain(Size(constraints.maxWidth, height));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }

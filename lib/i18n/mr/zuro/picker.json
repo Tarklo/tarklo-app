@@ -1,0 +1,25 @@
+{
+  "aClass": "एक वर्ग",
+  "aStudent": "एक विद्यार्थी",
+  "anAssignment": "एक असाइनमेंट",
+  "aDocument": "एक दस्तऐवज",
+  "pickClassForStudent": "एक विद्यार्थी · त्याचा वर्ग निवडा",
+  "pickClassForAssignment": "एक असाइनमेंट · वर्ग निवडा",
+  "pickClass": "वर्ग निवडा",
+  "noClasses": "अजून वर्ग नाहीत. वर्ग विभागात एक तयार करा.",
+  "studentsIn": "{name} मधील विद्यार्थी",
+  "noStudents": "{name} मध्ये अजून विद्यार्थी नाहीत.",
+  "rollNo": "रोल नं. {rollNo}",
+  "assignmentsIn": "{name} मधील असाइनमेंट",
+  "noAssignments": "{name} मध्ये अजून असाइनमेंट नाहीत.",
+  "draft": "मसुदा",
+  "documents": "तुमचे दस्तऐवज",
+  "noDocuments": "अजून दस्तऐवज नाहीत.",
+  "uploadFile": "फाइल अपलोड करा",
+  "back": "मागे",
+  "tryAgain": "पुन्हा प्रयत्न करा",
+  "students": {
+    "one": "{n} विद्यार्थी",
+    "other": "{n} विद्यार्थी"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "chatsLoad": "Couldn't load your chats. Check your connection and try again.",
+  "threadLoad": "Couldn't open this chat. Check your connection and try again.",
+  "chatMissing": "This chat isn't here any more. It may have been deleted.",
+  "send": "Couldn't send your message. Check your connection and try again.",
+  "contextSave": "Couldn't update what Zuro is using. Check your connection and try again.",
+  "rename": "Couldn't rename the chat. Check your connection and try again.",
+  "delete": "Couldn't delete the chat. Check your connection and try again.",
+  "docsLoad": "Couldn't load your documents. Check your connection and try again.",
+  "classesLoad": "Couldn't load your classes. Check your connection and try again.",
+  "studentsLoad": "Couldn't load the students. Check your connection and try again.",
+  "assignmentsLoad": "Couldn't load the assignments. Check your connection and try again.",
+  "upload": "Couldn't upload {name}. Check your connection and try again.",
+  "deleteDoc": "Couldn't delete {name}. Check your connection and try again."
+}

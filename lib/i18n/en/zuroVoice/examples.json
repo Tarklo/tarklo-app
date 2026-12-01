@@ -1,0 +1,22 @@
+{
+  "test": {
+    "gloss": "Make an electricity test for tomorrow",
+    "what": "Zuro picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”."
+  },
+  "attendance": {
+    "gloss": "Take attendance, everyone is here",
+    "what": "Zuro matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”."
+  },
+  "remind": {
+    "gloss": "Remind everyone who hasn’t handed in",
+    "what": "Zuro finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”."
+  },
+  "report": {
+    "gloss": "How is my class doing?",
+    "what": "Read only. Zuro speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm."
+  },
+  "doubts": {
+    "gloss": "Where are students getting stuck?",
+    "what": "Read only. Zuro speaks back where students are stuck, from Doubts, with a button to open them."
+  }
+}

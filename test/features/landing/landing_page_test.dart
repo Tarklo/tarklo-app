@@ -9,6 +9,8 @@ import 'package:tarklo/features/landing/widgets/scripted_chat.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../zuro/language_helpers.dart' show problemsIn;
+
 Widget _app({bool reduced = false, bool evening = false}) {
   final router = GoRouter(
     initialLocation: '/welcome',
@@ -170,11 +172,11 @@ void main() {
 
   _landingTest('the switch shows Zuro to teachers and Pilo to students, never both', (tester) async {
     await _open(tester, const Size(1440, 900));
-    await _bringToMiddle(tester, find.text("I'm a student"));
+    await _bringToMiddle(tester, find.text(_en.audience.student));
     expect(find.text(_en.ais.zuroTag), findsOneWidget);
     expect(find.text(_en.ais.piloTag), findsNothing);
 
-    await tester.tap(find.text("I'm a student"));
+    await tester.tap(find.text(_en.audience.student));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text(_en.ais.piloTag), findsOneWidget);
@@ -206,7 +208,7 @@ void main() {
   });
 
   _landingTest('a scripted chat plays once on the wireframe schedule', (tester) async {
-    final playback = ChatPlayback(zuroChat);
+    final playback = ChatPlayback(() => zuroChat);
     addTearDown(playback.dispose);
     playback.play(reduced: false);
     await tester.pump(const Duration(milliseconds: 200));
@@ -221,4 +223,60 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(playback.visible, zuroChat.length);
   });
+
+  for (final lang in const [AppLocale.hi, AppLocale.mr, AppLocale.ta]) {
+    for (final size in const [Size(1440, 900), Size(380, 800)]) {
+      _landingTest('the demo, the chats and the feature blocks are in ${lang.name} at ${size.width.toInt()}px', (tester) async {
+        configurePlurals();
+        LocaleSettings.setLocaleSync(lang);
+        addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+        final l = lang.strings.landing;
+        final problems = await problemsIn(() async {
+          await _open(tester, size);
+          expect(find.textContaining(l.hero.headlineMark), findsWidgets);
+          // The hero desk: its progress pill and Zuro's offer, with the sheet's question around the values.
+          expect(find.text(l.desk.progress.title), findsOneWidget);
+          expect(find.text(l.desk.zuro.line), findsOneWidget);
+          expect(find.text(l.desk.zuro.chips.first), findsOneWidget);
+          expect(find.text(l.desk.pilo.line), findsOneWidget);
+          expect(find.text('Keep all'), findsNothing);
+
+          // Zuro's chat (teachers), then Pilo's (students).
+          await _bringToMiddle(tester, find.text(l.audience.student));
+          expect(find.text(l.audience.teacher), findsOneWidget);
+          expect(find.text(l.chats.zuro.ask), findsOneWidget);
+          expect(find.text(l.chats.zuro.context), findsOneWidget);
+          await tester.tap(find.text(l.audience.student));
+          await tester.pump();
+          await tester.pump(const Duration(seconds: 1));
+          expect(find.text(l.chats.pilo.stuck), findsOneWidget);
+          expect(find.text(l.chats.pilo.values), findsOneWidget);
+          expect(find.text(l.chats.zuro.ask), findsNothing);
+
+          // The feature blocks.
+          await _bringToMiddle(tester, find.text(l.bento.banks.title));
+          expect(find.text(l.bento.banks.body), findsOneWidget);
+          expect(find.textContaining(l.bento.banks.tags.first, findRichText: true), findsWidgets);
+          expect(find.text(l.bento.variants.title), findsOneWidget);
+          expect(find.text(l.bento.variants.resistance), findsOneWidget);
+          expect(find.text(l.bento.marking.title), findsOneWidget);
+          expect(find.text(l.bento.reports.title), findsOneWidget);
+          expect(find.textContaining(l.bento.plans.topics.first, findRichText: true), findsWidgets);
+
+          // The student question and Pilo's reply to a tapped answer.
+          await _bringToMiddle(tester, find.text(studentOptions.first.answer));
+          expect(find.text(l.studentDemo.place), findsOneWidget);
+          await tester.tap(find.text(studentOptions.first.answer));
+          await tester.pump(const Duration(milliseconds: 600));
+          expect(find.text(l.studentDemo.reply.close), findsOneWidget);
+          await tester.tap(find.text(studentOptions[1].answer));
+          await tester.pump(const Duration(milliseconds: 600));
+          expect(find.text(l.studentDemo.reply.right), findsOneWidget);
+
+          await _bringToMiddle(tester, find.text(l.footer.madeFor));
+        });
+        expect(problems, isEmpty);
+      });
+    }
+  }
 }

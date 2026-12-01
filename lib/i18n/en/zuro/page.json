@@ -1,0 +1,15 @@
+{
+  "uploadDialog": "Upload a document for Zuro",
+  "openFailed": "Couldn't open that file. Try another one.",
+  "uploaded": "{name} uploaded",
+  "uploadedToChat": "{name} uploaded and added to this chat",
+  "contextTitle": "Context and documents",
+  "contextSub": "What Zuro uses for this chat",
+  "contextLabel": "Context and documents",
+  "contextLabelUsed": "Context and documents, {n} in use",
+  "contextButton": "Context",
+  "contextButtonUsed": "Context · {n}",
+  "chats": "Chats",
+  "closeChats": "Close chats",
+  "chatsTitle": "Chats: {title}"
+}

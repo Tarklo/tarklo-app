@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -24,7 +25,7 @@ Future<void> removeChipWithUndo(BuildContext context, ContextChip chip) async {
   final cubit = context.read<ZuroCubit>();
   final index = await cubit.removeContext(chip);
   if (index < 0 || !context.mounted) return;
-  TkToast.undo(context, '${chip.label} removed from this chat', () => cubit.restoreContext(chip, index));
+  TkToast.undo(context, context.t.zuro.context.removed(label: chip.label), () => cubit.restoreContext(chip, index));
 }
 
 /// Zuro as a chat avatar: the ready mascot, still, on a marigold disc (no loop, so a long
@@ -111,7 +112,7 @@ class ZuroInlineError extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: 'Dismiss', size: 24, onPressed: onDismiss),
+                    if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: context.t.zuro.context.dismiss, size: 24, onPressed: onDismiss),
                   ],
                 ),
               ),

@@ -1,0 +1,24 @@
+{
+  "rows": {
+    "change": "What",
+    "changeHint": "The change, in one line: a test, attendance, a reminder",
+    "classroom": "Class",
+    "classroomHint": "Which class, and how many students",
+    "due": "When",
+    "dueHint": "The due date or the time",
+    "told": "Who is told",
+    "toldHint": "Students notified, if anyone"
+  },
+  "pill": {
+    "none": "Nothing to confirm yet",
+    "waiting": "Waiting for your yes",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  },
+  "titleLive": "Zuro will do this once you say yes",
+  "titleIdle": "Before any change, Zuro reads it back",
+  "yes": "Haan, go ahead",
+  "cancel": "Cancel",
+  "orSay": "Or say “haan” or “nahi”",
+  "note": "Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card."
+}

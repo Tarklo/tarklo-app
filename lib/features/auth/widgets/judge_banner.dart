@@ -6,8 +6,8 @@ import 'package:tarklo/ui/ui.dart';
 import 'card_scope.dart';
 
 /// A note for the hackathon judges above the sign-in form: ready-made demo accounts to skip
-/// the sign-up, or the form below to start from scratch. English only; it is not part of the
-/// four-language wireframe screen. Shown only when [AppConstants.showJudgeBanner] is on.
+/// the sign-up, or the form below to start from scratch. It speaks the language the sign-in
+/// screen is in. Shown only when [AppConstants.showJudgeBanner] is on.
 class JudgeBanner extends StatefulWidget {
   const JudgeBanner({super.key, required this.c});
 
@@ -29,6 +29,7 @@ class _JudgeBannerState extends State<JudgeBanner> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = widget.c.t.auth.judges;
     final busy = widget.c.s.busy != null;
     Widget button(String label, String email, IconData icon) {
       final mine = busy && _who == email;
@@ -39,7 +40,7 @@ class _JudgeBannerState extends State<JudgeBanner> {
         size: TkButtonSize.sm,
         expand: true,
         busy: mine,
-        busyLabel: 'Signing in…',
+        busyLabel: l.signingIn,
         onPressed: busy ? null : () => _go(email),
       );
     }
@@ -54,29 +55,37 @@ class _JudgeBannerState extends State<JudgeBanner> {
             children: [
               Icon(LucideIcons.gavel, size: 16, color: tk.cobalt),
               const SizedBox(width: 8),
-              Text('Welcome, judges', style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink)),
+              Text(
+                l.welcome,
+                style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
+              ),
             ],
           ),
           const SizedBox(height: 6),
           Text(
-            'To make your journey easy, we have set up ready-made accounts with a classroom already in it. '
-            'Prefer to start from scratch? Create an account or sign in below. You have both options.',
+            l.body,
             style: TkType.sans(fontSize: 13, color: tk.inkMuted).copyWith(height: 20 / 13),
           ),
           const SizedBox(height: 12),
           // Side by side when there is room, stacked on a phone.
           LayoutBuilder(
             builder: (context, box) {
-              final meera = button('Sign in as Meera', AppConstants.demoTeacherEmail, LucideIcons.presentation);
-              final aarav = button('Sign in as Aarav', AppConstants.demoStudentEmail, LucideIcons.graduationCap);
+              final meera = button(l.asMeera, AppConstants.demoTeacherEmail, LucideIcons.presentation);
+              final aarav = button(l.asAarav, AppConstants.demoStudentEmail, LucideIcons.graduationCap);
               if (box.maxWidth < 380) {
                 return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [meera, const SizedBox(height: 8), aarav]);
               }
-              return Row(children: [Expanded(child: meera), const SizedBox(width: 8), Expanded(child: aarav)]);
+              return Row(
+                children: [
+                  Expanded(child: meera),
+                  const SizedBox(width: 8),
+                  Expanded(child: aarav),
+                ],
+              );
             },
           ),
           const SizedBox(height: 8),
-          Text('Meera is a teacher (Physics). Aarav is one of her students.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+          Text(l.note, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
         ],
       ),
     );

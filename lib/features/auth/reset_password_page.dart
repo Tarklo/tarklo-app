@@ -4,12 +4,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/ui.dart';
+import 'package:tarklo/i18n/app_language.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'state/reset_password_cubit.dart';
 import 'state/sign_in_flow.dart';
 import 'widgets/auth_bits.dart';
 import 'widgets/auth_frame.dart';
 import 'widgets/exercise_book_panel.dart';
+import 'widgets/language_pill.dart';
 import 'widgets/sign_in_card.dart';
 import 'widgets/sign_in_views.dart';
 
@@ -54,11 +56,14 @@ class _ResetViewState extends State<_ResetView> {
 
   @override
   Widget build(BuildContext context) {
+    // The page speaks the language the app is in (chosen on the sign-in screen, or here with the pill).
+    final lang = context.t.$meta.locale;
     return Scaffold(
       backgroundColor: context.tk.paper,
       body: AuthFrame(
         play: true,
-        panel: const ExerciseBookPanel(lang: AppLocale.en, play: true),
+        panel: ExerciseBookPanel(lang: lang, play: true),
+        top: (narrow) => LanguagePill(lang: lang, onChanged: AppLanguage.choose, compact: narrow),
         card: (narrow) => BlocBuilder<ResetPasswordCubit, ResetPasswordState>(builder: (context, s) => _card(context, s, narrow)),
       ),
     );
@@ -67,21 +72,22 @@ class _ResetViewState extends State<_ResetView> {
   Widget _card(BuildContext context, ResetPasswordState s, bool narrow) {
     final tk = context.tk;
     final cubit = context.read<ResetPasswordCubit>();
+    final t = context.t.auth;
     final (title, sub) = switch (s.stage) {
-      ResetStage.changed => ('Password changed', 'You can sign in with it now.'),
-      ResetStage.badLink => ('Choose a new password', 'Reset links work once, for 1 hour.'),
-      ResetStage.choose => ('Choose a new password', 'Use at least 8 characters. You’ll sign in with it next time.'),
+      ResetStage.changed => (t.reset.changedTitle, t.reset.changedSub),
+      ResetStage.badLink => (t.reset.chooseTitle, t.reset.badLinkSub),
+      ResetStage.choose => (t.reset.chooseTitle, t.reset.chooseSub),
     };
     String? err(ResetField f) {
       final e = s.errors[f];
-      return e == null ? null : e.message + (e.tick.isOdd ? '​' : '');
+      return e == null ? null : e.message.of(context.t) + (e.tick.isOdd ? '​' : '');
     }
 
     final body = switch (s.stage) {
       ResetStage.choose => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const FieldLabel('New password'),
+          FieldLabel(t.reset.newPassword),
           TkTextField(
             controller: _password,
             icon: LucideIcons.lockKeyhole,
@@ -92,10 +98,10 @@ class _ResetViewState extends State<_ResetView> {
             keyboardType: TextInputType.visiblePassword,
             textInputAction: TextInputAction.next,
             onChanged: (_) => cubit.clearError(ResetField.password),
-            suffix: PeekButton(shown: s.peek, onPressed: cubit.togglePeek, label: s.peek ? 'Hide password' : 'Show password'),
+            suffix: PeekButton(shown: s.peek, onPressed: cubit.togglePeek, label: s.peek ? t.a11y.hidePassword : t.a11y.showPassword),
           ),
           const SizedBox(height: 16),
-          const FieldLabel('Confirm password'),
+          FieldLabel(t.reset.confirmPassword),
           TkTextField(
             controller: _confirm,
             icon: LucideIcons.lockKeyhole,
@@ -108,12 +114,12 @@ class _ResetViewState extends State<_ResetView> {
             onSubmitted: (_) => _submit(),
           ),
           const SizedBox(height: 20),
-          BigButton(label: 'Save new password', onPressed: _submit, busy: s.busy, busyLabel: 'Saving…', success: s.success, successLabel: 'Password changed'),
+          BigButton(label: t.reset.save, onPressed: _submit, busy: s.busy, busyLabel: t.reset.saving, success: s.success, successLabel: t.reset.changedTitle),
           InlineError(message: err(ResetField.form), tick: s.errors[ResetField.form]?.tick),
           LinkRow(
             children: [
-              if (s.linkProblem) AuthLink(label: 'Request a new link', onPressed: _requestNewLink),
-              AuthLink(label: 'Back to sign in', onPressed: _signIn),
+              if (s.linkProblem) AuthLink(label: t.reset.requestLink, onPressed: _requestNewLink),
+              AuthLink(label: t.form.back, onPressed: _signIn),
             ],
           ),
         ],
@@ -121,11 +127,11 @@ class _ResetViewState extends State<_ResetView> {
       ResetStage.badLink => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const InlineError(message: 'This reset link is missing its code. Ask for a new link and open it from the email.', top: 0),
+          InlineError(message: t.reset.missingCode, top: 0),
           LinkRow(
             children: [
-              AuthLink(label: 'Request a new link', onPressed: _requestNewLink),
-              AuthLink(label: 'Back to sign in', onPressed: _signIn),
+              AuthLink(label: t.reset.requestLink, onPressed: _requestNewLink),
+              AuthLink(label: t.form.back, onPressed: _signIn),
             ],
           ),
         ],
@@ -137,7 +143,7 @@ class _ResetViewState extends State<_ResetView> {
             alignment: AlignmentDirectional.centerStart,
             child: HeroIcon(icon: LucideIcons.check, ground: tk.mintSoft, color: tk.mintInk),
           ),
-          BigButton(label: 'Sign in', icon: LucideIcons.arrowRight, onPressed: _signIn),
+          BigButton(label: t.form.signIn, icon: LucideIcons.arrowRight, onPressed: _signIn),
         ],
       ),
     };

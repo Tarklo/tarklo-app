@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/voice_cubit.dart';
@@ -29,29 +30,34 @@ class VoiceSidePanel extends StatelessWidget {
   final bool expand;
 
   @override
-  Widget build(BuildContext context) => BlocBuilder<VoiceCubit, VoiceState>(
-    buildWhen: (a, b) => a.latencies != b.latencies || a.steps != b.steps,
-    builder: (context, s) => _build(context, s),
-  );
+  Widget build(BuildContext context) =>
+      BlocBuilder<VoiceCubit, VoiceState>(buildWhen: (a, b) => a.latencies != b.latencies || a.steps != b.steps, builder: (context, s) => _build(context, s));
 
   Widget _build(BuildContext context, VoiceState s) {
     final tk = context.tk;
+    final l = context.t.zuroVoice.side;
     final lat = s.latencies;
     final maxMs = lat.isEmpty ? 1 : lat.map((d) => d.inMilliseconds).reduce((a, b) => a > b ? a : b);
     final heading = TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink);
     final sub = TkType.sans(fontSize: 13, color: tk.inkMuted);
     final children = <Widget>[
-      Text('Response time', style: heading),
+      Text(l.responseTitle, style: heading),
       const SizedBox(height: 4),
-      Text('From when you stop speaking to Zuro’s first word.', style: sub),
+      Text(l.responseSub, style: sub),
       const SizedBox(height: 10),
       Row(
         children: [
-          Expanded(child: _Hud(label: 'Last turn', value: formatLatency(lat.isEmpty ? null : lat.last))),
+          Expanded(
+            child: _Hud(label: l.lastTurn, value: formatLatency(lat.isEmpty ? null : lat.last)),
+          ),
           const SizedBox(width: 8),
-          Expanded(child: _Hud(label: 'Median', value: formatLatency(percentile(lat, .5)))),
+          Expanded(
+            child: _Hud(label: l.median, value: formatLatency(percentile(lat, .5))),
+          ),
           const SizedBox(width: 8),
-          Expanded(child: _Hud(label: 'p90', value: formatLatency(percentile(lat, .9)))),
+          Expanded(
+            child: _Hud(label: 'p90', value: formatLatency(percentile(lat, .9))),
+          ),
         ],
       ),
       const SizedBox(height: 10),
@@ -62,7 +68,7 @@ class VoiceSidePanel extends StatelessWidget {
           border: Border(bottom: BorderSide(color: tk.ruleStrong)),
         ),
         child: lat.isEmpty
-            ? Text('A bar for each turn appears here.', style: TkType.sans(fontSize: 12, color: tk.inkMuted))
+            ? Text(l.bars, style: TkType.sans(fontSize: 12, color: tk.inkMuted))
             : Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -71,7 +77,11 @@ class VoiceSidePanel extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 3),
                       child: Tooltip(
                         message: formatLatency(d),
-                        child: Container(width: 6, height: 4 + 34 * d.inMilliseconds / maxMs, decoration: BoxDecoration(color: tk.marigold, borderRadius: BorderRadius.circular(2))),
+                        child: Container(
+                          width: 6,
+                          height: 4 + 34 * d.inMilliseconds / maxMs,
+                          decoration: BoxDecoration(color: tk.marigold, borderRadius: BorderRadius.circular(2)),
+                        ),
                       ),
                     ),
                 ],
@@ -83,7 +93,7 @@ class VoiceSidePanel extends StatelessWidget {
       ),
       Row(
         children: [
-          Expanded(child: Text('What Zuro did', style: heading)),
+          Expanded(child: Text(l.didTitle, style: heading)),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
             decoration: BoxDecoration(color: tk.paperSunk, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
@@ -92,7 +102,7 @@ class VoiceSidePanel extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 4),
-      Text('Every step Zuro took, as it happened.', style: sub),
+      Text(l.didSub, style: sub),
       const SizedBox(height: 10),
       if (s.steps.isEmpty)
         Container(
@@ -103,13 +113,13 @@ class VoiceSidePanel extends StatelessWidget {
               Icon(LucideIcons.listChecks, size: 22, color: tk.inkMuted),
               const SizedBox(height: 8),
               Text(
-                'Steps appear here as Zuro works.',
+                l.stepsEmptyTitle,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
               ),
               const SizedBox(height: 4),
               Text(
-                'Each step shows its time. Changes wait for your yes.',
+                l.stepsEmptyBody,
                 textAlign: TextAlign.center,
                 style: TkType.sans(fontSize: 12.5, color: tk.inkMuted),
               ),
@@ -123,9 +133,14 @@ class VoiceSidePanel extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(padding: const EdgeInsets.only(top: 2), child: Icon(LucideIcons.check, size: 15, color: tk.mintInk)),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(LucideIcons.check, size: 15, color: tk.mintInk),
+                ),
                 const SizedBox(width: 8),
-                Expanded(child: Text(step.text, style: TkType.sans(fontSize: 13.5, color: tk.ink))),
+                Expanded(
+                  child: Text(step.text, style: TkType.sans(fontSize: 13.5, color: tk.ink)),
+                ),
                 const SizedBox(width: 8),
                 Text(
                   '${step.at.hour.toString().padLeft(2, '0')}:${step.at.minute.toString().padLeft(2, '0')}:${step.at.second.toString().padLeft(2, '0')}',
@@ -143,7 +158,7 @@ class VoiceSidePanel extends StatelessWidget {
           Icon(LucideIcons.shieldCheck, size: 15, color: tk.mintInk),
           const SizedBox(width: 8),
           Expanded(
-            child: Text('Changes wait for your yes. Zuro only sees your classes and banks.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+            child: Text(l.foot, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
           ),
         ],
       ),

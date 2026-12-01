@@ -1,0 +1,9 @@
+{
+  "title": "Zuro से बात करें",
+  "back": "Zuro चैट पर वापस जाएँ",
+  "typeInstead": "टाइप करें",
+  "languageToast": "आप {language} बोलेंगे तो Zuro उसी में जवाब देगा। भाषाएँ मिला भी सकते हैं।",
+  "languageLabel": "Zuro {language} में जवाब देता है। भाषा बदलें",
+  "chatTitle": "Zuro से बातचीत",
+  "mixed": "मिश्रित"
+}

@@ -24,8 +24,8 @@ class _AisSectionState extends State<AisSection> with TickerProviderStateMixin {
   // Out: 160ms ease-in, fading up 8px. In: 320ms ease-out, rising from 12px below.
   late final AnimationController _out = AnimationController(vsync: this, duration: const Duration(milliseconds: 160));
   late final AnimationController _in = AnimationController(vsync: this, duration: const Duration(milliseconds: 320), value: 1);
-  final _zuro = ChatPlayback(zuroChat);
-  final _pilo = ChatPlayback(piloChat);
+  final _zuro = ChatPlayback(() => zuroChat);
+  final _pilo = ChatPlayback(() => piloChat);
   Audience _selected = Audience.teacher;
   Audience _shown = Audience.teacher;
 
@@ -100,6 +100,7 @@ class _AudienceSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.landing.audience;
     Widget option(Audience a, IconData icon, String label) {
       final on = a == selected;
       return Semantics(
@@ -164,8 +165,8 @@ class _AudienceSwitch extends StatelessWidget {
             ),
             Row(
               children: [
-                Expanded(child: option(Audience.teacher, LucideIcons.penLine, "I'm a teacher")),
-                Expanded(child: option(Audience.student, LucideIcons.backpack, "I'm a student")),
+                Expanded(child: option(Audience.teacher, LucideIcons.penLine, l.teacher)),
+                Expanded(child: option(Audience.student, LucideIcons.backpack, l.student)),
               ],
             ),
           ],
@@ -196,7 +197,7 @@ class _Panel extends StatelessWidget {
       child: ScriptedChat(
         playback: playback,
         avatar: zuro ? const LandingMascot.zuro(ZuroMood.ready, size: 36) : const LandingMascot.pilo(PiloMood.thinking, size: 36),
-        name: zuro ? 'Zuro' : 'Pilo',
+        name: zuro ? 'Zuro' : 'Pilo', // i18n-ignore
         subtitle: zuro ? zuroChatContext : piloChatContext,
         aiBubble: zuro ? tk.marigoldSoft : tk.cobaltSoft,
       ),
@@ -204,16 +205,9 @@ class _Panel extends StatelessWidget {
     if (!wide) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [block, const SizedBox(height: 20), chat]);
     }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: block),
-          const SizedBox(width: 20),
-          Expanded(child: chat),
-        ],
-      ),
-    );
+    // Both halves share the taller one's height. Unlike IntrinsicHeight + Row this lays the halves out
+    // for real, so a longer language that wraps the list onto more lines can't spill out of the block.
+    return LandingEqualHeightRow(gap: 20, flexes: const [1, 1], children: [block, chat]);
   }
 }
 
@@ -260,7 +254,7 @@ class _AiBlock extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  zuro ? 'Zuro' : 'Pilo',
+                  zuro ? 'Zuro' : 'Pilo', // i18n-ignore
                   style: TkType.display(fontSize: narrow ? 36 : 44, color: fg).copyWith(height: 1.05),
                 ),
                 const SizedBox(height: 8),

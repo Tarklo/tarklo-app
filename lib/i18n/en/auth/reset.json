@@ -1,0 +1,16 @@
+{
+  "changedTitle": "Password changed",
+  "changedSub": "You can sign in with it now.",
+  "chooseTitle": "Choose a new password",
+  "badLinkSub": "Reset links work once, for 1 hour.",
+  "chooseSub": "Use at least 8 characters. You’ll sign in with it next time.",
+  "newPassword": "New password",
+  "confirmPassword": "Confirm password",
+  "save": "Save new password",
+  "saving": "Saving…",
+  "requestLink": "Request a new link",
+  "missingCode": "This reset link is missing its code. Ask for a new link and open it from the email.",
+  "mismatch": "The two passwords don’t match.",
+  "expired": "This reset link has expired or was already used. Ask for a new one.",
+  "failed": "Couldn’t change your password. Try again in a moment."
+}

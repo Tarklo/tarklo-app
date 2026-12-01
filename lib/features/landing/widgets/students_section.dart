@@ -247,7 +247,7 @@ class _PiloHint extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Pilo',
+                              'Pilo', // i18n-ignore
                               style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                             ),
                             AnimatedSwitcher(

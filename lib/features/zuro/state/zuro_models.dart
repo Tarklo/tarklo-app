@@ -2,6 +2,7 @@
 // card item parsing and document formatting. No widgets here, so it is easy to test.
 
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/tk_ai.dart' show MascotState;
 
@@ -32,11 +33,11 @@ enum ZuroPhase {
 
   /// The line under "Zuro" in the header.
   String get label => switch (this) {
-    idle => 'Ready',
-    processing => 'Reading your message',
-    working => 'Writing',
-    done => 'Done',
-    waiting => 'Not connected yet',
+    idle => t.zuro.status.ready,
+    processing => t.zuro.status.reading,
+    working => t.zuro.status.writing,
+    done => t.zuro.status.done,
+    waiting => t.zuro.status.notConnected,
   };
 
   /// Waiting on the server or on a reply: the send button becomes Stop.
@@ -139,40 +140,60 @@ List<ThreadItem> itemsFromMessages(List<ChatMessage> messages) {
 // Chats
 // ---------------------------------------------------------------------------
 
-class ChatGroup {
-  const ChatGroup(this.label, this.chats);
+/// How long ago a chat was last active, in the order the list shows them.
+enum ChatAge {
+  today,
+  yesterday,
+  thisWeek,
+  earlier;
 
-  final String label;
-  final List<ChatSummary> chats;
+  /// The heading over the group, in the language showing now.
+  String get label => switch (this) {
+    today => t.zuro.chats.groups.today,
+    yesterday => t.zuro.chats.groups.yesterday,
+    thisWeek => t.zuro.chats.groups.thisWeek,
+    earlier => t.zuro.chats.groups.earlier,
+  };
 }
 
-const chatGroupOrder = ['Today', 'Yesterday', 'This week', 'Earlier'];
+class ChatGroup {
+  const ChatGroup(this.age, this.chats);
+
+  final ChatAge age;
+  final List<ChatSummary> chats;
+
+  String get label => age.label;
+}
 
 /// Which group a chat last active at [at] falls in. Weeks start on Monday.
-String chatGroupFor(DateTime at, DateTime now) {
+ChatAge chatGroupFor(DateTime at, DateTime now) {
   final today = DateTime.utc(now.year, now.month, now.day);
   final day = DateTime.utc(at.year, at.month, at.day);
   final diff = today.difference(day).inDays;
-  if (diff <= 0) return 'Today';
-  if (diff == 1) return 'Yesterday';
+  if (diff <= 0) return ChatAge.today;
+  if (diff == 1) return ChatAge.yesterday;
   final monday = today.subtract(Duration(days: today.weekday - 1));
-  return day.isBefore(monday) ? 'Earlier' : 'This week';
+  return day.isBefore(monday) ? ChatAge.earlier : ChatAge.thisWeek;
 }
 
 /// Groups chats (latest first) into Today / Yesterday / This week / Earlier, skipping empty groups.
 List<ChatGroup> groupChats(List<ChatSummary> chats, {required DateTime now}) {
   final sorted = [...chats]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
-  final byLabel = <String, List<ChatSummary>>{};
+  final byAge = <ChatAge, List<ChatSummary>>{};
   for (final c in sorted) {
-    byLabel.putIfAbsent(chatGroupFor(c.lastMessageAt, now), () => []).add(c);
+    byAge.putIfAbsent(chatGroupFor(c.lastMessageAt, now), () => []).add(c);
   }
   return [
-    for (final label in chatGroupOrder)
-      if (byLabel[label] != null) ChatGroup(label, byLabel[label]!),
+    for (final age in ChatAge.values)
+      if (byAge[age] != null) ChatGroup(age, byAge[age]!),
   ];
 }
 
-const newChatTitle = 'New chat';
+/// The title the server gives a chat that has no message yet (a wire value, not shown as is).
+const newChatTitle = 'New chat'; // i18n-ignore
+
+/// A chat's title as shown: the server's default "New chat" in the language showing now.
+String chatTitleText(String title) => title == newChatTitle ? t.zuro.chats.newChat : title;
 
 /// The title the server gives a chat from its first message: the first 60 characters.
 String titleFromMessage(String text) {
@@ -372,43 +393,49 @@ List<ZuroSuggestion> buildSuggestions({HomeToday? today, List<ClassSummary> clas
   final cls = classes.isEmpty ? null : classes.first;
   ContextChip classChip(int id, String name) => ContextChip(kind: ContextChipKind.classroom, id: '$id', label: name);
 
+  final g = t.zuro.greeting.suggest;
   final test = needs != null
       ? ZuroSuggestion(
           kind: SuggestionKind.test,
-          text: 'Make a 20 mark test on ${needs.chapter} for ${needs.className}',
-          sub: 'Picks from your banks',
+          text: g.testChapter(chapter: needs.chapter, className: needs.className),
+          sub: g.testSub,
           chip: classChip(needs.classId, needs.className),
         )
       : cls != null
-      ? ZuroSuggestion(kind: SuggestionKind.test, text: 'Make a 20 mark test for ${cls.name}', sub: 'Picks from your banks', chip: classChip(cls.id, cls.name))
-      : const ZuroSuggestion(kind: SuggestionKind.test, text: 'Make a 20 mark test from my banks', sub: 'Picks from your banks');
+      ? ZuroSuggestion(
+          kind: SuggestionKind.test,
+          text: g.testClass(name: cls.name),
+          sub: g.testSub,
+          chip: classChip(cls.id, cls.name),
+        )
+      : ZuroSuggestion(kind: SuggestionKind.test, text: g.testAny, sub: g.testSub);
 
   final mark = next != null
       ? ZuroSuggestion(
           kind: SuggestionKind.mark,
-          text: 'Help me mark ${next.title}',
-          sub: next.writtenToMark > 0 ? '${next.writtenToMark} written ${next.writtenToMark == 1 ? 'answer' : 'answers'} waiting' : '${next.toMark} to mark in ${next.className}',
+          text: g.mark(title: next.title),
+          sub: next.writtenToMark > 0 ? g.markWritten(n: next.writtenToMark) : g.markCount(n: next.toMark, className: next.className),
           chip: ContextChip(kind: ContextChipKind.assignment, id: '${next.assignmentId}', label: next.title),
         )
-      : const ZuroSuggestion(kind: SuggestionKind.mark, text: 'Help me write a marking scheme', sub: 'For a written question');
+      : ZuroSuggestion(kind: SuggestionKind.mark, text: g.markScheme, sub: g.markSchemeSub);
 
   final plan = session != null
       ? ZuroSuggestion(
           kind: SuggestionKind.plan,
-          text: 'Plan tomorrow’s lesson: ${session.title}',
-          sub: '${session.durationMinutes} minutes, with an exit ticket',
+          text: g.plan(title: session.title),
+          sub: g.planMinutes(minutes: session.durationMinutes),
           chip: classChip(session.classId, session.className),
         )
-      : const ZuroSuggestion(kind: SuggestionKind.plan, text: 'Plan a 40 minute lesson', sub: 'With an exit ticket');
+      : ZuroSuggestion(kind: SuggestionKind.plan, text: g.planAny, sub: g.planAnySub);
 
   final student = needs != null && needs.students.isNotEmpty
       ? ZuroSuggestion(
           kind: SuggestionKind.student,
-          text: 'Why is ${needs.students.first.name.split(' ').first} slipping on ${needs.chapter}?',
-          sub: 'Looks at their recent work',
+          text: g.student(name: needs.students.first.name.split(' ').first, chapter: needs.chapter),
+          sub: g.studentSub,
           chip: ContextChip(kind: ContextChipKind.student, id: needs.students.first.id, label: needs.students.first.name),
         )
-      : const ZuroSuggestion(kind: SuggestionKind.student, text: 'Who needs help this week?', sub: 'Looks at recent marks across your classes');
+      : ZuroSuggestion(kind: SuggestionKind.student, text: g.studentAny, sub: g.studentAnySub);
 
   return [test, mark, plan, student];
 }

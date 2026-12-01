@@ -5,6 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/features/auth/state/auth_links.dart';
+import 'package:tarklo/features/auth/state/auth_message.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/features/auth/state/reset_password_cubit.dart';
 
 class _Adapter implements HttpClientAdapter {
@@ -54,9 +56,11 @@ void main() {
       final dio = _dio((_) async => _json({'message': 'ok'}));
       final cubit = make(dio);
       await cubit.submit(password: 'short', confirm: 'short');
-      expect(cubit.state.errors[ResetField.password]?.message, ResetPasswordCubit.tooShort);
+      expect(cubit.state.errors[ResetField.password]?.message, AuthMessage.errPass);
+      expect(cubit.state.errors[ResetField.password]?.message.of(AppLocale.en.strings), 'Use at least 8 characters.');
       await cubit.submit(password: 'long enough', confirm: 'long enougH');
-      expect(cubit.state.errors[ResetField.confirm]?.message, ResetPasswordCubit.mismatch);
+      expect(cubit.state.errors[ResetField.confirm]?.message, AuthMessage.errMismatch);
+      expect(cubit.state.errors[ResetField.confirm]?.message.of(AppLocale.en.strings), 'The two passwords don’t match.');
       expect(_requests(dio), isEmpty);
       cubit.clearError(ResetField.confirm);
       expect(cubit.state.errors, isEmpty);
@@ -80,7 +84,8 @@ void main() {
       final dio = _dio((_) async => _json({'error': 'invalid or expired token', 'code': 'VALIDATION_ERROR'}, 400));
       final cubit = make(dio);
       await cubit.submit(password: 'new password', confirm: 'new password');
-      expect(cubit.state.errors[ResetField.form]?.message, ResetPasswordCubit.expired);
+      expect(cubit.state.errors[ResetField.form]?.message, AuthMessage.errResetExpired);
+      expect(cubit.state.errors[ResetField.form]?.message.of(AppLocale.en.strings), 'This reset link has expired or was already used. Ask for a new one.');
       expect(cubit.state.linkProblem, isTrue);
       expect(cubit.state.busy, isFalse);
       await cubit.close();
@@ -90,7 +95,7 @@ void main() {
       final dio = _dio((options) async => throw DioException.connectionError(requestOptions: options, reason: 'refused'));
       final cubit = make(dio);
       await cubit.submit(password: 'new password', confirm: 'new password');
-      expect(cubit.state.errors[ResetField.form]?.message, offlineMessage);
+      expect(cubit.state.errors[ResetField.form]?.message, AuthMessage.errOffline);
       expect(cubit.state.linkProblem, isFalse);
       expect(cubit.state.stage, ResetStage.choose);
       await cubit.close();

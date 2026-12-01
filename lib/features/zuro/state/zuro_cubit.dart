@@ -3,18 +3,20 @@ import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'zuro_models.dart';
 import 'zuro_state.dart';
 
-const chatsLoadError = "Couldn't load your chats. Check your connection and try again.";
-const threadLoadError = "Couldn't open this chat. Check your connection and try again.";
-const chatMissingError = "This chat isn't here any more. It may have been deleted.";
-const sendError = "Couldn't send your message. Check your connection and try again.";
-const contextSaveError = "Couldn't update what Zuro is using. Check your connection and try again.";
-const renameError = "Couldn't rename the chat. Check your connection and try again.";
-const deleteError = "Couldn't delete the chat. Check your connection and try again.";
-const docsLoadError = "Couldn't load your documents. Check your connection and try again.";
+// The lines the screen shows when something fails. Read when the error is set, in the language showing then.
+String get chatsLoadError => t.zuro.errors.chatsLoad;
+String get threadLoadError => t.zuro.errors.threadLoad;
+String get chatMissingError => t.zuro.errors.chatMissing;
+String get sendError => t.zuro.errors.send;
+String get contextSaveError => t.zuro.errors.contextSave;
+String get renameError => t.zuro.errors.rename;
+String get deleteError => t.zuro.errors.delete;
+String get docsLoadError => t.zuro.errors.docsLoad;
 
 /// Chats, the open conversation, its context and the teacher's documents.
 ///
@@ -242,7 +244,15 @@ class ZuroCubit extends Cubit<ZuroState> {
       await _hold(started);
       if (!live()) return false;
       hasReply = true;
-      emit(state.copyWith(items: [...state.items, StreamingItem(key: replyKey)], phase: ZuroPhase.working));
+      emit(
+        state.copyWith(
+          items: [
+            ...state.items,
+            StreamingItem(key: replyKey),
+          ],
+          phase: ZuroPhase.working,
+        ),
+      );
       return true;
     }
 
@@ -265,7 +275,11 @@ class ZuroCubit extends Cubit<ZuroState> {
           case StreamMessage(:final message):
             saved = true;
             _touchChat(chatId, message);
-            emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(message: message, status: SendStatus.sent))));
+            emit(
+              state.copyWith(
+                items: _updateItem(key, (t) => t.copyWith(message: message, status: SendStatus.sent)),
+              ),
+            );
           case StreamToken(text: final chunk):
             if (await ensureReply()) _updateReply(replyKey, (r) => r.copyWith(text: r.text + chunk));
           case StreamStep(text: final step):
@@ -274,7 +288,14 @@ class ZuroCubit extends Cubit<ZuroState> {
             if (await ensureReply()) _updateReply(replyKey, (r) => r.copyWith(card: card));
           case StreamNeedsConfirmation(:final actionId, :final readBack):
             if (await ensureReply()) {
-              emit(state.copyWith(items: [...state.items, ConfirmItem(key: 'c$key', actionId: actionId, readBack: readBack)]));
+              emit(
+                state.copyWith(
+                  items: [
+                    ...state.items,
+                    ConfirmItem(key: 'c$key', actionId: actionId, readBack: readBack),
+                  ],
+                ),
+              );
             }
           case StreamEscalation():
             break;
@@ -289,7 +310,12 @@ class ZuroCubit extends Cubit<ZuroState> {
             await _hold(started);
             if (!live()) break;
             if (!saved) {
-              emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)), phase: ZuroPhase.idle));
+              emit(
+                state.copyWith(
+                  items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)),
+                  phase: ZuroPhase.idle,
+                ),
+              );
             } else if (unavailable) {
               final items = [
                 for (final i in state.items)
@@ -300,7 +326,16 @@ class ZuroCubit extends Cubit<ZuroState> {
               ].whereType<ThreadItem>().toList();
               emit(state.copyWith(items: [...items, NoticeItem('n$key')], phase: ZuroPhase.waiting));
             } else {
-              if (!hasReply) emit(state.copyWith(items: [...state.items, StreamingItem(key: replyKey)]));
+              if (!hasReply) {
+                emit(
+                  state.copyWith(
+                    items: [
+                      ...state.items,
+                      StreamingItem(key: replyKey),
+                    ],
+                  ),
+                );
+              }
               _updateReply(replyKey, (r) => r.copyWith(status: ReplyStatus.failed));
               emit(state.copyWith(phase: ZuroPhase.idle));
             }
@@ -322,10 +357,24 @@ class ZuroCubit extends Cubit<ZuroState> {
   /// connection dropped mid-reply (the server still saves the reply; reopening shows it).
   void _endedEarly(String key, String replyKey, {required bool saved, required bool hasReply}) {
     if (!saved) {
-      emit(state.copyWith(items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)), phase: ZuroPhase.idle));
+      emit(
+        state.copyWith(
+          items: _updateItem(key, (t) => t.copyWith(status: SendStatus.failed, error: sendError)),
+          phase: ZuroPhase.idle,
+        ),
+      );
       return;
     }
-    if (!hasReply) emit(state.copyWith(items: [...state.items, StreamingItem(key: replyKey)]));
+    if (!hasReply) {
+      emit(
+        state.copyWith(
+          items: [
+            ...state.items,
+            StreamingItem(key: replyKey),
+          ],
+        ),
+      );
+    }
     _updateReply(replyKey, (r) => r.copyWith(status: ReplyStatus.cutOff));
     emit(state.copyWith(phase: ZuroPhase.idle));
   }
@@ -496,7 +545,7 @@ class ZuroCubit extends Cubit<ZuroState> {
       return doc;
     } catch (_) {
       if (isClosed) return null;
-      emit(state.copyWith(uploading: false, docActionError: "Couldn't upload $name. Check your connection and try again."));
+      emit(state.copyWith(uploading: false, docActionError: t.zuro.errors.upload(name: name)));
       return null;
     }
   }
@@ -513,7 +562,12 @@ class ZuroCubit extends Cubit<ZuroState> {
     } catch (_) {
       if (isClosed) return;
       final docs = [...state.docs]..insert(math.min(index, state.docs.length), doc);
-      emit(state.copyWith(docs: docs, docActionError: "Couldn't delete ${doc.name}. Check your connection and try again."));
+      emit(
+        state.copyWith(
+          docs: docs,
+          docActionError: t.zuro.errors.deleteDoc(name: doc.name),
+        ),
+      );
     }
   }
 

@@ -1,0 +1,27 @@
+{
+  "saveToBank": "Save to a bank",
+  "addToPaper": "Add to a paper",
+  "edit": "Edit",
+  "report": "Report",
+  "practiceBoth": "Make practice sets for both",
+  "practice": "Make practice sets",
+  "marks": {
+    "one": "{value} mark",
+    "other": "{value} marks"
+  },
+  "types": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "subjective": "Written",
+    "fillBlank": "Blanks",
+    "match": "Match",
+    "ordering": "Ordering",
+    "group": "Group"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  }
+}

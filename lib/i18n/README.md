@@ -117,7 +117,13 @@ OTP, email) in Latin letters. Keep every `{placeholder}` exactly. Every language
 
 ## Status
 
-Written for the hackathon prototype and **not yet reviewed by native speakers**. Only the
-sign-in screen and the landing page are translated; the teacher and student screens are in
-English. The landing page's scripted chats and its demo sheet stay English on purpose: they are
-illustrations, not the product's own text.
+Written for the hackathon prototype and **not yet reviewed by native speakers**. Every screen in the
+app is translated into Hindi, Marathi and Tamil, including the landing page's demo chats and
+the sign-in and profile pages. What is deliberately left in English:
+
+- The PDF exports (papers, reports): the PDF library's built-in fonts cannot draw Devanagari or
+  Tamil. Spreadsheet exports are translated.
+- What the server and people provide: names, class and bank titles, question text, what a student
+  types, and what Zuro and Pilo answer (they answer in the language of the person asking).
+- Brand names (Tarklo, Zuro, Pilo) and units and symbols.
+- Text the app saves to the server as data (for example a paper's default section name).

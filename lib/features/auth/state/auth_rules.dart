@@ -55,22 +55,26 @@ Map<SignInField, AuthMessage> validateEmailForm({required bool create, required 
 
 bool _offline(String lower) =>
     lower.contains('connection') ||
-    lower.contains('couldn\'t reach') ||
-    lower.contains('took longer') ||
-    lower.contains('timed out') ||
+    lower.contains('couldn\'t reach') || // i18n-ignore
+    lower.contains('took longer') || // i18n-ignore
+    lower.contains('timed out') || // i18n-ignore
     lower.contains('timeout') ||
     lower.contains('xmlhttprequest') ||
     lower.contains('socket') ||
     lower.contains('network');
+
+// What the server's error text says for these two. They are matched, never shown.
+const _wireBadCredentials = 'invalid email or password'; // i18n-ignore
+const _wireGoogleAccount = 'uses google sign-in'; // i18n-ignore
 
 /// Maps an [AuthFailure] message from the auth bloc (the server's `error` text for 4xx, or
 /// Dio's own text when the request never got an answer) to an inline error.
 (SignInField, AuthMessage) authFailureFor(String raw, SignInAction action) {
   final lower = raw.toLowerCase();
   final AuthMessage message;
-  if (lower.contains('invalid email or password')) {
+  if (lower.contains(_wireBadCredentials)) {
     message = AuthMessage.errCredentials;
-  } else if (lower.contains('uses google sign-in')) {
+  } else if (lower.contains(_wireGoogleAccount)) {
     message = AuthMessage.errGoogleAccount;
   } else if (_offline(lower)) {
     message = AuthMessage.errOffline;
@@ -97,7 +101,7 @@ AuthMessage messageForApiError(Object error) {
   if (error.statusCode == null) return AuthMessage.errOffline;
   if (error.statusCode == 429) return AuthMessage.errTooSoon;
   final lower = error.message.toLowerCase();
-  if (lower.contains('email already exists')) return AuthMessage.errEmailTaken;
+  if (lower.contains('email already exists')) return AuthMessage.errEmailTaken; // i18n-ignore
   if (error.statusCode == 400 && lower.contains('email')) return AuthMessage.errEmail;
   return AuthMessage.errGeneric;
 }
@@ -110,4 +114,4 @@ int secondsLeft(DateTime? until, DateTime now) {
 }
 
 /// "0:27" for a countdown, "1:05" past a minute.
-String clock(int seconds) => '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+String clock(int seconds) => '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}'; // i18n-ignore

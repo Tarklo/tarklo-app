@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:tarklo/ui/ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'state/voice_cubit.dart';
 import 'widgets/side_panel.dart';
@@ -83,30 +84,31 @@ class _VoiceHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuroVoice.page;
     return BlocBuilder<VoiceCubit, VoiceState>(
       buildWhen: (a, b) => a.language != b.language,
       builder: (context, s) {
         final cubit = context.read<VoiceCubit>();
-        final back = TkIconButton(icon: LucideIcons.arrowLeft, label: 'Back to the Zuro chat', onPressed: () => GoRouter.maybeOf(context)?.go('/zuro'));
-        final title = Text('Talk to Zuro', style: TkType.display(fontSize: 30, color: tk.ink).copyWith(height: 1.1));
+        final back = TkIconButton(icon: LucideIcons.arrowLeft, label: l.back, onPressed: () => GoRouter.maybeOf(context)?.go('/zuro'));
+        final title = Text(l.title, style: TkType.display(fontSize: 30, color: tk.ink).copyWith(height: 1.1));
         final language = TkMenu(
           width: 220,
           items: [
-            for (final l in VoiceLanguage.values)
+            for (final lang in VoiceLanguage.values)
               TkMenuItem(
-                label: l.native,
-                trailing: l.note,
-                checked: l == s.language,
+                label: lang.native,
+                trailing: lang.note,
+                checked: lang == s.language,
                 onTap: () {
-                  cubit.chooseLanguage(l);
-                  TkToast.show(context, 'Zuro will answer in ${l.label} when you speak it. You can mix languages too.', icon: LucideIcons.languages);
+                  cubit.chooseLanguage(lang);
+                  TkToast.show(context, l.languageToast(language: lang.label), icon: LucideIcons.languages);
                 },
               ),
           ],
           builder: (context, open, isOpen) => _Chip(
             icon: LucideIcons.languages,
             label: s.language.label,
-            semanticLabel: 'Zuro answers in ${s.language.label}. Change language',
+            semanticLabel: l.languageLabel(language: s.language.label),
             trailing: AnimatedRotation(
               turns: isOpen ? .5 : 0,
               duration: TkMotion.of(context, const Duration(milliseconds: 220)),
@@ -116,7 +118,7 @@ class _VoiceHeader extends StatelessWidget {
             onTap: open,
           ),
         );
-        final typeInstead = _Chip(icon: LucideIcons.keyboard, label: 'Type instead', onTap: () => GoRouter.maybeOf(context)?.go('/zuro'));
+        final typeInstead = _Chip(icon: LucideIcons.keyboard, label: l.typeInstead, onTap: () => GoRouter.maybeOf(context)?.go('/zuro'));
         return LayoutBuilder(
           builder: (context, c) {
             if (c.maxWidth < 620) {

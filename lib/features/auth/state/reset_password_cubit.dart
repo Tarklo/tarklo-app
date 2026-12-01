@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
 
+import 'auth_message.dart';
 import 'auth_rules.dart';
 
 enum ResetField { password, confirm, form }
@@ -11,10 +12,13 @@ enum ResetField { password, confirm, form }
 /// Where the reset stands: choosing a password, the link is unusable, or done.
 enum ResetStage { choose, badLink, changed }
 
+/// An inline error on the reset page. It keeps the message, not its text, so the line is written in
+/// whichever language is showing when it is drawn. [tick] changes with every failure so the field
+/// shakes again even when the message is the same.
 class ResetError extends Equatable {
   const ResetError(this.message, this.tick);
 
-  final String message;
+  final AuthMessage message;
   final int tick;
 
   @override
@@ -56,11 +60,6 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
       _settle = settle,
       super(ResetPasswordState(stage: (token?.trim() ?? '').isEmpty ? ResetStage.badLink : ResetStage.choose));
 
-  static const tooShort = 'Use at least 8 characters.';
-  static const mismatch = 'The two passwords don’t match.';
-  static const expired = 'This reset link has expired or was already used. Ask for a new one.';
-  static const failed = 'Couldn’t change your password. Try again in a moment.';
-
   final String _token;
   final TarkloApi? _api;
   final Duration _settle;
@@ -76,9 +75,9 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
   Future<void> submit({required String password, required String confirm}) async {
     if (state.busy || state.success || state.stage != ResetStage.choose) return;
-    final errs = <ResetField, String>{
-      if (password.length < minPasswordLength) ResetField.password: tooShort,
-      if (password.length >= minPasswordLength && confirm != password) ResetField.confirm: mismatch,
+    final errs = <ResetField, AuthMessage>{
+      if (password.length < minPasswordLength) ResetField.password: AuthMessage.errPass,
+      if (password.length >= minPasswordLength && confirm != password) ResetField.confirm: AuthMessage.errMismatch,
     };
     if (errs.isNotEmpty) {
       emit(state.copyWith(errors: {for (final e in errs.entries) e.key: ResetError(e.value, ++_tick)}, linkProblem: false));
@@ -90,11 +89,11 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
     } on ApiException catch (e) {
       // 400 is a bad, expired or used token (the length rule was checked above).
       final bad = e.statusCode == 400 || e.statusCode == 404;
-      final message = e.statusCode == null ? e.message : (bad ? expired : failed);
+      final message = e.statusCode == null ? AuthMessage.errOffline : (bad ? AuthMessage.errResetExpired : AuthMessage.errResetFailed);
       emit(state.copyWith(busy: false, errors: {ResetField.form: ResetError(message, ++_tick)}, linkProblem: bad));
       return;
     } catch (_) {
-      emit(state.copyWith(busy: false, errors: {ResetField.form: ResetError(failed, ++_tick)}));
+      emit(state.copyWith(busy: false, errors: {ResetField.form: ResetError(AuthMessage.errResetFailed, ++_tick)}));
       return;
     }
     emit(state.copyWith(busy: false, success: true));

@@ -1,0 +1,22 @@
+{
+  "title": "Your documents",
+  "upload": "Upload",
+  "uploading": "Uploading…",
+  "sub": "Zuro reads these and cites the page it used.",
+  "emptyTitle": "No documents yet.",
+  "emptyBody": "Upload a syllabus, a chapter or a worksheet for Zuro to read.",
+  "deleteTitle": "Delete this document?",
+  "deleteBody": "{name} leaves your documents, and Zuro stops using it. Chats that cited it keep their text.",
+  "deleteConfirm": "Delete document",
+  "delete": "Delete {name}",
+  "pages": {
+    "one": "{n} page",
+    "other": "{n} pages"
+  },
+  "status": {
+    "uploaded": "Uploaded · Zuro reads it once connected",
+    "reading": "Zuro is reading it",
+    "ready": "Ready",
+    "failed": "Couldn't read this file. Try uploading it again."
+  }
+}

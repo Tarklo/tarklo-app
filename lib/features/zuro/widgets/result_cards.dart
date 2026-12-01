@@ -2,9 +2,11 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_models.dart';
+import '../state/zuro_text.dart';
 import 'zuro_bits.dart';
 
 /// The card at the end of a Zuro answer, by `card.kind`: questions, students or a plan.
@@ -98,7 +100,7 @@ class _ResultCardState extends State<ResultCard> {
                         q.text,
                         style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 21 / 14),
                       ),
-                      if (q.type.isNotEmpty) ...[const SizedBox(height: 4), TkTypeBadge(q.type)],
+                      if (q.type.isNotEmpty) ...[const SizedBox(height: 4), _TypeBadge(q.type)],
                     ],
                   ),
                 ),
@@ -106,8 +108,8 @@ class _ResultCardState extends State<ResultCard> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (q.points != null) Text(tkMarksLabel(q.points!), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
-                    if (q.difficulty.isNotEmpty) ...[const SizedBox(height: 4), TkDifficulty(q.difficulty)],
+                    if (q.points != null) Text(zuroMarks(q.points!), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
+                    if (q.difficulty.isNotEmpty) ...[const SizedBox(height: 4), _DifficultyTag(q.difficulty)],
                   ],
                 ),
               ],
@@ -116,11 +118,14 @@ class _ResultCardState extends State<ResultCard> {
     ];
   }
 
-  List<Widget> _questionActions() => [
-    TkButton(label: 'Save to a bank', icon: LucideIcons.library, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _unavailable),
-    TkButton(label: 'Add to a paper', icon: LucideIcons.filePlus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _unavailable),
-    TkButton(label: 'Edit', icon: LucideIcons.penLine, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _unavailable),
-  ];
+  List<Widget> _questionActions() {
+    final l = context.t.zuro.card;
+    return [
+      TkButton(label: l.saveToBank, icon: LucideIcons.library, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _unavailable),
+      TkButton(label: l.addToPaper, icon: LucideIcons.filePlus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _unavailable),
+      TkButton(label: l.edit, icon: LucideIcons.penLine, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _unavailable),
+    ];
+  }
 
   List<Widget> _students(BuildContext context) {
     final tk = context.tk;
@@ -148,7 +153,7 @@ class _ResultCardState extends State<ResultCard> {
                 ),
                 const SizedBox(width: 10),
                 TkButton(
-                  label: 'Report',
+                  label: context.t.zuro.card.report,
                   icon: LucideIcons.chartColumn,
                   variant: TkButtonVariant.outline,
                   size: TkButtonSize.sm,
@@ -162,7 +167,7 @@ class _ResultCardState extends State<ResultCard> {
 
   List<Widget> _studentActions() => [
     TkButton(
-      label: widget.card.items.length == 2 ? 'Make practice sets for both' : 'Make practice sets',
+      label: widget.card.items.length == 2 ? context.t.zuro.card.practiceBoth : context.t.zuro.card.practice,
       icon: LucideIcons.filePlus,
       variant: TkButtonVariant.outline,
       size: TkButtonSize.sm,
@@ -234,5 +239,63 @@ class _ResultCardState extends State<ResultCard> {
           ),
         ),
     ];
+  }
+}
+
+/// A question type with its icon ("MCQ", "Numerical"), in the language showing now.
+class _TypeBadge extends StatelessWidget {
+  const _TypeBadge(this.wire);
+
+  /// mcq, msq, nat, fill_blank, match, ordering, group; anything else reads as written.
+  final String wire;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(TkQuestionTypes.icon(wire), size: 14, color: tk.inkMuted),
+        const SizedBox(width: 5),
+        Text(
+          zuroTypeLabel(wire),
+          style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.inkMuted),
+        ),
+      ],
+    );
+  }
+}
+
+/// Difficulty as a word with a pen-coloured dot: easy = mint, medium = marigold, hard = coral.
+class _DifficultyTag extends StatelessWidget {
+  const _DifficultyTag(this.difficulty);
+
+  final String difficulty;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final d = difficulty.toLowerCase();
+    if (d.isEmpty) return const SizedBox.shrink();
+    final color = switch (d) {
+      'easy' => tk.mint,
+      'medium' => tk.marigold,
+      _ => tk.coral,
+    };
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          zuroDifficultyLabel(d),
+          style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w500, color: tk.inkMuted),
+        ),
+      ],
+    );
   }
 }

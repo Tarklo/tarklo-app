@@ -1,5 +1,6 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 
@@ -16,23 +17,18 @@ class ReadbackCard extends StatelessWidget {
   /// The teacher already answered: true = confirmed, false = cancelled. Buttons go away.
   final bool? answered;
 
-  static const rows = [
-    ('What', 'The change, in one line: a test, attendance, a reminder'),
-    ('Class', 'Which class, and how many students'),
-    ('When', 'The due date or the time'),
-    ('Who is told', 'Students notified, if anyone'),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuroVoice.readback;
     final live = readBack != null;
     final pill = switch ((live, answered)) {
-      (false, _) => const TkPill(label: 'Nothing to confirm yet', icon: LucideIcons.circlePause),
-      (true, null) => const TkPill(label: 'Waiting for your yes', icon: LucideIcons.hourglass),
-      (true, true) => const TkPill(label: 'Confirmed', icon: LucideIcons.check),
-      (true, false) => const TkPill(label: 'Cancelled', icon: LucideIcons.x),
+      (false, _) => TkPill(label: l.pill.none, icon: LucideIcons.circlePause),
+      (true, null) => TkPill(label: l.pill.waiting, icon: LucideIcons.hourglass),
+      (true, true) => TkPill(label: l.pill.confirmed, icon: LucideIcons.check),
+      (true, false) => TkPill(label: l.pill.cancelled, icon: LucideIcons.x),
     };
+    final rows = [(l.rows.change, l.rows.changeHint), (l.rows.classroom, l.rows.classroomHint), (l.rows.due, l.rows.dueHint), (l.rows.told, l.rows.toldHint)];
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
@@ -50,7 +46,7 @@ class ReadbackCard extends StatelessWidget {
             children: [
               Icon(LucideIcons.clipboardCheck, size: 18, color: tk.inkMuted),
               Text(
-                live ? 'Zuro will do this once you say yes' : 'Before any change, Zuro reads it back',
+                live ? l.titleLive : l.titleIdle,
                 style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
               ),
               pill,
@@ -60,7 +56,10 @@ class ReadbackCard extends StatelessWidget {
           if (live)
             Padding(
               padding: const EdgeInsets.only(bottom: 7),
-              child: SelectableText(readBack!, style: TkType.sans(fontSize: 14.5, color: tk.ink).copyWith(height: 21 / 14.5)),
+              child: SelectableText(
+                readBack!,
+                style: TkType.sans(fontSize: 14.5, color: tk.ink).copyWith(height: 21 / 14.5),
+              ),
             )
           else
             for (final (k, v) in rows)
@@ -91,19 +90,13 @@ class ReadbackCard extends StatelessWidget {
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                TkButton(label: 'Haan, go ahead', icon: LucideIcons.check, size: TkButtonSize.sm, onPressed: onConfirm),
-                TkButton(label: 'Cancel', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onCancel),
-                Text('Or say “haan” or “nahi”', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                TkButton(label: l.yes, icon: LucideIcons.check, size: TkButtonSize.sm, onPressed: onConfirm),
+                TkButton(label: l.cancel, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onCancel),
+                Text(l.orSay, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
               ],
             ),
           ],
-          if (!live) ...[
-            const SizedBox(height: 10),
-            Text(
-              'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.',
-              style: TkType.sans(fontSize: 12.5, color: tk.inkMuted),
-            ),
-          ],
+          if (!live) ...[const SizedBox(height: 10), Text(l.note, style: TkType.sans(fontSize: 12.5, color: tk.inkMuted))],
         ],
       ),
     );

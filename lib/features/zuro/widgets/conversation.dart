@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -88,6 +89,7 @@ class _ZuroConversationState extends State<ZuroConversation> {
   Widget _body(BuildContext context) {
     final state = context.watch<ZuroCubit>().state;
     final cubit = context.read<ZuroCubit>();
+    final l = context.t.zuro.thread;
     final Widget body;
     final String key;
     if (state.showGreeting) {
@@ -95,14 +97,14 @@ class _ZuroConversationState extends State<ZuroConversation> {
       body = ZuroGreeting(onPick: _pick);
     } else if (state.threadStatus == LoadStatus.loading) {
       key = 'loading-${state.threadView}';
-      body = const TkLoading(label: 'Opening the chat…');
+      body = TkLoading(label: l.opening);
     } else if (state.threadStatus == LoadStatus.error) {
       key = 'error-${state.threadView}';
       body = state.threadError == chatMissingError
           ? TkEmptyState(
-              title: "This chat isn't here any more.",
-              body: 'It may have been deleted.',
-              action: TkButton(label: 'Start a new chat', icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: widget.onNewChat),
+              title: l.missingTitle,
+              body: l.missingBody,
+              action: TkButton(label: l.startNew, icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: widget.onNewChat),
             )
           : TkErrorState(message: state.threadError ?? threadLoadError, onRetry: cubit.retryThread);
     } else {
@@ -132,12 +134,8 @@ class _ZuroConversationState extends State<ZuroConversation> {
       if (state.phase == ZuroPhase.processing) ('typing', (w) => TypingBubble(available: w)),
     ];
     if (rows.isEmpty) {
-      return TkEmptyState(
-        art: const TkSparkDisc(size: 40),
-        title: 'Nothing here yet.',
-        body: 'Ask Zuro something below. Add a class, student or file with + so it knows what you mean.',
-        padding: const EdgeInsets.all(24),
-      );
+      final l = context.t.zuro.thread;
+      return TkEmptyState(art: const TkSparkDisc(size: 40), title: l.emptyTitle, body: l.emptyBody, padding: const EdgeInsets.all(24));
     }
     final pad = widget.compact ? 14.0 : 22.0;
     return LayoutBuilder(
@@ -190,7 +188,7 @@ class _Header extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Zuro',
+                'Zuro', // i18n-ignore
                 style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
               ),
               _Status(phase: phase),

@@ -1,0 +1,42 @@
+{
+  "banks": {
+    "overline": "Question banks",
+    "title": "Every question you've ever set, ready to reuse",
+    "body": "Sorted by class, chapter and difficulty. Search it, filter it, or let Zuro pick a balanced set.",
+    "tags": [
+      "Ohm's law",
+      "Refraction",
+      "Lens formula",
+      "Electric power",
+      "Magnetism",
+      "Class 9",
+      "Class 10"
+    ]
+  },
+  "variants": {
+    "overline": "Variants",
+    "title": "Same method, fresh numbers",
+    "body": "Only the values change, and they're always shown, so marking stays fair.",
+    "resistance": "Resistance",
+    "current": "Current"
+  },
+  "marking": {
+    "overline": "Marking",
+    "title": "Zuro drafts. You decide.",
+    "body": "Feedback that starts with what went right."
+  },
+  "reports": {
+    "overline": "Reports",
+    "title": "Report cards from real work",
+    "body": "Every mark, every comment, one click."
+  },
+  "plans": {
+    "overline": "Attendance and plans",
+    "title": "Tomorrow, already sorted",
+    "topics": [
+      "Refraction, part 2",
+      "The lens formula",
+      "Unit test review"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "uploadDialog": "Zuro के लिए दस्तावेज़ अपलोड करें",
+  "openFailed": "वह फ़ाइल खुल नहीं सकी। कोई दूसरी फ़ाइल आज़माएँ।",
+  "uploaded": "{name} अपलोड हो गया",
+  "uploadedToChat": "{name} अपलोड हो गया और इस चैट में जोड़ दिया गया",
+  "contextTitle": "संदर्भ और दस्तावेज़",
+  "contextSub": "इस चैट के लिए Zuro क्या इस्तेमाल करता है",
+  "contextLabel": "संदर्भ और दस्तावेज़",
+  "contextLabelUsed": "संदर्भ और दस्तावेज़, {n} उपयोग में",
+  "contextButton": "संदर्भ",
+  "contextButtonUsed": "संदर्भ · {n}",
+  "chats": "चैट",
+  "closeChats": "चैट बंद करें",
+  "chatsTitle": "चैट: {title}"
+}

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../ui/ui.dart';
 import 'state/zuro_cubit.dart';
@@ -59,7 +60,7 @@ class _ZuroViewState extends State<ZuroView> {
   final _composer = TextEditingController();
   final _composerFocus = FocusNode();
   bool _chatsOpen = false;
-  final _sheetScope = FocusScopeNode(debugLabel: 'Chats sheet');
+  final _sheetScope = FocusScopeNode(debugLabel: 'Chats sheet'); // i18n-ignore
   _Layout _layout = _Layout.wide;
 
   ZuroCubit get _cubit => context.read<ZuroCubit>();
@@ -113,9 +114,9 @@ class _ZuroViewState extends State<ZuroView> {
     final cubit = _cubit;
     final PlatformFile? file;
     try {
-      file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: uploadExtensions, dialogTitle: 'Upload a document for Zuro');
+      file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: uploadExtensions, dialogTitle: t.zuro.page.uploadDialog);
     } catch (_) {
-      cubit.uploadFailed("Couldn't open that file. Try another one.");
+      cubit.uploadFailed(t.zuro.page.openFailed);
       return;
     }
     if (file == null) return;
@@ -129,7 +130,7 @@ class _ZuroViewState extends State<ZuroView> {
     if (doc == null || !mounted) return;
     if (addToChat) await cubit.addContext(ContextChip(kind: ContextChipKind.document, id: '${doc.id}', label: doc.name));
     if (!mounted) return;
-    TkToast.show(context, addToChat ? '${doc.name} uploaded and added to this chat' : '${doc.name} uploaded');
+    TkToast.show(context, addToChat ? context.t.zuro.page.uploadedToChat(name: doc.name) : context.t.zuro.page.uploaded(name: doc.name));
   }
 
   /// A source chip points at one of the documents: show it.
@@ -145,11 +146,11 @@ class _ZuroViewState extends State<ZuroView> {
     showTkDrawer<void>(
       context,
       width: 400,
-      builder: (_) => BlocProvider.value(
+      builder: (ctx) => BlocProvider.value(
         value: cubit,
         child: TkDrawerScaffold(
-          title: 'Context and documents',
-          subtitle: 'What Zuro uses for this chat',
+          title: ctx.t.zuro.page.contextTitle,
+          subtitle: ctx.t.zuro.page.contextSub,
           leading: const TkSparkDisc(size: 32),
           body: ZuroContextPane(onUpload: _upload, scrolls: false),
         ),
@@ -282,8 +283,21 @@ class _ContextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = context.select((ZuroCubit c) => c.state.context.length);
-    if (iconOnly) return TkIconButton(icon: LucideIcons.panelRight, label: n == 0 ? 'Context and documents' : 'Context and documents, $n in use', onPressed: onPressed);
-    return TkButton(label: n == 0 ? 'Context' : 'Context · $n', icon: LucideIcons.panelRight, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: onPressed);
+    final l = context.t.zuro.page;
+    if (iconOnly) {
+      return TkIconButton(
+        icon: LucideIcons.panelRight,
+        label: n == 0 ? l.contextLabel : l.contextLabelUsed(n: n),
+        onPressed: onPressed,
+      );
+    }
+    return TkButton(
+      label: n == 0 ? l.contextButton : l.contextButtonUsed(n: n),
+      icon: LucideIcons.panelRight,
+      variant: TkButtonVariant.outline,
+      size: TkButtonSize.sm,
+      onPressed: onPressed,
+    );
   }
 }
 
@@ -297,10 +311,11 @@ class _ChatsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final title = context.select((ZuroCubit c) => c.state.isNewChat ? 'Chats' : c.state.title);
+    final l = context.t.zuro.page;
+    final title = context.select((ZuroCubit c) => c.state.isNewChat ? l.chats : c.state.title);
     return TkPressable(
       onTap: onPressed,
-      semanticLabel: open ? 'Close chats' : 'Chats: $title',
+      semanticLabel: open ? l.closeChats : l.chatsTitle(title: title),
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
         padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
@@ -316,7 +331,7 @@ class _ChatsButton extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                title.isEmpty ? 'Chats' : title,
+                title.isEmpty ? l.chats : title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: tk.ink),

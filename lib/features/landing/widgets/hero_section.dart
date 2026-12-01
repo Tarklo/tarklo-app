@@ -138,8 +138,11 @@ class _Eyebrow extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: tk.rule),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      // A Wrap, so a longer language drops the line under the badge instead of overflowing on a phone.
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 10,
+        runSpacing: 6,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -149,17 +152,16 @@ class _Eyebrow extends StatelessWidget {
               children: [
                 TkSpark(size: 12, color: tk.marigoldInk),
                 const SizedBox(width: 6),
-                Text(
-                  context.t.landing.hero.badge,
-                  style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.marigoldInk),
+                Flexible(
+                  child: Text(
+                    context.t.landing.hero.badge,
+                    style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.marigoldInk),
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 10),
-          Flexible(
-            child: Text(context.t.landing.hero.eyebrow, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
-          ),
+          Text(context.t.landing.hero.eyebrow, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
         ],
       ),
     );

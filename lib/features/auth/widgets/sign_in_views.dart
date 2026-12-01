@@ -37,7 +37,7 @@ class EmailView extends StatelessWidget {
                 TkTextField(
                   controller: flow.name,
                   icon: LucideIcons.userRound,
-                  hint: 'Meera Iyer',
+                  hint: 'Meera Iyer', // i18n-ignore
                   error: c.error(SignInField.name),
                   keyboardType: TextInputType.name,
                   textInputAction: TextInputAction.next,

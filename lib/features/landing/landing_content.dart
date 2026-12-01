@@ -68,18 +68,48 @@ class SheetVariant {
 /// The hero sheet cycles through these every 3.2 s, like a fresh variant.
 const sheetVariants = [SheetVariant(12, 0.5), SheetVariant(18, 0.25), SheetVariant(24, 2)];
 
-const sheetStudent = 'Diya S. · Class 10 B';
-const sheetTest = "Unit test · Ohm's law";
+// The demo's words come from the `landing/*.json` files, so they are in the language showing now.
+// Numbers and symbols (12 Ω, 0.5 A, V = I × R, 8/10) are the same in every language.
+
+String get sheetStudent => t.landing.desk.sheet.student;
+String get sheetTest => t.landing.desk.sheet.test;
 const sheetMark = '8/10';
 
-const deskProgressTitle = '2 of 5 done today';
-const deskProgressLine = 'Then the evening is yours';
+/// The "Q4. " in front of the sheet's question.
+String get sheetQuestionLabel => t.landing.desk.sheet.q4;
+
+/// The sheet's question as text and value runs: the resistance and the current are set as tags.
+List<(String, bool)> sheetQuestion(SheetVariant v) => valueRuns(
+  (r, c) => t.landing.desk.sheet.question(resistance: r, current: c),
+  resistance: v.resistanceLabel,
+  current: v.currentLabel,
+);
+
+String get deskProgressTitle => t.landing.desk.progress.title;
+String get deskProgressLine => t.landing.desk.progress.line;
 const deskProgress = 2 / 5;
 
-const deskZuroLine = 'I made 3 variants of Q4 for 10 B. Keep, edit or discard?';
-const deskZuroChips = ['Keep all', 'Edit', 'Discard'];
-const deskPiloWith = 'with Kabir · Q4';
-const deskPiloLine = 'What did you get for the current? Try I = V / R.';
+String get deskZuroLine => t.landing.desk.zuro.line;
+List<String> get deskZuroChips => t.landing.desk.zuro.chips;
+String get deskPiloWith => t.landing.desk.pilo.withStudent;
+String get deskPiloLine => t.landing.desk.pilo.line;
+
+/// Splits a sentence that has a resistance and a current in it into runs, the two values marked
+/// `true`. The sentence says where they go ("… resistance {resistance} and carries {current}"),
+/// so a language that puts them elsewhere still reads right.
+List<(String, bool)> valueRuns(String Function(String resistance, String current) line, {required String resistance, required String current}) {
+  const rMark = '\u0001', cMark = '\u0002';
+  final text = line(rMark, cMark);
+  final runs = <(String, bool)>[];
+  var from = 0;
+  for (final m in RegExp('[$rMark$cMark]').allMatches(text)) {
+    if (m.start > from) runs.add((text.substring(from, m.start), false));
+    runs.add((m.group(0) == rMark ? resistance : current, true));
+    from = m.end;
+  }
+  if (from < text.length) runs.add((text.substring(from), false));
+  return runs;
+}
 
 // ---------------------------------------------------------------------------
 // Marquee
@@ -106,21 +136,22 @@ class ChatLine {
   final List<String> chips;
 }
 
-const zuroChatContext = 'Class 10 B · Physics';
-const zuroChat = [
-  ChatLine.me('Make 3 variants of Q4 for tomorrow.'),
-  ChatLine.ai('Done. I changed only the numbers, so the method stays the same.', chips: ['R = 18 Ω', 'R = 24 Ω', 'R = 30 Ω']),
-  ChatLine.me('Keep all three.'),
-  ChatLine.ai("Added to tomorrow's paper. That's 3 of 5 done."),
-];
+String get zuroChatContext => t.landing.chats.zuro.context;
+List<ChatLine> get zuroChat {
+  final c = t.landing.chats.zuro;
+  return [
+    ChatLine.me(c.ask),
+    ChatLine.ai(c.reply, chips: const ['R = 18 Ω', 'R = 24 Ω', 'R = 30 Ω']),
+    ChatLine.me(c.keep),
+    ChatLine.ai(c.added),
+  ];
+}
 
-const piloChatContext = "Physics · Ohm's law";
-const piloChat = [
-  ChatLine.me("I don't get Q4."),
-  ChatLine.ai("Let's take it slowly. Which two values does the question give you?"),
-  ChatLine.me('R = 12 Ω and I = 0.5 A'),
-  ChatLine.ai('Right, both of them. Now, which formula links V, I and R?'),
-];
+String get piloChatContext => t.landing.chats.pilo.context;
+List<ChatLine> get piloChat {
+  final c = t.landing.chats.pilo;
+  return [ChatLine.me(c.stuck), ChatLine.ai(c.slow), ChatLine.me(c.values), ChatLine.ai(c.formula)];
+}
 
 /// One moment in a chat's playback: from [atMs] after it starts, the first [visible]
 /// lines show, and the typing dots sit in the slot of line [typingAt] (if any).
@@ -138,7 +169,7 @@ class ChatBeat {
   int get hashCode => Object.hash(atMs, visible, typingAt);
 
   @override
-  String toString() => 'ChatBeat($atMs, $visible, $typingAt)';
+  String toString() => 'ChatBeat($atMs, $visible, $typingAt)'; // i18n-ignore
 }
 
 /// The wireframe's playback: lines arrive 700 ms apart, starting at 200 ms; before each
@@ -165,7 +196,12 @@ List<ChatBeat> chatSchedule(List<ChatLine> lines, {required bool reduced}) {
 // Feature bento
 // ---------------------------------------------------------------------------
 
-const bankTags = [("Ohm's law", 42), ('Refraction', 36), ('Lens formula', 28), ('Electric power', 19), ('Magnetism', 31), ('Class 9', 210), ('Class 10', 264)];
+/// The tags on the Question banks block, with how many questions each holds.
+List<(String, int)> get bankTags {
+  const counts = [42, 36, 28, 19, 31, 210, 264];
+  final names = t.landing.bento.banks.tags;
+  return [for (final (i, count) in counts.indexed) (names[i], count)];
+}
 
 /// The Variants block cycles these: resistance every 2.4 s, current every 2.7 s.
 const variantResistances = ['12 Ω', '18 Ω', '24 Ω', '30 Ω'];
@@ -181,7 +217,10 @@ class PlanSlot {
   final String topic;
 }
 
-const tomorrowPlan = [PlanSlot('09:30', '10 B', 'Refraction, part 2'), PlanSlot('11:00', '9 A', 'The lens formula'), PlanSlot('14:00', '10 A', 'Unit test review')];
+List<PlanSlot> get tomorrowPlan {
+  final topics = t.landing.bento.plans.topics;
+  return [PlanSlot('09:30', '10 B', topics[0]), PlanSlot('11:00', '9 A', topics[1]), PlanSlot('14:00', '10 A', topics[2])];
+}
 
 enum AttendanceMark { present, late, absent }
 
@@ -198,11 +237,15 @@ AttendanceMark attendanceAt(int n) => switch (n) {
 // For students
 // ---------------------------------------------------------------------------
 
-const studentQuestionPlace = 'Physics · Question 4 of 10';
-const studentQuestionTime = 'About 3 min';
+String get studentQuestionPlace => t.landing.studentDemo.place;
+String get studentQuestionTime => t.landing.studentDemo.time;
 
 /// The question, as text and variable runs (variables are set as tags).
-const studentQuestion = [('A wire has resistance ', false), ('12 Ω', true), (' and carries ', false), ('0.5 A', true), ('. What is the voltage across it?', false)];
+List<(String, bool)> get studentQuestion => valueRuns(
+  (r, c) => t.landing.studentDemo.question(resistance: r, current: c),
+  resistance: '12 Ω',
+  current: '0.5 A',
+);
 
 class StudentOption {
   const StudentOption(this.key, this.answer, {this.correct = false});
@@ -216,12 +259,12 @@ const studentOptions = [StudentOption('A', '24 V'), StudentOption('B', '6 V', co
 /// Pilo's scripted reply to a tapped option: it starts from what went right and hints
 /// before it answers.
 String piloReplyFor(StudentOption option) {
-  if (option.correct) return 'Yes. 0.5 × 12 = 6, so the voltage is 6 V. Nicely done.';
-  if (option.answer.contains('24')) return 'Close. You divided 12 by 0.5. Try multiplying instead: V = I × R.';
-  return 'Not quite. Which formula links V, I and R?';
+  final r = t.landing.studentDemo.reply;
+  if (option.correct) return r.right;
+  if (option.answer.contains('24')) return r.close;
+  return r.miss;
 }
 
 // ---------------------------------------------------------------------------
 // Closing and footer
 // ---------------------------------------------------------------------------
-

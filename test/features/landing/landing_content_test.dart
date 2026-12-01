@@ -21,6 +21,10 @@ class _MemoryStore implements LanguageStore {
 }
 
 void main() {
+  // The demo copy reads from the language showing now; these tests are about the English.
+  setUp(() => LocaleSettings.setLocaleSync(AppLocale.en));
+  tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+
   group('hero sheet variants', () {
     test('keep V = I × R and format like a teacher writes', () {
       final shown = [for (final v in sheetVariants) (v.resistanceLabel, v.currentLabel, landingNum(v.voltage))];
@@ -55,9 +59,86 @@ void main() {
     });
 
     test('praise the right answer, hint on the wrong ones', () {
-      expect(piloReplyFor(option('B')), 'Yes. 0.5 × 12 = 6, so the voltage is 6 V. Nicely done.');
-      expect(piloReplyFor(option('A')), 'Close. You divided 12 by 0.5. Try multiplying instead: V = I × R.');
-      expect(piloReplyFor(option('C')), 'Not quite. Which formula links V, I and R?');
+      final en = AppLocale.en.strings.landing.studentDemo.reply;
+      expect(piloReplyFor(option('B')), en.right);
+      expect(piloReplyFor(option('A')), en.close);
+      expect(piloReplyFor(option('C')), en.miss);
+      expect(en.right, 'Yes. 0.5 × 12 = 6, so the voltage is 6 V. Nicely done.');
+      expect(en.close, 'Close. You divided 12 by 0.5. Try multiplying instead: V = I × R.');
+      expect(en.miss, 'Not quite. Which formula links V, I and R?');
+    });
+  });
+
+  group('the demo in every language', () {
+    for (final lang in AppLocale.values) {
+      test('keeps V = I × R, 12 Ω and 0.5 A and reads whole in ${lang.name}', () {
+        configurePlurals();
+        LocaleSettings.setLocaleSync(lang);
+        final d = lang.strings.landing;
+        final lines = <String>[
+          sheetStudent,
+          sheetTest,
+          sheetQuestionLabel,
+          deskProgressTitle,
+          deskProgressLine,
+          deskZuroLine,
+          ...deskZuroChips,
+          deskPiloWith,
+          deskPiloLine,
+          zuroChatContext,
+          piloChatContext,
+          for (final l in [...zuroChat, ...piloChat]) l.text,
+          for (final (name, _) in bankTags) name,
+          for (final slot in tomorrowPlan) slot.topic,
+          studentQuestionPlace,
+          studentQuestionTime,
+          for (final o in studentOptions) piloReplyFor(o),
+        ];
+        for (final line in lines) {
+          expect(line, isNotEmpty);
+          expect(line, isNot(contains('{')), reason: line);
+          expect(line, isNot(contains('\u0001')), reason: line);
+          expect(line, isNot(contains('!')), reason: line);
+        }
+        // The numbers and symbols are the same everywhere.
+        expect(piloChat[2].text, contains('R = 12 Ω'));
+        expect(piloChat[2].text, contains('I = 0.5 A'));
+        expect(piloReplyFor(studentOptions.firstWhere((o) => o.correct)), allOf(contains('0.5 × 12 = 6'), contains('6 V')));
+        expect(piloReplyFor(studentOptions.firstWhere((o) => o.answer == '24 V')), contains('V = I × R'));
+        expect(zuroChat[1].chips, ['R = 18 Ω', 'R = 24 Ω', 'R = 30 Ω']);
+        expect(bankTags.map((t) => t.$2), [42, 36, 28, 19, 31, 210, 264]);
+        expect(tomorrowPlan.map((s) => s.className), ['10 B', '9 A', '10 A']);
+        expect(deskZuroChips, hasLength(3));
+        expect(d.bento.banks.tags, hasLength(7));
+        expect(d.bento.plans.topics, hasLength(3));
+
+        // The question puts the two values where the sentence says, set apart as tags.
+        for (final (runs, v) in [
+          (studentQuestion, ('12 Ω', '0.5 A')),
+          for (final variant in sheetVariants) (sheetQuestion(variant), (variant.resistanceLabel, variant.currentLabel)),
+        ]) {
+          expect(runs.where((r) => r.$2).map((r) => r.$1), unorderedEquals([v.$1, v.$2]));
+          expect(runs.where((r) => !r.$2).every((r) => r.$1.isNotEmpty), isTrue);
+        }
+      });
+    }
+
+    test('the English demo reads as it always did', () {
+      final en = AppLocale.en.strings.landing;
+      expect(sheetStudent, 'Diya S. · Class 10 B');
+      expect(sheetTest, "Unit test · Ohm's law");
+      expect(deskZuroChips, ['Keep all', 'Edit', 'Discard']);
+      expect(zuroChat.map((l) => l.text), [en.chats.zuro.ask, en.chats.zuro.reply, en.chats.zuro.keep, en.chats.zuro.added]);
+      expect(zuroChat.first.text, 'Make 3 variants of Q4 for tomorrow.');
+      expect(piloChat.first.text, "I don't get Q4.");
+      expect(bankTags.first, ("Ohm's law", 42));
+      expect(tomorrowPlan.first.topic, 'Refraction, part 2');
+      expect([for (final (text, isVar) in studentQuestion) isVar ? '[$text]' : text].join(), 'A wire has resistance [12 Ω] and carries [0.5 A]. What is the voltage across it?');
+      expect(sheetQuestionLabel, 'Q4. ');
+      expect(
+        [for (final (text, isVar) in sheetQuestion(sheetVariants[1])) isVar ? '[$text]' : text].join(),
+        'A wire has resistance [18 Ω] and carries [0.25 A]. Find the voltage.',
+      );
     });
   });
 

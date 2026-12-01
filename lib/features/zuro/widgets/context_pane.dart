@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/zuro_cubit.dart';
@@ -23,6 +24,8 @@ class ZuroContextPane extends StatelessWidget {
     final tk = context.tk;
     final state = context.watch<ZuroCubit>().state;
     final cubit = context.read<ZuroCubit>();
+    final l = context.t.zuro.context;
+    final dt = context.t.zuro.docs;
     final h4 = TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink);
     final sub = TkType.sans(fontSize: 13, color: tk.inkMuted);
 
@@ -30,14 +33,11 @@ class ZuroContextPane extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('What Zuro is using', style: h4),
+        Text(l.title, style: h4),
         const SizedBox(height: 2),
-        Text("Context for this chat. Remove anything that doesn't belong.", style: sub),
+        Text(l.sub, style: sub),
         const SizedBox(height: 10),
-        if (state.context.isEmpty)
-          Text('Nothing yet. Use + in the message box to add a class, student, assignment or file.', style: sub)
-        else
-          for (final chip in state.context) _ContextRow(key: ValueKey('${chip.kind.wire}:${chip.id}'), chip: chip),
+        if (state.context.isEmpty) Text(l.empty, style: sub) else for (final chip in state.context) _ContextRow(key: ValueKey('${chip.kind.wire}:${chip.id}'), chip: chip),
         ZuroInlineError(message: state.contextError),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -45,10 +45,10 @@ class ZuroContextPane extends StatelessWidget {
         ),
         Row(
           children: [
-            Expanded(child: Text('Your documents', style: h4)),
+            Expanded(child: Text(dt.title, style: h4)),
             TkButton(
-              label: 'Upload',
-              busyLabel: 'Uploading…',
+              label: dt.upload,
+              busyLabel: dt.uploading,
               busy: state.uploading,
               icon: LucideIcons.upload,
               variant: TkButtonVariant.outline,
@@ -58,7 +58,7 @@ class ZuroContextPane extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        Text('Zuro reads these and cites the page it used.', style: sub),
+        Text(dt.sub, style: sub),
         ZuroInlineError(message: state.docActionError),
         const SizedBox(height: 6),
         switch (state.docsStatus) {
@@ -71,11 +71,11 @@ class ZuroContextPane extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'No documents yet.',
+                  dt.emptyTitle,
                   style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
                 ),
                 const SizedBox(height: 2),
-                Text('Upload a syllabus, a chapter or a worksheet for Zuro to read.', style: sub),
+                Text(dt.emptyBody, style: sub),
               ],
             ),
           ),
@@ -85,7 +85,7 @@ class ZuroContextPane extends StatelessWidget {
           ),
         },
         const SizedBox(height: 16),
-        Text('Zuro only sees your classes, banks and the documents here.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+        Text(l.onlySees, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
       ],
     );
     if (!scrolls) return content;
@@ -146,7 +146,12 @@ class _ContextRowState extends State<_ContextRow> {
                     style: TkType.sans(fontSize: 14, color: tk.ink),
                   ),
                 ),
-                TkIconButton(icon: LucideIcons.x, label: 'Remove ${widget.chip.label}', size: 28, onPressed: _remove),
+                TkIconButton(
+                  icon: LucideIcons.x,
+                  label: context.t.zuro.context.remove(label: widget.chip.label),
+                  size: 28,
+                  onPressed: _remove,
+                ),
               ],
             ),
           ),
@@ -195,11 +200,12 @@ class _DocRowState extends State<_DocRow> with SingleTickerProviderStateMixin {
   Future<void> _delete() async {
     final doc = widget.doc;
     final cubit = context.read<ZuroCubit>();
+    final d = context.t.zuro.docs;
     final ok = await confirmTk(
       context,
-      title: 'Delete this document?',
-      body: '${doc.name} leaves your documents, and Zuro stops using it. Chats that cited it keep their text.',
-      confirmLabel: 'Delete document',
+      title: d.deleteTitle,
+      body: d.deleteBody(name: doc.name),
+      confirmLabel: d.deleteConfirm,
       danger: true,
     );
     if (ok) await cubit.deleteDocument(doc.id);
@@ -215,7 +221,7 @@ class _DocRowState extends State<_DocRow> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final doc = widget.doc;
-    final meta = [formatBytes(doc.sizeBytes), if (doc.pages > 0) tkCount(doc.pages, 'page', 'pages')].join(' · ');
+    final meta = [formatBytes(doc.sizeBytes), if (doc.pages > 0) context.t.zuro.docs.pages(n: doc.pages)].join(' · ');
     final touch = MediaQuery.sizeOf(context).width < 760;
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
@@ -267,7 +273,12 @@ class _DocRowState extends State<_DocRow> with SingleTickerProviderStateMixin {
               AnimatedOpacity(
                 opacity: touch || _hover ? 1 : .55,
                 duration: TkMotion.of(context, TkMotion.hover),
-                child: TkIconButton(icon: LucideIcons.trash2, label: 'Delete ${doc.name}', size: 28, onPressed: _delete),
+                child: TkIconButton(
+                  icon: LucideIcons.trash2,
+                  label: context.t.zuro.docs.delete(name: doc.name),
+                  size: 28,
+                  onPressed: _delete,
+                ),
               ),
             ],
           ),
@@ -285,11 +296,12 @@ class _DocStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final s = context.t.zuro.docs.status;
     final (icon, text, color) = switch (doc.status) {
-      DocumentStatus.uploaded => (LucideIcons.clock, 'Uploaded · Zuro reads it once connected', tk.inkMuted),
-      DocumentStatus.reading => (LucideIcons.loaderCircle, 'Zuro is reading it', tk.marigoldInk),
-      DocumentStatus.ready => (LucideIcons.check, 'Ready', tk.mintInk),
-      DocumentStatus.failed => (LucideIcons.circleAlert, "Couldn't read this file. Try uploading it again.", tk.danger),
+      DocumentStatus.uploaded => (LucideIcons.clock, s.uploaded, tk.inkMuted),
+      DocumentStatus.reading => (LucideIcons.loaderCircle, s.reading, tk.marigoldInk),
+      DocumentStatus.ready => (LucideIcons.check, s.ready, tk.mintInk),
+      DocumentStatus.failed => (LucideIcons.circleAlert, s.failed, tk.danger),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

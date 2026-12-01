@@ -1,0 +1,16 @@
+{
+  "zuro": {
+    "context": "Class 10 B · Physics",
+    "ask": "Make 3 variants of Q4 for tomorrow.",
+    "reply": "Done. I changed only the numbers, so the method stays the same.",
+    "keep": "Keep all three.",
+    "added": "Added to tomorrow's paper. That's 3 of 5 done."
+  },
+  "pilo": {
+    "context": "Physics · Ohm's law",
+    "stuck": "I don't get Q4.",
+    "slow": "Let's take it slowly. Which two values does the question give you?",
+    "values": "R = 12 Ω and I = 0.5 A",
+    "formula": "Right, both of them. Now, which formula links V, I and R?"
+  }
+}

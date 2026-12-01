@@ -1,0 +1,27 @@
+{
+  "saveToBank": "बैंक में सहेजें",
+  "addToPaper": "प्रश्नपत्र में जोड़ें",
+  "edit": "संपादित करें",
+  "report": "रिपोर्ट",
+  "practiceBoth": "दोनों के लिए अभ्यास सेट बनाएँ",
+  "practice": "अभ्यास सेट बनाएँ",
+  "marks": {
+    "one": "{value} अंक",
+    "other": "{value} अंक"
+  },
+  "types": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लिखित",
+    "fillBlank": "रिक्त स्थान",
+    "match": "मिलान",
+    "ordering": "क्रम",
+    "group": "समूह"
+  },
+  "difficulty": {
+    "easy": "आसान",
+    "medium": "मध्यम",
+    "hard": "कठिन"
+  }
+}

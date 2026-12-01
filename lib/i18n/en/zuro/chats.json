@@ -1,0 +1,23 @@
+{
+  "newChat": "New chat",
+  "search": "Search chats",
+  "loading": "Loading your chats…",
+  "noMatchTitle": "No chats match “{q}”.",
+  "noMatchBody": "Try other words from the title or the messages.",
+  "clearSearch": "Clear search",
+  "emptyTitle": "No chats yet.",
+  "emptyBody": "Ask Zuro something and the chat lands here.",
+  "deleted": "Chat deleted",
+  "noMessages": "No messages yet",
+  "rename": "Rename",
+  "delete": "Delete",
+  "moreFor": "More for {title}",
+  "rowOpen": "{title}, open",
+  "titleHint": "Chat title",
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This week",
+    "earlier": "Earlier"
+  }
+}

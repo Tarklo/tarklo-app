@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/features/zuro/state/zuro_models.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 ChatSummary chat(int id, DateTime at) => ChatSummary(id: id, title: 'Chat $id', lastMessageAt: at, createdAt: at);
@@ -20,6 +21,9 @@ void main() {
         chat(4, DateTime(2026, 11, 22, 20)), // Sunday, last week
         chat(5, DateTime(2026, 10, 2)),
       ], now: now);
+      expect([for (final g in groups) g.age], ChatAge.values);
+      final en = AppLocale.en.strings.zuro.chats.groups;
+      expect([for (final g in groups) g.label], [en.today, en.yesterday, en.thisWeek, en.earlier]);
       expect([for (final g in groups) g.label], ['Today', 'Yesterday', 'This week', 'Earlier']);
       expect(
         [for (final g in groups) g.chats.map((c) => c.id).toList()],
@@ -40,8 +44,8 @@ void main() {
 
     test('on a Monday, Sunday is Yesterday and nothing else is this week', () {
       final monday = DateTime(2026, 11, 23, 10);
-      expect(chatGroupFor(DateTime(2026, 11, 22, 23), monday), 'Yesterday');
-      expect(chatGroupFor(DateTime(2026, 11, 21, 23), monday), 'Earlier');
+      expect(chatGroupFor(DateTime(2026, 11, 22, 23), monday), ChatAge.yesterday);
+      expect(chatGroupFor(DateTime(2026, 11, 21, 23), monday), ChatAge.earlier);
     });
   });
 

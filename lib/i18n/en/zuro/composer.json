@@ -1,0 +1,10 @@
+{
+  "addContext": "Add context",
+  "hint": "Ask Zuro, or attach a class, student or file",
+  "disclaimer": "Zuro drafts; you decide. Nothing goes to students until you send it.",
+  "stop": "Stop",
+  "send": "Send",
+  "stopTip": "Stop waiting for Zuro",
+  "sendTip": "Send (Enter)",
+  "talk": "Talk to Zuro"
+}

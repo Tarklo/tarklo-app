@@ -1,0 +1,26 @@
+{
+  "opening": "Opening the chat…",
+  "missingTitle": "This chat isn't here any more.",
+  "missingBody": "It may have been deleted.",
+  "startNew": "Start a new chat",
+  "emptyTitle": "Nothing here yet.",
+  "emptyBody": "Ask Zuro something below. Add a class, student or file with + so it knows what you mean.",
+  "sending": "Sending…",
+  "stoppedMine": "Stopped. Zuro won’t answer this one.",
+  "tryAgain": "Try again",
+  "copy": "Copy",
+  "copied": "Copied",
+  "source": "Source: {label}",
+  "sourceOpen": "Source: {label}. Show the document",
+  "hideSteps": "Hide how Zuro did it",
+  "showSteps": "Show how Zuro did it",
+  "stepsHeader": "How Zuro did it · {steps}",
+  "steps": {
+    "one": "{n} step",
+    "other": "{n} steps"
+  },
+  "readingNote": "Zuro is reading your message",
+  "stoppedNote": "Stopped. Zuro may still finish this in the background; reopen the chat to see it.",
+  "cutOffNote": "The connection dropped before Zuro finished. Reopen the chat in a moment to see the full reply.",
+  "failed": "Zuro couldn't finish this reply. Please ask again."
+}

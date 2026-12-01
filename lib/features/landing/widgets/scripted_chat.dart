@@ -10,9 +10,11 @@ import 'landing_kit.dart';
 /// Plays a scripted chat once, on the wireframe's schedule ([chatSchedule]). The panel that
 /// owns it keeps it, so switching away and back doesn't replay the chat.
 class ChatPlayback extends ChangeNotifier {
-  ChatPlayback(this.lines);
+  /// [lines] is asked for each time they are drawn, so a language change shows in a chat already played.
+  ChatPlayback(this._lines);
 
-  final List<ChatLine> lines;
+  final List<ChatLine> Function() _lines;
+  List<ChatLine> get lines => _lines();
   final List<Timer> _timers = [];
   bool _played = false;
   bool _disposed = false;
@@ -64,6 +66,7 @@ class ScriptedChat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final lines = playback.lines;
     return Container(
       constraints: const BoxConstraints(minHeight: 460),
       padding: const EdgeInsets.all(28),
@@ -102,10 +105,10 @@ class ScriptedChat extends StatelessWidget {
                 ],
               ),
             ),
-            for (var i = 0; i < playback.lines.length; i++)
+            for (var i = 0; i < lines.length; i++)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: _Slot(line: playback.lines[i], shown: i < playback.visible, typing: playback.typingAt == i, aiBubble: aiBubble),
+                child: _Slot(line: lines[i], shown: i < playback.visible, typing: playback.typingAt == i, aiBubble: aiBubble),
               ),
           ],
         ),

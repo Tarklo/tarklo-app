@@ -3,19 +3,21 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../live/live_events.dart';
 import '../live/live_session.dart';
 import '../live/pcm_player.dart';
 
-/// The languages Zuro answers in (the teacher can speak any of them).
+/// The languages Zuro answers in (the teacher can speak any of them). The names are shown in
+/// their own script and stay as they are in every language of the app.
 enum VoiceLanguage {
-  hindi('Hindi', 'हिन्दी', 'Hindi'),
-  hinglish('Hinglish', 'Hinglish', 'Mixed'),
-  english('English', 'English', null),
-  tamil('Tamil', 'தமிழ்', 'Tamil');
+  hindi('Hindi', 'हिन्दी'), // i18n-ignore
+  hinglish('Hinglish', 'Hinglish'), // i18n-ignore
+  english('English', 'English'), // i18n-ignore
+  tamil('Tamil', 'தமிழ்'); // i18n-ignore
 
-  const VoiceLanguage(this.label, this.native, this.note);
+  const VoiceLanguage(this.label, this.native);
 
   /// Shown on the menu button.
   final String label;
@@ -24,59 +26,57 @@ enum VoiceLanguage {
   final String native;
 
   /// Beside the row.
-  final String? note;
+  String? get note => switch (this) {
+    hindi => 'Hindi', // i18n-ignore
+    hinglish => t.zuroVoice.page.mixed,
+    english => null,
+    tamil => 'Tamil', // i18n-ignore
+  };
 }
 
 /// One "Try saying" line: what the teacher might say, and what Zuro will do with it. These
 /// explain the screen; they are never played back as a conversation.
 class VoiceExample {
-  const VoiceExample({required this.key, required this.phrase, required this.english, required this.changes, required this.what});
+  const VoiceExample({required this.key, required this.phrase, required this.changes});
 
   final String key;
+
+  /// A sample of speech, in Hinglish as the teacher would say it: shown as it is in every language.
   final String phrase;
-  final String english;
 
   /// True when it changes something (and so gets a read-back card); false for read-only questions.
   final bool changes;
-  final String what;
+
+  /// What the sample means, in the language showing now.
+  String get gloss {
+    final e = t.zuroVoice.examples;
+    return switch (key) {
+      'test' => e.test.gloss,
+      'attendance' => e.attendance.gloss,
+      'remind' => e.remind.gloss,
+      'report' => e.report.gloss,
+      _ => e.doubts.gloss,
+    };
+  }
+
+  /// What Zuro will do with it, in the language showing now.
+  String get what {
+    final e = t.zuroVoice.examples;
+    return switch (key) {
+      'test' => e.test.what,
+      'attendance' => e.attendance.what,
+      'remind' => e.remind.what,
+      'report' => e.report.what,
+      _ => e.doubts.what,
+    };
+  }
 
   static const all = [
-    VoiceExample(
-      key: 'test',
-      phrase: 'Kal ke liye electricity ka test bana do',
-      english: 'Make an electricity test for tomorrow',
-      changes: true,
-      what:
-          'Zuro picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.',
-    ),
-    VoiceExample(
-      key: 'attendance',
-      phrase: 'Attendance le lo, sab present hain',
-      english: 'Take attendance, everyone is here',
-      changes: true,
-      what: 'Zuro matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.',
-    ),
-    VoiceExample(
-      key: 'remind',
-      phrase: 'Jinhone submit nahi kiya, reminder bhej do',
-      english: 'Remind everyone who hasn’t handed in',
-      changes: true,
-      what: 'Zuro finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.',
-    ),
-    VoiceExample(
-      key: 'report',
-      phrase: 'Meri class ka kya haal hai?',
-      english: 'How is my class doing?',
-      changes: false,
-      what: 'Read only. Zuro speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.',
-    ),
-    VoiceExample(
-      key: 'doubts',
-      phrase: 'Log kahan atak rahe hain?',
-      english: 'Where are students getting stuck?',
-      changes: false,
-      what: 'Read only. Zuro speaks back where students are stuck, from Doubts, with a button to open them.',
-    ),
+    VoiceExample(key: 'test', phrase: 'Kal ke liye electricity ka test bana do', changes: true), // i18n-ignore
+    VoiceExample(key: 'attendance', phrase: 'Attendance le lo, sab present hain', changes: true), // i18n-ignore
+    VoiceExample(key: 'remind', phrase: 'Jinhone submit nahi kiya, reminder bhej do', changes: true), // i18n-ignore
+    VoiceExample(key: 'report', phrase: 'Meri class ka kya haal hai?', changes: false), // i18n-ignore
+    VoiceExample(key: 'doubts', phrase: 'Log kahan atak rahe hain?', changes: false), // i18n-ignore
   ];
 
   static VoiceExample? byKey(String? key) {
@@ -252,7 +252,7 @@ class VoiceCubit extends Cubit<VoiceState> {
     player.prepare();
     emit(state.copyWith(phase: VoicePhase.connecting, problem: null, interrupted: false));
     try {
-      _chatId ??= (await _api.zuro.createChat(title: 'Talking to Zuro')).id;
+      _chatId ??= (await _api.zuro.createChat(title: t.zuroVoice.page.chatTitle)).id;
       if (session != _session || isClosed) return;
       final conn = await _deps.connect(_chatId!);
       if (session != _session || isClosed) {
@@ -311,7 +311,11 @@ class VoiceCubit extends Cubit<VoiceState> {
         if (state.phase != VoicePhase.speaking) emit(state.copyWith(phase: VoicePhase.speaking, interrupted: false));
         _watchPlayback();
       case LiveTranscript(:final you, :final text, :final isFinal):
-        emit(state.copyWith(lines: _addLine(you: you, text: text, done: isFinal)));
+        emit(
+          state.copyWith(
+            lines: _addLine(you: you, text: text, done: isFinal),
+          ),
+        );
         if (you && isFinal) {
           _heardAt = DateTime.now();
           _zuroSounded = false;
@@ -321,7 +325,11 @@ class VoiceCubit extends Cubit<VoiceState> {
       case LiveCard(:final card):
         emit(state.copyWith(card: card));
       case LiveConfirm(:final actionId, :final readBack):
-        emit(state.copyWith(confirm: VoiceConfirm(actionId: actionId, readBack: readBack)));
+        emit(
+          state.copyWith(
+            confirm: VoiceConfirm(actionId: actionId, readBack: readBack),
+          ),
+        );
       case LiveInterrupted():
         _player?.stop();
         _interruptTimer?.cancel();

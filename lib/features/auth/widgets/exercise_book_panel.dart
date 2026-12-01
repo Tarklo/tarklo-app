@@ -16,7 +16,7 @@ class AuthLockup extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(_evening(context) ? TkAssets.lockupEvening : TkAssets.lockup, height: height, semanticsLabel: 'Tarklo');
+  Widget build(BuildContext context) => SvgPicture.asset(_evening(context) ? TkAssets.lockupEvening : TkAssets.lockup, height: height, semanticsLabel: 'Tarklo'); // i18n-ignore
 }
 
 /// The left half on desktop: an exercise-book page with the lockup, the tagline with its
@@ -91,8 +91,8 @@ class ExerciseBookPanel extends StatelessWidget {
               ),
               LayoutBuilder(
                 builder: (context, c) {
-                  final zuro = _AiCard(name: 'Zuro', caption: t.auth.hero.zuroCap, zuro: true, lang: lang);
-                  final pilo = _AiCard(name: 'Pilo', caption: t.auth.hero.piloCap, zuro: false, lang: lang);
+                  final zuro = _AiCard(name: 'Zuro', caption: t.auth.hero.zuroCap, zuro: true, lang: lang); // i18n-ignore
+                  final pilo = _AiCard(name: 'Pilo', caption: t.auth.hero.piloCap, zuro: false, lang: lang); // i18n-ignore
                   if (c.maxWidth < 440) return Column(children: [zuro, const SizedBox(height: 12), pilo]);
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,0 +1,20 @@
+{
+  "unavailable": "Zuro can't listen right now: the Zuro service didn't answer. Try again in a moment, or type to Zuro in the chat.",
+  "noMic": "Zuro needs your microphone. Allow it in the browser’s address bar, then tap the mic again.",
+  "unsupported": "Talking to Zuro works in Chrome on a computer for now. On this device, type to Zuro in the chat.",
+  "hint": {
+    "interrupted": "Stopped. Zuro is listening.",
+    "idle": "Tap to talk. Speak over Zuro any time to stop it.",
+    "connecting": "Connecting to Zuro…",
+    "listening": "Listening. Tap the mic to end.",
+    "speaking": "Zuro is answering. Speak to interrupt."
+  },
+  "head": {
+    "waiting": "Waiting for the Zuro service",
+    "idle": "Tap the mic to talk",
+    "connecting": "Connecting…",
+    "listening": "Listening",
+    "speaking": "Speaking"
+  },
+  "you": "You"
+}

@@ -142,7 +142,7 @@ class LandingFooter extends StatelessWidget {
     final brand = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: 30, semanticsLabel: 'Tarklo'),
+        SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: 30, semanticsLabel: 'Tarklo'), // i18n-ignore
         const SizedBox(height: 14),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 360),
@@ -156,7 +156,12 @@ class LandingFooter extends StatelessWidget {
     final product = _Column(
       title: footer.productTitle,
       children: [
-        for (final (label, section) in [(footer.zuro, LandingSection.ais), (footer.pilo, LandingSection.students), (footer.features, LandingSection.features), (footer.how, LandingSection.how)])
+        for (final (label, section) in [
+          (footer.zuro, LandingSection.ais),
+          (footer.pilo, LandingSection.students),
+          (footer.features, LandingSection.features),
+          (footer.how, LandingSection.how),
+        ])
           _FooterLink(label: label, onTap: () => scope?.scrollTo(section)),
       ],
     );
@@ -222,7 +227,7 @@ class LandingFooter extends StatelessWidget {
               spacing: 24,
               runSpacing: 8,
               children: [
-                Text('© ${DateTime.now().year} Tarklo', style: small),
+                Text('© ${DateTime.now().year} Tarklo', style: small), // i18n-ignore
                 Text(footer.madeFor, style: small),
               ],
             ),

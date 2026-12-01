@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../state/voice_cubit.dart';
@@ -18,6 +19,7 @@ class VoiceStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuroVoice.stage;
     return BlocBuilder<VoiceCubit, VoiceState>(
       builder: (context, s) {
         final cubit = context.read<VoiceCubit>();
@@ -48,23 +50,11 @@ class VoiceStage extends StatelessWidget {
                 child: AnimatedSwitcher(
                   duration: TkMotion.of(context, const Duration(milliseconds: 220)),
                   child: switch (s.problem) {
-                    VoiceProblem.unavailable => const ZuroNotConnected(
-                      key: ValueKey('nc'),
-                      message: "Zuro can't listen right now: the Zuro service didn't answer. Try again in a moment, or type to Zuro in the chat.",
-                      compact: true,
-                    ),
-                    VoiceProblem.noMic => const ZuroNotConnected(
-                      key: ValueKey('mic'),
-                      message: 'Zuro needs your microphone. Allow it in the browser’s address bar, then tap the mic again.',
-                      compact: true,
-                    ),
-                    VoiceProblem.unsupported => const ZuroNotConnected(
-                      key: ValueKey('web'),
-                      message: 'Talking to Zuro works in Chrome on a computer for now. On this device, type to Zuro in the chat.',
-                      compact: true,
-                    ),
+                    VoiceProblem.unavailable => ZuroNotConnected(key: const ValueKey('nc'), message: l.unavailable, compact: true),
+                    VoiceProblem.noMic => ZuroNotConnected(key: const ValueKey('mic'), message: l.noMic, compact: true),
+                    VoiceProblem.unsupported => ZuroNotConnected(key: const ValueKey('web'), message: l.unsupported, compact: true),
                     null => Text(
-                      _hint(s),
+                      _hint(context, s),
                       key: ValueKey('hint-${s.phase}-${s.interrupted}'),
                       textAlign: TextAlign.center,
                       style: TkType.sans(fontSize: 13, color: tk.inkMuted),
@@ -79,13 +69,16 @@ class VoiceStage extends StatelessWidget {
     );
   }
 
-  static String _hint(VoiceState s) => switch (s.phase) {
-    _ when s.interrupted => 'Stopped. Zuro is listening.',
-    VoicePhase.idle => 'Tap to talk. Speak over Zuro any time to stop it.',
-    VoicePhase.connecting => 'Connecting to Zuro…',
-    VoicePhase.listening => 'Listening. Tap the mic to end.',
-    VoicePhase.speaking => 'Zuro is answering. Speak to interrupt.',
-  };
+  static String _hint(BuildContext context, VoiceState s) {
+    final h = context.t.zuroVoice.stage.hint;
+    return switch (s.phase) {
+      _ when s.interrupted => h.interrupted,
+      VoicePhase.idle => h.idle,
+      VoicePhase.connecting => h.connecting,
+      VoicePhase.listening => h.listening,
+      VoicePhase.speaking => h.speaking,
+    };
+  }
 }
 
 class _StageHead extends StatelessWidget {
@@ -96,13 +89,14 @@ class _StageHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final h = context.t.zuroVoice.stage.head;
     final s = state;
     final (mascot, dot, label) = switch (s.phase) {
-      _ when s.problem == VoiceProblem.unavailable => (MascotState.waiting, tk.marigold, 'Waiting for the Zuro service'),
-      VoicePhase.idle => (MascotState.ready, tk.ruleStrong, 'Tap the mic to talk'),
-      VoicePhase.connecting => (MascotState.processing, tk.marigold, 'Connecting…'),
-      VoicePhase.listening => (MascotState.ready, tk.mintInk, 'Listening'),
-      VoicePhase.speaking => (MascotState.working, tk.marigold, 'Speaking'),
+      _ when s.problem == VoiceProblem.unavailable => (MascotState.waiting, tk.marigold, h.waiting),
+      VoicePhase.idle => (MascotState.ready, tk.ruleStrong, h.idle),
+      VoicePhase.connecting => (MascotState.processing, tk.marigold, h.connecting),
+      VoicePhase.listening => (MascotState.ready, tk.mintInk, h.listening),
+      VoicePhase.speaking => (MascotState.working, tk.marigold, h.speaking),
     };
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
@@ -118,7 +112,7 @@ class _StageHead extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Zuro',
+                  'Zuro', // i18n-ignore
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
                 Row(
@@ -165,6 +159,7 @@ class _Transcript extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuroVoice.intro;
     final example = VoiceExample.byKey(state.example);
     final cubit = context.read<VoiceCubit>();
     final confirm = state.confirm;
@@ -183,7 +178,7 @@ class _Transcript extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Talk to Zuro in Hindi, Hinglish or English',
+                  l.title,
                   textAlign: TextAlign.center,
                   style: TkType.display(fontSize: 22, color: tk.ink),
                 ),
@@ -191,7 +186,7 @@ class _Transcript extends StatelessWidget {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 520),
                   child: Text(
-                    'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Zuro hears them, and Zuro’s answers under them.',
+                    l.body,
                     textAlign: TextAlign.center,
                     style: TkType.sans(fontSize: 15, color: tk.inkMuted),
                   ),
@@ -200,7 +195,11 @@ class _Transcript extends StatelessWidget {
             ),
           )
         else
-          for (final l in state.lines) Padding(padding: const EdgeInsets.only(bottom: 10), child: _Line(line: l)),
+          for (final l in state.lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _Line(line: l),
+            ),
         SmoothSize(
           alignment: Alignment.topCenter,
           child: example == null || state.lines.isNotEmpty
@@ -210,7 +209,11 @@ class _Transcript extends StatelessWidget {
                   child: _ExampleCard(key: ValueKey(example.key), example: example),
                 ),
         ),
-        if (state.card != null) Padding(padding: const EdgeInsets.only(top: 6), child: ResultCard(card: state.card!, onUnavailable: () {})),
+        if (state.card != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: ResultCard(card: state.card!, onUnavailable: () {}),
+          ),
         const SizedBox(height: 20),
         TkEntrance(
           index: 1,
@@ -241,6 +244,7 @@ class _Line extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final you = line.you;
+    final yourName = context.t.zuroVoice.stage.you;
     return Align(
       alignment: you ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
@@ -248,7 +252,7 @@ class _Line extends StatelessWidget {
         child: Column(
           crossAxisAlignment: you ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
-            Text(you ? 'You' : 'Zuro', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+            Text(you ? yourName : 'Zuro', style: TkType.sans(fontSize: 12, color: tk.inkMuted)), // i18n-ignore
             const SizedBox(height: 3),
             AnimatedOpacity(
               opacity: line.done ? 1 : .75,
@@ -277,6 +281,7 @@ class _ExampleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.zuroVoice.intro;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: TkMotion.reduced(context) ? 1 : 0, end: 1),
       duration: TkMotion.of(context, const Duration(milliseconds: 380)),
@@ -291,12 +296,16 @@ class _ExampleCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            // A Wrap, not a Row: in a longer language the pill drops under the overline instead of overflowing.
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
               children: [
-                const TkOverline('If you say'),
-                const Spacer(),
+                TkOverline(l.ifYouSay),
                 TkPill(
-                  label: example.changes ? 'Changes something' : 'Read only',
+                  label: example.changes ? l.changes : l.readOnly,
                   icon: example.changes ? LucideIcons.penLine : LucideIcons.eye,
                   tone: example.changes ? TkTone.cobalt : TkTone.neutral,
                 ),
@@ -307,14 +316,14 @@ class _ExampleCard extends StatelessWidget {
               '“${example.phrase}”',
               style: TkType.sans(fontSize: 18, fontWeight: FontWeight.w500, color: tk.ink).copyWith(height: 27 / 18),
             ),
-            Text(example.english, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+            Text(example.gloss, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             const SizedBox(height: 10),
             Text(
               example.what,
               style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
             ),
             const SizedBox(height: 8),
-            Text('This explains what Zuro will do. Tap the mic and say it; nothing has been done yet.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+            Text(l.explains, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
           ],
         ),
       ),
@@ -338,7 +347,7 @@ class _TrySaying extends StatelessWidget {
         runSpacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text('Try saying', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+          Text(context.t.zuroVoice.intro.trySaying, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
           for (final e in VoiceExample.all) _TryChip(label: '“${e.phrase}”', selected: selected == e.key, onTap: () => onPick(e.key)),
         ],
       ),

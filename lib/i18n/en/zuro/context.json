@@ -1,0 +1,10 @@
+{
+  "title": "What Zuro is using",
+  "sub": "Context for this chat. Remove anything that doesn't belong.",
+  "empty": "Nothing yet. Use + in the message box to add a class, student, assignment or file.",
+  "remove": "Remove {label}",
+  "removed": "{label} removed from this chat",
+  "onlySees": "Zuro only sees your classes, banks and the documents here.",
+  "added": "{label}, added",
+  "dismiss": "Dismiss"
+}
