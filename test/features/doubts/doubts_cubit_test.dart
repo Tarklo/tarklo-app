@@ -160,14 +160,39 @@ void main() {
     await cubit.close();
   });
 
-  test('Zuro-only actions are recorded, never answered with made-up output', () async {
+  test("Zuro reads the biggest group from the students' own words", () async {
     final server = standardServer();
     final cubit = cubitOn(server);
     await cubit.start();
-    final before = server.calls.length;
-    cubit.askZuro(DoubtKeys.practice('class-1'));
-    expect(cubit.state.zuroAsked, contains(DoubtKeys.practice('class-1')));
-    expect(server.calls.length, before);
+    await pumpEventQueue();
+    expect(cubit.state.zuroRead?.groupKey, 'class-1-question-31');
+    expect(cubit.state.zuroRead?.reteach, 'Rearrange V = I R before putting numbers in.');
+    final sent = server.callsTo('POST', '/zuro/agents/doubt_groups').single.body as Map;
+    expect(sent['className'], '10 B');
+    expect((sent['doubts'] as List).map((d) => (d as Map)['studentName']), contains('Aarav Shah'));
+    await cubit.close();
+  });
+
+  test('Zuro drafts replies, and says so when it cannot', () async {
+    final server = standardServer();
+    final cubit = cubitOn(server);
+    await cubit.start();
+    expect(await cubit.draftGroupReply('class-1-question-31'), 'Start from V = I R and divide both sides by R.');
+    expect(await cubit.draftReply(1), 'Start from V = I R and divide both sides by R.');
+    server.routes['POST /zuro/agents/doubt_reply'] = (_) => Fail(503, 'down');
+    expect(await cubit.draftReply(1), isNull);
+    expect(cubit.state.zuroFailed[DoubtKeys.draft(1)], isTrue);
+    await cubit.close();
+  });
+
+  test('a practice set for a group goes to a Zuro chat with the students attached', () async {
+    final server = standardServer();
+    final cubit = cubitOn(server);
+    await cubit.start();
+    await cubit.groupPractice('class-1-question-31');
+    expect(cubit.state.zuroAsks['class-1-question-31']?.chatId, 70);
+    final chat = server.callsTo('POST', '/zuro/chats').single.body as Map;
+    expect((chat['context'] as List).map((c) => (c as Map)['label']), containsAll(['10 B', 'Aarav Shah', 'Sana Qureshi']));
     await cubit.close();
   });
 

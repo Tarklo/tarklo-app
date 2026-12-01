@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/api/models/json.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
+import '../../zuro/zuro_help.dart';
 import 'doubts_logic.dart';
 import 'doubts_state.dart';
 
@@ -18,6 +20,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
 
   final TarkloApi _api;
   final DateTime Function() _now;
+  late final ZuroHelp _help = ZuroHelp(api: _api);
 
   /// How long answered rows take to slide out before they're removed.
   final Duration leaveDelay;
@@ -73,6 +76,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
         ),
       );
       if (openId != null) unawaited(_loadDetail(openId));
+      unawaited(readTopGroup());
     } catch (e) {
       if (isClosed || token != _loadToken) return;
       emit(state.copyWith(status: DoubtsLoad.failed, error: () => _message(e, loadErrorText)));
@@ -147,11 +151,148 @@ class DoubtsCubit extends Cubit<DoubtsState> {
     }
   }
 
-  // ---- Zuro (needs the Zuro service) ----
+  // ---- Zuro ----
 
-  void askZuro(String key) => emit(state.copyWith(zuroAsked: {...state.zuroAsked, key}));
+  bool _zuroBusy(String key) => state.busy.contains(key);
 
-  void dismissZuro(String key) => emit(state.copyWith(zuroAsked: {...state.zuroAsked}..remove(key)));
+  void _zuroStart(String key) => emit(state.copyWith(busy: {...state.busy, key}, zuroFailed: {...state.zuroFailed}..remove(key)));
+
+  void _zuroEnd(String key, {ZuroFailure? failed}) =>
+      emit(state.copyWith(busy: {...state.busy}..remove(key), zuroFailed: failed == null ? null : {...state.zuroFailed, key: failed.unavailable}));
+
+  /// The open doubts in a group, with the students' own words.
+  List<Doubt> _groupDoubts(DoubtGroup g) => [
+    for (final d in state.open)
+      if (g.doubtIds.contains(d.id)) d,
+  ];
+
+  /// Zuro's read on the biggest group: where they stop, and what to re-teach.
+  Future<void> readTopGroup() async {
+    if (state.groups.isEmpty || _zuroBusy(DoubtKeys.read)) return;
+    final g = state.groups.first;
+    if (state.zuroRead?.groupKey == g.key) return;
+    final doubts = _groupDoubts(g);
+    if (doubts.isEmpty) return;
+    _zuroStart(DoubtKeys.read);
+    try {
+      final out = await _help.agent('doubt_groups', {
+        'className': g.classInfo.name,
+        'assignmentTitle': g.where?.assignmentTitle ?? '',
+        'questionText': g.where?.questionText ?? '',
+        'doubts': [
+          for (final d in doubts.take(100))
+            {
+              'studentName': d.student.name,
+              'text': [d.text, ...d.piloNote.map((n) => 'Pilo noted: $n')].join(' '), // i18n-ignore
+            },
+        ],
+      });
+      if (isClosed) return;
+      final summary = readString(out['summary']).trim();
+      if (summary.isEmpty) throw const ZuroFailure(unavailable: false);
+      emit(
+        state.copyWith(
+          zuroRead: () => DoubtsRead(groupKey: g.key, summary: summary, stuckStep: readString(out['stuckStep']).trim(), reteach: readString(out['reteach']).trim()),
+        ),
+      );
+      _zuroEnd(DoubtKeys.read);
+    } on ZuroFailure catch (f) {
+      if (!isClosed) _zuroEnd(DoubtKeys.read, failed: f);
+    }
+  }
+
+  /// Zuro's draft of one reply to everyone in a group, or null when it couldn't write one.
+  Future<String?> draftGroupReply(String groupKey) async {
+    final g = state.groups.where((g) => g.key == groupKey).firstOrNull;
+    final key = DoubtKeys.groupDraft(groupKey);
+    if (g == null || _zuroBusy(key)) return null;
+    final doubts = _groupDoubts(g);
+    _zuroStart(key);
+    try {
+      final names = [for (final u in g.students) firstName(u.name)];
+      final read = state.zuroRead?.groupKey == groupKey ? state.zuroRead : null;
+      final out = await _help.agent('doubt_reply', {
+        'studentName': names.join(', '),
+        'doubtText': [
+          'One reply to ${names.length} students who are all stuck on the same question.', // i18n-ignore
+          if (read != null && read.stuckStep.isNotEmpty) 'Where they stop: ${read.stuckStep}.', // i18n-ignore
+          for (final d in doubts.take(12)) '${firstName(d.student.name)}: ${d.text}', // i18n-ignore
+        ].join('\n'),
+        'questionText': g.where?.questionText ?? '',
+      });
+      return _draftFrom(out, key);
+    } on ZuroFailure catch (f) {
+      if (!isClosed) _zuroEnd(key, failed: f);
+      return null;
+    }
+  }
+
+  /// Zuro's draft reply to one doubt, or null when it couldn't write one.
+  Future<String?> draftReply(int doubtId) async {
+    final key = DoubtKeys.draft(doubtId);
+    final d = state.detail?.id == doubtId ? state.detail : null;
+    final base = d ?? [...state.open, ...state.answered].where((x) => x.id == doubtId).firstOrNull;
+    if (base == null || _zuroBusy(key)) return null;
+    _zuroStart(key);
+    try {
+      final out = await _help.agent('doubt_reply', {
+        'studentName': base.student.name,
+        'doubtText': base.text,
+        'questionText': base.where?.questionText ?? '',
+        if (d != null)
+          'thread': [
+            for (final m in d.thread) {'role': m.role.wire, 'text': m.text},
+          ],
+      });
+      return _draftFrom(out, key);
+    } on ZuroFailure catch (f) {
+      if (!isClosed) _zuroEnd(key, failed: f);
+      return null;
+    }
+  }
+
+  String? _draftFrom(Json out, String key) {
+    final reply = readString(out['reply']).trim();
+    if (isClosed) return null;
+    if (reply.isEmpty) {
+      _zuroEnd(key, failed: const ZuroFailure(unavailable: false));
+      return null;
+    }
+    _zuroEnd(key);
+    return reply;
+  }
+
+  /// Asks Zuro, in a new chat with these students attached, for a practice set on the group's
+  /// question. Zuro answers at once and builds the set in the background.
+  Future<void> groupPractice(String groupKey) async {
+    final g = state.groups.where((g) => g.key == groupKey).firstOrNull;
+    final key = DoubtKeys.practice(groupKey);
+    if (g == null || _zuroBusy(key)) return;
+    _zuroStart(key);
+    final read = state.zuroRead?.groupKey == groupKey ? state.zuroRead : null;
+    final names = [for (final u in g.students) u.name];
+    final where = g.where;
+    final on = where == null ? 'the topic of their doubts' : 'Q${where.position} of ${where.assignmentTitle}: "${where.questionText}"'; // i18n-ignore
+    try {
+      final ask = await _help.askInChat(
+        title: 'Practice for ${g.classInfo.name}${where == null ? '' : ' · ${where.assignmentTitle} Q${where.position}'}', // i18n-ignore
+        message: [
+          'Make a short practice set for ${names.join(', ')} in ${g.classInfo.name}, who are stuck on $on.', // i18n-ignore
+          if (read != null && read.stuckStep.isNotEmpty) 'They stop at: ${read.stuckStep}.', // i18n-ignore
+          'Easiest questions first.', // i18n-ignore
+        ].join(' '),
+        context: [
+          ContextChip(kind: ContextChipKind.classroom, id: '${g.classInfo.id}', label: g.classInfo.name),
+          for (final u in g.students.take(10)) ContextChip(kind: ContextChipKind.student, id: u.id, label: u.name),
+        ],
+      );
+      if (isClosed) return;
+      emit(state.copyWith(zuroAsks: {...state.zuroAsks, groupKey: ask}));
+      _zuroEnd(key);
+    } on ZuroFailure catch (f) {
+      if (!isClosed) _zuroEnd(key, failed: f);
+    }
+  }
 
   // ---- Reply to all ----
 

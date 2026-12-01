@@ -1,0 +1,11 @@
+{
+  "reading": "Zuro is reading their doubts…",
+  "reteach": "Re-teach: {text}",
+  "drafting": "Zuro is drafting…",
+  "unavailable": "Zuro couldn't answer just now. Try again in a minute.",
+  "failed": "That didn't work. Try again.",
+  "noVoice": "This browser can't read aloud.",
+  "stop": "Stop",
+  "asking": "Asking Zuro…",
+  "retry": "Try again"
+}

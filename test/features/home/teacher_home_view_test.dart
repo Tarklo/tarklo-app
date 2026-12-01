@@ -85,22 +85,21 @@ void main() {
       await tester.pump(const Duration(seconds: 7));
     });
 
-    testWidgets('a suggestion fills the box and says Zuro is not connected', (tester) async {
-      await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
+    testWidgets('a suggestion, or a typed question, opens a new Zuro chat with it', (tester) async {
+      final router = await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
       expect(find.byType(ZuroNotConnected), findsNothing);
       await tester.tap(find.text('A 10-minute recap on the lens formula for 9 A'));
       await tester.pumpAndSettle();
-      expect(find.byType(ZuroNotConnected), findsOneWidget);
-      expect(tester.widget<ZuroMascot>(find.byType(ZuroMascot)).state, MascotState.waiting);
-      expect(find.widgetWithText(TextField, 'A 10-minute recap on the lens formula for 9 A'), findsOneWidget);
+      final uri = router.routerDelegate.currentConfiguration.uri;
+      expect(uri.path, '/zuro');
+      expect(uri.queryParameters['ask'], 'A 10-minute recap on the lens formula for 9 A');
 
-      // Typing again brings the suggestions back; sending shows the line again.
-      await tester.enterText(find.byType(TextField), 'A worksheet on refraction');
+      router.go('/home');
       await tester.pumpAndSettle();
-      expect(find.byType(ZuroNotConnected), findsNothing);
+      await tester.enterText(find.byType(TextField), 'A worksheet on refraction');
       await tester.testTextInput.receiveAction(TextInputAction.send);
       await tester.pumpAndSettle();
-      expect(find.byType(ZuroNotConnected), findsOneWidget);
+      expect(router.routerDelegate.currentConfiguration.uri.queryParameters['ask'], 'A worksheet on refraction');
     });
 
     testWidgets('Open Zuro goes to Zuro', (tester) async {

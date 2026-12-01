@@ -196,6 +196,7 @@ class _Translations$doubts$hi extends Translations$doubts$en {
 	@override late final _Translations$doubts$stats$hi stats = _Translations$doubts$stats$hi._(_root);
 	@override late final _Translations$doubts$summary$hi summary = _Translations$doubts$summary$hi._(_root);
 	@override late final _Translations$doubts$toasts$hi toasts = _Translations$doubts$toasts$hi._(_root);
+	@override late final _Translations$doubts$zuro$hi zuro = _Translations$doubts$zuro$hi._(_root);
 }
 
 // Path: errors
@@ -1423,8 +1424,6 @@ class _Translations$classes$attendance$hi extends Translations$classes$attendanc
 	@override String get byVoice => 'बोलकर उपस्थिति लें';
 	@override String get noneTitle => 'अभी कोई छात्र नहीं';
 	@override String noneBody({required Object name}) => 'छात्रों के ${name} से जुड़ने पर रजिस्टर भर जाएगा।';
-	@override String get voiceNote => 'बोलकर उपस्थिति लेने के लिए Zuro चाहिए, जो अभी जुड़ा नहीं है। अभी नीचे हर छात्र को चिह्नित करें।';
-	@override String get voiceLink => '‘Zuro से बात करें’ खोलें';
 	@override late final _Translations$classes$attendance$cols$hi cols = _Translations$classes$attendance$cols$hi._(_root);
 	@override String roll({required Object rollNo}) => 'रोल ${rollNo}';
 	@override String lastDays({required Object n, required Object words}) => 'पिछले ${n}: ${words}';
@@ -1946,7 +1945,6 @@ class _Translations$doubts$common$hi extends Translations$doubts$common$en {
 
 	// Translations
 	@override String get draft => 'Zuro से ड्राफ़्ट बनवाएँ';
-	@override String get draftNotConnected => 'Zuro अभी जुड़ा नहीं है, इसलिए वह यह जवाब नहीं लिख सकता। फ़िलहाल इसे खुद लिखें।';
 	@override String get sending => 'भेजा जा रहा है…';
 	@override String get marking => 'चिह्नित हो रहा है…';
 	@override String get cancel => 'रद्द करें';
@@ -2025,7 +2023,6 @@ class _Translations$doubts$groups$hi extends Translations$doubts$groups$en {
 	@override String get showAll => 'सभी सवाल दिखाएँ';
 	@override String get showTheirs => 'इनके सवाल दिखाएँ';
 	@override String get inClassNote => '‘कक्षा में’ चुनने पर ये सवाल कक्षा के लिए चिह्नित हो जाते हैं, और हर छात्र को एक नोट मिलता है कि आप इसे समझाएँगे।';
-	@override String get practiceNotConnected => 'Zuro अभी जुड़ा नहीं है, इसलिए वह अभ्यास सेट नहीं बना सकता। Zuro सेवा चालू होने पर यह काम करेगा।';
 }
 
 // Path: doubts.inbox
@@ -2128,9 +2125,8 @@ class _Translations$doubts$summary$hi extends Translations$doubts$summary$en {
 		one: '${doubts}, ${places} पर। सबसे ज़्यादा: ${className} के ${n} छात्र ${where} पर।',
 		other: '${doubts}, ${places} पर। सबसे ज़्यादा: ${className} के ${n} छात्र ${where} पर।',
 	);
-	@override String get explainer => 'कक्षा और असाइनमेंट के सवाल के हिसाब से बँटे हुए। छात्र क्यों रुकते हैं, इस पर Zuro की राय Zuro के जुड़ने के बाद आएगी।';
+	@override String get explainer => 'कक्षा और असाइनमेंट के सवाल के हिसाब से समूह में।';
 	@override String get hear => 'सुनें';
-	@override String get hearNotConnected => 'Zuro अभी जुड़ा नहीं है, इसलिए वह इसे पढ़कर नहीं सुना सकता। Zuro सेवा चालू होने पर सुनें काम करेगा।';
 }
 
 // Path: doubts.toasts
@@ -2152,6 +2148,24 @@ class _Translations$doubts$toasts$hi extends Translations$doubts$toasts$en {
 		one: 'भेज दिया। ${n} छात्र को आपका जवाब उनके सवालों में दिखेगा',
 		other: 'भेज दिया। ${n} छात्रों को आपका जवाब उनके सवालों में दिखेगा',
 	);
+}
+
+// Path: doubts.zuro
+class _Translations$doubts$zuro$hi extends Translations$doubts$zuro$en {
+	_Translations$doubts$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get reading => 'Zuro उनके डाउट पढ़ रहा है…';
+	@override String reteach({required Object text}) => 'फिर से पढ़ाएँ: ${text}';
+	@override String get drafting => 'Zuro ड्राफ़्ट लिख रहा है…';
+	@override String get unavailable => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।';
+	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+	@override String get noVoice => 'यह ब्राउज़र पढ़कर नहीं सुना सकता।';
+	@override String get stop => 'रोकें';
+	@override String get asking => 'Zuro से पूछ रहे हैं…';
+	@override String get retry => 'फिर कोशिश करें';
 }
 
 // Path: errors.api
@@ -9569,8 +9583,6 @@ extension on TranslationsHi {
 			'classes.attendance.byVoice' => 'बोलकर उपस्थिति लें',
 			'classes.attendance.noneTitle' => 'अभी कोई छात्र नहीं',
 			'classes.attendance.noneBody' => ({required Object name}) => 'छात्रों के ${name} से जुड़ने पर रजिस्टर भर जाएगा।',
-			'classes.attendance.voiceNote' => 'बोलकर उपस्थिति लेने के लिए Zuro चाहिए, जो अभी जुड़ा नहीं है। अभी नीचे हर छात्र को चिह्नित करें।',
-			'classes.attendance.voiceLink' => '‘Zuro से बात करें’ खोलें',
 			'classes.attendance.cols.student' => 'छात्र',
 			'classes.attendance.cols.session' => 'यह सत्र',
 			'classes.attendance.cols.month' => 'इस महीने',
@@ -9813,10 +9825,10 @@ extension on TranslationsHi {
 			'classes.marks.cell.notIn' => 'जमा नहीं',
 			'classes.marks.detail.score' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%)',
 			'classes.marks.detail.scoreLate' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%), देर से',
-			_ => null,
-		} ?? switch (path) {
 			'classes.marks.detail.toMark' => 'जमा किया, जाँचना बाकी',
 			'classes.marks.detail.missing' => 'छूटा हुआ',
+			_ => null,
+		} ?? switch (path) {
 			'classes.marks.detail.notIn' => 'अभी जमा नहीं किया',
 			'classes.materials.deleteTitle' => ({required Object title}) => '${title} हटाएँ?',
 			'classes.materials.deleteBody' => ({required Object name}) => '${name} के छात्र इसे सामग्री में नहीं देख पाएँगे।',
@@ -10006,7 +10018,6 @@ extension on TranslationsHi {
 			'common.ui.zuroNotConnected' => 'Zuro अभी जुड़ा नहीं है। Zuro सेवा चालू होते ही यह काम करेगा।',
 			'common.ui.piloNotConnected' => 'Pilo अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।',
 			'doubts.common.draft' => 'Zuro से ड्राफ़्ट बनवाएँ',
-			'doubts.common.draftNotConnected' => 'Zuro अभी जुड़ा नहीं है, इसलिए वह यह जवाब नहीं लिख सकता। फ़िलहाल इसे खुद लिखें।',
 			'doubts.common.sending' => 'भेजा जा रहा है…',
 			'doubts.common.marking' => 'चिह्नित हो रहा है…',
 			'doubts.common.cancel' => 'रद्द करें',
@@ -10050,7 +10061,6 @@ extension on TranslationsHi {
 			'doubts.groups.showAll' => 'सभी सवाल दिखाएँ',
 			'doubts.groups.showTheirs' => 'इनके सवाल दिखाएँ',
 			'doubts.groups.inClassNote' => '‘कक्षा में’ चुनने पर ये सवाल कक्षा के लिए चिह्नित हो जाते हैं, और हर छात्र को एक नोट मिलता है कि आप इसे समझाएँगे।',
-			'doubts.groups.practiceNotConnected' => 'Zuro अभी जुड़ा नहीं है, इसलिए वह अभ्यास सेट नहीं बना सकता। Zuro सेवा चालू होने पर यह काम करेगा।',
 			'doubts.inbox.title' => 'इनबॉक्स',
 			'doubts.inbox.open' => 'खुले',
 			'doubts.inbox.answered' => 'जवाब दिए',
@@ -10095,15 +10105,23 @@ extension on TranslationsHi {
 			'doubts.summary.count' => ({required Object doubts}) => '${doubts}।',
 			'doubts.summary.inPlaces' => ({required Object doubts, required Object places}) => '${doubts}, ${places} पर।',
 			'doubts.summary.mostIn' => ({required num n, required Object doubts, required Object places, required Object className, required Object where}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${doubts}, ${places} पर। सबसे ज़्यादा: ${className} के ${n} छात्र ${where} पर।', other: '${doubts}, ${places} पर। सबसे ज़्यादा: ${className} के ${n} छात्र ${where} पर।', ), 
-			'doubts.summary.explainer' => 'कक्षा और असाइनमेंट के सवाल के हिसाब से बँटे हुए। छात्र क्यों रुकते हैं, इस पर Zuro की राय Zuro के जुड़ने के बाद आएगी।',
+			'doubts.summary.explainer' => 'कक्षा और असाइनमेंट के सवाल के हिसाब से समूह में।',
 			'doubts.summary.hear' => 'सुनें',
-			'doubts.summary.hearNotConnected' => 'Zuro अभी जुड़ा नहीं है, इसलिए वह इसे पढ़कर नहीं सुना सकता। Zuro सेवा चालू होने पर सुनें काम करेगा।',
 			'doubts.toasts.sent' => ({required Object name}) => 'भेज दिया। ${name} को यह उनके सवालों में दिखेगा',
 			'doubts.toasts.replied' => ({required Object name}) => '${name} को आपका जवाब उनके सवालों में दिखेगा',
 			'doubts.toasts.markedOne' => ({required Object name}) => 'कक्षा के लिए चिह्नित किया। ${name} को नोट मिलेगा कि आप इसे समझाएँगे',
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'कक्षा के लिए चिह्नित किया। ${n} छात्र को नोट मिलेगा कि आप इसे समझाएँगे', other: 'कक्षा के लिए चिह्नित किया। ${n} छात्रों को नोट मिलेगा कि आप इसे समझाएँगे', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'भेज दिया। ${name} को आपका जवाब उनके सवालों में दिखेगा',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'भेज दिया। ${n} छात्र को आपका जवाब उनके सवालों में दिखेगा', other: 'भेज दिया। ${n} छात्रों को आपका जवाब उनके सवालों में दिखेगा', ), 
+			'doubts.zuro.reading' => 'Zuro उनके डाउट पढ़ रहा है…',
+			'doubts.zuro.reteach' => ({required Object text}) => 'फिर से पढ़ाएँ: ${text}',
+			'doubts.zuro.drafting' => 'Zuro ड्राफ़्ट लिख रहा है…',
+			'doubts.zuro.unavailable' => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।',
+			'doubts.zuro.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
+			'doubts.zuro.noVoice' => 'यह ब्राउज़र पढ़कर नहीं सुना सकता।',
+			'doubts.zuro.stop' => 'रोकें',
+			'doubts.zuro.asking' => 'Zuro से पूछ रहे हैं…',
+			'doubts.zuro.retry' => 'फिर कोशिश करें',
 			'errors.api.offline' => 'Tarklo तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'errors.api.server' => 'Tarklo में कोई समस्या आ गई। कृपया थोड़ी देर में फिर कोशिश करें।',
 			'errors.api.failed' => 'कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।',
@@ -10323,12 +10341,12 @@ extension on TranslationsHi {
 			'landing.hero.badge' => 'Zuro और Pilo से मिलिए',
 			'landing.hero.eyebrow' => 'शिक्षकों और छात्रों की एक ही कक्षा',
 			'landing.hero.headlineLead' => 'पढ़ाना ',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.headlineMark' => 'कागज़ी काम',
 			'landing.hero.headlineTail' => ' से कहीं बढ़कर है।',
 			'landing.hero.lede' => 'Tarklo प्रश्न-पत्र बनाता है, जाँच के ड्राफ़्ट तैयार करता है और रिपोर्ट लिखता है, ताकि शिक्षकों को उनकी शामें वापस मिलें। छात्रों को एक धैर्यवान ट्यूटर मिलता है जो एक-एक कदम पर सोचना सिखाता है।',
 			'landing.hero.getStarted' => 'शुरू करें',
-			_ => null,
-		} ?? switch (path) {
 			'landing.hero.seeHow' => 'देखें कैसे काम करता है',
 			'landing.hero.claims.0' => 'शुरू करना मुफ़्त',
 			'landing.hero.claims.1' => 'English, हिन्दी, मराठी, தமிழ்',
@@ -10837,12 +10855,12 @@ extension on TranslationsHi {
 			'shell.notificationsHelp.teacherIntro' => 'हर तरह की सूचना का अपना रंग है, ताकि पढ़ने से पहले ही आप एक नज़र में समझ जाएँ कि वह क्या है।',
 			'shell.notificationsHelp.studentIntro' => 'हर तरह की सूचना का अपना रंग है, ताकि आप एक नज़र में समझ जाएँ।',
 			'shell.notificationsHelp.zuro' => 'Zuro',
+			_ => null,
+		} ?? switch (path) {
 			'shell.notificationsHelp.zuroBody' => 'Zuro के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।',
 			'shell.notificationsHelp.needsYou' => 'आपकी ज़रूरत',
 			'shell.notificationsHelp.needsYouBody' => 'छात्रों के डाउट और उनके फ़ॉलो-अप। ये \'आपकी ज़रूरत\' में रहते हैं।',
 			'shell.notificationsHelp.workIn' => 'जमा हुआ काम',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.workInBody' => 'जैसे-जैसे काम जमा होता है।',
 			'shell.notificationsHelp.schedule' => 'समय-सारणी',
 			'shell.notificationsHelp.scheduleBody' => 'रिमाइंडर, आख़िरी तारीख़ें और भेजे गए अंक।',
@@ -11351,12 +11369,12 @@ extension on TranslationsHi {
 			'student.profile.language.speeds.slow' => 'धीमी',
 			'student.profile.language.speeds.normal' => 'सामान्य',
 			'student.profile.language.speeds.fast' => 'तेज़',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.notify.title' => 'सूचनाएँ',
 			'student.profile.notify.newHomework' => 'नया होमवर्क',
 			'student.profile.notify.newHomeworkHelp' => 'जब कोई शिक्षक कुछ देते हैं',
 			'student.profile.notify.dueTomorrow' => 'कल जमा करना है',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.notify.dueTomorrowHelp' => 'एक दिन पहले याद दिलाना',
 			'student.profile.notify.marks' => 'अंक और फ़ीडबैक',
 			'student.profile.notify.marksHelp' => 'जब जाँचा हुआ काम वापस आता है',
@@ -11865,12 +11883,12 @@ extension on TranslationsHi {
 			'teacherProfile.notify.weeklyBefore' => 'साप्ताहिक सारांश',
 			'teacherProfile.notify.weeklyLabel' => 'साप्ताहिक सारांश का दिन',
 			'teacherProfile.notify.weekly.sunday' => 'रविवार, शाम 6 बजे',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.notify.weekly.saturday' => 'शनिवार, शाम 6 बजे',
 			'teacherProfile.notify.weekly.monday' => 'सोमवार, सुबह 7 बजे',
 			'teacherProfile.notify.quiet' => 'शांत घंटे',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => '${from} से ${to} के बीच कोई सूचना या ईमेल नहीं।',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.page.title' => 'प्रोफ़ाइल और सेटिंग्स',
 			'teacherProfile.page.sub' => 'आपके विवरण, Zuro आपके लिए कैसे काम करता है, हम आपको क्या ईमेल करते हैं, और आपका प्लान।',
 			'teacherProfile.page.loading' => 'आपकी सेटिंग्स लोड हो रही हैं…',

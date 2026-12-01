@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tarklo/api/api.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,17 +15,20 @@ import 'widgets/stage.dart';
 /// transcript fills in as Zuro hears and answers, changes come with a read-back card, and the
 /// side panel logs each step and the measured response times. If Zuro can't be reached, it says so.
 class ZuroVoicePage extends StatefulWidget {
-  const ZuroVoicePage({super.key, this.create});
+  const ZuroVoicePage({super.key, this.create, this.attach = const []});
 
   /// Tests pass a cubit with fake voice plumbing.
   final VoiceCubit Function()? create;
+
+  /// Attached to the conversation (the class, from its Attendance tab).
+  final List<ContextChip> attach;
 
   @override
   State<ZuroVoicePage> createState() => _ZuroVoicePageState();
 }
 
 class _ZuroVoicePageState extends State<ZuroVoicePage> {
-  late final VoiceCubit _cubit = widget.create?.call() ?? VoiceCubit();
+  late final VoiceCubit _cubit = widget.create?.call() ?? VoiceCubit(attach: widget.attach);
 
   @override
   void dispose() {

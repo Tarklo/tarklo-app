@@ -3,30 +3,68 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../i18n/app_locale.dart';
+import '../../../ui/speech/speech.dart';
 import '../../../ui/ui.dart';
 import '../state/doubts_cubit.dart';
 import '../state/doubts_logic.dart';
 import '../state/doubts_state.dart';
 import 'doubt_bits.dart';
 
-/// The marigold Zuro block. The headline is a plain count from the server's groups; Zuro's own
-/// read and reading it aloud (Hear it) wait for the Zuro service.
-class ZuroSummary extends StatelessWidget {
+/// The marigold Zuro block: a plain count of what is open, then Zuro's read on the biggest group
+/// (where they stop, and what to re-teach), which Hear it reads aloud.
+class ZuroSummary extends StatefulWidget {
   const ZuroSummary({super.key});
+
+  @override
+  State<ZuroSummary> createState() => _ZuroSummaryState();
+}
+
+class _ZuroSummaryState extends State<ZuroSummary> {
+  bool _speaking = false;
+
+  @override
+  void dispose() {
+    if (_speaking) Speech.stop();
+    super.dispose();
+  }
+
+  void _hear(String text) {
+    if (_speaking) {
+      Speech.stop();
+      setState(() => _speaking = false);
+      return;
+    }
+    final ok = Speech.speak(
+      text,
+      onDone: () {
+        if (mounted) setState(() => _speaking = false);
+      },
+    );
+    if (!ok) {
+      TkToast.show(context, context.t.doubts.zuro.noVoice, icon: LucideIcons.volumeX);
+      return;
+    }
+    setState(() => _speaking = true);
+  }
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     final l = context.t.doubts.summary;
+    final z = context.t.doubts.zuro;
     return BlocBuilder<DoubtsCubit, DoubtsState>(
-      buildWhen: (a, b) => a.groups != b.groups || a.stats != b.stats || a.open != b.open || a.zuroAsked != b.zuroAsked,
+      buildWhen: (a, b) => a.groups != b.groups || a.stats != b.stats || a.open != b.open || a.zuroRead != b.zuroRead || a.busy != b.busy || a.zuroFailed != b.zuroFailed,
       builder: (context, s) {
         final cubit = context.read<DoubtsCubit>();
-        final asked = s.zuroAsked.contains(DoubtKeys.hear);
         final headline = summaryHeadline(open: s.openCount, groups: s.groups);
+        final reading = s.busy.contains(DoubtKeys.read);
+        final topKey = s.groups.isEmpty ? null : s.groups.first.key;
+        final read = s.zuroRead != null && s.zuroRead!.groupKey == topKey ? s.zuroRead : null;
+        final failed = s.zuroFailed[DoubtKeys.read];
         return LayoutBuilder(
           builder: (context, c) {
             final narrow = c.maxWidth < 520;
+            final sub = reading ? z.reading : (read?.summary ?? l.explainer);
             final text = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -39,10 +77,25 @@ class ZuroSummary extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(l.explainer, style: TkType.sans(fontSize: 14, color: tk.onMarigoldMuted)),
+                AnimatedSwitcher(
+                  duration: TkMotion.of(context, const Duration(milliseconds: 200)),
+                  child: Text(
+                    sub,
+                    key: ValueKey(sub),
+                    style: TkType.sans(fontSize: 14, color: read == null ? tk.onMarigoldMuted : tk.onMarigold).copyWith(height: 20 / 14),
+                  ),
+                ),
+                if (read != null && read.reteach.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    z.reteach(text: read.reteach),
+                    style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.onMarigold).copyWith(height: 20 / 14),
+                  ),
+                ],
               ],
             );
-            final hear = BlockButton(label: l.hear, icon: LucideIcons.volume2, onPressed: () => asked ? cubit.dismissZuro(DoubtKeys.hear) : cubit.askZuro(DoubtKeys.hear));
+            final spoken = [headline, if (read != null) read.summary, if (read != null && read.reteach.isNotEmpty) z.reteach(text: read.reteach)].join(' ');
+            final hear = BlockButton(label: _speaking ? z.stop : l.hear, icon: _speaking ? LucideIcons.square : LucideIcons.volume2, onPressed: () => _hear(spoken));
             return Container(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
               decoration: BoxDecoration(color: tk.marigold, borderRadius: BorderRadius.circular(24)),
@@ -52,7 +105,7 @@ class ZuroSummary extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      ZuroMascot(state: asked ? MascotState.waiting : MascotState.ready, size: narrow ? 48 : 64),
+                      ZuroMascot(state: reading ? MascotState.working : (_speaking ? MascotState.waiting : MascotState.ready), size: narrow ? 48 : 64),
                       const SizedBox(width: 16),
                       Expanded(child: text),
                       if (!narrow) ...[const SizedBox(width: 16), hear],
@@ -60,10 +113,16 @@ class ZuroSummary extends StatelessWidget {
                   ),
                   if (narrow) ...[const SizedBox(height: 12), Align(alignment: Alignment.centerLeft, child: hear)],
                   Reveal(
-                    show: asked,
+                    show: failed != null && !reading,
                     child: Padding(
                       padding: const EdgeInsets.only(top: 12),
-                      child: ZuroNotConnected(message: l.hearNotConnected, compact: true),
+                      child: Row(
+                        children: [
+                          Expanded(child: ZuroNotConnected(message: failed == true ? z.unavailable : z.failed, compact: true)),
+                          const SizedBox(width: 8),
+                          BlockButton(label: z.retry, icon: LucideIcons.refreshCw, onPressed: cubit.readTopGroup),
+                        ],
+                      ),
                     ),
                   ),
                 ],

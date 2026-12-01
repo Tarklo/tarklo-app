@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tarklo/api/api.dart';
 import 'package:tarklo/pages/sign_in_page/choose_role_page.dart';
 
 import '../features/assignments/new_assignment_page.dart';
@@ -136,10 +137,22 @@ final GoRouter router = GoRouter(
         ),
         GoRoute(
           path: '/zuro',
-          pageBuilder: (context, state) => _fade(state, ZuroPage(chatId: _int(state.uri.queryParameters['chat']))),
+          pageBuilder: (context, state) => _fade(state, ZuroPage(chatId: _int(state.uri.queryParameters['chat']), ask: state.uri.queryParameters['ask'])),
         ),
-        GoRoute(path: '/zuro/voice', pageBuilder: (context, state) => _fade(state, const ZuroVoicePage())),
-        GoRoute(path: '/profile', pageBuilder: (context, state) => _fade(state, TeacherProfilePage(section: state.uri.queryParameters['section']))),
+        GoRoute(
+          path: '/zuro/voice',
+          pageBuilder: (context, state) {
+            // ?class=<id>&label=<name> attaches the class (Take by voice, on its Attendance tab).
+            final q = state.uri.queryParameters;
+            final classId = q['class'], label = q['label'];
+            final attach = classId == null || label == null ? const <ContextChip>[] : [ContextChip(kind: ContextChipKind.classroom, id: classId, label: label)];
+            return _fade(state, ZuroVoicePage(key: ValueKey('voice-$classId'), attach: attach)); // i18n-ignore
+          },
+        ),
+        GoRoute(
+          path: '/profile',
+          pageBuilder: (context, state) => _fade(state, TeacherProfilePage(section: state.uri.queryParameters['section'])),
+        ),
         GoRoute(
           path: '/reports',
           pageBuilder: (context, state) {

@@ -2,13 +2,15 @@
 // [ZuroBlock.read] is given. Its button asks Zuro for a practice set, which Zuro builds in the
 // background; the block shows Zuro's answer and a link to the chat where the set will land.
 
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../../zuro/widgets/zuro_answer.dart';
 import '../state/report_zuro.dart';
+
+export '../../zuro/widgets/zuro_answer.dart';
 
 class ZuroBlock extends StatefulWidget {
   const ZuroBlock({super.key, required this.overline, required this.text, this.actionLabel, this.actionEnabled = true, this.resetKey, this.read, this.readingText, this.onAction});
@@ -188,35 +190,6 @@ class _ZuroBlockState extends State<ZuroBlock> {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-/// Zuro's answer to a practice-set request, with the chat where the set will land.
-class ZuroAnswer extends StatelessWidget {
-  const ZuroAnswer({super.key, required this.ask});
-
-  final ZuroAsk ask;
-
-  @override
-  Widget build(BuildContext context) {
-    final tk = context.tk;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(TkSize.radiusSm)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (ask.reply.isNotEmpty)
-            Text(
-              ask.reply,
-              style: TkType.sans(fontSize: 14, color: tk.marigoldInk).copyWith(height: 20 / 14),
-            ),
-          const SizedBox(height: 6),
-          TkLink(label: context.t.reports.zuro.openChat, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => GoRouter.maybeOf(context)?.go('/zuro?chat=${ask.chatId}')),
-        ],
       ),
     );
   }

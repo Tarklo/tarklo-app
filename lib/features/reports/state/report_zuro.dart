@@ -10,6 +10,10 @@ import 'package:tarklo/api/models/json.dart';
 import 'package:tarklo/i18n/app_language.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
+import '../../zuro/zuro_help.dart';
+
+export '../../zuro/zuro_help.dart' show ZuroAsk, ZuroFailure;
+
 /// Zuro's reading of a report.
 class ZuroRead {
   const ZuroRead({required this.headline, this.points = const [], this.nextStep = ''});
@@ -19,24 +23,6 @@ class ZuroRead {
   final String headline;
   final List<String> points;
   final String nextStep;
-}
-
-/// Zuro's answer to a practice-set request, in the chat it opened.
-class ZuroAsk {
-  const ZuroAsk({required this.chatId, required this.reply});
-
-  final int chatId;
-  final String reply;
-}
-
-/// Why Zuro couldn't help.
-class ZuroFailure implements Exception {
-  const ZuroFailure({required this.unavailable});
-
-  /// No model could answer (the AI service is down or not set up), as opposed to another error.
-  final bool unavailable;
-
-  static ZuroFailure from(Object e) => ZuroFailure(unavailable: e is ApiException && (e.statusCode == 503 || e.statusCode == 502));
 }
 
 class ReportZuro {
@@ -106,34 +92,8 @@ class ReportZuro {
 
   /// Opens a Zuro chat with [context] attached and asks for a practice set. Zuro answers at once
   /// (it builds the set in the background), so this returns its reply and the chat to open.
-  Future<ZuroAsk> askPractice({required String message, required List<ContextChip> context, required String title}) async {
-    final int chatId;
-    try {
-      chatId = (await _api.zuro.createChat(title: title, context: context)).id;
-    } catch (e) {
-      throw ZuroFailure.from(e);
-    }
-    final reply = StringBuffer();
-    try {
-      await for (final e in _api.zuro.streamMessage(chatId, text: message, context: context)) {
-        switch (e) {
-          case StreamToken(:final text):
-            reply.write(text);
-          case StreamDone(:final message):
-            return ZuroAsk(chatId: chatId, reply: message.text.trim().isNotEmpty ? message.text.trim() : reply.toString().trim());
-          case StreamError(:final code):
-            throw ZuroFailure(unavailable: code == StreamError.aiUnavailable);
-          default:
-            break;
-        }
-      }
-    } on ZuroFailure {
-      rethrow;
-    } catch (e) {
-      throw ZuroFailure.from(e);
-    }
-    return ZuroAsk(chatId: chatId, reply: reply.toString().trim());
-  }
+  Future<ZuroAsk> askPractice({required String message, required List<ContextChip> context, required String title}) =>
+      ZuroHelp(api: _api).askInChat(message: message, context: context, title: title);
 }
 
 String _pct(double? v) => v == null ? 'none' : '${v.round()}%'; // i18n-ignore

@@ -62,14 +62,24 @@ void main() {
     expect(find.textContaining('Gave 2 hints', findRichText: true), findsOneWidget);
   });
 
-  testWidgets('Hear it and the practice set say Zuro isn’t connected', (tester) async {
+  testWidgets("Zuro's read shows in the block, and a practice set comes back with a link to its chat", (tester) async {
     await pumpDoubts(tester, standardServer());
+    expect(find.text('They divide R by V instead of V by R.'), findsOneWidget);
+    expect(find.text('Re-teach: Rearrange V = I R before putting numbers in.'), findsOneWidget);
+    // Tests have no speech: Hear it says so instead of pretending.
     await tester.tap(find.text('Hear it'));
+    await tester.pump();
+    expect(find.text("This browser can't read aloud."), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.textContaining(notConnectedStart), findsOneWidget);
     await tester.tap(find.text('Make a practice set for these 2'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining(notConnectedStart), findsNWidgets(2));
+    // The reply streams through Dio, which needs real time to finish.
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Building it now. It will show up in this chat and your bell.'), findsOneWidget);
+    expect(find.text('Open in Zuro'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 7)); // the toast leaves
   });
 
   testWidgets('opening a doubt shows the Pilo chat, puts it in the URL, and Reply answers it', (tester) async {
@@ -138,7 +148,7 @@ void main() {
         expect(find.text(l.detail.piloHint(hint: 1)), findsOneWidget);
         await tester.tap(find.text(l.common.draft));
         await tester.pumpAndSettle();
-        expect(find.textContaining(l.common.draftNotConnected), findsOneWidget);
+        expect(find.text('Start from V = I R and divide both sides by R.'), findsOneWidget, reason: "Zuro's draft fills the reply box");
         await tester.tap(find.text(l.groups.replyMany(n: 2)));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

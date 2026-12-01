@@ -214,10 +214,14 @@ class VoiceState {
 /// transcript, steps and read-back cards follow along. Speaking over Zuro stops it at once.
 /// When Zuro can't be reached the screen says so; nothing is ever made up.
 class VoiceCubit extends Cubit<VoiceState> {
-  VoiceCubit({TarkloApi? api, LiveDeps? deps}) : _api = api ?? TarkloApi.instance, _deps = deps ?? LiveDeps.real(), super(const VoiceState());
+  VoiceCubit({TarkloApi? api, LiveDeps? deps, this.attach = const []}) : _api = api ?? TarkloApi.instance, _deps = deps ?? LiveDeps.real(), super(const VoiceState());
 
   final TarkloApi _api;
   final LiveDeps _deps;
+
+  /// What the conversation is about, attached to its chat so Zuro knows it without being told:
+  /// the class, when voice is opened from a class's Attendance tab.
+  final List<ContextChip> attach;
 
   LiveConnection? _conn;
   MicSource? _mic;
@@ -258,7 +262,7 @@ class VoiceCubit extends Cubit<VoiceState> {
     player.prepare();
     emit(state.copyWith(phase: VoicePhase.connecting, problem: null, interrupted: false));
     try {
-      _chatId ??= (await _api.zuro.createChat(title: t.zuroVoice.page.chatTitle)).id;
+      _chatId ??= (await _api.zuro.createChat(title: t.zuroVoice.page.chatTitle, context: attach.isEmpty ? null : attach)).id;
       if (session != _session || isClosed) return;
       final conn = await _deps.connect(_chatId!);
       if (session != _session || isClosed) {

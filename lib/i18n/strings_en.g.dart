@@ -198,6 +198,7 @@ class Translations$doubts$en {
 	late final Translations$doubts$stats$en stats = Translations$doubts$stats$en.internal(_root);
 	late final Translations$doubts$summary$en summary = Translations$doubts$summary$en.internal(_root);
 	late final Translations$doubts$toasts$en toasts = Translations$doubts$toasts$en.internal(_root);
+	late final Translations$doubts$zuro$en zuro = Translations$doubts$zuro$en.internal(_root);
 }
 
 // Path: errors
@@ -2342,12 +2343,6 @@ class Translations$classes$attendance$en {
 	/// en: 'The register fills in once students join {name}.'
 	String noneBody({required Object name}) => 'The register fills in once students join ${name}.';
 
-	/// en: 'Taking attendance by voice needs Zuro, which isn't connected yet. Mark each student below for now.'
-	String get voiceNote => 'Taking attendance by voice needs Zuro, which isn\'t connected yet. Mark each student below for now.';
-
-	/// en: 'Open Talk to Zuro'
-	String get voiceLink => 'Open Talk to Zuro';
-
 	late final Translations$classes$attendance$cols$en cols = Translations$classes$attendance$cols$en.internal(_root);
 
 	/// en: 'Roll {rollNo}'
@@ -3368,9 +3363,6 @@ class Translations$doubts$common$en {
 	/// en: 'Draft with Zuro'
 	String get draft => 'Draft with Zuro';
 
-	/// en: 'Zuro isn't connected yet, so it can't draft this reply. Write it yourself for now.'
-	String get draftNotConnected => 'Zuro isn\'t connected yet, so it can\'t draft this reply. Write it yourself for now.';
-
 	/// en: 'Sending…'
 	String get sending => 'Sending…';
 
@@ -3516,9 +3508,6 @@ class Translations$doubts$groups$en {
 
 	/// en: 'In class marks these doubts for class, and each student gets a note that you’ll go over it.'
 	String get inClassNote => 'In class marks these doubts for class, and each student gets a note that you’ll go over it.';
-
-	/// en: 'Zuro isn't connected yet, so it can't make a practice set. This will work once the Zuro service is live.'
-	String get practiceNotConnected => 'Zuro isn\'t connected yet, so it can\'t make a practice set. This will work once the Zuro service is live.';
 }
 
 // Path: doubts.inbox
@@ -3697,14 +3686,11 @@ class Translations$doubts$summary$en {
 		other: '${doubts}, in ${places}. The most: ${n} students in ${className} on ${where}.',
 	);
 
-	/// en: 'Grouped by class and assignment question. Zuro’s read on why they stop comes once Zuro is connected.'
-	String get explainer => 'Grouped by class and assignment question. Zuro’s read on why they stop comes once Zuro is connected.';
+	/// en: 'Grouped by class and assignment question.'
+	String get explainer => 'Grouped by class and assignment question.';
 
 	/// en: 'Hear it'
 	String get hear => 'Hear it';
-
-	/// en: 'Zuro isn't connected yet, so it can't read this aloud. Hear it will work once the Zuro service is live.'
-	String get hearNotConnected => 'Zuro isn\'t connected yet, so it can\'t read this aloud. Hear it will work once the Zuro service is live.';
 }
 
 // Path: doubts.toasts
@@ -3738,6 +3724,42 @@ class Translations$doubts$toasts$en {
 		one: 'Sent. ${n} student sees your reply in their doubts',
 		other: 'Sent. ${n} students see your reply in their doubts',
 	);
+}
+
+// Path: doubts.zuro
+class Translations$doubts$zuro$en {
+	Translations$doubts$zuro$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Zuro is reading their doubts…'
+	String get reading => 'Zuro is reading their doubts…';
+
+	/// en: 'Re-teach: {text}'
+	String reteach({required Object text}) => 'Re-teach: ${text}';
+
+	/// en: 'Zuro is drafting…'
+	String get drafting => 'Zuro is drafting…';
+
+	/// en: 'Zuro couldn't answer just now. Try again in a minute.'
+	String get unavailable => 'Zuro couldn\'t answer just now. Try again in a minute.';
+
+	/// en: 'That didn't work. Try again.'
+	String get failed => 'That didn\'t work. Try again.';
+
+	/// en: 'This browser can't read aloud.'
+	String get noVoice => 'This browser can\'t read aloud.';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: 'Asking Zuro…'
+	String get asking => 'Asking Zuro…';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
 }
 
 // Path: errors.api
@@ -16305,8 +16327,6 @@ extension on Translations {
 			'classes.attendance.byVoice' => 'Take by voice',
 			'classes.attendance.noneTitle' => 'No students yet',
 			'classes.attendance.noneBody' => ({required Object name}) => 'The register fills in once students join ${name}.',
-			'classes.attendance.voiceNote' => 'Taking attendance by voice needs Zuro, which isn\'t connected yet. Mark each student below for now.',
-			'classes.attendance.voiceLink' => 'Open Talk to Zuro',
 			'classes.attendance.cols.student' => 'Student',
 			'classes.attendance.cols.session' => 'This session',
 			'classes.attendance.cols.month' => 'This month',
@@ -16549,10 +16569,10 @@ extension on Translations {
 			'classes.marks.cell.notIn' => 'Not in',
 			'classes.marks.detail.score' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%)',
 			'classes.marks.detail.scoreLate' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%), late',
-			_ => null,
-		} ?? switch (path) {
 			'classes.marks.detail.toMark' => 'handed in, to mark',
 			'classes.marks.detail.missing' => 'missing',
+			_ => null,
+		} ?? switch (path) {
 			'classes.marks.detail.notIn' => 'not handed in yet',
 			'classes.materials.deleteTitle' => ({required Object title}) => 'Delete ${title}?',
 			'classes.materials.deleteBody' => ({required Object name}) => 'Students in ${name} won\'t see it in Materials any more.',
@@ -16742,7 +16762,6 @@ extension on Translations {
 			'common.ui.zuroNotConnected' => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.',
 			'common.ui.piloNotConnected' => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.',
 			'doubts.common.draft' => 'Draft with Zuro',
-			'doubts.common.draftNotConnected' => 'Zuro isn\'t connected yet, so it can\'t draft this reply. Write it yourself for now.',
 			'doubts.common.sending' => 'Sending…',
 			'doubts.common.marking' => 'Marking…',
 			'doubts.common.cancel' => 'Cancel',
@@ -16786,7 +16805,6 @@ extension on Translations {
 			'doubts.groups.showAll' => 'Show all doubts',
 			'doubts.groups.showTheirs' => 'Show their doubts',
 			'doubts.groups.inClassNote' => 'In class marks these doubts for class, and each student gets a note that you’ll go over it.',
-			'doubts.groups.practiceNotConnected' => 'Zuro isn\'t connected yet, so it can\'t make a practice set. This will work once the Zuro service is live.',
 			'doubts.inbox.title' => 'Inbox',
 			'doubts.inbox.open' => 'Open',
 			'doubts.inbox.answered' => 'Answered',
@@ -16831,15 +16849,23 @@ extension on Translations {
 			'doubts.summary.count' => ({required Object doubts}) => '${doubts}.',
 			'doubts.summary.inPlaces' => ({required Object doubts, required Object places}) => '${doubts}, in ${places}.',
 			'doubts.summary.mostIn' => ({required num n, required Object doubts, required Object places, required Object className, required Object where}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${doubts}, in ${places}. The most: ${n} student in ${className} on ${where}.', other: '${doubts}, in ${places}. The most: ${n} students in ${className} on ${where}.', ), 
-			'doubts.summary.explainer' => 'Grouped by class and assignment question. Zuro’s read on why they stop comes once Zuro is connected.',
+			'doubts.summary.explainer' => 'Grouped by class and assignment question.',
 			'doubts.summary.hear' => 'Hear it',
-			'doubts.summary.hearNotConnected' => 'Zuro isn\'t connected yet, so it can\'t read this aloud. Hear it will work once the Zuro service is live.',
 			'doubts.toasts.sent' => ({required Object name}) => 'Sent. ${name} sees it in their doubts',
 			'doubts.toasts.replied' => ({required Object name}) => '${name} sees your reply in their doubts',
 			'doubts.toasts.markedOne' => ({required Object name}) => 'Marked for class. ${name} gets a note that you’ll go over it',
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Marked for class. The ${n} student gets a note that you’ll go over it', other: 'Marked for class. The ${n} students get a note that you’ll go over it', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'Sent. ${name} sees your reply in their doubts',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Sent. ${n} student sees your reply in their doubts', other: 'Sent. ${n} students see your reply in their doubts', ), 
+			'doubts.zuro.reading' => 'Zuro is reading their doubts…',
+			'doubts.zuro.reteach' => ({required Object text}) => 'Re-teach: ${text}',
+			'doubts.zuro.drafting' => 'Zuro is drafting…',
+			'doubts.zuro.unavailable' => 'Zuro couldn\'t answer just now. Try again in a minute.',
+			'doubts.zuro.failed' => 'That didn\'t work. Try again.',
+			'doubts.zuro.noVoice' => 'This browser can\'t read aloud.',
+			'doubts.zuro.stop' => 'Stop',
+			'doubts.zuro.asking' => 'Asking Zuro…',
+			'doubts.zuro.retry' => 'Try again',
 			'errors.api.offline' => 'Couldn\'t reach Tarklo. Check your connection and try again.',
 			'errors.api.server' => 'Tarklo ran into a problem. Please try again in a moment.',
 			'errors.api.failed' => 'Something went wrong. Please try again.',
@@ -17059,12 +17085,12 @@ extension on Translations {
 			'landing.hero.badge' => 'Meet Zuro and Pilo',
 			'landing.hero.eyebrow' => 'One classroom for teachers and students',
 			'landing.hero.headlineLead' => 'Teaching is more than ',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.headlineMark' => 'paperwork.',
 			'landing.hero.headlineTail' => '',
 			'landing.hero.lede' => 'Tarklo makes the papers, drafts the marking and writes the reports, so teachers get their evenings back. Students get a patient tutor that helps them reason it out, one step at a time.',
 			'landing.hero.getStarted' => 'Get started',
-			_ => null,
-		} ?? switch (path) {
 			'landing.hero.seeHow' => 'See how it works',
 			'landing.hero.claims.0' => 'Free to start',
 			'landing.hero.claims.1' => 'English, हिन्दी, मराठी, தமிழ்',
@@ -17573,12 +17599,12 @@ extension on Translations {
 			'shell.notificationsHelp.teacherIntro' => 'Each kind of notification has its own colour, so you can tell at a glance what it is before you read it.',
 			'shell.notificationsHelp.studentIntro' => 'Each kind has its own colour, so you can tell at a glance what it is.',
 			'shell.notificationsHelp.zuro' => 'Zuro',
+			_ => null,
+		} ?? switch (path) {
 			'shell.notificationsHelp.zuroBody' => 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.',
 			'shell.notificationsHelp.needsYou' => 'Needs you',
 			'shell.notificationsHelp.needsYouBody' => 'Students\' doubts and follow-ups. These sit under Needs you.',
 			'shell.notificationsHelp.workIn' => 'Work in',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.workInBody' => 'Hand-ins as they arrive.',
 			'shell.notificationsHelp.schedule' => 'Schedule',
 			'shell.notificationsHelp.scheduleBody' => 'Reminders, deadlines and marks going out.',
@@ -18087,12 +18113,12 @@ extension on Translations {
 			'student.profile.language.speeds.slow' => 'Slow',
 			'student.profile.language.speeds.normal' => 'Normal',
 			'student.profile.language.speeds.fast' => 'Fast',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.notify.title' => 'Notifications',
 			'student.profile.notify.newHomework' => 'New homework',
 			'student.profile.notify.newHomeworkHelp' => 'When a teacher sets something',
 			'student.profile.notify.dueTomorrow' => 'Due tomorrow',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.notify.dueTomorrowHelp' => 'A reminder the day before',
 			'student.profile.notify.marks' => 'Marks and feedback',
 			'student.profile.notify.marksHelp' => 'When marked work comes back',
@@ -18601,12 +18627,12 @@ extension on Translations {
 			'teacherProfile.notify.weeklyBefore' => 'Weekly summary on',
 			'teacherProfile.notify.weeklyLabel' => 'Weekly summary day',
 			'teacherProfile.notify.weekly.sunday' => 'Sunday, 6 pm',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.notify.weekly.saturday' => 'Saturday, 6 pm',
 			'teacherProfile.notify.weekly.monday' => 'Monday, 7 am',
 			'teacherProfile.notify.quiet' => 'Quiet hours',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => 'No notifications or emails between ${from} and ${to}.',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.page.title' => 'Profile and settings',
 			'teacherProfile.page.sub' => 'Your details, how Zuro works for you, what we email you, and your plan.',
 			'teacherProfile.page.loading' => 'Loading your settings…',

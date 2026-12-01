@@ -11,8 +11,6 @@
   "byVoice": "Take by voice",
   "noneTitle": "No students yet",
   "noneBody": "The register fills in once students join {name}.",
-  "voiceNote": "Taking attendance by voice needs Zuro, which isn't connected yet. Mark each student below for now.",
-  "voiceLink": "Open Talk to Zuro",
   "cols": {
     "student": "Student",
     "session": "This session",

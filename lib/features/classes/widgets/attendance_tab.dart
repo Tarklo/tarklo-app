@@ -27,7 +27,6 @@ class AttendanceTab extends StatefulWidget {
 }
 
 class _AttendanceTabState extends State<AttendanceTab> {
-  bool _voice = false;
   bool _allBusy = false;
 
   Future<void> _mark(AttendanceRow row, AttendanceStatus status) async {
@@ -92,7 +91,14 @@ class _AttendanceTabState extends State<AttendanceTab> {
           busyLabel: l.saving,
           onPressed: sheet == null || unmarked == 0 ? null : () => _allPresent(unmarked, sheet.rows.length),
         ),
-        TkButton(label: l.byVoice, icon: LucideIcons.mic, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _voice = !_voice)),
+        TkButton(
+          label: l.byVoice,
+          icon: LucideIcons.mic,
+          variant: TkButtonVariant.outline,
+          size: TkButtonSize.sm,
+          // Talk to Zuro with this class attached: "Sab present hain, bas Rohan aur Tara absent."
+          onPressed: () => context.go(Uri(path: '/zuro/voice', queryParameters: {'class': '${widget.klass.id}', 'label': widget.klass.name}).toString()), // i18n-ignore
+        ),
       ],
     );
     return Column(
@@ -110,10 +116,6 @@ class _AttendanceTabState extends State<AttendanceTab> {
                 ),
         ),
         const SizedBox(height: 12),
-        SmoothSize(
-          duration: TkMotion.of(context, TkMotion.field),
-          child: _voice ? const Padding(padding: EdgeInsets.only(bottom: 12), child: _VoiceNotice()) : const SizedBox(width: double.infinity),
-        ),
         RevealNotice(message: state.notice, onDismiss: cubit.dismissNotice),
         PanelSwitcher(
           rise: 6,
@@ -161,23 +163,6 @@ class _Counts extends StatelessWidget {
         ],
       ),
       style: TkType.sans(fontSize: 13, color: tk.inkMuted),
-    );
-  }
-}
-
-class _VoiceNotice extends StatelessWidget {
-  const _VoiceNotice();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.t.classes.attendance;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ZuroNotConnected(compact: true, message: l.voiceNote),
-        const SizedBox(height: 6),
-        TkLink(label: l.voiceLink, icon: LucideIcons.mic, fontSize: 13, onPressed: () => context.go('/zuro/voice')),
-      ],
     );
   }
 }

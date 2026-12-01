@@ -38,7 +38,7 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
     final who = firstName(d.student.name);
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       buildWhen: (a, b) =>
-          a.detail != b.detail || a.detailStatus != b.detailStatus || a.detailError != b.detailError || a.busy != b.busy || a.errors != b.errors || a.zuroAsked != b.zuroAsked,
+          a.detail != b.detail || a.detailStatus != b.detailStatus || a.detailError != b.detailError || a.busy != b.busy || a.errors != b.errors || a.zuroFailed != b.zuroFailed,
       builder: (context, s) {
         final cubit = context.read<DoubtsCubit>();
         final detail = s.detail?.id == d.id ? s.detail : null;
@@ -99,15 +99,28 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
                       busyLabel: l.common.marking,
                       onPressed: sending ? null : () => cubit.inClass(d.id),
                     ),
-                  ZuroActionButton(label: l.common.draft, onPressed: () => s.zuroAsked.contains(draftKey) ? cubit.dismissZuro(draftKey) : cubit.askZuro(draftKey)),
+                  ZuroActionButton(
+                    label: l.common.draft,
+                    busy: s.busy.contains(draftKey),
+                    busyLabel: l.zuro.drafting,
+                    onPressed: sending
+                        ? null
+                        : () async {
+                            final draft = await cubit.draftReply(d.id);
+                            if (draft != null && mounted) {
+                              _reply.text = draft;
+                              _reply.selection = TextSelection.collapsed(offset: draft.length);
+                            }
+                          },
+                  ),
                 ],
               ),
             ),
             Reveal(
-              show: s.zuroAsked.contains(draftKey),
+              show: s.zuroFailed[draftKey] != null && !s.busy.contains(draftKey),
               child: Padding(
                 padding: const EdgeInsets.only(top: 10),
-                child: ZuroNotConnected(message: l.common.draftNotConnected, compact: true),
+                child: ZuroNotConnected(message: s.zuroFailed[draftKey] == true ? l.zuro.unavailable : l.zuro.failed, compact: true),
               ),
             ),
             InlineError(message: s.errors[replyKey], onDismiss: () => cubit.clearError(replyKey)),

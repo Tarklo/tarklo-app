@@ -6,8 +6,8 @@ import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 
 /// The marigold Zuro block: Zuro, a question for the time of day, suggestions drawn from the
-/// teacher's day and a prompt box whose send button wakes when there is text. Zuro isn't
-/// connected yet, so sending (or tapping a suggestion) shows Zuro waiting and says so inline.
+/// teacher's day and a prompt box whose send button wakes when there is text. Sending (or tapping
+/// a suggestion) opens a new Zuro chat with it, where Zuro answers.
 class ZuroBlock extends StatefulWidget {
   const ZuroBlock({super.key, required this.question, required this.suggestions, this.fill = false});
 
@@ -46,15 +46,14 @@ class _ZuroBlockState extends State<ZuroBlock> {
 
   void _send() {
     if (!_hasText) return;
-    setState(() => _asked = true);
+    _go(_ask.text.trim());
   }
 
-  void _useSuggestion(String s) {
-    _ask.value = TextEditingValue(
-      text: s,
-      selection: TextSelection.collapsed(offset: s.length),
-    );
+  void _useSuggestion(String s) => _go(s);
+
+  void _go(String text) {
     setState(() => _asked = true);
+    GoRouter.maybeOf(context)?.go(Uri(path: '/zuro', queryParameters: {'ask': text}).toString()); // i18n-ignore
   }
 
   void _changed(String _) => setState(() => _asked = false);
@@ -73,14 +72,12 @@ class _ZuroBlockState extends State<ZuroBlock> {
         ),
       ),
       layoutBuilder: (current, previous) => Stack(alignment: Alignment.topLeft, children: [...previous, ?current]),
-      child: _asked
-          ? const KeyedSubtree(key: ValueKey('asked'), child: ZuroNotConnected(compact: true))
-          : Wrap(
-              key: const ValueKey('suggestions'),
-              spacing: 8,
-              runSpacing: 8,
-              children: [for (final s in widget.suggestions) _Suggestion(label: s, onTap: () => _useSuggestion(s))],
-            ),
+      child: Wrap(
+        key: const ValueKey('suggestions'),
+        spacing: 8,
+        runSpacing: 8,
+        children: [for (final s in widget.suggestions) _Suggestion(label: s, onTap: () => _useSuggestion(s))],
+      ),
     );
     return TkBlock(
       color: tk.marigold,

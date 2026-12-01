@@ -654,7 +654,7 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
   });
 
-  testWidgets('attendance marks a student at once, fills the rest with All present, and voice needs Zuro', (tester) async {
+  testWidgets('attendance marks a student at once, fills the rest with All present, and Take by voice opens Zuro on this class', (tester) async {
     final (router, server) = await _pump(tester, location: '/classes?class=1&tab=attendance');
     expect(find.textContaining('not marked'), findsOneWidget);
     await tester.tap(find.text('Late').at(1));
@@ -669,10 +669,7 @@ void main() {
 
     await tester.tap(find.text('Take by voice'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Taking attendance by voice needs Zuro'), findsOneWidget);
-    await tester.tap(find.text('Open Talk to Zuro'));
-    await tester.pumpAndSettle();
-    expect(_uri(router), '/zuro/voice');
+    expect(_uri(router), startsWith('/zuro/voice?class=1&label='));
     await _drain(tester);
   });
 

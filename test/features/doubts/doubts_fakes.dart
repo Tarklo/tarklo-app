@@ -41,6 +41,7 @@ class DoubtsFakeServer implements HttpClientAdapter {
     final handler = routes['${options.method} $path'];
     if (handler == null) return _json({'error': 'Not found'}, 404);
     final out = handler(call);
+    if (out is ResponseBody) return out;
     if (out is Fail) {
       if (out.offline) throw DioException.connectionError(requestOptions: options, reason: 'offline');
       return _json({'error': out.message}, out.status);
@@ -160,6 +161,21 @@ DoubtsFakeServer standardServer({List<Map<String, Object?>>? answered, Map<Strin
     'POST /doubts/2/messages': (_) => null,
     'POST /doubts/in-class': (_) => null,
     'POST /doubts/reply-all': (_) => null,
+    // Zuro's agents and a chat for practice sets.
+    'POST /zuro/agents/doubt_groups': (_) => {
+      'summary': 'They divide R by V instead of V by R.',
+      'stuckStep': 'Rearranging V = I R for I',
+      'reteach': 'Rearrange V = I R before putting numbers in.',
+    },
+    'POST /zuro/agents/doubt_reply': (_) => {'reply': 'Start from V = I R and divide both sides by R.', 'suggestsPractice': false},
+    'POST /zuro/chats': (_) => {'id': 70, 'title': 'Practice', 'context': <Object>[], 'preview': '', 'lastMessageAt': ts, 'createdAt': ts},
+    'POST /zuro/chats/70/messages/stream': (_) => ResponseBody.fromString(
+      'event: done\ndata: ${jsonEncode({'id': 2, 'role': 'zuro', 'text': 'Building it now. It will show up in this chat and your bell.', 'steps': <String>[], 'card': null, 'sources': <String>[], 'createdAt': ts})}\n\n',
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['text/event-stream'],
+      },
+    ),
     ...extra,
   });
 }

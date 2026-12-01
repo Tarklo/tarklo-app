@@ -6,16 +6,21 @@ import '../../../ui/ui.dart';
 
 /// An outline pill with Zuro's spark, for actions only Zuro can take ("Draft with Zuro").
 class ZuroActionButton extends StatelessWidget {
-  const ZuroActionButton({super.key, required this.label, this.onPressed});
+  const ZuroActionButton({super.key, required this.label, this.onPressed, this.busy = false, this.busyLabel});
 
   final String label;
   final VoidCallback? onPressed;
 
+  /// Zuro is working: a spinner and [busyLabel], and no second press.
+  final bool busy;
+  final String? busyLabel;
+
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final label = busy ? (busyLabel ?? this.label) : this.label;
     return TkPressable(
-      onTap: onPressed,
+      onTap: busy ? null : onPressed,
       semanticLabel: label,
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
@@ -30,7 +35,17 @@ class ZuroActionButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const TkSparkDisc(size: 22),
+            if (busy)
+              SizedBox(
+                width: 22,
+                height: 22,
+                child: Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: tk.marigoldInk),
+                ),
+              )
+            else
+              const TkSparkDisc(size: 22),
             const SizedBox(width: 8),
             Flexible(
               child: Text(

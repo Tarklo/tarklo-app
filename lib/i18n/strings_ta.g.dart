@@ -196,6 +196,7 @@ class _Translations$doubts$ta extends Translations$doubts$en {
 	@override late final _Translations$doubts$stats$ta stats = _Translations$doubts$stats$ta._(_root);
 	@override late final _Translations$doubts$summary$ta summary = _Translations$doubts$summary$ta._(_root);
 	@override late final _Translations$doubts$toasts$ta toasts = _Translations$doubts$toasts$ta._(_root);
+	@override late final _Translations$doubts$zuro$ta zuro = _Translations$doubts$zuro$ta._(_root);
 }
 
 // Path: errors
@@ -1423,8 +1424,6 @@ class _Translations$classes$attendance$ta extends Translations$classes$attendanc
 	@override String get byVoice => 'குரலில் வருகை பதிவு';
 	@override String get noneTitle => 'இன்னும் மாணவர்கள் இல்லை';
 	@override String noneBody({required Object name}) => 'மாணவர்கள் ${name} வகுப்பில் சேர்ந்ததும் வருகைப் பதிவேடு நிரம்பும்.';
-	@override String get voiceNote => 'குரலில் வருகை பதிவு செய்ய Zuro தேவை; அது இன்னும் இணைக்கப்படவில்லை. இப்போதைக்குக் கீழே ஒவ்வொரு மாணவரையும் குறியுங்கள்.';
-	@override String get voiceLink => '‘Zuro-விடம் பேசுங்கள்’ என்பதைத் திறக்கவும்';
 	@override late final _Translations$classes$attendance$cols$ta cols = _Translations$classes$attendance$cols$ta._(_root);
 	@override String roll({required Object rollNo}) => 'ரோல் ${rollNo}';
 	@override String lastDays({required Object n, required Object words}) => 'கடைசி ${n}: ${words}';
@@ -1946,7 +1945,6 @@ class _Translations$doubts$common$ta extends Translations$doubts$common$en {
 
 	// Translations
 	@override String get draft => 'Zuro-வைக் கொண்டு வரைவு செய்';
-	@override String get draftNotConnected => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் இந்தப் பதிலை வரைய முடியாது. இப்போதைக்கு நீங்களே எழுதுங்கள்.';
 	@override String get sending => 'அனுப்பப்படுகிறது…';
 	@override String get marking => 'குறிக்கப்படுகிறது…';
 	@override String get cancel => 'ரத்து செய்';
@@ -2025,7 +2023,6 @@ class _Translations$doubts$groups$ta extends Translations$doubts$groups$en {
 	@override String get showAll => 'எல்லாச் சந்தேகங்களையும் காட்டு';
 	@override String get showTheirs => 'இவர்களின் சந்தேகங்களைக் காட்டு';
 	@override String get inClassNote => '‘வகுப்பில்’ எனக் குறித்தால், இந்தச் சந்தேகங்கள் வகுப்புக்காக வைக்கப்படும்; நீங்கள் அதை விளக்குவீர்கள் என்ற குறிப்பு ஒவ்வொரு மாணவருக்கும் செல்லும்.';
-	@override String get practiceNotConnected => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் பயிற்சித் தொகுப்பை உருவாக்க முடியாது. Zuro சேவை தொடங்கியதும் இது வேலை செய்யும்.';
 }
 
 // Path: doubts.inbox
@@ -2128,9 +2125,8 @@ class _Translations$doubts$summary$ta extends Translations$doubts$summary$en {
 		one: '${doubts}, ${places}-இல். அதிகம்: ${className} வகுப்பில் ${n} மாணவர் ${where}-இல்.',
 		other: '${doubts}, ${places}-இல். அதிகம்: ${className} வகுப்பில் ${n} மாணவர்கள் ${where}-இல்.',
 	);
-	@override String get explainer => 'வகுப்பு மற்றும் அசைன்மென்ட் கேள்வி வாரியாகத் தொகுக்கப்பட்டவை. மாணவர்கள் ஏன் நிற்கிறார்கள் என்பது பற்றிய Zuro-வின் பார்வை, Zuro இணைக்கப்பட்ட பிறகு வரும்.';
+	@override String get explainer => 'வகுப்பு மற்றும் ஒப்படைப்புக் கேள்வியின்படி குழுவாக.';
 	@override String get hear => 'கேள்';
-	@override String get hearNotConnected => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் இதை வாசித்துக் காட்ட முடியாது. Zuro சேவை தொடங்கியதும் கேள் வேலை செய்யும்.';
 }
 
 // Path: doubts.toasts
@@ -2152,6 +2148,24 @@ class _Translations$doubts$toasts$ta extends Translations$doubts$toasts$en {
 		one: 'அனுப்பப்பட்டது. ${n} மாணவர் உங்கள் பதிலைத் தன் சந்தேகங்களில் பார்ப்பார்',
 		other: 'அனுப்பப்பட்டது. ${n} மாணவர்கள் உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்கள்',
 	);
+}
+
+// Path: doubts.zuro
+class _Translations$doubts$zuro$ta extends Translations$doubts$zuro$en {
+	_Translations$doubts$zuro$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get reading => 'Zuro அவர்களின் சந்தேகங்களைப் படிக்கிறது…';
+	@override String reteach({required Object text}) => 'மீண்டும் கற்பிக்க: ${text}';
+	@override String get drafting => 'Zuro வரைவு எழுதுகிறது…';
+	@override String get unavailable => 'Zuro இப்போது பதில் சொல்ல முடியவில்லை. ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.';
+	@override String get failed => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.';
+	@override String get noVoice => 'இந்த உலாவியால் வாசித்துக் காட்ட முடியாது.';
+	@override String get stop => 'நிறுத்து';
+	@override String get asking => 'Zuro-விடம் கேட்கிறது…';
+	@override String get retry => 'மீண்டும் முயல்க';
 }
 
 // Path: errors.api
@@ -9569,8 +9583,6 @@ extension on TranslationsTa {
 			'classes.attendance.byVoice' => 'குரலில் வருகை பதிவு',
 			'classes.attendance.noneTitle' => 'இன்னும் மாணவர்கள் இல்லை',
 			'classes.attendance.noneBody' => ({required Object name}) => 'மாணவர்கள் ${name} வகுப்பில் சேர்ந்ததும் வருகைப் பதிவேடு நிரம்பும்.',
-			'classes.attendance.voiceNote' => 'குரலில் வருகை பதிவு செய்ய Zuro தேவை; அது இன்னும் இணைக்கப்படவில்லை. இப்போதைக்குக் கீழே ஒவ்வொரு மாணவரையும் குறியுங்கள்.',
-			'classes.attendance.voiceLink' => '‘Zuro-விடம் பேசுங்கள்’ என்பதைத் திறக்கவும்',
 			'classes.attendance.cols.student' => 'மாணவர்',
 			'classes.attendance.cols.session' => 'இந்த அமர்வு',
 			'classes.attendance.cols.month' => 'இந்த மாதம்',
@@ -9813,10 +9825,10 @@ extension on TranslationsTa {
 			'classes.marks.cell.notIn' => 'இன்னும் இல்லை',
 			'classes.marks.detail.score' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%)',
 			'classes.marks.detail.scoreLate' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%), தாமதம்',
-			_ => null,
-		} ?? switch (path) {
 			'classes.marks.detail.toMark' => 'சமர்ப்பித்தது, மதிப்பிட வேண்டும்',
 			'classes.marks.detail.missing' => 'தவறவிட்டது',
+			_ => null,
+		} ?? switch (path) {
 			'classes.marks.detail.notIn' => 'இன்னும் சமர்ப்பிக்கவில்லை',
 			'classes.materials.deleteTitle' => ({required Object title}) => '${title}-ஐ நீக்கவா?',
 			'classes.materials.deleteBody' => ({required Object name}) => '${name} வகுப்பின் மாணவர்கள் இதை இனி பாடப் பொருட்களில் பார்க்க மாட்டார்கள்.',
@@ -10006,7 +10018,6 @@ extension on TranslationsTa {
 			'common.ui.zuroNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை. Zuro சேவை தொடங்கியதும் இது செயல்படும்.',
 			'common.ui.piloNotConnected' => 'Pilo இன்னும் இணைக்கப்படவில்லை. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியில் அவரிடம் கேளுங்கள்.',
 			'doubts.common.draft' => 'Zuro-வைக் கொண்டு வரைவு செய்',
-			'doubts.common.draftNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் இந்தப் பதிலை வரைய முடியாது. இப்போதைக்கு நீங்களே எழுதுங்கள்.',
 			'doubts.common.sending' => 'அனுப்பப்படுகிறது…',
 			'doubts.common.marking' => 'குறிக்கப்படுகிறது…',
 			'doubts.common.cancel' => 'ரத்து செய்',
@@ -10050,7 +10061,6 @@ extension on TranslationsTa {
 			'doubts.groups.showAll' => 'எல்லாச் சந்தேகங்களையும் காட்டு',
 			'doubts.groups.showTheirs' => 'இவர்களின் சந்தேகங்களைக் காட்டு',
 			'doubts.groups.inClassNote' => '‘வகுப்பில்’ எனக் குறித்தால், இந்தச் சந்தேகங்கள் வகுப்புக்காக வைக்கப்படும்; நீங்கள் அதை விளக்குவீர்கள் என்ற குறிப்பு ஒவ்வொரு மாணவருக்கும் செல்லும்.',
-			'doubts.groups.practiceNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் பயிற்சித் தொகுப்பை உருவாக்க முடியாது. Zuro சேவை தொடங்கியதும் இது வேலை செய்யும்.',
 			'doubts.inbox.title' => 'இன்பாக்ஸ்',
 			'doubts.inbox.open' => 'திறந்தவை',
 			'doubts.inbox.answered' => 'பதிலளிக்கப்பட்டவை',
@@ -10095,15 +10105,23 @@ extension on TranslationsTa {
 			'doubts.summary.count' => ({required Object doubts}) => '${doubts}.',
 			'doubts.summary.inPlaces' => ({required Object doubts, required Object places}) => '${doubts}, ${places}-இல்.',
 			'doubts.summary.mostIn' => ({required num n, required Object doubts, required Object places, required Object className, required Object where}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${doubts}, ${places}-இல். அதிகம்: ${className} வகுப்பில் ${n} மாணவர் ${where}-இல்.', other: '${doubts}, ${places}-இல். அதிகம்: ${className} வகுப்பில் ${n} மாணவர்கள் ${where}-இல்.', ), 
-			'doubts.summary.explainer' => 'வகுப்பு மற்றும் அசைன்மென்ட் கேள்வி வாரியாகத் தொகுக்கப்பட்டவை. மாணவர்கள் ஏன் நிற்கிறார்கள் என்பது பற்றிய Zuro-வின் பார்வை, Zuro இணைக்கப்பட்ட பிறகு வரும்.',
+			'doubts.summary.explainer' => 'வகுப்பு மற்றும் ஒப்படைப்புக் கேள்வியின்படி குழுவாக.',
 			'doubts.summary.hear' => 'கேள்',
-			'doubts.summary.hearNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை, அதனால் இதை வாசித்துக் காட்ட முடியாது. Zuro சேவை தொடங்கியதும் கேள் வேலை செய்யும்.',
 			'doubts.toasts.sent' => ({required Object name}) => 'அனுப்பப்பட்டது. ${name} இதைத் தங்கள் சந்தேகங்களில் பார்ப்பார்',
 			'doubts.toasts.replied' => ({required Object name}) => '${name} உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்',
 			'doubts.toasts.markedOne' => ({required Object name}) => 'வகுப்புக்காகக் குறிக்கப்பட்டது. நீங்கள் இதை விளக்குவீர்கள் என்ற குறிப்பு ${name}-க்குச் செல்லும்',
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: 'வகுப்புக்காகக் குறிக்கப்பட்டது. நீங்கள் இதை விளக்குவீர்கள் என்ற குறிப்பு ${n} மாணவருக்குச் செல்லும்', other: 'வகுப்புக்காகக் குறிக்கப்பட்டது. நீங்கள் இதை விளக்குவீர்கள் என்ற குறிப்பு ${n} மாணவர்களுக்குச் செல்லும்', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'அனுப்பப்பட்டது. ${name} உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: 'அனுப்பப்பட்டது. ${n} மாணவர் உங்கள் பதிலைத் தன் சந்தேகங்களில் பார்ப்பார்', other: 'அனுப்பப்பட்டது. ${n} மாணவர்கள் உங்கள் பதிலைத் தங்கள் சந்தேகங்களில் பார்ப்பார்கள்', ), 
+			'doubts.zuro.reading' => 'Zuro அவர்களின் சந்தேகங்களைப் படிக்கிறது…',
+			'doubts.zuro.reteach' => ({required Object text}) => 'மீண்டும் கற்பிக்க: ${text}',
+			'doubts.zuro.drafting' => 'Zuro வரைவு எழுதுகிறது…',
+			'doubts.zuro.unavailable' => 'Zuro இப்போது பதில் சொல்ல முடியவில்லை. ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.',
+			'doubts.zuro.failed' => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.',
+			'doubts.zuro.noVoice' => 'இந்த உலாவியால் வாசித்துக் காட்ட முடியாது.',
+			'doubts.zuro.stop' => 'நிறுத்து',
+			'doubts.zuro.asking' => 'Zuro-விடம் கேட்கிறது…',
+			'doubts.zuro.retry' => 'மீண்டும் முயல்க',
 			'errors.api.offline' => 'Tarklo-வை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'errors.api.server' => 'Tarklo-வில் சிக்கல் ஏற்பட்டது. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.',
 			'errors.api.failed' => 'ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயலுங்கள்.',
@@ -10323,12 +10341,12 @@ extension on TranslationsTa {
 			'landing.hero.badge' => 'Zuro மற்றும் Pilo-வைச் சந்தியுங்கள்',
 			'landing.hero.eyebrow' => 'ஆசிரியர்களுக்கும் மாணவர்களுக்கும் ஒரே வகுப்பறை',
 			'landing.hero.headlineLead' => 'கற்பித்தல் என்பது ',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.headlineMark' => 'காகித வேலை',
 			'landing.hero.headlineTail' => ' மட்டுமல்ல.',
 			'landing.hero.lede' => 'Tarklo வினாத்தாள்களைத் தயாரிக்கிறது, மதிப்பீட்டின் வரைவுகளை எழுதுகிறது, அறிக்கைகளை உருவாக்குகிறது; ஆசிரியர்களுக்கு மாலை நேரங்கள் திரும்பக் கிடைக்கின்றன. மாணவர்களுக்கு, ஒவ்வொரு படியாகச் சிந்திக்க உதவும் பொறுமையான ஆசிரியர் கிடைக்கிறார்.',
 			'landing.hero.getStarted' => 'தொடங்குங்கள்',
-			_ => null,
-		} ?? switch (path) {
 			'landing.hero.seeHow' => 'இது எப்படி வேலை செய்கிறது என்று பாருங்கள்',
 			'landing.hero.claims.0' => 'தொடங்க இலவசம்',
 			'landing.hero.claims.1' => 'English, हिन्दी, मराठी, தமிழ்',
@@ -10837,12 +10855,12 @@ extension on TranslationsTa {
 			'shell.notificationsHelp.teacherIntro' => 'ஒவ்வொரு வகை அறிவிப்புக்கும் தனி நிறம் உண்டு, படிப்பதற்கு முன்பே அது என்ன என்று ஒரே பார்வையில் தெரியும்.',
 			'shell.notificationsHelp.studentIntro' => 'ஒவ்வொரு வகைக்கும் தனி நிறம் உண்டு, ஒரே பார்வையில் தெரியும்.',
 			'shell.notificationsHelp.zuro' => 'Zuro',
+			_ => null,
+		} ?? switch (path) {
 			'shell.notificationsHelp.zuroBody' => 'Zuro முடித்த practice set-களும் வரைவுகளும். பார்க்கத் திறங்கள்; எதுவும் தானாகச் செயல்படாது.',
 			'shell.notificationsHelp.needsYou' => 'உங்கள் கவனம் தேவை',
 			'shell.notificationsHelp.needsYouBody' => 'மாணவர்களின் சந்தேகங்களும் தொடர் கேள்விகளும். இவை \'உங்கள் கவனம் தேவை\'யில் இருக்கும்.',
 			'shell.notificationsHelp.workIn' => 'வந்த வேலை',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.workInBody' => 'சமர்ப்பிப்புகள் வரும்போதே.',
 			'shell.notificationsHelp.schedule' => 'அட்டவணை',
 			'shell.notificationsHelp.scheduleBody' => 'நினைவூட்டல்கள், கடைசி தேதிகள், அனுப்பிய மதிப்பெண்கள்.',
@@ -11351,12 +11369,12 @@ extension on TranslationsTa {
 			'student.profile.language.speeds.slow' => 'மெதுவாக',
 			'student.profile.language.speeds.normal' => 'சாதாரணம்',
 			'student.profile.language.speeds.fast' => 'வேகமாக',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.notify.title' => 'அறிவிப்புகள்',
 			'student.profile.notify.newHomework' => 'புதிய வீட்டுப்பாடம்',
 			'student.profile.notify.newHomeworkHelp' => 'ஆசிரியர் ஏதாவது கொடுக்கும்போது',
 			'student.profile.notify.dueTomorrow' => 'நாளை சமர்ப்பிக்க வேண்டும்',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.notify.dueTomorrowHelp' => 'முந்தைய நாள் ஒரு நினைவூட்டல்',
 			'student.profile.notify.marks' => 'மதிப்பெண்களும் கருத்துகளும்',
 			'student.profile.notify.marksHelp' => 'மதிப்பிடப்பட்ட வேலை திரும்பி வரும்போது',
@@ -11865,12 +11883,12 @@ extension on TranslationsTa {
 			'teacherProfile.notify.weeklyBefore' => 'வாராந்திரச் சுருக்கம்',
 			'teacherProfile.notify.weeklyLabel' => 'வாராந்திரச் சுருக்கத்தின் நாள்',
 			'teacherProfile.notify.weekly.sunday' => 'ஞாயிறு, மாலை 6 மணி',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.notify.weekly.saturday' => 'சனி, மாலை 6 மணி',
 			'teacherProfile.notify.weekly.monday' => 'திங்கள், காலை 7 மணி',
 			'teacherProfile.notify.quiet' => 'அமைதி நேரம்',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => '${from} முதல் ${to} வரை அறிவிப்புகளோ மின்னஞ்சல்களோ இல்லை.',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.page.title' => 'சுயவிவரமும் அமைப்புகளும்',
 			'teacherProfile.page.sub' => 'உங்கள் விவரங்கள், Zuro உங்களுக்காக எப்படி வேலை செய்கிறது, நாங்கள் உங்களுக்கு என்ன மின்னஞ்சல் அனுப்புகிறோம், உங்கள் திட்டம்.',
 			'teacherProfile.page.loading' => 'உங்கள் அமைப்புகள் ஏற்றப்படுகின்றன…',

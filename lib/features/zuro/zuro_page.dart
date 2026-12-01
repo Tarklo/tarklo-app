@@ -24,14 +24,24 @@ import 'widgets/zuro_bits.dart';
 /// is using (context and documents) on the right. The open chat lives in the URL as
 /// `/zuro?chat=<id>`; `/zuro` is a new chat.
 class ZuroPage extends StatelessWidget {
-  const ZuroPage({super.key, this.chatId});
+  const ZuroPage({super.key, this.chatId, this.ask});
 
   final int? chatId;
+
+  /// `/zuro?ask=…`: start a new chat with this message (from Today's Zuro box).
+  final String? ask;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ZuroCubit()..load(chatId: chatId),
+      create: (_) {
+        final cubit = ZuroCubit();
+        final text = ask?.trim() ?? '';
+        cubit.load(chatId: text.isEmpty ? chatId : null).then((_) {
+          if (text.isNotEmpty && !cubit.isClosed) cubit.send(text);
+        });
+        return cubit;
+      },
       child: ZuroView(chatId: chatId, live: NotificationsLive.instance),
     );
   }
