@@ -2,8 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_cubit.dart';
 import 'parts.dart';
@@ -28,6 +30,7 @@ class _QuestionBasketState extends State<QuestionBasket> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.basket;
     final qs = widget.questions;
     final fresh = {
       for (final q in qs)
@@ -45,11 +48,11 @@ class _QuestionBasketState extends State<QuestionBasket> {
             children: [
               Expanded(
                 child: Text(
-                  'In this assignment',
+                  l.title,
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
-              Text('${qs.fold(0, (n, q) => n + q.questionCount)} · ${tkMarksLabel(widget.totalMarks)}', style: TkType.mono(fontSize: 14, color: tk.inkMuted)),
+              Text('${qs.fold(0, (n, q) => n + q.questionCount)} · ${marksText(widget.totalMarks)}', style: TkType.mono(fontSize: 14, color: tk.inkMuted)),
             ],
           ),
           if (qs.isEmpty)
@@ -60,7 +63,7 @@ class _QuestionBasketState extends State<QuestionBasket> {
                   Icon(LucideIcons.inbox, size: 28, color: tk.inkMuted),
                   const SizedBox(height: 8),
                   Text(
-                    'Questions you pick show up here.',
+                    l.empty,
                     textAlign: TextAlign.center,
                     style: TkType.sans(fontSize: 13, color: tk.inkMuted),
                   ),
@@ -147,6 +150,7 @@ class _BasketRowState extends State<_BasketRow> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.basket;
     final q = widget.question;
     final i = widget.index;
     return Padding(
@@ -171,7 +175,7 @@ class _BasketRowState extends State<_BasketRow> {
                   ReorderableDragStartListener(
                     index: i,
                     child: Tooltip(
-                      message: 'Drag to reorder',
+                      message: l.drag,
                       waitDuration: const Duration(milliseconds: 600),
                       child: MouseRegion(
                         cursor: SystemMouseCursors.grab,
@@ -219,7 +223,7 @@ class _BasketRowState extends State<_BasketRow> {
                                       child: Icon(TkQuestionTypes.icon(q.type.wire), size: 12, color: tk.inkMuted),
                                     ),
                                   ),
-                                  TextSpan(text: q.isGroup ? groupLine(q) : TkQuestionTypes.label(q.type.wire)),
+                                  TextSpan(text: q.isGroup ? groupLine(q) : typeLabel(q.type)),
                                 ],
                               ),
                             ),
@@ -233,11 +237,21 @@ class _BasketRowState extends State<_BasketRow> {
                   const SizedBox(width: 2),
                   Column(
                     children: [
-                      TkIconButton(icon: LucideIcons.x, label: 'Remove question ${i + 1}', size: 26, onPressed: _remove),
-                      TkIconButton(icon: LucideIcons.arrowUp, label: 'Move question ${i + 1} up', size: 26, onPressed: i > 0 ? () => widget.onMove(i - 1) : null),
+                      TkIconButton(
+                        icon: LucideIcons.x,
+                        label: l.remove(n: i + 1),
+                        size: 26,
+                        onPressed: _remove,
+                      ),
+                      TkIconButton(
+                        icon: LucideIcons.arrowUp,
+                        label: l.up(n: i + 1),
+                        size: 26,
+                        onPressed: i > 0 ? () => widget.onMove(i - 1) : null,
+                      ),
                       TkIconButton(
                         icon: LucideIcons.arrowDown,
-                        label: 'Move question ${i + 1} down',
+                        label: l.down(n: i + 1),
                         size: 26,
                         onPressed: i < widget.count - 1 ? () => widget.onMove(i + 1) : null,
                       ),
@@ -264,6 +278,7 @@ class _PointsStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.basket;
     Widget btn(IconData icon, String label, int? next) => TkPressable(
       onTap: next == null ? null : () => onChanged(next),
       semanticLabel: label,
@@ -277,7 +292,7 @@ class _PointsStepper extends StatelessWidget {
       ),
     );
     return Semantics(
-      label: 'Marks for question ${index + 1}',
+      label: l.marksFor(n: index + 1),
       value: '$value',
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -292,7 +307,7 @@ class _PointsStepper extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                btn(LucideIcons.minus, 'One mark less for question ${index + 1}', value > 1 ? value - 1 : null),
+                btn(LucideIcons.minus, l.less(n: index + 1), value > 1 ? value - 1 : null),
                 SizedBox(
                   width: 24,
                   child: Text(
@@ -301,12 +316,18 @@ class _PointsStepper extends StatelessWidget {
                     style: TkType.mono(fontSize: 13, fontWeight: FontWeight.w700, color: tk.ink),
                   ),
                 ),
-                btn(LucideIcons.plus, 'One mark more for question ${index + 1}', value < 99 ? value + 1 : null),
+                btn(LucideIcons.plus, l.more(n: index + 1), value < 99 ? value + 1 : null),
               ],
             ),
           ),
           const SizedBox(width: 6),
-          Text(value == 1 ? 'mark' : 'marks', style: TkType.sans(fontSize: 11.5, color: tk.inkMuted)),
+          Flexible(
+            child: Text(
+              context.t.assignments.counts.markUnit(n: value),
+              overflow: TextOverflow.ellipsis,
+              style: TkType.sans(fontSize: 11.5, color: tk.inkMuted),
+            ),
+          ),
         ],
       ),
     );

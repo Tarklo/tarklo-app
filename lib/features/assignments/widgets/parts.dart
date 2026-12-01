@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 /// A step's Bricolage heading and the muted lead under it.
@@ -262,6 +263,13 @@ class CappedList extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A count line ("3 questions") with its number set in [mono]: [line] says the count with the
+/// number left out (see `questionsLine`), [number] goes where the language puts it.
+List<InlineSpan> countSpans(String Function(String value) line, String number, TextStyle mono) {
+  final (before, after) = around(line);
+  return [if (before.isNotEmpty) TextSpan(text: before), TextSpan(text: number, style: mono), if (after.isNotEmpty) TextSpan(text: after)];
 }
 
 /// The icon beside an assignment kind.

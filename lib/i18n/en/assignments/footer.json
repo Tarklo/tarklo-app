@@ -1,0 +1,14 @@
+{
+  "next": "Continue",
+  "back": "Back",
+  "assign": "Assign",
+  "assignTo": "Assign to {name}",
+  "assignToMany": "Assign to {count} classes",
+  "assigning": "Assigning…",
+  "assigned": "Assigned",
+  "saveDraft": "Save as draft",
+  "saving": "Saving…",
+  "saved": "Saved",
+  "noClass": "No class yet",
+  "due": "due {date}"
+}

@@ -3,19 +3,22 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'assignment_draft.dart';
 import 'new_assignment_state.dart';
 
-const _classesFailed = "Couldn't load your classes. Check your connection and try again.";
-const _papersFailed = "Couldn't load your papers. Check your connection and try again.";
-const _paperFailed = "Couldn't load that paper. Check your connection and try again.";
-const _banksFailed = "Couldn't load your question banks. Check your connection and try again.";
-const _questionsFailed = "Couldn't load questions. Check your connection and try again.";
-const _pastFailed = "Couldn't load past assignments. Check your connection and try again.";
-const _assignFailed = "Couldn't assign it. Check your connection and try again.";
-const _draftFailed = "Couldn't save the draft. Check your connection and try again.";
-const _paperSaveFailed = "Couldn't save it to Papers. Check your connection and try again.";
+// What the cubit tells the screen when a call fails. Read when the failure happens, in the language
+// showing then.
+String get _classesFailed => t.assignments.errors.load.classes;
+String get _papersFailed => t.assignments.errors.load.papers;
+String get _paperFailed => t.assignments.errors.load.paper;
+String get _banksFailed => t.assignments.errors.load.banks;
+String get _questionsFailed => t.assignments.errors.load.questions;
+String get _pastFailed => t.assignments.errors.load.past;
+String get _assignFailed => t.assignments.errors.assign;
+String get _draftFailed => t.assignments.errors.draft;
+String get _paperSaveFailed => t.assignments.errors.paperSave;
 
 /// Holds one "New assignment" flow across its routed steps: the draft, the question
 /// sources, validation, and Assign / Save as draft.
@@ -122,7 +125,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
       );
     } catch (_) {
       if (isClosed) return;
-      emit(state.copyWith(classes: before != null ? Loadable.loaded(before) : const Loadable.failed(_classesFailed)));
+      emit(state.copyWith(classes: before != null ? Loadable.loaded(before) : Loadable.failed(_classesFailed)));
     }
   }
 
@@ -166,7 +169,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
       final list = await _api.papers.listPapers();
       if (!isClosed) emit(state.copyWith(papers: Loadable.loaded(list)));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(papers: const Loadable.failed(_papersFailed)));
+      if (!isClosed) emit(state.copyWith(papers: Loadable.failed(_papersFailed)));
     }
   }
 
@@ -181,7 +184,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
         paper = await _api.papers.getPaper(id);
         _paperCache[id] = paper;
       } catch (_) {
-        if (!isClosed && req == _paperReq) emit(state.copyWith(openPaper: const Loadable.failed(_paperFailed)));
+        if (!isClosed && req == _paperReq) emit(state.copyWith(openPaper: Loadable.failed(_paperFailed)));
         return null;
       }
       if (isClosed || req != _paperReq) return null;
@@ -279,7 +282,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
       final list = await _api.banks.listBanks();
       if (!isClosed) emit(state.copyWith(banks: Loadable.loaded(list)));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(banks: const Loadable.failed(_banksFailed)));
+      if (!isClosed) emit(state.copyWith(banks: Loadable.failed(_banksFailed)));
     }
   }
 
@@ -312,7 +315,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
       final list = await _api.banks.listQuestions(bankId: state.bankFilter, type: state.typeFilter, q: q.isEmpty ? null : q);
       if (!isClosed && req == _bankReq) emit(state.copyWith(bankQuestions: Loadable.loaded(list)));
     } catch (_) {
-      if (!isClosed && req == _bankReq) emit(state.copyWith(bankQuestions: const Loadable.failed(_questionsFailed)));
+      if (!isClosed && req == _bankReq) emit(state.copyWith(bankQuestions: Loadable.failed(_questionsFailed)));
     }
   }
 
@@ -324,7 +327,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
       final keep = list.any((p) => p.id == state.pastId);
       emit(state.copyWith(past: Loadable.loaded(list), pastId: keep ? state.pastId : (list.isEmpty ? null : list.first.id)));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(past: const Loadable.failed(_pastFailed)));
+      if (!isClosed) emit(state.copyWith(past: Loadable.failed(_pastFailed)));
     }
   }
 
@@ -488,7 +491,7 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
       await _api.papers.createPaper(
         NewPaperInput(
           title: d.title.trim(),
-          classLabel: joinNames(state.pickedClassNames),
+          classLabel: joinNames(state.pickedClassNames, and: 'and'), // saved with the paper, so English
           subject: first == null || first.subject.isEmpty ? null : first.subject,
           targetMarks: d.totalMarks,
           instructions: notes.isEmpty ? null : notes,

@@ -1,0 +1,12 @@
+{
+  "empty": "No questions in this section yet.",
+  "add": "Add from banks or past assignments",
+  "rename": "Rename {name}",
+  "nameMissing": "Give the section a name.",
+  "nameHint": "Section A",
+  "noteHint": "Objective questions",
+  "save": "Save section",
+  "up": "Move up",
+  "down": "Move down",
+  "remove": "Remove"
+}

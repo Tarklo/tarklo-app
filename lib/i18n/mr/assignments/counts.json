@@ -1,0 +1,26 @@
+{
+  "students": {
+    "one": "{value} विद्यार्थी",
+    "other": "{value} विद्यार्थी"
+  },
+  "questions": {
+    "one": "{value} प्रश्न",
+    "other": "{value} प्रश्न"
+  },
+  "marks": {
+    "one": "{value} गुण",
+    "other": "{value} गुण"
+  },
+  "parts": {
+    "one": "{value} भाग",
+    "other": "{value} भाग"
+  },
+  "groups": {
+    "one": "{value} गट",
+    "other": "{value} गट"
+  },
+  "markUnit": {
+    "one": "गुण",
+    "other": "गुण"
+  }
+}

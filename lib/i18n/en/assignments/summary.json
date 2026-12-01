@@ -1,0 +1,27 @@
+{
+  "and": "and",
+  "mix": {
+    "mcq": "{n} MCQ",
+    "msq": "{n} MSQ",
+    "nat": "{n} numerical",
+    "subjective": "{n} written",
+    "fillBlank": "{n} fill in the blanks",
+    "match": "{n} match the following",
+    "ordering": "{n} put in order",
+    "groups": "{groups} of {parts}"
+  },
+  "options": {
+    "late": "late work accepted",
+    "lateUntil": "late work accepted until {date}",
+    "shuffle": "shuffled for each student",
+    "pilo": "Pilo hints on",
+    "answers": "answers shown after it closes",
+    "none": "None"
+  },
+  "due": {
+    "today": "Due today",
+    "tomorrow": "Due tomorrow",
+    "day": "Due {day}",
+    "on": "Due {date}"
+  }
+}

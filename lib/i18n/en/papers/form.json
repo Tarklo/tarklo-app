@@ -1,0 +1,16 @@
+{
+  "title": "New paper",
+  "lead": "Set the basics. You can change anything later.",
+  "titleLabel": "Title",
+  "titleHint": "Monthly test · November",
+  "classLabel": "Class",
+  "time": "Time (min)",
+  "marks": "Total marks",
+  "zuroTitle": "Let Zuro draft it",
+  "zuroBody": "Zuro picks questions from your banks to fit the marks, with a mix of easy, medium and hard.",
+  "create": "Create paper",
+  "creating": "Creating…",
+  "titleMissing": "Give the paper a title.",
+  "minutesInvalid": "Enter the time in minutes, up to 600.",
+  "marksInvalid": "Enter the total marks, up to 1000."
+}

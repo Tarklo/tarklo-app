@@ -2,7 +2,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
+import '../state/paper_text.dart';
 import '../state/print_logic.dart';
 
 /// Ready (mint, with a tick) or Draft.
@@ -24,8 +26,8 @@ class PaperStatusPill extends StatelessWidget {
         ),
       ),
       child: ready
-          ? const TkPill(key: ValueKey('ready'), label: 'Ready', icon: LucideIcons.check, tone: TkTone.mint)
-          : const TkPill(key: ValueKey('draft'), label: 'Draft', icon: LucideIcons.penLine),
+          ? TkPill(key: const ValueKey('ready'), label: context.t.papers.list.statusReady, icon: LucideIcons.check, tone: TkTone.mint)
+          : TkPill(key: const ValueKey('draft'), label: context.t.papers.list.statusDraft, icon: LucideIcons.penLine),
     );
   }
 }
@@ -56,8 +58,9 @@ class InlineError extends StatelessWidget {
                 child: Text(message, style: TkType.sans(fontSize: 14, color: tk.ink)),
               ),
             ),
-            if (onRetry != null) TkButton(label: 'Try again', icon: LucideIcons.refreshCw, size: TkButtonSize.sm, variant: TkButtonVariant.ghost, onPressed: onRetry),
-            if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: 'Dismiss', onPressed: onDismiss),
+            if (onRetry != null)
+              TkButton(label: context.t.papers.common.tryAgain, icon: LucideIcons.refreshCw, size: TkButtonSize.sm, variant: TkButtonVariant.ghost, onPressed: onRetry),
+            if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: context.t.papers.common.dismiss, onPressed: onDismiss),
           ],
         ),
       ),
@@ -163,12 +166,19 @@ class _DashedBorder extends CustomPainter {
   bool shouldRepaint(covariant _DashedBorder old) => old.color != color || old.radius != radius;
 }
 
+/// A count line ("3 papers") with its number set in [mono]: [line] says the count with the number
+/// left out (see `papersLine`), [number] goes where the language puts it.
+List<InlineSpan> countSpans(String Function(String value) line, String number, TextStyle mono) {
+  final (before, after) = around(line);
+  return [if (before.isNotEmpty) TextSpan(text: before), TextSpan(text: number, style: mono), if (after.isNotEmpty) TextSpan(text: after)];
+}
+
 /// "MCQ · Medium · 2 marks · Ohm's law"; a group: "Group · 3 parts · Medium · 6 marks · Ohm's law".
 String questionMeta(QuestionSummary q, {String? tail}) => [
-  TkQuestionTypes.label(q.type.wire),
+  typeLabel(q.type),
   partsLabel(q),
-  if (q.difficulty != Difficulty.none) q.difficulty.label,
-  tkMarksLabel(q.points),
+  if (q.difficulty != Difficulty.none) difficultyLabel(q.difficulty),
+  marksText(q.points),
   tail ?? q.bankName,
 ].where((s) => s.isNotEmpty).join(' · ');
 
@@ -205,7 +215,7 @@ class GroupParts extends StatelessWidget {
                       style: TkType.mono(fontSize: 12, color: tk.inkMuted),
                     ),
                     TextSpan(text: listText(c), style: style),
-                    TextSpan(text: ' · ${TkQuestionTypes.label(c.type.wire)} · ${tkMarksLabel(c.points)}', style: muted),
+                    TextSpan(text: ' · ${typeLabel(c.type)} · ${marksText(c.points)}', style: muted),
                   ],
                 ),
                 maxLines: 2,

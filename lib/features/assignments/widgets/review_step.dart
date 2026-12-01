@@ -3,8 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_cubit.dart';
 import '../state/new_assignment_state.dart';
@@ -31,10 +33,11 @@ class ReviewStep extends StatelessWidget {
           ],
         );
         final preview = _StudentPreview(state: s, now: now);
+        final l = context.t.assignments.review;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const StepHeading(title: 'Check and assign', lead: 'This is what goes out. Change anything with Edit.'),
+            StepHeading(title: l.title, lead: l.lead),
             LayoutBuilder(
               builder: (context, c) => c.maxWidth >= 880
                   ? Row(
@@ -66,11 +69,13 @@ class _Summary extends StatelessWidget {
     final s = state;
     final d = s.draft;
     final mono = TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink);
+    final l = context.t.assignments.review;
     final due = d.dueAt;
-    final rows = <(String, Widget, AssignStep)>[
-      ('Classes', Text('${s.pickedClassNames.join(', ')} · ${tkCount(s.studentCount, 'student', 'students')}'), AssignStep.classes),
+    final rows = <(String, String, Widget, AssignStep)>[
+      (l.rows.classes, l.editRow.classes, Text('${s.pickedClassNames.join(', ')} · ${studentsText(s.studentCount)}'), AssignStep.classes),
       (
-        'Questions',
+        l.rows.questions,
+        l.editRow.questions,
         Text.rich(
           TextSpan(
             children: [
@@ -81,12 +86,13 @@ class _Summary extends StatelessWidget {
         ),
         AssignStep.questions,
       ),
-      ('Marks', Text('${d.totalMarks}', style: mono), AssignStep.questions),
-      ('Title', Text(d.title.trim()), AssignStep.settings),
-      ('Kind', Text(d.kind.label), AssignStep.settings),
-      if (d.instructions.trim().isNotEmpty) ('Instructions', Text(d.instructions.trim(), maxLines: 3, overflow: TextOverflow.ellipsis), AssignStep.settings),
-      ('Due', due == null ? const Text('No due date') : Text(dueLine(due)), AssignStep.settings),
-      ('Options', Text(optionsLine(d)), AssignStep.settings),
+      (l.rows.marks, l.editRow.marks, Text('${d.totalMarks}', style: mono), AssignStep.questions),
+      (l.rows.title, l.editRow.title, Text(d.title.trim()), AssignStep.settings),
+      (l.rows.kind, l.editRow.kind, Text(kindLabel(d.kind)), AssignStep.settings),
+      if (d.instructions.trim().isNotEmpty)
+        (l.rows.instructions, l.editRow.instructions, Text(d.instructions.trim(), maxLines: 3, overflow: TextOverflow.ellipsis), AssignStep.settings),
+      (l.rows.due, l.editRow.due, due == null ? Text(l.noDue) : Text(dueLine(due)), AssignStep.settings),
+      (l.rows.options, l.editRow.options, Text(optionsLine(d)), AssignStep.settings),
     ];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -117,15 +123,15 @@ class _Summary extends StatelessWidget {
     );
   }
 
-  Widget _row(BuildContext context, (String, Widget, AssignStep) row, bool stacked) {
+  Widget _row(BuildContext context, (String, String, Widget, AssignStep) row, bool stacked) {
     final tk = context.tk;
-    final (label, value, step) = row;
+    final (label, editLabel, value, step) = row;
     final edit = Semantics(
-      label: 'Edit ${label.toLowerCase()}',
+      label: editLabel,
       button: true,
       excludeSemantics: true,
       onTap: () => onEdit(step),
-      child: TkLink(label: 'Edit', fontSize: 13, onPressed: () => onEdit(step)),
+      child: TkLink(label: context.t.assignments.review.edit, fontSize: 13, onPressed: () => onEdit(step)),
     );
     final labelText = Text(label, style: TkType.sans(fontSize: 14, color: tk.inkMuted));
     if (stacked) {
@@ -168,6 +174,7 @@ class _ZuroCheckState extends State<_ZuroCheck> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.zuro;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(16)),
@@ -181,12 +188,12 @@ class _ZuroCheckState extends State<_ZuroCheck> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Zuro's check",
+                  l.title,
                   style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Zuro can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.',
+                  l.body,
                   style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
                 ),
                 const SizedBox(height: 10),
@@ -196,7 +203,7 @@ class _ZuroCheckState extends State<_ZuroCheck> {
                   alignment: Alignment.topLeft,
                   child: _asked
                       ? const ZuroNotConnected(compact: true)
-                      : TkButton(label: 'Ask Zuro to check it', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _asked = true)),
+                      : TkButton(label: l.ask, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _asked = true)),
                 ),
               ],
             ),
@@ -225,6 +232,7 @@ class _StudentPreview extends StatelessWidget {
     final evening = Theme.of(context).brightness == Brightness.dark;
     final q = d.questions.isEmpty ? null : d.questions.first;
     final small = TkType.sans(fontSize: 13, color: tk.inkMuted);
+    final l = context.t.assignments.preview;
 
     Widget card(Widget child) => Container(
       width: double.infinity,
@@ -239,7 +247,7 @@ class _StudentPreview extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: 'What a student sees',
+      label: l.title,
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
@@ -250,7 +258,7 @@ class _StudentPreview extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const TkOverline('What a student sees'),
+            TkOverline(l.title),
             const SizedBox(height: 10),
             card(
               Column(
@@ -263,15 +271,15 @@ class _StudentPreview extends StatelessWidget {
                     style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
                   ),
                   const SizedBox(height: 2),
-                  Text('${questionCount(d.questionCount)} · ${tkMarksLabel(d.totalMarks)}', style: small),
+                  Text('${questionCount(d.questionCount)} · ${marksText(d.totalMarks)}', style: small),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 6,
                     runSpacing: 6,
                     children: [
                       if (due != null) _CalmPill(label: '${studentDue(due, now)}, ${timeLabel(due)}', icon: LucideIcons.calendar, tone: TkTone.cobalt),
-                      _CalmPill(label: d.kind.label, icon: kindIcon(d.kind)),
-                      const _CalmPill(label: 'Not started'),
+                      _CalmPill(label: kindLabel(d.kind), icon: kindIcon(d.kind)),
+                      _CalmPill(label: l.notStarted),
                     ],
                   ),
                   if (d.instructions.trim().isNotEmpty) ...[
@@ -293,7 +301,7 @@ class _StudentPreview extends StatelessWidget {
                           SvgPicture.asset(TkMascots.pilo(PiloMood.hello, evening: evening), width: 30, height: 30, excludeFromSemantics: true),
                           const SizedBox(width: 10),
                           Expanded(
-                            child: Text('Stuck? Pilo can give you a hint.', style: TkType.sans(fontSize: 13, color: tk.marigoldInk)),
+                            child: Text(l.hint, style: TkType.sans(fontSize: 13, color: tk.marigoldInk)),
                           ),
                         ],
                       ),
@@ -353,6 +361,7 @@ class _FirstQuestion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.preview;
     final q = question;
     final group = q.isGroup ? q.source : null;
     final part = group == null ? q.source : group.children.firstOrNull;
@@ -364,7 +373,10 @@ class _FirstQuestion extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Question 1 of $count', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+        Text(
+          l.questionOf(count: count),
+          style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+        ),
         const SizedBox(height: 8),
         if (group != null) ...[
           Container(
@@ -390,7 +402,7 @@ class _FirstQuestion extends StatelessWidget {
           const SizedBox(height: 10),
           if (part != null)
             Text(
-              'Part (a)',
+              l.partA,
               style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.inkMuted),
             ),
           const SizedBox(height: 2),
@@ -452,6 +464,7 @@ class _AnswerArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.preview;
     final p = part;
     Widget answerBox(String hint, {bool mono = false, double height = 44}) => Container(
       width: double.infinity,
@@ -511,26 +524,26 @@ class _AnswerArea extends StatelessWidget {
           ],
         );
       case QuestionType.nat:
-        return answerBox('Type your answer', mono: true);
+        return answerBox(l.typeAnswer, mono: true);
       case QuestionType.subjective:
-        return answerBox('Write your answer', height: 72);
+        return answerBox(l.writeAnswer, height: 72);
       case QuestionType.fillBlank:
         return const SizedBox.shrink();
       case QuestionType.match:
         final left = p?.left ?? const <String>[];
         return Column(
           children: [
-            for (final (i, l) in left.take(4).indexed)
+            for (final (i, item) in left.take(4).indexed)
               row(
                 Text(
                   String.fromCharCode(65 + i),
                   style: TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.inkMuted),
                 ),
-                l,
+                item,
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Choose', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+                    Text(l.choose, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
                     Icon(LucideIcons.chevronDown, size: 16, color: tk.inkMuted),
                   ],
                 ),

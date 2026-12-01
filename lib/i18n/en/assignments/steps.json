@@ -1,0 +1,11 @@
+{
+  "group": "Steps",
+  "classes": "Class",
+  "questions": "Questions",
+  "settings": "Settings",
+  "review": "Review",
+  "assigned": "Assigned",
+  "plain": "Step {n}, {name}",
+  "done": "Step {n}, {name}, done",
+  "current": "Step {n}, {name}, current step"
+}

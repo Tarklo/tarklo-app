@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_cubit.dart';
 import '../state/new_assignment_state.dart';
@@ -28,16 +30,17 @@ class PaperSource extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = state;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.sources.paper;
     if (s.openPaperId != null) return _OpenPaper(state: s);
     final list = s.papers.data;
     if (list == null && s.papers.hasError) return TkErrorState(message: s.papers.error!, onRetry: cubit.loadPapers, padding: _listPadding);
-    if (list == null) return const TkLoading(label: 'Loading your papers…', padding: _listPadding);
+    if (list == null) return TkLoading(label: l.loading, padding: _listPadding);
     if (list.isEmpty) {
       return TkEmptyState(
-        title: 'No papers here yet.',
-        body: 'Build one in Papers, or pick from your banks.',
+        title: l.emptyTitle,
+        body: l.emptyBody,
         padding: _listPadding,
-        action: TkButton(label: 'Open Papers', icon: LucideIcons.fileText, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => context.go('/papers')),
+        action: TkButton(label: l.openPapers, icon: LucideIcons.fileText, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => context.go('/papers')),
       );
     }
     return Column(
@@ -48,7 +51,7 @@ class PaperSource extends StatelessWidget {
           itemBuilder: (context, i) => _PaperCard(key: ValueKey(list[i].id), paper: list[i], added: s.draft.sourcePaperId == list[i].id, index: i),
         ),
         const SizedBox(height: 14),
-        const TipLine('Using a paper adds all its questions. You can still remove or add single ones.'),
+        TipLine(l.tip),
       ],
     );
   }
@@ -78,9 +81,10 @@ class _PaperCardState extends State<_PaperCard> {
     try {
       final added = await context.read<NewAssignmentCubit>().usePaper(p.id);
       if (!mounted) return;
-      TkToast.show(context, added == 0 ? 'Every question from ${p.title} is already in.' : '${questionCount(added)} added from ${p.title}');
+      final l = context.t.assignments.sources.paper;
+      TkToast.show(context, added == 0 ? l.allIn(title: p.title) : l.added(n: added, title: p.title));
     } catch (_) {
-      if (mounted) _error = "Couldn't load that paper. Check your connection and try again.";
+      if (mounted) _error = context.t.assignments.errors.load.paper;
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -89,15 +93,16 @@ class _PaperCardState extends State<_PaperCard> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.sources.paper;
     final p = widget.paper;
-    final meta = [countLine(p.questionCount, p.totalMarks), if (p.classLabel.isNotEmpty) p.classLabel, if (p.status == PaperStatus.draft) 'Draft'].join(' · ');
+    final meta = [countLine(p.questionCount, p.totalMarks), if (p.classLabel.isNotEmpty) p.classLabel, if (p.status == PaperStatus.draft) l.draft].join(' · ');
     final button = TkButton(
-      label: widget.added ? 'Added' : 'Use this paper',
+      label: widget.added ? l.addedButton : l.use,
       icon: widget.added ? LucideIcons.check : null,
       variant: TkButtonVariant.outline,
       size: TkButtonSize.sm,
       busy: _busy,
-      busyLabel: 'Adding…',
+      busyLabel: l.adding,
       onPressed: _use,
     );
     return Rise(
@@ -108,7 +113,7 @@ class _PaperCardState extends State<_PaperCard> {
         children: [
           TkPressable(
             onTap: () => context.read<NewAssignmentCubit>().openPaper(p.id),
-            semanticLabel: 'Open ${p.title}, $meta',
+            semanticLabel: l.open(title: p.title, meta: meta),
             pressScale: .99,
             focusRadius: 16,
             builder: (context, s) => AnimatedContainer(
@@ -177,12 +182,13 @@ class _OpenPaper extends StatelessWidget {
     final tk = context.tk;
     final s = state;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.sources.paper;
     final paper = s.openPaper.data;
     Widget body;
     if (s.openPaper.hasError) {
       body = TkErrorState(message: s.openPaper.error!, onRetry: () => cubit.openPaper(s.openPaperId!), padding: _listPadding);
     } else if (paper == null) {
-      body = const TkLoading(label: 'Loading the paper…', padding: _listPadding);
+      body = TkLoading(label: l.loadingOne, padding: _listPadding);
     } else {
       // Section names between the questions, in the paper's order.
       final rows = <Object>[];
@@ -214,23 +220,25 @@ class _OpenPaper extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              TkButton(
-                label: allIn ? 'All added' : 'Add all $n',
-                icon: allIn ? LucideIcons.check : LucideIcons.plus,
-                variant: TkButtonVariant.outline,
-                size: TkButtonSize.sm,
-                onPressed: allIn || items.isEmpty
-                    ? null
-                    : () {
-                        final added = cubit.addPaper(paper);
-                        TkToast.show(context, '${questionCount(added)} added from ${paper.title}');
-                      },
+              Flexible(
+                child: TkButton(
+                  label: allIn ? l.allAdded : l.addAll(count: n),
+                  icon: allIn ? LucideIcons.check : LucideIcons.plus,
+                  variant: TkButtonVariant.outline,
+                  size: TkButtonSize.sm,
+                  onPressed: allIn || items.isEmpty
+                      ? null
+                      : () {
+                          final added = cubit.addPaper(paper);
+                          TkToast.show(context, l.added(n: added, title: paper.title));
+                        },
+                ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           if (items.isEmpty)
-            const ListNote('This paper has no questions yet.')
+            ListNote(l.noQuestions)
           else
             CappedList(
               itemCount: rows.length,
@@ -260,14 +268,14 @@ class _OpenPaper extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: TkPressable(
             onTap: cubit.closePaper,
-            semanticLabel: 'All papers',
+            semanticLabel: l.allPapers,
             focusRadius: TkSize.radiusXs,
             builder: (context, st) => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(LucideIcons.arrowLeft, size: 16, color: st.hovered ? tk.ink : tk.inkMuted),
                 const SizedBox(width: 6),
-                Text('All papers', style: TkType.sans(fontSize: 14, color: st.hovered ? tk.ink : tk.inkMuted)),
+                Text(l.allPapers, style: TkType.sans(fontSize: 14, color: st.hovered ? tk.ink : tk.inkMuted)),
               ],
             ),
           ),
@@ -292,6 +300,7 @@ class BankSource extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = state;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.sources.bank;
     final banks = s.banks.data;
     if (banks == null && s.banks.hasError) {
       return TkErrorState(
@@ -303,13 +312,13 @@ class BankSource extends StatelessWidget {
         },
       );
     }
-    if (banks == null) return const TkLoading(label: 'Loading your banks…', padding: _listPadding);
+    if (banks == null) return TkLoading(label: l.loading, padding: _listPadding);
     if (banks.isEmpty) {
       return TkEmptyState(
-        title: 'No question banks yet.',
-        body: 'Add questions to a bank, then pick them here.',
+        title: l.emptyTitle,
+        body: l.emptyBody,
         padding: _listPadding,
-        action: TkButton(label: 'Open Question banks', icon: LucideIcons.library, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => context.go('/banks')),
+        action: TkButton(label: l.openBanks, icon: LucideIcons.library, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => context.go('/banks')),
       );
     }
 
@@ -322,7 +331,7 @@ class BankSource extends StatelessWidget {
       results = const TkLoading(padding: _listPadding);
     } else if (list.isEmpty) {
       final filtered = s.search.trim().isNotEmpty || s.typeFilter != null;
-      results = ListNote(filtered ? 'No questions match.' : 'No questions in this bank yet.');
+      results = ListNote(filtered ? l.noMatch : l.noneInBank);
     } else {
       results = AnimatedOpacity(
         opacity: qs.isLoading ? .55 : 1,
@@ -351,7 +360,7 @@ class BankSource extends StatelessWidget {
           spacing: 6,
           runSpacing: 6,
           children: [
-            FilterChoice(label: 'All banks', selected: s.bankFilter == null, onTap: () => cubit.setBankFilter(null)),
+            FilterChoice(label: l.allBanks, selected: s.bankFilter == null, onTap: () => cubit.setBankFilter(null)),
             for (final b in banks) FilterChoice(label: b.name, selected: s.bankFilter == b.id, onTap: () => cubit.setBankFilter(b.id)),
           ],
         ),
@@ -365,8 +374,8 @@ class BankSource extends StatelessWidget {
               selected: s.typeFilter,
               onChanged: cubit.setTypeFilter,
               tabs: [
-                const TkTab(value: null, label: 'All types'),
-                for (final t in ItemType.values) TkTab(value: t, label: TkQuestionTypes.label(t.wire), icon: TkQuestionTypes.icon(t.wire)),
+                TkTab(value: null, label: l.allTypes),
+                for (final type in ItemType.values) TkTab(value: type, label: typeLabel(type), icon: TkQuestionTypes.icon(type.wire)),
               ],
             ),
           ),
@@ -392,15 +401,12 @@ class PastSource extends StatelessWidget {
     final tk = context.tk;
     final s = state;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.sources.past;
     final list = s.past.data;
     if (list == null && s.past.hasError) return TkErrorState(message: s.past.error!, onRetry: cubit.loadPast, padding: _listPadding);
-    if (list == null) return const TkLoading(label: 'Loading past assignments…', padding: _listPadding);
+    if (list == null) return TkLoading(label: l.loading, padding: _listPadding);
     if (list.isEmpty) {
-      return const TkEmptyState(
-        title: 'No past assignments yet.',
-        body: 'Once an assignment closes, its questions show up here with how many got each right.',
-        padding: _listPadding,
-      );
+      return TkEmptyState(title: l.emptyTitle, body: l.emptyBody, padding: _listPadding);
     }
     final picked = s.selectedPast!;
     final query = s.search.trim().toLowerCase();
@@ -408,7 +414,6 @@ class PastSource extends StatelessWidget {
       for (final q in picked.questions)
         if (query.isEmpty || q.text.toLowerCase().contains(query)) q,
     ];
-    final when = picked.dueAt == null ? '' : ' on ${tkDate(picked.dueAt!)}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -423,7 +428,7 @@ class PastSource extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         if (questions.isEmpty)
-          ListNote(query.isEmpty ? 'This assignment had no questions.' : 'No questions match.')
+          ListNote(query.isEmpty ? l.noQuestions : l.noMatch)
         else
           CappedList(
             itemCount: questions.length,
@@ -432,15 +437,13 @@ class PastSource extends StatelessWidget {
               final q = PickedQuestion.fromPast(past);
               final rate = past.correctRate;
               final note = rate == null || past.answered == 0
-                  ? TextSpan(text: 'No answers yet from ${picked.className}')
+                  ? TextSpan(text: l.noAnswers(name: picked.className))
                   : TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '${rate.round()}%',
-                          style: TkType.mono(fontSize: 12, fontWeight: FontWeight.w700, color: tk.ink),
-                        ),
-                        TextSpan(text: ' of ${picked.className} got it right$when'),
-                      ],
+                      children: countSpans(
+                        (v) => picked.dueAt == null ? l.right(rate: v, name: picked.className) : l.rightOn(rate: v, name: picked.className, date: tkDate(picked.dueAt!)),
+                        '${rate.round()}%',
+                        TkType.mono(fontSize: 12, fontWeight: FontWeight.w700, color: tk.ink),
+                      ),
                     );
               return PickRow(
                 key: ValueKey('${picked.id}-${past.questionId}'),

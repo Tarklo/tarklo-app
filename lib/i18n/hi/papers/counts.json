@@ -1,0 +1,22 @@
+{
+  "papers": {
+    "one": "{value} प्रश्नपत्र",
+    "other": "{value} प्रश्नपत्र"
+  },
+  "drafts": {
+    "one": "{value} ड्राफ़्ट",
+    "other": "{value} ड्राफ़्ट"
+  },
+  "questions": {
+    "one": "{value} प्रश्न",
+    "other": "{value} प्रश्न"
+  },
+  "marks": {
+    "one": "{value} अंक",
+    "other": "{value} अंक"
+  },
+  "parts": {
+    "one": "{n} भाग",
+    "other": "{n} भाग"
+  }
+}

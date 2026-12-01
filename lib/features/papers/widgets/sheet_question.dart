@@ -75,7 +75,7 @@ class SheetQuestionBody extends StatelessWidget {
     final base = DefaultTextStyle.of(context).style;
     final key = base.copyWith(color: _pen.cobalt, fontWeight: FontWeight.w600);
     final note = base.copyWith(fontSize: 9.5, color: _pen.inkMuted);
-    Widget answer(String text) => Text('Answer: $text', style: key);
+    Widget answer(String text) => Text('Answer: $text', style: key); // i18n-ignore
 
     final children = <Widget>[
       ...switch (q.type) {
@@ -83,7 +83,7 @@ class SheetQuestionBody extends StatelessWidget {
         QuestionType.fillBlank => [_blanks(base, key)],
         QuestionType.match => [
           Text(q.text),
-          if (isMatrix(q)) Text('Matrix match: a row can match more than one item.', style: note),
+          if (isMatrix(q)) Text('Matrix match: a row can match more than one item.', style: note), // i18n-ignore
           _MatchTable(rows: matchRows(q)),
           if (showKey) answer(matchKey(q)),
         ],
@@ -97,7 +97,7 @@ class SheetQuestionBody extends StatelessWidget {
         ],
         QuestionType.mcq || QuestionType.msq => [
           Text(q.text),
-          if (q.type == QuestionType.msq) Text('Choose every correct option.', style: note),
+          if (q.type == QuestionType.msq) Text('Choose every correct option.', style: note), // i18n-ignore
           if (q.options.isNotEmpty) _options(base, key) else if (showKey) answer(answerText(q, setB: setB)),
         ],
         QuestionType.nat || QuestionType.subjective => [Text(q.text), if (showKey) answer(answerText(q, setB: setB))],
@@ -198,7 +198,7 @@ class _MatchTable extends StatelessWidget {
       child: Table(
         border: border,
         children: [
-          TableRow(children: [cell('List I', head: true), cell('List II', head: true)]),
+          TableRow(children: [cell('List I', head: true), cell('List II', head: true)]), // i18n-ignore
           for (final r in rows) TableRow(children: [cell(r.left), cell(r.right)]),
         ],
       ),

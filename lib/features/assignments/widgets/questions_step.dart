@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/assignment_draft.dart';
@@ -45,10 +46,11 @@ class _QuestionsStepState extends State<QuestionsStep> {
           child: QuestionBasket(questions: s.draft.questions, totalMarks: s.draft.totalMarks),
         );
         final sources = _Sources(state: s, search: _search);
+        final l = context.t.assignments.questions;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const StepHeading(title: 'Which questions?', lead: "Start from a paper you've built, pick from your banks, or reuse questions from earlier assignments."),
+            StepHeading(title: l.title, lead: l.lead),
             LayoutBuilder(
               builder: (context, c) {
                 if (c.maxWidth >= 900) {
@@ -82,6 +84,7 @@ class _Sources extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = state;
     final cubit = context.read<NewAssignmentCubit>();
+    final tabs = context.t.assignments.questions.tabs;
     final showSearch = s.source != QuestionSource.paper;
     // On phones the three sources fit as short words.
     final compact = MediaQuery.sizeOf(context).width < 560;
@@ -96,15 +99,15 @@ class _Sources extends StatelessWidget {
               selected: s.source,
               onChanged: cubit.setSource,
               tabs: compact
-                  ? const [
-                      TkTab(value: QuestionSource.paper, label: 'Paper'),
-                      TkTab(value: QuestionSource.bank, label: 'Banks'),
-                      TkTab(value: QuestionSource.past, label: 'Past work'),
+                  ? [
+                      TkTab(value: QuestionSource.paper, label: tabs.paperShort),
+                      TkTab(value: QuestionSource.bank, label: tabs.bankShort),
+                      TkTab(value: QuestionSource.past, label: tabs.pastShort),
                     ]
-                  : const [
-                      TkTab(value: QuestionSource.paper, label: 'A paper', icon: LucideIcons.fileText),
-                      TkTab(value: QuestionSource.bank, label: 'Question banks', icon: LucideIcons.library),
-                      TkTab(value: QuestionSource.past, label: 'Past assignments', icon: LucideIcons.history),
+                  : [
+                      TkTab(value: QuestionSource.paper, label: tabs.paper, icon: LucideIcons.fileText),
+                      TkTab(value: QuestionSource.bank, label: tabs.bank, icon: LucideIcons.library),
+                      TkTab(value: QuestionSource.past, label: tabs.past, icon: LucideIcons.history),
                     ],
             ),
           ),
@@ -120,7 +123,7 @@ class _Sources extends StatelessWidget {
                 ? Padding(
                     key: const ValueKey('search'),
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: TkSearchField(controller: search, hint: 'Search questions', onChanged: cubit.setSearch),
+                    child: TkSearchField(controller: search, hint: context.t.assignments.questions.search, onChanged: cubit.setSearch),
                   )
                 : const SizedBox(key: ValueKey('none'), width: double.infinity),
           ),

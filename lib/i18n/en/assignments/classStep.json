@@ -1,0 +1,11 @@
+{
+  "title": "Who is it for?",
+  "lead": "Pick one class or several. Each class gets its own copy, so marks stay separate.",
+  "loading": "Loading your classes…",
+  "emptyTitle": "No classes yet.",
+  "emptyBody": "Make a class first, then set work for it.",
+  "goToClasses": "Go to Classes",
+  "tip": "Started from a class page? That class is already ticked.",
+  "nothingDue": "Nothing due yet",
+  "nextDue": "Next due: {title}"
+}

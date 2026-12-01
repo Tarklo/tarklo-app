@@ -1,0 +1,23 @@
+{
+  "title": "Add questions",
+  "banks": "Question banks",
+  "past": "Past assignments",
+  "search": "Search questions",
+  "anyDifficulty": "Any difficulty",
+  "addN": "Add {questions} · {marks}",
+  "loadingBanks": "Loading your banks…",
+  "bankEmptyTitle": "No question banks yet.",
+  "bankEmptyBody": "Make a bank and add questions to it, then pick them here.",
+  "openBanks": "Open question banks",
+  "allBanks": "All banks",
+  "allAssignments": "All assignments",
+  "allTypes": "All types",
+  "loadingPast": "Loading past assignments…",
+  "pastEmptyTitle": "No past assignments yet.",
+  "pastEmptyBody": "Assignments show here once their due date has passed, with how many got each question right.",
+  "noMatch": "No questions match.",
+  "noAnswers": "No answers yet",
+  "gotRight": "{pct} got it right",
+  "gone": "no longer in your banks",
+  "used": "already in this paper"
+}

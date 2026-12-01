@@ -1,5 +1,11 @@
 // Builds the printable A4 question paper (and its answer key) with the `pdf` package.
 // Pure: no platform calls, so it can be tested.
+//
+// The paper's own words ("Time:", "Maximum marks:", "Name", "Answer key", "List I" …) stay English on
+// purpose: the built-in PDF fonts below cover Latin-1 only, so Devanagari or Tamil letters would
+// print as blanks. Those lines carry `i18n-ignore`. Translating them needs a font with those scripts
+// embedded in the PDF (and the A4 preview in paper_preview.dart follows the PDF, so it stays English
+// too).
 
 import 'dart:typed_data';
 
@@ -85,7 +91,7 @@ pw.Text _t(String s, {double size = 11, bool bold = false, PdfColor? color, doub
 /// The paper as students get it, for Set A or Set B, plus an answer-key page when [answerKey].
 /// [markSvg] is Tarklo's ink mark for the footer (left out when null).
 Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, required bool setB, String? markSvg}) {
-  final doc = pw.Document(title: pdfSafe(paper.title), author: 'Tarklo', creator: 'Tarklo');
+  final doc = pw.Document(title: pdfSafe(paper.title), author: 'Tarklo', creator: 'Tarklo'); // i18n-ignore
   final printedSet = paper.hasSetB ? (setB ? 'B' : 'A') : null;
   final maxMarks = paper.totalMarks > 0 ? paper.totalMarks : paper.targetMarks;
   final sections = [
@@ -99,7 +105,7 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
       children: [
         if (markSvg != null) pw.SizedBox(height: 11, child: pw.SvgImage(svg: markSvg)),
         pw.Spacer(),
-        _t('Page ${context.pageNumber} of ${context.pagesCount}', size: 8.5, color: _muted),
+        _t('Page ${context.pageNumber} of ${context.pagesCount}', size: 8.5, color: _muted), // i18n-ignore
       ],
     ),
   );
@@ -147,7 +153,7 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
         ),
   ];
 
-  final subtitle = [if (paper.classLabel.isNotEmpty) 'Class ${paper.classLabel}', if (paper.subject.isNotEmpty) paper.subject].join(' · ');
+  final subtitle = [if (paper.classLabel.isNotEmpty) 'Class ${paper.classLabel}', if (paper.subject.isNotEmpty) paper.subject].join(' · '); // i18n-ignore
 
   final body = <pw.Widget>[
     pw.Container(
@@ -177,7 +183,7 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
           pw.SizedBox(height: 8),
           pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [_t('Time: ${durationLabel(paper.durationMinutes)}', size: 10.5), _t('Maximum marks: $maxMarks', size: 10.5)],
+            children: [_t('Time: ${durationLabel(paper.durationMinutes)}', size: 10.5), _t('Maximum marks: $maxMarks', size: 10.5)], // i18n-ignore
           ),
         ],
       ),
@@ -187,11 +193,11 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
       child: pw.Row(
         crossAxisAlignment: pw.CrossAxisAlignment.end,
         children: [
-          _t('Name', size: 10.5),
+          _t('Name', size: 10.5), // i18n-ignore
           pw.SizedBox(width: 6),
           pw.Expanded(flex: 5, child: pw.Container(height: 1, color: _line)),
           pw.SizedBox(width: 16),
-          _t('Roll no.', size: 10.5),
+          _t('Roll no.', size: 10.5), // i18n-ignore
           pw.SizedBox(width: 6),
           pw.Expanded(flex: 2, child: pw.Container(height: 1, color: _line)),
         ],
@@ -211,7 +217,7 @@ Future<Uint8List> buildPaperPdf(PaperDetail paper, {required bool answerKey, req
   if (answerKey && sections.isNotEmpty) {
     body
       ..add(pw.NewPage())
-      ..add(_t('Answer key${printedSet == null ? '' : ' · Set $printedSet'}', size: 16, bold: true))
+      ..add(_t('Answer key${printedSet == null ? '' : ' · Set $printedSet'}', size: 16, bold: true)) // i18n-ignore
       ..add(
         pw.Padding(
           padding: const pw.EdgeInsets.only(top: 2, bottom: 4),
@@ -270,7 +276,12 @@ List<pw.Widget> _studentBody(QuestionSummary q, {required bool setB}) {
     case QuestionType.fillBlank:
       return [_t(gappedText(q.text)), if (asksForWorking(q)) _workingBox()];
     case QuestionType.match:
-      return [_t(q.text), if (isMatrix(q)) _t('Matrix match: a row can match more than one item.', size: 9, color: _muted), _matchTable(q), if (asksForWorking(q)) _workingBox()];
+      return [
+        _t(q.text),
+        if (isMatrix(q)) _t('Matrix match: a row can match more than one item.', size: 9, color: _muted), // i18n-ignore
+        _matchTable(q),
+        if (asksForWorking(q)) _workingBox(),
+      ];
     case QuestionType.ordering:
       return [
         _t(q.text),
@@ -286,7 +297,7 @@ List<pw.Widget> _studentBody(QuestionSummary q, {required bool setB}) {
       final opts = printedOptions(q, setB: setB);
       return [
         _t(q.text),
-        if (q.type == QuestionType.msq) _t('Choose every correct option.', size: 9, color: _muted),
+        if (q.type == QuestionType.msq) _t('Choose every correct option.', size: 9, color: _muted), // i18n-ignore
         if (opts.options.isNotEmpty)
           pw.Padding(
             padding: const pw.EdgeInsets.only(top: 3),
@@ -342,7 +353,7 @@ pw.Widget _matchTable(QuestionSummary q) {
     child: pw.Table(
       border: pw.TableBorder.all(color: _line, width: .8),
       children: [
-        pw.TableRow(children: [cell('List I', head: true), cell('List II', head: true)]),
+        pw.TableRow(children: [cell('List I', head: true), cell('List II', head: true)]), // i18n-ignore
         for (final r in matchRows(q)) pw.TableRow(children: [cell(r.left), cell(r.right)]),
       ],
     ),

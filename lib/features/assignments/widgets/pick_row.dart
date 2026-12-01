@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import 'parts.dart';
 
@@ -76,11 +78,11 @@ class PickRow extends StatelessWidget {
                                 child: Icon(TkQuestionTypes.icon(q.type.wire), size: 13, color: tk.inkMuted),
                               ),
                             ),
-                            if (q.isGroup) TextSpan(text: groupLine(q)) else TextSpan(text: TkQuestionTypes.label(q.type.wire)),
-                            if (q.difficulty.label.isNotEmpty) TextSpan(text: ' · ${q.difficulty.label}'),
-                            if (!q.isGroup) ...[const TextSpan(text: ' · '), TextSpan(text: tkMarksLabel(q.points))],
+                            if (q.isGroup) TextSpan(text: groupLine(q)) else TextSpan(text: typeLabel(q.type)),
+                            if (q.difficulty != Difficulty.none) TextSpan(text: ' · ${difficultyLabel(q.difficulty)}'),
+                            if (!q.isGroup) ...[const TextSpan(text: ' · '), TextSpan(text: marksText(q.points))],
                             if (note != null) ...[const TextSpan(text: ' · '), note!] else if (q.bankName.isNotEmpty) TextSpan(text: ' · ${q.bankName}'),
-                            if (held) const TextSpan(text: ' · in a group you picked'),
+                            if (held) TextSpan(text: ' · ${context.t.assignments.pick.inGroup}'),
                           ],
                         ),
                       ),
@@ -132,7 +134,7 @@ class GroupPartLines extends StatelessWidget {
                       style: TkType.sans(fontSize: 12.5, color: tk.ink),
                     ),
                     TextSpan(
-                      text: ' · ${TkQuestionTypes.label(c.type.wire)} · ${tkMarksLabel(c.points)}',
+                      text: ' · ${typeLabel(c.type)} · ${marksText(c.points)}',
                       style: TkType.sans(fontSize: 12, color: tk.inkMuted),
                     ),
                   ],
@@ -167,4 +169,4 @@ class ListNote extends StatelessWidget {
 }
 
 /// "12 questions · 40 marks".
-String countLine(int questions, int marks) => '${questionCount(questions)} · ${tkMarksLabel(marks)}';
+String countLine(int questions, int marks) => '${questionCount(questions)} · ${marksText(marks)}';

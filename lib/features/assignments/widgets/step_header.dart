@@ -1,5 +1,6 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/assignment_draft.dart';
@@ -30,7 +31,7 @@ class StepHeader extends StatelessWidget {
     }
     return Semantics(
       container: true,
-      label: 'Steps',
+      label: context.t.assignments.steps.group,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 18),
         child: Row(children: children),
@@ -54,7 +55,11 @@ class _StepDot extends StatelessWidget {
     final n = step.index + 1;
     return TkPressable(
       onTap: current ? null : onTap,
-      semanticLabel: 'Step $n, ${step.label}${done ? ', done' : ''}${current ? ', current step' : ''}',
+      semanticLabel: switch ((done, current)) {
+        (true, _) => context.t.assignments.steps.done(n: n, name: step.label),
+        (_, true) => context.t.assignments.steps.current(n: n, name: step.label),
+        _ => context.t.assignments.steps.plain(n: n, name: step.label),
+      },
       focusRadius: TkSize.radiusPill,
       pressScale: .96,
       cursor: current ? SystemMouseCursors.basic : null,

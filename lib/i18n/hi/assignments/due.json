@@ -1,0 +1,25 @@
+{
+  "label": "अंतिम तारीख",
+  "pickDate": "तारीख चुनें",
+  "pickDateSemantic": "अंतिम तारीख चुनें",
+  "semantic": "अंतिम तारीख {date}, {time}। तारीख बदलें",
+  "presets": {
+    "tomorrow": "कल",
+    "monday": "सोमवार",
+    "week": "एक हफ़्ते में",
+    "custom": "तारीख चुनें"
+  },
+  "times": {
+    "morning": "सुबह 9:00",
+    "afternoon": "शाम 5:00",
+    "night": "रात 11:59"
+  },
+  "picker": {
+    "help": "अंतिम तारीख",
+    "confirm": "तारीख तय करें"
+  },
+  "latePicker": {
+    "help": "देर से जमा किया काम कब तक स्वीकार करें",
+    "confirm": "तारीख तय करें"
+  }
+}

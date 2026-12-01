@@ -1,0 +1,19 @@
+{
+  "classes": "Pick at least one class.",
+  "questions": "Add at least one question.",
+  "title": "Give the assignment a title.",
+  "dueMissing": "Pick a due date.",
+  "duePassed": "Pick a due date that hasn't passed.",
+  "lateBeforeDue": "Late work has to be accepted until after the due date.",
+  "load": {
+    "classes": "Couldn't load your classes. Check your connection and try again.",
+    "papers": "Couldn't load your papers. Check your connection and try again.",
+    "paper": "Couldn't load that paper. Check your connection and try again.",
+    "banks": "Couldn't load your question banks. Check your connection and try again.",
+    "questions": "Couldn't load questions. Check your connection and try again.",
+    "past": "Couldn't load past assignments. Check your connection and try again."
+  },
+  "assign": "Couldn't assign it. Check your connection and try again.",
+  "draft": "Couldn't save the draft. Check your connection and try again.",
+  "paperSave": "Couldn't save it to Papers. Check your connection and try again."
+}

@@ -3,8 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_cubit.dart';
 import '../state/new_assignment_state.dart';
@@ -49,8 +51,8 @@ class _SettingsStepState extends State<SettingsStep> {
       initialDate: current == null || current.isBefore(today) ? presetDay(DuePreset.tomorrow, now) : current,
       firstDate: today,
       lastDate: DateTime(today.year + 1, today.month, today.day),
-      helpText: 'Due date',
-      confirmText: 'Set due date',
+      helpText: context.t.assignments.due.picker.help,
+      confirmText: context.t.assignments.due.picker.confirm,
     );
     if (picked != null) cubit.pickDueDate(picked);
   }
@@ -66,8 +68,8 @@ class _SettingsStepState extends State<SettingsStep> {
       initialDate: current == null || current.isBefore(first) ? DateTime(first.year, first.month, first.day + 7) : current,
       firstDate: first,
       lastDate: DateTime(first.year + 1, first.month, first.day),
-      helpText: 'Accept late work until',
-      confirmText: 'Set date',
+      helpText: context.t.assignments.due.latePicker.help,
+      confirmText: context.t.assignments.due.latePicker.confirm,
     );
     if (picked != null) cubit.setLateUntil(picked);
   }
@@ -75,6 +77,7 @@ class _SettingsStepState extends State<SettingsStep> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.settings;
     return BlocConsumer<NewAssignmentCubit, NewAssignmentState>(
       listenWhen: (a, b) => b.errors.title != null && (a.errors.title == null || a.errors.shake != b.errors.shake),
       listener: (context, s) => _titleFocus.requestFocus(),
@@ -85,7 +88,7 @@ class _SettingsStepState extends State<SettingsStep> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const StepHeading(title: 'When and how?', lead: 'Students see the title, instructions and due date.'),
+            StepHeading(title: l.title, lead: l.lead),
             Align(
               alignment: Alignment.topLeft,
               child: ConstrainedBox(
@@ -97,26 +100,26 @@ class _SettingsStepState extends State<SettingsStep> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         TkTextField(
-                          label: 'Title',
+                          label: l.titleLabel,
                           controller: _title,
                           focusNode: _titleFocus,
-                          hint: 'Lens formula practice',
+                          hint: l.titleHint,
                           error: s.errors.title,
                           onChanged: cubit.setTitle,
                           textInputAction: TextInputAction.next,
                         ),
                         const SizedBox(height: 18),
                         TkTextField(
-                          label: 'Instructions',
+                          label: l.instructionsLabel,
                           controller: _instructions,
-                          hint: 'Show your working for numericals.',
+                          hint: l.instructionsHint,
                           minLines: 3,
                           maxLines: 8,
                           keyboardType: TextInputType.multiline,
                           onChanged: cubit.setInstructions,
                         ),
                         const SizedBox(height: 18),
-                        const _FieldLabel('Kind'),
+                        _FieldLabel(l.kind),
                         _KindChips(kind: d.kind),
                         const SizedBox(height: 18),
                         if (two)
@@ -134,7 +137,7 @@ class _SettingsStepState extends State<SettingsStep> {
                           marks,
                         ],
                         const SizedBox(height: 18),
-                        _FieldLabel('Options'),
+                        _FieldLabel(l.options),
                         _Options(draft: d, lateError: s.errors.late, shake: s.errors.shake, onPickLate: () => _pickLate(cubit)),
                       ],
                     );
@@ -174,18 +177,19 @@ class _DueField extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.due;
     final d = state.draft;
     final bad = state.errors.due != null;
     final day = d.dueDay;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _FieldLabel('Due'),
+        _FieldLabel(l.label),
         TkShake(
           trigger: bad ? state.errors.shake : null,
           child: TkPressable(
             onTap: onPickDate,
-            semanticLabel: day == null ? 'Pick a due date' : 'Due ${tkDate(day)}, ${d.dueTime.label}. Change the date',
+            semanticLabel: day == null ? l.pickDateSemantic : l.semantic(date: tkDate(day), time: d.dueTime.label),
             pressScale: .99,
             focusRadius: 14,
             builder: (context, s) => AnimatedContainer(
@@ -203,7 +207,7 @@ class _DueField extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: day == null
-                        ? Text('Pick a date', style: TkType.sans(fontSize: 15, color: tk.inkMuted))
+                        ? Text(l.pickDate, style: TkType.sans(fontSize: 15, color: tk.inkMuted))
                         : Text.rich(
                             TextSpan(
                               style: TkType.sans(fontSize: 15, color: tk.ink),
@@ -231,7 +235,7 @@ class _DueField extends StatelessWidget {
           children: [
             for (final p in const [DuePreset.tomorrow, DuePreset.monday, DuePreset.week])
               TkChoiceChip(label: p.label, selected: day != null && d.duePreset == p, onTap: () => cubit.pickDuePreset(p)),
-            TkChoiceChip(label: 'Pick a date', icon: LucideIcons.calendarDays, selected: day != null && d.duePreset == DuePreset.custom, onTap: onPickDate),
+            TkChoiceChip(label: l.presets.custom, icon: LucideIcons.calendarDays, selected: day != null && d.duePreset == DuePreset.custom, onTap: onPickDate),
           ],
         ),
         const SizedBox(height: 6),
@@ -254,13 +258,14 @@ class _MarksField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.settings;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _FieldLabel('Marks'),
+        _FieldLabel(l.marks),
         Semantics(
-          label: 'Marks',
-          value: tkMarksLabel(total),
+          label: l.marks,
+          value: marksText(total),
           readOnly: true,
           child: Container(
             constraints: const BoxConstraints(minHeight: 46),
@@ -278,13 +283,16 @@ class _MarksField extends StatelessWidget {
                   '$total',
                   style: TkType.mono(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
-                Text(total == 1 ? ' mark' : ' marks', style: TkType.sans(fontSize: 15, color: tk.ink)),
+                Text(
+                  ' ${context.t.assignments.counts.markUnit(n: total)}',
+                  style: TkType.sans(fontSize: 15, color: tk.ink),
+                ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 6),
-        Text('Adds up from the questions you picked.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+        Text(l.marksHelp, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
       ],
     );
   }
@@ -302,25 +310,26 @@ class _Options extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments.options;
     final d = draft;
     final evening = Theme.of(context).brightness == Brightness.dark;
     final rows = [
       _OptionRow(
-        label: 'Accept late work',
-        help: 'Marked late in Classes; students can still hand in.',
+        label: l.lateTitle,
+        help: l.lateHelp,
         value: d.allowLate,
         onChanged: (v) => cubit.setOptions(allowLate: v),
         below: _LateUntil(draft: d, error: lateError, shake: shake, onPick: onPickLate),
       ),
       _OptionRow(
-        label: 'Shuffle questions and options for each student',
-        help: 'Neighbours get different orders.',
+        label: l.shuffleTitle,
+        help: l.shuffleHelp,
         value: d.shuffle,
         onChanged: (v) => cubit.setOptions(shuffle: v),
       ),
       _OptionRow(
-        label: 'Let Pilo give hints',
-        help: 'Pilo nudges without giving answers. Hints used show up in Reports.',
+        label: l.piloTitle,
+        help: l.piloHelp,
         value: d.piloHints,
         onChanged: (v) => cubit.setOptions(piloHints: v),
         leading: Container(
@@ -332,8 +341,8 @@ class _Options extends StatelessWidget {
         ),
       ),
       _OptionRow(
-        label: 'Show answers after the due date',
-        help: 'Students see the right answers once it closes.',
+        label: l.answersTitle,
+        help: l.answersHelp,
         value: d.showAnswers,
         onChanged: (v) => cubit.setOptions(showAnswers: v),
       ),
@@ -441,7 +450,7 @@ class _KindChips extends StatelessWidget {
             for (final k in AssignmentKind.values)
               Semantics(
                 selected: k == kind,
-                child: TkChoiceChip(label: k.label, icon: kindIcon(k), selected: k == kind, onTap: () => cubit.setKind(k)),
+                child: TkChoiceChip(label: kindLabel(k), icon: kindIcon(k), selected: k == kind, onTap: () => cubit.setKind(k)),
               ),
           ],
         ),
@@ -465,6 +474,7 @@ class _LateUntil extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final cubit = context.read<NewAssignmentCubit>();
+    final l = context.t.assignments;
     final day = draft.lateUntilDay;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -473,14 +483,14 @@ class _LateUntil extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Accept late work until', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+            Text(l.options.lateUntil, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: [
-                TkChoiceChip(label: 'Any time', selected: day == null, onTap: () => cubit.setLateUntil(null)),
-                TkChoiceChip(label: day == null ? 'Pick a date' : tkDate(day), icon: LucideIcons.calendarDays, selected: day != null, onTap: onPick),
+                TkChoiceChip(label: l.options.anyTime, selected: day == null, onTap: () => cubit.setLateUntil(null)),
+                TkChoiceChip(label: day == null ? l.due.pickDate : tkDate(day), icon: LucideIcons.calendarDays, selected: day != null, onTap: onPick),
               ],
             ),
             InlineError(message: error, top: 8),

@@ -1,0 +1,17 @@
+{
+  "type": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "subjective": "Written",
+    "fillBlank": "Blanks",
+    "match": "Match",
+    "ordering": "Ordering",
+    "group": "Group"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  }
+}

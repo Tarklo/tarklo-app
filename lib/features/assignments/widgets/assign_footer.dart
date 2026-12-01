@@ -1,7 +1,9 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_state.dart';
 import 'parts.dart';
@@ -19,25 +21,26 @@ class AssignFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.footer;
     final review = step == AssignStep.review;
     final s = state;
     final primary = TkButton(
-      label: review ? assignLabel(s.pickedClassNames) : 'Continue',
+      label: review ? assignLabel(s.pickedClassNames) : l.next,
       icon: review ? LucideIcons.send : null,
       trailingIcon: review ? null : LucideIcons.arrowRight,
       busy: review && s.assignStatus == SubmitStatus.busy,
-      busyLabel: 'Assigning…',
+      busyLabel: l.assigning,
       success: review && s.assignStatus == SubmitStatus.success,
-      successLabel: 'Assigned',
+      successLabel: l.assigned,
       onPressed: s.booting || s.draftStatus != SubmitStatus.idle ? null : onNext,
     );
     final draft = TkButton(
-      label: 'Save as draft',
+      label: l.saveDraft,
       variant: TkButtonVariant.outline,
       busy: s.draftStatus == SubmitStatus.busy,
-      busyLabel: 'Saving…',
+      busyLabel: l.saving,
       success: s.draftStatus == SubmitStatus.success,
-      successLabel: 'Saved',
+      successLabel: l.saved,
       onPressed: s.booting || s.assignStatus != SubmitStatus.idle ? null : onDraft,
     );
     final canGoBack = step != AssignStep.classes;
@@ -55,8 +58,8 @@ class AssignFooter extends StatelessWidget {
               final wide = c.maxWidth >= 860;
               final narrow = c.maxWidth < 620;
               final back = wide || !narrow
-                  ? TkButton(label: 'Back', icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: canGoBack ? onBack : null)
-                  : TkIconButton(icon: LucideIcons.arrowLeft, label: 'Back', onPressed: canGoBack ? onBack : null);
+                  ? TkButton(label: l.back, icon: LucideIcons.arrowLeft, variant: TkButtonVariant.outline, onPressed: canGoBack ? onBack : null)
+                  : TkIconButton(icon: LucideIcons.arrowLeft, label: l.back, onPressed: canGoBack ? onBack : null);
               final backSlot = Visibility(visible: canGoBack, maintainSize: true, maintainAnimation: true, maintainState: true, child: back);
               return Container(
                 padding: EdgeInsets.symmetric(horizontal: wide ? 18 : 14, vertical: wide ? 14 : 12),
@@ -86,7 +89,13 @@ class AssignFooter extends StatelessWidget {
                           _Summary(step: step, state: s),
                           const SizedBox(height: 10),
                           if (narrow) ...[
-                            Row(children: [backSlot, const Spacer(), draft]),
+                            Row(
+                              children: [
+                                backSlot,
+                                const Spacer(),
+                                Flexible(child: draft),
+                              ],
+                            ),
                             const SizedBox(height: 8),
                             TkButton(
                               label: primary.label,
@@ -137,6 +146,7 @@ class _Summary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.assignments.footer;
     final d = state.draft;
     final names = state.pickedClassNames;
     final muted = TkType.sans(fontSize: 14, color: tk.inkMuted);
@@ -148,15 +158,14 @@ class _Summary extends StatelessWidget {
         style: muted,
         children: [
           TextSpan(
-            text: names.isEmpty ? 'No class yet' : names.join(', '),
+            text: names.isEmpty ? l.noClass : names.join(', '),
             style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
           ),
           const TextSpan(text: ' · '),
-          TextSpan(text: '$n', style: mono),
-          TextSpan(text: n == 1 ? ' question · ' : ' questions · '),
-          TextSpan(text: '${d.totalMarks}', style: mono),
-          TextSpan(text: d.totalMarks == 1 ? ' mark' : ' marks'),
-          if (step.index >= AssignStep.settings.index && due != null) TextSpan(text: ' · due ${tkDate(due)}'),
+          ...countSpans(questionsLine(n), '$n', mono),
+          const TextSpan(text: ' · '),
+          ...countSpans(marksLine(d.totalMarks), '${d.totalMarks}', mono),
+          if (step.index >= AssignStep.settings.index && due != null) TextSpan(text: ' · ${l.due(date: tkDate(due))}'),
         ],
       ),
       maxLines: 2,

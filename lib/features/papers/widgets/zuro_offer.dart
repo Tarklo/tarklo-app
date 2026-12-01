@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/papers_state.dart';
 import 'paper_bits.dart';
@@ -21,6 +22,7 @@ class ZuroOffer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.papers.zuro;
     final empty = paper.questionCount == 0;
     final String line;
     Widget? action;
@@ -29,19 +31,19 @@ class ZuroOffer extends StatelessWidget {
 
     switch (note) {
       case ZuroNote.draft:
-        line = "Want me to draft this paper? I'll pick questions from your banks to fit ${paper.targetMarks} marks, with a mix of easy, medium and hard.";
+        line = l.draftLine(marks: paper.targetMarks);
         state = MascotState.waiting;
-        notConnected = "Zuro isn't connected yet. This will work once the Zuro service is live.";
+        notConnected = l.draftNotConnected;
       case ZuroNote.setB:
-        line = 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.';
+        line = l.setBReady;
         state = MascotState.waiting;
-        notConnected = "Changing the numbers in Set B needs Zuro, which isn't connected yet. This will work once the Zuro service is live.";
+        notConnected = l.setBNotConnected;
       case ZuroNote.none when empty:
-        line = "Want me to draft this paper? I'll pick questions from your banks to fit ${paper.targetMarks} marks, with a mix of easy, medium and hard.";
-        action = TkButton(label: 'Draft with Zuro', variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: onDraft);
+        line = l.draftLine(marks: paper.targetMarks);
+        action = TkButton(label: l.draftButton, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: onDraft);
       case ZuroNote.none when !paper.hasSetB:
-        line = "Want a second set so neighbours get different papers? I'll reshuffle options and change the numbers.";
-        action = TkButton(label: 'Make Set B', variant: TkButtonVariant.ink, size: TkButtonSize.sm, busy: makingSetB, busyLabel: 'Making Set B…', onPressed: onMakeSetB);
+        line = l.setBOffer;
+        action = TkButton(label: l.setBButton, variant: TkButtonVariant.ink, size: TkButtonSize.sm, busy: makingSetB, busyLabel: l.makingSetB, onPressed: onMakeSetB);
       case ZuroNote.none:
         return const SizedBox(width: double.infinity);
     }
@@ -61,7 +63,7 @@ class ZuroOffer extends StatelessWidget {
                 final text = Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TkOverline('Zuro', color: tk.onMarigoldMuted),
+                    TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
                     Text(
                       line,
                       style: TkType.sans(fontSize: 13.5, color: tk.onMarigold).copyWith(height: 19 / 13.5),
@@ -82,7 +84,10 @@ class ZuroOffer extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(child: text),
                     if (!narrow && action != null) ...[const SizedBox(width: 12), action],
-                    if (notConnected != null) ...[const SizedBox(width: 6), TkIconButton(icon: LucideIcons.x, label: 'Dismiss', color: tk.onMarigold, onPressed: onDismiss)],
+                    if (notConnected != null) ...[
+                      const SizedBox(width: 6),
+                      TkIconButton(icon: LucideIcons.x, label: context.t.papers.common.dismiss, color: tk.onMarigold, onPressed: onDismiss),
+                    ],
                   ],
                 );
               },

@@ -1,0 +1,18 @@
+{
+  "adds": "अंक ठीक जुड़ते हैं",
+  "over": {
+    "one": "{n} अंक ज़्यादा",
+    "other": "{n} अंक ज़्यादा"
+  },
+  "toGo": {
+    "one": "{n} अंक बाकी",
+    "other": "{n} अंक बाकी"
+  },
+  "ofTotal": "{target} में से {total} अंक",
+  "semantic": "{target} में से {total} अंक। {easy} आसान, {medium} मध्यम, {hard} कठिन।",
+  "easy": "{value} आसान",
+  "medium": "{value} मध्यम",
+  "hard": "{value} कठिन",
+  "none": "अभी कोई प्रश्न नहीं",
+  "toAnswer": "हल करने में {about}"
+}

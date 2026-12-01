@@ -1,0 +1,26 @@
+{
+  "students": {
+    "one": "{value} மாணவர்",
+    "other": "{value} மாணவர்கள்"
+  },
+  "questions": {
+    "one": "{value} வினா",
+    "other": "{value} வினாக்கள்"
+  },
+  "marks": {
+    "one": "{value} மதிப்பெண்",
+    "other": "{value} மதிப்பெண்கள்"
+  },
+  "parts": {
+    "one": "{value} பகுதி",
+    "other": "{value} பகுதிகள்"
+  },
+  "groups": {
+    "one": "{value} குழு",
+    "other": "{value} குழுக்கள்"
+  },
+  "markUnit": {
+    "one": "மதிப்பெண்",
+    "other": "மதிப்பெண்கள்"
+  }
+}

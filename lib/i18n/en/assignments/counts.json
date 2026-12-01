@@ -1,0 +1,26 @@
+{
+  "students": {
+    "one": "{value} student",
+    "other": "{value} students"
+  },
+  "questions": {
+    "one": "{value} question",
+    "other": "{value} questions"
+  },
+  "marks": {
+    "one": "{value} mark",
+    "other": "{value} marks"
+  },
+  "parts": {
+    "one": "{value} part",
+    "other": "{value} parts"
+  },
+  "groups": {
+    "one": "{value} group",
+    "other": "{value} groups"
+  },
+  "markUnit": {
+    "one": "mark",
+    "other": "marks"
+  }
+}

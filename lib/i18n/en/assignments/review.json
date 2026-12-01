@@ -1,0 +1,26 @@
+{
+  "title": "Check and assign",
+  "lead": "This is what goes out. Change anything with Edit.",
+  "edit": "Edit",
+  "noDue": "No due date",
+  "rows": {
+    "classes": "Classes",
+    "questions": "Questions",
+    "marks": "Marks",
+    "title": "Title",
+    "kind": "Kind",
+    "instructions": "Instructions",
+    "due": "Due",
+    "options": "Options"
+  },
+  "editRow": {
+    "classes": "Edit classes",
+    "questions": "Edit questions",
+    "marks": "Edit marks",
+    "title": "Edit title",
+    "kind": "Edit kind",
+    "instructions": "Edit instructions",
+    "due": "Edit due",
+    "options": "Edit options"
+  }
+}

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../pdf/paper_pdf_export.dart';
 import 'paper_logic.dart';
 import 'papers_state.dart';
@@ -44,7 +45,7 @@ class PapersCubit extends Cubit<PapersState> {
         await select(id, force: true);
       }
     } catch (e) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: _message(e, 'load your papers')));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: _message(e, t.papers.errors.loadPapers)));
     }
   }
 
@@ -75,7 +76,7 @@ class PapersCubit extends Cubit<PapersState> {
     } catch (e) {
       if (isClosed || seq != _detailSeq) return;
       final gone = e is ApiException && e.statusCode == 404;
-      emit(state.copyWith(detailStatus: LoadStatus.error, detailError: gone ? "This paper isn't here any more. It may have been deleted." : _message(e, 'open this paper')));
+      emit(state.copyWith(detailStatus: LoadStatus.error, detailError: gone ? t.papers.errors.gone : _message(e, t.papers.errors.openPaper)));
     }
   }
 
@@ -118,7 +119,7 @@ class PapersCubit extends Cubit<PapersState> {
       );
       return paper;
     } catch (e) {
-      if (!isClosed) emit(state.copyWith(creating: false, createError: _message(e, 'create the paper')));
+      if (!isClosed) emit(state.copyWith(creating: false, createError: _message(e, t.papers.errors.createPaper)));
       return null;
     }
   }
@@ -145,7 +146,7 @@ class PapersCubit extends Cubit<PapersState> {
       if (next != null) unawaited(select(next));
       return (ok: true, next: next);
     } catch (e) {
-      if (!isClosed) emit(state.copyWith(deleting: false, saveError: _message(e, 'delete the paper')));
+      if (!isClosed) emit(state.copyWith(deleting: false, saveError: _message(e, t.papers.errors.deletePaper)));
       return (ok: false, next: id);
     }
   }
@@ -215,7 +216,7 @@ class PapersCubit extends Cubit<PapersState> {
         emit(state.copyWith(papers: _withSummary(state.papers, d)));
         return;
       }
-      final message = _message(e, 'save that change');
+      final message = _message(e, t.papers.errors.saveChange);
       if (seq != _saveSeq) {
         // A later save carries this change too; its answer decides what stays.
         emit(state.copyWith(saveError: message));
@@ -250,7 +251,7 @@ class PapersCubit extends Cubit<PapersState> {
       final now = (state.detail ?? d).copyWith(hasSetB: true, updatedAt: saved.updatedAt);
       emit(state.copyWith(makingSetB: false, detail: now, papers: _withSummary(state.papers, now), showSetB: true, zuroNote: ZuroNote.setB));
     } catch (e) {
-      if (!isClosed) emit(state.copyWith(makingSetB: false, saveError: _message(e, 'make Set B')));
+      if (!isClosed) emit(state.copyWith(makingSetB: false, saveError: _message(e, t.papers.errors.makeSetB)));
     }
   }
 
@@ -273,7 +274,7 @@ class PapersCubit extends Cubit<PapersState> {
     try {
       saved = await _export(d, answerKey: state.showKey, setB: setB);
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(downloading: false, downloadError: "Couldn't make the PDF. Try again."));
+      if (!isClosed) emit(state.copyWith(downloading: false, downloadError: t.papers.errors.pdf));
       return null;
     }
     if (isClosed) return saved;
@@ -293,13 +294,7 @@ class PapersCubit extends Cubit<PapersState> {
       } catch (_) {
         if (isClosed || state.selectedId != d.id) return saved;
         final back = (state.detail ?? d).copyWith(status: d.status);
-        emit(
-          state.copyWith(
-            detail: back,
-            papers: _withSummary(state.papers, back),
-            saveError: "The PDF is saved, but the paper couldn't be marked ready. Check your connection and try again.",
-          ),
-        );
+        emit(state.copyWith(detail: back, papers: _withSummary(state.papers, back), saveError: t.papers.errors.markReady));
       }
     }
     return saved;
@@ -315,14 +310,17 @@ class PapersCubit extends Cubit<PapersState> {
 
   static List<PaperSummary> _withSummary(List<PaperSummary> papers, PaperSummary paper) => [for (final p in papers) p.id == paper.id ? summaryOf(paper) : p];
 
-  static String _message(Object e, String what) {
+  /// [stem] is what failed ("Couldn't save that change."); then the server's reason, which is shown
+  /// as it is, or the advice to check the connection.
+  static String _message(Object e, String stem) {
     if (e is ApiException && e.statusCode != null && e.statusCode! < 500 && e.statusCode != 401) {
       final reason = e.message.trim();
       if (reason.isNotEmpty) {
         final sentence = '${reason[0].toUpperCase()}${reason.substring(1)}';
-        return "Couldn't $what. ${sentence.endsWith('.') ? sentence : '$sentence.'}";
+        final end = sentence.endsWith('.') ? sentence : '$sentence.';
+        return '$stem $end';
       }
     }
-    return "Couldn't $what. Check your connection and try again.";
+    return '$stem ${t.papers.errors.checkConnection}';
   }
 }

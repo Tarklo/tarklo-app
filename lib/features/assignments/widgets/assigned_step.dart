@@ -4,8 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_cubit.dart';
 import '../state/new_assignment_state.dart';
@@ -24,6 +26,7 @@ class AssignedStep extends StatelessWidget {
     return BlocBuilder<NewAssignmentCubit, NewAssignmentState>(
       builder: (context, s) {
         final tk = context.tk;
+        final l = context.t.assignments.assigned;
         final cubit = context.read<NewAssignmentCubit>();
         final result = s.result ?? const <AssignmentSummary>[];
         final d = s.draft;
@@ -44,15 +47,16 @@ class AssignedStep extends StatelessWidget {
                     header: true,
                     liveRegion: true,
                     child: Text(
-                      'Assigned to ${joinNames(names)}',
+                      l.title(names: joinNames(names)),
                       textAlign: TextAlign.center,
                       style: TkType.display(fontSize: phone ? 26 : 32, color: tk.ink).copyWith(height: 1.1),
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${tkCount(students, 'student', 'students')} can see ${d.title.trim()} now. '
-                    '${due == null ? 'Hand-ins' : "It's due ${dueLine(due)}, and hand-ins"} show up in Classes → Assignments.',
+                    due == null
+                        ? l.body(students: studentsText(students), title: d.title.trim())
+                        : l.bodyDue(students: studentsText(students), title: d.title.trim(), due: dueLine(due)),
                     textAlign: TextAlign.center,
                     style: TkType.sans(fontSize: 15, color: tk.inkMuted).copyWith(height: 22 / 15),
                   ),
@@ -62,24 +66,24 @@ class AssignedStep extends StatelessWidget {
                     spacing: 10,
                     runSpacing: 10,
                     children: [
-                      if (result.isNotEmpty) TkButton(label: 'Open in Classes', icon: LucideIcons.clipboardList, onPressed: () => onOpen(result.first)),
+                      if (result.isNotEmpty) TkButton(label: l.open, icon: LucideIcons.clipboardList, onPressed: () => onOpen(result.first)),
                       if (d.sourcePaperId == null)
                         TkButton(
-                          label: 'Also save as a paper',
+                          label: l.alsoSave,
                           icon: LucideIcons.fileText,
                           variant: TkButtonVariant.outline,
                           busy: s.paperSave == SubmitStatus.busy,
-                          busyLabel: 'Saving…',
+                          busyLabel: l.saving,
                           success: s.paperSave == SubmitStatus.success,
-                          successLabel: 'Saved to Papers',
+                          successLabel: l.savedToPapers,
                           onPressed: () async {
                             await cubit.saveAsPaper();
                             if (context.mounted && cubit.state.paperSave == SubmitStatus.success) {
-                              TkToast.show(context, 'Saved to Papers so you can print it or reuse it');
+                              TkToast.show(context, l.savedToast);
                             }
                           },
                         ),
-                      TkButton(label: 'Set another', icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: onSetAnother),
+                      TkButton(label: l.setAnother, icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: onSetAnother),
                     ],
                   ),
                   if (result.length > 1) ...[
@@ -88,7 +92,14 @@ class AssignedStep extends StatelessWidget {
                       alignment: WrapAlignment.center,
                       spacing: 16,
                       runSpacing: 8,
-                      children: [for (final r in result.skip(1)) TkLink(label: 'Open ${r.className}', icon: LucideIcons.arrowRight, onPressed: () => onOpen(r))],
+                      children: [
+                        for (final r in result.skip(1))
+                          TkLink(
+                            label: l.openClass(name: r.className),
+                            icon: LucideIcons.arrowRight,
+                            onPressed: () => onOpen(r),
+                          ),
+                      ],
                     ),
                   ],
                   InlineError(message: s.paperSaveError),
@@ -142,7 +153,7 @@ class _DrawnTickState extends State<DrawnTick> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     final tk = context.tk;
     return Semantics(
-      label: 'Done',
+      label: context.t.assignments.assigned.done,
       image: true,
       child: AnimatedBuilder(
         animation: _c,

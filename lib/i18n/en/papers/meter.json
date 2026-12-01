@@ -1,0 +1,18 @@
+{
+  "adds": "Marks add up",
+  "over": {
+    "one": "{n} mark over",
+    "other": "{n} marks over"
+  },
+  "toGo": {
+    "one": "{n} mark to go",
+    "other": "{n} marks to go"
+  },
+  "ofTotal": "{total} of {target} marks",
+  "semantic": "{total} of {target} marks. {easy} easy, {medium} medium, {hard} hard.",
+  "easy": "{value} easy",
+  "medium": "{value} medium",
+  "hard": "{value} hard",
+  "none": "No questions yet",
+  "toAnswer": "{about} to answer"
+}

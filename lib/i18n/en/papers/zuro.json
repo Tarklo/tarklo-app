@@ -1,0 +1,10 @@
+{
+  "draftLine": "Want me to draft this paper? I'll pick questions from your banks to fit {marks} marks, with a mix of easy, medium and hard.",
+  "draftNotConnected": "Zuro isn't connected yet. This will work once the Zuro service is live.",
+  "setBReady": "Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.",
+  "setBNotConnected": "Changing the numbers in Set B needs Zuro, which isn't connected yet. This will work once the Zuro service is live.",
+  "setBOffer": "Want a second set so neighbours get different papers? I'll reshuffle options and change the numbers.",
+  "draftButton": "Draft with Zuro",
+  "setBButton": "Make Set B",
+  "makingSetB": "Making Set B…"
+}

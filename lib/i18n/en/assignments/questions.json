@@ -1,0 +1,13 @@
+{
+  "title": "Which questions?",
+  "lead": "Start from a paper you've built, pick from your banks, or reuse questions from earlier assignments.",
+  "search": "Search questions",
+  "tabs": {
+    "paper": "A paper",
+    "bank": "Question banks",
+    "past": "Past assignments",
+    "paperShort": "Paper",
+    "bankShort": "Banks",
+    "pastShort": "Past work"
+  }
+}

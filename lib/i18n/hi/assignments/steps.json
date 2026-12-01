@@ -1,0 +1,11 @@
+{
+  "group": "चरण",
+  "classes": "कक्षा",
+  "questions": "प्रश्न",
+  "settings": "सेटिंग",
+  "review": "समीक्षा",
+  "assigned": "असाइन किया गया",
+  "plain": "चरण {n}, {name}",
+  "done": "चरण {n}, {name}, पूरा हुआ",
+  "current": "चरण {n}, {name}, मौजूदा चरण"
+}

@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
-import '../state/paper_logic.dart';
+import '../state/paper_text.dart';
 import '../state/papers_cubit.dart';
 import 'paper_bits.dart';
 
@@ -17,6 +18,7 @@ class PaperListPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.list;
     final visible = state.visible;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -27,10 +29,10 @@ class PaperListPane extends StatelessWidget {
             dense: true,
             selected: state.filter,
             onChanged: onFilter,
-            tabs: const [
-              TkTab(value: PaperFilter.all, label: 'All'),
-              TkTab(value: PaperFilter.draft, label: 'Drafts'),
-              TkTab(value: PaperFilter.ready, label: 'Ready'),
+            tabs: [
+              TkTab(value: PaperFilter.all, label: l.all),
+              TkTab(value: PaperFilter.draft, label: l.drafts),
+              TkTab(value: PaperFilter.ready, label: l.ready),
             ],
           ),
         ),
@@ -39,14 +41,14 @@ class PaperListPane extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Text(
-              'No papers here yet.',
+              l.empty,
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 14, color: tk.inkMuted),
             ),
           )
         else
           Semantics(
-            label: 'Papers',
+            label: l.group,
             container: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,7 +82,7 @@ class PaperCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final meta = [if (paper.classLabel.isNotEmpty) paper.classLabel, tkMarksLabel(paper.targetMarks), durationLabel(paper.durationMinutes)].join(' · ');
+    final meta = [if (paper.classLabel.isNotEmpty) paper.classLabel, marksText(paper.targetMarks), durationText(paper.durationMinutes)].join(' · ');
     return Semantics(
       selected: selected,
       child: TkPressable(
@@ -120,7 +122,7 @@ class PaperCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '${tkCount(paper.questionCount, 'question', 'questions')} · ${tkAgo(paper.updatedAt)}',
+                      '${questionsText(paper.questionCount)} · ${paperAgo(paper.updatedAt)}',
                       textAlign: TextAlign.right,
                       overflow: TextOverflow.ellipsis,
                       style: TkType.sans(fontSize: 12, color: tk.inkMuted),

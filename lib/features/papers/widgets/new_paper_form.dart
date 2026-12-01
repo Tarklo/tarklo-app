@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import 'paper_bits.dart';
 
@@ -53,6 +54,7 @@ class _NewPaperFormState extends State<NewPaperForm> {
 
   void _submit() {
     if (widget.busy) return;
+    final l = context.t.papers.form;
     final title = _title.text.trim();
     final minutes = int.tryParse(_minutes.text.trim());
     final marks = int.tryParse(_marks.text.trim());
@@ -60,9 +62,9 @@ class _NewPaperFormState extends State<NewPaperForm> {
     setState(() {
       // A fresh string each try, so the field shakes again.
       String err(String m) => _tries.isEven ? '$m ' : m;
-      _titleError = title.isEmpty ? err('Give the paper a title.') : null;
-      _minutesError = minutes == null || minutes < 1 || minutes > 600 ? err('Enter the time in minutes, up to 600.') : null;
-      _marksError = marks == null || marks < 1 || marks > 1000 ? err('Enter the total marks, up to 1000.') : null;
+      _titleError = title.isEmpty ? err(l.titleMissing) : null;
+      _minutesError = minutes == null || minutes < 1 || minutes > 600 ? err(l.minutesInvalid) : null;
+      _marksError = marks == null || marks < 1 || marks > 1000 ? err(l.marksInvalid) : null;
     });
     if (_titleError != null || _minutesError != null || _marksError != null) return;
     widget.onCreate(NewPaperValues(title: title, classLabel: _class.text.trim(), durationMinutes: minutes!, targetMarks: marks!, zuroDraft: _zuro));
@@ -71,6 +73,7 @@ class _NewPaperFormState extends State<NewPaperForm> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.form;
     final digits = [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)];
     return CallbackShortcuts(
       bindings: {const SingleActivator(LogicalKeyboardKey.escape): widget.onCancel},
@@ -86,14 +89,14 @@ class _NewPaperFormState extends State<NewPaperForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('New paper', style: TkType.display(fontSize: 22, color: tk.ink)),
+            Text(l.title, style: TkType.display(fontSize: 22, color: tk.ink)),
             const SizedBox(height: 2),
-            Text('Set the basics. You can change anything later.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+            Text(l.lead, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             const SizedBox(height: 14),
             TkTextField(
-              label: 'Title',
+              label: l.titleLabel,
               controller: _title,
-              hint: 'Monthly test · November',
+              hint: l.titleHint,
               autofocus: true,
               error: _titleError,
               textInputAction: TextInputAction.next,
@@ -103,14 +106,20 @@ class _NewPaperFormState extends State<NewPaperForm> {
               },
             ),
             const SizedBox(height: 12),
-            TkTextField(label: 'Class', controller: _class, hint: '10 B', textInputAction: TextInputAction.next, onChanged: (_) => widget.onEdit()),
+            TkTextField(
+              label: l.classLabel,
+              controller: _class,
+              hint: '10 B', // i18n-ignore
+              textInputAction: TextInputAction.next,
+              onChanged: (_) => widget.onEdit(),
+            ),
             const SizedBox(height: 12),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: TkTextField(
-                    label: 'Time (min)',
+                    label: l.time,
                     controller: _minutes,
                     mono: true,
                     keyboardType: TextInputType.number,
@@ -124,7 +133,7 @@ class _NewPaperFormState extends State<NewPaperForm> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: TkTextField(
-                    label: 'Total marks',
+                    label: l.marks,
                     controller: _marks,
                     mono: true,
                     keyboardType: TextInputType.number,
@@ -153,8 +162,8 @@ class _NewPaperFormState extends State<NewPaperForm> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, onPressed: widget.busy ? null : widget.onCancel),
-                TkButton(label: 'Create paper', icon: LucideIcons.filePlus, busy: widget.busy, busyLabel: 'Creating…', onPressed: _submit),
+                TkButton(label: context.t.papers.common.cancel, variant: TkButtonVariant.ghost, onPressed: widget.busy ? null : widget.onCancel),
+                TkButton(label: l.create, icon: LucideIcons.filePlus, busy: widget.busy, busyLabel: l.creating, onPressed: _submit),
               ],
             ),
           ],
@@ -174,11 +183,12 @@ class _ZuroCheck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.form;
     return Semantics(
       checked: value,
       child: TkPressable(
         onTap: () => onChanged(!value),
-        semanticLabel: 'Let Zuro draft it',
+        semanticLabel: l.zuroTitle,
         pressScale: .99,
         focusRadius: 14,
         builder: (context, s) => Container(
@@ -214,11 +224,11 @@ class _ZuroCheck extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Let Zuro draft it',
+                      l.zuroTitle,
                       style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                     ),
                     const SizedBox(height: 2),
-                    Text('Zuro picks questions from your banks to fit the marks, with a mix of easy, medium and hard.', style: TkType.sans(fontSize: 13, color: tk.ink)),
+                    Text(l.zuroBody, style: TkType.sans(fontSize: 13, color: tk.ink)),
                   ],
                 ),
               ),

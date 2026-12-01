@@ -1,0 +1,10 @@
+{
+  "loading": "Loading past assignments…",
+  "emptyTitle": "No past assignments yet.",
+  "emptyBody": "Once an assignment closes, its questions show up here with how many got each right.",
+  "noQuestions": "This assignment had no questions.",
+  "noMatch": "No questions match.",
+  "noAnswers": "No answers yet from {name}",
+  "right": "{rate} of {name} got it right",
+  "rightOn": "{rate} of {name} got it right on {date}"
+}

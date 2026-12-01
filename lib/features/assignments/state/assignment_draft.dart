@@ -4,20 +4,31 @@
 
 import 'package:intl/intl.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/tk_format.dart';
+
+import 'assign_text.dart';
 
 /// The routed steps: `/assignments/new/<route>`.
 enum AssignStep {
-  classes('class', 'Class'),
-  questions('questions', 'Questions'),
-  settings('settings', 'Settings'),
-  review('review', 'Review'),
-  assigned('assigned', 'Assigned');
+  classes('class'),
+  questions('questions'),
+  settings('settings'),
+  review('review'),
+  assigned('assigned');
 
-  const AssignStep(this.route, this.label);
+  const AssignStep(this.route);
 
   final String route;
-  final String label;
+
+  /// The step's name in the stepper.
+  String get label => switch (this) {
+    classes => t.assignments.steps.classes,
+    questions => t.assignments.steps.questions,
+    settings => t.assignments.steps.settings,
+    review => t.assignments.steps.review,
+    assigned => t.assignments.steps.assigned,
+  };
 
   /// The four steps shown in the stepper.
   static const flow = [classes, questions, settings, review];
@@ -36,27 +47,36 @@ enum AssignStep {
 
 /// The time chips under the due date.
 enum DueTime {
-  morning(9, 0, '9:00 am'),
-  afternoon(17, 0, '5:00 pm'),
-  night(23, 59, '11:59 pm');
+  morning(9, 0),
+  afternoon(17, 0),
+  night(23, 59);
 
-  const DueTime(this.hour, this.minute, this.label);
+  const DueTime(this.hour, this.minute);
 
   final int hour;
   final int minute;
-  final String label;
+
+  /// "9:00 am", "5:00 pm", "11:59 pm" in the language showing.
+  String get label => switch (this) {
+    morning => t.assignments.due.times.morning,
+    afternoon => t.assignments.due.times.afternoon,
+    night => t.assignments.due.times.night,
+  };
 }
 
 /// The date chips under the due date. [custom] is a date from the picker.
 enum DuePreset {
-  tomorrow('Tomorrow'),
-  monday('Monday'),
-  week('In a week'),
-  custom('Pick a date');
+  tomorrow,
+  monday,
+  week,
+  custom;
 
-  const DuePreset(this.label);
-
-  final String label;
+  String get label => switch (this) {
+    tomorrow => t.assignments.due.presets.tomorrow,
+    monday => t.assignments.due.presets.monday,
+    week => t.assignments.due.presets.week,
+    custom => t.assignments.due.presets.custom,
+  };
 }
 
 /// `{{1}}` placeholders in a fill-in-the-blanks text.
@@ -130,7 +150,7 @@ class PickedQuestion {
 }
 
 /// "Group · 3 parts · 6 marks".
-String groupLine(PickedQuestion q) => 'Group · ${tkCount(q.parts.length, 'part', 'parts')} · ${tkMarksLabel(q.points)}';
+String groupLine(PickedQuestion q) => t.assignments.pick.groupLine(parts: partsText(q.parts.length), marks: marksText(q.points));
 
 /// [list] with [q] added; a group takes the place of any of its parts already picked on their
 /// own. Null when [q] is already in, or is a part of a group that is in.
@@ -266,12 +286,12 @@ class AssignmentDraft {
 // Rules
 // ---------------------------------------------------------------------------
 
-const classesError = 'Pick at least one class.';
-const questionsError = 'Add at least one question.';
-const titleMissing = 'Give the assignment a title.';
-const dueMissing = 'Pick a due date.';
-const duePassed = "Pick a due date that hasn't passed.";
-const lateBeforeDue = 'Late work has to be accepted until after the due date.';
+String get classesError => t.assignments.errors.classes;
+String get questionsError => t.assignments.errors.questions;
+String get titleMissing => t.assignments.errors.title;
+String get dueMissing => t.assignments.errors.dueMissing;
+String get duePassed => t.assignments.errors.duePassed;
+String get lateBeforeDue => t.assignments.errors.lateBeforeDue;
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -320,35 +340,36 @@ AssignStep firstIncompleteStep(AssignmentDraft d, DateTime now) {
 
 /// "Assign to 10 B" or "Assign to 3 classes".
 String assignLabel(List<String> classNames) => switch (classNames.length) {
-  0 => 'Assign',
-  1 => 'Assign to ${classNames.first}',
-  final n => 'Assign to $n classes',
+  0 => t.assignments.footer.assign,
+  1 => t.assignments.footer.assignTo(name: classNames.first),
+  final n => t.assignments.footer.assignToMany(count: n),
 };
 
-/// "10 B", "10 B and 10 A", "10 B, 10 A and 9 C".
-String joinNames(List<String> names) {
+/// "10 B", "10 B and 10 A", "10 B, 10 A and 9 C". [and] is the joining word; saved text (a paper's
+/// class label) passes English, text shown on screen leaves it to the language.
+String joinNames(List<String> names, {String? and}) {
   if (names.isEmpty) return '';
   if (names.length == 1) return names.first;
-  return '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
+  final head = names.sublist(0, names.length - 1).join(', ');
+  return '$head ${and ?? t.assignments.summary.and} ${names.last}';
 }
-
-/// How a type reads in a count: "5 MCQ", "4 numerical", "1 fill in the blanks".
-String _mixNoun(QuestionType t) => switch (t) {
-  QuestionType.mcq || QuestionType.msq => t.label,
-  QuestionType.nat => 'numerical',
-  QuestionType.subjective => 'written',
-  QuestionType.fillBlank => 'fill in the blanks',
-  QuestionType.match => 'match the following',
-  QuestionType.ordering => 'put in order',
-};
 
 /// "5 MCQ, 4 numerical, 3 written, 1 group of 3 parts".
 String typeMixLine(List<PickedQuestion> questions) {
+  final m = t.assignments.summary.mix;
   final parts = <String>[];
-  for (final t in QuestionType.values) {
-    final n = questions.where((q) => q.type == t).length;
+  for (final type in QuestionType.values) {
+    final n = questions.where((q) => q.type == type).length;
     if (n == 0) continue;
-    parts.add('$n ${_mixNoun(t)}');
+    parts.add(switch (type) {
+      QuestionType.mcq => m.mcq(n: n),
+      QuestionType.msq => m.msq(n: n),
+      QuestionType.nat => m.nat(n: n),
+      QuestionType.subjective => m.subjective(n: n),
+      QuestionType.fillBlank => m.fillBlank(n: n),
+      QuestionType.match => m.match(n: n),
+      QuestionType.ordering => m.ordering(n: n),
+    });
   }
   final groups = [
     for (final q in questions)
@@ -356,21 +377,17 @@ String typeMixLine(List<PickedQuestion> questions) {
   ];
   if (groups.isNotEmpty) {
     final n = groups.fold(0, (s, g) => s + g.questionCount);
-    parts.add('${tkCount(groups.length, 'group', 'groups')} of ${tkCount(n, 'part', 'parts')}');
+    parts.add(m.groups(groups: groupsText(groups.length), parts: partsText(n)));
   }
   return parts.join(', ');
 }
 
 /// "Late work accepted · shuffled for each student · answers shown after it closes".
 String optionsLine(AssignmentDraft d) {
+  final o = t.assignments.summary.options;
   final late = d.lateUntil;
-  final parts = [
-    if (d.allowLate) late == null ? 'late work accepted' : 'late work accepted until ${tkDate(late)}',
-    if (d.shuffle) 'shuffled for each student',
-    if (d.piloHints) 'Pilo hints on',
-    if (d.showAnswers) 'answers shown after it closes',
-  ];
-  if (parts.isEmpty) return 'None';
+  final parts = [if (d.allowLate) late == null ? o.late : o.lateUntil(date: tkDate(late)), if (d.shuffle) o.shuffle, if (d.piloHints) o.pilo, if (d.showAnswers) o.answers];
+  if (parts.isEmpty) return o.none;
   final line = parts.join(' · ');
   return '${line[0].toUpperCase()}${line.substring(1)}';
 }
@@ -383,23 +400,24 @@ String dueLine(DateTime d) => '${tkDate(d)}, ${timeLabel(d)}';
 
 /// The calm student wording: "Due today", "Due tomorrow", "Due Thursday", else "Due Fri, 4 Dec".
 String studentDue(DateTime due, DateTime now) {
+  final d = t.assignments.summary.due;
   final days = _day(due).difference(_day(now)).inDays;
-  if (days <= 0) return 'Due today';
-  if (days == 1) return 'Due tomorrow';
-  if (days < 7) return 'Due ${DateFormat('EEEE').format(due)}';
-  return 'Due ${tkDate(due)}';
+  if (days <= 0) return d.today;
+  if (days == 1) return d.tomorrow;
+  if (days < 7) return d.day(day: DateFormat('EEEE').format(due));
+  return d.on(date: tkDate(due));
 }
 
 /// "1 question" / "12 questions".
-String questionCount(int n) => tkCount(n, 'question', 'questions');
+String questionCount(int n) => questionsText(n);
 
 /// The line under the kind chips.
 String kindHelp(AssignmentKind kind) => switch (kind) {
-  AssignmentKind.practice => 'Low stakes, for practising at home.',
-  AssignmentKind.worksheet => 'Classwork or homework.',
-  AssignmentKind.test => "Pilo's hints start off for a test.",
-  AssignmentKind.quiz => 'A short check on one topic.',
-  AssignmentKind.practiceSet => 'Extra practice on something a student asked about.',
+  AssignmentKind.practice => t.assignments.kinds.help.practice,
+  AssignmentKind.worksheet => t.assignments.kinds.help.worksheet,
+  AssignmentKind.test => t.assignments.kinds.help.test,
+  AssignmentKind.quiz => t.assignments.kinds.help.quiz,
+  AssignmentKind.practiceSet => t.assignments.kinds.help.practiceSet,
 };
 
 /// Which paper section an item goes in: 0 objective (MCQ, MSQ, blanks), 1 short answers
@@ -410,9 +428,10 @@ int paperSectionOf(ItemType type) => switch (type) {
   QuestionType.subjective || GroupItemType.group => 2,
 };
 
-/// The picked items as paper sections A, B, C…, leaving out empty ones.
+/// The picked items as paper sections A, B, C…, leaving out empty ones. The names are saved with
+/// the paper, so they stay English like every other saved default.
 List<SectionInput> paperSections(List<PickedQuestion> questions) {
-  const notes = ['Objective', 'Short answers', 'Long answers'];
+  const notes = ['Objective', 'Short answers', 'Long answers']; // i18n-ignore
   final out = <SectionInput>[];
   for (var i = 0; i < notes.length; i++) {
     final refs = [
@@ -420,7 +439,7 @@ List<SectionInput> paperSections(List<PickedQuestion> questions) {
         if (paperSectionOf(q.type) == i) q.ref,
     ];
     if (refs.isEmpty) continue;
-    out.add(SectionInput(name: 'Section ${String.fromCharCode(65 + out.length)}', note: notes[i], items: refs));
+    out.add(SectionInput(name: 'Section ${String.fromCharCode(65 + out.length)}', note: notes[i], items: refs)); // i18n-ignore
   }
   return out;
 }

@@ -1,0 +1,13 @@
+{
+  "title": "Assigned to {names}",
+  "body": "{students} can see {title} now. Hand-ins show up in Classes → Assignments.",
+  "bodyDue": "{students} can see {title} now. It's due {due}, and hand-ins show up in Classes → Assignments.",
+  "open": "Open in Classes",
+  "alsoSave": "Also save as a paper",
+  "saving": "Saving…",
+  "savedToPapers": "Saved to Papers",
+  "savedToast": "Saved to Papers so you can print it or reuse it",
+  "setAnother": "Set another",
+  "openClass": "Open {name}",
+  "done": "Done"
+}

@@ -1,0 +1,9 @@
+{
+  "all": "All",
+  "drafts": "Drafts",
+  "ready": "Ready",
+  "empty": "No papers here yet.",
+  "group": "Papers",
+  "statusReady": "Ready",
+  "statusDraft": "Draft"
+}

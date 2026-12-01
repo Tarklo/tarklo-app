@@ -2,8 +2,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/paper_logic.dart';
+import '../state/paper_text.dart';
 
 /// "X of Y marks", whether they add up, the easy / medium / hard split as one bar, and about
 /// how long the paper takes to answer. The bar draws itself in once, then follows each change.
@@ -30,6 +32,7 @@ class _MarksMeterState extends State<MarksMeter> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.meter;
     final p = widget.paper;
     final fit = marksFit(p.totalMarks, p.targetMarks);
     final (easy, medium, hard) = splitFractions(p.difficulty, p.totalMarks, p.targetMarks);
@@ -45,7 +48,7 @@ class _MarksMeterState extends State<MarksMeter> {
           Icon(LucideIcons.check, size: 15, color: tk.mintInk),
           const SizedBox(width: 5),
           Text(
-            'Marks add up',
+            l.adds,
             style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.mintInk),
           ),
         ],
@@ -57,13 +60,13 @@ class _MarksMeterState extends State<MarksMeter> {
           Icon(LucideIcons.circleAlert, size: 15, color: tk.danger),
           const SizedBox(width: 5),
           Text(
-            '${fit.delta} ${fit.delta == 1 ? 'mark' : 'marks'} over',
+            l.over(n: fit.delta),
             style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.danger),
           ),
         ],
       ),
       MarksFit.under => Text(
-        '${fit.delta} ${fit.delta == 1 ? 'mark' : 'marks'} to go',
+        l.toGo(n: fit.delta),
         key: const ValueKey('under'),
         style: TkType.sans(fontSize: 14, color: tk.ink),
       ),
@@ -80,7 +83,7 @@ class _MarksMeterState extends State<MarksMeter> {
 
     return Semantics(
       container: true,
-      label: '${p.totalMarks} of ${p.targetMarks} marks. ${p.difficulty.easy} easy, ${p.difficulty.medium} medium, ${p.difficulty.hard} hard.',
+      label: l.semantic(total: p.totalMarks, target: p.targetMarks, easy: p.difficulty.easy, medium: p.difficulty.medium, hard: p.difficulty.hard),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         decoration: BoxDecoration(color: tk.paperSunk, borderRadius: BorderRadius.circular(16)),
@@ -97,13 +100,16 @@ class _MarksMeterState extends State<MarksMeter> {
                   TextSpan(
                     style: TkType.sans(fontSize: 14, color: tk.ink),
                     children: [
-                      TextSpan(text: '${p.totalMarks}', style: mono),
-                      const TextSpan(text: ' of '),
-                      TextSpan(
-                        text: '${p.targetMarks}',
-                        style: TkType.mono(fontSize: 14, color: tk.ink),
-                      ),
-                      const TextSpan(text: ' marks'),
+                      // The total and the target, each in mono, in the order the language says them.
+                      for (final (text, which) in valueRuns(l.ofTotal(total: mark1, target: mark2), ['${p.totalMarks}', '${p.targetMarks}']))
+                        TextSpan(
+                          text: text,
+                          style: switch (which) {
+                            0 => mono,
+                            1 => TkType.mono(fontSize: 14, color: tk.ink),
+                            _ => null,
+                          },
+                        ),
                     ],
                   ),
                 ),
@@ -134,19 +140,18 @@ class _MarksMeterState extends State<MarksMeter> {
                 Wrap(
                   spacing: 12,
                   children: [
-                    for (final (v, label) in [(p.difficulty.easy, 'easy'), (p.difficulty.medium, 'medium'), (p.difficulty.hard, 'hard')])
+                    for (final (v, line) in [(p.difficulty.easy, l.easy), (p.difficulty.medium, l.medium), (p.difficulty.hard, l.hard)])
                       Text.rich(
                         TextSpan(
                           style: small,
                           children: [
-                            TextSpan(text: '$v', style: smallMono),
-                            TextSpan(text: ' $label'),
+                            for (final (text, which) in valueRuns(line(value: mark1), ['$v'])) TextSpan(text: text, style: which == null ? null : smallMono),
                           ],
                         ),
                       ),
                   ],
                 ),
-                Text(p.totalMarks == 0 ? 'No questions yet' : '${tkAbout(p.estimatedMinutes)} to answer', style: small),
+                Text(p.totalMarks == 0 ? l.none : l.toAnswer(about: aboutText(p.estimatedMinutes)), style: small),
               ],
             ),
           ],

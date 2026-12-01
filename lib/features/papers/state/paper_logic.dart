@@ -18,11 +18,12 @@ List<PaperSummary> filterPapers(List<PaperSummary> papers, PaperFilter filter) =
   ],
 };
 
-/// "45 min", "1 h 30 min", "3 h".
+/// "45 min", "1 h 30 min", "3 h", as printed on the paper: English, like the rest of the page and the
+/// PDF. On screen, the language's own words are `durationText` in paper_text.dart.
 String durationLabel(int minutes) {
   if (minutes < 60) return '$minutes min';
   final h = minutes ~/ 60, m = minutes % 60;
-  return m == 0 ? '$h h' : '$h h $m min';
+  return m == 0 ? '$h h' : '$h h $m min'; // i18n-ignore
 }
 
 /// round(totalMarks × 2.2), as the server computes `estimatedMinutes`.
@@ -240,7 +241,7 @@ String answerText(QuestionSummary q, {required bool setB}) {
 }
 
 /// Default instructions when the paper has none of its own.
-const defaultInstructions = ['All questions are compulsory.', 'Marks for each question are shown on the right.'];
+const defaultInstructions = ['All questions are compulsory.', 'Marks for each question are shown on the right.']; // i18n-ignore
 
 List<String> instructionLines(String instructions) {
   final lines = [
@@ -250,9 +251,9 @@ List<String> instructionLines(String instructions) {
   return lines.isEmpty ? defaultInstructions : lines;
 }
 
-/// "Unit test · Set B.pdf", with characters file systems refuse replaced.
+/// "Unit test · Set B.pdf", with characters file systems refuse replaced. A file name, so English.
 String pdfFileName(PaperSummary paper, {required bool setB}) {
-  final base = paper.title.trim().isEmpty ? 'Question paper' : paper.title.trim();
-  final set = paper.hasSetB ? ' · Set ${setB ? 'B' : 'A'}' : '';
+  final base = paper.title.trim().isEmpty ? 'Question paper' : paper.title.trim(); // i18n-ignore
+  final set = paper.hasSetB ? ' · Set ${setB ? 'B' : 'A'}' : ''; // i18n-ignore
   return '${base.replaceAll(RegExp(r'[\\/:*?"<>|]'), '-')}$set.pdf';
 }

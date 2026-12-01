@@ -1,0 +1,11 @@
+{
+  "title": "In this assignment",
+  "empty": "Questions you pick show up here.",
+  "drag": "Drag to reorder",
+  "remove": "Remove question {n}",
+  "up": "Move question {n} up",
+  "down": "Move question {n} down",
+  "marksFor": "Marks for question {n}",
+  "less": "One mark less for question {n}",
+  "more": "One mark more for question {n}"
+}

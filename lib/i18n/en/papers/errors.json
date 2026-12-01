@@ -1,0 +1,14 @@
+{
+  "checkConnection": "Check your connection and try again.",
+  "loadPapers": "Couldn't load your papers.",
+  "openPaper": "Couldn't open this paper.",
+  "createPaper": "Couldn't create the paper.",
+  "deletePaper": "Couldn't delete the paper.",
+  "saveChange": "Couldn't save that change.",
+  "makeSetB": "Couldn't make Set B.",
+  "gone": "This paper isn't here any more. It may have been deleted.",
+  "pdf": "Couldn't make the PDF. Try again.",
+  "markReady": "The PDF is saved, but the paper couldn't be marked ready. Check your connection and try again.",
+  "loadBanks": "Couldn't load your question banks. Check your connection and try again.",
+  "loadPast": "Couldn't load past assignments. Check your connection and try again."
+}

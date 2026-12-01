@@ -3,6 +3,7 @@ import 'dart:collection';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import 'papers_state.dart' show LoadStatus;
 
 enum AddSource { banks, past }
@@ -136,7 +137,7 @@ class AddQuestionsCubit extends Cubit<AddQuestionsState> {
       };
       emit(state.copyWith(status: LoadStatus.loaded, banks: results[0] as List<Bank>, questions: questions));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load your question banks. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: t.papers.errors.loadBanks));
     }
   }
 
@@ -146,7 +147,7 @@ class AddQuestionsCubit extends Cubit<AddQuestionsState> {
       final past = await _api.assignments.pastAssignments();
       if (!isClosed) emit(state.copyWith(pastStatus: LoadStatus.loaded, past: past));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(pastStatus: LoadStatus.error, pastError: "Couldn't load past assignments. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(pastStatus: LoadStatus.error, pastError: t.papers.errors.loadPast));
     }
   }
 

@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
 import 'state/paper_logic.dart';
+import 'state/paper_text.dart';
 import 'state/papers_cubit.dart';
 import 'widgets/add_questions_drawer.dart';
 import 'widgets/new_paper_form.dart';
@@ -55,7 +57,7 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
     if (paper == null || !mounted) return;
     setState(() => _newOpen = false);
     context.go('/papers?paper=${paper.id}');
-    TkToast.show(context, '${paper.title} created');
+    TkToast.show(context, context.t.papers.page.created(title: paper.title));
   }
 
   // ---- Actions the chosen paper asks for ----
@@ -68,25 +70,32 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
     final setB = st.showSetB && paper.hasSetB;
     final saved = await _cubit.download();
     if (saved == null || !mounted) return;
-    TkToast.show(context, '${pdfFileName(paper, setB: setB)} saved${st.showKey ? ' with the answer key' : ''}', icon: LucideIcons.download);
+    final l = context.t.papers.page;
+    final file = pdfFileName(paper, setB: setB);
+    TkToast.show(
+      context,
+      st.showKey ? l.savedWithKey(file: file) : l.saved(file: file),
+      icon: LucideIcons.download,
+    );
   }
 
   @override
   Future<void> delete() async {
     final paper = _cubit.state.detail;
     if (paper == null) return;
+    final l = context.t.papers.page;
     final ok = await confirmTk(
       context,
-      title: 'Delete this paper?',
-      body: '${paper.title} and its sections will be deleted. The questions stay in your banks.',
-      confirmLabel: 'Delete paper',
+      title: l.deleteTitle,
+      body: l.deleteBody(title: paper.title),
+      confirmLabel: l.deleteConfirm,
       danger: true,
     );
     if (!ok || !mounted) return;
     final result = await _cubit.deleteSelected();
     if (!result.ok || !mounted) return;
     context.go(result.next == null ? '/papers' : '/papers?paper=${result.next}');
-    TkToast.show(context, 'Paper deleted', icon: LucideIcons.trash2);
+    TkToast.show(context, context.t.papers.page.deleted, icon: LucideIcons.trash2);
   }
 
   @override
@@ -110,7 +119,7 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
     if (!TkMotion.reduced(context)) await Future<void>.delayed(const Duration(milliseconds: 220));
     if (!mounted || _cubit.state.selectedId != paper.id) return;
     final added = await _cubit.addQuestions(section, result.questions);
-    if (added > 0 && mounted) TkToast.show(context, '${tkCount(added, 'question', 'questions')} added to ${target.name}');
+    if (added > 0 && mounted) TkToast.show(context, context.t.papers.page.added(n: added, section: target.name));
   }
 
   @override
@@ -118,7 +127,7 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
     final removed = await _cubit.removeQuestion(section, index);
     if (removed == null || !mounted) return;
     final cubit = _cubit;
-    TkToast.undo(context, 'Question removed', () => cubit.restoreQuestion(removed));
+    TkToast.undo(context, context.t.papers.page.removed, () => cubit.restoreQuestion(removed));
   }
 
   @override
@@ -151,7 +160,7 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
     final tk = context.tk;
     switch (state.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading your papers…');
+        return TkLoading(label: context.t.papers.page.loading);
       case LoadStatus.error:
         return TkErrorState(
           message: state.error ?? '',
@@ -178,9 +187,9 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
                   )
                 : TkEmptyState(
                     art: Icon(LucideIcons.fileText, size: 32, color: tk.inkMuted),
-                    title: 'No papers yet.',
-                    body: 'Set the title, class and marks, then add questions from your banks or past assignments.',
-                    action: TkButton(label: 'New paper', icon: LucideIcons.plus, onPressed: _openNew),
+                    title: context.t.papers.page.emptyTitle,
+                    body: context.t.papers.page.emptyBody,
+                    action: TkButton(label: context.t.papers.page.newPaper, icon: LucideIcons.plus, onPressed: _openNew),
                   ),
           ),
         ),
@@ -223,27 +232,27 @@ class _Header extends StatelessWidget {
     final phone = MediaQuery.sizeOf(context).width < 720;
     final loaded = state.status == LoadStatus.loaded;
     final mono = TkType.mono(fontSize: 15, color: tk.inkMuted);
+    final l = context.t.papers.page;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TkOverline('Papers', color: tk.cobalt),
+        TkOverline(l.overline, color: tk.cobalt),
         const SizedBox(height: 6),
         TkPageTitle(
-          title: 'Question papers',
+          title: l.title,
           size: phone ? 32 : 44,
           subtitle: loaded
               ? Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: '${state.papers.length}', style: mono),
-                      TextSpan(text: state.papers.length == 1 ? ' paper · ' : ' papers · '),
-                      TextSpan(text: '${state.draftCount}', style: mono),
-                      TextSpan(text: state.draftCount == 1 ? ' draft' : ' drafts'),
+                      ...countSpans(papersLine(state.papers.length), '${state.papers.length}', mono),
+                      const TextSpan(text: ' · '),
+                      ...countSpans(draftsLine(state.draftCount), '${state.draftCount}', mono),
                     ],
                   ),
                 )
               : null,
-          trailing: loaded && state.papers.isNotEmpty ? TkButton(label: 'New paper', icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: onNew) : null,
+          trailing: loaded && state.papers.isNotEmpty ? TkButton(label: l.newPaper, icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: onNew) : null,
         ),
       ],
     );

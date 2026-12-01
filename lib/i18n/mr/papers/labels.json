@@ -1,0 +1,17 @@
+{
+  "type": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लेखी",
+    "fillBlank": "रिकाम्या जागा",
+    "match": "जोड्या",
+    "ordering": "क्रम",
+    "group": "गट"
+  },
+  "difficulty": {
+    "easy": "सोपे",
+    "medium": "मध्यम",
+    "hard": "कठीण"
+  }
+}

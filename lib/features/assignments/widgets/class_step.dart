@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/assign_text.dart';
 import '../state/assignment_draft.dart';
 import '../state/new_assignment_cubit.dart';
 import '../state/new_assignment_state.dart';
@@ -19,18 +21,19 @@ class ClassStep extends StatelessWidget {
     return BlocBuilder<NewAssignmentCubit, NewAssignmentState>(
       builder: (context, s) {
         final cubit = context.read<NewAssignmentCubit>();
+        final l = context.t.assignments.classStep;
         final classes = s.classes;
         final list = classes.data;
         Widget body;
         if (list == null && classes.hasError) {
           body = TkErrorState(message: classes.error!, onRetry: cubit.loadClasses);
         } else if (list == null) {
-          body = const TkLoading(label: 'Loading your classes…');
+          body = TkLoading(label: l.loading);
         } else if (list.isEmpty) {
           body = TkEmptyState(
-            title: 'No classes yet.',
-            body: 'Make a class first, then set work for it.',
-            action: TkButton(label: 'Go to Classes', icon: LucideIcons.usersRound, variant: TkButtonVariant.outline, onPressed: () => context.go('/classes')),
+            title: l.emptyTitle,
+            body: l.emptyBody,
+            action: TkButton(label: l.goToClasses, icon: LucideIcons.usersRound, variant: TkButtonVariant.outline, onPressed: () => context.go('/classes')),
           );
         } else {
           body = TkShake(
@@ -41,11 +44,11 @@ class ClassStep extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const StepHeading(title: 'Who is it for?', lead: 'Pick one class or several. Each class gets its own copy, so marks stay separate.'),
+            StepHeading(title: l.title, lead: l.lead),
             body,
             InlineError(message: s.errors.classes ? classesError : null),
             const SizedBox(height: 18),
-            const TipLine('Started from a class page? That class is already ticked.'),
+            TipLine(l.tip),
           ],
         );
       },
@@ -103,12 +106,13 @@ class _ClassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final c = klass;
-    final students = tkCount(c.studentCount, 'student', 'students');
+    final students = studentsText(c.studentCount);
+    final l = context.t.assignments.classStep;
     return Semantics(
       checked: selected,
       child: TkPressable(
         onTap: onTap,
-        semanticLabel: '${c.name}, ${c.subject.isEmpty ? '' : '${c.subject}, '}$students',
+        semanticLabel: [c.name, if (c.subject.isNotEmpty) c.subject, students].join(', '),
         pressScale: .98,
         focusRadius: 20,
         builder: (context, s) => AnimatedContainer(
@@ -141,17 +145,13 @@ class _ClassCard extends StatelessWidget {
                         style: TkType.sans(fontSize: 14, color: tk.inkMuted),
                         children: [
                           if (c.subject.isNotEmpty) TextSpan(text: '${c.subject} · '),
-                          TextSpan(
-                            text: '${c.studentCount}',
-                            style: TkType.mono(fontSize: 14, color: tk.inkMuted),
-                          ),
-                          TextSpan(text: c.studentCount == 1 ? ' student' : ' students'),
+                          ...countSpans(studentsLine(c.studentCount), '${c.studentCount}', TkType.mono(fontSize: 14, color: tk.inkMuted)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      c.nextDue == null ? 'Nothing due yet' : 'Next due: ${c.nextDue!.title}',
+                      c.nextDue == null ? l.nothingDue : l.nextDue(title: c.nextDue!.title),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TkType.sans(fontSize: 12, color: tk.inkMuted),

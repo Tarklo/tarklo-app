@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/paper_logic.dart';
 import 'sheet_question.dart';
@@ -29,6 +30,7 @@ class PaperPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.preview;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -47,33 +49,41 @@ class PaperPreview extends StatelessWidget {
                       dense: true,
                       selected: setB,
                       onChanged: onSet,
-                      tabs: const [
-                        TkTab(value: false, label: 'Set A'),
-                        TkTab(value: true, label: 'Set B'),
+                      tabs: [
+                        TkTab(value: false, label: l.setA),
+                        TkTab(value: true, label: l.setB),
                       ],
                     )
                   : Padding(
                       key: const ValueKey('label'),
                       padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Text('Preview', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                      child: Text(l.label, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                     ),
             ),
             const Spacer(),
-            Semantics(
-              toggled: showKey,
-              child: TkPressable(
-                onTap: onToggleKey,
-                semanticLabel: 'Answer key',
-                focusRadius: TkSize.radiusSm,
-                builder: (context, s) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Transform.scale(scale: .8, child: TkSwitch(value: showKey)),
-                      const SizedBox(width: 4),
-                      Text('Answer key', style: TkType.sans(fontSize: 13, color: showKey || s.hovered ? tk.ink : tk.inkMuted)),
-                    ],
+            Flexible(
+              child: Semantics(
+                toggled: showKey,
+                child: TkPressable(
+                  onTap: onToggleKey,
+                  semanticLabel: l.answerKey,
+                  focusRadius: TkSize.radiusSm,
+                  builder: (context, s) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Transform.scale(scale: .8, child: TkSwitch(value: showKey)),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            l.answerKey,
+                            overflow: TextOverflow.ellipsis,
+                            style: TkType.sans(fontSize: 13, color: showKey || s.hovered ? tk.ink : tk.inkMuted),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -151,12 +161,13 @@ class PaperSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The sheet is the printed page, so its words stay English like the PDF (see paper_pdf.dart).
     final base = TkType.sans(fontSize: 11, color: _pen.ink).copyWith(height: 16 / 11);
     final muted = base.copyWith(color: _pen.inkMuted);
     final line = _pen.ruleStrong.withValues(alpha: .5);
     final printedSet = paper.hasSetB ? (setB ? 'B' : 'A') : null;
     final maxMarks = paper.totalMarks > 0 ? paper.totalMarks : paper.targetMarks;
-    final subtitle = [if (paper.classLabel.isNotEmpty) 'Class ${paper.classLabel}', if (paper.subject.isNotEmpty) paper.subject].join(' · ');
+    final subtitle = [if (paper.classLabel.isNotEmpty) 'Class ${paper.classLabel}', if (paper.subject.isNotEmpty) paper.subject].join(' · '); // i18n-ignore
     final sections = [
       for (final s in paper.sections)
         if (s.items.isNotEmpty) s,
@@ -216,7 +227,7 @@ class PaperSheet extends StatelessWidget {
                       child: Wrap(
                         alignment: WrapAlignment.spaceBetween,
                         spacing: 12,
-                        children: [Text('Time: ${durationLabel(paper.durationMinutes)}'), Text('Maximum marks: $maxMarks')],
+                        children: [Text('Time: ${durationLabel(paper.durationMinutes)}'), Text('Maximum marks: $maxMarks')], // i18n-ignore
                       ),
                     ),
                   ),
@@ -230,11 +241,11 @@ class PaperSheet extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Text('Name'),
+                    const Text('Name'), // i18n-ignore
                     const SizedBox(width: 6),
                     Expanded(flex: 5, child: Container(height: 1, color: line)),
                     const SizedBox(width: 16),
-                    const Text('Roll no.'),
+                    const Text('Roll no.'), // i18n-ignore
                     const SizedBox(width: 6),
                     Expanded(flex: 2, child: Container(height: 1, color: line)),
                   ],
@@ -269,7 +280,7 @@ class PaperSheet extends StatelessWidget {
             if (sections.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 40),
-                child: Text('Questions you add appear here.', textAlign: TextAlign.center, style: muted),
+                child: Text(context.t.papers.preview.empty, textAlign: TextAlign.center, style: muted),
               ),
           ],
         ),

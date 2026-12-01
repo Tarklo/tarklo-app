@@ -1,0 +1,25 @@
+{
+  "label": "Due",
+  "pickDate": "Pick a date",
+  "pickDateSemantic": "Pick a due date",
+  "semantic": "Due {date}, {time}. Change the date",
+  "presets": {
+    "tomorrow": "Tomorrow",
+    "monday": "Monday",
+    "week": "In a week",
+    "custom": "Pick a date"
+  },
+  "times": {
+    "morning": "9:00 am",
+    "afternoon": "5:00 pm",
+    "night": "11:59 pm"
+  },
+  "picker": {
+    "help": "Due date",
+    "confirm": "Set due date"
+  },
+  "latePicker": {
+    "help": "Accept late work until",
+    "confirm": "Set date"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "min": "{n} मिनिटे",
+  "hours": "{h} तास",
+  "hoursMinutes": "{h} तास {m} मिनिटे",
+  "aboutMin": "सुमारे {n} मिनिटे",
+  "aboutHours": "सुमारे {h} तास",
+  "aboutHoursMinutes": "सुमारे {h} तास {m} मिनिटे",
+  "ago": {
+    "now": "आत्ताच",
+    "minutes": "{n} मिनिटांपूर्वी",
+    "hours": "{n} तासांपूर्वी",
+    "today": "आज",
+    "tomorrow": "उद्या",
+    "yesterday": "काल"
+  },
+  "edited": {
+    "now": "आत्ताच बदलले",
+    "yesterday": "काल बदलले",
+    "when": "{when} बदलले"
+  }
+}

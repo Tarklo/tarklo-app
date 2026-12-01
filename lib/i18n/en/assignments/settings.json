@@ -1,0 +1,12 @@
+{
+  "title": "When and how?",
+  "lead": "Students see the title, instructions and due date.",
+  "titleLabel": "Title",
+  "titleHint": "Lens formula practice",
+  "instructionsLabel": "Instructions",
+  "instructionsHint": "Show your working for numericals.",
+  "kind": "Kind",
+  "marks": "Marks",
+  "marksHelp": "Adds up from the questions you picked.",
+  "options": "Options"
+}

@@ -1,0 +1,22 @@
+{
+  "papers": {
+    "one": "{value} paper",
+    "other": "{value} papers"
+  },
+  "drafts": {
+    "one": "{value} draft",
+    "other": "{value} drafts"
+  },
+  "questions": {
+    "one": "{value} question",
+    "other": "{value} questions"
+  },
+  "marks": {
+    "one": "{value} mark",
+    "other": "{value} marks"
+  },
+  "parts": {
+    "one": "{n} part",
+    "other": "{n} parts"
+  }
+}

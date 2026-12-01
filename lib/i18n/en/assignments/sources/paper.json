@@ -1,0 +1,22 @@
+{
+  "loading": "Loading your papers…",
+  "emptyTitle": "No papers here yet.",
+  "emptyBody": "Build one in Papers, or pick from your banks.",
+  "openPapers": "Open Papers",
+  "tip": "Using a paper adds all its questions. You can still remove or add single ones.",
+  "allIn": "Every question from {title} is already in.",
+  "added": {
+    "one": "{n} question added from {title}",
+    "other": "{n} questions added from {title}"
+  },
+  "draft": "Draft",
+  "addedButton": "Added",
+  "use": "Use this paper",
+  "adding": "Adding…",
+  "open": "Open {title}, {meta}",
+  "loadingOne": "Loading the paper…",
+  "allAdded": "All added",
+  "addAll": "Add all {count}",
+  "noQuestions": "This paper has no questions yet.",
+  "allPapers": "All papers"
+}

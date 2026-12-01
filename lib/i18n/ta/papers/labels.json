@@ -1,0 +1,17 @@
+{
+  "type": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "எண்",
+    "subjective": "எழுத்து",
+    "fillBlank": "கோடிட்ட இடம்",
+    "match": "பொருத்துக",
+    "ordering": "வரிசை",
+    "group": "குழு"
+  },
+  "difficulty": {
+    "easy": "எளிது",
+    "medium": "நடுத்தரம்",
+    "hard": "கடினம்"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "group": "टप्पे",
+  "classes": "वर्ग",
+  "questions": "प्रश्न",
+  "settings": "सेटिंग्ज",
+  "review": "आढावा",
+  "assigned": "असाइन केले",
+  "plain": "टप्पा {n}, {name}",
+  "done": "टप्पा {n}, {name}, पूर्ण",
+  "current": "टप्पा {n}, {name}, सध्याचा टप्पा"
+}

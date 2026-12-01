@@ -1,0 +1,22 @@
+{
+  "papers": {
+    "one": "{value} வினாத்தாள்",
+    "other": "{value} வினாத்தாள்கள்"
+  },
+  "drafts": {
+    "one": "{value} வரைவு",
+    "other": "{value} வரைவுகள்"
+  },
+  "questions": {
+    "one": "{value} வினா",
+    "other": "{value} வினாக்கள்"
+  },
+  "marks": {
+    "one": "{value} மதிப்பெண்",
+    "other": "{value} மதிப்பெண்கள்"
+  },
+  "parts": {
+    "one": "{n} பகுதி",
+    "other": "{n} பகுதிகள்"
+  }
+}

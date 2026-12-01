@@ -1,0 +1,10 @@
+{
+  "loading": "Loading your banks…",
+  "emptyTitle": "No question banks yet.",
+  "emptyBody": "Add questions to a bank, then pick them here.",
+  "openBanks": "Open Question banks",
+  "allBanks": "All banks",
+  "allTypes": "All types",
+  "noMatch": "No questions match.",
+  "noneInBank": "No questions in this bank yet."
+}

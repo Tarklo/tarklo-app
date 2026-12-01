@@ -1,0 +1,21 @@
+{
+  "min": "{n} मिनट",
+  "hours": "{h} घंटे",
+  "hoursMinutes": "{h} घंटे {m} मिनट",
+  "aboutMin": "लगभग {n} मिनट",
+  "aboutHours": "लगभग {h} घंटे",
+  "aboutHoursMinutes": "लगभग {h} घंटे {m} मिनट",
+  "ago": {
+    "now": "अभी-अभी",
+    "minutes": "{n} मिनट पहले",
+    "hours": "{n} घंटे पहले",
+    "today": "आज",
+    "tomorrow": "कल",
+    "yesterday": "बीता कल"
+  },
+  "edited": {
+    "now": "अभी-अभी बदला गया",
+    "yesterday": "बीते कल बदला गया",
+    "when": "{when} बदला गया"
+  }
+}

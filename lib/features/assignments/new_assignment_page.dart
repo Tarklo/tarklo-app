@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../ui/ui.dart';
 import 'state/assignment_draft.dart';
@@ -176,7 +177,7 @@ class _NewAssignmentPageState extends State<NewAssignmentPage> {
     }
     final saved = _cubit.state.result;
     if (_cubit.state.draftStatus != SubmitStatus.success || saved == null || saved.isEmpty) return;
-    TkToast.show(context, 'Saved as a draft in Classes → Assignments');
+    TkToast.show(context, context.t.assignments.page.draftSaved);
     await Future<void>.delayed(TkMotion.of(context, const Duration(milliseconds: 900)));
     if (mounted) _openInClasses(saved.first);
   }
@@ -185,7 +186,7 @@ class _NewAssignmentPageState extends State<NewAssignmentPage> {
 
   void _leave() {
     final s = _cubit.state;
-    if (!s.draft.isEmpty && s.assignStatus != SubmitStatus.success) TkToast.show(context, 'Back to Classes. Your draft is kept.');
+    if (!s.draft.isEmpty && s.assignStatus != SubmitStatus.success) TkToast.show(context, context.t.assignments.page.draftKept);
     context.go(widget.classId == null ? '/classes' : '/classes?class=${widget.classId}');
   }
 
@@ -209,7 +210,7 @@ class _NewAssignmentPageState extends State<NewAssignmentPage> {
         listenWhen: (a, b) => a.booting && !b.booting,
         listener: (context, s) {
           _queueGuard();
-          if (s.restoredDraft) TkToast.show(context, 'Picked up your draft where you left off.');
+          if (s.restoredDraft) TkToast.show(context, context.t.assignments.page.draftRestored);
         },
         builder: (context, s) {
           final step = _shown(s);
@@ -225,7 +226,7 @@ class _NewAssignmentPageState extends State<NewAssignmentPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         TkEntrance(
-                          child: _Head(title: assigned ? 'Assignment sent' : 'New assignment', phone: phone, onBack: _leave),
+                          child: _Head(title: assigned ? context.t.assignments.page.titleSent : context.t.assignments.page.title, phone: phone, onBack: _leave),
                         ),
                         TkEntrance(
                           index: 1,
@@ -262,7 +263,7 @@ class _NewAssignmentPageState extends State<NewAssignmentPage> {
   }
 
   Widget _stage(NewAssignmentState s, AssignStep step) {
-    if (s.booting) return const TkLoading(label: 'Getting things ready…');
+    if (s.booting) return TkLoading(label: context.t.assignments.page.gettingReady);
     return switch (step) {
       AssignStep.classes => const ClassStep(),
       AssignStep.questions => const QuestionsStep(),
@@ -291,14 +292,14 @@ class _Head extends StatelessWidget {
         children: [
           TkPressable(
             onTap: onBack,
-            semanticLabel: 'Back to Classes',
+            semanticLabel: context.t.assignments.page.backToClasses,
             focusRadius: TkSize.radiusXs,
             builder: (context, s) => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(LucideIcons.arrowLeft, size: 16, color: s.hovered ? tk.ink : tk.inkMuted),
                 const SizedBox(width: 6),
-                Text('Classes', style: TkType.sans(fontSize: 14, color: s.hovered ? tk.ink : tk.inkMuted)),
+                Text(context.t.assignments.page.classes, style: TkType.sans(fontSize: 14, color: s.hovered ? tk.ink : tk.inkMuted)),
               ],
             ),
           ),

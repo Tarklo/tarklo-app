@@ -4,8 +4,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/paper_logic.dart';
+import '../state/paper_text.dart';
 import '../state/print_logic.dart';
 import 'paper_bits.dart';
 
@@ -80,9 +82,9 @@ class _SectionBox extends StatelessWidget {
           if (rows.isEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-              child: Text('No questions in this section yet.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+              child: Text(context.t.papers.sections.empty, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             ),
-          DashedAddButton(label: 'Add from banks or past assignments', onPressed: onAdd),
+          DashedAddButton(label: context.t.papers.sections.add, onPressed: onAdd),
         ],
       ),
     );
@@ -123,7 +125,7 @@ class _SectionHeaderState extends State<_SectionHeader> {
   void _save() {
     final name = _name.text.trim();
     if (name.isEmpty) {
-      setState(() => _error = 'Give the section a name.');
+      setState(() => _error = context.t.papers.sections.nameMissing);
       return;
     }
     setState(() => _editing = false);
@@ -133,6 +135,7 @@ class _SectionHeaderState extends State<_SectionHeader> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.sections;
     final view = Padding(
       key: const ValueKey('view'),
       padding: const EdgeInsets.fromLTRB(4, 0, 0, 8),
@@ -159,12 +162,17 @@ class _SectionHeaderState extends State<_SectionHeader> {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                TkIconButton(icon: LucideIcons.penLine, label: 'Rename ${widget.section.name}', size: 28, onPressed: _start),
+                TkIconButton(
+                  icon: LucideIcons.penLine,
+                  label: l.rename(name: widget.section.name),
+                  size: 28,
+                  onPressed: _start,
+                ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          Text(tkMarksLabel(sectionMarks(widget.section)), style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
+          Text(marksText(sectionMarks(widget.section)), style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
         ],
       ),
     );
@@ -181,12 +189,12 @@ class _SectionHeaderState extends State<_SectionHeader> {
               children: [
                 Expanded(
                   flex: 2,
-                  child: TkTextField(controller: _name, hint: 'Section A', dense: true, autofocus: true, error: _error, onSubmitted: (_) => _save()),
+                  child: TkTextField(controller: _name, hint: l.nameHint, dense: true, autofocus: true, error: _error, onSubmitted: (_) => _save()),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   flex: 3,
-                  child: TkTextField(controller: _note, hint: 'Objective questions', dense: true, onSubmitted: (_) => _save()),
+                  child: TkTextField(controller: _note, hint: l.noteHint, dense: true, onSubmitted: (_) => _save()),
                 ),
               ],
             ),
@@ -194,9 +202,9 @@ class _SectionHeaderState extends State<_SectionHeader> {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: () => setState(() => _editing = false)),
+                TkButton(label: context.t.papers.common.cancel, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: () => setState(() => _editing = false)),
                 const SizedBox(width: 6),
-                TkButton(label: 'Save section', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _save),
+                TkButton(label: l.save, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _save),
               ],
             ),
           ],
@@ -298,6 +306,7 @@ class _QuestionRowState extends State<_QuestionRow> with TickerProviderStateMixi
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.sections;
     final q = widget.question;
     final mouse = RendererBinding.instance.mouseTracker.mouseIsConnected;
     final showActs = !mouse || _hover || _focus;
@@ -338,9 +347,9 @@ class _QuestionRowState extends State<_QuestionRow> with TickerProviderStateMixi
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                act(LucideIcons.arrowUp, 'Move up', widget.canUp, () => widget.onMove(-1)),
-                act(LucideIcons.arrowDown, 'Move down', widget.canDown, () => widget.onMove(1)),
-                act(LucideIcons.x, 'Remove', true, _remove),
+                act(LucideIcons.arrowUp, l.up, widget.canUp, () => widget.onMove(-1)),
+                act(LucideIcons.arrowDown, l.down, widget.canDown, () => widget.onMove(1)),
+                act(LucideIcons.x, l.remove, true, _remove),
               ],
             ),
           );

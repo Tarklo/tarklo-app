@@ -3,9 +3,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/add_questions_cubit.dart';
 import '../state/paper_logic.dart' show isUsed;
+import '../state/paper_text.dart';
 import '../state/papers_state.dart' show LoadStatus;
 import '../state/print_logic.dart';
 import 'paper_bits.dart';
@@ -62,6 +64,7 @@ class _AddQuestionsDrawerState extends State<_AddQuestionsDrawer> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.drawer;
     final s = widget.section;
     return BlocBuilder<AddQuestionsCubit, AddQuestionsState>(
       builder: (context, st) {
@@ -69,7 +72,7 @@ class _AddQuestionsDrawerState extends State<_AddQuestionsDrawer> {
         final n = st.picked.length;
         final m = st.pickedMarks;
         return TkDrawerScaffold(
-          title: 'Add questions',
+          title: l.title,
           subtitle: s.note.isEmpty ? s.name : '${s.name} · ${s.note}',
           leading: Container(
             width: 46,
@@ -86,14 +89,14 @@ class _AddQuestionsDrawerState extends State<_AddQuestionsDrawer> {
                   dense: true,
                   selected: st.source,
                   onChanged: cubit.setSource,
-                  tabs: const [
-                    TkTab(value: AddSource.banks, label: 'Question banks', icon: LucideIcons.library),
-                    TkTab(value: AddSource.past, label: 'Past assignments', icon: LucideIcons.history),
+                  tabs: [
+                    TkTab(value: AddSource.banks, label: l.banks, icon: LucideIcons.library),
+                    TkTab(value: AddSource.past, label: l.past, icon: LucideIcons.history),
                   ],
                 ),
               ),
               const SizedBox(height: 12),
-              TkSearchField(controller: _search, focusNode: _searchFocus, hint: 'Search questions', onChanged: cubit.setQuery),
+              TkSearchField(controller: _search, focusNode: _searchFocus, hint: l.search, onChanged: cubit.setQuery),
               const SizedBox(height: 10),
               _TypeChips(selected: st.type, onChanged: cubit.setType),
               const SizedBox(height: 8),
@@ -102,10 +105,10 @@ class _AddQuestionsDrawerState extends State<_AddQuestionsDrawer> {
                 runSpacing: 8,
                 children: [
                   _FilterMenu<Difficulty>(
-                    allLabel: 'Any difficulty',
+                    allLabel: l.anyDifficulty,
                     value: st.difficulty,
                     options: [
-                      for (final d in const [Difficulty.easy, Difficulty.medium, Difficulty.hard]) (d, d.label, null),
+                      for (final d in const [Difficulty.easy, Difficulty.medium, Difficulty.hard]) (d, difficultyLabel(d), null),
                     ],
                     onChanged: cubit.setDifficulty,
                   ),
@@ -123,11 +126,11 @@ class _AddQuestionsDrawerState extends State<_AddQuestionsDrawer> {
           ),
           footer: Row(
             children: [
-              TkButton(label: 'Cancel', variant: TkButtonVariant.outline, onPressed: () => Navigator.of(context).pop()),
+              TkButton(label: context.t.papers.common.cancel, variant: TkButtonVariant.outline, onPressed: () => Navigator.of(context).pop()),
               const SizedBox(width: 10),
               Expanded(
                 child: TkButton(
-                  label: n == 0 ? 'Add questions' : 'Add ${tkCount(n, 'question', 'questions')} · ${tkMarksLabel(m)}',
+                  label: n == 0 ? l.title : l.addN(questions: questionsText(n), marks: marksText(m)),
                   icon: LucideIcons.plus,
                   expand: true,
                   onPressed: n == 0 ? null : () => Navigator.of(context).pop(AddQuestionsResult.add(st.picked.values.toList())),
@@ -150,9 +153,10 @@ class _BanksTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AddQuestionsCubit>();
+    final l = context.t.papers.drawer;
     switch (state.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading your banks…');
+        return TkLoading(label: l.loadingBanks);
       case LoadStatus.error:
         return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
       case LoadStatus.loaded:
@@ -161,10 +165,10 @@ class _BanksTab extends StatelessWidget {
     if (state.banks.isEmpty) {
       return TkEmptyState(
         art: Icon(LucideIcons.library, size: 28, color: context.tk.inkMuted),
-        title: 'No question banks yet.',
-        body: 'Make a bank and add questions to it, then pick them here.',
+        title: l.bankEmptyTitle,
+        body: l.bankEmptyBody,
         action: TkButton(
-          label: 'Open question banks',
+          label: l.openBanks,
           icon: LucideIcons.arrowRight,
           variant: TkButtonVariant.outline,
           onPressed: () => Navigator.of(context).pop(const AddQuestionsResult.openBanks()),
@@ -179,7 +183,7 @@ class _BanksTab extends StatelessWidget {
           spacing: 6,
           runSpacing: 6,
           children: [
-            _Chip(label: 'All banks', selected: state.bankId == null, onTap: () => cubit.setBank(null)),
+            _Chip(label: l.allBanks, selected: state.bankId == null, onTap: () => cubit.setBank(null)),
             for (final b in state.banks) _Chip(label: b.name, selected: state.bankId == b.id, onTap: () => cubit.setBank(b.id)),
           ],
         ),
@@ -209,16 +213,17 @@ class _PastTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.papers.drawer;
     final cubit = context.read<AddQuestionsCubit>();
     if (state.status == LoadStatus.error) return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
     if (state.pastStatus == LoadStatus.error) return TkErrorState(message: state.pastError ?? '', onRetry: cubit.loadPast);
-    if (state.status == LoadStatus.loading || state.pastStatus == LoadStatus.loading) return const TkLoading(label: 'Loading past assignments…');
+    if (state.status == LoadStatus.loading || state.pastStatus == LoadStatus.loading) return TkLoading(label: l.loadingPast);
     final past = state.past ?? const <PastAssignment>[];
     if (past.isEmpty) {
       return TkEmptyState(
         art: Icon(LucideIcons.history, size: 28, color: tk.inkMuted),
-        title: 'No past assignments yet.',
-        body: 'Assignments show here once their due date has passed, with how many got each question right.',
+        title: l.pastEmptyTitle,
+        body: l.pastEmptyBody,
       );
     }
     final groups = filterPast(state);
@@ -230,7 +235,7 @@ class _PastTab extends StatelessWidget {
           spacing: 6,
           runSpacing: 6,
           children: [
-            _Chip(label: 'All assignments', selected: state.assignmentId == null, onTap: () => cubit.setAssignment(null)),
+            _Chip(label: l.allAssignments, selected: state.assignmentId == null, onTap: () => cubit.setAssignment(null)),
             for (final a in past)
               _Chip(label: a.className.isEmpty ? a.title : '${a.title} · ${a.className}', selected: state.assignmentId == a.id, onTap: () => cubit.setAssignment(a.id)),
           ],
@@ -276,16 +281,11 @@ class _PastTab extends StatelessWidget {
   bool _inPickedGroup(QuestionRef ref) => state.picked.values.any((g) => g.isGroup && g.children.any((c) => c.ref == ref));
 
   Widget _pastRow(BuildContext context, AddQuestionsCubit cubit, PastAssignment a, PastQuestion q, int index) {
+    final l = context.t.papers.drawer;
     final source = cubit.source(q);
-    final rate = q.correctRate == null ? 'No answers yet' : '${tkPct(q.correctRate)} got it right';
+    final rate = q.correctRate == null ? l.noAnswers : l.gotRight(pct: tkPct(q.correctRate));
     final missing = source == null;
-    final meta = [
-      TkQuestionTypes.label(q.type.wire),
-      if (q.difficulty != Difficulty.none) q.difficulty.label,
-      tkMarksLabel(q.points),
-      rate,
-      if (missing) 'no longer in your banks',
-    ].join(' · ');
+    final meta = [typeLabel(q.type), if (q.difficulty != Difficulty.none) difficultyLabel(q.difficulty), marksText(q.points), rate, if (missing) l.gone].join(' · ');
     return _PickRow(
       key: ValueKey('${a.id}-${q.questionId}'),
       index: index,
@@ -307,7 +307,7 @@ class _NoMatch extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 24),
     child: Text(
-      'No questions match.',
+      context.t.papers.drawer.noMatch,
       textAlign: TextAlign.center,
       style: TkType.sans(fontSize: 14, color: context.tk.inkMuted),
     ),
@@ -491,7 +491,7 @@ class _PickRow extends StatelessWidget {
                       style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 20 / 14),
                     ),
                     const SizedBox(height: 4),
-                    Text(used ? '$meta · already in this paper' : meta, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                    Text(used ? '$meta · ${context.t.papers.drawer.used}' : meta, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                     if (q != null && q.isGroup) GroupParts(group: q),
                   ],
                 ),
@@ -524,9 +524,9 @@ class _TypeChips extends StatelessWidget {
       spacing: 6,
       runSpacing: 6,
       children: [
-        _Chip(label: 'All types', selected: selected == null, onTap: () => onChanged(null)),
-        for (final t in ItemType.values)
-          _Chip(label: TkQuestionTypes.label(t.wire), icon: TkQuestionTypes.icon(t.wire), selected: selected == t, onTap: () => onChanged(selected == t ? null : t)),
+        _Chip(label: context.t.papers.drawer.allTypes, selected: selected == null, onTap: () => onChanged(null)),
+        for (final type in ItemType.values)
+          _Chip(label: typeLabel(type), icon: TkQuestionTypes.icon(type.wire), selected: selected == type, onTap: () => onChanged(selected == type ? null : type)),
       ],
     );
   }

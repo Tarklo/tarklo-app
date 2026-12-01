@@ -3,8 +3,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
-import '../state/paper_logic.dart';
+import '../state/paper_text.dart';
 import '../state/papers_cubit.dart';
 import 'marks_meter.dart';
 import 'paper_bits.dart';
@@ -38,14 +39,15 @@ class PaperDetailPane extends StatelessWidget {
     final tk = context.tk;
     final cubit = context.read<PapersCubit>();
     final narrow = MediaQuery.sizeOf(context).width < 720;
+    final l = context.t.papers.detail;
     final Widget content;
     if (state.selectedId == null) {
-      content = const TkEmptyState(key: ValueKey('none'), title: 'Pick a paper to see it here.');
+      content = TkEmptyState(key: const ValueKey('none'), title: l.pick);
     } else if (state.detailStatus == LoadStatus.loading || (state.detailStatus == LoadStatus.loaded && state.detail == null)) {
-      content = const SizedBox(
-        key: ValueKey('loading'),
+      content = SizedBox(
+        key: const ValueKey('loading'),
         height: 420,
-        child: TkLoading(label: 'Opening the paper…'),
+        child: TkLoading(label: l.opening),
       );
     } else if (state.detailStatus == LoadStatus.error) {
       content = TkErrorState(key: const ValueKey('error'), message: state.detailError ?? '', onRetry: cubit.reloadDetail);
@@ -167,12 +169,12 @@ class _Head extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final ago = tkAgo(paper.updatedAt);
+    final l = context.t.papers.detail;
     final meta = [
       if (paper.classLabel.isNotEmpty) paper.classLabel,
       if (paper.subject.isNotEmpty) paper.subject,
-      durationLabel(paper.durationMinutes),
-      'edited ${ago == 'Just now' || ago == 'Yesterday' ? ago.toLowerCase() : ago}',
+      durationText(paper.durationMinutes),
+      paperEdited(paper.updatedAt),
     ].join(' · ');
     final title = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,42 +192,44 @@ class _Head extends StatelessWidget {
         ),
       ],
     );
-    final acts = Row(
+    final download = TkButton(
+      label: l.download,
+      icon: LucideIcons.download,
+      variant: quiet ? TkButtonVariant.outline : TkButtonVariant.primary,
+      busy: state.downloading,
+      busyLabel: l.preparing,
+      success: state.downloaded,
+      successLabel: l.downloaded,
+      onPressed: onDownload,
+    );
+    // [shrink]: on a phone the buttons sit under the title and may have to share the width.
+    Widget acts({required bool shrink}) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         TkMenu(
           width: 220,
           items: [
-            TkMenuItem(label: 'Give to a class', icon: LucideIcons.send, onTap: onGive),
+            TkMenuItem(label: l.give, icon: LucideIcons.send, onTap: onGive),
             const TkMenuItem.divider(),
-            TkMenuItem(label: 'Delete paper', icon: LucideIcons.trash2, danger: true, onTap: state.deleting ? null : onDelete),
+            TkMenuItem(label: l.delete, icon: LucideIcons.trash2, danger: true, onTap: state.deleting ? null : onDelete),
           ],
-          builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: 'Paper options', active: isOpen, onPressed: open),
+          builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: l.options, active: isOpen, onPressed: open),
         ),
         const SizedBox(width: 8),
-        TkButton(
-          label: 'Download PDF',
-          icon: LucideIcons.download,
-          variant: quiet ? TkButtonVariant.outline : TkButtonVariant.primary,
-          busy: state.downloading,
-          busyLabel: 'Preparing PDF…',
-          success: state.downloaded,
-          successLabel: 'Downloaded',
-          onPressed: onDownload,
-        ),
+        if (shrink) Flexible(child: download) else download,
       ],
     );
     return LayoutBuilder(
       builder: (context, c) {
         if (c.maxWidth < 560) {
-          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [title, const SizedBox(height: 12), acts]);
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [title, const SizedBox(height: 12), acts(shrink: true)]);
         }
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(child: title),
             const SizedBox(width: 16),
-            acts,
+            acts(shrink: false),
           ],
         );
       },

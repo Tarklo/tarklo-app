@@ -1,0 +1,20 @@
+{
+  "overline": "Papers",
+  "title": "Question papers",
+  "newPaper": "New paper",
+  "loading": "Loading your papers…",
+  "emptyTitle": "No papers yet.",
+  "emptyBody": "Set the title, class and marks, then add questions from your banks or past assignments.",
+  "created": "{title} created",
+  "deleted": "Paper deleted",
+  "removed": "Question removed",
+  "saved": "{file} saved",
+  "savedWithKey": "{file} saved with the answer key",
+  "added": {
+    "one": "{n} question added to {section}",
+    "other": "{n} questions added to {section}"
+  },
+  "deleteTitle": "Delete this paper?",
+  "deleteBody": "{title} and its sections will be deleted. The questions stay in your banks.",
+  "deleteConfirm": "Delete paper"
+}

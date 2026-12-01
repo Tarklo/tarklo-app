@@ -1,0 +1,18 @@
+{
+  "adds": "गुण बरोबर जुळतात",
+  "over": {
+    "one": "{n} गुण जास्त",
+    "other": "{n} गुण जास्त"
+  },
+  "toGo": {
+    "one": "{n} गुण बाकी",
+    "other": "{n} गुण बाकी"
+  },
+  "ofTotal": "{target} पैकी {total} गुण",
+  "semantic": "{target} पैकी {total} गुण. {easy} सोपे, {medium} मध्यम, {hard} कठीण.",
+  "easy": "{value} सोपे",
+  "medium": "{value} मध्यम",
+  "hard": "{value} कठीण",
+  "none": "अजून प्रश्न नाहीत",
+  "toAnswer": "सोडवायला {about}"
+}

@@ -2,6 +2,7 @@
 // sequences, group parts and working boxes. Pure, so the live preview and the PDF agree.
 
 import '../../../api/api.dart';
+import 'paper_text.dart';
 
 /// "A", "B", … "Z", then "AA".
 String upperLetter(int i) => i < 26 ? String.fromCharCode(65 + i) : '${upperLetter(i ~/ 26 - 1)}${upperLetter(i % 26)}';
@@ -141,7 +142,8 @@ String orderingKey(QuestionSummary q) {
   return [for (var i = 0; i < order.length; i++) upperLetter(at[i]!)].join(', ');
 }
 
-const sequenceLine = 'Write the correct sequence: ____________';
+// The lines below are printed on the paper, so they stay English like the PDF.
+const sequenceLine = 'Write the correct sequence: ____________'; // i18n-ignore
 
 // ---- Groups and working ----
 
@@ -151,7 +153,7 @@ String groupHeading(QuestionSummary q) => q.title.trim();
 /// Questions that ask for working get a ruled "Show your working" box on the paper.
 bool asksForWorking(QuestionSummary q) => q.working.policy != WorkingMode.none;
 
-const workingLabel = 'Show your working';
+const workingLabel = 'Show your working'; // i18n-ignore
 
 /// One line for lists and rows: a group's title (or its stimulus), blanks as "____".
 String listText(QuestionSummary q) {
@@ -165,5 +167,5 @@ String listText(QuestionSummary q) {
 /// A question's text for a list, with any blanks as "____".
 String plainText(String text) => text.replaceAll(_blankPattern, '____');
 
-/// "Group · 3 parts · 6 marks" pieces for a group; "" otherwise.
-String partsLabel(QuestionSummary q) => q.isGroup ? (q.children.length == 1 ? '1 part' : '${q.children.length} parts') : '';
+/// "1 part" / "3 parts" for a group; "" otherwise. Shown on screen, so in the language showing.
+String partsLabel(QuestionSummary q) => q.isGroup ? partsText(q.children.length) : '';
