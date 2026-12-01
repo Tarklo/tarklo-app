@@ -7,6 +7,9 @@ enum NotificationKind {
   post('post'),
   assignment('assignment'),
   zuro('zuro'),
+
+  /// A student's doubt (for a teacher) or a reply to one (for a student).
+  doubt('doubt'),
   system('system');
 
   const NotificationKind(this.wire);

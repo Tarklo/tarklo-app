@@ -46,8 +46,8 @@ class StudentShell extends StatelessWidget {
       sections: StudentSection.all,
       section: StudentSection.sectionFor(location),
       homePath: '/student',
-      actions: const [NotificationsBell(), _StudentAccount(phone: false)],
-      phoneActions: const [NotificationsBell(), _StudentAccount(phone: true)],
+      actions: const [NotificationsBell(student: true), _StudentAccount(phone: false)],
+      phoneActions: const [NotificationsBell(student: true), _StudentAccount(phone: true)],
       child: child,
     );
   }

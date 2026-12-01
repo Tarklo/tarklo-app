@@ -201,8 +201,8 @@ void main() {
       await pumpShell(tester, teacher: true, size: desktop);
       await tester.tap(find.byTooltip('Notifications'));
       await tester.pumpAndSettle();
-      expect(find.text('Nothing new.'), findsOneWidget);
-      expect(find.text('Hand-ins and reminders show up here.'), findsOneWidget);
+      expect(find.text('All caught up'), findsOneWidget);
+      expect(find.text('Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.'), findsOneWidget);
       await leave(tester);
 
       await pumpShell(tester, teacher: true, size: desktop, feed: null);
@@ -343,7 +343,7 @@ void main() {
       await tester.tap(find.byTooltip(l.notifications.title));
       await tester.pumpAndSettle();
       expect(find.text(l.notifications.emptyTitle), findsOneWidget);
-      expect(find.text(l.notifications.emptyBody), findsOneWidget);
+      expect(find.text(l.notifications.emptyTeacher), findsOneWidget);
       await leave(tester);
 
       await pumpShell(tester, teacher: false, size: phone, feed: null);

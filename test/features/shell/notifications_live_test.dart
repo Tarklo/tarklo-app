@@ -122,7 +122,7 @@ void main() {
       return (server, streams);
     }
 
-    testWidgets('a notification that arrives shows up without a reload, with a toast to open it', (tester) async {
+    testWidgets('a notification that arrives shows up without a reload, with a card to open it', (tester) async {
       final (server, streams) = await pumpBell(tester);
       expect(find.byTooltip('Notifications'), findsOneWidget);
       final loads = server.sent('GET /notifications').length;
@@ -132,20 +132,22 @@ void main() {
       await settle(tester);
       expect(server.sent('GET /notifications').length, loads + 1);
       expect(find.byTooltip('Notifications, 1 unread'), findsOneWidget);
+      // The dark arrival card, with Zuro's action.
       expect(find.text('Practice set ready: lens formula'), findsOneWidget);
-      expect(find.text('Open'), findsOneWidget);
+      expect(find.text('Review'), findsOneWidget);
+      expect(find.text('Dismiss'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 7));
     });
 
-    testWidgets('the first signal only fills the bell, without a toast', (tester) async {
+    testWidgets('the first signal only fills the bell, without a card', (tester) async {
       final (_, streams) = await pumpBell(tester);
       // The signal matches what the bell loaded: nothing to announce.
       streams.opened.single.add(const NotificationSignal(unread: 0, latestId: 4));
       await tester.pump();
       await settle(tester);
-      expect(find.text('Open'), findsNothing);
+      expect(find.text('Dismiss'), findsNothing);
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 7));

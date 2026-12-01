@@ -314,6 +314,7 @@ class _Translations$shell$ta extends Translations$shell$en {
 	@override late final _Translations$shell$account$ta account = _Translations$shell$account$ta._(_root);
 	@override late final _Translations$shell$nav$ta nav = _Translations$shell$nav$ta._(_root);
 	@override late final _Translations$shell$notifications$ta notifications = _Translations$shell$notifications$ta._(_root);
+	@override late final _Translations$shell$notificationsHelp$ta notificationsHelp = _Translations$shell$notificationsHelp$ta._(_root);
 	@override late final _Translations$shell$roles$ta roles = _Translations$shell$roles$ta._(_root);
 }
 
@@ -3397,9 +3398,72 @@ class _Translations$shell$notifications$ta extends Translations$shell$notificati
 	@override String unread({required Object n}) => 'அறிவிப்புகள், ${n} படிக்காதவை';
 	@override String get failedTitle => 'அறிவிப்புகளை ஏற்ற முடியவில்லை.';
 	@override String get failedBody => 'இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.';
-	@override String get emptyTitle => 'புதிதாக எதுவும் இல்லை.';
-	@override String get emptyBody => 'சமர்ப்பிப்புகளும் நினைவூட்டல்களும் இங்கே தோன்றும்.';
+	@override String get emptyTitle => 'எல்லாம் பார்த்தாகிவிட்டது';
 	@override String get open => 'திற';
+	@override String newCount({required Object n}) => '${n} புதியவை';
+	@override String get markAll => 'அனைத்தையும் படித்ததாகக் குறி';
+	@override String get markedAll => 'அனைத்தும் படித்ததாகக் குறிக்கப்பட்டன';
+	@override String get help => 'இவற்றின் பொருள்';
+	@override String get settings => 'அறிவிப்பு அமைப்புகள்';
+	@override late final _Translations$shell$notifications$tabs$ta tabs = _Translations$shell$notifications$tabs$ta._(_root);
+	@override late final _Translations$shell$notifications$groups$ta groups = _Translations$shell$notifications$groups$ta._(_root);
+	@override String get retry => 'மீண்டும் முயல்க';
+	@override String get emptyTeacher => 'இப்போது உங்கள் கவனம் தேவையில்லை. மதிப்பெண்கள் தயாரானாலோ மாணவர்கள் சிக்கிக்கொண்டாலோ Zuro சொல்லும்.';
+	@override String get emptyStudent => 'புதிதாக எதுவும் இல்லை. ஆசிரியர் பதில் சொன்னாலோ மதிப்பெண்கள் வந்தாலோ Pilo சொல்லும்.';
+	@override String get emptyTab => 'இங்கே எதுவும் இல்லை';
+	@override String get emptyTabBody => 'இந்தப் பட்டியலில் இப்போது எதுவும் இல்லை.';
+	@override String get older => 'பழையவற்றைப் பார்';
+	@override String get quiet => 'காலை 7 வரை அமைதி';
+	@override String get quietOn => 'காலை 7 வரை அமைதி · இயக்கத்தில்';
+	@override String get quietOnToast => 'காலை 7 வரை பாப்-அப் இல்லை. எல்லாம் இங்கே வந்து சேரும்.';
+	@override String get quietOffToast => 'பாப்-அப் மீண்டும் இயக்கத்தில்';
+	@override String get more => 'மேலும்';
+	@override String get markRead => 'படித்ததாகக் குறி';
+	@override String get markUnread => 'படிக்காததாகக் குறி';
+	@override String get remove => 'இதை நீக்கு';
+	@override String get removed => 'நீக்கப்பட்டது';
+	@override String get actionFailed => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.';
+	@override String get dismiss => 'மூடு';
+	@override String get close => 'மூடு';
+	@override String get justNow => 'இப்போது';
+	@override late final _Translations$shell$notifications$actions$ta actions = _Translations$shell$notifications$actions$ta._(_root);
+}
+
+// Path: shell.notificationsHelp
+class _Translations$shell$notificationsHelp$ta extends Translations$shell$notificationsHelp$en {
+	_Translations$shell$notificationsHelp$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get back => 'அறிவிப்புகளுக்குத் திரும்பு';
+	@override String get teacherIntro => 'ஒவ்வொரு வகை அறிவிப்புக்கும் தனி நிறம் உண்டு, படிப்பதற்கு முன்பே அது என்ன என்று ஒரே பார்வையில் தெரியும்.';
+	@override String get studentIntro => 'ஒவ்வொரு வகைக்கும் தனி நிறம் உண்டு, ஒரே பார்வையில் தெரியும்.';
+	@override String get zuro => 'Zuro';
+	@override String get zuroBody => 'Zuro முடித்த practice set-களும் வரைவுகளும். பார்க்கத் திறங்கள்; எதுவும் தானாகச் செயல்படாது.';
+	@override String get needsYou => 'உங்கள் கவனம் தேவை';
+	@override String get needsYouBody => 'மாணவர்களின் சந்தேகங்களும் தொடர் கேள்விகளும். இவை \'உங்கள் கவனம் தேவை\'யில் இருக்கும்.';
+	@override String get workIn => 'வந்த வேலை';
+	@override String get workInBody => 'சமர்ப்பிப்புகள் வரும்போதே.';
+	@override String get schedule => 'அட்டவணை';
+	@override String get scheduleBody => 'நினைவூட்டல்கள், கடைசி தேதிகள், அனுப்பிய மதிப்பெண்கள்.';
+	@override String get activity => 'வகுப்புச் செயல்பாடு';
+	@override String get activityBody => 'பதிவுகள், புதியவர்கள் மற்றும் மற்றவை.';
+	@override String get pilo => 'Pilo';
+	@override String get piloBody => 'Pilo-விடமிருந்து பயிற்சியும் உதவியும். ஒருபோதும் நச்சரிப்பு இல்லை.';
+	@override String get teachers => 'ஆசிரியர்கள்';
+	@override String get teachersBody => 'உங்கள் சந்தேகங்களுக்கான பதில்களும் புதிய வீட்டுப்பாடமும்.';
+	@override String get goodNews => 'நல்ல செய்தி';
+	@override String get goodNewsBody => 'மதிப்பெண்கள் வந்தன, கூடுதல் நேரம் கிடைத்தது.';
+	@override String get posts => 'வகுப்புப் பதிவுகள்';
+	@override String get postsBody => 'உங்கள் வகுப்புகளின் அறிவிப்புகள்.';
+	@override String get tipsTitle => 'தெரிந்துகொள்ள';
+	@override String get tipOpen => 'ஒன்றைத் திறந்தால் அது படித்ததாகும்.';
+	@override String get tipMenu => 'ஒன்றின் மீது … பயன்படுத்தி படிக்காததாகக் குறிக்கலாம் அல்லது நீக்கலாம்.';
+	@override String get tipQuiet => 'காலை 7 வரை அமைதி பாப்-அப்களை நிறுத்தும். எல்லாம் இங்கே வந்து சேரும்.';
+	@override String tipSettings({required Object place}) => 'மின்னஞ்சலில் எது வர வேண்டும் என்பதை ${place} → அறிவிப்புகளில் தேர்ந்தெடுங்கள்.';
+	@override String get placeTeacher => 'சுயவிவரமும் அமைப்புகளும்';
+	@override String get placeStudent => 'சுயவிவரம்';
 }
 
 // Path: shell.roles
@@ -5965,6 +6029,46 @@ class _Translations$reports$period$phrase$ta extends Translations$reports$period
 	@override String get w8 => 'கடந்த 2 மாதங்கள்';
 	@override String get w12 => 'இந்தப் பருவம்';
 	@override String get w26 => 'கடந்த 6 மாதங்கள்';
+}
+
+// Path: shell.notifications.tabs
+class _Translations$shell$notifications$tabs$ta extends Translations$shell$notifications$tabs$en {
+	_Translations$shell$notifications$tabs$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'அனைத்தும்';
+	@override String get needsYou => 'உங்கள் கவனம் தேவை';
+	@override String get toDo => 'செய்ய வேண்டியவை';
+	@override String get fromZuro => 'Zuro-விடமிருந்து';
+	@override String get fromPilo => 'Pilo-விடமிருந்து';
+}
+
+// Path: shell.notifications.groups
+class _Translations$shell$notifications$groups$ta extends Translations$shell$notifications$groups$en {
+	_Translations$shell$notifications$groups$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'இன்று';
+	@override String get yesterday => 'நேற்று';
+	@override String get earlier => 'முன்பு';
+}
+
+// Path: shell.notifications.actions
+class _Translations$shell$notifications$actions$ta extends Translations$shell$notifications$actions$en {
+	_Translations$shell$notifications$actions$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get review => 'பார்';
+	@override String get reply => 'பதில் சொல்';
+	@override String get start => 'தொடங்கு';
+	@override String get seeMarks => 'மதிப்பெண்கள் பார்';
+	@override String get openWork => 'திற';
 }
 
 // Path: student.classes.classwork
@@ -10690,9 +10794,75 @@ extension on TranslationsTa {
 			'shell.notifications.unread' => ({required Object n}) => 'அறிவிப்புகள், ${n} படிக்காதவை',
 			'shell.notifications.failedTitle' => 'அறிவிப்புகளை ஏற்ற முடியவில்லை.',
 			'shell.notifications.failedBody' => 'இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
-			'shell.notifications.emptyTitle' => 'புதிதாக எதுவும் இல்லை.',
-			'shell.notifications.emptyBody' => 'சமர்ப்பிப்புகளும் நினைவூட்டல்களும் இங்கே தோன்றும்.',
+			'shell.notifications.emptyTitle' => 'எல்லாம் பார்த்தாகிவிட்டது',
 			'shell.notifications.open' => 'திற',
+			'shell.notifications.newCount' => ({required Object n}) => '${n} புதியவை',
+			'shell.notifications.markAll' => 'அனைத்தையும் படித்ததாகக் குறி',
+			'shell.notifications.markedAll' => 'அனைத்தும் படித்ததாகக் குறிக்கப்பட்டன',
+			'shell.notifications.help' => 'இவற்றின் பொருள்',
+			'shell.notifications.settings' => 'அறிவிப்பு அமைப்புகள்',
+			'shell.notifications.tabs.all' => 'அனைத்தும்',
+			'shell.notifications.tabs.needsYou' => 'உங்கள் கவனம் தேவை',
+			'shell.notifications.tabs.toDo' => 'செய்ய வேண்டியவை',
+			'shell.notifications.tabs.fromZuro' => 'Zuro-விடமிருந்து',
+			'shell.notifications.tabs.fromPilo' => 'Pilo-விடமிருந்து',
+			'shell.notifications.groups.today' => 'இன்று',
+			'shell.notifications.groups.yesterday' => 'நேற்று',
+			'shell.notifications.groups.earlier' => 'முன்பு',
+			'shell.notifications.retry' => 'மீண்டும் முயல்க',
+			'shell.notifications.emptyTeacher' => 'இப்போது உங்கள் கவனம் தேவையில்லை. மதிப்பெண்கள் தயாரானாலோ மாணவர்கள் சிக்கிக்கொண்டாலோ Zuro சொல்லும்.',
+			'shell.notifications.emptyStudent' => 'புதிதாக எதுவும் இல்லை. ஆசிரியர் பதில் சொன்னாலோ மதிப்பெண்கள் வந்தாலோ Pilo சொல்லும்.',
+			'shell.notifications.emptyTab' => 'இங்கே எதுவும் இல்லை',
+			'shell.notifications.emptyTabBody' => 'இந்தப் பட்டியலில் இப்போது எதுவும் இல்லை.',
+			'shell.notifications.older' => 'பழையவற்றைப் பார்',
+			'shell.notifications.quiet' => 'காலை 7 வரை அமைதி',
+			'shell.notifications.quietOn' => 'காலை 7 வரை அமைதி · இயக்கத்தில்',
+			'shell.notifications.quietOnToast' => 'காலை 7 வரை பாப்-அப் இல்லை. எல்லாம் இங்கே வந்து சேரும்.',
+			'shell.notifications.quietOffToast' => 'பாப்-அப் மீண்டும் இயக்கத்தில்',
+			'shell.notifications.more' => 'மேலும்',
+			'shell.notifications.markRead' => 'படித்ததாகக் குறி',
+			'shell.notifications.markUnread' => 'படிக்காததாகக் குறி',
+			'shell.notifications.remove' => 'இதை நீக்கு',
+			'shell.notifications.removed' => 'நீக்கப்பட்டது',
+			'shell.notifications.actionFailed' => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.',
+			'shell.notifications.dismiss' => 'மூடு',
+			'shell.notifications.close' => 'மூடு',
+			'shell.notifications.justNow' => 'இப்போது',
+			'shell.notifications.actions.review' => 'பார்',
+			'shell.notifications.actions.reply' => 'பதில் சொல்',
+			'shell.notifications.actions.start' => 'தொடங்கு',
+			'shell.notifications.actions.seeMarks' => 'மதிப்பெண்கள் பார்',
+			'shell.notifications.actions.openWork' => 'திற',
+			'shell.notificationsHelp.back' => 'அறிவிப்புகளுக்குத் திரும்பு',
+			'shell.notificationsHelp.teacherIntro' => 'ஒவ்வொரு வகை அறிவிப்புக்கும் தனி நிறம் உண்டு, படிப்பதற்கு முன்பே அது என்ன என்று ஒரே பார்வையில் தெரியும்.',
+			'shell.notificationsHelp.studentIntro' => 'ஒவ்வொரு வகைக்கும் தனி நிறம் உண்டு, ஒரே பார்வையில் தெரியும்.',
+			'shell.notificationsHelp.zuro' => 'Zuro',
+			'shell.notificationsHelp.zuroBody' => 'Zuro முடித்த practice set-களும் வரைவுகளும். பார்க்கத் திறங்கள்; எதுவும் தானாகச் செயல்படாது.',
+			'shell.notificationsHelp.needsYou' => 'உங்கள் கவனம் தேவை',
+			'shell.notificationsHelp.needsYouBody' => 'மாணவர்களின் சந்தேகங்களும் தொடர் கேள்விகளும். இவை \'உங்கள் கவனம் தேவை\'யில் இருக்கும்.',
+			'shell.notificationsHelp.workIn' => 'வந்த வேலை',
+			_ => null,
+		} ?? switch (path) {
+			'shell.notificationsHelp.workInBody' => 'சமர்ப்பிப்புகள் வரும்போதே.',
+			'shell.notificationsHelp.schedule' => 'அட்டவணை',
+			'shell.notificationsHelp.scheduleBody' => 'நினைவூட்டல்கள், கடைசி தேதிகள், அனுப்பிய மதிப்பெண்கள்.',
+			'shell.notificationsHelp.activity' => 'வகுப்புச் செயல்பாடு',
+			'shell.notificationsHelp.activityBody' => 'பதிவுகள், புதியவர்கள் மற்றும் மற்றவை.',
+			'shell.notificationsHelp.pilo' => 'Pilo',
+			'shell.notificationsHelp.piloBody' => 'Pilo-விடமிருந்து பயிற்சியும் உதவியும். ஒருபோதும் நச்சரிப்பு இல்லை.',
+			'shell.notificationsHelp.teachers' => 'ஆசிரியர்கள்',
+			'shell.notificationsHelp.teachersBody' => 'உங்கள் சந்தேகங்களுக்கான பதில்களும் புதிய வீட்டுப்பாடமும்.',
+			'shell.notificationsHelp.goodNews' => 'நல்ல செய்தி',
+			'shell.notificationsHelp.goodNewsBody' => 'மதிப்பெண்கள் வந்தன, கூடுதல் நேரம் கிடைத்தது.',
+			'shell.notificationsHelp.posts' => 'வகுப்புப் பதிவுகள்',
+			'shell.notificationsHelp.postsBody' => 'உங்கள் வகுப்புகளின் அறிவிப்புகள்.',
+			'shell.notificationsHelp.tipsTitle' => 'தெரிந்துகொள்ள',
+			'shell.notificationsHelp.tipOpen' => 'ஒன்றைத் திறந்தால் அது படித்ததாகும்.',
+			'shell.notificationsHelp.tipMenu' => 'ஒன்றின் மீது … பயன்படுத்தி படிக்காததாகக் குறிக்கலாம் அல்லது நீக்கலாம்.',
+			'shell.notificationsHelp.tipQuiet' => 'காலை 7 வரை அமைதி பாப்-அப்களை நிறுத்தும். எல்லாம் இங்கே வந்து சேரும்.',
+			'shell.notificationsHelp.tipSettings' => ({required Object place}) => 'மின்னஞ்சலில் எது வர வேண்டும் என்பதை ${place} → அறிவிப்புகளில் தேர்ந்தெடுங்கள்.',
+			'shell.notificationsHelp.placeTeacher' => 'சுயவிவரமும் அமைப்புகளும்',
+			'shell.notificationsHelp.placeStudent' => 'சுயவிவரம்',
 			'shell.roles.teacher' => 'ஆசிரியர்',
 			'shell.roles.student' => 'மாணவர்',
 			'student.classes.classwork.emptyTitle' => 'இன்னும் வகுப்புப் பணி இல்லை',
@@ -10737,8 +10907,6 @@ extension on TranslationsTa {
 			'student.classes.join.found' => 'வகுப்பு கிடைத்தது',
 			'student.classes.join.sees' => ({required Object name, required Object teacher}) => '${name} வகுப்பின் வீட்டுப்பாடம் உங்களுக்குத் தெரியும்; ${teacher} உங்கள் வேலையையும் நீங்கள் அனுப்பும் சந்தேகங்களையும் பார்க்கலாம்.',
 			'student.classes.join.students' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${value} மாணவர்', other: '${value} மாணவர்கள்', ), 
-			_ => null,
-		} ?? switch (path) {
 			'student.classes.join.join' => 'சேர்',
 			'student.classes.join.joining' => 'சேர்கிறது…',
 			'student.classes.join.notMine' => 'இது என்னுடையது அல்ல',
@@ -11187,6 +11355,8 @@ extension on TranslationsTa {
 			'student.profile.notify.newHomework' => 'புதிய வீட்டுப்பாடம்',
 			'student.profile.notify.newHomeworkHelp' => 'ஆசிரியர் ஏதாவது கொடுக்கும்போது',
 			'student.profile.notify.dueTomorrow' => 'நாளை சமர்ப்பிக்க வேண்டும்',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.notify.dueTomorrowHelp' => 'முந்தைய நாள் ஒரு நினைவூட்டல்',
 			'student.profile.notify.marks' => 'மதிப்பெண்களும் கருத்துகளும்',
 			'student.profile.notify.marksHelp' => 'மதிப்பிடப்பட்ட வேலை திரும்பி வரும்போது',
@@ -11251,8 +11421,6 @@ extension on TranslationsTa {
 			'student.progress.activity.weekdays.1' => '',
 			'student.progress.activity.weekdays.2' => 'பு',
 			'student.progress.activity.weekdays.3' => '',
-			_ => null,
-		} ?? switch (path) {
 			'student.progress.activity.weekdays.4' => 'வெ',
 			'student.progress.activity.weekdays.5' => '',
 			'student.progress.activity.weekdays.6' => '',
@@ -11701,6 +11869,8 @@ extension on TranslationsTa {
 			'teacherProfile.notify.weekly.monday' => 'திங்கள், காலை 7 மணி',
 			'teacherProfile.notify.quiet' => 'அமைதி நேரம்',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => '${from} முதல் ${to} வரை அறிவிப்புகளோ மின்னஞ்சல்களோ இல்லை.',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.page.title' => 'சுயவிவரமும் அமைப்புகளும்',
 			'teacherProfile.page.sub' => 'உங்கள் விவரங்கள், Zuro உங்களுக்காக எப்படி வேலை செய்கிறது, நாங்கள் உங்களுக்கு என்ன மின்னஞ்சல் அனுப்புகிறோம், உங்கள் திட்டம்.',
 			'teacherProfile.page.loading' => 'உங்கள் அமைப்புகள் ஏற்றப்படுகின்றன…',
@@ -11765,8 +11935,6 @@ extension on TranslationsTa {
 			'teacherProfile.teaching.roundMarks' => 'மதிப்பெண்களை முழுமையாக்கு',
 			'teacherProfile.teaching.roundWhole' => 'முழு மதிப்பெண்கள்',
 			'teacherProfile.teaching.roundHalf' => 'அரை மதிப்பெண்கள்',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.teaching.lateWork' => 'தாமதமாகச் சமர்ப்பிக்கும் வேலை',
 			'teacherProfile.teaching.lateSeven' => '7 நாட்கள் வரை ஏற்று, தாமதம் எனக் குறி',
 			'teacherProfile.teaching.lateUntil' => 'நான் மூடும் வரை ஏற்றுக்கொள்',

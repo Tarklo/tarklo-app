@@ -316,6 +316,7 @@ class Translations$shell$en {
 	late final Translations$shell$account$en account = Translations$shell$account$en.internal(_root);
 	late final Translations$shell$nav$en nav = Translations$shell$nav$en.internal(_root);
 	late final Translations$shell$notifications$en notifications = Translations$shell$notifications$en.internal(_root);
+	late final Translations$shell$notificationsHelp$en notificationsHelp = Translations$shell$notificationsHelp$en.internal(_root);
 	late final Translations$shell$roles$en roles = Translations$shell$roles$en.internal(_root);
 }
 
@@ -6006,14 +6007,181 @@ class Translations$shell$notifications$en {
 	/// en: 'Check your connection and try again.'
 	String get failedBody => 'Check your connection and try again.';
 
-	/// en: 'Nothing new.'
-	String get emptyTitle => 'Nothing new.';
-
-	/// en: 'Hand-ins and reminders show up here.'
-	String get emptyBody => 'Hand-ins and reminders show up here.';
+	/// en: 'All caught up'
+	String get emptyTitle => 'All caught up';
 
 	/// en: 'Open'
 	String get open => 'Open';
+
+	/// en: '{n} new'
+	String newCount({required Object n}) => '${n} new';
+
+	/// en: 'Mark all read'
+	String get markAll => 'Mark all read';
+
+	/// en: 'All marked as read'
+	String get markedAll => 'All marked as read';
+
+	/// en: 'What these mean'
+	String get help => 'What these mean';
+
+	/// en: 'Notification settings'
+	String get settings => 'Notification settings';
+
+	late final Translations$shell$notifications$tabs$en tabs = Translations$shell$notifications$tabs$en.internal(_root);
+	late final Translations$shell$notifications$groups$en groups = Translations$shell$notifications$groups$en.internal(_root);
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
+
+	/// en: 'Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.'
+	String get emptyTeacher => 'Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.';
+
+	/// en: 'Nothing new. Pilo will tell you when your teacher replies or marks come back.'
+	String get emptyStudent => 'Nothing new. Pilo will tell you when your teacher replies or marks come back.';
+
+	/// en: 'Nothing here'
+	String get emptyTab => 'Nothing here';
+
+	/// en: 'Nothing in this list right now.'
+	String get emptyTabBody => 'Nothing in this list right now.';
+
+	/// en: 'See older'
+	String get older => 'See older';
+
+	/// en: 'Quiet until 7 am'
+	String get quiet => 'Quiet until 7 am';
+
+	/// en: 'Quiet until 7 am · on'
+	String get quietOn => 'Quiet until 7 am · on';
+
+	/// en: 'No pop-ups until 7 am. Everything still lands here.'
+	String get quietOnToast => 'No pop-ups until 7 am. Everything still lands here.';
+
+	/// en: 'Pop-ups are back on'
+	String get quietOffToast => 'Pop-ups are back on';
+
+	/// en: 'More'
+	String get more => 'More';
+
+	/// en: 'Mark as read'
+	String get markRead => 'Mark as read';
+
+	/// en: 'Mark as unread'
+	String get markUnread => 'Mark as unread';
+
+	/// en: 'Remove this one'
+	String get remove => 'Remove this one';
+
+	/// en: 'Removed'
+	String get removed => 'Removed';
+
+	/// en: 'That didn't work. Try again.'
+	String get actionFailed => 'That didn\'t work. Try again.';
+
+	/// en: 'Dismiss'
+	String get dismiss => 'Dismiss';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'just now'
+	String get justNow => 'just now';
+
+	late final Translations$shell$notifications$actions$en actions = Translations$shell$notifications$actions$en.internal(_root);
+}
+
+// Path: shell.notificationsHelp
+class Translations$shell$notificationsHelp$en {
+	Translations$shell$notificationsHelp$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Back to notifications'
+	String get back => 'Back to notifications';
+
+	/// en: 'Each kind of notification has its own colour, so you can tell at a glance what it is before you read it.'
+	String get teacherIntro => 'Each kind of notification has its own colour, so you can tell at a glance what it is before you read it.';
+
+	/// en: 'Each kind has its own colour, so you can tell at a glance what it is.'
+	String get studentIntro => 'Each kind has its own colour, so you can tell at a glance what it is.';
+
+	/// en: 'Zuro'
+	String get zuro => 'Zuro';
+
+	/// en: 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.'
+	String get zuroBody => 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.';
+
+	/// en: 'Needs you'
+	String get needsYou => 'Needs you';
+
+	/// en: 'Students' doubts and follow-ups. These sit under Needs you.'
+	String get needsYouBody => 'Students\' doubts and follow-ups. These sit under Needs you.';
+
+	/// en: 'Work in'
+	String get workIn => 'Work in';
+
+	/// en: 'Hand-ins as they arrive.'
+	String get workInBody => 'Hand-ins as they arrive.';
+
+	/// en: 'Schedule'
+	String get schedule => 'Schedule';
+
+	/// en: 'Reminders, deadlines and marks going out.'
+	String get scheduleBody => 'Reminders, deadlines and marks going out.';
+
+	/// en: 'Class activity'
+	String get activity => 'Class activity';
+
+	/// en: 'Posts, joins and everything else.'
+	String get activityBody => 'Posts, joins and everything else.';
+
+	/// en: 'Pilo'
+	String get pilo => 'Pilo';
+
+	/// en: 'Practice and help from Pilo. Never a nag.'
+	String get piloBody => 'Practice and help from Pilo. Never a nag.';
+
+	/// en: 'Teachers'
+	String get teachers => 'Teachers';
+
+	/// en: 'Replies to your doubts and new homework.'
+	String get teachersBody => 'Replies to your doubts and new homework.';
+
+	/// en: 'Good news'
+	String get goodNews => 'Good news';
+
+	/// en: 'Marks back and more time given.'
+	String get goodNewsBody => 'Marks back and more time given.';
+
+	/// en: 'Class posts'
+	String get posts => 'Class posts';
+
+	/// en: 'Announcements from your classes.'
+	String get postsBody => 'Announcements from your classes.';
+
+	/// en: 'Handy to know'
+	String get tipsTitle => 'Handy to know';
+
+	/// en: 'Opening an item marks it read.'
+	String get tipOpen => 'Opening an item marks it read.';
+
+	/// en: 'Use … on an item to mark it unread or remove it.'
+	String get tipMenu => 'Use … on an item to mark it unread or remove it.';
+
+	/// en: 'Quiet until 7 am pauses the pop-ups. Everything still lands here.'
+	String get tipQuiet => 'Quiet until 7 am pauses the pop-ups. Everything still lands here.';
+
+	/// en: 'Choose what reaches you by email in {place} → Notifications.'
+	String tipSettings({required Object place}) => 'Choose what reaches you by email in ${place} → Notifications.';
+
+	/// en: 'Profile and settings'
+	String get placeTeacher => 'Profile and settings';
+
+	/// en: 'Profile'
+	String get placeStudent => 'Profile';
 }
 
 // Path: shell.roles
@@ -10528,6 +10696,72 @@ class Translations$reports$period$phrase$en {
 
 	/// en: 'last 6 months'
 	String get w26 => 'last 6 months';
+}
+
+// Path: shell.notifications.tabs
+class Translations$shell$notifications$tabs$en {
+	Translations$shell$notifications$tabs$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'All'
+	String get all => 'All';
+
+	/// en: 'Needs you'
+	String get needsYou => 'Needs you';
+
+	/// en: 'To do'
+	String get toDo => 'To do';
+
+	/// en: 'From Zuro'
+	String get fromZuro => 'From Zuro';
+
+	/// en: 'From Pilo'
+	String get fromPilo => 'From Pilo';
+}
+
+// Path: shell.notifications.groups
+class Translations$shell$notifications$groups$en {
+	Translations$shell$notifications$groups$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+
+	/// en: 'Earlier'
+	String get earlier => 'Earlier';
+}
+
+// Path: shell.notifications.actions
+class Translations$shell$notifications$actions$en {
+	Translations$shell$notifications$actions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Review'
+	String get review => 'Review';
+
+	/// en: 'Reply'
+	String get reply => 'Reply';
+
+	/// en: 'Start'
+	String get start => 'Start';
+
+	/// en: 'See marks'
+	String get seeMarks => 'See marks';
+
+	/// en: 'Open'
+	String get openWork => 'Open';
 }
 
 // Path: student.classes.classwork
@@ -17296,9 +17530,75 @@ extension on Translations {
 			'shell.notifications.unread' => ({required Object n}) => 'Notifications, ${n} unread',
 			'shell.notifications.failedTitle' => 'Couldn\'t load notifications.',
 			'shell.notifications.failedBody' => 'Check your connection and try again.',
-			'shell.notifications.emptyTitle' => 'Nothing new.',
-			'shell.notifications.emptyBody' => 'Hand-ins and reminders show up here.',
+			'shell.notifications.emptyTitle' => 'All caught up',
 			'shell.notifications.open' => 'Open',
+			'shell.notifications.newCount' => ({required Object n}) => '${n} new',
+			'shell.notifications.markAll' => 'Mark all read',
+			'shell.notifications.markedAll' => 'All marked as read',
+			'shell.notifications.help' => 'What these mean',
+			'shell.notifications.settings' => 'Notification settings',
+			'shell.notifications.tabs.all' => 'All',
+			'shell.notifications.tabs.needsYou' => 'Needs you',
+			'shell.notifications.tabs.toDo' => 'To do',
+			'shell.notifications.tabs.fromZuro' => 'From Zuro',
+			'shell.notifications.tabs.fromPilo' => 'From Pilo',
+			'shell.notifications.groups.today' => 'Today',
+			'shell.notifications.groups.yesterday' => 'Yesterday',
+			'shell.notifications.groups.earlier' => 'Earlier',
+			'shell.notifications.retry' => 'Try again',
+			'shell.notifications.emptyTeacher' => 'Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.',
+			'shell.notifications.emptyStudent' => 'Nothing new. Pilo will tell you when your teacher replies or marks come back.',
+			'shell.notifications.emptyTab' => 'Nothing here',
+			'shell.notifications.emptyTabBody' => 'Nothing in this list right now.',
+			'shell.notifications.older' => 'See older',
+			'shell.notifications.quiet' => 'Quiet until 7 am',
+			'shell.notifications.quietOn' => 'Quiet until 7 am · on',
+			'shell.notifications.quietOnToast' => 'No pop-ups until 7 am. Everything still lands here.',
+			'shell.notifications.quietOffToast' => 'Pop-ups are back on',
+			'shell.notifications.more' => 'More',
+			'shell.notifications.markRead' => 'Mark as read',
+			'shell.notifications.markUnread' => 'Mark as unread',
+			'shell.notifications.remove' => 'Remove this one',
+			'shell.notifications.removed' => 'Removed',
+			'shell.notifications.actionFailed' => 'That didn\'t work. Try again.',
+			'shell.notifications.dismiss' => 'Dismiss',
+			'shell.notifications.close' => 'Close',
+			'shell.notifications.justNow' => 'just now',
+			'shell.notifications.actions.review' => 'Review',
+			'shell.notifications.actions.reply' => 'Reply',
+			'shell.notifications.actions.start' => 'Start',
+			'shell.notifications.actions.seeMarks' => 'See marks',
+			'shell.notifications.actions.openWork' => 'Open',
+			'shell.notificationsHelp.back' => 'Back to notifications',
+			'shell.notificationsHelp.teacherIntro' => 'Each kind of notification has its own colour, so you can tell at a glance what it is before you read it.',
+			'shell.notificationsHelp.studentIntro' => 'Each kind has its own colour, so you can tell at a glance what it is.',
+			'shell.notificationsHelp.zuro' => 'Zuro',
+			'shell.notificationsHelp.zuroBody' => 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.',
+			'shell.notificationsHelp.needsYou' => 'Needs you',
+			'shell.notificationsHelp.needsYouBody' => 'Students\' doubts and follow-ups. These sit under Needs you.',
+			'shell.notificationsHelp.workIn' => 'Work in',
+			_ => null,
+		} ?? switch (path) {
+			'shell.notificationsHelp.workInBody' => 'Hand-ins as they arrive.',
+			'shell.notificationsHelp.schedule' => 'Schedule',
+			'shell.notificationsHelp.scheduleBody' => 'Reminders, deadlines and marks going out.',
+			'shell.notificationsHelp.activity' => 'Class activity',
+			'shell.notificationsHelp.activityBody' => 'Posts, joins and everything else.',
+			'shell.notificationsHelp.pilo' => 'Pilo',
+			'shell.notificationsHelp.piloBody' => 'Practice and help from Pilo. Never a nag.',
+			'shell.notificationsHelp.teachers' => 'Teachers',
+			'shell.notificationsHelp.teachersBody' => 'Replies to your doubts and new homework.',
+			'shell.notificationsHelp.goodNews' => 'Good news',
+			'shell.notificationsHelp.goodNewsBody' => 'Marks back and more time given.',
+			'shell.notificationsHelp.posts' => 'Class posts',
+			'shell.notificationsHelp.postsBody' => 'Announcements from your classes.',
+			'shell.notificationsHelp.tipsTitle' => 'Handy to know',
+			'shell.notificationsHelp.tipOpen' => 'Opening an item marks it read.',
+			'shell.notificationsHelp.tipMenu' => 'Use … on an item to mark it unread or remove it.',
+			'shell.notificationsHelp.tipQuiet' => 'Quiet until 7 am pauses the pop-ups. Everything still lands here.',
+			'shell.notificationsHelp.tipSettings' => ({required Object place}) => 'Choose what reaches you by email in ${place} → Notifications.',
+			'shell.notificationsHelp.placeTeacher' => 'Profile and settings',
+			'shell.notificationsHelp.placeStudent' => 'Profile',
 			'shell.roles.teacher' => 'Teacher',
 			'shell.roles.student' => 'Student',
 			'student.classes.classwork.emptyTitle' => 'No classwork yet',
@@ -17343,8 +17643,6 @@ extension on Translations {
 			'student.classes.join.found' => 'Class found',
 			'student.classes.join.sees' => ({required Object name, required Object teacher}) => 'You\'ll see ${name}\'s homework, and ${teacher} sees your work and the doubts you send.',
 			'student.classes.join.students' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${value} student', other: '${value} students', ), 
-			_ => null,
-		} ?? switch (path) {
 			'student.classes.join.join' => 'Join',
 			'student.classes.join.joining' => 'Joining…',
 			'student.classes.join.notMine' => 'Not mine',
@@ -17793,6 +18091,8 @@ extension on Translations {
 			'student.profile.notify.newHomework' => 'New homework',
 			'student.profile.notify.newHomeworkHelp' => 'When a teacher sets something',
 			'student.profile.notify.dueTomorrow' => 'Due tomorrow',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.notify.dueTomorrowHelp' => 'A reminder the day before',
 			'student.profile.notify.marks' => 'Marks and feedback',
 			'student.profile.notify.marksHelp' => 'When marked work comes back',
@@ -17857,8 +18157,6 @@ extension on Translations {
 			'student.progress.activity.weekdays.1' => '',
 			'student.progress.activity.weekdays.2' => 'W',
 			'student.progress.activity.weekdays.3' => '',
-			_ => null,
-		} ?? switch (path) {
 			'student.progress.activity.weekdays.4' => 'F',
 			'student.progress.activity.weekdays.5' => '',
 			'student.progress.activity.weekdays.6' => '',
@@ -18307,6 +18605,8 @@ extension on Translations {
 			'teacherProfile.notify.weekly.monday' => 'Monday, 7 am',
 			'teacherProfile.notify.quiet' => 'Quiet hours',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => 'No notifications or emails between ${from} and ${to}.',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.page.title' => 'Profile and settings',
 			'teacherProfile.page.sub' => 'Your details, how Zuro works for you, what we email you, and your plan.',
 			'teacherProfile.page.loading' => 'Loading your settings…',
@@ -18371,8 +18671,6 @@ extension on Translations {
 			'teacherProfile.teaching.roundMarks' => 'Round marks to',
 			'teacherProfile.teaching.roundWhole' => 'Whole marks',
 			'teacherProfile.teaching.roundHalf' => 'Half marks',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.teaching.lateWork' => 'Late work',
 			'teacherProfile.teaching.lateSeven' => 'Accept for 7 days, marked late',
 			'teacherProfile.teaching.lateUntil' => 'Accept until I close it',

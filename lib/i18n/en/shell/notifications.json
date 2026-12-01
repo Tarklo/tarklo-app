@@ -3,7 +3,49 @@
   "unread": "Notifications, {n} unread",
   "failedTitle": "Couldn't load notifications.",
   "failedBody": "Check your connection and try again.",
-  "emptyTitle": "Nothing new.",
-  "emptyBody": "Hand-ins and reminders show up here.",
-  "open": "Open"
+  "emptyTitle": "All caught up",
+  "open": "Open",
+  "newCount": "{n} new",
+  "markAll": "Mark all read",
+  "markedAll": "All marked as read",
+  "help": "What these mean",
+  "settings": "Notification settings",
+  "tabs": {
+    "all": "All",
+    "needsYou": "Needs you",
+    "toDo": "To do",
+    "fromZuro": "From Zuro",
+    "fromPilo": "From Pilo"
+  },
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier"
+  },
+  "retry": "Try again",
+  "emptyTeacher": "Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.",
+  "emptyStudent": "Nothing new. Pilo will tell you when your teacher replies or marks come back.",
+  "emptyTab": "Nothing here",
+  "emptyTabBody": "Nothing in this list right now.",
+  "older": "See older",
+  "quiet": "Quiet until 7 am",
+  "quietOn": "Quiet until 7 am · on",
+  "quietOnToast": "No pop-ups until 7 am. Everything still lands here.",
+  "quietOffToast": "Pop-ups are back on",
+  "more": "More",
+  "markRead": "Mark as read",
+  "markUnread": "Mark as unread",
+  "remove": "Remove this one",
+  "removed": "Removed",
+  "actionFailed": "That didn't work. Try again.",
+  "dismiss": "Dismiss",
+  "close": "Close",
+  "justNow": "just now",
+  "actions": {
+    "review": "Review",
+    "reply": "Reply",
+    "start": "Start",
+    "seeMarks": "See marks",
+    "openWork": "Open"
+  }
 }

@@ -314,6 +314,7 @@ class _Translations$shell$hi extends Translations$shell$en {
 	@override late final _Translations$shell$account$hi account = _Translations$shell$account$hi._(_root);
 	@override late final _Translations$shell$nav$hi nav = _Translations$shell$nav$hi._(_root);
 	@override late final _Translations$shell$notifications$hi notifications = _Translations$shell$notifications$hi._(_root);
+	@override late final _Translations$shell$notificationsHelp$hi notificationsHelp = _Translations$shell$notificationsHelp$hi._(_root);
 	@override late final _Translations$shell$roles$hi roles = _Translations$shell$roles$hi._(_root);
 }
 
@@ -3394,12 +3395,75 @@ class _Translations$shell$notifications$hi extends Translations$shell$notificati
 
 	// Translations
 	@override String get title => 'सूचनाएँ';
-	@override String unread({required Object n}) => 'सूचनाएँ, ${n} अपठित';
+	@override String unread({required Object n}) => 'सूचनाएँ, ${n} अनपढ़ी';
 	@override String get failedTitle => 'सूचनाएँ लोड नहीं हो सकीं।';
 	@override String get failedBody => 'अपना कनेक्शन जाँचें और फिर कोशिश करें।';
-	@override String get emptyTitle => 'कुछ नया नहीं।';
-	@override String get emptyBody => 'जमा किया गया काम और रिमाइंडर यहाँ दिखेंगे।';
+	@override String get emptyTitle => 'सब देख लिया';
 	@override String get open => 'खोलें';
+	@override String newCount({required Object n}) => '${n} नई';
+	@override String get markAll => 'सब पढ़ी हुई करें';
+	@override String get markedAll => 'सब पढ़ी हुई हो गईं';
+	@override String get help => 'इनका मतलब';
+	@override String get settings => 'सूचना सेटिंग्स';
+	@override late final _Translations$shell$notifications$tabs$hi tabs = _Translations$shell$notifications$tabs$hi._(_root);
+	@override late final _Translations$shell$notifications$groups$hi groups = _Translations$shell$notifications$groups$hi._(_root);
+	@override String get retry => 'फिर कोशिश करें';
+	@override String get emptyTeacher => 'अभी आपकी ज़रूरत नहीं है। जब अंक तैयार होंगे या छात्र अटकेंगे, Zuro आपको बताएगा।';
+	@override String get emptyStudent => 'कुछ नया नहीं। जब टीचर जवाब दें या अंक आएँ, Pilo आपको बताएगा।';
+	@override String get emptyTab => 'यहाँ कुछ नहीं';
+	@override String get emptyTabBody => 'इस सूची में अभी कुछ नहीं है।';
+	@override String get older => 'पुरानी देखें';
+	@override String get quiet => 'सुबह 7 बजे तक शांत';
+	@override String get quietOn => 'सुबह 7 बजे तक शांत · चालू';
+	@override String get quietOnToast => 'सुबह 7 बजे तक कोई पॉप-अप नहीं। सब कुछ यहाँ आता रहेगा।';
+	@override String get quietOffToast => 'पॉप-अप फिर से चालू';
+	@override String get more => 'और';
+	@override String get markRead => 'पढ़ी हुई करें';
+	@override String get markUnread => 'अनपढ़ी करें';
+	@override String get remove => 'इसे हटाएँ';
+	@override String get removed => 'हटा दी';
+	@override String get actionFailed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+	@override String get dismiss => 'हटाएँ';
+	@override String get close => 'बंद करें';
+	@override String get justNow => 'अभी';
+	@override late final _Translations$shell$notifications$actions$hi actions = _Translations$shell$notifications$actions$hi._(_root);
+}
+
+// Path: shell.notificationsHelp
+class _Translations$shell$notificationsHelp$hi extends Translations$shell$notificationsHelp$en {
+	_Translations$shell$notificationsHelp$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get back => 'सूचनाओं पर वापस';
+	@override String get teacherIntro => 'हर तरह की सूचना का अपना रंग है, ताकि पढ़ने से पहले ही आप एक नज़र में समझ जाएँ कि वह क्या है।';
+	@override String get studentIntro => 'हर तरह की सूचना का अपना रंग है, ताकि आप एक नज़र में समझ जाएँ।';
+	@override String get zuro => 'Zuro';
+	@override String get zuroBody => 'Zuro के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।';
+	@override String get needsYou => 'आपकी ज़रूरत';
+	@override String get needsYouBody => 'छात्रों के डाउट और उनके फ़ॉलो-अप। ये \'आपकी ज़रूरत\' में रहते हैं।';
+	@override String get workIn => 'जमा हुआ काम';
+	@override String get workInBody => 'जैसे-जैसे काम जमा होता है।';
+	@override String get schedule => 'समय-सारणी';
+	@override String get scheduleBody => 'रिमाइंडर, आख़िरी तारीख़ें और भेजे गए अंक।';
+	@override String get activity => 'कक्षा की गतिविधि';
+	@override String get activityBody => 'पोस्ट, नए सदस्य और बाकी सब।';
+	@override String get pilo => 'Pilo';
+	@override String get piloBody => 'Pilo से अभ्यास और मदद। कभी टोका-टाकी नहीं।';
+	@override String get teachers => 'टीचर';
+	@override String get teachersBody => 'आपके डाउट के जवाब और नया होमवर्क।';
+	@override String get goodNews => 'अच्छी ख़बर';
+	@override String get goodNewsBody => 'अंक आ गए और ज़्यादा समय मिला।';
+	@override String get posts => 'कक्षा की पोस्ट';
+	@override String get postsBody => 'आपकी कक्षाओं की घोषणाएँ।';
+	@override String get tipsTitle => 'काम की बातें';
+	@override String get tipOpen => 'किसी सूचना को खोलने पर वह पढ़ी हुई हो जाती है।';
+	@override String get tipMenu => 'किसी सूचना पर … से उसे अनपढ़ी करें या हटाएँ।';
+	@override String get tipQuiet => 'सुबह 7 बजे तक शांत पॉप-अप रोक देता है। सब कुछ यहाँ आता रहता है।';
+	@override String tipSettings({required Object place}) => 'ईमेल पर क्या आए, यह ${place} → सूचनाएँ में चुनें।';
+	@override String get placeTeacher => 'प्रोफ़ाइल और सेटिंग्स';
+	@override String get placeStudent => 'प्रोफ़ाइल';
 }
 
 // Path: shell.roles
@@ -5965,6 +6029,46 @@ class _Translations$reports$period$phrase$hi extends Translations$reports$period
 	@override String get w8 => 'पिछले 2 महीने';
 	@override String get w12 => 'इस सत्र';
 	@override String get w26 => 'पिछले 6 महीने';
+}
+
+// Path: shell.notifications.tabs
+class _Translations$shell$notifications$tabs$hi extends Translations$shell$notifications$tabs$en {
+	_Translations$shell$notifications$tabs$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'सब';
+	@override String get needsYou => 'आपकी ज़रूरत';
+	@override String get toDo => 'करना है';
+	@override String get fromZuro => 'Zuro से';
+	@override String get fromPilo => 'Pilo से';
+}
+
+// Path: shell.notifications.groups
+class _Translations$shell$notifications$groups$hi extends Translations$shell$notifications$groups$en {
+	_Translations$shell$notifications$groups$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'आज';
+	@override String get yesterday => 'कल';
+	@override String get earlier => 'पहले';
+}
+
+// Path: shell.notifications.actions
+class _Translations$shell$notifications$actions$hi extends Translations$shell$notifications$actions$en {
+	_Translations$shell$notifications$actions$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get review => 'देखें';
+	@override String get reply => 'जवाब दें';
+	@override String get start => 'शुरू करें';
+	@override String get seeMarks => 'अंक देखें';
+	@override String get openWork => 'खोलें';
 }
 
 // Path: student.classes.classwork
@@ -10687,12 +10791,78 @@ extension on TranslationsHi {
 			'shell.nav.progress' => 'प्रगति',
 			'shell.nav.home' => 'Tarklo, आज के पेज पर जाएँ',
 			'shell.notifications.title' => 'सूचनाएँ',
-			'shell.notifications.unread' => ({required Object n}) => 'सूचनाएँ, ${n} अपठित',
+			'shell.notifications.unread' => ({required Object n}) => 'सूचनाएँ, ${n} अनपढ़ी',
 			'shell.notifications.failedTitle' => 'सूचनाएँ लोड नहीं हो सकीं।',
 			'shell.notifications.failedBody' => 'अपना कनेक्शन जाँचें और फिर कोशिश करें।',
-			'shell.notifications.emptyTitle' => 'कुछ नया नहीं।',
-			'shell.notifications.emptyBody' => 'जमा किया गया काम और रिमाइंडर यहाँ दिखेंगे।',
+			'shell.notifications.emptyTitle' => 'सब देख लिया',
 			'shell.notifications.open' => 'खोलें',
+			'shell.notifications.newCount' => ({required Object n}) => '${n} नई',
+			'shell.notifications.markAll' => 'सब पढ़ी हुई करें',
+			'shell.notifications.markedAll' => 'सब पढ़ी हुई हो गईं',
+			'shell.notifications.help' => 'इनका मतलब',
+			'shell.notifications.settings' => 'सूचना सेटिंग्स',
+			'shell.notifications.tabs.all' => 'सब',
+			'shell.notifications.tabs.needsYou' => 'आपकी ज़रूरत',
+			'shell.notifications.tabs.toDo' => 'करना है',
+			'shell.notifications.tabs.fromZuro' => 'Zuro से',
+			'shell.notifications.tabs.fromPilo' => 'Pilo से',
+			'shell.notifications.groups.today' => 'आज',
+			'shell.notifications.groups.yesterday' => 'कल',
+			'shell.notifications.groups.earlier' => 'पहले',
+			'shell.notifications.retry' => 'फिर कोशिश करें',
+			'shell.notifications.emptyTeacher' => 'अभी आपकी ज़रूरत नहीं है। जब अंक तैयार होंगे या छात्र अटकेंगे, Zuro आपको बताएगा।',
+			'shell.notifications.emptyStudent' => 'कुछ नया नहीं। जब टीचर जवाब दें या अंक आएँ, Pilo आपको बताएगा।',
+			'shell.notifications.emptyTab' => 'यहाँ कुछ नहीं',
+			'shell.notifications.emptyTabBody' => 'इस सूची में अभी कुछ नहीं है।',
+			'shell.notifications.older' => 'पुरानी देखें',
+			'shell.notifications.quiet' => 'सुबह 7 बजे तक शांत',
+			'shell.notifications.quietOn' => 'सुबह 7 बजे तक शांत · चालू',
+			'shell.notifications.quietOnToast' => 'सुबह 7 बजे तक कोई पॉप-अप नहीं। सब कुछ यहाँ आता रहेगा।',
+			'shell.notifications.quietOffToast' => 'पॉप-अप फिर से चालू',
+			'shell.notifications.more' => 'और',
+			'shell.notifications.markRead' => 'पढ़ी हुई करें',
+			'shell.notifications.markUnread' => 'अनपढ़ी करें',
+			'shell.notifications.remove' => 'इसे हटाएँ',
+			'shell.notifications.removed' => 'हटा दी',
+			'shell.notifications.actionFailed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
+			'shell.notifications.dismiss' => 'हटाएँ',
+			'shell.notifications.close' => 'बंद करें',
+			'shell.notifications.justNow' => 'अभी',
+			'shell.notifications.actions.review' => 'देखें',
+			'shell.notifications.actions.reply' => 'जवाब दें',
+			'shell.notifications.actions.start' => 'शुरू करें',
+			'shell.notifications.actions.seeMarks' => 'अंक देखें',
+			'shell.notifications.actions.openWork' => 'खोलें',
+			'shell.notificationsHelp.back' => 'सूचनाओं पर वापस',
+			'shell.notificationsHelp.teacherIntro' => 'हर तरह की सूचना का अपना रंग है, ताकि पढ़ने से पहले ही आप एक नज़र में समझ जाएँ कि वह क्या है।',
+			'shell.notificationsHelp.studentIntro' => 'हर तरह की सूचना का अपना रंग है, ताकि आप एक नज़र में समझ जाएँ।',
+			'shell.notificationsHelp.zuro' => 'Zuro',
+			'shell.notificationsHelp.zuroBody' => 'Zuro के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।',
+			'shell.notificationsHelp.needsYou' => 'आपकी ज़रूरत',
+			'shell.notificationsHelp.needsYouBody' => 'छात्रों के डाउट और उनके फ़ॉलो-अप। ये \'आपकी ज़रूरत\' में रहते हैं।',
+			'shell.notificationsHelp.workIn' => 'जमा हुआ काम',
+			_ => null,
+		} ?? switch (path) {
+			'shell.notificationsHelp.workInBody' => 'जैसे-जैसे काम जमा होता है।',
+			'shell.notificationsHelp.schedule' => 'समय-सारणी',
+			'shell.notificationsHelp.scheduleBody' => 'रिमाइंडर, आख़िरी तारीख़ें और भेजे गए अंक।',
+			'shell.notificationsHelp.activity' => 'कक्षा की गतिविधि',
+			'shell.notificationsHelp.activityBody' => 'पोस्ट, नए सदस्य और बाकी सब।',
+			'shell.notificationsHelp.pilo' => 'Pilo',
+			'shell.notificationsHelp.piloBody' => 'Pilo से अभ्यास और मदद। कभी टोका-टाकी नहीं।',
+			'shell.notificationsHelp.teachers' => 'टीचर',
+			'shell.notificationsHelp.teachersBody' => 'आपके डाउट के जवाब और नया होमवर्क।',
+			'shell.notificationsHelp.goodNews' => 'अच्छी ख़बर',
+			'shell.notificationsHelp.goodNewsBody' => 'अंक आ गए और ज़्यादा समय मिला।',
+			'shell.notificationsHelp.posts' => 'कक्षा की पोस्ट',
+			'shell.notificationsHelp.postsBody' => 'आपकी कक्षाओं की घोषणाएँ।',
+			'shell.notificationsHelp.tipsTitle' => 'काम की बातें',
+			'shell.notificationsHelp.tipOpen' => 'किसी सूचना को खोलने पर वह पढ़ी हुई हो जाती है।',
+			'shell.notificationsHelp.tipMenu' => 'किसी सूचना पर … से उसे अनपढ़ी करें या हटाएँ।',
+			'shell.notificationsHelp.tipQuiet' => 'सुबह 7 बजे तक शांत पॉप-अप रोक देता है। सब कुछ यहाँ आता रहता है।',
+			'shell.notificationsHelp.tipSettings' => ({required Object place}) => 'ईमेल पर क्या आए, यह ${place} → सूचनाएँ में चुनें।',
+			'shell.notificationsHelp.placeTeacher' => 'प्रोफ़ाइल और सेटिंग्स',
+			'shell.notificationsHelp.placeStudent' => 'प्रोफ़ाइल',
 			'shell.roles.teacher' => 'शिक्षक',
 			'shell.roles.student' => 'छात्र',
 			'student.classes.classwork.emptyTitle' => 'अभी कोई क्लासवर्क नहीं',
@@ -10737,8 +10907,6 @@ extension on TranslationsHi {
 			'student.classes.join.found' => 'कक्षा मिल गई',
 			'student.classes.join.sees' => ({required Object name, required Object teacher}) => 'आपको ${name} का होमवर्क दिखेगा, और ${teacher} आपका काम और आपके भेजे सवाल देख पाएँगे।',
 			'student.classes.join.students' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${value} छात्र', other: '${value} छात्र', ), 
-			_ => null,
-		} ?? switch (path) {
 			'student.classes.join.join' => 'जुड़ें',
 			'student.classes.join.joining' => 'जुड़ रहे हैं…',
 			'student.classes.join.notMine' => 'यह मेरी नहीं है',
@@ -11187,6 +11355,8 @@ extension on TranslationsHi {
 			'student.profile.notify.newHomework' => 'नया होमवर्क',
 			'student.profile.notify.newHomeworkHelp' => 'जब कोई शिक्षक कुछ देते हैं',
 			'student.profile.notify.dueTomorrow' => 'कल जमा करना है',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.notify.dueTomorrowHelp' => 'एक दिन पहले याद दिलाना',
 			'student.profile.notify.marks' => 'अंक और फ़ीडबैक',
 			'student.profile.notify.marksHelp' => 'जब जाँचा हुआ काम वापस आता है',
@@ -11251,8 +11421,6 @@ extension on TranslationsHi {
 			'student.progress.activity.weekdays.1' => '',
 			'student.progress.activity.weekdays.2' => 'बु',
 			'student.progress.activity.weekdays.3' => '',
-			_ => null,
-		} ?? switch (path) {
 			'student.progress.activity.weekdays.4' => 'शु',
 			'student.progress.activity.weekdays.5' => '',
 			'student.progress.activity.weekdays.6' => '',
@@ -11701,6 +11869,8 @@ extension on TranslationsHi {
 			'teacherProfile.notify.weekly.monday' => 'सोमवार, सुबह 7 बजे',
 			'teacherProfile.notify.quiet' => 'शांत घंटे',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => '${from} से ${to} के बीच कोई सूचना या ईमेल नहीं।',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.page.title' => 'प्रोफ़ाइल और सेटिंग्स',
 			'teacherProfile.page.sub' => 'आपके विवरण, Zuro आपके लिए कैसे काम करता है, हम आपको क्या ईमेल करते हैं, और आपका प्लान।',
 			'teacherProfile.page.loading' => 'आपकी सेटिंग्स लोड हो रही हैं…',
@@ -11765,8 +11935,6 @@ extension on TranslationsHi {
 			'teacherProfile.teaching.roundMarks' => 'अंक राउंड करें',
 			'teacherProfile.teaching.roundWhole' => 'पूरे अंक',
 			'teacherProfile.teaching.roundHalf' => 'आधे अंक',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.teaching.lateWork' => 'देर से जमा काम',
 			'teacherProfile.teaching.lateSeven' => '7 दिन तक लें, देर से जमा चिह्नित करके',
 			'teacherProfile.teaching.lateUntil' => 'मेरे बंद करने तक लें',

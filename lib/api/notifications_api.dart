@@ -17,6 +17,12 @@ class NotificationsApi {
   /// Marks [ids] as read; null or empty marks every notification read.
   Future<void> markRead({List<int>? ids}) => postNoContent(_dio, '/notifications/read', body: {'ids': ?ids});
 
+  /// Marks [ids] unread again.
+  Future<void> markUnread(List<int> ids) => postNoContent(_dio, '/notifications/unread', body: {'ids': ids});
+
+  /// Removes one notification.
+  Future<void> remove(int id) => deleteJson(_dio, '/notifications/$id');
+
   /// The bell's live updates: one signal at once, then one whenever a notification arrives or
   /// the unread count changes. The server ends the stream every few minutes; reconnect then
   /// ([NotificationsLive] does).
