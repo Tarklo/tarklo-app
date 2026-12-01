@@ -4,5 +4,6 @@
   "failedTitle": "Couldn't load notifications.",
   "failedBody": "Check your connection and try again.",
   "emptyTitle": "Nothing new.",
-  "emptyBody": "Hand-ins and reminders show up here."
+  "emptyBody": "Hand-ins and reminders show up here.",
+  "open": "Open"
 }

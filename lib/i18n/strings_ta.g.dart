@@ -3389,6 +3389,7 @@ class _Translations$shell$notifications$ta extends Translations$shell$notificati
 	@override String get failedBody => 'இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.';
 	@override String get emptyTitle => 'புதிதாக எதுவும் இல்லை.';
 	@override String get emptyBody => 'சமர்ப்பிப்புகளும் நினைவூட்டல்களும் இங்கே தோன்றும்.';
+	@override String get open => 'திற';
 }
 
 // Path: shell.roles
@@ -10671,6 +10672,7 @@ extension on TranslationsTa {
 			'shell.notifications.failedBody' => 'இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'shell.notifications.emptyTitle' => 'புதிதாக எதுவும் இல்லை.',
 			'shell.notifications.emptyBody' => 'சமர்ப்பிப்புகளும் நினைவூட்டல்களும் இங்கே தோன்றும்.',
+			'shell.notifications.open' => 'திற',
 			'shell.roles.teacher' => 'ஆசிரியர்',
 			'shell.roles.student' => 'மாணவர்',
 			'student.classes.classwork.emptyTitle' => 'இன்னும் வகுப்புப் பணி இல்லை',
@@ -10725,9 +10727,9 @@ extension on TranslationsTa {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'குறியீட்டு எழுத்து ${n}',
 			'student.classes.kinds.practice' => 'பயிற்சி',
 			'student.classes.kinds.worksheet' => 'பணித்தாள்',
-			'student.classes.kinds.test' => 'தேர்வு',
 			_ => null,
 		} ?? switch (path) {
+			'student.classes.kinds.test' => 'தேர்வு',
 			'student.classes.kinds.quiz' => 'வினாடி வினா',
 			'student.classes.kinds.practiceSet' => 'பயிற்சித் தொகுப்பு',
 			'student.classes.leave.title' => ({required Object title}) => '${title} வகுப்பிலிருந்து வெளியேறவா?',
@@ -11239,9 +11241,9 @@ extension on TranslationsTa {
 			'student.progress.chapters.empty' => 'உங்கள் சில வேலைகள் மதிப்பிடப்பட்டதும் பாடப்பகுதிகள் இங்கே தெரியும்.',
 			'student.progress.chapters.practise' => 'Pilo உடன் பயிற்சி செய்யுங்கள்',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo இன்னும் இணைக்கப்படவில்லை, அதனால் ${chapter} பற்றிய பயிற்சித் தொகுப்பை உருவாக்க முடியாது. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியிலிருந்து அவரிடம் கேளுங்கள்.',
-			'student.progress.errors.load' => 'உங்கள் முன்னேற்றத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			_ => null,
 		} ?? switch (path) {
+			'student.progress.errors.load' => 'உங்கள் முன்னேற்றத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.errors.goal' => 'உங்கள் இலக்கைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.errors.family' => 'அதைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.family.title' => 'குடும்பத்துடன் பகிருங்கள்',
@@ -11753,9 +11755,9 @@ extension on TranslationsTa {
 			'teacherProfile.zuro.language' => 'Zuro மொழி',
 			'teacherProfile.zuro.languageHelp' => 'பதில்களுக்கும் குரலுக்கும். நீங்கள் எந்த மொழியிலும் பேசலாம்.',
 			'teacherProfile.zuro.langEn' => 'ஆங்கிலம்',
-			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			_ => null,
 		} ?? switch (path) {
+			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'இந்தி',
 			'teacherProfile.zuro.readBack' => 'ஒவ்வொரு மாற்றத்துக்கும் முன் திரும்பச் சொல்வது',
 			'teacherProfile.zuro.readBackHelp' => 'Zuro எதை உருவாக்கும், அனுப்பும் அல்லது மதிப்பிடும் என்று சொல்லி, உங்கள் சம்மதத்துக்காகக் காத்திருக்கும். எப்போதும் இயக்கத்தில்.',

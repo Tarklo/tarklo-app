@@ -5981,6 +5981,9 @@ class Translations$shell$notifications$en {
 
 	/// en: 'Hand-ins and reminders show up here.'
 	String get emptyBody => 'Hand-ins and reminders show up here.';
+
+	/// en: 'Open'
+	String get open => 'Open';
 }
 
 // Path: shell.roles
@@ -17255,6 +17258,7 @@ extension on Translations {
 			'shell.notifications.failedBody' => 'Check your connection and try again.',
 			'shell.notifications.emptyTitle' => 'Nothing new.',
 			'shell.notifications.emptyBody' => 'Hand-ins and reminders show up here.',
+			'shell.notifications.open' => 'Open',
 			'shell.roles.teacher' => 'Teacher',
 			'shell.roles.student' => 'Student',
 			'student.classes.classwork.emptyTitle' => 'No classwork yet',
@@ -17309,9 +17313,9 @@ extension on Translations {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'Code letter ${n}',
 			'student.classes.kinds.practice' => 'Practice',
 			'student.classes.kinds.worksheet' => 'Worksheet',
-			'student.classes.kinds.test' => 'Test',
 			_ => null,
 		} ?? switch (path) {
+			'student.classes.kinds.test' => 'Test',
 			'student.classes.kinds.quiz' => 'Quiz',
 			'student.classes.kinds.practiceSet' => 'Practice set',
 			'student.classes.leave.title' => ({required Object title}) => 'Leave ${title}?',
@@ -17823,9 +17827,9 @@ extension on Translations {
 			'student.progress.chapters.empty' => 'Chapters show here once some of your work is marked.',
 			'student.progress.chapters.practise' => 'Practise with Pilo',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.',
-			'student.progress.errors.load' => 'Couldn\'t load your progress. Check your connection and try again.',
 			_ => null,
 		} ?? switch (path) {
+			'student.progress.errors.load' => 'Couldn\'t load your progress. Check your connection and try again.',
 			'student.progress.errors.goal' => 'Couldn\'t save your goal. Check your connection and try again.',
 			'student.progress.errors.family' => 'Couldn\'t save that. Check your connection and try again.',
 			'student.progress.family.title' => 'Share with my family',
@@ -18337,9 +18341,9 @@ extension on Translations {
 			'teacherProfile.zuro.language' => 'Zuro’s language',
 			'teacherProfile.zuro.languageHelp' => 'For replies and voice. You can still speak any language.',
 			'teacherProfile.zuro.langEn' => 'English',
-			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			_ => null,
 		} ?? switch (path) {
+			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'Hindi',
 			'teacherProfile.zuro.readBack' => 'Read back before every change',
 			'teacherProfile.zuro.readBackHelp' => 'Zuro says what it will create, send or mark, and waits for your yes. Always on.',

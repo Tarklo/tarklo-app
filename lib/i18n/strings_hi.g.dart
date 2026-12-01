@@ -3389,6 +3389,7 @@ class _Translations$shell$notifications$hi extends Translations$shell$notificati
 	@override String get failedBody => 'अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 	@override String get emptyTitle => 'कुछ नया नहीं।';
 	@override String get emptyBody => 'जमा किया गया काम और रिमाइंडर यहाँ दिखेंगे।';
+	@override String get open => 'खोलें';
 }
 
 // Path: shell.roles
@@ -10671,6 +10672,7 @@ extension on TranslationsHi {
 			'shell.notifications.failedBody' => 'अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'shell.notifications.emptyTitle' => 'कुछ नया नहीं।',
 			'shell.notifications.emptyBody' => 'जमा किया गया काम और रिमाइंडर यहाँ दिखेंगे।',
+			'shell.notifications.open' => 'खोलें',
 			'shell.roles.teacher' => 'शिक्षक',
 			'shell.roles.student' => 'छात्र',
 			'student.classes.classwork.emptyTitle' => 'अभी कोई क्लासवर्क नहीं',
@@ -10725,9 +10727,9 @@ extension on TranslationsHi {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'कोड का अक्षर ${n}',
 			'student.classes.kinds.practice' => 'अभ्यास',
 			'student.classes.kinds.worksheet' => 'वर्कशीट',
-			'student.classes.kinds.test' => 'टेस्ट',
 			_ => null,
 		} ?? switch (path) {
+			'student.classes.kinds.test' => 'टेस्ट',
 			'student.classes.kinds.quiz' => 'क्विज़',
 			'student.classes.kinds.practiceSet' => 'अभ्यास सेट',
 			'student.classes.leave.title' => ({required Object title}) => '${title} छोड़ें?',
@@ -11239,9 +11241,9 @@ extension on TranslationsHi {
 			'student.progress.chapters.empty' => 'आपका कुछ काम जाँचे जाने पर अध्याय यहाँ दिखेंगे।',
 			'student.progress.chapters.practise' => 'Pilo के साथ अभ्यास करें',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo अभी जुड़ा नहीं है, इसलिए वह ${chapter} पर अभ्यास सेट नहीं बना सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल वाले हिस्से से उनसे पूछें।',
-			'student.progress.errors.load' => 'आपकी प्रगति लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			_ => null,
 		} ?? switch (path) {
+			'student.progress.errors.load' => 'आपकी प्रगति लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.errors.goal' => 'आपका लक्ष्य सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.errors.family' => 'यह सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.family.title' => 'परिवार के साथ साझा करें',
@@ -11753,9 +11755,9 @@ extension on TranslationsHi {
 			'teacherProfile.zuro.language' => 'Zuro की भाषा',
 			'teacherProfile.zuro.languageHelp' => 'जवाब और आवाज़ के लिए। आप फिर भी किसी भी भाषा में बोल सकते हैं।',
 			'teacherProfile.zuro.langEn' => 'अंग्रेज़ी',
-			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			_ => null,
 		} ?? switch (path) {
+			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'हिन्दी',
 			'teacherProfile.zuro.readBack' => 'हर बदलाव से पहले दोहराकर बताना',
 			'teacherProfile.zuro.readBackHelp' => 'Zuro बताता है कि वह क्या बनाएगा, भेजेगा या जाँचेगा, और आपकी हाँ का इंतज़ार करता है। हमेशा चालू।',

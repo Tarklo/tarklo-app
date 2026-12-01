@@ -15,12 +15,16 @@ class SseHttpException implements Exception {
   String toString() => 'SseHttpException($statusCode, $message)'; // i18n-ignore
 }
 
-/// POSTs JSON and returns the response as Server-Sent Events, as they arrive.
+/// Opens a request and returns the response as Server-Sent Events, as they arrive.
 ///
 /// Cancelling the subscription aborts the request. Failures before the response starts throw
 /// [SseHttpException] (an error status) or `ApiException` (no connection).
 abstract class SseTransport {
+  /// POSTs JSON (a reply stream).
   Stream<SseEvent> post(String path, Object? body);
+
+  /// GETs a stream that stays open (the bell's live updates).
+  Stream<SseEvent> get(String path);
 
   /// Android, desktop and tests stream through [dio], keeping its auth and refresh interceptors.
   /// The web uses `fetch`, because Dio's browser adapter (XHR, arraybuffer) only hands over the
@@ -34,17 +38,19 @@ class DioSseTransport implements SseTransport {
 
   final Dio dio;
 
+  static final _streamOptions = Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}); // i18n-ignore
+
   @override
-  Stream<SseEvent> post(String path, Object? body) async* {
+  Stream<SseEvent> post(String path, Object? body) => _open((cancel) => dio.post<ResponseBody>(path, data: body, cancelToken: cancel, options: _streamOptions));
+
+  @override
+  Stream<SseEvent> get(String path) => _open((cancel) => dio.get<ResponseBody>(path, cancelToken: cancel, options: _streamOptions));
+
+  Stream<SseEvent> _open(Future<Response<ResponseBody>> Function(CancelToken cancel) request) async* {
     final cancel = CancelToken();
     final Response<ResponseBody> response;
     try {
-      response = await dio.post<ResponseBody>(
-        path,
-        data: body,
-        cancelToken: cancel,
-        options: Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}), // i18n-ignore
-      );
+      response = await request(cancel);
     } on DioException catch (error) {
       throw platform.apiError(error);
     }

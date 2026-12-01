@@ -7,14 +7,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../api/api.dart';
 import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
+import 'notifications_live.dart';
 
 /// The dock's bell: a coral dot while anything is unread, and a menu of the latest
 /// notifications. Opening the menu marks them read; choosing one follows its link.
-/// It refreshes every two minutes while the shell is on screen.
+/// It follows the server's live stream ([NotificationsLive]), so a new notification shows up
+/// without a reload, with a toast to open it. A slow poll covers a stream that can't connect.
 class NotificationsBell extends StatefulWidget {
-  const NotificationsBell({super.key, this.api});
+  const NotificationsBell({super.key, this.api, this.live});
 
   final NotificationsApi? api;
+  final NotificationsLive? live;
 
   @override
   State<NotificationsBell> createState() => _NotificationsBellState();
@@ -25,28 +28,60 @@ class _NotificationsBellState extends State<NotificationsBell> {
   NotificationFeed _feed = const NotificationFeed();
   bool _failed = false;
   Timer? _poll;
+  StreamSubscription<NotificationSignal>? _live;
+
+  /// The newest notification id the bell has shown; a signal past it means something arrived.
+  int? _newest;
 
   @override
   void initState() {
     super.initState();
     _load();
     _poll = Timer.periodic(const Duration(minutes: 2), (_) => _load());
+    _live = (widget.live ?? NotificationsLive.instance).changes.listen(_changed);
   }
 
   @override
   void dispose() {
     _poll?.cancel();
+    _live?.cancel();
     super.dispose();
   }
 
-  Future<void> _load() async {
+  void _changed(NotificationSignal signal) {
+    final before = _newest;
+    final arrived = before != null && signal.latestId > before;
+    if (signal.latestId == before && signal.unread == _feed.unread) return;
+    _load(announceAfter: arrived ? before : null);
+  }
+
+  /// Reloads the menu. With [announceAfter], a toast offers to open the newest notification
+  /// past that id.
+  Future<void> _load({int? announceAfter}) async {
     try {
       final feed = await _api.listNotifications(limit: 8);
-      if (mounted) setState(() => (_feed = feed, _failed = false));
+      if (!mounted) return;
+      final newest = feed.items.isEmpty ? 0 : feed.items.map((n) => n.id).reduce((a, b) => a > b ? a : b);
+      setState(() => (_feed = feed, _failed = false, _newest = newest));
+      if (announceAfter != null) _announce(feed.items.where((n) => n.id > announceAfter && !n.read));
     } catch (_) {
       // The bell stays quiet on failure; the menu says so when opened.
       if (mounted) setState(() => _failed = true);
     }
+  }
+
+  void _announce(Iterable<AppNotification> arrived) {
+    if (arrived.isEmpty) return;
+    final n = arrived.first; // newest first
+    final link = n.link.trim();
+    final go = link.startsWith('/') ? () => _follow(n) : null;
+    TkToast.show(
+      context,
+      n.title,
+      icon: n.kind == NotificationKind.zuro ? LucideIcons.sparkles : LucideIcons.bell,
+      actionLabel: go == null ? null : context.t.shell.notifications.open,
+      onAction: go,
+    );
   }
 
   Future<void> _markAllRead() async {

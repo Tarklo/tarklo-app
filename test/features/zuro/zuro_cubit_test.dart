@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart' show RequestOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/features/zuro/state/zuro_cubit.dart';
@@ -25,6 +26,34 @@ void main() {
     expect(s.selectedChatId, 1);
     expect(s.items.map((i) => i.runtimeType), [TeacherItem, ZuroItem]);
     expect(s.context.single.label, '10 A');
+    await cubit.close();
+  });
+
+  test('a result Zuro saved in the background appears in the open chat', () async {
+    final server = standardServer();
+    final cubit = cubitOn(server);
+    await cubit.load(chatId: 1);
+    final before = server.routes['GET /zuro/chats/1']!(RequestOptions()) as Map<String, Object?>;
+    final shown = cubit.state.items.length;
+
+    // Nothing new: nothing changes.
+    await cubit.refreshThread();
+    expect(cubit.state.items.length, shown);
+
+    server.on(
+      'GET /zuro/chats/1',
+      (_) => {
+        'chat': before['chat'],
+        'messages': [
+          ...before['messages']! as List,
+          messageJson(13, 'Your practice set on lenses is ready: 5 questions.', role: 'zuro', steps: ['Built a practice set']),
+        ],
+      },
+    );
+    await cubit.refreshThread();
+    expect(cubit.state.items.length, shown + 1);
+    expect(cubit.state.threadStatus, LoadStatus.loaded);
+    expect(cubit.state.chats.firstWhere((c) => c.id == 1).preview, startsWith('Your practice set'));
     await cubit.close();
   });
 

@@ -61,3 +61,21 @@ class NotificationFeed {
     'items': [for (final n in items) n.toJson()],
   };
 }
+
+/// One event on the bell's live stream: what changed, not the notifications themselves.
+class NotificationSignal {
+  const NotificationSignal({this.unread = 0, this.latestId = 0});
+
+  factory NotificationSignal.fromJson(Json json) => NotificationSignal(unread: readInt(json['unread']), latestId: readInt(json['latestId']));
+
+  final int unread;
+
+  /// The newest notification's id; it grows when one arrives.
+  final int latestId;
+
+  @override
+  bool operator ==(Object other) => other is NotificationSignal && other.unread == unread && other.latestId == latestId;
+
+  @override
+  int get hashCode => Object.hash(unread, latestId);
+}

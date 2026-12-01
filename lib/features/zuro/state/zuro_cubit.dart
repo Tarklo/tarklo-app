@@ -210,6 +210,27 @@ class ZuroCubit extends Cubit<ZuroState> {
 
   Future<void> retryThread() => openChat(state.selectedChatId, force: true);
 
+  /// Picks up messages saved while the chat was open, without a loading state: a practice set
+  /// Zuro finished in the background lands in the chat while the teacher is looking at it.
+  /// Does nothing while a reply is streaming or the thread isn't loaded.
+  Future<void> refreshThread() async {
+    final chatId = state.selectedChatId;
+    if (chatId == null || _reply != null || _activeKey != null || state.threadStatus != LoadStatus.loaded) return;
+    final view = _view;
+    final shown = state.items.length;
+    try {
+      final thread = await api.zuro.getChat(chatId);
+      if (isClosed || view != _view || _reply != null || _activeKey != null) return;
+      final items = itemsFromMessages(thread.messages);
+      // Only ever add: never drop something the screen shows that the server hasn't caught up on.
+      if (items.length <= shown || state.items.length != shown) return;
+      emit(state.copyWith(current: thread.chat, items: items));
+      if (thread.messages.isNotEmpty) _touchChat(chatId, thread.messages.last);
+    } catch (_) {
+      // A quiet refresh; the next one will try again.
+    }
+  }
+
   /// Sends the teacher's message (creating and opening a new chat first) and streams Zuro's reply
   /// into the thread as it is written. When the AI can't answer, the not-connected notice shows
   /// instead, never a made-up reply.

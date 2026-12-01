@@ -26,22 +26,27 @@ class FetchSseTransport implements SseTransport {
   final String baseUrl;
 
   @override
-  Stream<SseEvent> post(String path, Object? body) {
+  Stream<SseEvent> post(String path, Object? body) => _open('POST', path, body); // i18n-ignore
+
+  @override
+  Stream<SseEvent> get(String path) => _open('GET', path, null); // i18n-ignore
+
+  Stream<SseEvent> _open(String method, String path, Object? body) {
     final abort = web.AbortController();
     late final StreamController<SseEvent> out;
     out = StreamController<SseEvent>(
-      onListen: () => _run(path, body, abort, out),
+      onListen: () => _run(method, path, body, abort, out),
       // Cancelling aborts the request at once, even mid-read.
       onCancel: () => abort.abort(),
     );
     return out.stream;
   }
 
-  Future<void> _run(String path, Object? body, web.AbortController abort, StreamController<SseEvent> out) async {
+  Future<void> _run(String method, String path, Object? body, web.AbortController abort, StreamController<SseEvent> out) async {
     try {
-      var response = await _fetch(path, body, abort);
+      var response = await _fetch(method, path, body, abort);
       if (response.status == 401 && await ApiClient.instance.refreshTokens()) {
-        response = await _fetch(path, body, abort);
+        response = await _fetch(method, path, body, abort);
       }
       if (response.status >= 400) {
         final text = (await response.text().toDart).toDart;
@@ -75,17 +80,19 @@ class FetchSseTransport implements SseTransport {
     }
   }
 
-  Future<web.Response> _fetch(String path, Object? body, web.AbortController abort) async {
-    final headers = web.Headers()
-      ..append('Content-Type', 'application/json') // i18n-ignore
-      ..append('Accept', 'text/event-stream'); // i18n-ignore
+  Future<web.Response> _fetch(String method, String path, Object? body, web.AbortController abort) async {
+    final headers = web.Headers()..append('Accept', 'text/event-stream'); // i18n-ignore
+    final send = method != 'GET'; // i18n-ignore
+    if (send) headers.append('Content-Type', 'application/json'); // i18n-ignore
     final token = AuthSession.instance.accessToken;
     if (token != null && token.isNotEmpty) headers.append('Authorization', 'Bearer $token'); // i18n-ignore
     try {
       final response = await web.window
           .fetch(
             '$baseUrl$path'.toJS,
-            web.RequestInit(method: 'POST', headers: headers, body: jsonEncode(body).toJS, signal: abort.signal, cache: 'no-store'),
+            send
+                ? web.RequestInit(method: method, headers: headers, body: jsonEncode(body).toJS, signal: abort.signal, cache: 'no-store') // i18n-ignore
+                : web.RequestInit(method: method, headers: headers, signal: abort.signal, cache: 'no-store'), // i18n-ignore
           )
           .toDart;
       ConnectionStatus.instance.reached();

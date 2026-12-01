@@ -3389,6 +3389,7 @@ class _Translations$shell$notifications$mr extends Translations$shell$notificati
 	@override String get failedBody => 'तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
 	@override String get emptyTitle => 'काही नवीन नाही.';
 	@override String get emptyBody => 'जमा केलेले काम आणि स्मरणपत्रे इथे दिसतील.';
+	@override String get open => 'उघडा';
 }
 
 // Path: shell.roles
@@ -10671,6 +10672,7 @@ extension on TranslationsMr {
 			'shell.notifications.failedBody' => 'तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
 			'shell.notifications.emptyTitle' => 'काही नवीन नाही.',
 			'shell.notifications.emptyBody' => 'जमा केलेले काम आणि स्मरणपत्रे इथे दिसतील.',
+			'shell.notifications.open' => 'उघडा',
 			'shell.roles.teacher' => 'शिक्षक',
 			'shell.roles.student' => 'विद्यार्थी',
 			'student.classes.classwork.emptyTitle' => 'अजून वर्गकार्य नाही',
@@ -10725,9 +10727,9 @@ extension on TranslationsMr {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'कोडचे अक्षर ${n}',
 			'student.classes.kinds.practice' => 'सराव',
 			'student.classes.kinds.worksheet' => 'वर्कशीट',
-			'student.classes.kinds.test' => 'चाचणी',
 			_ => null,
 		} ?? switch (path) {
+			'student.classes.kinds.test' => 'चाचणी',
 			'student.classes.kinds.quiz' => 'क्विझ',
 			'student.classes.kinds.practiceSet' => 'सराव संच',
 			'student.classes.leave.title' => ({required Object title}) => '${title} सोडायचा?',
@@ -11239,9 +11241,9 @@ extension on TranslationsMr {
 			'student.progress.chapters.empty' => 'तुमचे काही काम तपासले गेले की धडे इथे दिसतील.',
 			'student.progress.chapters.practise' => 'Pilo सोबत सराव करा',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo अजून जोडलेले नाही, त्यामुळे ते ${chapter} वर सराव संच बनवू शकत नाही. तुमचे शिक्षक तरीही मदत करू शकतात: शंका या भागातून त्यांना विचारा.',
-			'student.progress.errors.load' => 'तुमची प्रगती लोड होऊ शकली नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
 			_ => null,
 		} ?? switch (path) {
+			'student.progress.errors.load' => 'तुमची प्रगती लोड होऊ शकली नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
 			'student.progress.errors.goal' => 'तुमचे ध्येय सेव्ह होऊ शकले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
 			'student.progress.errors.family' => 'ते सेव्ह होऊ शकले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
 			'student.progress.family.title' => 'कुटुंबासोबत शेअर करा',
@@ -11753,9 +11755,9 @@ extension on TranslationsMr {
 			'teacherProfile.zuro.language' => 'Zuro ची भाषा',
 			'teacherProfile.zuro.languageHelp' => 'उत्तरे आणि आवाजासाठी. तुम्ही तरीही कोणत्याही भाषेत बोलू शकता.',
 			'teacherProfile.zuro.langEn' => 'इंग्रजी',
-			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			_ => null,
 		} ?? switch (path) {
+			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'हिन्दी',
 			'teacherProfile.zuro.readBack' => 'प्रत्येक बदलाआधी पुन्हा वाचून दाखवणे',
 			'teacherProfile.zuro.readBackHelp' => 'Zuro काय बनवेल, पाठवेल किंवा तपासेल ते सांगतो आणि तुमच्या होकाराची वाट पाहतो. नेहमी चालू.',

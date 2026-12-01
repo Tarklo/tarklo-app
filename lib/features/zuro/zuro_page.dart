@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:file_picker/file_picker.dart';
@@ -10,6 +11,7 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../ui/ui.dart';
+import '../shell/notifications_live.dart';
 import 'state/zuro_cubit.dart';
 import 'state/zuro_models.dart';
 import 'state/zuro_state.dart';
@@ -30,7 +32,7 @@ class ZuroPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => ZuroCubit()..load(chatId: chatId),
-      child: ZuroView(chatId: chatId),
+      child: ZuroView(chatId: chatId, live: NotificationsLive.instance),
     );
   }
 }
@@ -48,9 +50,13 @@ enum _Layout {
 
 /// The screen under a [ZuroCubit] (tests provide their own).
 class ZuroView extends StatefulWidget {
-  const ZuroView({super.key, this.chatId});
+  const ZuroView({super.key, this.chatId, this.live});
 
   final int? chatId;
+
+  /// When set, a new notification (a practice set Zuro finished in the background) refreshes
+  /// the open chat and the chat list.
+  final NotificationsLive? live;
 
   @override
   State<ZuroView> createState() => _ZuroViewState();
@@ -64,6 +70,21 @@ class _ZuroViewState extends State<ZuroView> {
   _Layout _layout = _Layout.wide;
 
   ZuroCubit get _cubit => context.read<ZuroCubit>();
+  StreamSubscription<NotificationSignal>? _live;
+  int? _latest;
+
+  @override
+  void initState() {
+    super.initState();
+    _latest = widget.live?.last?.latestId;
+    _live = widget.live?.changes.listen((signal) {
+      final before = _latest;
+      _latest = signal.latestId;
+      if (before == null || signal.latestId <= before) return;
+      _cubit.refreshThread();
+      _cubit.loadChats();
+    });
+  }
 
   @override
   void didUpdateWidget(covariant ZuroView oldWidget) {
@@ -87,6 +108,7 @@ class _ZuroViewState extends State<ZuroView> {
 
   @override
   void dispose() {
+    _live?.cancel();
     _sheetScope.dispose();
     _composer.dispose();
     _composerFocus.dispose();
