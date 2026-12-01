@@ -14,6 +14,7 @@
 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 /// All Tarklo colour tokens for one theme. Read them with `context.tk`.
 @immutable
@@ -220,15 +221,20 @@ enum PiloMood { hello, thinking, proud }
 abstract final class TkType {
   /// Bricolage Grotesque – headlines, greetings and big numbers (700–800).
   static TextStyle display({double? fontSize, FontWeight fontWeight = FontWeight.w800, Color? color}) =>
-      GoogleFonts.bricolageGrotesque(fontSize: fontSize, fontWeight: fontWeight, color: color, letterSpacing: _track(fontSize));
+      _script(GoogleFonts.bricolageGrotesque(fontSize: fontSize, fontWeight: fontWeight, color: color, letterSpacing: _track(fontSize)));
 
   /// Lexend – everything people read and operate.
   static TextStyle sans({double? fontSize, FontWeight? fontWeight, Color? color}) =>
-      GoogleFonts.lexend(fontSize: fontSize, fontWeight: fontWeight, color: color);
+      _script(GoogleFonts.lexend(fontSize: fontSize, fontWeight: fontWeight, color: color));
 
   /// Atkinson Hyperlegible Mono – variables, answers, marks, times, class codes.
   static TextStyle mono({double? fontSize, FontWeight fontWeight = FontWeight.w500, Color? color}) =>
-      GoogleFonts.atkinsonHyperlegibleMono(fontSize: fontSize, fontWeight: fontWeight, color: color);
+      _script(GoogleFonts.atkinsonHyperlegibleMono(fontSize: fontSize, fontWeight: fontWeight, color: color));
+
+  /// Hindi, Marathi and Tamil text falls back to a font that has its letters (none of the three
+  /// families above do). English adds nothing. Read when a widget builds, so a screen that
+  /// shows translated text picks it up when the language changes.
+  static TextStyle _script(TextStyle s) => LocaleSettings.currentLocale.script(s);
 
   static double? _track(double? size) => size == null ? null : -(size * (size >= 40 ? 0.025 : 0.015));
 }
@@ -325,6 +331,8 @@ abstract final class TarkloTheme {
       textTheme: text,
       primaryTextTheme: text,
       fontFamily: GoogleFonts.lexend().fontFamily,
+      // Letters Lexend lacks (Hindi, Marathi, Tamil) come from a font that has them.
+      fontFamilyFallback: LocaleSettings.currentLocale.fontFallback,
       dividerColor: c.rule,
       splashFactory: InkSparkle.splashFactory,
       dividerTheme: DividerThemeData(color: c.rule, thickness: 1, space: 1),

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/constants/app_constants.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../i18n/sign_in_strings.dart';
 import '../state/sign_in_flow.dart';
 import 'auth_bits.dart';
 import 'card_scope.dart';
@@ -31,10 +30,10 @@ class SignInCard extends StatelessWidget {
     final view = s.view;
     final chrome = view.chrome;
     final (title, sub) = switch (view) {
-      SignInView.verify => (S.verifyTitle, S.verifySub),
-      SignInView.reset => (S.verifyTitle, S.resetSub),
-      SignInView.forgot => (S.forgotTitle, S.forgotSub),
-      _ => s.create ? (S.welcomeUp, S.subUp) : (S.welcome, S.sub),
+      SignInView.verify => (t.auth.verifyEmail.title, t.auth.verifyEmail.sub),
+      SignInView.reset => (t.auth.verifyEmail.title, t.auth.forgot.sentSub),
+      SignInView.forgot => (t.auth.forgot.title, t.auth.forgot.sub),
+      _ => s.create ? (t.auth.form.welcomeUp, t.auth.form.subUp) : (t.auth.form.welcome, t.auth.form.sub),
     };
     var i = 0;
     Widget rise(Widget child) => Rise(play: play, index: i++, child: child);
@@ -49,14 +48,17 @@ class SignInCard extends StatelessWidget {
             rise(
               Collapse(
                 open: chrome,
-                child: Padding(padding: const EdgeInsets.only(bottom: 24), child: JudgeBanner(c: c)),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 24),
+                  child: JudgeBanner(c: c),
+                ),
               ),
             ),
           rise(
             Semantics(
               header: true,
               child: SwapText(
-                t[title],
+                title,
                 style: c.script(TkType.display(fontSize: titleSize, color: tk.ink).copyWith(height: 1.1)),
               ),
             ),
@@ -64,7 +66,7 @@ class SignInCard extends StatelessWidget {
           const SizedBox(height: 8),
           rise(
             SwapText(
-              t[sub],
+              sub,
               style: c.script(TkType.sans(fontSize: 16, color: tk.inkMuted).copyWith(height: 24 / 16)),
             ),
           ),
@@ -74,7 +76,12 @@ class SignInCard extends StatelessWidget {
               open: chrome,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: ModeTabs(labels: (t[S.tabSignIn], t[S.tabCreate]), selected: s.create ? 1 : 0, onChanged: (tab) => c.flow.selectMode(tab == 1), script: c.script),
+                child: ModeTabs(
+                  labels: (t.auth.form.tabSignIn, t.auth.form.tabCreate),
+                  selected: s.create ? 1 : 0,
+                  onChanged: (tab) => c.flow.selectMode(tab == 1),
+                  script: c.script,
+                ),
               ),
             ),
           ),
@@ -85,14 +92,14 @@ class SignInCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   GoogleButton(
-                    label: t[S.google],
+                    label: t.auth.form.google,
                     busy: s.busy == SignInAction.google,
                     onStart: c.actions.startGoogle,
                     style: c.script(TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink)),
                   ),
                   InlineError(message: c.error(SignInField.google), tick: s.errors[SignInField.google]?.tick),
                   OrRule(
-                    label: SwapText(t[S.or], style: c.script(TkType.sans(fontSize: 13, color: tk.inkMuted))),
+                    label: SwapText(t.auth.form.or, style: c.script(TkType.sans(fontSize: 13, color: tk.inkMuted))),
                   ),
                 ],
               ),
@@ -118,7 +125,7 @@ class SignInCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Center(
-                  child: AuthLink(label: t[view == SignInView.email ? S.usePhone : S.useEmail], onPressed: c.flow.togglePhone, script: c.script),
+                  child: AuthLink(label: (view == SignInView.email ? t.auth.form.usePhone : t.auth.form.useEmail), onPressed: c.flow.togglePhone, script: c.script),
                 ),
               ),
             ),
@@ -193,11 +200,11 @@ class _Legal extends StatelessWidget {
             TextSpan(
               style: base,
               children: [
-                TextSpan(text: t[S.legalPre]),
-                TextSpan(text: t[S.legalTerms], style: strong),
-                TextSpan(text: t[S.legalMid]),
-                TextSpan(text: t[S.legalPrivacy], style: strong),
-                TextSpan(text: t[S.legalPost]),
+                TextSpan(text: t.auth.legal.pre),
+                TextSpan(text: t.auth.legal.terms, style: strong),
+                TextSpan(text: t.auth.legal.mid),
+                TextSpan(text: t.auth.legal.privacy, style: strong),
+                TextSpan(text: t.auth.legal.post),
               ],
             ),
             textAlign: TextAlign.center,

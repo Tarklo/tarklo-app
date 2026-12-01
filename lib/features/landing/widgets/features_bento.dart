@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
@@ -70,7 +71,7 @@ class FeaturesBento extends StatelessWidget {
         LandingReveal(
           child: Align(
             alignment: Alignment.centerLeft,
-            child: LandingSectionHead(overline: featuresOverline, title: featuresTitle, width: width),
+            child: LandingSectionHead(overline: context.t.landing.features.overline, title: context.t.landing.features.title, width: width),
           ),
         ),
         const SizedBox(height: 48),

@@ -153,7 +153,7 @@ class _SignInScreenState extends State<_SignInScreen> {
         BlocListener<SignInFlow, SignInFlowState>(
           listenWhen: (a, b) => a.toastTick != b.toastTick && b.toast != null,
           listener: (context, s) {
-            if (_current) TkToast.show(context, s.t[s.toast!]);
+            if (_current) TkToast.show(context, s.toast!.of(s.t));
           },
         ),
         BlocListener<AuthBloc, AuthState>(listener: (context, auth) => _onAuth(auth)),
@@ -166,7 +166,7 @@ class _SignInScreenState extends State<_SignInScreen> {
             backgroundColor: context.tk.paper,
             body: AuthFrame(
               play: play,
-              panel: ExerciseBookPanel(t: s.t, play: play),
+              panel: ExerciseBookPanel(lang: s.lang, play: play),
               top: (narrow) => LanguagePill(lang: s.lang, onChanged: flow.setLang, compact: narrow),
               card: (narrow) => SignInCard(c: c, play: play, titleSize: narrow ? 30 : 36),
             ),

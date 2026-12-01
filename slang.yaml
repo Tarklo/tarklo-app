@@ -1,0 +1,14 @@
+# Translations: lib/i18n/<language>/<page>/<topic>.json  ->  t.<page>.<topic>.<key>
+# Regenerate with `make i18n` (dart run slang). English is the base; a language that lacks a
+# key shows the English line, so a page can be translated bit by bit.
+base_locale: en
+fallback_strategy: base_locale
+input_directory: lib/i18n
+input_file_pattern: .json
+output_directory: lib/i18n
+output_file_name: strings.g.dart
+namespaces: true
+string_interpolation: braces
+flutter_integration: true
+locale_handling: true
+lazy: false

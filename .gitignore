@@ -81,3 +81,6 @@ android/build/
 BWGG.md
 B2036.md
 DEMO-SCRIPT.md
+
+# slang analyze output
+lib/i18n/_*.json

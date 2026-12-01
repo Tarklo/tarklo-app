@@ -3,7 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import '../state/sign_in_flow.dart';
 import 'auth_bits.dart';
 import 'card_scope.dart';
@@ -33,7 +33,7 @@ class EmailView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                FieldLabel(t[S.name], script: c.script),
+                FieldLabel(t.auth.form.name, script: c.script),
                 TkTextField(
                   controller: flow.name,
                   icon: LucideIcons.userRound,
@@ -47,7 +47,7 @@ class EmailView extends StatelessWidget {
             ),
           ),
         ),
-        FieldLabel(t[S.email], script: c.script),
+        FieldLabel(t.auth.form.email, script: c.script),
         TkTextField(
           controller: flow.email,
           icon: LucideIcons.mail,
@@ -59,7 +59,7 @@ class EmailView extends StatelessWidget {
           onChanged: (_) => flow.clearError(SignInField.email),
         ),
         const SizedBox(height: 16),
-        FieldLabel(t[S.password], script: c.script),
+        FieldLabel(t.auth.form.password, script: c.script),
         TkTextField(
           controller: flow.password,
           icon: LucideIcons.lockKeyhole,
@@ -71,7 +71,7 @@ class EmailView extends StatelessWidget {
           autofocus: s.focus == SignInField.password,
           onChanged: (_) => flow.clearError(SignInField.password),
           onSubmitted: (_) => c.actions.submitEmail(),
-          suffix: PeekButton(shown: s.peek, onPressed: flow.togglePeek, label: t[s.peek ? S.hidePassword : S.showPassword]),
+          suffix: PeekButton(shown: s.peek, onPressed: flow.togglePeek, label: (s.peek ? t.auth.a11y.hidePassword : t.auth.a11y.showPassword)),
         ),
         Collapse(
           open: !create,
@@ -79,18 +79,18 @@ class EmailView extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6),
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: AuthLink(label: t[S.forgot], onPressed: flow.openForgot, script: c.script),
+              child: AuthLink(label: t.auth.form.forgot, onPressed: flow.openForgot, script: c.script),
             ),
           ),
         ),
         const SizedBox(height: 18),
         BigButton(
-          label: t[create ? S.create : S.signIn],
+          label: (create ? t.auth.form.create : t.auth.form.signIn),
           onPressed: c.actions.submitEmail,
           busy: busy,
-          busyLabel: t[create ? S.busyUp : S.busyIn],
+          busyLabel: (create ? t.auth.form.busy.create : t.auth.form.busy.signIn),
           success: s.done == SignInAction.signIn,
-          successLabel: t[S.doneMsg],
+          successLabel: t.auth.form.done,
         ),
         InlineError(message: c.error(SignInField.form), tick: s.errors[SignInField.form]?.tick),
       ],
@@ -113,11 +113,11 @@ class PhoneView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FieldLabel(t[S.phone], script: c.script),
+        FieldLabel(t.auth.form.phone, script: c.script),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _CountryCode(code: s.country, label: t[S.countryCode], onChanged: flow.setCountry),
+            _CountryCode(code: s.country, label: t.auth.a11y.countryCode, onChanged: flow.setCountry),
             const SizedBox(width: 8),
             Expanded(
               child: TkTextField(
@@ -137,10 +137,10 @@ class PhoneView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        BigButton(label: t[S.sendCode], onPressed: flow.sendCode),
+        BigButton(label: t.auth.form.sendCode, onPressed: flow.sendCode),
         const SizedBox(height: 14),
         NoticeLine(
-          text: t[S.phoneUnavailable],
+          text: t.auth.errors.phoneUnavailable,
           tick: s.noticeTick,
           style: c.script(TkType.sans(fontSize: 14, color: context.tk.ink).copyWith(height: 20 / 14)),
         ),
@@ -215,14 +215,14 @@ class CodeView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         NoticeLine(
-          text: t[S.phoneUnavailable],
+          text: t.auth.errors.phoneUnavailable,
           tick: s.noticeTick,
           style: c.script(TkType.sans(fontSize: 14, color: context.tk.ink).copyWith(height: 20 / 14)),
         ),
         const SizedBox(height: 16),
         OtpBoxes(
           controller: flow.code,
-          label: t[S.codeLabel],
+          label: t.auth.a11y.codeLabel,
           autofocus: true,
           bad: codeError != null,
           errorTick: codeError?.tick,
@@ -231,17 +231,17 @@ class CodeView extends StatelessWidget {
         ),
         InlineError(message: c.error(SignInField.code), tick: codeError?.tick, top: 8),
         const SizedBox(height: 20),
-        BigButton(label: t[S.verify], onPressed: flow.submitCode),
+        BigButton(label: t.auth.form.verify, onPressed: flow.submitCode),
         LinkRow(
           children: [
             CountdownLink(
-              label: t[S.resend],
-              waitingLabel: t.around(S.resendIn),
+              label: t.auth.form.resend,
+              waitingLabel: around((v) => t.auth.verifyEmail.resendIn(time: v)),
               secondsLeft: () => flow.secondsLeftFor(Resend.code),
               onPressed: flow.resendCode,
               script: c.script,
             ),
-            AuthLink(label: t[S.changeNumber], onPressed: flow.changeNumber, script: c.script),
+            AuthLink(label: t.auth.form.changeNumber, onPressed: flow.changeNumber, script: c.script),
           ],
         ),
       ],

@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/features/landing/landing_content.dart';
-import 'package:tarklo/features/landing/state/language_choice.dart';
+import 'package:tarklo/i18n/app_language.dart';
+import 'package:tarklo/i18n/app_locale.dart';
+
+import '../../i18n/json_lines.dart';
 
 class _MemoryStore implements LanguageStore {
   _MemoryStore([this.saved]);
@@ -70,36 +73,62 @@ void main() {
   });
 
   test('the copy keeps the brand voice: no exclamation marks', () {
-    final copy = [
-      ...zuroChat.map((l) => l.text),
-      ...piloChat.map((l) => l.text),
-      heroLede,
-      deskZuroLine,
-      deskPiloLine,
-      closingLede,
-      for (final o in studentOptions) piloReplyFor(o),
-    ];
+    final copy = [...zuroChat.map((l) => l.text), ...piloChat.map((l) => l.text), deskZuroLine, deskPiloLine, for (final o in studentOptions) piloReplyFor(o)];
     expect(copy.where((c) => c.contains('!')), isEmpty);
   });
 
-  group('LanguageChoice', () {
+  test('the landing copy keeps the brand voice in every language: no exclamation marks', () {
+    for (final lang in AppLocale.values) {
+      for (final e in jsonLines(lang.languageCode, 'landing').entries) {
+        expect(e.value.contains('!'), isFalse, reason: '${lang.name} ${e.key}: ${e.value}');
+      }
+    }
+  });
+
+  test('every landing line exists in English, and each language only has lines English has', () {
+    final english = jsonLines('en', 'landing');
+    for (final lang in AppLocale.values.where((l) => l != AppLocale.en)) {
+      final extra = jsonLines(lang.languageCode, 'landing').keys.where((k) => !english.containsKey(k));
+      expect(extra, isEmpty, reason: '${lang.name} has lines English does not');
+    }
+  });
+
+  test('the four languages cover the whole landing page', () {
+    final english = jsonLines('en', 'landing');
+    for (final lang in AppLocale.values.where((l) => l != AppLocale.en)) {
+      final missing = english.keys.where((k) => !jsonLines(lang.languageCode, 'landing').containsKey(k));
+      expect(missing, isEmpty, reason: '${lang.name} is missing $missing');
+    }
+  });
+
+  group('AppLanguage', () {
+    late LanguageStore saved;
+    setUp(() => saved = AppLanguage.store);
+    tearDown(() {
+      AppLanguage.store = saved;
+      LocaleSettings.setLocaleSync(AppLocale.en);
+    });
+
     test('starts on English when nothing is saved', () {
-      expect(LanguageChoice(store: _MemoryStore()).value, 'en');
+      AppLanguage.store = _MemoryStore();
+      expect(AppLanguage.restore(), AppLocale.en);
     });
 
     test('restores a saved language and ignores unknown codes', () {
-      expect(LanguageChoice(store: _MemoryStore('ta')).language.english, 'Tamil');
-      expect(LanguageChoice(store: _MemoryStore('fr')).value, 'en');
+      AppLanguage.store = _MemoryStore('ta');
+      expect(AppLanguage.restore().english, 'Tamil');
+      AppLanguage.store = _MemoryStore('fr');
+      expect(AppLanguage.restore(), AppLocale.en);
     });
 
-    test('saves the choice so sign in can read it', () {
+    test('saves the choice so every screen reads it, and the app switches language', () {
       final store = _MemoryStore();
-      final choice = LanguageChoice(store: store)..choose('hi');
-      expect(choice.language.native, 'हिन्दी');
+      AppLanguage.store = store;
+      AppLanguage.choose(AppLocale.hi);
       expect(store.saved, 'hi');
-      choice.choose('xx');
-      expect(choice.value, 'hi');
-      expect(store.writes, 1);
+      expect(AppLanguage.current.native, 'हिन्दी');
+      expect(LocaleSettings.currentLocale, AppLocale.hi);
+      expect(t.landing.nav.signIn, 'साइन इन');
     });
   });
 }

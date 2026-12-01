@@ -3,7 +3,7 @@
 
 import 'package:tarklo/repositories/api_exception.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'auth_message.dart';
 
 /// Where an inline error sits.
 enum SignInField {
@@ -46,11 +46,11 @@ bool isGmail(String email) => RegExp(r'@(gmail|googlemail)\.com$', caseSensitive
 
 /// Field errors for the email form. Sign in only needs a password; a new account needs a
 /// name and a password the server will accept.
-Map<SignInField, S> validateEmailForm({required bool create, required String name, required String email, required String password}) => {
-  if (create && name.trim().isEmpty) SignInField.name: S.errName,
-  if (!isValidEmail(email)) SignInField.email: S.errEmail,
-  if (create && password.length < minPasswordLength) SignInField.password: S.errPass,
-  if (!create && password.isEmpty) SignInField.password: S.errPassIn,
+Map<SignInField, AuthMessage> validateEmailForm({required bool create, required String name, required String email, required String password}) => {
+  if (create && name.trim().isEmpty) SignInField.name: AuthMessage.errName,
+  if (!isValidEmail(email)) SignInField.email: AuthMessage.errEmail,
+  if (create && password.length < minPasswordLength) SignInField.password: AuthMessage.errPass,
+  if (!create && password.isEmpty) SignInField.password: AuthMessage.errPassIn,
 };
 
 bool _offline(String lower) =>
@@ -65,26 +65,26 @@ bool _offline(String lower) =>
 
 /// Maps an [AuthFailure] message from the auth bloc (the server's `error` text for 4xx, or
 /// Dio's own text when the request never got an answer) to an inline error.
-(SignInField, S) authFailureFor(String raw, SignInAction action) {
+(SignInField, AuthMessage) authFailureFor(String raw, SignInAction action) {
   final lower = raw.toLowerCase();
-  final S message;
+  final AuthMessage message;
   if (lower.contains('invalid email or password')) {
-    message = S.errCredentials;
+    message = AuthMessage.errCredentials;
   } else if (lower.contains('uses google sign-in')) {
-    message = S.errGoogleAccount;
+    message = AuthMessage.errGoogleAccount;
   } else if (_offline(lower)) {
-    message = S.errOffline;
+    message = AuthMessage.errOffline;
   } else if (action == SignInAction.google) {
-    message = S.errGoogle;
+    message = AuthMessage.errGoogle;
   } else {
-    message = S.errGeneric;
+    message = AuthMessage.errGeneric;
   }
   final field = switch (action) {
     SignInAction.google => SignInField.google,
     SignInAction.verified => SignInField.sent,
     _ => switch (message) {
-      S.errCredentials => SignInField.password,
-      S.errGoogleAccount => SignInField.email,
+      AuthMessage.errCredentials => SignInField.password,
+      AuthMessage.errGoogleAccount => SignInField.email,
       _ => SignInField.form,
     },
   };
@@ -92,14 +92,14 @@ bool _offline(String lower) =>
 }
 
 /// Maps a failed request made directly (register, forgot password, resend) to a message.
-S messageForApiError(Object error) {
-  if (error is! ApiException) return S.errGeneric;
-  if (error.statusCode == null) return S.errOffline;
-  if (error.statusCode == 429) return S.errTooSoon;
+AuthMessage messageForApiError(Object error) {
+  if (error is! ApiException) return AuthMessage.errGeneric;
+  if (error.statusCode == null) return AuthMessage.errOffline;
+  if (error.statusCode == 429) return AuthMessage.errTooSoon;
   final lower = error.message.toLowerCase();
-  if (lower.contains('email already exists')) return S.errEmailTaken;
-  if (error.statusCode == 400 && lower.contains('email')) return S.errEmail;
-  return S.errGeneric;
+  if (lower.contains('email already exists')) return AuthMessage.errEmailTaken;
+  if (error.statusCode == 400 && lower.contains('email')) return AuthMessage.errEmail;
+  return AuthMessage.errGeneric;
 }
 
 /// Seconds left on a resend countdown, rounded up, never negative.

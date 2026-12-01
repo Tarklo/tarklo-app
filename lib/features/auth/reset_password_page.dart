@@ -4,7 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/ui.dart';
-import 'i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'state/reset_password_cubit.dart';
 import 'state/sign_in_flow.dart';
 import 'widgets/auth_bits.dart';
@@ -58,7 +58,7 @@ class _ResetViewState extends State<_ResetView> {
       backgroundColor: context.tk.paper,
       body: AuthFrame(
         play: true,
-        panel: const ExerciseBookPanel(t: SignInStrings(SignInLang.en), play: true),
+        panel: const ExerciseBookPanel(lang: AppLocale.en, play: true),
         card: (narrow) => BlocBuilder<ResetPasswordCubit, ResetPasswordState>(builder: (context, s) => _card(context, s, narrow)),
       ),
     );

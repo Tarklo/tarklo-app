@@ -11,6 +11,8 @@ import 'package:tarklo/ui/ui.dart';
 import '../profile_fields.dart';
 import '../state/profile_cubit.dart';
 import 'profile_parts.dart';
+import 'package:tarklo/i18n/app_language.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 class ProfileDetailsSection extends StatelessWidget {
   const ProfileDetailsSection({super.key, required this.settings, this.email, this.className});
@@ -158,6 +160,10 @@ class LanguageSection extends StatelessWidget {
       if (code == s.language) return;
       final cubit = context.read<ProfileCubit>();
       cubit.save(ProfileField.language, cubit.state.settings.copyWith(language: code));
+      // The server's one language setting is for buttons and Pilo's replies, so the app follows
+      // it when it is a language the app has been translated into (the others stay as they are).
+      final locale = AppLocale.values.where((l) => l.languageCode == code).firstOrNull;
+      if (locale != null) AppLanguage.choose(locale);
     }
 
     return SectionBox(

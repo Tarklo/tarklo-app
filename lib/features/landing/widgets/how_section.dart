@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
-import '../landing_content.dart';
 import 'landing_kit.dart';
 
 /// How it works: Make, Mark, Grow, each numbered in its pen (cobalt, coral, mint). The
@@ -14,10 +14,10 @@ class HowSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cards = [
-      for (final (i, s) in howSteps.indexed)
+      for (final (i, s) in context.t.landing.how.steps.indexed)
         LandingReveal(
           index: i,
-          child: _StepCard(number: i + 1, step: s),
+          child: _StepCard(number: i + 1, title: s.title, body: s.body),
         ),
     ];
     return Column(
@@ -26,7 +26,7 @@ class HowSection extends StatelessWidget {
         LandingReveal(
           child: Align(
             alignment: Alignment.centerLeft,
-            child: LandingSectionHead(overline: howOverline, title: howTitle, width: width),
+            child: LandingSectionHead(overline: context.t.landing.how.overline, title: context.t.landing.how.title, width: width),
           ),
         ),
         const SizedBox(height: 48),
@@ -47,10 +47,11 @@ class HowSection extends StatelessWidget {
 }
 
 class _StepCard extends StatelessWidget {
-  const _StepCard({required this.number, required this.step});
+  const _StepCard({required this.number, required this.title, required this.body});
 
   final int number;
-  final HowStep step;
+  final String title;
+  final String body;
 
   @override
   Widget build(BuildContext context) {
@@ -79,10 +80,10 @@ class _StepCard extends StatelessWidget {
               child: Text('$number', style: TkType.display(fontSize: 30, color: fg).copyWith(height: 1)),
             ),
             const SizedBox(height: 22),
-            Text(step.title, style: TkType.display(fontSize: 28, color: tk.ink).copyWith(height: 1.1)),
+            Text(title, style: TkType.display(fontSize: 28, color: tk.ink).copyWith(height: 1.1)),
             const SizedBox(height: 8),
             Text(
-              step.body,
+              body,
               style: TkType.sans(fontSize: 16, color: tk.inkMuted).copyWith(height: 25 / 16),
             ),
           ],

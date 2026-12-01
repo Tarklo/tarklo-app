@@ -6,6 +6,7 @@ import 'package:tarklo/features/landing/landing_content.dart';
 import 'package:tarklo/features/landing/landing_page.dart';
 import 'package:tarklo/features/landing/widgets/landing_nav.dart';
 import 'package:tarklo/features/landing/widgets/scripted_chat.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 Widget _app({bool reduced = false, bool evening = false}) {
@@ -20,14 +21,21 @@ Widget _app({bool reduced = false, bool evening = false}) {
       ),
     ],
   );
-  return MaterialApp.router(
-    theme: TarkloTheme.day,
-    darkTheme: TarkloTheme.evening,
-    themeMode: evening ? ThemeMode.dark : ThemeMode.light,
-    routerConfig: router,
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(disableAnimations: reduced),
-      child: child!,
+  return TranslationProvider(
+    child: Builder(
+      builder: (context) => MaterialApp.router(
+        theme: TarkloTheme.day,
+        darkTheme: TarkloTheme.evening,
+        themeMode: evening ? ThemeMode.dark : ThemeMode.light,
+        locale: TranslationProvider.of(context).flutterLocale,
+        supportedLocales: AppLocaleUtils.supportedLocales,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        routerConfig: router,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: reduced),
+          child: child!,
+        ),
+      ),
     ),
   );
 }
@@ -70,17 +78,20 @@ void _landingTest(String description, Future<void> Function(WidgetTester tester)
 
 Finder _pressable(String label) => find.byWidgetPredicate((w) => w is TkPressable && w.semanticLabel == label);
 
+final _en = AppLocale.en.strings.landing;
+
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUp(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
   for (final size in const [Size(1440, 900), Size(1280, 800), Size(1000, 900), Size(760, 1000), Size(380, 800)]) {
     _landingTest('lays out every section at ${size.width.toInt()}px without overflow', (tester) async {
       await _open(tester, size);
-      for (final text in [heroHeadlineMark, aisTitle, howTitle, featuresTitle, studentsTitle, closingTitle, footerMadeFor]) {
+      for (final text in [_en.hero.headlineMark, _en.ais.title, _en.how.title, _en.features.title, _en.students.title, _en.closing.title, _en.footer.madeFor]) {
         expect(find.textContaining(text), findsWidgets, reason: text);
       }
       // Scroll the whole page so every entrance, chat and grid runs.
-      await _bringToMiddle(tester, find.text(footerMadeFor));
+      await _bringToMiddle(tester, find.text(_en.footer.madeFor));
       expect(tester.takeException(), isNull);
     });
   }
@@ -102,7 +113,7 @@ void main() {
     await tester.tap(_inNav('How it works'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    final how = tester.getTopLeft(find.text(howTitle)).dy;
+    final how = tester.getTopLeft(find.text(_en.how.title)).dy;
     expect(scroll.pixels, greaterThan(1000));
     expect(how, inInclusiveRange(LandingNav.heightFor(1440, stuck: true), 400));
   });
@@ -114,7 +125,7 @@ void main() {
     await tester.tap(find.text('For students').last);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    final top = tester.getTopLeft(find.text(studentsOverline.toUpperCase())).dy;
+    final top = tester.getTopLeft(find.text(_en.students.overline.toUpperCase())).dy;
     expect(top, inInclusiveRange(0, 900));
   });
 
@@ -134,27 +145,40 @@ void main() {
     expect(find.text('create-account page'), findsOneWidget);
   });
 
-  _landingTest('the language picker keeps the choice', (tester) async {
+  _landingTest('the language picker translates the page and keeps the choice', (tester) async {
     await _open(tester, const Size(1440, 900));
+    final mr = AppLocale.mr.strings.landing;
+    expect(find.textContaining(mr.hero.headlineMark), findsNothing);
     await tester.tap(_pressable('Language: English'));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Marathi'));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(_pressable('Language: Marathi'), findsOneWidget);
+    // The picker, the nav links and the hero are now Marathi.
+    expect(_pressable('भाषा: मराठी'), findsOneWidget);
     expect(_inNav('मराठी'), findsOneWidget);
+    expect(_inNav(mr.nav.sections.how), findsOneWidget);
+    expect(find.textContaining(mr.hero.headlineMark), findsWidgets);
+    expect(LocaleSettings.currentLocale, AppLocale.mr);
+    // And back.
+    await tester.tap(_pressable('भाषा: मराठी'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.text('English').last);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.textContaining(_en.hero.headlineMark), findsWidgets);
+    expect(LocaleSettings.currentLocale, AppLocale.en);
   });
 
   _landingTest('the switch shows Zuro to teachers and Pilo to students, never both', (tester) async {
     await _open(tester, const Size(1440, 900));
     await _bringToMiddle(tester, find.text("I'm a student"));
-    expect(find.text(zuroTag), findsOneWidget);
-    expect(find.text(piloTag), findsNothing);
+    expect(find.text(_en.ais.zuroTag), findsOneWidget);
+    expect(find.text(_en.ais.piloTag), findsNothing);
 
     await tester.tap(find.text("I'm a student"));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(piloTag), findsOneWidget);
-    expect(find.text(zuroTag), findsNothing);
+    expect(find.text(_en.ais.piloTag), findsOneWidget);
+    expect(find.text(_en.ais.zuroTag), findsNothing);
     expect(find.text(piloChat.first.text), findsOneWidget);
     expect(find.text(zuroChat.first.text), findsNothing);
   });
@@ -177,7 +201,7 @@ void main() {
 
   _landingTest('builds with reduced motion and in the Evening theme', (tester) async {
     await _open(tester, const Size(1280, 800), reduced: true, evening: true);
-    await _bringToMiddle(tester, find.text(footerMadeFor));
+    await _bringToMiddle(tester, find.text(_en.footer.madeFor));
     expect(tester.takeException(), isNull);
   });
 

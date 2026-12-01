@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'auth_bits.dart';
 
 bool _evening(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
@@ -22,9 +22,9 @@ class AuthLockup extends StatelessWidget {
 /// The left half on desktop: an exercise-book page with the lockup, the tagline with its
 /// marigold highlighter stroke, and Zuro and Pilo side by side.
 class ExerciseBookPanel extends StatelessWidget {
-  const ExerciseBookPanel({super.key, required this.t, required this.play});
+  const ExerciseBookPanel({super.key, required this.lang, required this.play});
 
-  final SignInStrings t;
+  final AppLocale lang;
 
   /// Play the entrance (first arrival only).
   final bool play;
@@ -32,13 +32,13 @@ class ExerciseBookPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final lang = t.lang;
-    final heroStyle = t.script(
-      TkType.display(fontSize: lang == SignInLang.ta ? 40 : 56, color: tk.ink).copyWith(
+    final t = lang.strings;
+    final heroStyle = lang.script(
+      TkType.display(fontSize: lang == AppLocale.ta ? 40 : 56, color: tk.ink).copyWith(
         height: switch (lang) {
-          SignInLang.ta => 1.25,
-          SignInLang.hi || SignInLang.mr => 1.2,
-          SignInLang.en => 1.05,
+          AppLocale.ta => 1.25,
+          AppLocale.hi || AppLocale.mr => 1.2,
+          AppLocale.en => 1.05,
         },
       ),
     );
@@ -74,11 +74,11 @@ class ExerciseBookPanel extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                HighlightHeadline(pre: t[S.heroPre], mark: t[S.heroMark], post: t[S.heroPost], style: heroStyle, draw: play),
+                                HighlightHeadline(pre: t.auth.hero.pre, mark: t.auth.hero.mark, post: t.auth.hero.post, style: heroStyle, draw: play),
                                 const SizedBox(height: 20),
                                 Text(
-                                  t[S.heroSub],
-                                  style: t.script(TkType.sans(fontSize: 18, color: tk.inkMuted).copyWith(height: 28 / 18)),
+                                  t.auth.hero.sub,
+                                  style: lang.script(TkType.sans(fontSize: 18, color: tk.inkMuted).copyWith(height: 28 / 18)),
                                 ),
                               ],
                             ),
@@ -91,8 +91,8 @@ class ExerciseBookPanel extends StatelessWidget {
               ),
               LayoutBuilder(
                 builder: (context, c) {
-                  final zuro = _AiCard(name: 'Zuro', caption: t[S.zuroCap], zuro: true, t: t);
-                  final pilo = _AiCard(name: 'Pilo', caption: t[S.piloCap], zuro: false, t: t);
+                  final zuro = _AiCard(name: 'Zuro', caption: t.auth.hero.zuroCap, zuro: true, lang: lang);
+                  final pilo = _AiCard(name: 'Pilo', caption: t.auth.hero.piloCap, zuro: false, lang: lang);
                   if (c.maxWidth < 440) return Column(children: [zuro, const SizedBox(height: 12), pilo]);
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,12 +179,12 @@ class _HighlightPainter extends CustomPainter {
 
 /// Zuro on its marigold block, Pilo on a cobalt-soft one. Lifts 3px on hover.
 class _AiCard extends StatefulWidget {
-  const _AiCard({required this.name, required this.caption, required this.zuro, required this.t});
+  const _AiCard({required this.name, required this.caption, required this.zuro, required this.lang});
 
   final String name;
   final String caption;
   final bool zuro;
-  final SignInStrings t;
+  final AppLocale lang;
 
   @override
   State<_AiCard> createState() => _AiCardState();
@@ -198,7 +198,7 @@ class _AiCardState extends State<_AiCard> {
     final tk = context.tk;
     final evening = _evening(context);
     final zuro = widget.zuro;
-    final t = widget.t;
+    final lang = widget.lang;
     final asset = zuro ? TkMascots.zuro(ZuroMood.ready, evening: evening) : TkMascots.pilo(PiloMood.hello, evening: evening);
     Widget mascot = SvgPicture.asset(asset, width: zuro ? 68 : 76, height: zuro ? 68 : 76);
     if (zuro) {
@@ -236,7 +236,7 @@ class _AiCardState extends State<_AiCard> {
                   Text(widget.name, style: TkType.display(fontSize: 22, color: zuro ? tk.onMarigold : tk.ink)),
                   SwapText(
                     widget.caption,
-                    style: t.script(TkType.sans(fontSize: t.lang == SignInLang.ta ? 13 : 14, color: zuro ? tk.onMarigoldMuted : tk.inkMuted).copyWith(height: 20 / 14)),
+                    style: lang.script(TkType.sans(fontSize: lang == AppLocale.ta ? 13 : 14, color: zuro ? tk.onMarigoldMuted : tk.inkMuted).copyWith(height: 20 / 14)),
                   ),
                 ],
               ),

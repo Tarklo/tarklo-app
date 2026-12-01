@@ -1,0 +1,32 @@
+{
+  "welcome": "Welcome back",
+  "welcomeUp": "Join your classroom",
+  "sub": "Sign in to pick up where you left off.",
+  "subUp": "Create your account in under a minute.",
+  "tabSignIn": "Sign in",
+  "tabCreate": "Create account",
+  "google": "Continue with Google",
+  "or": "or",
+  "name": "Full name",
+  "email": "Email",
+  "password": "Password",
+  "forgot": "Forgot password?",
+  "signIn": "Sign in",
+  "create": "Create account",
+  "usePhone": "Use phone number instead",
+  "useEmail": "Use email instead",
+  "phone": "Phone number",
+  "sendCode": "Send code",
+  "codeSent": "Enter the 6-digit code we sent to {number}.",
+  "verify": "Verify and sign in",
+  "resend": "Send a new code",
+  "back": "Back to sign in",
+  "changeNumber": "Change number",
+  "busy": {
+    "signIn": "Signing in…",
+    "create": "Creating your account…",
+    "send": "Sending…",
+    "verify": "Checking…"
+  },
+  "done": "You’re in"
+}

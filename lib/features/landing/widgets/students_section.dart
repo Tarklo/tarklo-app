@@ -1,5 +1,6 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
@@ -41,22 +42,22 @@ class _Pitch extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TkOverline(studentsOverline, color: tk.cobalt),
+        TkOverline(context.t.landing.students.overline, color: tk.cobalt),
         const SizedBox(height: 14),
         Semantics(
           header: true,
           child: Text(
-            studentsTitle,
+            context.t.landing.students.title,
             style: TkType.display(fontSize: LandingSectionHead.titleSize(width), color: tk.ink).copyWith(height: 1.04),
           ),
         ),
         const SizedBox(height: 18),
         Text(
-          studentsLede,
+          context.t.landing.students.lede,
           style: TkType.sans(fontSize: width < 600 ? 17 : 19, color: tk.inkMuted).copyWith(height: 30 / 19),
         ),
         const SizedBox(height: 24),
-        for (final (i, point) in studentsPoints.indexed) ...[
+        for (final (i, point) in context.t.landing.students.points.indexed) ...[
           if (i > 0) const SizedBox(height: 12),
           Row(
             children: [

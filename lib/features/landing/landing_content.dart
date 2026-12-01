@@ -8,59 +8,35 @@
 // (previews/README.md, WireframeDesktopCommonLanding).
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 /// The page sections the nav links scroll to.
 enum LandingSection {
-  ais('Zuro and Pilo'),
-  how('How it works'),
-  features('What it does'),
-  students('For students');
+  ais,
+  how,
+  features,
+  students;
 
-  const LandingSection(this.label);
-  final String label;
+  /// The link's text in the language [t] speaks.
+  String label(Translations t) => switch (this) {
+    ais => t.landing.nav.sections.ais,
+    how => t.landing.nav.sections.how,
+    features => t.landing.nav.sections.features,
+    students => t.landing.nav.sections.students,
+  };
 }
+
+/// The icon in front of each Zuro and Pilo point. The words are in the `landing/ais.json` files.
+const zuroPointIcons = [LucideIcons.fileText, LucideIcons.copy, LucideIcons.penLine, LucideIcons.chartColumn];
+const piloPointIcons = [LucideIcons.lightbulb, LucideIcons.messageCircle, LucideIcons.footprints, LucideIcons.languages];
 
 // ---------------------------------------------------------------------------
 // Language picker
 // ---------------------------------------------------------------------------
 
-class LandingLanguage {
-  const LandingLanguage(this.code, this.native, this.english);
-
-  final String code;
-
-  /// The name in its own script ("हिन्दी").
-  final String native;
-
-  /// The English name, shown small beside it ("Hindi").
-  final String english;
-}
-
-const landingLanguages = [
-  LandingLanguage('en', 'English', 'English'),
-  LandingLanguage('hi', 'हिन्दी', 'Hindi'),
-  LandingLanguage('mr', 'मराठी', 'Marathi'),
-  LandingLanguage('ta', 'தமிழ்', 'Tamil'),
-];
-
-LandingLanguage landingLanguage(String code) => landingLanguages.firstWhere((l) => l.code == code, orElse: () => landingLanguages.first);
-
 // ---------------------------------------------------------------------------
 // Hero
 // ---------------------------------------------------------------------------
-
-const heroEyebrowBadge = 'Meet Zuro and Pilo';
-const heroEyebrow = 'One classroom for teachers and students';
-const heroHeadlineLead = 'Teaching is more than ';
-const heroHeadlineMark = 'paperwork.';
-const heroLede =
-    'Tarklo makes the papers, drafts the marking and writes the reports, so teachers get their evenings back. '
-    'Students get a patient tutor that helps them reason it out, one step at a time.';
-
-/// The three claims under the hero buttons, worded exactly as the wireframe.
-/// To be confirmed before shipping.
-const heroClaims = ['Free to start', 'English, हिन्दी, मराठी, தமிழ்', 'Web, Android and iOS'];
 
 /// Formats a value the way a teacher writes it: 12, 0.5, 4.5.
 String landingNum(num v) {
@@ -109,8 +85,6 @@ const deskPiloLine = 'What did you get for the current? Try I = V / R.';
 // Marquee
 // ---------------------------------------------------------------------------
 
-const marqueeJobs = ['Question papers', 'Fresh variants', 'Marking and feedback', 'Report cards', 'Attendance', 'Lesson plans', 'Question banks', 'One-to-one tutoring'];
-
 /// The pen dot after each job: cobalt, coral, mint, repeating.
 enum MarqueePen { cobalt, coral, mint }
 
@@ -120,33 +94,7 @@ MarqueePen marqueePen(int index) => MarqueePen.values[index % MarqueePen.values.
 // Zuro and Pilo
 // ---------------------------------------------------------------------------
 
-const aisOverline = 'Two AIs, one classroom';
-const aisTitle = 'Zuro works with the teacher. Pilo sits with the student.';
-const aisLede = 'They never swap places. Zuro drafts and the teacher decides. Pilo hints and the student works it out.';
-
 enum Audience { teacher, student }
-
-class AiPoint {
-  const AiPoint(this.icon, this.text);
-  final IconData icon;
-  final String text;
-}
-
-const zuroTag = 'Your sharp colleague in the staff room';
-const zuroPoints = [
-  AiPoint(LucideIcons.fileText, 'Builds a paper from your question bank in minutes'),
-  AiPoint(LucideIcons.copy, 'Makes fresh variants of any question, with the changes marked'),
-  AiPoint(LucideIcons.penLine, 'Drafts marks and feedback. You check, tweak and release'),
-  AiPoint(LucideIcons.chartColumn, "Writes report cards from the term's real work"),
-];
-
-const piloTag = 'A patient older classmate, any time';
-const piloPoints = [
-  AiPoint(LucideIcons.lightbulb, 'Gives a hint before it ever gives an answer'),
-  AiPoint(LucideIcons.messageCircle, 'Asks what you tried, and starts from what you got right'),
-  AiPoint(LucideIcons.footprints, 'Goes one step at a time, at your pace'),
-  AiPoint(LucideIcons.languages, 'Explains in the language you think in'),
-];
 
 /// One line of a scripted chat. [chips] are values shown as variable tags under the text.
 class ChatLine {
@@ -213,27 +161,9 @@ List<ChatBeat> chatSchedule(List<ChatLine> lines, {required bool reduced}) {
 // How it works
 // ---------------------------------------------------------------------------
 
-const howOverline = 'How it works';
-const howTitle = 'Make it. Mark it. Watch them grow.';
-
-class HowStep {
-  const HowStep(this.title, this.body);
-  final String title;
-  final String body;
-}
-
-const howSteps = [
-  HowStep('Make', 'Pick questions from your bank or ask Zuro. Variants keep every student honest without extra work.'),
-  HowStep('Mark', 'Students submit on paper or on screen. Zuro drafts marks and feedback; you check and release.'),
-  HowStep('Grow', 'Pilo picks up where each student got stuck, and you see who needs you before the next class.'),
-];
-
 // ---------------------------------------------------------------------------
 // Feature bento
 // ---------------------------------------------------------------------------
-
-const featuresOverline = 'What it does';
-const featuresTitle = 'Everything between the lesson and the report card.';
 
 const bankTags = [("Ohm's law", 42), ('Refraction', 36), ('Lens formula', 28), ('Electric power', 19), ('Magnetism', 31), ('Class 9', 210), ('Class 10', 264)];
 
@@ -268,11 +198,6 @@ AttendanceMark attendanceAt(int n) => switch (n) {
 // For students
 // ---------------------------------------------------------------------------
 
-const studentsOverline = 'For students';
-const studentsTitle = 'One question at a time. No red badges.';
-const studentsLede = 'Student screens stay calm on purpose. Tap an answer to see how Pilo responds.';
-const studentsPoints = ['One task per screen, with how long it takes', 'Feedback starts with what went right', '"Due Thursday", never "overdue"'];
-
 const studentQuestionPlace = 'Physics · Question 4 of 10';
 const studentQuestionTime = 'About 3 min';
 
@@ -300,21 +225,3 @@ String piloReplyFor(StudentOption option) {
 // Closing and footer
 // ---------------------------------------------------------------------------
 
-const closingTitle = 'Give your evenings back.';
-const closingLede = 'Set up your first class in a few minutes. Bring your own questions, or start with Zuro.';
-
-const footerLine = 'Teaching is more than paperwork. Tarklo, read as तर्क लो: reason it out.';
-const footerMadeFor = 'Made for teachers and students';
-
-const footerProduct = [
-  ('Zuro for teachers', LandingSection.ais),
-  ('Pilo for students', LandingSection.students),
-  ('What it does', LandingSection.features),
-  ('How it works', LandingSection.how),
-];
-
-/// Footer links that have no destination yet. Fill before shipping.
-const pendingFooterColumns = [
-  ('Company', ['About', 'Contact', 'Careers']),
-  ('Help', ['Help centre', 'Privacy policy', 'Terms']),
-];

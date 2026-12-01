@@ -1,5 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
@@ -24,7 +25,7 @@ class ClosingCard extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            closingTitle,
+            context.t.landing.closing.title,
             style: TkType.display(fontSize: (width * .06).clamp(38, 72).toDouble(), color: tk.onCobalt).copyWith(height: 1),
           ),
         ),
@@ -32,7 +33,7 @@ class ClosingCard extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
           child: Text(
-            closingLede,
+            context.t.landing.closing.lede,
             style: TkType.sans(fontSize: narrow ? 17 : 20, color: tk.onCobalt.withValues(alpha: .92)).copyWith(height: 1.5),
           ),
         ),
@@ -41,8 +42,8 @@ class ClosingCard extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: [
-            LandingCta(label: 'Get started', arrow: true, style: LandingCtaStyle.onCobalt, onPressed: () => scope?.getStarted()),
-            LandingCta(label: 'Sign in', style: LandingCtaStyle.ghostOnCobalt, onPressed: () => scope?.signIn()),
+            LandingCta(label: context.t.landing.closing.getStarted, arrow: true, style: LandingCtaStyle.onCobalt, onPressed: () => scope?.getStarted()),
+            LandingCta(label: context.t.landing.closing.signIn, style: LandingCtaStyle.ghostOnCobalt, onPressed: () => scope?.signIn()),
           ],
         ),
       ],
@@ -137,6 +138,7 @@ class LandingFooter extends StatelessWidget {
     final tk = context.tk;
     final scope = LandingScope.maybeOf(context);
     final evening = landingEvening(context);
+    final footer = context.t.landing.footer;
     final brand = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -145,18 +147,24 @@ class LandingFooter extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 360),
           child: Text(
-            footerLine,
+            context.t.landing.footer.line,
             style: withIndic(TkType.sans(fontSize: 14, color: tk.inkMuted)).copyWith(height: 22 / 14),
           ),
         ),
       ],
     );
     final product = _Column(
-      title: 'Product',
-      children: [for (final (label, section) in footerProduct) _FooterLink(label: label, onTap: () => scope?.scrollTo(section))],
+      title: footer.productTitle,
+      children: [
+        for (final (label, section) in [(footer.zuro, LandingSection.ais), (footer.pilo, LandingSection.students), (footer.features, LandingSection.features), (footer.how, LandingSection.how)])
+          _FooterLink(label: label, onTap: () => scope?.scrollTo(section)),
+      ],
     );
     final pending = [
-      for (final (title, labels) in pendingFooterColumns)
+      for (final (title, labels) in [
+        (footer.company.title, [footer.company.about, footer.company.contact, footer.company.careers]),
+        (footer.help.title, [footer.help.helpCentre, footer.help.privacy, footer.help.terms]),
+      ])
         _Column(
           title: title,
           soon: true,
@@ -215,7 +223,7 @@ class LandingFooter extends StatelessWidget {
               runSpacing: 8,
               children: [
                 Text('© ${DateTime.now().year} Tarklo', style: small),
-                Text(footerMadeFor, style: small),
+                Text(footer.madeFor, style: small),
               ],
             ),
           ),
@@ -251,7 +259,7 @@ class _Column extends StatelessWidget {
                 title.toUpperCase(),
                 style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.inkMuted).copyWith(letterSpacing: 1.04),
               ),
-              if (soon) const TkTag('Coming soon'),
+              if (soon) TkTag(context.t.landing.footer.comingSoon),
             ],
           ),
         ),

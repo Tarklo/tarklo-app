@@ -5,7 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
+
+import 'auth_message.dart';
 import 'auth_links.dart';
 import 'auth_rules.dart';
 
@@ -55,7 +57,7 @@ enum VerifiedPlan { signIn, check, none }
 class SignInError extends Equatable {
   const SignInError(this.message, this.tick);
 
-  final S message;
+  final AuthMessage message;
 
   /// Changes on every failure so the field shakes again for the same message.
   final int tick;
@@ -72,7 +74,7 @@ class SignInFlowState extends Equatable {
     this.create = false,
     this.phone = false,
     this.direction = 1,
-    this.lang = SignInLang.en,
+    this.lang = AppLocale.en,
     this.sentTo = '',
     this.country = '+91',
     this.peek = false,
@@ -97,7 +99,7 @@ class SignInFlowState extends Equatable {
 
   /// 1 when the last step change moved forward, -1 when it moved back.
   final int direction;
-  final SignInLang lang;
+  final AppLocale lang;
 
   /// The address the verification or reset email went to.
   final String sentTo;
@@ -115,7 +117,7 @@ class SignInFlowState extends Equatable {
 
   /// Bumps when the phone notice should shake (phone sign-in isn't available).
   final int noticeTick;
-  final S? toast;
+  final AuthMessage? toast;
   final int toastTick;
 
   /// The field a newly shown view focuses.
@@ -129,16 +131,16 @@ class SignInFlowState extends Equatable {
     SignInStep.phoneCode => SignInView.code,
   };
 
-  SignInStrings get t => SignInStrings(lang);
+  Translations get t => lang.strings;
 
-  S? errorOf(SignInField f) => errors[f]?.message;
+  AuthMessage? errorOf(SignInField f) => errors[f]?.message;
 
   SignInFlowState copyWith({
     SignInStep? step,
     bool? create,
     bool? phone,
     int? direction,
-    SignInLang? lang,
+    AppLocale? lang,
     String? sentTo,
     String? country,
     bool? peek,
@@ -166,7 +168,7 @@ class SignInFlowState extends Equatable {
     cooldowns: cooldowns ?? this.cooldowns,
     entered: entered ?? this.entered,
     noticeTick: noticeTick ?? this.noticeTick,
-    toast: identical(toast, _keep) ? this.toast : toast as S?,
+    toast: identical(toast, _keep) ? this.toast : toast as AuthMessage?,
     toastTick: toastTick ?? this.toastTick,
     focus: identical(focus, _keep) ? this.focus : focus as SignInField?,
   );
@@ -185,7 +187,8 @@ class SignInFlow extends Cubit<SignInFlowState> {
       _memory = memory ?? const BrowserSignInMemory(),
       _now = now ?? DateTime.now,
       super(const SignInFlowState()) {
-    final lang = SignInLang.parse(_memory.read(BrowserSignInMemory.langKey));
+    final lang = appLocaleFrom(_memory.read(BrowserSignInMemory.langKey));
+    LocaleSettings.setLocaleSync(lang);
     final sentTo = _memory.read(BrowserSignInMemory.sentToKey) ?? '';
     emit(state.copyWith(lang: lang, sentTo: sentTo));
   }
@@ -287,8 +290,9 @@ class SignInFlow extends Cubit<SignInFlowState> {
   // Small settings
   // ---------------------------------------------------------------------------
 
-  void setLang(SignInLang lang) {
-    _memory.write(BrowserSignInMemory.langKey, lang.name);
+  void setLang(AppLocale lang) {
+    _memory.write(BrowserSignInMemory.langKey, lang.languageCode);
+    LocaleSettings.setLocaleSync(lang);
     emit(state.copyWith(lang: lang));
   }
 
@@ -330,7 +334,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
       await _links.register(name: name.text.trim(), email: address, password: password.text);
     } catch (e) {
       final message = messageForApiError(e);
-      _fail({message == S.errEmailTaken || message == S.errEmail ? SignInField.email : SignInField.form: message});
+      _fail({message == AuthMessage.errEmailTaken || message == AuthMessage.errEmail ? SignInField.email : SignInField.form: message});
       return;
     }
     _sent(address, SignInStep.verifyEmail, Resend.verify);
@@ -363,7 +367,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
     if (state.busy != null) return;
     final address = forgotEmail.text.trim();
     if (!isValidEmail(address)) {
-      _fail({SignInField.forgotEmail: S.errEmail});
+      _fail({SignInField.forgotEmail: AuthMessage.errEmail});
       return;
     }
     emit(state.copyWith(busy: SignInAction.sendLink, errors: const {}));
@@ -392,13 +396,20 @@ class SignInFlow extends Cubit<SignInFlowState> {
     } on TooSoon catch (e) {
       final wait = Duration(seconds: e.retryAfterSeconds ?? 60);
       emit(state.copyWith(cooldowns: {...state.cooldowns, countdown: _now().add(wait)}));
-      _fail({SignInField.sent: S.errTooSoon});
+      _fail({SignInField.sent: AuthMessage.errTooSoon});
       return;
     } catch (e) {
       _fail({SignInField.sent: messageForApiError(e)});
       return;
     }
-    emit(state.copyWith(busy: null, cooldowns: {...state.cooldowns, countdown: _now().add(const Duration(seconds: 30))}, toast: S.toastEmail, toastTick: state.toastTick + 1));
+    emit(
+      state.copyWith(
+        busy: null,
+        cooldowns: {...state.cooldowns, countdown: _now().add(const Duration(seconds: 30))},
+        toast: AuthMessage.toastEmail,
+        toastTick: state.toastTick + 1,
+      ),
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -408,7 +419,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
 
   void sendCode() {
     if (!isValidPhone(phone.text)) {
-      _fail({SignInField.phone: S.errPhone});
+      _fail({SignInField.phone: AuthMessage.errPhone});
       return;
     }
     emit(state.copyWith(noticeTick: state.noticeTick + 1, errors: {...state.errors}..remove(SignInField.phone)));
@@ -416,7 +427,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
 
   void submitCode() {
     if (!isValidCode(code.text)) {
-      _fail({SignInField.code: S.errCode});
+      _fail({SignInField.code: AuthMessage.errCode});
       return;
     }
     emit(state.copyWith(noticeTick: state.noticeTick + 1, errors: {...state.errors}..remove(SignInField.code)));
@@ -485,7 +496,7 @@ class SignInFlow extends Cubit<SignInFlowState> {
     return path;
   }
 
-  void _fail(Map<SignInField, S> errs) {
+  void _fail(Map<SignInField, AuthMessage> errs) {
     emit(state.copyWith(busy: null, errors: {...state.errors, for (final e in errs.entries) e.key: SignInError(e.value, ++_tick)}));
   }
 

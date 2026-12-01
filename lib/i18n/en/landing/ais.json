@@ -1,0 +1,19 @@
+{
+  "overline": "Two AIs, one classroom",
+  "title": "Zuro works with the teacher. Pilo sits with the student.",
+  "lede": "They never swap places. Zuro drafts and the teacher decides. Pilo hints and the student works it out.",
+  "zuroTag": "Your sharp colleague in the staff room",
+  "zuroPoints": [
+    "Builds a paper from your question bank in minutes",
+    "Makes fresh variants of any question, with the changes marked",
+    "Drafts marks and feedback. You check, tweak and release",
+    "Writes report cards from the term’s real work"
+  ],
+  "piloTag": "A patient older classmate, any time",
+  "piloPoints": [
+    "Gives a hint before it ever gives an answer",
+    "Asks what you tried, and starts from what you got right",
+    "Goes one step at a time, at your pace",
+    "Explains in the language you think in"
+  ]
+}

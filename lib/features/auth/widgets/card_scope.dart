@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import '../state/sign_in_flow.dart';
 
 /// What the page does that needs its context (the auth bloc, the router, url_launcher).
@@ -24,15 +24,15 @@ class CardScope {
   final SignInFlow flow;
   final SignInActions actions;
 
-  SignInStrings get t => s.t;
+  Translations get t => s.t;
 
-  TextStyle script(TextStyle style) => t.script(style);
+  TextStyle script(TextStyle style) => s.lang.script(style);
 
   /// The translated error for [f]. A zero-width space alternates with each new failure so
   /// the kit's field shakes again even when the message is the same.
   String? error(SignInField f) {
     final e = s.errors[f];
     if (e == null) return null;
-    return t[e.message] + (e.tick.isOdd ? '​' : '');
+    return e.message.of(t) + (e.tick.isOdd ? '​' : '');
   }
 }

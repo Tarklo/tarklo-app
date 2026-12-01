@@ -6,7 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
-import '../state/language_choice.dart';
+import 'package:tarklo/i18n/app_language.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'landing_kit.dart';
 
 /// The landing page's own sticky nav (it sits outside the teacher shell): the lockup, the
@@ -14,10 +15,9 @@ import 'landing_kit.dart';
 /// and Get started. Once the page scrolls it takes a frosted paper ground and a hairline.
 /// Narrow screens fold the section links (and, on phones, Sign in) into a menu.
 class LandingNav extends StatelessWidget {
-  const LandingNav({super.key, required this.stuck, required this.language});
+  const LandingNav({super.key, required this.stuck});
 
   final bool stuck;
-  final LanguageChoice language;
 
   static const wideBreakpoint = 1160.0;
   static const phoneBreakpoint = 600.0;
@@ -34,11 +34,11 @@ class LandingNav extends StatelessWidget {
     final phone = screen < phoneBreakpoint;
     final evening = landingEvening(context);
     final d = TkMotion.of(context, const Duration(milliseconds: 200));
-    final getStarted = TkButton(label: 'Get started', trailingIcon: phone ? null : LucideIcons.arrowRight, onPressed: scope.getStarted);
+    final getStarted = TkButton(label: context.t.landing.nav.getStarted, trailingIcon: phone ? null : LucideIcons.arrowRight, onPressed: scope.getStarted);
     final actions = [
-      _LanguagePicker(language: language, compact: phone),
+      _LanguagePicker(compact: phone),
       SizedBox(width: phone ? 6 : 10),
-      if (!phone) ...[TkButton(label: 'Sign in', variant: TkButtonVariant.ghost, onPressed: scope.signIn), const SizedBox(width: 6)],
+      if (!phone) ...[TkButton(label: context.t.landing.nav.signIn, variant: TkButtonVariant.ghost, onPressed: scope.signIn), const SizedBox(width: 6)],
       if (wide) getStarted else Flexible(child: getStarted),
       if (!wide) ...[SizedBox(width: phone ? 6 : 10), _SectionMenu(withSignIn: phone)],
     ];
@@ -59,7 +59,7 @@ class LandingNav extends StatelessWidget {
             children: [
               TkPressable(
                 onTap: () => scope.scrollTo(null),
-                semanticLabel: 'Tarklo home',
+                semanticLabel: context.t.landing.nav.home,
                 focusRadius: TkSize.radiusSm,
                 builder: (context, s) => SvgPicture.asset(evening ? TkAssets.lockupEvening : TkAssets.lockup, height: phone ? 26 : 32, excludeFromSemantics: true),
               ),
@@ -172,13 +172,13 @@ class _SectionLinksState extends State<_SectionLinks> {
                       child: TkPressable(
                         key: _keys[s],
                         onTap: () => widget.onTap(s),
-                        semanticLabel: s.label,
+                        semanticLabel: s.label(context.t),
                         builder: (context, st) => Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           child: AnimatedDefaultTextStyle(
                             duration: TkMotion.of(context, TkMotion.hover),
                             style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: _hovered == s || st.focused ? tk.ink : tk.inkMuted),
-                            child: Text(s.label),
+                            child: Text(s.label(context.t)),
                           ),
                         ),
                       ),
@@ -205,12 +205,12 @@ class _SectionMenu extends StatelessWidget {
     return TkMenu(
       width: 220,
       items: [
-        for (final s in LandingSection.values) TkMenuItem(label: s.label, onTap: () => scope.scrollTo(s)),
-        if (withSignIn) ...[const TkMenuItem.divider(), TkMenuItem(label: 'Sign in', icon: LucideIcons.logIn, onTap: scope.signIn)],
+        for (final s in LandingSection.values) TkMenuItem(label: s.label(context.t), onTap: () => scope.scrollTo(s)),
+        if (withSignIn) ...[const TkMenuItem.divider(), TkMenuItem(label: context.t.landing.nav.signIn, icon: LucideIcons.logIn, onTap: scope.signIn)],
       ],
       builder: (context, open, isOpen) => TkIconButton(
         icon: isOpen ? LucideIcons.x : LucideIcons.menu,
-        label: isOpen ? 'Close menu' : 'Open menu',
+        label: isOpen ? context.t.landing.nav.closeMenu : context.t.landing.nav.openMenu,
         style: TkIconButtonStyle.round,
         active: isOpen,
         onPressed: open,
@@ -222,9 +222,7 @@ class _SectionMenu extends StatelessWidget {
 /// The language picker. The choice is kept for sign in; the name changes with the
 /// "changing text" motion (old fades up 3px and out, new fades in from 3px below).
 class _LanguagePicker extends StatelessWidget {
-  const _LanguagePicker({required this.language, required this.compact});
-
-  final LanguageChoice language;
+  const _LanguagePicker({required this.compact});
 
   /// Phones: the globe and chevron only.
   final bool compact;
@@ -232,53 +230,49 @@ class _LanguagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    return ValueListenableBuilder<String>(
-      valueListenable: language,
-      builder: (context, code, _) {
-        final current = landingLanguage(code);
-        return TkMenu(
-          width: 220,
-          items: [for (final l in landingLanguages) TkMenuItem(label: l.native, trailing: l.english, checked: l.code == code, onTap: () => language.choose(l.code))],
-          builder: (context, open, isOpen) => TkPressable(
-            onTap: open,
-            semanticLabel: 'Language: ${current.english}',
-            builder: (context, s) => AnimatedContainer(
-              duration: TkMotion.of(context, TkMotion.hover),
-              height: 40,
-              padding: EdgeInsets.symmetric(horizontal: compact ? 9 : 12),
-              decoration: BoxDecoration(
-                color: s.hovered || isOpen ? tk.paperSunk : tk.paperSunk.withValues(alpha: 0),
-                borderRadius: BorderRadius.circular(TkSize.radiusPill),
-                border: Border.all(color: tk.rule),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(LucideIcons.globe, size: 18, color: tk.ink),
-                  if (!compact) ...[
-                    const SizedBox(width: 6),
-                    AnimatedSize(
-                      duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-                      curve: TkMotion.easeOut,
-                      child: _ChangingText(
-                        current.native,
-                        style: withIndic(TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink)),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(width: 6),
-                  AnimatedRotation(
-                    turns: isOpen ? .5 : 0,
-                    duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-                    curve: TkMotion.easeOut,
-                    child: Icon(LucideIcons.chevronDown, size: 14, color: tk.inkMuted),
-                  ),
-                ],
-              ),
-            ),
+    // Reading the provider rebuilds this when the language changes.
+    final current = TranslationProvider.of(context).locale;
+    return TkMenu(
+      width: 220,
+      items: [for (final l in AppLocale.values) TkMenuItem(label: l.native, trailing: l.english, checked: l == current, onTap: () => AppLanguage.choose(l))],
+      builder: (context, open, isOpen) => TkPressable(
+        onTap: open,
+        semanticLabel: '${context.t.landing.nav.language}: ${current.native}',
+        builder: (context, s) => AnimatedContainer(
+          duration: TkMotion.of(context, TkMotion.hover),
+          height: 40,
+          padding: EdgeInsets.symmetric(horizontal: compact ? 9 : 12),
+          decoration: BoxDecoration(
+            color: s.hovered || isOpen ? tk.paperSunk : tk.paperSunk.withValues(alpha: 0),
+            borderRadius: BorderRadius.circular(TkSize.radiusPill),
+            border: Border.all(color: tk.rule),
           ),
-        );
-      },
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(LucideIcons.globe, size: 18, color: tk.ink),
+              if (!compact) ...[
+                const SizedBox(width: 6),
+                AnimatedSize(
+                  duration: TkMotion.of(context, const Duration(milliseconds: 200)),
+                  curve: TkMotion.easeOut,
+                  child: _ChangingText(
+                    current.native,
+                    style: withIndic(TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink)),
+                  ),
+                ),
+              ],
+              const SizedBox(width: 6),
+              AnimatedRotation(
+                turns: isOpen ? .5 : 0,
+                duration: TkMotion.of(context, const Duration(milliseconds: 200)),
+                curve: TkMotion.easeOut,
+                child: Icon(LucideIcons.chevronDown, size: 14, color: tk.inkMuted),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

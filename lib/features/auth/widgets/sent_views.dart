@@ -2,7 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import '../state/auth_rules.dart';
 import '../state/sign_in_flow.dart';
 import 'auth_bits.dart';
@@ -14,18 +14,18 @@ class SentNote extends StatelessWidget {
   const SentNote({super.key, required this.c, required this.line, required this.address});
 
   final CardScope c;
-  final S line;
+  final String Function(Translations t, String address) line;
   final String address;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final (before, after) = c.t.around(line);
+    final (before, after) = around((v) => line(c.t, v));
     final base = c.script(TkType.sans(fontSize: 15, color: tk.inkMuted).copyWith(height: 22 / 15));
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Swap(
-        id: '${c.s.lang.name}$address$line',
+        id: '${c.s.lang.name}$address${line(c.t, '')}',
         child: Text.rich(
           TextSpan(
             style: base,
@@ -53,7 +53,7 @@ class _SpamHint extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 14),
     child: SwapText(
-      c.t[S.spam],
+      c.t.auth.verifyEmail.spam,
       textAlign: TextAlign.center,
       style: c.script(TkType.sans(fontSize: 13, color: context.tk.inkMuted).copyWith(height: 20 / 13)),
     ),
@@ -79,36 +79,40 @@ class VerifyView extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: HeroIcon(icon: LucideIcons.mailCheck),
         ),
-        SentNote(c: c, line: S.verifyBody, address: s.sentTo),
+        SentNote(
+          c: c,
+          line: (t, v) => t.auth.verifyEmail.body(email: v),
+          address: s.sentTo,
+        ),
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: WaitLine(
-            child: SwapText(t[S.waiting], style: c.script(TkType.sans(fontSize: 14, color: context.tk.inkMuted))),
+            child: SwapText(t.auth.verifyEmail.waiting, style: c.script(TkType.sans(fontSize: 14, color: context.tk.inkMuted))),
           ),
         ),
         BigButton(
-          label: t[S.verified],
+          label: t.auth.verifyEmail.verified,
           onPressed: c.actions.verified,
           busy: s.busy == SignInAction.verified,
-          busyLabel: t[S.busyVerify],
+          busyLabel: t.auth.form.busy.verify,
           success: s.done == SignInAction.verified,
-          successLabel: t[S.doneMsg],
+          successLabel: t.auth.form.done,
         ),
         if (isGmail(s.sentTo)) ...[
           const SizedBox(height: 10),
-          BigButton(label: t[S.openGmail], icon: LucideIcons.externalLink, variant: TkButtonVariant.outline, onPressed: c.actions.openGmail),
+          BigButton(label: t.auth.verifyEmail.openGmail, icon: LucideIcons.externalLink, variant: TkButtonVariant.outline, onPressed: c.actions.openGmail),
         ],
         _SpamHint(c: c),
         LinkRow(
           children: [
             CountdownLink(
-              label: t[S.resendEmail],
-              waitingLabel: t.around(S.resendIn),
+              label: t.auth.verifyEmail.resend,
+              waitingLabel: around((v) => t.auth.verifyEmail.resendIn(time: v)),
               secondsLeft: () => flow.secondsLeftFor(Resend.verify),
               onPressed: s.busy == null ? flow.resendVerification : null,
               script: c.script,
             ),
-            AuthLink(label: t[S.otherEmail], onPressed: flow.useOtherEmail, script: c.script),
+            AuthLink(label: t.auth.verifyEmail.otherEmail, onPressed: flow.useOtherEmail, script: c.script),
           ],
         ),
         InlineError(message: c.error(SignInField.sent), tick: s.errors[SignInField.sent]?.tick, center: true),
@@ -131,7 +135,7 @@ class ForgotView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FieldLabel(t[S.email], script: c.script),
+        FieldLabel(t.auth.form.email, script: c.script),
         TkTextField(
           controller: flow.forgotEmail,
           icon: LucideIcons.mail,
@@ -144,9 +148,9 @@ class ForgotView extends StatelessWidget {
           onSubmitted: (_) => flow.sendResetLink(),
         ),
         const SizedBox(height: 16),
-        BigButton(label: t[S.sendLink], onPressed: flow.sendResetLink, busy: s.busy == SignInAction.sendLink, busyLabel: t[S.busySend]),
+        BigButton(label: t.auth.forgot.sendLink, onPressed: flow.sendResetLink, busy: s.busy == SignInAction.sendLink, busyLabel: t.auth.form.busy.send),
         LinkRow(
-          children: [AuthLink(label: t[S.back], onPressed: flow.backToSignIn, script: c.script)],
+          children: [AuthLink(label: t.auth.form.back, onPressed: flow.backToSignIn, script: c.script)],
         ),
       ],
     );
@@ -172,19 +176,23 @@ class ResetSentView extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: HeroIcon(icon: LucideIcons.keyRound),
         ),
-        SentNote(c: c, line: S.resetBody, address: s.sentTo),
-        if (isGmail(s.sentTo)) BigButton(label: t[S.openGmail], icon: LucideIcons.externalLink, variant: TkButtonVariant.outline, onPressed: c.actions.openGmail),
+        SentNote(
+          c: c,
+          line: (t, v) => t.auth.forgot.sentBody(email: v),
+          address: s.sentTo,
+        ),
+        if (isGmail(s.sentTo)) BigButton(label: t.auth.verifyEmail.openGmail, icon: LucideIcons.externalLink, variant: TkButtonVariant.outline, onPressed: c.actions.openGmail),
         _SpamHint(c: c),
         LinkRow(
           children: [
             CountdownLink(
-              label: t[S.resendEmail],
-              waitingLabel: t.around(S.resendIn),
+              label: t.auth.verifyEmail.resend,
+              waitingLabel: around((v) => t.auth.verifyEmail.resendIn(time: v)),
               secondsLeft: () => flow.secondsLeftFor(Resend.reset),
               onPressed: s.busy == null ? flow.resendReset : null,
               script: c.script,
             ),
-            AuthLink(label: t[S.back], onPressed: flow.backToSignIn, script: c.script),
+            AuthLink(label: t.auth.form.back, onPressed: flow.backToSignIn, script: c.script),
           ],
         ),
         InlineError(message: c.error(SignInField.sent), tick: s.errors[SignInField.sent]?.tick, center: true),

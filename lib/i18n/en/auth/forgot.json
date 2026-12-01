@@ -1,0 +1,7 @@
+{
+  "title": "Reset your password",
+  "sub": "We’ll email you a link to set a new one.",
+  "sendLink": "Send reset link",
+  "sentSub": "Follow the link to choose a new password.",
+  "sentBody": "We sent a reset link to {email}. It works for 1 hour."
+}

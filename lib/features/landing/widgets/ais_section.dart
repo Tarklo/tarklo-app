@@ -1,5 +1,6 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
@@ -61,7 +62,7 @@ class _AisSectionState extends State<AisSection> with TickerProviderStateMixin {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LandingReveal(
-          child: LandingSectionHead(overline: aisOverline, title: aisTitle, lede: aisLede, width: w),
+          child: LandingSectionHead(overline: context.t.landing.ais.overline, title: context.t.landing.ais.title, lede: context.t.landing.ais.lede, width: w),
         ),
         const SizedBox(height: 48),
         LandingReveal(
@@ -232,7 +233,9 @@ class _AiBlock extends StatelessWidget {
     final tk = context.tk;
     final fg = zuro ? tk.onMarigold : tk.ink;
     final muted = zuro ? tk.onMarigoldMuted : tk.inkMuted;
-    final points = zuro ? zuroPoints : piloPoints;
+    final ais = context.t.landing.ais;
+    final points = zuro ? ais.zuroPoints : ais.piloPoints;
+    final icons = zuro ? zuroPointIcons : piloPointIcons;
     final mascotBox = zuro ? 150.0 : 170.0;
     final mascotSize = narrow ? mascotBox * .7 : mascotBox;
     final mascot = zuro
@@ -262,7 +265,7 @@ class _AiBlock extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  zuro ? zuroTag : piloTag,
+                  zuro ? ais.zuroTag : ais.piloTag,
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w500, color: muted),
                 ),
                 const SizedBox(height: 26),
@@ -271,7 +274,7 @@ class _AiBlock extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (final (i, p) in points.indexed) ...[
+                      for (final (i, text) in points.indexed) ...[
                         if (i > 0) const SizedBox(height: 14),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,12 +285,12 @@ class _AiBlock extends StatelessWidget {
                               margin: const EdgeInsets.only(top: 2),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
-                              child: Icon(p.icon, size: 14, color: tk.ink),
+                              child: Icon(icons[i], size: 14, color: tk.ink),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                p.text,
+                                text,
                                 style: TkType.sans(fontSize: 17, color: fg).copyWith(height: 26 / 17),
                               ),
                             ),

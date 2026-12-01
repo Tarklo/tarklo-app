@@ -1,5 +1,6 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
@@ -57,12 +58,13 @@ class _JobsMarqueeState extends State<JobsMarquee> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final tk = context.tk;
     final style = TkType.display(fontSize: 22, fontWeight: FontWeight.w700, color: tk.ink).copyWith(height: 1, letterSpacing: -.22);
+    final jobs = context.t.landing.marquee.jobs;
     Widget copy({Key? key}) => Row(
       key: key,
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (var i = 0; i < marqueeJobs.length; i++) ...[
-          Text(marqueeJobs[i], style: style),
+        for (var i = 0; i < jobs.length; i++) ...[
+          Text(jobs[i], style: style),
           const SizedBox(width: 40),
           Container(
             width: 10,

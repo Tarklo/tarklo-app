@@ -79,6 +79,7 @@ Zuro searches the teacher's own question bank, builds the assignment, reads it b
 - **Hindi request, English bank.** Zuro keeps subject terms in English, so a request spoken in Hindi still searches the teacher's English question bank by its English keywords.
 - **Voice first**, for teachers who are faster speaking than navigating menus, with barge-in so they can interrupt and correct mid-sentence.
 - **Fair papers at coaching-centre scale.** Questions are stored as templates, and variants change the wording or the actual numbers, so the same syllabus gets a fresh, fair paper every batch and copying a neighbour stops working.
+- **The app itself speaks four languages.** The sign-in screen and the landing page are in English, हिन्दी, मराठी and தமிழ், switchable from the globe menu (slang, split by page: [lib/i18n](lib/i18n/README.md)). The translations are not yet reviewed by native speakers.
 
 ---
 

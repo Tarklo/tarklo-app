@@ -1,48 +1,60 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tarklo/features/auth/i18n/sign_in_strings.dart';
+import 'package:tarklo/features/auth/state/auth_message.dart';
 import 'package:tarklo/features/auth/state/sign_in_flow.dart';
+import 'package:tarklo/i18n/app_locale.dart';
+
+import '../../i18n/json_lines.dart';
 
 void main() {
   group('sign-in strings', () {
     test('every language has every line', () {
-      for (final lang in SignInLang.values) {
-        final missing = S.values.where((k) => !(signInCopy[lang]?.containsKey(k) ?? false)).toList();
+      final english = jsonLines('en', 'auth');
+      for (final lang in AppLocale.values) {
+        final missing = english.keys.where((k) => !jsonLines(lang.languageCode, 'auth').containsKey(k)).toList();
         expect(missing, isEmpty, reason: '${lang.name} is missing $missing');
       }
     });
 
     test('placeholders survive translation', () {
-      final placeholder = RegExp(r'\{[a-z]\}');
-      for (final key in S.values) {
-        final english = placeholder.allMatches(signInCopy[SignInLang.en]![key]!).map((m) => m[0]).toList();
-        for (final lang in SignInLang.values) {
-          final other = placeholder.allMatches(signInCopy[lang]![key]!).map((m) => m[0]).toList();
-          expect(other, english, reason: '${lang.name} $key');
+      final placeholder = RegExp(r'\{[a-zA-Z]+\}');
+      final english = jsonLines('en', 'auth');
+      for (final lang in AppLocale.values) {
+        final other = jsonLines(lang.languageCode, 'auth');
+        for (final key in english.keys) {
+          expect(placeholder.allMatches(other[key]!).map((m) => m[0]).toSet(), placeholder.allMatches(english[key]!).map((m) => m[0]).toSet(), reason: '${lang.name} $key');
         }
       }
     });
 
-    test('no exclamation marks or emoji in any language', () {
-      for (final lang in SignInLang.values) {
-        for (final line in signInCopy[lang]!.values) {
-          expect(line.contains('!'), isFalse, reason: line);
+    test('no exclamation marks in any language', () {
+      for (final lang in AppLocale.values) {
+        for (final e in jsonLines(lang.languageCode, 'auth').entries) {
+          expect(e.value.contains('!'), isFalse, reason: '${lang.name} ${e.key}: ${e.value}');
         }
       }
     });
 
     test('around splits a line at its value', () {
-      const t = SignInStrings(SignInLang.en);
-      expect(t.around(S.resendIn), ('Resend in ', ''));
-      expect(t.around(S.verifyBody), ('We sent a link to ', '. Open it to finish creating your account.'));
-      expect(t.around(S.welcome), ('Welcome back', ''));
-      expect(t.fill(S.resendIn, '0:27'), 'Resend in 0:27');
-      expect(const SignInStrings(SignInLang.hi).around(S.resendIn), ('', ' में दोबारा भेजें'));
+      final en = AppLocale.en.strings;
+      expect(around((v) => en.auth.verifyEmail.resendIn(time: v)), ('Resend in ', ''));
+      expect(around((v) => en.auth.verifyEmail.body(email: v)), ('We sent a link to ', '. Open it to finish creating your account.'));
+      expect(around((_) => en.auth.form.welcome), ('Welcome back', ''));
+      expect(en.auth.verifyEmail.resendIn(time: '0:27'), 'Resend in 0:27');
+      expect(around((v) => AppLocale.hi.strings.auth.verifyEmail.resendIn(time: v)), ('', ' में दोबारा भेजें'));
+    });
+
+    test('every message resolves in every language', () {
+      for (final lang in AppLocale.values) {
+        for (final m in AuthMessage.values) {
+          expect(m.of(lang.strings), isNotEmpty, reason: '${lang.name} ${m.name}');
+        }
+      }
     });
 
     test('languages parse from their codes, falling back to English', () {
-      expect(SignInLang.parse('ta'), SignInLang.ta);
-      expect(SignInLang.parse('fr'), SignInLang.en);
-      expect(SignInLang.parse(null), SignInLang.en);
+      expect(appLocaleFrom('ta'), AppLocale.ta);
+      expect(appLocaleFrom('fr'), AppLocale.en);
+      expect(appLocaleFrom(null), AppLocale.en);
     });
   });
 

@@ -1,0 +1,12 @@
+{
+  "title": "Check your inbox",
+  "sub": "One last step.",
+  "body": "We sent a link to {email}. Open it to finish creating your account.",
+  "openGmail": "Open Gmail",
+  "verified": "I’ve verified, continue",
+  "resend": "Resend email",
+  "resendIn": "Resend in {time}",
+  "otherEmail": "Use a different email",
+  "waiting": "Waiting for you to open the link",
+  "spam": "Can’t find it? Check spam or promotions."
+}

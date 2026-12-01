@@ -2,7 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../i18n/sign_in_strings.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'auth_bits.dart';
 
 /// The globe pill at the top right: languages in their own script, the English name
@@ -10,8 +10,8 @@ import 'auth_bits.dart';
 class LanguagePill extends StatelessWidget {
   const LanguagePill({super.key, required this.lang, required this.onChanged, this.compact = false});
 
-  final SignInLang lang;
-  final ValueChanged<SignInLang> onChanged;
+  final AppLocale lang;
+  final ValueChanged<AppLocale> onChanged;
 
   /// Phones: the globe and chevron only.
   final bool compact;
@@ -19,13 +19,13 @@ class LanguagePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final t = SignInStrings(lang);
+    final t = lang.strings;
     return TkMenu(
       width: 240,
-      items: [for (final l in SignInLang.values) TkMenuItem(label: l.native, trailing: l.english, checked: l == lang, onTap: () => onChanged(l))],
+      items: [for (final l in AppLocale.values) TkMenuItem(label: l.native, trailing: l.english, checked: l == lang, onTap: () => onChanged(l))],
       builder: (context, open, isOpen) => TkPressable(
         onTap: open,
-        semanticLabel: '${t[S.language]}: ${lang.native}',
+        semanticLabel: '${t.auth.a11y.language}: ${lang.native}',
         pressScale: .98,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
@@ -48,7 +48,7 @@ class LanguagePill extends StatelessWidget {
                   curve: TkMotion.easeOut,
                   child: SwapText(
                     lang.native,
-                    style: t.script(TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink)),
+                    style: lang.script(TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink)),
                     maxLines: 1,
                   ),
                 ),

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../ui/ui.dart';
 import 'landing_content.dart';
-import 'state/language_choice.dart';
 import 'widgets/ais_section.dart';
 import 'widgets/closing_section.dart';
 import 'widgets/features_bento.dart';
@@ -29,7 +28,6 @@ class LandingPage extends StatefulWidget {
 
 class _LandingPageState extends State<LandingPage> {
   final _scroll = ScrollController();
-  final _language = LanguageChoice();
   final _sections = {for (final s in LandingSection.values) s: GlobalKey(debugLabel: 'landing-${s.name}')};
   bool _stuck = false;
 
@@ -63,7 +61,6 @@ class _LandingPageState extends State<LandingPage> {
   @override
   void dispose() {
     _scroll.dispose();
-    _language.dispose();
     super.dispose();
   }
 
@@ -121,7 +118,7 @@ class _LandingPageState extends State<LandingPage> {
                 right: 0,
                 child: TkEntrance(
                   offset: -10,
-                  child: LandingNav(stuck: _stuck, language: _language),
+                  child: LandingNav(stuck: _stuck),
                 ),
               ),
             ],

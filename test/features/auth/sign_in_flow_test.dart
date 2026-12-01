@@ -1,8 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarklo/blocs/auth/auth_bloc.dart';
-import 'package:tarklo/features/auth/i18n/sign_in_strings.dart';
+import 'package:tarklo/features/auth/state/auth_message.dart';
 import 'package:tarklo/features/auth/state/auth_links.dart';
 import 'package:tarklo/features/auth/state/sign_in_flow.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/models/students.dart';
 import 'package:tarklo/models/tarklo_user.dart';
 import 'package:tarklo/models/teacher.dart';
@@ -32,7 +33,7 @@ void main() {
       memory.values[BrowserSignInMemory.langKey] = 'mr';
       memory.values[BrowserSignInMemory.sentToKey] = 'meera@gmail.com';
       final f = make();
-      expect(f.state.lang, SignInLang.mr);
+      expect(f.state.lang, AppLocale.mr);
       expect(f.state.sentTo, 'meera@gmail.com');
       f.close();
     });
@@ -80,8 +81,8 @@ void main() {
     });
 
     test('language is remembered', () {
-      flow.setLang(SignInLang.ta);
-      expect(flow.state.lang, SignInLang.ta);
+      flow.setLang(AppLocale.ta);
+      expect(flow.state.lang, AppLocale.ta);
       expect(memory.values[BrowserSignInMemory.langKey], 'ta');
     });
   });
@@ -89,8 +90,8 @@ void main() {
   group('email', () {
     test('sign in validates, then hands over to the auth bloc', () {
       expect(flow.submitEmail(), isFalse);
-      expect(flow.state.errorOf(SignInField.email), S.errEmail);
-      expect(flow.state.errorOf(SignInField.password), S.errPassIn);
+      expect(flow.state.errorOf(SignInField.email), AuthMessage.errEmail);
+      expect(flow.state.errorOf(SignInField.password), AuthMessage.errPassIn);
       final firstTick = flow.state.errors[SignInField.email]!.tick;
       flow.submitEmail();
       expect(flow.state.errors[SignInField.email]!.tick, isNot(firstTick));
@@ -129,7 +130,7 @@ void main() {
       flow.submitEmail();
       await pumpEventQueue();
       expect(flow.state.step, SignInStep.createAccount);
-      expect(flow.state.errorOf(SignInField.email), S.errEmailTaken);
+      expect(flow.state.errorOf(SignInField.email), AuthMessage.errEmailTaken);
     });
 
     test('offline while creating shows under the button', () async {
@@ -140,7 +141,7 @@ void main() {
       flow.password.text = '12345678';
       flow.submitEmail();
       await pumpEventQueue();
-      expect(flow.state.errorOf(SignInField.form), S.errOffline);
+      expect(flow.state.errorOf(SignInField.form), AuthMessage.errOffline);
     });
   });
 
@@ -155,7 +156,7 @@ void main() {
       expect(flow.state.busy, SignInAction.signIn);
       expect(flow.onAuthState(AuthFailure('invalid email or password')), isNull);
       expect(flow.state.busy, isNull);
-      expect(flow.state.errorOf(SignInField.password), S.errCredentials);
+      expect(flow.state.errorOf(SignInField.password), AuthMessage.errCredentials);
     });
 
     test('signed in routes as the loading page does', () {
@@ -171,7 +172,7 @@ void main() {
       flow.onAuthState(Loading());
       expect(flow.state.busy, SignInAction.google);
       flow.onAuthState(AuthFailure('invalid Google ID token'));
-      expect(flow.state.errorOf(SignInField.google), S.errGoogle);
+      expect(flow.state.errorOf(SignInField.google), AuthMessage.errGoogle);
     });
 
     test('an account created elsewhere still lands on Check your inbox', () {
@@ -213,7 +214,7 @@ void main() {
       now = now.add(const Duration(seconds: 31));
       await flow.resendVerification();
       expect(links.calls, ['resend meera@school.edu']);
-      expect(flow.state.toast, S.toastEmail);
+      expect(flow.state.toast, AuthMessage.toastEmail);
       expect(flow.state.toastTick, 1);
       expect(flow.secondsLeftFor(Resend.verify), 30);
     });
@@ -223,7 +224,7 @@ void main() {
       links.failWith = const TooSoon(45);
       await flow.resendVerification();
       expect(flow.secondsLeftFor(Resend.verify), 45);
-      expect(flow.state.errorOf(SignInField.sent), S.errTooSoon);
+      expect(flow.state.errorOf(SignInField.sent), AuthMessage.errTooSoon);
     });
 
     test('use a different email goes back to create account', () {
@@ -237,7 +238,7 @@ void main() {
     test('checks the address, sends the link and moves to Reset link sent', () async {
       flow.openForgot();
       await flow.sendResetLink();
-      expect(flow.state.errorOf(SignInField.forgotEmail), S.errEmail);
+      expect(flow.state.errorOf(SignInField.forgotEmail), AuthMessage.errEmail);
       flow.forgotEmail.text = 'meera@school.edu';
       await flow.sendResetLink();
       expect(links.calls, ['forgot meera@school.edu']);
@@ -248,7 +249,7 @@ void main() {
       now = now.add(const Duration(seconds: 30));
       await flow.resendReset();
       expect(links.calls.last, 'forgot meera@school.edu');
-      expect(flow.state.toast, S.toastEmail);
+      expect(flow.state.toast, AuthMessage.toastEmail);
 
       flow.backToSignIn();
       expect(flow.state.step, SignInStep.signIn);
@@ -260,7 +261,7 @@ void main() {
       flow.forgotEmail.text = 'meera@school.edu';
       await flow.sendResetLink();
       expect(flow.state.step, SignInStep.forgotPassword);
-      expect(flow.state.errorOf(SignInField.forgotEmail), S.errOffline);
+      expect(flow.state.errorOf(SignInField.forgotEmail), AuthMessage.errOffline);
     });
   });
 
@@ -269,7 +270,7 @@ void main() {
       flow.togglePhone();
       flow.phone.text = '98765';
       flow.sendCode();
-      expect(flow.state.errorOf(SignInField.phone), S.errPhone);
+      expect(flow.state.errorOf(SignInField.phone), AuthMessage.errPhone);
       flow.phone.text = '98765 43210';
       flow.sendCode();
       expect(flow.state.errorOf(SignInField.phone), isNull);
@@ -279,7 +280,7 @@ void main() {
       flow.arrive(SignInStep.phoneCode);
       flow.code.text = '123';
       flow.submitCode();
-      expect(flow.state.errorOf(SignInField.code), S.errCode);
+      expect(flow.state.errorOf(SignInField.code), AuthMessage.errCode);
       flow.code.text = '123456';
       flow.submitCode();
       expect(flow.state.noticeTick, 2);

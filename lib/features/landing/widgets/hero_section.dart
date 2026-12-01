@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../../ui/ui.dart';
 import '../landing_content.dart';
@@ -78,7 +79,7 @@ class _Intro extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Text(
-              heroLede,
+              context.t.landing.hero.lede,
               style: TkType.sans(fontSize: narrow ? 17 : 20, color: tk.inkMuted).copyWith(height: narrow ? 28 / 17 : 32 / 20),
             ),
           ),
@@ -91,8 +92,8 @@ class _Intro extends StatelessWidget {
             spacing: 12,
             runSpacing: 12,
             children: [
-              LandingCta(label: 'Get started', arrow: true, onPressed: () => scope?.getStarted()),
-              LandingCta(label: 'See how it works', icon: LucideIcons.circlePlay, style: LandingCtaStyle.outline, onPressed: () => scope?.scrollTo(LandingSection.how)),
+              LandingCta(label: context.t.landing.hero.getStarted, arrow: true, onPressed: () => scope?.getStarted()),
+              LandingCta(label: context.t.landing.hero.seeHow, icon: LucideIcons.circlePlay, style: LandingCtaStyle.outline, onPressed: () => scope?.scrollTo(LandingSection.how)),
             ],
           ),
         ),
@@ -104,7 +105,7 @@ class _Intro extends StatelessWidget {
             spacing: 18,
             runSpacing: 8,
             children: [
-              for (final claim in heroClaims)
+              for (final claim in context.t.landing.hero.claims)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -149,7 +150,7 @@ class _Eyebrow extends StatelessWidget {
                 TkSpark(size: 12, color: tk.marigoldInk),
                 const SizedBox(width: 6),
                 Text(
-                  heroEyebrowBadge,
+                  context.t.landing.hero.badge,
                   style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                 ),
               ],
@@ -157,7 +158,7 @@ class _Eyebrow extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Flexible(
-            child: Text(heroEyebrow, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            child: Text(context.t.landing.hero.eyebrow, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
           ),
         ],
       ),
@@ -201,6 +202,7 @@ class _HeadlineState extends State<_Headline> with SingleTickerProviderStateMixi
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final hero = context.t.landing.hero;
     final style = TkType.display(fontSize: widget.size, color: tk.ink).copyWith(height: .98, letterSpacing: -.03 * widget.size);
     final draw = CurvedAnimation(
       parent: _c,
@@ -208,13 +210,13 @@ class _HeadlineState extends State<_Headline> with SingleTickerProviderStateMixi
     );
     return Semantics(
       header: true,
-      label: '$heroHeadlineLead$heroHeadlineMark',
+      label: '${hero.headlineLead}${hero.headlineMark}${hero.headlineTail}',
       child: ExcludeSemantics(
         child: Text.rich(
           TextSpan(
             style: style,
             children: [
-              const TextSpan(text: heroHeadlineLead),
+              TextSpan(text: hero.headlineLead),
               WidgetSpan(
                 alignment: PlaceholderAlignment.baseline,
                 baseline: TextBaseline.alphabetic,
@@ -224,9 +226,10 @@ class _HeadlineState extends State<_Headline> with SingleTickerProviderStateMixi
                     painter: SwooshPainter(t: draw.value, color: tk.marigold, scale: widget.size / 88),
                     child: child,
                   ),
-                  child: Text(heroHeadlineMark, style: style, softWrap: false),
+                  child: Text(hero.headlineMark, style: style, softWrap: false),
                 ),
               ),
+              if (hero.headlineTail.isNotEmpty) TextSpan(text: hero.headlineTail),
             ],
           ),
         ),
