@@ -1,5 +1,5 @@
 // "Students who need a look": the server's watchlist, worst first. A name opens the One
-// student view; Practice set is an AI-only entry point.
+// student view; Practice set asks Zuro for one, built in the background.
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,8 +7,10 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/report_zuro.dart';
 import 'chart_bits.dart';
 import 'report_parts.dart';
+import 'zuro_block.dart';
 
 class WatchlistCard extends StatelessWidget {
   const WatchlistCard({super.key, required this.students, required this.onOpen});
@@ -92,11 +94,28 @@ class _WatchRow extends StatefulWidget {
 
 class _WatchRowState extends State<_WatchRow> {
   MascotState _state = MascotState.ready;
+  ZuroAsk? _ask;
+  ZuroFailure? _failed;
 
   Future<void> _practice() async {
-    setState(() => _state = MascotState.working);
-    await Future<void>.delayed(TkMotion.of(context, const Duration(milliseconds: 800)));
-    if (mounted) setState(() => _state = MascotState.waiting);
+    final s = widget.s;
+    setState(() => (_state = MascotState.working, _ask = null, _failed = null));
+    final chapter = s.weakestChapter.trim();
+    try {
+      final ask = await ReportZuro.instance.askPractice(
+        title: 'Practice for ${s.student.name}', // i18n-ignore
+        message: chapter.isEmpty
+            ? 'Make a short practice set for ${s.student.name} on what they find hardest, easiest questions first.' // i18n-ignore
+            : practiceMessage(chapter: chapter, student: s.student.name),
+        context: [
+          ContextChip(kind: ContextChipKind.student, id: s.student.id, label: s.student.name),
+          ContextChip(kind: ContextChipKind.classroom, id: '${s.classId}', label: s.className),
+        ],
+      );
+      if (mounted) setState(() => (_ask = ask, _state = MascotState.ready));
+    } on ZuroFailure catch (e) {
+      if (mounted) setState(() => (_failed = e, _state = MascotState.waiting));
+    }
   }
 
   @override
@@ -226,8 +245,16 @@ class _WatchRowState extends State<_WatchRow> {
             duration: TkMotion.of(context, TkMotion.field),
             curve: TkMotion.easeOut,
             alignment: Alignment.topCenter,
-            child: _state == MascotState.waiting
-                ? const Padding(padding: EdgeInsets.fromLTRB(8, 0, 8, 10), child: ZuroNotConnected(compact: true))
+            child: _ask != null
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+                    child: ZuroAnswer(ask: _ask!),
+                  )
+                : _failed != null
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+                    child: ZuroNotConnected(compact: true, message: _failed!.unavailable ? context.t.reports.zuro.unavailable : context.t.reports.zuro.failed),
+                  )
                 : const SizedBox(width: double.infinity),
           ),
         ],

@@ -5681,6 +5681,18 @@ class Translations$reports$student$en {
 
 	/// en: '{rank} of {total} in {className}, by average'
 	String standingLine({required Object rank, required Object total, required Object className}) => '${rank} of ${total} in ${className}, by average';
+
+	/// en: 'Zuro wrote this from {name}'s report. Check it, then copy it into your message to the parents.'
+	String noteHint({required Object name}) => 'Zuro wrote this from ${name}\'s report. Check it, then copy it into your message to the parents.';
+
+	/// en: 'Copy'
+	String get copy => 'Copy';
+
+	/// en: 'Note copied'
+	String get copied => 'Note copied';
+
+	/// en: 'Write again'
+	String get again => 'Write again';
 }
 
 // Path: reports.watchlist
@@ -5879,6 +5891,24 @@ class Translations$reports$zuro$en {
 
 	/// en: 'Zuro's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match.'
 	String studentBody({required Object name}) => 'Zuro\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.';
+
+	/// en: 'Zuro is reading {name}'s report…'
+	String reading({required Object name}) => 'Zuro is reading ${name}\'s report…';
+
+	/// en: 'Next: {text}'
+	String nextStep({required Object text}) => 'Next: ${text}';
+
+	/// en: 'Open in Zuro'
+	String get openChat => 'Open in Zuro';
+
+	/// en: 'Zuro couldn't answer just now. Try again in a minute.'
+	String get unavailable => 'Zuro couldn\'t answer just now. Try again in a minute.';
+
+	/// en: 'That didn't work. Try again.'
+	String get failed => 'That didn\'t work. Try again.';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
 }
 
 // Path: shell.account
@@ -17184,6 +17214,10 @@ extension on Translations {
 			'reports.student.standing' => 'Standing in class',
 			'reports.student.standingNone' => 'Not enough marks yet',
 			'reports.student.standingLine' => ({required Object rank, required Object total, required Object className}) => '${rank} of ${total} in ${className}, by average',
+			'reports.student.noteHint' => ({required Object name}) => 'Zuro wrote this from ${name}\'s report. Check it, then copy it into your message to the parents.',
+			'reports.student.copy' => 'Copy',
+			'reports.student.copied' => 'Note copied',
+			'reports.student.again' => 'Write again',
 			'reports.watchlist.title' => 'Students who need a look',
 			'reports.watchlist.sub' => '10 or more points below their class, or dropping over recent work',
 			'reports.watchlist.none' => 'Nobody needs a look right now. No one is 10 points below their class or dropping.',
@@ -17233,6 +17267,12 @@ extension on Translations {
 			'reports.zuro.none' => 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.',
 			'reports.zuro.studentRead' => ({required Object name}) => 'Zuro\'s read on ${name}',
 			'reports.zuro.studentBody' => ({required Object name}) => 'Zuro\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.',
+			'reports.zuro.reading' => ({required Object name}) => 'Zuro is reading ${name}\'s report…',
+			'reports.zuro.nextStep' => ({required Object text}) => 'Next: ${text}',
+			'reports.zuro.openChat' => 'Open in Zuro',
+			'reports.zuro.unavailable' => 'Zuro couldn\'t answer just now. Try again in a minute.',
+			'reports.zuro.failed' => 'That didn\'t work. Try again.',
+			'reports.zuro.retry' => 'Try again',
 			'shell.account.account' => 'Account',
 			'shell.account.profile' => 'Profile and settings',
 			'shell.account.myProgress' => 'My progress',
@@ -17303,6 +17343,8 @@ extension on Translations {
 			'student.classes.join.found' => 'Class found',
 			'student.classes.join.sees' => ({required Object name, required Object teacher}) => 'You\'ll see ${name}\'s homework, and ${teacher} sees your work and the doubts you send.',
 			'student.classes.join.students' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${value} student', other: '${value} students', ), 
+			_ => null,
+		} ?? switch (path) {
 			'student.classes.join.join' => 'Join',
 			'student.classes.join.joining' => 'Joining…',
 			'student.classes.join.notMine' => 'Not mine',
@@ -17313,8 +17355,6 @@ extension on Translations {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'Code letter ${n}',
 			'student.classes.kinds.practice' => 'Practice',
 			'student.classes.kinds.worksheet' => 'Worksheet',
-			_ => null,
-		} ?? switch (path) {
 			'student.classes.kinds.test' => 'Test',
 			'student.classes.kinds.quiz' => 'Quiz',
 			'student.classes.kinds.practiceSet' => 'Practice set',
@@ -17817,6 +17857,8 @@ extension on Translations {
 			'student.progress.activity.weekdays.1' => '',
 			'student.progress.activity.weekdays.2' => 'W',
 			'student.progress.activity.weekdays.3' => '',
+			_ => null,
+		} ?? switch (path) {
 			'student.progress.activity.weekdays.4' => 'F',
 			'student.progress.activity.weekdays.5' => '',
 			'student.progress.activity.weekdays.6' => '',
@@ -17827,8 +17869,6 @@ extension on Translations {
 			'student.progress.chapters.empty' => 'Chapters show here once some of your work is marked.',
 			'student.progress.chapters.practise' => 'Practise with Pilo',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.',
-			_ => null,
-		} ?? switch (path) {
 			'student.progress.errors.load' => 'Couldn\'t load your progress. Check your connection and try again.',
 			'student.progress.errors.goal' => 'Couldn\'t save your goal. Check your connection and try again.',
 			'student.progress.errors.family' => 'Couldn\'t save that. Check your connection and try again.',
@@ -18331,6 +18371,8 @@ extension on Translations {
 			'teacherProfile.teaching.roundMarks' => 'Round marks to',
 			'teacherProfile.teaching.roundWhole' => 'Whole marks',
 			'teacherProfile.teaching.roundHalf' => 'Half marks',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.teaching.lateWork' => 'Late work',
 			'teacherProfile.teaching.lateSeven' => 'Accept for 7 days, marked late',
 			'teacherProfile.teaching.lateUntil' => 'Accept until I close it',
@@ -18341,8 +18383,6 @@ extension on Translations {
 			'teacherProfile.zuro.language' => 'Zuro’s language',
 			'teacherProfile.zuro.languageHelp' => 'For replies and voice. You can still speak any language.',
 			'teacherProfile.zuro.langEn' => 'English',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'Hindi',
 			'teacherProfile.zuro.readBack' => 'Read back before every change',

@@ -16,5 +16,11 @@
   "weakIn": "In {className}, {name} is the weakest chapter at {pct}. Zuro can make a short practice set on it before the next test.",
   "none": "No chapter stands out yet. Once more answers are marked, the one to revisit shows here.",
   "studentRead": "Zuro's read on {name}",
-  "studentBody": "Zuro's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match."
+  "studentBody": "Zuro's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match.",
+  "reading": "Zuro is reading {name}'s report…",
+  "nextStep": "Next: {text}",
+  "openChat": "Open in Zuro",
+  "unavailable": "Zuro couldn't answer just now. Try again in a minute.",
+  "failed": "That didn't work. Try again.",
+  "retry": "Try again"
 }

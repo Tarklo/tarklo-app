@@ -3237,6 +3237,10 @@ class _Translations$reports$student$hi extends Translations$reports$student$en {
 	@override String get standing => 'कक्षा में स्थान';
 	@override String get standingNone => 'अभी पर्याप्त अंक नहीं';
 	@override String standingLine({required Object className, required Object total, required Object rank}) => '${className} में औसत के आधार पर ${total} में से रैंक ${rank}';
+	@override String noteHint({required Object name}) => 'Zuro ने यह ${name} की रिपोर्ट से लिखा है। इसे जाँचें, फिर माता-पिता को भेजे जाने वाले संदेश में कॉपी करें।';
+	@override String get copy => 'कॉपी करें';
+	@override String get copied => 'नोट कॉपी हो गया';
+	@override String get again => 'फिर से लिखें';
 }
 
 // Path: reports.watchlist
@@ -3337,6 +3341,12 @@ class _Translations$reports$zuro$hi extends Translations$reports$zuro$en {
 	@override String get none => 'अभी कोई अध्याय अलग से नहीं दिखता। जब और उत्तर जाँचे जाएँगे, तब दोबारा देखने लायक अध्याय यहाँ दिखेगा।';
 	@override String studentRead({required Object name}) => '${name} पर Zuro की राय';
 	@override String studentBody({required Object name}) => '${name} पर Zuro की राय यहाँ आएगी: क्या अच्छा चल रहा है, किस अध्याय पर काम करना है, और उसके हिसाब से एक अभ्यास सेट।';
+	@override String reading({required Object name}) => 'Zuro ${name} की रिपोर्ट पढ़ रहा है…';
+	@override String nextStep({required Object text}) => 'आगे: ${text}';
+	@override String get openChat => 'Zuro में खोलें';
+	@override String get unavailable => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।';
+	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+	@override String get retry => 'फिर कोशिश करें';
 }
 
 // Path: shell.account
@@ -10598,6 +10608,10 @@ extension on TranslationsHi {
 			'reports.student.standing' => 'कक्षा में स्थान',
 			'reports.student.standingNone' => 'अभी पर्याप्त अंक नहीं',
 			'reports.student.standingLine' => ({required Object className, required Object total, required Object rank}) => '${className} में औसत के आधार पर ${total} में से रैंक ${rank}',
+			'reports.student.noteHint' => ({required Object name}) => 'Zuro ने यह ${name} की रिपोर्ट से लिखा है। इसे जाँचें, फिर माता-पिता को भेजे जाने वाले संदेश में कॉपी करें।',
+			'reports.student.copy' => 'कॉपी करें',
+			'reports.student.copied' => 'नोट कॉपी हो गया',
+			'reports.student.again' => 'फिर से लिखें',
 			'reports.watchlist.title' => 'जिन छात्रों पर ध्यान चाहिए',
 			'reports.watchlist.sub' => 'अपनी कक्षा से 10 या ज़्यादा अंक नीचे, या हाल के काम में गिरावट',
 			'reports.watchlist.none' => 'अभी किसी पर ध्यान देने की ज़रूरत नहीं। कोई अपनी कक्षा से 10 अंक नीचे या गिरावट में नहीं है।',
@@ -10647,6 +10661,12 @@ extension on TranslationsHi {
 			'reports.zuro.none' => 'अभी कोई अध्याय अलग से नहीं दिखता। जब और उत्तर जाँचे जाएँगे, तब दोबारा देखने लायक अध्याय यहाँ दिखेगा।',
 			'reports.zuro.studentRead' => ({required Object name}) => '${name} पर Zuro की राय',
 			'reports.zuro.studentBody' => ({required Object name}) => '${name} पर Zuro की राय यहाँ आएगी: क्या अच्छा चल रहा है, किस अध्याय पर काम करना है, और उसके हिसाब से एक अभ्यास सेट।',
+			'reports.zuro.reading' => ({required Object name}) => 'Zuro ${name} की रिपोर्ट पढ़ रहा है…',
+			'reports.zuro.nextStep' => ({required Object text}) => 'आगे: ${text}',
+			'reports.zuro.openChat' => 'Zuro में खोलें',
+			'reports.zuro.unavailable' => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।',
+			'reports.zuro.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
+			'reports.zuro.retry' => 'फिर कोशिश करें',
 			'shell.account.account' => 'खाता',
 			'shell.account.profile' => 'प्रोफ़ाइल और सेटिंग्स',
 			'shell.account.myProgress' => 'मेरी प्रगति',
@@ -10717,6 +10737,8 @@ extension on TranslationsHi {
 			'student.classes.join.found' => 'कक्षा मिल गई',
 			'student.classes.join.sees' => ({required Object name, required Object teacher}) => 'आपको ${name} का होमवर्क दिखेगा, और ${teacher} आपका काम और आपके भेजे सवाल देख पाएँगे।',
 			'student.classes.join.students' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${value} छात्र', other: '${value} छात्र', ), 
+			_ => null,
+		} ?? switch (path) {
 			'student.classes.join.join' => 'जुड़ें',
 			'student.classes.join.joining' => 'जुड़ रहे हैं…',
 			'student.classes.join.notMine' => 'यह मेरी नहीं है',
@@ -10727,8 +10749,6 @@ extension on TranslationsHi {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'कोड का अक्षर ${n}',
 			'student.classes.kinds.practice' => 'अभ्यास',
 			'student.classes.kinds.worksheet' => 'वर्कशीट',
-			_ => null,
-		} ?? switch (path) {
 			'student.classes.kinds.test' => 'टेस्ट',
 			'student.classes.kinds.quiz' => 'क्विज़',
 			'student.classes.kinds.practiceSet' => 'अभ्यास सेट',
@@ -11231,6 +11251,8 @@ extension on TranslationsHi {
 			'student.progress.activity.weekdays.1' => '',
 			'student.progress.activity.weekdays.2' => 'बु',
 			'student.progress.activity.weekdays.3' => '',
+			_ => null,
+		} ?? switch (path) {
 			'student.progress.activity.weekdays.4' => 'शु',
 			'student.progress.activity.weekdays.5' => '',
 			'student.progress.activity.weekdays.6' => '',
@@ -11241,8 +11263,6 @@ extension on TranslationsHi {
 			'student.progress.chapters.empty' => 'आपका कुछ काम जाँचे जाने पर अध्याय यहाँ दिखेंगे।',
 			'student.progress.chapters.practise' => 'Pilo के साथ अभ्यास करें',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo अभी जुड़ा नहीं है, इसलिए वह ${chapter} पर अभ्यास सेट नहीं बना सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल वाले हिस्से से उनसे पूछें।',
-			_ => null,
-		} ?? switch (path) {
 			'student.progress.errors.load' => 'आपकी प्रगति लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.errors.goal' => 'आपका लक्ष्य सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.errors.family' => 'यह सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
@@ -11745,6 +11765,8 @@ extension on TranslationsHi {
 			'teacherProfile.teaching.roundMarks' => 'अंक राउंड करें',
 			'teacherProfile.teaching.roundWhole' => 'पूरे अंक',
 			'teacherProfile.teaching.roundHalf' => 'आधे अंक',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.teaching.lateWork' => 'देर से जमा काम',
 			'teacherProfile.teaching.lateSeven' => '7 दिन तक लें, देर से जमा चिह्नित करके',
 			'teacherProfile.teaching.lateUntil' => 'मेरे बंद करने तक लें',
@@ -11755,8 +11777,6 @@ extension on TranslationsHi {
 			'teacherProfile.zuro.language' => 'Zuro की भाषा',
 			'teacherProfile.zuro.languageHelp' => 'जवाब और आवाज़ के लिए। आप फिर भी किसी भी भाषा में बोल सकते हैं।',
 			'teacherProfile.zuro.langEn' => 'अंग्रेज़ी',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'हिन्दी',
 			'teacherProfile.zuro.readBack' => 'हर बदलाव से पहले दोहराकर बताना',

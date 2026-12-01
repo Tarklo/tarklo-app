@@ -9,6 +9,7 @@ import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
+import '../state/report_zuro.dart';
 import '../state/reports_cubit.dart';
 import 'chapter_card.dart';
 import 'report_parts.dart';
@@ -59,6 +60,19 @@ class _ClassViewState extends State<ClassView> {
         }
         return Refetching(active: refetching, child: _content(context, s, o));
       },
+    );
+  }
+
+  /// Asks Zuro for a practice set on the chapter in focus (or the weakest one) for the class in view.
+  Future<ZuroAsk> _askPractice(ReportsState s, ChapterAverage? focus, WeakestChapter? weak) {
+    final chapter = focus?.name ?? weak!.name;
+    final average = focus != null ? focus.average : weak!.average;
+    final classId = s.classId ?? (focus == null ? weak!.classId : null);
+    final className = s.selectedClass?.name ?? (focus == null ? weak!.className : '');
+    return ReportZuro.instance.askPractice(
+      title: 'Practice: $chapter${className.isEmpty ? '' : ' for $className'}', // i18n-ignore
+      message: practiceMessage(chapter: chapter, className: className.isEmpty ? null : className, average: average),
+      context: [if (classId != null) ContextChip(kind: ContextChipKind.classroom, id: '$classId', label: className)],
     );
   }
 
@@ -116,7 +130,13 @@ class _ClassViewState extends State<ClassView> {
       children: [
         TkEntrance(
           index: 0,
-          child: ZuroBlock(overline: overline, text: text, actionEnabled: focus != null || weak != null, resetKey: '${s.classId}|${s.weeks}|${focus?.bankId}'),
+          child: ZuroBlock(
+            overline: overline,
+            text: text,
+            actionEnabled: focus != null || weak != null,
+            resetKey: '${s.classId}|${s.weeks}|${focus?.bankId}',
+            onAction: focus == null && weak == null ? null : () => _askPractice(s, focus, weak),
+          ),
         ),
         const SizedBox(height: 18),
         TkEntrance(index: 1, child: kpis),
@@ -131,7 +151,13 @@ class _ClassViewState extends State<ClassView> {
               selectedClassId: s.classId,
               onSelectClass: cubit.selectClass,
             ),
-            right: ChapterCard(chapters: o.chapters, focusBankId: _focusBankId, onTap: (id) => setState(() => _focusBankId = _focusBankId == id ? null : id)),
+            right: ChapterCard(
+              chapters: o.chapters,
+              focusBankId: _focusBankId,
+              onTap: (id) => setState(() => _focusBankId = _focusBankId == id ? null : id),
+              scopeName: s.selectedClass?.name ?? o.classes.map((c) => c.name).join(', '),
+              weeks: s.weeks,
+            ),
           ),
         ),
         const SizedBox(height: 14),

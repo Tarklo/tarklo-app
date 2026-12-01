@@ -57,6 +57,10 @@ class ZuroApi {
     }
   }
 
+  /// Runs one of Zuro's screen agents (`report_narrator`, `notes`) on [body] and returns its
+  /// answer. A 503 means Zuro can't answer right now.
+  Future<Json> runAgent(String name, Json body) => postJson(_dio, '/zuro/agents/$name', body: body, parse: asJson);
+
   Future<List<ZuroDocument>> listDocuments() => getJson(_dio, '/zuro/documents', parse: (data) => readList(data, ZuroDocument.fromJson));
 
   /// Stores metadata only; file upload lands with the Zuro service.

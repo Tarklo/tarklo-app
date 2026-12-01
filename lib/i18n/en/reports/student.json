@@ -21,5 +21,9 @@
   "piloNote": "Minutes with Pilo show here once practice is tracked",
   "standing": "Standing in class",
   "standingNone": "Not enough marks yet",
-  "standingLine": "{rank} of {total} in {className}, by average"
+  "standingLine": "{rank} of {total} in {className}, by average",
+  "noteHint": "Zuro wrote this from {name}'s report. Check it, then copy it into your message to the parents.",
+  "copy": "Copy",
+  "copied": "Note copied",
+  "again": "Write again"
 }

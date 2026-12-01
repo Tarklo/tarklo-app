@@ -3237,6 +3237,10 @@ class _Translations$reports$student$ta extends Translations$reports$student$en {
 	@override String get standing => 'வகுப்பில் இடம்';
 	@override String get standingNone => 'இன்னும் போதிய மதிப்பெண்கள் இல்லை';
 	@override String standingLine({required Object className, required Object total, required Object rank}) => '${className} வகுப்பில் சராசரி அடிப்படையில் ${total}-இல் இடம் ${rank}';
+	@override String noteHint({required Object name}) => 'Zuro இதை ${name} இன் அறிக்கையிலிருந்து எழுதியது. சரிபார்த்து, பெற்றோருக்கான செய்தியில் நகலெடுங்கள்.';
+	@override String get copy => 'நகலெடு';
+	@override String get copied => 'குறிப்பு நகலெடுக்கப்பட்டது';
+	@override String get again => 'மீண்டும் எழுது';
 }
 
 // Path: reports.watchlist
@@ -3337,6 +3341,12 @@ class _Translations$reports$zuro$ta extends Translations$reports$zuro$en {
 	@override String get none => 'இன்னும் எந்த அத்தியாயமும் தனித்துத் தெரியவில்லை. மேலும் பதில்கள் மதிப்பிடப்பட்டதும், மீண்டும் பார்க்க வேண்டிய அத்தியாயம் இங்கே தெரியும்.';
 	@override String studentRead({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை';
 	@override String studentBody({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை இங்கே வரும்: எது நன்றாக நடக்கிறது, எந்த அத்தியாயத்தில் உழைக்க வேண்டும், அதற்கேற்ற ஒரு பயிற்சித் தொகுப்பு.';
+	@override String reading({required Object name}) => 'Zuro ${name} இன் அறிக்கையைப் படிக்கிறது…';
+	@override String nextStep({required Object text}) => 'அடுத்து: ${text}';
+	@override String get openChat => 'Zuro-வில் திற';
+	@override String get unavailable => 'Zuro இப்போது பதில் சொல்ல முடியவில்லை. ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.';
+	@override String get failed => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.';
+	@override String get retry => 'மீண்டும் முயல்க';
 }
 
 // Path: shell.account
@@ -10598,6 +10608,10 @@ extension on TranslationsTa {
 			'reports.student.standing' => 'வகுப்பில் இடம்',
 			'reports.student.standingNone' => 'இன்னும் போதிய மதிப்பெண்கள் இல்லை',
 			'reports.student.standingLine' => ({required Object className, required Object total, required Object rank}) => '${className} வகுப்பில் சராசரி அடிப்படையில் ${total}-இல் இடம் ${rank}',
+			'reports.student.noteHint' => ({required Object name}) => 'Zuro இதை ${name} இன் அறிக்கையிலிருந்து எழுதியது. சரிபார்த்து, பெற்றோருக்கான செய்தியில் நகலெடுங்கள்.',
+			'reports.student.copy' => 'நகலெடு',
+			'reports.student.copied' => 'குறிப்பு நகலெடுக்கப்பட்டது',
+			'reports.student.again' => 'மீண்டும் எழுது',
 			'reports.watchlist.title' => 'கவனிக்க வேண்டிய மாணவர்கள்',
 			'reports.watchlist.sub' => 'தங்கள் வகுப்பைவிட 10 அல்லது அதற்கு மேற்பட்ட புள்ளிகள் குறைவு, அல்லது சமீபத்திய வேலையில் சரிவு',
 			'reports.watchlist.none' => 'இப்போது யாரையும் கவனிக்கத் தேவையில்லை. யாரும் தங்கள் வகுப்பைவிட 10 புள்ளிகள் குறைவாகவோ சரிந்தோ இல்லை.',
@@ -10647,6 +10661,12 @@ extension on TranslationsTa {
 			'reports.zuro.none' => 'இன்னும் எந்த அத்தியாயமும் தனித்துத் தெரியவில்லை. மேலும் பதில்கள் மதிப்பிடப்பட்டதும், மீண்டும் பார்க்க வேண்டிய அத்தியாயம் இங்கே தெரியும்.',
 			'reports.zuro.studentRead' => ({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை',
 			'reports.zuro.studentBody' => ({required Object name}) => '${name} பற்றிய Zuro-வின் பார்வை இங்கே வரும்: எது நன்றாக நடக்கிறது, எந்த அத்தியாயத்தில் உழைக்க வேண்டும், அதற்கேற்ற ஒரு பயிற்சித் தொகுப்பு.',
+			'reports.zuro.reading' => ({required Object name}) => 'Zuro ${name} இன் அறிக்கையைப் படிக்கிறது…',
+			'reports.zuro.nextStep' => ({required Object text}) => 'அடுத்து: ${text}',
+			'reports.zuro.openChat' => 'Zuro-வில் திற',
+			'reports.zuro.unavailable' => 'Zuro இப்போது பதில் சொல்ல முடியவில்லை. ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.',
+			'reports.zuro.failed' => 'அது நடக்கவில்லை. மீண்டும் முயலுங்கள்.',
+			'reports.zuro.retry' => 'மீண்டும் முயல்க',
 			'shell.account.account' => 'கணக்கு',
 			'shell.account.profile' => 'சுயவிவரமும் அமைப்புகளும்',
 			'shell.account.myProgress' => 'என் முன்னேற்றம்',
@@ -10717,6 +10737,8 @@ extension on TranslationsTa {
 			'student.classes.join.found' => 'வகுப்பு கிடைத்தது',
 			'student.classes.join.sees' => ({required Object name, required Object teacher}) => '${name} வகுப்பின் வீட்டுப்பாடம் உங்களுக்குத் தெரியும்; ${teacher} உங்கள் வேலையையும் நீங்கள் அனுப்பும் சந்தேகங்களையும் பார்க்கலாம்.',
 			'student.classes.join.students' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ta'))(n, one: '${value} மாணவர்', other: '${value} மாணவர்கள்', ), 
+			_ => null,
+		} ?? switch (path) {
 			'student.classes.join.join' => 'சேர்',
 			'student.classes.join.joining' => 'சேர்கிறது…',
 			'student.classes.join.notMine' => 'இது என்னுடையது அல்ல',
@@ -10727,8 +10749,6 @@ extension on TranslationsTa {
 			'student.classes.join.codeLetter' => ({required Object n}) => 'குறியீட்டு எழுத்து ${n}',
 			'student.classes.kinds.practice' => 'பயிற்சி',
 			'student.classes.kinds.worksheet' => 'பணித்தாள்',
-			_ => null,
-		} ?? switch (path) {
 			'student.classes.kinds.test' => 'தேர்வு',
 			'student.classes.kinds.quiz' => 'வினாடி வினா',
 			'student.classes.kinds.practiceSet' => 'பயிற்சித் தொகுப்பு',
@@ -11231,6 +11251,8 @@ extension on TranslationsTa {
 			'student.progress.activity.weekdays.1' => '',
 			'student.progress.activity.weekdays.2' => 'பு',
 			'student.progress.activity.weekdays.3' => '',
+			_ => null,
+		} ?? switch (path) {
 			'student.progress.activity.weekdays.4' => 'வெ',
 			'student.progress.activity.weekdays.5' => '',
 			'student.progress.activity.weekdays.6' => '',
@@ -11241,8 +11263,6 @@ extension on TranslationsTa {
 			'student.progress.chapters.empty' => 'உங்கள் சில வேலைகள் மதிப்பிடப்பட்டதும் பாடப்பகுதிகள் இங்கே தெரியும்.',
 			'student.progress.chapters.practise' => 'Pilo உடன் பயிற்சி செய்யுங்கள்',
 			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo இன்னும் இணைக்கப்படவில்லை, அதனால் ${chapter} பற்றிய பயிற்சித் தொகுப்பை உருவாக்க முடியாது. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியிலிருந்து அவரிடம் கேளுங்கள்.',
-			_ => null,
-		} ?? switch (path) {
 			'student.progress.errors.load' => 'உங்கள் முன்னேற்றத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.errors.goal' => 'உங்கள் இலக்கைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
 			'student.progress.errors.family' => 'அதைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',
@@ -11745,6 +11765,8 @@ extension on TranslationsTa {
 			'teacherProfile.teaching.roundMarks' => 'மதிப்பெண்களை முழுமையாக்கு',
 			'teacherProfile.teaching.roundWhole' => 'முழு மதிப்பெண்கள்',
 			'teacherProfile.teaching.roundHalf' => 'அரை மதிப்பெண்கள்',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.teaching.lateWork' => 'தாமதமாகச் சமர்ப்பிக்கும் வேலை',
 			'teacherProfile.teaching.lateSeven' => '7 நாட்கள் வரை ஏற்று, தாமதம் எனக் குறி',
 			'teacherProfile.teaching.lateUntil' => 'நான் மூடும் வரை ஏற்றுக்கொள்',
@@ -11755,8 +11777,6 @@ extension on TranslationsTa {
 			'teacherProfile.zuro.language' => 'Zuro மொழி',
 			'teacherProfile.zuro.languageHelp' => 'பதில்களுக்கும் குரலுக்கும். நீங்கள் எந்த மொழியிலும் பேசலாம்.',
 			'teacherProfile.zuro.langEn' => 'ஆங்கிலம்',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.zuro.langHinglish' => 'Hinglish',
 			'teacherProfile.zuro.langHi' => 'இந்தி',
 			'teacherProfile.zuro.readBack' => 'ஒவ்வொரு மாற்றத்துக்கும் முன் திரும்பச் சொல்வது',
