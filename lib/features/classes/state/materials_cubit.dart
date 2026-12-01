@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'load_status.dart';
 
@@ -32,15 +33,15 @@ class PickedFile {
 /// Checks a link: null when fine, else what to fix.
 String? linkProblem(String url) {
   final u = Uri.tryParse(url.trim());
-  if (url.trim().isEmpty) return 'Paste the link.';
-  if (u == null || !(u.scheme == 'http' || u.scheme == 'https') || u.host.isEmpty) return 'Paste a full link, starting with https://';
+  if (url.trim().isEmpty) return t.classes.errors.pasteLink;
+  if (u == null || !(u.scheme == 'http' || u.scheme == 'https') || u.host.isEmpty) return t.classes.errors.fullLink;
   return null;
 }
 
 /// Checks a picked file: null when the server will take it, else what to do instead.
 String? fileProblem(String name, int size) {
-  if (UploadsApi.mimeTypeFor(name) == null) return 'Choose an image (PNG, JPEG, WebP or HEIC) or a PDF.';
-  if (size > UploadsApi.maxBytes) return 'That file is over 8 MB. Choose a smaller one.';
+  if (UploadsApi.mimeTypeFor(name) == null) return t.classes.errors.chooseFile;
+  if (size > UploadsApi.maxBytes) return t.classes.errors.tooBig;
   return null;
 }
 
@@ -63,7 +64,7 @@ class MaterialsCubit extends Cubit<MaterialsState> {
       final items = await _api.classes.listMaterials(classId);
       if (!isClosed) emit(state.copyWith(status: LoadStatus.loaded, items: items));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load the materials. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadMaterials));
     }
   }
 
@@ -76,7 +77,7 @@ class MaterialsCubit extends Cubit<MaterialsState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't add it. Check your connection and try again.";
+      return t.classes.errors.addMaterial;
     }
   }
 
@@ -90,7 +91,7 @@ class MaterialsCubit extends Cubit<MaterialsState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't upload the file. Check your connection and try again.";
+      return t.classes.errors.uploadFile;
     }
   }
 
@@ -105,7 +106,12 @@ class MaterialsCubit extends Cubit<MaterialsState> {
     } catch (_) {
       if (isClosed) return;
       final list = [...state.items]..insert(index.clamp(0, state.items.length), removed);
-      emit(state.copyWith(items: list, notice: "Couldn't delete ${removed.title}. Check your connection and try again."));
+      emit(
+        state.copyWith(
+          items: list,
+          notice: t.classes.errors.deleteMaterial(title: removed.title),
+        ),
+      );
     }
   }
 

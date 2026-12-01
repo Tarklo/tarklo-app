@@ -1,0 +1,14 @@
+{
+  "none": "No questions",
+  "mcq": "{n} MCQ",
+  "msq": "{n} MSQ",
+  "nat": "{n} numerical",
+  "subjective": "{n} written",
+  "fillBlank": "{n} blanks",
+  "match": "{n} match",
+  "ordering": "{n} ordering",
+  "group": {
+    "one": "{n} group",
+    "other": "{n} groups"
+  }
+}

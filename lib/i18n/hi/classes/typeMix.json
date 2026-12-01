@@ -1,0 +1,14 @@
+{
+  "none": "कोई प्रश्न नहीं",
+  "mcq": "{n} MCQ",
+  "msq": "{n} MSQ",
+  "nat": "{n} संख्यात्मक",
+  "subjective": "{n} लिखित",
+  "fillBlank": "{n} रिक्त स्थान",
+  "match": "{n} मिलान",
+  "ordering": "{n} क्रम",
+  "group": {
+    "one": "{n} समूह",
+    "other": "{n} समूह"
+  }
+}

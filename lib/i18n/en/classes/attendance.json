@@ -1,0 +1,24 @@
+{
+  "saved": "Attendance saved",
+  "allMarked": "All {total} marked present",
+  "moreMarked": {
+    "one": "{n} more student marked present",
+    "other": "{n} more students marked present"
+  },
+  "loading": "Loading attendance…",
+  "allPresent": "All present",
+  "saving": "Saving…",
+  "byVoice": "Take by voice",
+  "noneTitle": "No students yet",
+  "noneBody": "The register fills in once students join {name}.",
+  "voiceNote": "Taking attendance by voice needs Zuro, which isn't connected yet. Mark each student below for now.",
+  "voiceLink": "Open Talk to Zuro",
+  "cols": {
+    "student": "Student",
+    "session": "This session",
+    "month": "This month",
+    "last5": "Last 5"
+  },
+  "roll": "Roll {rollNo}",
+  "lastDays": "Last {n}: {words}"
+}

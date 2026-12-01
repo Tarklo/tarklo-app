@@ -1,0 +1,22 @@
+{
+  "student": {
+    "one": "{n} student",
+    "other": "{n} students"
+  },
+  "answer": {
+    "one": "{n} answer",
+    "other": "{n} answers"
+  },
+  "mark": {
+    "one": "{n} mark",
+    "other": "{n} marks"
+  },
+  "comment": {
+    "one": "{n} comment",
+    "other": "{n} comments"
+  },
+  "methodMark": {
+    "one": "{n} method mark",
+    "other": "{n} method marks"
+  }
+}

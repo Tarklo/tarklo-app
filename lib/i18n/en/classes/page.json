@@ -1,0 +1,22 @@
+{
+  "overline": "Classes",
+  "title": "Your classes",
+  "loading": "Loading your classes…",
+  "archived": "{name} archived",
+  "deleteTitle": "Delete {name}?",
+  "deleteBody": "This deletes the class's stream, assignments and marks for everyone in it. It can't be undone. Archive it instead to keep its records.",
+  "deleteConfirm": "Delete class",
+  "deleted": "Deleted {name}",
+  "classWord": {
+    "one": "class",
+    "other": "classes"
+  },
+  "studentWord": {
+    "one": "student",
+    "other": "students"
+  },
+  "toMarkWord": "to mark",
+  "noneTitle": "No classes yet",
+  "noneBody": "Make your first class, then share its join code so students can join.",
+  "newClass": "New class"
+}

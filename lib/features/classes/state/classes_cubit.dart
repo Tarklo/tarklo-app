@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'load_status.dart';
 
-const loadClassesError = "Couldn't load your classes. Check your connection and try again.";
+String get loadClassesError => t.classes.errors.loadClasses;
 
 class ClassesState {
   const ClassesState({this.status = LoadStatus.loading, this.classes = const [], this.error, this.notice});
@@ -82,7 +83,7 @@ class ClassesCubit extends Cubit<ClassesState> {
     } catch (_) {
       if (isClosed) return;
       _insert(klass, index);
-      emit(state.copyWith(notice: "Couldn't archive ${klass.name}. Check your connection and try again."));
+      emit(state.copyWith(notice: t.classes.errors.archive(name: klass.name)));
     }
   }
 
@@ -93,7 +94,12 @@ class ClassesCubit extends Cubit<ClassesState> {
       _replace(restored);
     } catch (_) {
       if (isClosed) return;
-      emit(state.copyWith(classes: state.classes.where((c) => c.id != klass.id).toList(), notice: "Couldn't bring back ${klass.name}. Try again from archived classes."));
+      emit(
+        state.copyWith(
+          classes: state.classes.where((c) => c.id != klass.id).toList(),
+          notice: t.classes.errors.restore(name: klass.name),
+        ),
+      );
     }
   }
 
@@ -105,7 +111,7 @@ class ClassesCubit extends Cubit<ClassesState> {
       if (!isClosed) emit(state.copyWith(classes: state.classes.where((c) => c.id != classId).toList(), clearNotice: true));
       return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(notice: "Couldn't delete ${klass?.name ?? 'the class'}. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(notice: klass == null ? t.classes.errors.deleteUnnamed : t.classes.errors.delete(name: klass.name)));
       return false;
     }
   }

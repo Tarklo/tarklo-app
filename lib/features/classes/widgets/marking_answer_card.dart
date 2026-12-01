@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/answer_logic.dart';
@@ -34,6 +35,7 @@ class _MarkingAnswerCardState extends State<MarkingAnswerCard> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.card;
     final cubit = context.read<MarkingCubit>();
     final a = widget.answer;
     final q = widget.question;
@@ -58,9 +60,7 @@ class _MarkingAnswerCardState extends State<MarkingAnswerCard> {
             children: [
               Expanded(child: widget.heading ?? StudentName(student: a.student)),
               const SizedBox(width: 8),
-              a.isMarked
-                  ? const TkPill(label: 'Marked', icon: LucideIcons.check, tone: TkTone.mint)
-                  : const TkPill(label: 'To mark', icon: LucideIcons.penLine, tone: TkTone.coral),
+              a.isMarked ? TkPill(label: l.marked, icon: LucideIcons.check, tone: TkTone.mint) : TkPill(label: l.toMark, icon: LucideIcons.penLine, tone: TkTone.coral),
             ],
           ),
           const SizedBox(height: 8),
@@ -96,11 +96,11 @@ class _MarkingAnswerCardState extends State<MarkingAnswerCard> {
                 value: draft.score,
                 child: TkMarkStepper(value: draft.score, max: q.points.toDouble(), onChanged: (v) => cubit.setScore(a, v)),
               ),
-              if (draft.score == null) Text('Set a mark to save', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+              if (draft.score == null) Text(l.setMark, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
             ],
           ),
           const SizedBox(height: 10),
-          TkTextField(controller: _feedback, hint: 'Feedback for the student (optional)', dense: true, maxLines: 3, minLines: 1, onChanged: (v) => cubit.setFeedback(a, v)),
+          TkTextField(controller: _feedback, hint: l.feedbackHint, dense: true, maxLines: 3, minLines: 1, onChanged: (v) => cubit.setFeedback(a, v)),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -123,13 +123,13 @@ class _MarkingAnswerCardState extends State<MarkingAnswerCard> {
               ),
               const SizedBox(width: 8),
               TkButton(
-                label: a.isMarked ? 'Save changes' : 'Save mark',
+                label: a.isMarked ? l.saveChanges : l.saveMark,
                 variant: TkButtonVariant.outline,
                 size: TkButtonSize.sm,
                 busy: saving == SaveStatus.saving,
-                busyLabel: 'Saving…',
+                busyLabel: l.saving,
                 success: saving == SaveStatus.saved,
-                successLabel: 'Saved',
+                successLabel: l.saved,
                 onPressed: canSave ? () => cubit.save(a) : null,
               ),
             ],
@@ -263,6 +263,7 @@ class AutoMarkedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.card;
     final a = answer;
     final correct = a.isCorrect;
     final partly = correct == false && (a.score ?? 0) > 0;
@@ -282,13 +283,13 @@ class AutoMarkedCard extends StatelessWidget {
               Expanded(child: heading ?? StudentName(student: a.student)),
               const SizedBox(width: 8),
               if (correct == true)
-                const TkPill(label: 'Correct', icon: LucideIcons.check, tone: TkTone.mint)
+                TkPill(label: l.correct, icon: LucideIcons.check, tone: TkTone.mint)
               else if (partly)
-                const TkPill(label: 'Partly right', icon: LucideIcons.circleDashed)
+                TkPill(label: l.partlyRight, icon: LucideIcons.circleDashed)
               else if (correct == false)
-                const TkPill(label: 'Not correct', icon: LucideIcons.x)
+                TkPill(label: l.notCorrect, icon: LucideIcons.x)
               else
-                const TkPill(label: 'Auto-marked', icon: LucideIcons.check),
+                TkPill(label: l.autoMarked, icon: LucideIcons.check),
               const SizedBox(width: 10),
               Text(a.score == null ? '– / ${question.points}' : '${tkMarks(a.score!)} / ${question.points}', style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
             ],

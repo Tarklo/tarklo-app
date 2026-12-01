@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/classes_text.dart';
 import '../state/load_status.dart';
 import '../state/students_cubit.dart';
 import 'common.dart';
@@ -34,18 +36,19 @@ class _StudentsTabState extends State<StudentsTab> {
 
   void _remove(ClassStudent s) {
     final cubit = context.read<StudentsCubit>();
-    TkToast.undo(context, 'Removed ${s.student.name} from ${widget.klass.name}', () => cubit.undoRemove(s.student.id));
+    TkToast.undo(context, context.t.classes.students.removed(student: s.student.name, name: widget.klass.name), () => cubit.undoRemove(s.student.id));
     cubit.remove(s.student.id);
   }
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.students;
     final state = context.watch<StudentsCubit>().state;
     final cubit = context.read<StudentsCubit>();
     switch (state.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading students…');
+        return TkLoading(label: l.loading);
       case LoadStatus.error:
         return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
       case LoadStatus.loaded:
@@ -57,12 +60,12 @@ class _StudentsTabState extends State<StudentsTab> {
         children: [
           RevealNotice(message: state.notice, onDismiss: cubit.dismissNotice),
           TkEmptyState(
-            title: 'No students yet',
-            body: 'Students join ${widget.klass.name} with this code in the Tarklo app.',
+            title: l.noneTitle,
+            body: l.noneBody(name: widget.klass.name),
             action: Column(
               children: [
                 if (widget.klass.joinCode.isNotEmpty) ...[JoinCodeBoxes(code: widget.klass.joinCode, boxWidth: 44, boxHeight: 52, fontSize: 24), const SizedBox(height: 16)],
-                TkButton(label: 'Invite students', icon: LucideIcons.userPlus, variant: TkButtonVariant.outline, onPressed: widget.onInvite),
+                TkButton(label: context.t.classes.header.invite, icon: LucideIcons.userPlus, variant: TkButtonVariant.outline, onPressed: widget.onInvite),
               ],
             ),
           ),
@@ -75,8 +78,14 @@ class _StudentsTabState extends State<StudentsTab> {
       children: [
         LayoutBuilder(
           builder: (context, c) {
-            final search = TkSearchField(controller: _search, hint: 'Search students', onChanged: cubit.search);
-            final invite = TkButton(label: 'Invite students', icon: LucideIcons.userPlus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: widget.onInvite);
+            final search = TkSearchField(controller: _search, hint: l.searchHint, onChanged: cubit.search);
+            final invite = TkButton(
+              label: context.t.classes.header.invite,
+              icon: LucideIcons.userPlus,
+              variant: TkButtonVariant.outline,
+              size: TkButtonSize.sm,
+              onPressed: widget.onInvite,
+            );
             if (c.maxWidth < 560) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -102,7 +111,7 @@ class _StudentsTabState extends State<StudentsTab> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 30),
             child: Text(
-              'No students match “${state.query.trim()}”.',
+              l.noMatch(query: state.query.trim()),
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 15, color: tk.inkMuted),
             ),
@@ -117,7 +126,7 @@ class _StudentsTabState extends State<StudentsTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const _HeaderRow(),
+                    _HeaderRow(),
                     for (var i = 0; i < rows.length; i++)
                       StaggerRise(
                         key: ValueKey(rows[i].student.id),
@@ -158,17 +167,18 @@ class _HeaderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.t.classes.students.cols;
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-      child: _cells(const [
-        TkOverline('Roll'),
-        TkOverline('Student'),
-        TkOverline('Average'),
-        TkOverline('On time'),
-        TkOverline('Trend'),
-        TkOverline('Flags'),
-        TkOverline('Last seen'),
-        SizedBox.shrink(),
+      child: _cells([
+        TkOverline(c.roll),
+        TkOverline(c.student),
+        TkOverline(c.average),
+        TkOverline(c.onTime),
+        TkOverline(c.trend),
+        TkOverline(c.flags),
+        TkOverline(c.lastSeen),
+        const SizedBox.shrink(),
       ]),
     );
   }
@@ -193,6 +203,7 @@ class _StudentRowState extends State<_StudentRow> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final s = widget.student;
+    final l = context.t.classes.students;
     final muted = TkType.sans(fontSize: 13, color: tk.inkMuted);
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
@@ -236,7 +247,7 @@ class _StudentRowState extends State<_StudentRow> {
             ],
           ),
           s.average == null
-              ? Text('No marks yet', style: muted)
+              ? Text(l.noMarks, style: muted)
               : Row(
                   children: [
                     TkMeter(value: s.average! / 100, width: 72),
@@ -250,19 +261,24 @@ class _StudentRowState extends State<_StudentRow> {
             child: s.trend.length < 2 ? Text('–', style: muted) : TrendSparkline(values: s.trend),
           ),
           s.flags.isEmpty ? const SizedBox.shrink() : Wrap(spacing: 4, runSpacing: 4, children: [for (final f in s.flags) _FlagPill(flag: f)]),
-          Text(s.lastSeenAt == null ? 'Not yet' : tkAgo(s.lastSeenAt!), style: muted),
+          Text(s.lastSeenAt == null ? l.notYet : classesAgo(s.lastSeenAt!), style: muted),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerRight,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TkButton(label: 'Report', icon: LucideIcons.chartLine, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: widget.onReport),
+                TkButton(label: l.report, icon: LucideIcons.chartLine, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: widget.onReport),
                 const SizedBox(width: 4),
                 TkMenu(
                   width: 220,
-                  items: [TkMenuItem(label: 'Remove from class', icon: LucideIcons.userMinus, danger: true, onTap: widget.onRemove)],
-                  builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: 'Options for ${s.student.name}', active: isOpen, onPressed: open),
+                  items: [TkMenuItem(label: l.removeFromClass, icon: LucideIcons.userMinus, danger: true, onTap: widget.onRemove)],
+                  builder: (context, open, isOpen) => TkIconButton(
+                    icon: LucideIcons.ellipsis,
+                    label: l.options(name: s.student.name),
+                    active: isOpen,
+                    onPressed: open,
+                  ),
                 ),
               ],
             ),
@@ -280,9 +296,9 @@ class _FlagPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (flag) {
-    StudentFlag.missing => const TkPill(label: 'Missing work', icon: LucideIcons.circleAlert, tone: TkTone.coral),
-    StudentFlag.late => const TkPill(label: 'Late', icon: LucideIcons.clock),
-    StudentFlag.dropping => const TkPill(label: 'Dropping', icon: LucideIcons.trendingDown, tone: TkTone.coral),
+    StudentFlag.missing => TkPill(label: context.t.classes.students.flagMissing, icon: LucideIcons.circleAlert, tone: TkTone.coral),
+    StudentFlag.late => TkPill(label: context.t.classes.students.flagLate, icon: LucideIcons.clock),
+    StudentFlag.dropping => TkPill(label: context.t.classes.students.flagDropping, icon: LucideIcons.trendingDown, tone: TkTone.coral),
   };
 }
 
@@ -298,7 +314,7 @@ class TrendSparkline extends StatelessWidget {
   Widget build(BuildContext context) {
     final v = values.length > 4 ? values.sublist(values.length - 4) : values;
     return Semantics(
-      label: 'Trend ${v.map((x) => '${x.round()}%').join(', ')}',
+      label: context.t.classes.students.trendLabel(values: v.map((x) => '${x.round()}%').join(', ')),
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: TkMotion.reduced(context) ? 1 : 0, end: 1),
         duration: TkMotion.of(context, const Duration(milliseconds: 700)),

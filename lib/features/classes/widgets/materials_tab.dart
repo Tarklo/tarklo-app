@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -29,9 +30,9 @@ class _MaterialsTabState extends State<MaterialsTab> {
   Future<void> _delete(ClassMaterial m) async {
     final ok = await confirmTk(
       context,
-      title: 'Delete ${m.title}?',
-      body: "Students in ${widget.klass.name} won't see it in Materials any more.",
-      confirmLabel: 'Delete',
+      title: context.t.classes.materials.deleteTitle(title: m.title),
+      body: context.t.classes.materials.deleteBody(name: widget.klass.name),
+      confirmLabel: context.t.classes.materials.delete,
       danger: true,
     );
     if (!ok || !mounted) return;
@@ -41,11 +42,12 @@ class _MaterialsTabState extends State<MaterialsTab> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.materials;
     final state = context.watch<MaterialsCubit>().state;
     final cubit = context.read<MaterialsCubit>();
     switch (state.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading materials…');
+        return TkLoading(label: l.loading);
       case LoadStatus.error:
         return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
       case LoadStatus.loaded:
@@ -67,9 +69,9 @@ class _MaterialsTabState extends State<MaterialsTab> {
           RevealNotice(message: state.notice, onDismiss: cubit.dismissNotice),
           TkEmptyState(
             art: Icon(LucideIcons.paperclip, size: 28, color: tk.inkMuted),
-            title: 'No materials yet',
-            body: 'Add notes, worksheets, videos or links. Students in ${widget.klass.name} find them in their Materials tab.',
-            action: TkButton(label: 'Add material', icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: () => setState(() => _adding = true)),
+            title: l.noneTitle,
+            body: l.noneBody(name: widget.klass.name),
+            action: TkButton(label: l.add, icon: LucideIcons.plus, variant: TkButtonVariant.outline, onPressed: () => setState(() => _adding = true)),
           ),
         ],
       );
@@ -83,9 +85,8 @@ class _MaterialsTabState extends State<MaterialsTab> {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('Students see these in their Materials tab.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
-            if (!_adding)
-              TkButton(label: 'Add material', icon: LucideIcons.plus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _adding = true)),
+            Text(l.seenIn, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            if (!_adding) TkButton(label: l.add, icon: LucideIcons.plus, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _adding = true)),
           ],
         ),
         const SizedBox(height: 14),
@@ -130,15 +131,16 @@ class _MaterialRowState extends State<_MaterialRow> {
 
   Future<void> _open() async {
     final m = widget.material;
+    final l = context.t.classes.materials;
     final upload = m.upload;
     if (m.kind == MaterialKind.file && upload != null) {
       setState(() => _busy = true);
       try {
         final bytes = await context.read<TarkloApi>().uploads.download(upload.id);
         await saveBytesFile(upload.name.isEmpty ? m.title : upload.name, bytes, mimeType: upload.mimeType.isEmpty ? 'application/octet-stream' : upload.mimeType);
-        if (mounted) TkToast.show(context, 'Downloaded ${upload.name.isEmpty ? m.title : upload.name}', icon: LucideIcons.download);
+        if (mounted) TkToast.show(context, l.downloaded(file: upload.name.isEmpty ? m.title : upload.name), icon: LucideIcons.download);
       } catch (_) {
-        if (mounted) TkToast.show(context, "Couldn't download it. Try again.", icon: LucideIcons.circleAlert);
+        if (mounted) TkToast.show(context, l.downloadFailed, icon: LucideIcons.circleAlert);
       } finally {
         if (mounted) setState(() => _busy = false);
       }
@@ -146,13 +148,14 @@ class _MaterialRowState extends State<_MaterialRow> {
     }
     final uri = Uri.tryParse(m.url);
     if (uri == null || !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      if (mounted) TkToast.show(context, "Couldn't open that link.", icon: LucideIcons.circleAlert);
+      if (mounted) TkToast.show(context, l.openFailed, icon: LucideIcons.circleAlert);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.materials;
     final m = widget.material;
     final meta = [
       m.author.name,
@@ -205,13 +208,18 @@ class _MaterialRowState extends State<_MaterialRow> {
             const SizedBox(width: 8),
             TkIconButton(
               icon: _busy ? LucideIcons.loaderCircle : (isFile ? LucideIcons.download : LucideIcons.externalLink),
-              label: isFile ? 'Download ${m.title}' : 'Open ${m.title}',
+              label: isFile ? l.download(title: m.title) : l.open(title: m.title),
               onPressed: _busy ? null : _open,
             ),
             TkMenu(
               width: 200,
-              items: [TkMenuItem(label: 'Delete', icon: LucideIcons.trash2, danger: true, onTap: widget.onDelete)],
-              builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: 'Options for ${m.title}', active: isOpen, onPressed: open),
+              items: [TkMenuItem(label: l.delete, icon: LucideIcons.trash2, danger: true, onTap: widget.onDelete)],
+              builder: (context, open, isOpen) => TkIconButton(
+                icon: LucideIcons.ellipsis,
+                label: l.options(title: m.title),
+                active: isOpen,
+                onPressed: open,
+              ),
             ),
           ],
         ),
@@ -253,9 +261,13 @@ class _AddFormState extends State<_AddForm> {
     setState(() => _fileError = null);
     final PlatformFile? picked;
     try {
-      picked = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: const ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'heic'], dialogTitle: 'Choose a file for the class');
+      picked = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: const ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'heic'],
+        dialogTitle: context.t.classes.materials.pickTitle,
+      );
     } catch (_) {
-      if (mounted) setState(() => _fileError = "Couldn't open that file. Try another one.");
+      if (mounted) setState(() => _fileError = context.t.classes.materials.openFileFailed);
       return;
     }
     if (picked == null || !mounted) return;
@@ -263,7 +275,7 @@ class _AddFormState extends State<_AddForm> {
     try {
       bytes = await picked.readAsBytes();
     } catch (_) {
-      if (mounted) setState(() => _fileError = "Couldn't read that file. Try another one.");
+      if (mounted) setState(() => _fileError = context.t.classes.materials.readFileFailed);
       return;
     }
     if (!mounted) return;
@@ -278,10 +290,11 @@ class _AddFormState extends State<_AddForm> {
   Future<void> _add() async {
     final title = _title.text.trim();
     final isFile = _kind == MaterialKind.file;
+    final l = context.t.classes.materials;
     setState(() {
-      _titleError = title.isEmpty ? 'Give it a title.' : null;
+      _titleError = title.isEmpty ? l.titleRequired : null;
       _urlError = isFile ? null : linkProblem(_url.text);
-      _fileError = isFile && _file == null ? 'Choose a file to upload.' : _fileError;
+      _fileError = isFile && _file == null ? l.fileRequired : _fileError;
       _error = null;
     });
     if (_titleError != null || _urlError != null || (isFile && _file == null)) return;
@@ -294,7 +307,7 @@ class _AddFormState extends State<_AddForm> {
       _error = error;
     });
     if (error == null) {
-      TkToast.show(context, '$title added to Materials');
+      TkToast.show(context, l.added(title: title));
       widget.onDone();
     }
   }
@@ -302,6 +315,7 @@ class _AddFormState extends State<_AddForm> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.materials;
     final isFile = _kind == MaterialKind.file;
     return Container(
       padding: const EdgeInsets.all(16),
@@ -323,19 +337,19 @@ class _AddFormState extends State<_AddForm> {
                 _urlError = null;
                 _fileError = null;
               }),
-              tabs: const [
-                TkTab(value: MaterialKind.link, label: 'Link', icon: LucideIcons.link),
-                TkTab(value: MaterialKind.video, label: 'Video', icon: LucideIcons.video),
-                TkTab(value: MaterialKind.file, label: 'File', icon: LucideIcons.fileText),
+              tabs: [
+                TkTab(value: MaterialKind.link, label: l.tabLink, icon: LucideIcons.link),
+                TkTab(value: MaterialKind.video, label: l.tabVideo, icon: LucideIcons.video),
+                TkTab(value: MaterialKind.file, label: l.tabFile, icon: LucideIcons.fileText),
               ],
             ),
           ),
           const SizedBox(height: 12),
-          TkTextField(label: 'Title', controller: _title, hint: 'e.g. Lens formula notes', error: _titleError, autofocus: true, dense: true),
+          TkTextField(label: l.title, controller: _title, hint: l.titleHint, error: _titleError, autofocus: true, dense: true),
           const SizedBox(height: 10),
           if (!isFile)
             TkTextField(
-              label: _kind == MaterialKind.video ? 'Video link' : 'Link',
+              label: _kind == MaterialKind.video ? l.videoLink : l.tabLink,
               controller: _url,
               hint: 'https://',
               error: _urlError,
@@ -351,7 +365,7 @@ class _AddFormState extends State<_AddForm> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 TkButton(
-                  label: _file == null ? 'Choose a file' : 'Choose another',
+                  label: _file == null ? l.chooseFile : l.chooseAnother,
                   icon: LucideIcons.paperclip,
                   variant: TkButtonVariant.outline,
                   size: TkButtonSize.sm,
@@ -371,7 +385,7 @@ class _AddFormState extends State<_AddForm> {
                     style: TkType.sans(fontSize: 13, color: tk.ink),
                   )
                 else
-                  Text('An image or a PDF, up to 8 MB.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                  Text(l.fileHelp, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                 if (_fileError != null) Text(_fileError!, style: TkType.sans(fontSize: 13, color: tk.danger)),
               ],
             ),
@@ -382,14 +396,14 @@ class _AddFormState extends State<_AddForm> {
             runSpacing: 8,
             alignment: WrapAlignment.end,
             children: [
-              TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: _busy ? null : widget.onDone),
+              TkButton(label: l.cancel, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: _busy ? null : widget.onDone),
               TkButton(
-                label: 'Add',
+                label: l.addBtn,
                 icon: LucideIcons.plus,
                 variant: TkButtonVariant.outline,
                 size: TkButtonSize.sm,
                 busy: _busy,
-                busyLabel: isFile ? 'Uploading…' : 'Adding…',
+                busyLabel: isFile ? l.uploading : l.adding,
                 onPressed: _add,
               ),
             ],

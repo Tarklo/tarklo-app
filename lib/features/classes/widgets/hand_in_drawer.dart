@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/answer_logic.dart';
@@ -55,10 +56,12 @@ class HandInDrawer extends StatelessWidget {
     final state = context.watch<MarkingCubit>().state;
     final cubit = context.read<MarkingCubit>();
     final s = student;
+    final l = context.t.classes.marking.handIn;
     final when = s.submittedAt?.toLocal();
-    final subtitle = [assignment.title, if (when != null) 'handed in ${tkDate(when)}, ${tkTime(when)}', if (s.status == SubmissionStatus.late) 'late'].join(' · ');
+    final subtitle = [assignment.title, if (when != null) l.handedInAt(date: tkDate(when), time: tkTime(when)), if (s.status == SubmissionStatus.late) l.late].join(' · ');
+    final (before, after) = around((v) => s.released ? l.scoreReleased(score: v, points: assignment.points) : l.score(score: v, points: assignment.points));
     final Widget body = switch (state.status) {
-      LoadStatus.loading => const TkLoading(label: 'Loading the answers…'),
+      LoadStatus.loading => TkLoading(label: context.t.classes.marking.drawer.loading),
       LoadStatus.error => TkErrorState(message: state.error ?? '', onRetry: cubit.load),
       LoadStatus.loaded => _Answers(state: state, studentId: s.student.id, assignment: assignment, student: s),
     };
@@ -75,17 +78,18 @@ class HandInDrawer extends StatelessWidget {
                 : Text.rich(
                     TextSpan(
                       children: [
+                        TextSpan(text: before),
                         TextSpan(
                           text: tkMarks(s.score!),
                           style: TkType.mono(fontSize: 13, color: context.tk.ink),
                         ),
-                        TextSpan(text: ' of ${assignment.points}${s.released ? ' · released' : ''}'),
+                        TextSpan(text: after),
                       ],
                     ),
                     style: TkType.sans(fontSize: 13, color: context.tk.inkMuted),
                   ),
           ),
-          TkButton(label: 'Close', variant: TkButtonVariant.outline, onPressed: () => Navigator.of(context).maybePop()),
+          TkButton(label: l.close, variant: TkButtonVariant.outline, onPressed: () => Navigator.of(context).maybePop()),
         ],
       ),
     );
@@ -103,6 +107,7 @@ class _Answers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.handIn;
     final answers = state.answersOf(studentId);
     final labels = state.labels;
     return Column(
@@ -112,7 +117,7 @@ class _Answers extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Text(
-              'No answers from ${student.student.name} yet.',
+              l.noAnswers(name: student.student.name),
               textAlign: TextAlign.center,
               style: TkType.sans(fontSize: 14, color: tk.inkMuted),
             ),
@@ -126,7 +131,7 @@ class _Answers extends StatelessWidget {
                     question: q,
                     answer: a,
                     heading: Text(
-                      'Their answer',
+                      l.theirAnswer,
                       style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.inkMuted),
                     ),
                   )
@@ -134,7 +139,7 @@ class _Answers extends StatelessWidget {
                     question: q,
                     answer: a,
                     heading: Text(
-                      'Their answer',
+                      l.theirAnswer,
                       style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.inkMuted),
                     ),
                   ),
@@ -191,6 +196,7 @@ class _StudentNoteBoxState extends State<StudentNoteBox> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.handIn;
     final first = widget.student.student.name.split(' ').first;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
@@ -198,26 +204,26 @@ class _StudentNoteBoxState extends State<StudentNoteBox> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const TkOverline('Note to the student'),
+          TkOverline(l.noteTitle),
           const SizedBox(height: 4),
           Text(
-            widget.student.released ? 'Marks are released, so $first sees this note straight away.' : '$first sees this note when you release the marks.',
+            widget.student.released ? l.noteReleased(name: first) : l.noteHeld(name: first),
             style: TkType.sans(fontSize: 13, color: tk.inkMuted),
           ),
           const SizedBox(height: 8),
-          TkTextField(controller: _note, hint: 'What went well, and what to work on next', maxLines: 4, minLines: 2, dense: true, error: _error),
+          TkTextField(controller: _note, hint: l.noteHint, maxLines: 4, minLines: 2, dense: true, error: _error),
           const SizedBox(height: 10),
           Align(
             alignment: Alignment.centerRight,
             child: TkButton(
-              label: 'Save note',
+              label: l.saveNote,
               icon: LucideIcons.stickyNote,
               variant: TkButtonVariant.outline,
               size: TkButtonSize.sm,
               busy: _busy,
-              busyLabel: 'Saving…',
+              busyLabel: l.saving,
               success: _saved,
-              successLabel: 'Saved',
+              successLabel: l.saved,
               onPressed: _save,
             ),
           ),

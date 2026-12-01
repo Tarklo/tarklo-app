@@ -1,0 +1,33 @@
+{
+  "relDay": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday"
+  },
+  "due": {
+    "none": "No due date",
+    "today": "Due today",
+    "tomorrow": "Due tomorrow",
+    "inDays": "Due in {days} days",
+    "todayAt": "Due today, {time}",
+    "tomorrowAt": "Due tomorrow, {time}",
+    "on": "Due {date}",
+    "closedYesterday": "Closed yesterday",
+    "closed": "Closed {date}"
+  },
+  "ago": {
+    "now": "Just now",
+    "minutes": "{n} min ago",
+    "hours": "{n} h ago"
+  },
+  "preset": {
+    "tomorrow": "Tomorrow",
+    "in3Days": "In 3 days",
+    "inAWeek": "In a week"
+  },
+  "todayAt": "Today · {time}",
+  "lateWork": {
+    "accepted": "Late work accepted",
+    "until": "Late work until {date}, {time}"
+  }
+}

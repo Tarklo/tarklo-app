@@ -5,9 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import '../state/file_saver.dart';
 import '../state/load_status.dart';
 import '../state/marks_cubit.dart';
@@ -46,13 +48,13 @@ class _MarksTabState extends State<MarksTab> {
       await saveTextFile(marksFileName(widget.klass.name), '﻿${marksCsv(state.grid, percent: state.percent)}');
       if (!mounted) return;
       setState(() => _exported = true);
-      TkToast.show(context, 'Marks for ${widget.klass.name} exported as a spreadsheet', icon: LucideIcons.download);
+      TkToast.show(context, context.t.classes.marks.exported(name: widget.klass.name), icon: LucideIcons.download);
       _timer?.cancel();
       _timer = Timer(const Duration(milliseconds: 1600), () {
         if (mounted) setState(() => _exported = false);
       });
     } catch (_) {
-      if (mounted) setState(() => _error = "Couldn't export the marks. Try again.");
+      if (mounted) setState(() => _error = context.t.classes.marks.exportFailed);
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -61,11 +63,12 @@ class _MarksTabState extends State<MarksTab> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marks;
     final state = context.watch<MarksCubit>().state;
     final cubit = context.read<MarksCubit>();
     switch (state.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading marks…');
+        return TkLoading(label: l.loading);
       case LoadStatus.error:
         return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
       case LoadStatus.loaded:
@@ -75,10 +78,8 @@ class _MarksTabState extends State<MarksTab> {
     if (grid.assignments.isEmpty || grid.rows.isEmpty) {
       return TkEmptyState(
         art: Icon(LucideIcons.table2, size: 28, color: tk.inkMuted),
-        title: 'No marks yet',
-        body: grid.rows.isEmpty
-            ? 'Marks show here once students join ${widget.klass.name} and hand in work.'
-            : 'Marks show here once you set an assignment and students hand it in.',
+        title: l.noneTitle,
+        body: grid.rows.isEmpty ? l.noStudentsBody(name: widget.klass.name) : l.noAssignmentsBody,
       );
     }
     final toolbar = Wrap(
@@ -91,9 +92,9 @@ class _MarksTabState extends State<MarksTab> {
           dense: true,
           selected: state.percent,
           onChanged: cubit.showPercent,
-          tabs: const [
-            TkTab(value: true, label: 'Percent'),
-            TkTab(value: false, label: 'Marks'),
+          tabs: [
+            TkTab(value: true, label: l.percent),
+            TkTab(value: false, label: l.marks),
           ],
         ),
         Wrap(
@@ -101,16 +102,16 @@ class _MarksTabState extends State<MarksTab> {
           runSpacing: 10,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const _Legend(),
+            _Legend(),
             TkButton(
-              label: 'Export',
+              label: l.export,
               icon: LucideIcons.download,
               variant: TkButtonVariant.outline,
               size: TkButtonSize.sm,
               busy: _exporting,
-              busyLabel: 'Exporting…',
+              busyLabel: l.exporting,
               success: _exported,
-              successLabel: 'Exported',
+              successLabel: l.exportDone,
               onPressed: () => _export(state),
             ),
           ],
@@ -135,6 +136,7 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marks;
     final style = TkType.sans(fontSize: 12, color: tk.inkMuted);
     Widget swatch(double t) => Container(
       width: 22,
@@ -143,18 +145,18 @@ class _Legend extends StatelessWidget {
       decoration: BoxDecoration(color: Color.lerp(tk.paperRaised, tk.cobalt, t), borderRadius: BorderRadius.circular(4)),
     );
     return Semantics(
-      label: 'Colour scale: lighter is lower, darker is higher',
+      label: l.legend,
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Low', style: style),
+            Text(l.low, style: style),
             const SizedBox(width: 3),
             swatch(.12),
             swatch(.40),
             swatch(.75),
             const SizedBox(width: 3),
-            Text('High', style: style),
+            Text(l.high, style: style),
           ],
         ),
       ),
@@ -184,6 +186,7 @@ class _Grid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marks;
     final n = grid.assignments.length;
     return LayoutBuilder(
       builder: (context, c) {
@@ -227,7 +230,7 @@ class _Grid extends StatelessWidget {
                             style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.ink),
                           ),
                           Text(
-                            [if (a.dueAt != null) tkRelDay(a.dueAt!), tkMarksLabel(a.points)].join(' · '),
+                            [if (a.dueAt != null) classesRelDay(a.dueAt!), classesMarks(a.points)].join(' · '),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TkType.sans(fontSize: 11, color: tk.inkMuted),
@@ -239,7 +242,7 @@ class _Grid extends StatelessWidget {
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Text(
-                    'Average',
+                    l.average,
                     style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.ink),
                   ),
                 ),
@@ -288,7 +291,7 @@ class _Grid extends StatelessWidget {
                 child: row(
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: Text('Class average', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                    child: Text(l.classAverage, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                   ),
                   [
                     for (var i = 0; i < n; i++)
@@ -329,6 +332,7 @@ class _MarkCellState extends State<_MarkCell> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marks;
     final c = widget.cell;
     final kind = cellKind(c);
     final pct = cellPercent(c, widget.points);
@@ -338,15 +342,18 @@ class _MarkCellState extends State<_MarkCell> {
         final ink = textOn(tk, ground);
         return (ground, ink, widget.percent ? '${(pct ?? 0).round()}' : tkMarks(c.score!), TkType.mono(fontSize: 13, color: ink));
       }(),
-      MarksCellKind.toMark => (tk.coralSoft, tk.coralInk, 'To mark', TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.coralInk)),
-      MarksCellKind.missing => (tk.paperSunk, tk.inkMuted, 'Missing', TkType.sans(fontSize: 12, color: tk.inkMuted)),
-      MarksCellKind.notIn => (tk.paperSunk, tk.inkMuted, 'Not in', TkType.sans(fontSize: 12, color: tk.inkMuted)),
+      MarksCellKind.toMark => (tk.coralSoft, tk.coralInk, l.cell.toMark, TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: tk.coralInk)),
+      MarksCellKind.missing => (tk.paperSunk, tk.inkMuted, l.cell.missing, TkType.sans(fontSize: 12, color: tk.inkMuted)),
+      MarksCellKind.notIn => (tk.paperSunk, tk.inkMuted, l.cell.notIn, TkType.sans(fontSize: 12, color: tk.inkMuted)),
     };
     final detail = switch (kind) {
-      MarksCellKind.score => '${tkMarks(c.score!)}/${widget.points} (${(pct ?? 0).round()}%)${c.status == SubmissionStatus.late ? ', late' : ''}',
-      MarksCellKind.toMark => 'handed in, to mark',
-      MarksCellKind.missing => 'missing',
-      MarksCellKind.notIn => 'not handed in yet',
+      MarksCellKind.score =>
+        c.status == SubmissionStatus.late
+            ? l.detail.scoreLate(score: tkMarks(c.score!), points: widget.points, percent: (pct ?? 0).round())
+            : l.detail.score(score: tkMarks(c.score!), points: widget.points, percent: (pct ?? 0).round()),
+      MarksCellKind.toMark => l.detail.toMark,
+      MarksCellKind.missing => l.detail.missing,
+      MarksCellKind.notIn => l.detail.notIn,
     };
     return Tooltip(
       message: '${widget.label}: $detail',

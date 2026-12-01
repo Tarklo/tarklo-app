@@ -1,0 +1,12 @@
+{
+  "missing": "missing",
+  "notIn": "not in",
+  "toMark": "to mark",
+  "handedIn": "handed in",
+  "handedInLate": "handed in late",
+  "notHandedIn": "not handed in yet",
+  "scoreOf": "{score} of {points}",
+  "released": "released",
+  "reminded": "reminded",
+  "openAnswers": "{tip}. Open their answers"
+}

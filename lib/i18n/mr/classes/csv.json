@@ -1,0 +1,10 @@
+{
+  "toMark": "तपासायचे",
+  "missing": "जमा केले नाही",
+  "rollNo": "रोल नं.",
+  "student": "विद्यार्थी",
+  "average": "सरासरी (%)",
+  "classAverage": "वर्गाची सरासरी ({unit})",
+  "unitMarks": "गुण",
+  "columnMarks": "{title} ({points} गुण)"
+}

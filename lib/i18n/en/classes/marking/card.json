@@ -1,0 +1,18 @@
+{
+  "marked": "Marked",
+  "toMark": "To mark",
+  "setMark": "Set a mark to save",
+  "feedbackHint": "Feedback for the student (optional)",
+  "saveChanges": "Save changes",
+  "saveMark": "Save mark",
+  "saving": "Saving…",
+  "saved": "Saved",
+  "correct": "Correct",
+  "partlyRight": "Partly right",
+  "notCorrect": "Not correct",
+  "autoMarked": "Auto-marked",
+  "autoScore": {
+    "one": "Auto-marked {auto} of {total} — the method mark is yours",
+    "other": "Auto-marked {auto} of {total} — the {n} method marks are yours"
+  }
+}

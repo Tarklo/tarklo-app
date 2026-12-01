@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'load_status.dart';
 
@@ -35,7 +36,7 @@ class MarksCubit extends Cubit<MarksState> {
       if (!isClosed) emit(state.copyWith(status: LoadStatus.loaded, grid: grid));
     } catch (_) {
       if (isClosed || silent) return;
-      emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load the marks. Check your connection and try again."));
+      emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadMarks));
     }
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'classes_logic.dart';
 import 'load_status.dart';
@@ -41,7 +42,7 @@ class StreamCubit extends Cubit<StreamState> {
       final posts = await _api.classes.listPosts(classId);
       if (!isClosed) emit(state.copyWith(status: LoadStatus.loaded, posts: sortPosts(posts)));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load the stream. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadStream));
     }
   }
 
@@ -62,7 +63,7 @@ class StreamCubit extends Cubit<StreamState> {
     } catch (_) {
       if (isClosed) return;
       _put(before);
-      emit(state.copyWith(notice: before.pinned ? "Couldn't unpin the post. Check your connection and try again." : "Couldn't pin the post. Check your connection and try again."));
+      emit(state.copyWith(notice: before.pinned ? t.classes.errors.unpin : t.classes.errors.pin));
     }
   }
 
@@ -76,7 +77,7 @@ class StreamCubit extends Cubit<StreamState> {
         await _api.classes.deletePost(postId);
         _removedPosts.remove(postId);
       } catch (_) {
-        _restorePost(postId, notice: "Couldn't delete the post. Check your connection and try again.");
+        _restorePost(postId, notice: t.classes.errors.deletePost);
       }
     });
   }
@@ -97,7 +98,7 @@ class StreamCubit extends Cubit<StreamState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't send the comment. Try again.";
+      return t.classes.errors.sendComment;
     }
   }
 
@@ -113,7 +114,7 @@ class StreamCubit extends Cubit<StreamState> {
         await _api.classes.deleteComment(commentId);
         _removedComments.remove(commentId);
       } catch (_) {
-        _restoreComment(commentId, notice: "Couldn't delete the comment. Check your connection and try again.");
+        _restoreComment(commentId, notice: t.classes.errors.deleteComment);
       }
     });
   }

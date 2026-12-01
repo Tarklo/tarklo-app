@@ -1,0 +1,36 @@
+{
+  "attendance": {
+    "present": "Present",
+    "late": "Late",
+    "absent": "Absent",
+    "notMarked": "not marked"
+  },
+  "kind": {
+    "practice": "Practice",
+    "worksheet": "Worksheet",
+    "test": "Test",
+    "quiz": "Quiz",
+    "practiceSet": "Practice set"
+  },
+  "group": {
+    "toMark": "To mark",
+    "comingUp": "Coming up",
+    "done": "Done",
+    "drafts": "Drafts"
+  },
+  "type": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "Numerical",
+    "subjective": "Written",
+    "fillBlank": "Fill in the blanks",
+    "match": "Match the following",
+    "ordering": "Put in order",
+    "group": "Question group"
+  },
+  "preset": {
+    "trueFalse": "True or false",
+    "assertionReason": "Assertion and reason",
+    "essay": "Essay"
+  }
+}

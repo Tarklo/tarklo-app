@@ -5,6 +5,7 @@
 // match "left → right; …", ordering "a → b → c", using the question's own items.
 
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/tk_states.dart' show tkMarks;
 
 /// Questions the teacher marks: written answers, and any answer that keeps method marks for the working.
@@ -32,8 +33,7 @@ String? autoScoreLine(MarkingQuestion q, MarkingAnswer a) {
   final auto = a.autoScore;
   if (method <= 0 || auto == null) return null;
   final autoPart = (q.points - method).clamp(0, q.points);
-  final tail = method == 1 ? 'the method mark is yours' : 'the $method method marks are yours';
-  return 'Auto-marked ${tkMarks(auto)} of $autoPart — $tail';
+  return t.classes.marking.card.autoScore(n: method, auto: tkMarks(auto), total: autoPart);
 }
 
 /// The teacher's starting mark: what's saved, else the auto-marked part rounded down to a half mark.

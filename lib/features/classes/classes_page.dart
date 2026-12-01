@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../../ui/ui.dart';
 import 'state/classes_cubit.dart';
@@ -72,21 +73,21 @@ class _ClassesViewState extends State<ClassesView> {
 
   void _archive(ClassSummary klass) {
     final index = _cubit.state.classes.indexWhere((c) => c.id == klass.id);
-    TkToast.undo(context, '${klass.name} archived', () => _cubit.undoArchive(klass, index));
+    TkToast.undo(context, context.t.classes.page.archived(name: klass.name), () => _cubit.undoArchive(klass, index));
     _cubit.archive(klass.id);
   }
 
   Future<void> _delete(ClassSummary klass) async {
     final ok = await confirmTk(
       context,
-      title: 'Delete ${klass.name}?',
-      body: "This deletes the class's stream, assignments and marks for everyone in it. It can't be undone. Archive it instead to keep its records.",
-      confirmLabel: 'Delete class',
+      title: context.t.classes.page.deleteTitle(name: klass.name),
+      body: context.t.classes.page.deleteBody,
+      confirmLabel: context.t.classes.page.deleteConfirm,
       danger: true,
     );
     if (!ok || !mounted) return;
     if (await _cubit.deleteClass(klass.id) && mounted) {
-      TkToast.show(context, 'Deleted ${klass.name}', icon: LucideIcons.trash2);
+      TkToast.show(context, context.t.classes.page.deleted(name: klass.name), icon: LucideIcons.trash2);
       _go();
     }
   }
@@ -108,7 +109,7 @@ class _ClassesViewState extends State<ClassesView> {
                     TkEntrance(child: _Head(state: state)),
                     const SizedBox(height: 24),
                     ...switch (state.status) {
-                      LoadStatus.loading => [const TkLoading(label: 'Loading your classes…')],
+                      LoadStatus.loading => [TkLoading(label: context.t.classes.page.loading)],
                       LoadStatus.error => [TkErrorState(message: state.error ?? loadClassesError, onRetry: _cubit.load)],
                       LoadStatus.loaded when selected == null => [
                         RevealNotice(message: state.notice, onDismiss: _cubit.dismissNotice),
@@ -170,15 +171,16 @@ class _Head extends StatelessWidget {
     final students = classes.fold(0, (n, c) => n + c.studentCount);
     final toMark = classes.fold(0, (n, c) => n + c.toMarkCount);
     final mono = TkType.mono(fontSize: 15, color: tk.ink);
+    final s = context.t.classes.page;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TkOverline('Classes', color: tk.cobalt),
+          TkOverline(s.overline, color: tk.cobalt),
           const SizedBox(height: 6),
           Text(
-            'Your classes',
+            s.title,
             style: TkType.display(fontSize: phone ? 34 : 44, color: tk.ink).copyWith(height: 1.05),
           ),
           if (state.status == LoadStatus.loaded && classes.isNotEmpty) ...[
@@ -187,10 +189,10 @@ class _Head extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(text: '${classes.length}', style: mono),
-                  TextSpan(text: classes.length == 1 ? ' class · ' : ' classes · '),
+                  TextSpan(text: ' ${s.classWord(n: classes.length)} · '),
                   TextSpan(text: '$students', style: mono),
-                  TextSpan(text: students == 1 ? ' student' : ' students'),
-                  if (toMark > 0) ...[const TextSpan(text: ' · '), TextSpan(text: '$toMark', style: mono), const TextSpan(text: ' to mark')],
+                  TextSpan(text: ' ${s.studentWord(n: students)}'),
+                  if (toMark > 0) ...[const TextSpan(text: ' · '), TextSpan(text: '$toMark', style: mono), TextSpan(text: ' ${s.toMarkWord}')],
                 ],
               ),
               style: TkType.sans(fontSize: 15, color: tk.inkMuted),
@@ -210,6 +212,7 @@ class _NoClasses extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final s = context.t.classes.page;
     return Container(
       decoration: BoxDecoration(
         color: tk.paperRaised,
@@ -224,9 +227,9 @@ class _NoClasses extends StatelessWidget {
           decoration: BoxDecoration(color: tk.cobaltSoft, shape: BoxShape.circle),
           child: Icon(LucideIcons.usersRound, size: 24, color: tk.cobalt),
         ),
-        title: 'No classes yet',
-        body: 'Make your first class, then share its join code so students can join.',
-        action: TkButton(label: 'New class', icon: LucideIcons.plus, onPressed: onNewClass),
+        title: s.noneTitle,
+        body: s.noneBody,
+        action: TkButton(label: s.newClass, icon: LucideIcons.plus, onPressed: onNewClass),
       ),
     );
   }

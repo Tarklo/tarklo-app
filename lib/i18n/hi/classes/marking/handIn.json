@@ -1,0 +1,16 @@
+{
+  "handedInAt": "{date}, {time} को जमा किया",
+  "late": "देर से",
+  "noAnswers": "{name} के अभी कोई उत्तर नहीं।",
+  "theirAnswer": "उनका उत्तर",
+  "score": "{points} में से {score}",
+  "scoreReleased": "{points} में से {score} · जारी",
+  "close": "बंद करें",
+  "noteTitle": "छात्र के लिए नोट",
+  "noteReleased": "अंक जारी हो चुके हैं, इसलिए {name} को यह नोट तुरंत दिखेगा।",
+  "noteHeld": "आप अंक जारी करेंगे तब {name} को यह नोट दिखेगा।",
+  "noteHint": "क्या अच्छा रहा और आगे किस पर काम करना है",
+  "saveNote": "नोट सहेजें",
+  "saving": "सहेज रहे हैं…",
+  "saved": "सहेजा गया"
+}

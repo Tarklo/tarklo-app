@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/assignments_cubit.dart';
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import '../state/load_status.dart';
 import 'assignment_detail.dart';
 import 'common.dart';
@@ -62,7 +64,7 @@ class _AssignmentsTabState extends State<AssignmentsTab> {
       _flashId = a.id;
       _flashTick++;
     });
-    TkToast.show(context, '${tkCount(saved, 'mark', 'marks')} saved to ${a.title}');
+    TkToast.show(context, context.t.classes.assignments.marksSaved(n: saved, title: a.title));
   }
 
   @override
@@ -74,7 +76,7 @@ class _AssignmentsTabState extends State<AssignmentsTab> {
       builder: (context, state) {
         switch (state.status) {
           case LoadStatus.loading:
-            return const TkLoading(label: 'Loading assignments…');
+            return TkLoading(label: context.t.classes.assignments.loading);
           case LoadStatus.error:
             return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
           case LoadStatus.loaded:
@@ -87,10 +89,10 @@ class _AssignmentsTabState extends State<AssignmentsTab> {
               RevealNotice(message: state.notice, onDismiss: cubit.dismissNotice),
               TkEmptyState(
                 art: Icon(LucideIcons.clipboardList, size: 28, color: context.tk.inkMuted),
-                title: 'No assignments yet',
-                body: 'Set work from a paper or your question banks. Hand-ins and marks show up here.',
+                title: context.t.classes.assignments.noneTitle,
+                body: context.t.classes.assignments.noneBody,
                 action: TkButton(
-                  label: 'New assignment',
+                  label: context.t.classes.header.newAssignment,
                   icon: LucideIcons.plus,
                   variant: TkButtonVariant.outline,
                   onPressed: () => context.go('/assignments/new?class=${widget.klass.id}'),
@@ -209,7 +211,11 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
           children: [
             TkPressable(
               onTap: widget.onToggle,
-              semanticLabel: '${a.title}. ${_statusWords(a)}. ${widget.open ? 'Close' : 'Open'}',
+              semanticLabel: context.t.classes.assignments.rowLabel(
+                title: a.title,
+                status: _statusWords(context, a),
+                action: widget.open ? context.t.classes.assignments.close : context.t.classes.assignments.open,
+              ),
               pressScale: .995,
               focusRadius: 18,
               builder: (context, s) => LayoutBuilder(builder: (context, c) => c.maxWidth < 820 ? _narrow(context) : _wide(context)),
@@ -233,11 +239,11 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
     );
   }
 
-  static String _statusWords(AssignmentSummary a) => switch (a.status) {
-    AssignmentStatus.draft => 'Draft',
+  static String _statusWords(BuildContext context, AssignmentSummary a) => switch (a.status) {
+    AssignmentStatus.draft => context.t.classes.assignments.draft,
     AssignmentStatus.comingUp => dueInLabel(a.dueAt),
-    AssignmentStatus.toMark => '${a.toMark} to mark',
-    AssignmentStatus.done => 'All marked',
+    AssignmentStatus.toMark => context.t.classes.cards.toMark(n: a.toMark),
+    AssignmentStatus.done => context.t.classes.cards.allMarked,
   };
 
   Widget _icon(BuildContext context) {
@@ -254,7 +260,8 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
 
   Widget _titleBlock(BuildContext context) {
     final tk = context.tk;
-    final meta = [a.kind.label, a.dueAt == null ? 'No due date' : 'Due ${tkDate(a.dueAt!)}', tkMarksLabel(a.points), typeMixLabel(a.typeMix)].join(' · ');
+    final due = context.t.classes.format.due;
+    final meta = [a.kind.text, a.dueAt == null ? due.none : due.on(date: tkDate(a.dueAt!)), classesMarks(a.points), typeMixLabel(a.typeMix)].join(' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -277,14 +284,19 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
     child: Icon(LucideIcons.chevronDown, size: 18, color: context.tk.inkMuted),
   );
 
-  Widget _status() {
+  Widget _status(BuildContext context) {
+    final l = context.t.classes.assignments;
     final pill = switch (a.status) {
-      AssignmentStatus.draft => const TkPill(label: 'Draft', icon: LucideIcons.filePen),
+      AssignmentStatus.draft => TkPill(label: l.draft, icon: LucideIcons.filePen),
       AssignmentStatus.comingUp => TkPill(label: dueInLabel(a.dueAt), icon: LucideIcons.calendar),
-      AssignmentStatus.toMark => TkPill(label: '${a.toMark} to mark', icon: LucideIcons.penLine, tone: TkTone.coral),
-      AssignmentStatus.done when a.handedIn == 0 => const TkPill(label: 'Nothing handed in', icon: LucideIcons.circleDashed),
-      AssignmentStatus.done when a.released >= a.handedIn => const TkPill(label: 'Released', icon: LucideIcons.check, tone: TkTone.mint),
-      AssignmentStatus.done => const TkPill(label: 'All marked', icon: LucideIcons.check, tone: TkTone.mint),
+      AssignmentStatus.toMark => TkPill(
+        label: context.t.classes.cards.toMark(n: a.toMark),
+        icon: LucideIcons.penLine,
+        tone: TkTone.coral,
+      ),
+      AssignmentStatus.done when a.handedIn == 0 => TkPill(label: l.nothingIn, icon: LucideIcons.circleDashed),
+      AssignmentStatus.done when a.released >= a.handedIn => TkPill(label: l.released, icon: LucideIcons.check, tone: TkTone.mint),
+      AssignmentStatus.done => TkPill(label: context.t.classes.cards.allMarked, icon: LucideIcons.check, tone: TkTone.mint),
     };
     return Wrap(
       spacing: 8,
@@ -293,7 +305,7 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         pill,
-        if (a.status == AssignmentStatus.toMark && a.toMark > 0) ZuroButton(label: 'Mark with Zuro', onPressed: widget.onMark),
+        if (a.status == AssignmentStatus.toMark && a.toMark > 0) ZuroButton(label: l.markWithZuro, onPressed: widget.onMark),
       ],
     );
   }
@@ -311,7 +323,7 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
           const SizedBox(width: 14),
           SizedBox(
             width: 290,
-            child: Align(alignment: Alignment.centerRight, child: _status()),
+            child: Align(alignment: Alignment.centerRight, child: _status(context)),
           ),
           const SizedBox(width: 14),
           _chevron(context),
@@ -339,7 +351,7 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
           const SizedBox(height: 12),
           HandInBar(summary: a),
           const SizedBox(height: 10),
-          Align(alignment: Alignment.centerLeft, child: _status()),
+          Align(alignment: Alignment.centerLeft, child: _status(context)),
         ],
       ),
     );
@@ -357,8 +369,10 @@ class HandInBar extends StatelessWidget {
     final tk = context.tk;
     final a = summary;
     if (a.status == AssignmentStatus.draft) {
-      return Text('Not assigned yet', style: TkType.sans(fontSize: 12, color: tk.inkMuted));
+      return Text(context.t.classes.assignments.notAssigned, style: TkType.sans(fontSize: 12, color: tk.inkMuted));
     }
+    final l = context.t.classes.assignments;
+    final (before, after) = around((v) => l.handedIn(count: v, total: a.studentCount));
     final value = a.studentCount == 0 ? 0.0 : a.handedIn / a.studentCount;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -369,13 +383,14 @@ class HandInBar extends StatelessWidget {
         Text.rich(
           TextSpan(
             children: [
+              TextSpan(text: before),
               TextSpan(
                 text: '${a.handedIn}',
                 style: TkType.mono(fontSize: 12, color: tk.ink),
               ),
-              TextSpan(text: ' of ${a.studentCount} handed in'),
-              if (a.late > 0) TextSpan(text: ' · ${a.late} late'),
-              if (a.missing > 0) TextSpan(text: ' · ${a.missing} missing'),
+              TextSpan(text: after),
+              if (a.late > 0) TextSpan(text: ' · ${l.late(n: a.late)}'),
+              if (a.missing > 0) TextSpan(text: ' · ${l.missing(n: a.missing)}'),
             ],
           ),
           style: TkType.sans(fontSize: 12, color: tk.inkMuted),

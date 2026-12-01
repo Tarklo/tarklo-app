@@ -1,0 +1,22 @@
+{
+  "noAnswerWritten": "उत्तर लिहिलेले नाही.",
+  "noAnswer": "उत्तर नाही",
+  "tickRight": "बरोबर",
+  "tickWrong": "चूक",
+  "key": "उत्तरसूची",
+  "keyLine": "उत्तरसूची: {items}",
+  "rightOrder": "बरोबर क्रम",
+  "rightOrderLine": "बरोबर क्रम: {items}",
+  "blank": "रिकामी जागा {id}: {answer}, {verdict}",
+  "leftEmpty": "रिकामे सोडले",
+  "empty": "रिकामे",
+  "notMatched": "जोडी लावली नाही",
+  "shared": "प्रत्येक भागासाठी समान",
+  "working": "कृती",
+  "workingMissing": "कृती आली नाही",
+  "workingPhoto": "कृतीचा फोटो {name}",
+  "close": "बंद करा",
+  "downloaded": "{name} डाउनलोड झाली",
+  "downloadFailed": "{name} डाउनलोड करता आली नाही. पुन्हा प्रयत्न करा.",
+  "download": "{name} डाउनलोड करा"
+}

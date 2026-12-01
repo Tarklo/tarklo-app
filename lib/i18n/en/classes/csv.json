@@ -1,0 +1,10 @@
+{
+  "toMark": "To mark",
+  "missing": "Missing",
+  "rollNo": "Roll no",
+  "student": "Student",
+  "average": "Average (%)",
+  "classAverage": "Class average ({unit})",
+  "unitMarks": "marks",
+  "columnMarks": "{title} ({points} marks)"
+}

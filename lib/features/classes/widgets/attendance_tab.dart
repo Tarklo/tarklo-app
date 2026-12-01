@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/attendance_cubit.dart';
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import '../state/load_status.dart';
 import 'common.dart';
 
@@ -31,7 +33,7 @@ class _AttendanceTabState extends State<AttendanceTab> {
   Future<void> _mark(AttendanceRow row, AttendanceStatus status) async {
     if (row.status == status) return;
     final ok = await context.read<AttendanceCubit>().mark(row.student.id, status);
-    if (ok && mounted) TkToast.show(context, 'Attendance saved', icon: LucideIcons.calendarCheck);
+    if (ok && mounted) TkToast.show(context, context.t.classes.attendance.saved, icon: LucideIcons.calendarCheck);
   }
 
   Future<void> _allPresent(int unmarked, int total) async {
@@ -40,18 +42,20 @@ class _AttendanceTabState extends State<AttendanceTab> {
     if (!mounted) return;
     setState(() => _allBusy = false);
     if (!ok) return;
-    final message = unmarked == total ? 'All $total marked present' : '${tkCount(unmarked, 'more student', 'more students')} marked present';
+    final l = context.t.classes.attendance;
+    final message = unmarked == total ? l.allMarked(total: total) : l.moreMarked(n: unmarked);
     TkToast.show(context, message, icon: LucideIcons.checkCheck);
   }
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.attendance;
     final state = context.watch<AttendanceCubit>().state;
     final cubit = context.read<AttendanceCubit>();
     switch (state.status) {
       case LoadStatus.loading:
-        return const TkLoading(label: 'Loading attendance…');
+        return TkLoading(label: l.loading);
       case LoadStatus.error:
         return TkErrorState(message: state.error ?? '', onRetry: cubit.load);
       case LoadStatus.loaded:
@@ -80,15 +84,15 @@ class _AttendanceTabState extends State<AttendanceTab> {
       runSpacing: 8,
       children: [
         TkButton(
-          label: 'All present',
+          label: l.allPresent,
           icon: LucideIcons.checkCheck,
           variant: TkButtonVariant.outline,
           size: TkButtonSize.sm,
           busy: _allBusy,
-          busyLabel: 'Saving…',
+          busyLabel: l.saving,
           onPressed: sheet == null || unmarked == 0 ? null : () => _allPresent(unmarked, sheet.rows.length),
         ),
-        TkButton(label: 'Take by voice', icon: LucideIcons.mic, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _voice = !_voice)),
+        TkButton(label: l.byVoice, icon: LucideIcons.mic, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _voice = !_voice)),
       ],
     );
     return Column(
@@ -120,8 +124,8 @@ class _AttendanceTabState extends State<AttendanceTab> {
               LoadStatus.error => TkErrorState(message: state.sheetError ?? '', onRetry: cubit.retrySheet),
               LoadStatus.loaded when sheet == null || sheet.rows.isEmpty => TkEmptyState(
                 art: Icon(LucideIcons.calendarCheck, size: 28, color: tk.inkMuted),
-                title: 'No students yet',
-                body: 'The register fills in once students join ${widget.klass.name}.',
+                title: l.noneTitle,
+                body: l.noneBody(name: widget.klass.name),
               ),
               LoadStatus.loaded => _Register(rows: sheet!.rows, onMark: _mark),
             },
@@ -142,17 +146,18 @@ class _Counts extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final mono = TkType.mono(fontSize: 13, fontWeight: FontWeight.w600, color: tk.ink);
+    final words = context.t.classes.labels.attendance;
     TextSpan n(int v) => TextSpan(text: '$v', style: mono);
     return Text.rich(
       TextSpan(
         children: [
           n(counts.present),
-          const TextSpan(text: ' present · '),
+          TextSpan(text: ' ${AttendanceStatus.present.text.toLowerCase()} · '),
           n(counts.late),
-          const TextSpan(text: ' late · '),
+          TextSpan(text: ' ${AttendanceStatus.late.text.toLowerCase()} · '),
           n(counts.absent),
-          const TextSpan(text: ' absent'),
-          if (counts.unmarked > 0) ...[const TextSpan(text: ' · '), n(counts.unmarked), const TextSpan(text: ' not marked')],
+          TextSpan(text: ' ${AttendanceStatus.absent.text.toLowerCase()}'),
+          if (counts.unmarked > 0) ...[const TextSpan(text: ' · '), n(counts.unmarked), TextSpan(text: ' ${words.notMarked}')],
         ],
       ),
       style: TkType.sans(fontSize: 13, color: tk.inkMuted),
@@ -165,12 +170,13 @@ class _VoiceNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.classes.attendance;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const ZuroNotConnected(compact: true, message: "Taking attendance by voice needs Zuro, which isn't connected yet. Mark each student below for now."),
+        ZuroNotConnected(compact: true, message: l.voiceNote),
         const SizedBox(height: 6),
-        TkLink(label: 'Open Talk to Zuro', icon: LucideIcons.mic, fontSize: 13, onPressed: () => context.go('/zuro/voice')),
+        TkLink(label: l.voiceLink, icon: LucideIcons.mic, fontSize: 13, onPressed: () => context.go('/zuro/voice')),
       ],
     );
   }
@@ -198,6 +204,7 @@ class _Register extends StatelessWidget {
       builder: (context, c) {
         const minWidth = 720.0;
         final width = math.max(c.maxWidth, minWidth);
+        final cols = context.t.classes.attendance.cols;
         final table = SizedBox(
           width: width,
           child: Column(
@@ -205,7 +212,7 @@ class _Register extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-                child: _cells(const [TkOverline('Student'), TkOverline('This session'), TkOverline('This month'), TkOverline('Last 5')]),
+                child: _cells([TkOverline(cols.student), TkOverline(cols.session), TkOverline(cols.month), TkOverline(cols.last5)]),
               ),
               for (var i = 0; i < rows.length; i++)
                 StaggerRise(
@@ -267,7 +274,11 @@ class _RegisterRowState extends State<_RegisterRow> {
                       overflow: TextOverflow.ellipsis,
                       style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.ink),
                     ),
-                    if (r.rollNo.isNotEmpty) Text('Roll ${r.rollNo}', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                    if (r.rollNo.isNotEmpty)
+                      Text(
+                        context.t.classes.attendance.roll(rollNo: r.rollNo),
+                        style: TkType.sans(fontSize: 12, color: tk.inkMuted),
+                      ),
                   ],
                 ),
               ),
@@ -341,7 +352,7 @@ class _SegmentButton extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       child: TkPressable(
         onTap: onTap,
-        semanticLabel: '${status.label}, $name',
+        semanticLabel: '${status.text}, $name',
         pressScale: .96,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, const Duration(milliseconds: 150)),
@@ -354,7 +365,7 @@ class _SegmentButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(TkSize.radiusPill),
           ),
           child: Text(
-            status.label,
+            status.text,
             style: TkType.sans(fontSize: 13, fontWeight: on ? FontWeight.w600 : FontWeight.w400, color: on ? fg : tk.inkMuted),
           ),
         ),
@@ -373,9 +384,10 @@ class LastFiveDots extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     if (last5.isEmpty) return Text('–', style: TkType.sans(fontSize: 13, color: tk.inkMuted));
-    final words = last5.map((s) => s?.label.toLowerCase() ?? 'not marked').join(', ');
+    final l = context.t.classes;
+    final words = last5.map((s) => s?.text.toLowerCase() ?? l.labels.attendance.notMarked).join(', ');
     return Semantics(
-      label: 'Last ${last5.length}: $words',
+      label: l.attendance.lastDays(n: last5.length, words: words),
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,

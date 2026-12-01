@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_cubit.dart';
@@ -29,14 +30,15 @@ class InviteDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final klass = context.select<ClassesCubit, ClassSummary?>((c) => c.state.byId(classId));
+    final s = context.t.classes.invite;
     return TkDrawerScaffold(
-      title: 'Invite students',
-      subtitle: klass == null ? null : 'Students enter this code in the app to join ${klass.name}.',
+      title: s.title,
+      subtitle: klass == null ? null : s.subtitle(name: klass.name),
       leading: const _InviteDisc(),
       body: klass == null ? const SizedBox.shrink() : JoinCodePanel(klass: klass),
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.end,
-        children: [TkButton(label: 'Done', onPressed: () => Navigator.of(context).maybePop())],
+        children: [TkButton(label: s.done, onPressed: () => Navigator.of(context).maybePop())],
       ),
     );
   }
@@ -98,11 +100,11 @@ class _JoinCodePanelState extends State<JoinCodePanel> {
     try {
       await context.read<ClassesCubit>().newJoinCode(widget.klass.id);
       if (!mounted) return;
-      TkToast.show(context, 'New code made. The old one no longer works.');
+      TkToast.show(context, context.t.classes.invite.newCodeMade);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
-      if (mounted) setState(() => _error = "Couldn't make a new code. Try again.");
+      if (mounted) setState(() => _error = context.t.classes.invite.newCodeFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -111,6 +113,7 @@ class _JoinCodePanelState extends State<JoinCodePanel> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final s = context.t.classes.invite;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -122,23 +125,15 @@ class _JoinCodePanelState extends State<JoinCodePanel> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            TkButton(
-              label: 'Copy code',
-              icon: LucideIcons.copy,
-              variant: TkButtonVariant.outline,
-              size: TkButtonSize.sm,
-              success: _copied,
-              successLabel: 'Copied',
-              onPressed: _copy,
-            ),
+            TkButton(label: s.copy, icon: LucideIcons.copy, variant: TkButtonVariant.outline, size: TkButtonSize.sm, success: _copied, successLabel: s.copied, onPressed: _copy),
             if (widget.showNewCode)
               TkButton(
-                label: 'New code',
+                label: s.newCode,
                 icon: LucideIcons.refreshCw,
                 variant: TkButtonVariant.outline,
                 size: TkButtonSize.sm,
                 busy: _busy,
-                busyLabel: 'Making…',
+                busyLabel: s.making,
                 onPressed: _newCode,
               ),
           ],
@@ -146,9 +141,7 @@ class _JoinCodePanelState extends State<JoinCodePanel> {
         RevealNotice(message: _error, padding: const EdgeInsets.only(top: 14), onDismiss: () => setState(() => _error = null)),
         const SizedBox(height: 20),
         Text(
-          widget.showNewCode
-              ? 'A new code stops the old one from working. Students already in ${widget.klass.name} stay in.'
-              : 'You can find this code again under Invite students.',
+          widget.showNewCode ? s.noteNew(name: widget.klass.name) : s.noteFound,
           textAlign: TextAlign.center,
           style: TkType.sans(fontSize: 13, color: tk.inkMuted),
         ),

@@ -1,0 +1,22 @@
+{
+  "noAnswerWritten": "कोई उत्तर नहीं लिखा गया।",
+  "noAnswer": "कोई उत्तर नहीं",
+  "tickRight": "सही",
+  "tickWrong": "ग़लत",
+  "key": "उत्तर कुंजी",
+  "keyLine": "उत्तर कुंजी: {items}",
+  "rightOrder": "सही क्रम",
+  "rightOrderLine": "सही क्रम: {items}",
+  "blank": "रिक्त {id}: {answer}, {verdict}",
+  "leftEmpty": "खाली छोड़ा",
+  "empty": "खाली",
+  "notMatched": "मिलान नहीं किया",
+  "shared": "हर भाग के लिए साझा",
+  "working": "हल",
+  "workingMissing": "हल नहीं मिला",
+  "workingPhoto": "हल की फ़ोटो {name}",
+  "close": "बंद करें",
+  "downloaded": "{name} डाउनलोड हुई",
+  "downloadFailed": "{name} डाउनलोड नहीं हो सकी। फिर कोशिश करें।",
+  "download": "{name} डाउनलोड करें"
+}

@@ -2,8 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
+import '../state/classes_text.dart';
 import '../state/stream_cubit.dart';
 import 'common.dart';
 
@@ -69,13 +71,13 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
   void _delete() {
     final cubit = context.read<StreamCubit>();
     final id = widget.post.id;
-    TkToast.undo(context, 'Post deleted', () => cubit.undoDeletePost(id));
+    TkToast.undo(context, context.t.classes.post.deleted, () => cubit.undoDeletePost(id));
     cubit.deletePost(id);
   }
 
   void _deleteComment(Comment c) {
     final cubit = context.read<StreamCubit>();
-    TkToast.undo(context, 'Comment deleted', () => cubit.undoDeleteComment(c.id));
+    TkToast.undo(context, context.t.classes.post.commentDeleted, () => cubit.undoDeleteComment(c.id));
     cubit.deleteComment(widget.post.id, c.id);
   }
 
@@ -123,14 +125,15 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
 
   Widget _menu() {
     final post = widget.post;
+    final l = context.t.classes.post;
     return TkMenu(
       width: 200,
       items: [
-        TkMenuItem(label: post.pinned ? 'Unpin' : 'Pin to top', icon: post.pinned ? LucideIcons.pinOff : LucideIcons.pin, onTap: _togglePin),
+        TkMenuItem(label: post.pinned ? l.unpin : l.pinToTop, icon: post.pinned ? LucideIcons.pinOff : LucideIcons.pin, onTap: _togglePin),
         const TkMenuItem.divider(),
-        TkMenuItem(label: 'Delete post', icon: LucideIcons.trash2, danger: true, onTap: _delete),
+        TkMenuItem(label: l.delete, icon: LucideIcons.trash2, danger: true, onTap: _delete),
       ],
-      builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: 'Post options', active: isOpen, onPressed: open),
+      builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: l.options, active: isOpen, onPressed: open),
     );
   }
 
@@ -143,7 +146,7 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
         children: [
           Icon(LucideIcons.pin, size: 14, color: tk.inkMuted),
           const SizedBox(width: 4),
-          Text('Pinned', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+          Text(context.t.classes.post.pinned, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
         ],
       ),
     );
@@ -165,7 +168,7 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
                     text: post.author.name,
                     style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
                   ),
-                  TextSpan(text: '  ·  ${tkAgo(post.createdAt)}'),
+                  TextSpan(text: '  ·  ${classesAgo(post.createdAt)}'),
                 ],
               ),
               style: TkType.sans(fontSize: 13, color: tk.inkMuted),
@@ -228,13 +231,18 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
     final tk = context.tk;
     final post = widget.post;
     final a = post.assignment!;
-    final meta = [a.dueAt == null ? 'No due date' : 'Due ${tkDate(a.dueAt!)}', tkMarksLabel(a.points), 'posted ${tkAgo(post.createdAt).toLowerCase()}'].join(' · ');
+    final l = context.t.classes.post;
+    final meta = [
+      a.dueAt == null ? context.t.classes.format.due.none : context.t.classes.format.due.on(date: tkDate(a.dueAt!)),
+      classesMarks(a.points),
+      l.postedAgo(ago: classesAgo(post.createdAt).toLowerCase()),
+    ].join(' · ');
     return Row(
       children: [
         Expanded(
           child: TkPressable(
             onTap: () => widget.onOpenAssignment(a.id),
-            semanticLabel: 'Open ${a.title} in Assignments',
+            semanticLabel: l.openIn(title: a.title),
             focusRadius: 12,
             pressScale: .99,
             builder: (context, s) => Row(
@@ -253,7 +261,7 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
                       Text.rich(
                         TextSpan(
                           children: [
-                            const TextSpan(text: 'New assignment: '),
+                            TextSpan(text: '${l.newAssignment} '),
                             TextSpan(
                               text: a.title,
                               style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: s.hovered ? tk.cobalt : tk.ink),
@@ -286,14 +294,15 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
   Widget _comments(BuildContext context) {
     final tk = context.tk;
     final comments = widget.post.comments;
-    final label = comments.isEmpty ? 'Comment' : tkCount(comments.length, 'comment', 'comments');
+    final l = context.t.classes.post;
+    final label = comments.isEmpty ? l.comment : context.t.classes.counts.comment(n: comments.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
         TkPressable(
           onTap: _toggleComments,
-          semanticLabel: _open ? 'Hide comments' : label,
+          semanticLabel: _open ? l.hideComments : label,
           focusRadius: 8,
           builder: (context, s) => Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
@@ -332,7 +341,7 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
                             child: TkTextField(
                               controller: _reply,
                               focusNode: _replyFocus,
-                              hint: 'Write a comment',
+                              hint: l.writeComment,
                               dense: true,
                               error: _replyError,
                               textInputAction: TextInputAction.send,
@@ -345,7 +354,7 @@ class _PostCardState extends State<PostCard> with SingleTickerProviderStateMixin
                           const SizedBox(width: 8),
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: TkButton(label: 'Send', variant: TkButtonVariant.outline, size: TkButtonSize.sm, busy: _sending, busyLabel: 'Sending…', onPressed: _send),
+                            child: TkButton(label: l.send, variant: TkButtonVariant.outline, size: TkButtonSize.sm, busy: _sending, busyLabel: l.sending, onPressed: _send),
                           ),
                         ],
                       ),
@@ -386,7 +395,7 @@ class _CommentRow extends StatelessWidget {
                         style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
                       ),
                       TextSpan(
-                        text: '  ${tkAgo(comment.createdAt)}',
+                        text: '  ${classesAgo(comment.createdAt)}',
                         style: TkType.sans(fontSize: 12, color: tk.inkMuted),
                       ),
                     ],
@@ -400,7 +409,7 @@ class _CommentRow extends StatelessWidget {
               ],
             ),
           ),
-          TkIconButton(icon: LucideIcons.trash2, label: 'Delete comment', size: 30, onPressed: onDelete),
+          TkIconButton(icon: LucideIcons.trash2, label: context.t.classes.post.deleteComment, size: 30, onPressed: onDelete),
         ],
       ),
     );

@@ -1,0 +1,25 @@
+{
+  "tryAgain": "Try again",
+  "openName": "Open a name to see their answers and leave a note.",
+  "noStudents": "No students in {name} yet.",
+  "remind": "Remind {n} who haven't handed in",
+  "reminding": "Reminding…",
+  "release": {
+    "one": "Release {n} mark",
+    "other": "Release {n} marks"
+  },
+  "releasing": "Releasing…",
+  "noNewMarks": "No new marks to release",
+  "releasedTo": {
+    "one": "Released marks to {n} student",
+    "other": "Released marks to {n} students"
+  },
+  "marksReleasedTo": {
+    "one": "Marks released to {n} student",
+    "other": "Marks released to {n} students"
+  },
+  "review": "Review marks",
+  "delete": "Delete assignment",
+  "options": "Assignment options",
+  "deleted": "{title} deleted"
+}

@@ -1,0 +1,33 @@
+{
+  "relDay": {
+    "today": "आज",
+    "tomorrow": "कल",
+    "yesterday": "बीता कल"
+  },
+  "due": {
+    "none": "कोई अंतिम तारीख नहीं",
+    "today": "आज जमा करना है",
+    "tomorrow": "कल जमा करना है",
+    "inDays": "{days} दिन में जमा करना है",
+    "todayAt": "आज {time} तक जमा करना है",
+    "tomorrowAt": "कल {time} तक जमा करना है",
+    "on": "{date} तक जमा करना है",
+    "closedYesterday": "कल बंद हुआ",
+    "closed": "{date} को बंद हुआ"
+  },
+  "ago": {
+    "now": "अभी-अभी",
+    "minutes": "{n} मिनट पहले",
+    "hours": "{n} घंटे पहले"
+  },
+  "preset": {
+    "tomorrow": "कल",
+    "in3Days": "3 दिन में",
+    "inAWeek": "एक हफ़्ते में"
+  },
+  "todayAt": "आज · {time}",
+  "lateWork": {
+    "accepted": "देर से जमा किया काम स्वीकार है",
+    "until": "देर से जमा किया काम {date}, {time} तक स्वीकार"
+  }
+}

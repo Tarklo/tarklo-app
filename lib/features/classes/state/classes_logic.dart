@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/tk_format.dart';
 
 /// The tabs of a class, with their `tab=` query values.
@@ -39,27 +40,30 @@ String splitJoinCode(String code) => code.length == 6 ? '${code.substring(0, 3)}
 /// "4 MCQ, 3 numerical, 1 written, 2 blanks, 1 group".
 String typeMixLabel(TypeMix mix) {
   final parts = [
-    if (mix.mcq > 0) '${mix.mcq} MCQ',
-    if (mix.msq > 0) '${mix.msq} MSQ',
-    if (mix.nat > 0) '${mix.nat} numerical',
-    if (mix.subjective > 0) '${mix.subjective} written',
-    if (mix.fillBlank > 0) '${mix.fillBlank} blanks',
-    if (mix.match > 0) '${mix.match} match',
-    if (mix.ordering > 0) '${mix.ordering} ordering',
-    if (mix.group > 0) tkCount(mix.group, 'group', 'groups'),
+    if (mix.mcq > 0) t.classes.typeMix.mcq(n: mix.mcq),
+    if (mix.msq > 0) t.classes.typeMix.msq(n: mix.msq),
+    if (mix.nat > 0) t.classes.typeMix.nat(n: mix.nat),
+    if (mix.subjective > 0) t.classes.typeMix.subjective(n: mix.subjective),
+    if (mix.fillBlank > 0) t.classes.typeMix.fillBlank(n: mix.fillBlank),
+    if (mix.match > 0) t.classes.typeMix.match(n: mix.match),
+    if (mix.ordering > 0) t.classes.typeMix.ordering(n: mix.ordering),
+    if (mix.group > 0) t.classes.typeMix.group(n: mix.group),
   ];
-  return parts.isEmpty ? 'No questions' : parts.join(', ');
+  return parts.isEmpty ? t.classes.typeMix.none : parts.join(', ');
 }
 
 enum AssignmentGroup {
-  toMark('To mark'),
-  comingUp('Coming up'),
-  done('Done'),
-  drafts('Drafts');
+  toMark,
+  comingUp,
+  done,
+  drafts;
 
-  const AssignmentGroup(this.label);
-
-  final String label;
+  String get label => switch (this) {
+    toMark => t.classes.labels.group.toMark,
+    comingUp => t.classes.labels.group.comingUp,
+    done => t.classes.labels.group.done,
+    drafts => t.classes.labels.group.drafts,
+  };
 }
 
 /// To mark (oldest due first), Coming up (soonest first), Done (latest first), then Drafts.
@@ -86,11 +90,12 @@ DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// "Due today", "Due tomorrow", "Due in 3 days" for work that is coming up.
 String dueInLabel(DateTime? due, {DateTime? now}) {
-  if (due == null) return 'No due date';
+  final f = t.classes.format.due;
+  if (due == null) return f.none;
   final days = _day(due).difference(_day(now ?? DateTime.now())).inDays;
-  if (days <= 0) return 'Due today';
-  if (days == 1) return 'Due tomorrow';
-  return 'Due in $days days';
+  if (days <= 0) return f.today;
+  if (days == 1) return f.tomorrow;
+  return f.inDays(days: days);
 }
 
 /// Pinned posts first, then newest first.
@@ -188,12 +193,13 @@ String csvField(String v) => RegExp(r'[",\r\n]').hasMatch(v) ? '"${v.replaceAll(
 String marksCsv(MarksGrid grid, {required bool percent}) {
   String cell(MarksCell c, int points) => switch (cellKind(c)) {
     MarksCellKind.score => percent ? _num(roundTo1(cellPercent(c, points) ?? 0)) : _num(c.score!),
-    MarksCellKind.toMark => 'To mark',
-    MarksCellKind.missing => 'Missing',
+    MarksCellKind.toMark => t.classes.csv.toMark,
+    MarksCellKind.missing => t.classes.csv.missing,
     MarksCellKind.notIn => '',
   };
-  final unit = percent ? '%' : 'marks';
-  final header = ['Roll no', 'Student', for (final a in grid.assignments) '${a.title} (${percent ? '%' : '${a.points} marks'})', 'Average (%)'];
+  final csv = t.classes.csv;
+  final unit = percent ? '%' : csv.unitMarks;
+  final header = [csv.rollNo, csv.student, for (final a in grid.assignments) percent ? '${a.title} (%)' : csv.columnMarks(title: a.title, points: a.points), csv.average];
   final lines = <List<String>>[
     header,
     for (final row in grid.rows)
@@ -205,12 +211,12 @@ String marksCsv(MarksGrid grid, {required bool percent}) {
       ],
     [
       '',
-      'Class average ($unit)',
+      csv.classAverage(unit: unit),
       for (var i = 0; i < grid.assignments.length; i++) _avgText(columnAverage(grid, i, percent: percent)),
       grid.classAverage == null ? '' : _num(roundTo1(grid.classAverage!)),
     ],
   ];
-  return '${lines.map((l) => l.map(csvField).join(',')).join('\r\n')}\r\n';
+  return '${lines.map((l) => l.map(csvField).join(',')).join('\r\n')}\r\n'; // i18n-ignore
 }
 
 String _avgText(double? v) => v == null ? '' : _num(roundTo1(v));
@@ -220,7 +226,7 @@ double roundTo1(double v) => (v * 10).round() / 10;
 /// "10 B" → "10-b-marks.csv".
 String marksFileName(String className) {
   final slug = className.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
-  return '${slug.isEmpty ? 'class' : slug}-marks.csv';
+  return '${slug.isEmpty ? 'class' : slug}-marks.csv'; // i18n-ignore
 }
 
 /// First name for chips and toasts.
@@ -233,7 +239,7 @@ String firstName(String name) {
 List<(String, DateTime)> duePresets({DateTime? now}) {
   final n = now ?? DateTime.now();
   DateTime at(int days) => DateTime(n.year, n.month, n.day + days, 17);
-  return [('Tomorrow', at(1)), ('In 3 days', at(3)), ('In a week', at(7))];
+  return [(t.classes.format.preset.tomorrow, at(1)), (t.classes.format.preset.in3Days, at(3)), (t.classes.format.preset.inAWeek, at(7))];
 }
 
 // ---- Attendance ----
@@ -245,7 +251,7 @@ String attendanceDayLabel(AttendanceDay day, {DateTime? now}) {
   final d = _day(day.date);
   final diff = today.difference(d).inDays;
   final session = day.session;
-  if (diff == 0) return session == null ? 'Today' : 'Today · ${tkTime(session.startsAt.toLocal())}';
+  if (diff == 0) return session == null ? t.classes.format.relDay.today : t.classes.format.todayAt(time: tkTime(session.startsAt.toLocal()));
   if (diff > 0 && diff < 7) return DateFormat('EEE').format(d);
   return tkDate(d);
 }
@@ -286,7 +292,7 @@ AttendanceSheet overlayAttendance(AttendanceSheet sheet, Map<String, AttendanceS
 String? lateWorkLabel(AssignmentDetail d) {
   if (!d.allowLate) return null;
   final until = d.lateUntil;
-  if (until == null) return 'Late work accepted';
+  if (until == null) return t.classes.format.lateWork.accepted;
   final local = until.toLocal();
-  return 'Late work until ${tkDate(local)}, ${tkTime(local)}';
+  return t.classes.format.lateWork.until(date: tkDate(local), time: tkTime(local));
 }

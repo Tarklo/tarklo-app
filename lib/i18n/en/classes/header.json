@@ -1,0 +1,20 @@
+{
+  "edit": "Edit class",
+  "archive": "Archive class",
+  "delete": "Delete class",
+  "options": "Class options",
+  "invite": "Invite students",
+  "newAssignment": "New assignment",
+  "owner": "owner",
+  "coTeacher": "co-teacher",
+  "joinCode": "join code",
+  "taughtBy": "Taught by {names}",
+  "tabs": {
+    "stream": "Stream",
+    "assignments": "Assignments",
+    "students": "Students",
+    "attendance": "Attendance",
+    "marks": "Marks",
+    "materials": "Materials"
+  }
+}

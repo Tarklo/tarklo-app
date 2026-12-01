@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'answer_logic.dart';
 import 'classes_logic.dart';
@@ -131,7 +132,7 @@ class MarkingCubit extends Cubit<MarkingState> {
       if (isClosed) return;
       emit(state.copyWith(status: LoadStatus.loaded, questions: questions, answers: sheet.answers, selectedQuestionId: pickQuestion(questions)?.questionId));
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load the answers. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadAnswers));
     }
   }
 
@@ -199,7 +200,7 @@ class MarkingCubit extends Cubit<MarkingState> {
     } on ApiException catch (e) {
       _failSave(a, e.message);
     } catch (_) {
-      _failSave(a, "Couldn't save the mark. Try again.");
+      _failSave(a, t.classes.errors.saveMark);
     }
   }
 

@@ -1,0 +1,20 @@
+{
+  "edit": "वर्ग संपादित करा",
+  "archive": "वर्ग संग्रहित करा",
+  "delete": "वर्ग हटवा",
+  "options": "वर्गाचे पर्याय",
+  "invite": "विद्यार्थ्यांना आमंत्रित करा",
+  "newAssignment": "नवीन असाइनमेंट",
+  "owner": "मुख्य शिक्षक",
+  "coTeacher": "सह-शिक्षक",
+  "joinCode": "जॉइन कोड",
+  "taughtBy": "शिकवणारे: {names}",
+  "tabs": {
+    "stream": "स्ट्रीम",
+    "assignments": "असाइनमेंट",
+    "students": "विद्यार्थी",
+    "attendance": "हजेरी",
+    "marks": "गुण",
+    "materials": "साहित्य"
+  }
+}

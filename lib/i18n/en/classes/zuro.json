@@ -1,0 +1,18 @@
+{
+  "ready": {
+    "one": "{n} student hasn't handed in {title}, {due}. Want me to send them a nudge?",
+    "other": "{n} students haven't handed in {title}, {due}. Want me to send them a nudge?"
+  },
+  "working": {
+    "one": "Getting a nudge ready for {n} student…",
+    "other": "Getting a nudge ready for {n} students…"
+  },
+  "reminded": {
+    "one": "Reminded {n} student",
+    "other": "Reminded {n} students"
+  },
+  "sendNudge": "Send nudge",
+  "notNow": "Not now",
+  "sendReminder": "Send a reminder instead",
+  "sending": "Sending…"
+}

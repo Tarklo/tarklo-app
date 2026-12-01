@@ -1,0 +1,18 @@
+{
+  "pinToTop": "Pin to top",
+  "unpin": "Unpin",
+  "delete": "Delete post",
+  "options": "Post options",
+  "pinned": "Pinned",
+  "deleted": "Post deleted",
+  "commentDeleted": "Comment deleted",
+  "newAssignment": "New assignment:",
+  "postedAgo": "posted {ago}",
+  "openIn": "Open {title} in Assignments",
+  "comment": "Comment",
+  "hideComments": "Hide comments",
+  "writeComment": "Write a comment",
+  "send": "Send",
+  "sending": "Sending…",
+  "deleteComment": "Delete comment"
+}

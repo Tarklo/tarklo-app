@@ -1,9 +1,11 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 
 /// One card per class, then a dashed "New class" card. The cards share the row when they fit
 /// and scroll sideways when they don't.
@@ -70,10 +72,11 @@ class _ClassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final cs = context.t.classes.cards;
     final k = klass;
-    final sub = [if (k.subject.isNotEmpty) k.subject, tkCount(k.studentCount, 'student', 'students')].join(' · ');
-    final next = k.nextDue == null ? '' : '${k.nextDue!.title} · ${tkRelDay(k.nextDue!.dueAt)}';
-    final label = [k.name, sub, if (k.toMarkCount > 0) '${k.toMarkCount} to mark', if (next.isNotEmpty) 'next due $next'].join(', ');
+    final sub = [if (k.subject.isNotEmpty) k.subject, context.t.classes.counts.student(n: k.studentCount)].join(' · ');
+    final next = k.nextDue == null ? '' : '${k.nextDue!.title} · ${classesRelDay(k.nextDue!.dueAt)}';
+    final label = [k.name, sub, if (k.toMarkCount > 0) cs.toMark(n: k.toMarkCount), if (next.isNotEmpty) cs.nextDue(next: next)].join(', ');
     return Semantics(
       selected: selected,
       child: TkPressable(
@@ -127,7 +130,7 @@ class _ClassCard extends StatelessWidget {
                   child: k.studentCount == 0
                       ? Align(
                           alignment: Alignment.centerLeft,
-                          child: Text('No students yet', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                          child: Text(cs.noStudents, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                         )
                       : Align(
                           alignment: Alignment.centerLeft,
@@ -139,9 +142,13 @@ class _ClassCard extends StatelessWidget {
                 Row(
                   children: [
                     if (k.toMarkCount > 0)
-                      TkPill(label: '${k.toMarkCount} to mark', icon: LucideIcons.penLine, tone: TkTone.coral)
+                      TkPill(
+                        label: cs.toMark(n: k.toMarkCount),
+                        icon: LucideIcons.penLine,
+                        tone: TkTone.coral,
+                      )
                     else if (k.studentCount > 0)
-                      const TkPill(label: 'All marked', icon: LucideIcons.check, tone: TkTone.mint),
+                      TkPill(label: cs.allMarked, icon: LucideIcons.check, tone: TkTone.mint),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -173,7 +180,7 @@ class _NewClassCard extends StatelessWidget {
     final tk = context.tk;
     return TkPressable(
       onTap: onTap,
-      semanticLabel: 'New class',
+      semanticLabel: context.t.classes.cards.newClass,
       pressScale: .98,
       focusRadius: 20,
       builder: (context, s) {
@@ -190,7 +197,7 @@ class _NewClassCard extends StatelessWidget {
                 Icon(LucideIcons.plus, size: 20, color: color),
                 const SizedBox(height: 6),
                 Text(
-                  'New class',
+                  context.t.classes.cards.newClass,
                   textAlign: TextAlign.center,
                   style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: color),
                 ),

@@ -2,11 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/answer_logic.dart';
 import '../state/assignments_cubit.dart';
 import '../state/classes_cubit.dart';
+import '../state/classes_text.dart';
 import '../state/load_status.dart';
 import '../state/marking_cubit.dart';
 import '../state/marks_cubit.dart';
@@ -53,20 +55,22 @@ class MarkingDrawer extends StatelessWidget {
     final tk = context.tk;
     final state = context.watch<MarkingCubit>().state;
     final cubit = context.read<MarkingCubit>();
+    final l = context.t.classes.marking.drawer;
     final loaded = state.status == LoadStatus.loaded;
-    final subtitle = loaded && state.toMarkTotal > 0 ? '$title · ${tkCount(state.toMarkPending, 'answer', 'answers')} to mark' : title;
+    final subtitle = loaded && state.toMarkTotal > 0 ? l.toMarkSubtitle(n: state.toMarkPending, title: title) : title;
+    final (before, after) = around((v) => l.markedOf(n: state.toMarkTotal, done: v));
     final Widget body = switch (state.status) {
-      LoadStatus.loading => const TkLoading(label: 'Loading the answers…'),
+      LoadStatus.loading => TkLoading(label: l.loading),
       LoadStatus.error => TkErrorState(message: state.error ?? '', onRetry: cubit.load),
-      LoadStatus.loaded when state.questions.isEmpty || state.answers.isEmpty => const TkEmptyState(
-        title: 'Nothing handed in yet',
-        body: 'Answers show here as students hand in.',
-        art: Icon(LucideIcons.fileText, size: 28),
+      LoadStatus.loaded when state.questions.isEmpty || state.answers.isEmpty => TkEmptyState(
+        title: l.noneTitle,
+        body: l.noneBody,
+        art: const Icon(LucideIcons.fileText, size: 28),
       ),
       LoadStatus.loaded => _Sheet(state: state),
     };
     return TkDrawerScaffold(
-      title: 'Mark with Zuro',
+      title: l.title,
       subtitle: subtitle,
       leading: ZuroMascot(state: loaded ? MascotState.waiting : MascotState.processing, size: 38, disc: true),
       body: body,
@@ -77,11 +81,12 @@ class MarkingDrawer extends StatelessWidget {
                 ? Text.rich(
                     TextSpan(
                       children: [
+                        TextSpan(text: before),
                         TextSpan(
                           text: '${state.toMarkTotal - state.toMarkPending}',
                           style: TkType.mono(fontSize: 13, color: tk.ink),
                         ),
-                        TextSpan(text: ' of ${tkCount(state.toMarkTotal, 'answer', 'answers')} marked'),
+                        TextSpan(text: after),
                       ],
                     ),
                     style: TkType.sans(fontSize: 13, color: tk.inkMuted),
@@ -90,9 +95,9 @@ class MarkingDrawer extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           if (loaded && state.toMarkPending == 0 && state.toMarkTotal > 0)
-            TkButton(label: 'Done', icon: LucideIcons.check, onPressed: () => Navigator.of(context).maybePop())
+            TkButton(label: l.done, icon: LucideIcons.check, onPressed: () => Navigator.of(context).maybePop())
           else
-            TkButton(label: 'Review later', variant: TkButtonVariant.outline, onPressed: () => Navigator.of(context).maybePop()),
+            TkButton(label: l.reviewLater, variant: TkButtonVariant.outline, onPressed: () => Navigator.of(context).maybePop()),
         ],
       ),
     );
@@ -107,6 +112,7 @@ class _Sheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.drawer;
     final cubit = context.read<MarkingCubit>();
     final q = state.selected;
     final answers = state.selectedAnswers;
@@ -148,7 +154,7 @@ class _Sheet extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          'The answer is marked automatically. Check each student\'s working, add the ${q.working.methodMarks == 1 ? 'method mark' : '${q.working.methodMarks} method marks'}, then save.',
+                          l.autoMarked(n: q.working.methodMarks),
                           style: TkType.sans(fontSize: 13, color: tk.inkMuted),
                         ),
                       ),
@@ -158,12 +164,7 @@ class _Sheet extends StatelessWidget {
                 ] else if (q.type == QuestionType.subjective) ...[
                   const ZuroNotConnected(compact: true),
                   const SizedBox(height: 12),
-                  Text(
-                    q.criteria.isEmpty
-                        ? 'Set each mark with the stepper, add a line of feedback, then save.'
-                        : 'Tick the marking points each answer meets. The mark follows the ticks until you change it with the stepper.',
-                    style: TkType.sans(fontSize: 13, color: tk.inkMuted),
-                  ),
+                  Text(q.criteria.isEmpty ? l.subjectiveNoPoints : l.subjectivePoints, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                   const SizedBox(height: 12),
                 ] else ...[
                   Row(
@@ -171,7 +172,10 @@ class _Sheet extends StatelessWidget {
                       Icon(LucideIcons.check, size: 16, color: tk.mintInk),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: Text('${q.type.label} answers are marked automatically when students hand in.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                        child: Text(
+                          l.autoOnly(type: q.type.text),
+                          style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                        ),
                       ),
                     ],
                   ),
@@ -181,7 +185,7 @@ class _Sheet extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Text(
-                      'No answers to this question yet.',
+                      l.noAnswers,
                       textAlign: TextAlign.center,
                       style: TkType.sans(fontSize: 14, color: tk.inkMuted),
                     ),
@@ -212,6 +216,7 @@ class _QuestionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.drawer;
     final q = question;
     final Widget trailing = q.pending > 0
         ? Container(
@@ -224,7 +229,7 @@ class _QuestionChip extends StatelessWidget {
           )
         : Icon(LucideIcons.check, size: 14, color: tk.mintInk);
     return Tooltip(
-      message: '${q.type.label} · ${q.pending > 0 ? '${q.pending} of ${q.total} to mark' : 'all marked'}',
+      message: q.pending > 0 ? l.chipPending(type: q.type.text, pending: q.pending, total: q.total) : l.chipDone(type: q.type.text),
       waitDuration: const Duration(milliseconds: 500),
       child: TkChoiceChip(label: label, icon: TkQuestionTypes.icon(q.type.wire), selected: selected, onTap: () => onTap(q.questionId), trailing: trailing),
     );
@@ -242,6 +247,7 @@ class MarkingQuestionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.drawer;
     final q = question;
     final muted = TkType.sans(fontSize: 14, color: tk.inkMuted).copyWith(height: 22 / 14);
     final text = q.type == QuestionType.fillBlank ? q.text.replaceAllMapped(RegExp(r'\{\{\s*(\d+)\s*\}\}'), (m) => '____ (${m.group(1)})') : q.text;
@@ -253,7 +259,7 @@ class MarkingQuestionCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GroupContext(question: q),
-          TkOverline('$label · ${q.preset != Preset.none ? q.preset.label : q.type.label} · ${tkMarksLabel(q.points)}'),
+          TkOverline('$label · ${q.preset != Preset.none ? q.preset.text : q.type.text} · ${classesMarks(q.points)}'),
           const SizedBox(height: 4),
           Text(
             text,
@@ -263,8 +269,8 @@ class MarkingQuestionCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               [
-                working.policy == WorkingMode.required ? 'Working required' : 'Working optional',
-                if (working.methodMarks > 0) tkCount(working.methodMarks, 'method mark', 'method marks'),
+                working.policy == WorkingMode.required ? l.workingRequired : l.workingOptional,
+                if (working.methodMarks > 0) context.t.classes.counts.methodMark(n: working.methodMarks),
               ].join(' · '),
               style: TkType.sans(fontSize: 13, color: tk.inkMuted),
             ),
@@ -272,7 +278,7 @@ class MarkingQuestionCard extends StatelessWidget {
           QuestionKey(question: q),
           if (q.criteria.isNotEmpty) ...[
             const SizedBox(height: 10),
-            const TkOverline('Marking points'),
+            TkOverline(l.markingPoints),
             const SizedBox(height: 4),
             for (var i = 0; i < q.criteria.length; i++)
               Padding(
@@ -288,7 +294,7 @@ class MarkingQuestionCard extends StatelessWidget {
           ],
           if (q.idealAnswer != null && q.idealAnswer!.trim().isNotEmpty) ...[
             const SizedBox(height: 10),
-            const TkOverline('Model answer'),
+            TkOverline(l.modelAnswer),
             const SizedBox(height: 4),
             Text(q.idealAnswer!, style: muted),
           ],

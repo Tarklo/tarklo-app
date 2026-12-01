@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/assignments_cubit.dart';
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import 'common.dart';
 
 enum _Phase { ready, working, waiting }
@@ -52,7 +54,7 @@ class _ZuroNudgeState extends State<ZuroNudge> {
     if (!mounted) return;
     setState(() => _reminding = false);
     if (count != null) {
-      TkToast.show(context, 'Reminded ${tkCount(count, 'student', 'students')}');
+      TkToast.show(context, context.t.classes.zuro.reminded(n: count));
       _dismiss(a.id);
     }
   }
@@ -75,7 +77,8 @@ class _ZuroNudgeState extends State<ZuroNudge> {
   Widget _card(BuildContext context, AssignmentSummary a) {
     final tk = context.tk;
     final n = notHandedIn(a);
-    final due = tkDue(a.dueAt);
+    final l = context.t.classes.zuro;
+    final due = classesDue(a.dueAt);
     final dueLower = due.isEmpty ? due : '${due[0].toLowerCase()}${due.substring(1)}';
     final mascot = switch (_phase) {
       _Phase.ready => MascotState.ready,
@@ -83,19 +86,19 @@ class _ZuroNudgeState extends State<ZuroNudge> {
       _Phase.waiting => MascotState.waiting,
     };
     final text = switch (_phase) {
-      _Phase.ready => "${tkCount(n, "student hasn't", "students haven't")} handed in ${a.title}, $dueLower. Want me to send them a nudge?",
-      _Phase.working => 'Getting a nudge ready for ${tkCount(n, 'student', 'students')}…',
+      _Phase.ready => l.ready(n: n, title: a.title, due: dueLower),
+      _Phase.working => l.working(n: n),
       _Phase.waiting => null,
     };
     final actions = switch (_phase) {
       _Phase.ready => [
-        TkButton(label: 'Send nudge', variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: _send),
-        BlockGhostButton(label: 'Not now', onPressed: () => _dismiss(a.id)),
+        TkButton(label: l.sendNudge, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: _send),
+        BlockGhostButton(label: l.notNow, onPressed: () => _dismiss(a.id)),
       ],
       _Phase.working => <Widget>[],
       _Phase.waiting => [
-        TkButton(label: 'Send a reminder instead', variant: TkButtonVariant.ink, size: TkButtonSize.sm, busy: _reminding, busyLabel: 'Sending…', onPressed: () => _remind(a)),
-        BlockGhostButton(label: 'Not now', onPressed: () => _dismiss(a.id)),
+        TkButton(label: l.sendReminder, variant: TkButtonVariant.ink, size: TkButtonSize.sm, busy: _reminding, busyLabel: l.sending, onPressed: () => _remind(a)),
+        BlockGhostButton(label: l.notNow, onPressed: () => _dismiss(a.id)),
       ],
     };
     return Container(
@@ -108,7 +111,7 @@ class _ZuroNudgeState extends State<ZuroNudge> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              TkOverline('Zuro', color: tk.onMarigoldMuted),
+              TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
               const SizedBox(height: 2),
               AnimatedSwitcher(
                 duration: TkMotion.of(context, const Duration(milliseconds: 200)),

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_cubit.dart';
@@ -67,10 +68,11 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
   Future<void> _submit() async {
     if (_tag.text.trim().isNotEmpty) _addTag(_tag.text);
     final name = _name.text.trim();
+    final s = context.t.classes.form;
     final error = name.isEmpty
-        ? 'Give the class a name, like 10 B.'
+        ? s.nameRequired
         : name.length > 120
-        ? 'Keep the name under 120 characters.'
+        ? s.nameTooLong
         : null;
     setState(() {
       _nameError = error;
@@ -84,7 +86,7 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
         final saved = await cubit.updateClass(widget.editing!.id, ClassPatch(name: name, subject: _subject.text.trim(), tags: _tags));
         widget.onSaved(saved);
         if (!mounted) return;
-        TkToast.show(context, 'Saved changes to ${saved.name}');
+        TkToast.show(context, s.saved(name: saved.name));
         Navigator.of(context).maybePop();
       } else {
         final created = await cubit.createClass(name: name, subject: _subject.text.trim().isEmpty ? null : _subject.text.trim(), tags: _tags.isEmpty ? null : _tags);
@@ -94,7 +96,7 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
     } on ApiException catch (e) {
       if (mounted) setState(() => _formError = e.message);
     } catch (_) {
-      final message = _editing ? "Couldn't save the class. Check your connection and try again." : "Couldn't make the class. Check your connection and try again.";
+      final message = _editing ? s.saveFailed : s.makeFailed;
       if (mounted) setState(() => _formError = message);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -106,17 +108,18 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
     final live = context.select<ClassesCubit, ClassSummary?>((c) => c.state.byId(_created?.id));
     final created = _created == null ? null : (live ?? _created);
     final step = created == null ? 0 : 1;
+    final s = context.t.classes.form;
     return TkDrawerScaffold(
       title: created != null
-          ? 'Invite students'
+          ? context.t.classes.invite.title
           : _editing
-          ? 'Edit class'
-          : 'New class',
+          ? s.editTitle
+          : s.newTitle,
       subtitle: created != null
-          ? '${created.name} is ready. Students join with this code.'
+          ? s.readyBody(name: created.name)
           : _editing
-          ? 'Change the name, subject or tags.'
-          : 'Name it the way you say it in the staff room.',
+          ? s.editBody
+          : s.newBody,
       body: _StepSwitcher(
         step: step,
         child: created != null
@@ -129,15 +132,15 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: created != null
-            ? [TkButton(label: 'Done', onPressed: () => Navigator.of(context).maybePop())]
+            ? [TkButton(label: s.done, onPressed: () => Navigator.of(context).maybePop())]
             : [
-                TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, onPressed: _busy ? null : () => Navigator.of(context).maybePop()),
+                TkButton(label: s.cancel, variant: TkButtonVariant.ghost, onPressed: _busy ? null : () => Navigator.of(context).maybePop()),
                 const SizedBox(width: 8),
                 TkButton(
-                  label: _editing ? 'Save changes' : 'Make class',
+                  label: _editing ? s.saveChanges : s.make,
                   icon: _editing ? null : LucideIcons.plus,
                   busy: _busy,
-                  busyLabel: _editing ? 'Saving…' : 'Making…',
+                  busyLabel: _editing ? s.saving : s.making,
                   onPressed: _submit,
                 ),
               ],
@@ -146,11 +149,12 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
   }
 
   Widget _form(BuildContext context) {
+    final s = context.t.classes.form;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TkTextField(
-          label: 'Name',
+          label: s.name,
           controller: _name,
           hint: '10 B',
           error: _nameError,
@@ -161,14 +165,14 @@ class _ClassFormDrawerState extends State<ClassFormDrawer> {
           },
         ),
         const SizedBox(height: 14),
-        TkTextField(label: 'Subject', controller: _subject, hint: 'Physics', textInputAction: TextInputAction.next),
+        TkTextField(label: s.subject, controller: _subject, hint: s.subjectHint, textInputAction: TextInputAction.next),
         const SizedBox(height: 14),
         TkTextField(
-          label: 'Tags',
+          label: s.tags,
           controller: _tag,
           focusNode: _tagFocus,
-          hint: 'Add a tag and press Enter',
-          help: 'Tags help you tell classes apart: board exam, section B.',
+          hint: s.tagHint,
+          help: s.tagHelp,
           onSubmitted: _addTag,
           onChanged: (v) {
             if (v.endsWith(',')) _addTag(v);

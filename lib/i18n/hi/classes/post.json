@@ -1,0 +1,18 @@
+{
+  "pinToTop": "ऊपर पिन करें",
+  "unpin": "अनपिन करें",
+  "delete": "पोस्ट हटाएँ",
+  "options": "पोस्ट के विकल्प",
+  "pinned": "पिन किया हुआ",
+  "deleted": "पोस्ट हटा दी गई",
+  "commentDeleted": "टिप्पणी हटा दी गई",
+  "newAssignment": "नया असाइनमेंट:",
+  "postedAgo": "{ago} पोस्ट किया गया",
+  "openIn": "{title} को असाइनमेंट में खोलें",
+  "comment": "टिप्पणी",
+  "hideComments": "टिप्पणियाँ छिपाएँ",
+  "writeComment": "टिप्पणी लिखें",
+  "send": "भेजें",
+  "sending": "भेज रहे हैं…",
+  "deleteComment": "टिप्पणी हटाएँ"
+}

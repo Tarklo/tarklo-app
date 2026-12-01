@@ -1,0 +1,22 @@
+{
+  "noAnswerWritten": "பதில் எழுதப்படவில்லை.",
+  "noAnswer": "பதில் இல்லை",
+  "tickRight": "சரி",
+  "tickWrong": "தவறு",
+  "key": "விடைக்குறிப்பு",
+  "keyLine": "விடைக்குறிப்பு: {items}",
+  "rightOrder": "சரியான வரிசை",
+  "rightOrderLine": "சரியான வரிசை: {items}",
+  "blank": "கோடிட்ட இடம் {id}: {answer}, {verdict}",
+  "leftEmpty": "காலியாக விட்டது",
+  "empty": "காலி",
+  "notMatched": "பொருத்தவில்லை",
+  "shared": "ஒவ்வொரு பகுதிக்கும் பொதுவானது",
+  "working": "செய்முறை",
+  "workingMissing": "செய்முறை இல்லை",
+  "workingPhoto": "செய்முறைப் புகைப்படம் {name}",
+  "close": "மூடு",
+  "downloaded": "{name} பதிவிறக்கப்பட்டது",
+  "downloadFailed": "{name} பதிவிறக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+  "download": "{name}-ஐப் பதிவிறக்கு"
+}

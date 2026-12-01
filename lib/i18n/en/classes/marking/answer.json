@@ -1,0 +1,22 @@
+{
+  "noAnswerWritten": "No answer written.",
+  "noAnswer": "No answer",
+  "tickRight": "right",
+  "tickWrong": "wrong",
+  "key": "Key",
+  "keyLine": "Key: {items}",
+  "rightOrder": "Right order",
+  "rightOrderLine": "Right order: {items}",
+  "blank": "Blank {id}: {answer}, {verdict}",
+  "leftEmpty": "left empty",
+  "empty": "empty",
+  "notMatched": "Not matched",
+  "shared": "Shared by every part",
+  "working": "Working",
+  "workingMissing": "Working missing",
+  "workingPhoto": "Working photo {name}",
+  "close": "Close",
+  "downloaded": "Downloaded {name}",
+  "downloadFailed": "Couldn't download {name}. Try again.",
+  "download": "Download {name}"
+}

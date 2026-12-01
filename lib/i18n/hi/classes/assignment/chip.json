@@ -1,0 +1,12 @@
+{
+  "missing": "छूटा",
+  "notIn": "जमा नहीं",
+  "toMark": "जाँचना है",
+  "handedIn": "जमा किया",
+  "handedInLate": "देर से जमा किया",
+  "notHandedIn": "अभी जमा नहीं किया",
+  "scoreOf": "{points} में से {score}",
+  "released": "जारी",
+  "reminded": "याद दिलाया",
+  "openAnswers": "{tip}। उनके उत्तर खोलें"
+}

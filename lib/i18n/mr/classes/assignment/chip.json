@@ -1,0 +1,12 @@
+{
+  "missing": "राहिले",
+  "notIn": "जमा नाही",
+  "toMark": "तपासायचे",
+  "handedIn": "जमा केले",
+  "handedInLate": "उशिरा जमा केले",
+  "notHandedIn": "अजून जमा केले नाही",
+  "scoreOf": "{points} पैकी {score}",
+  "released": "जाहीर",
+  "reminded": "आठवण दिली",
+  "openAnswers": "{tip}. त्यांची उत्तरे उघडा"
+}

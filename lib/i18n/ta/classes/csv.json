@@ -1,0 +1,10 @@
+{
+  "toMark": "மதிப்பிட வேண்டும்",
+  "missing": "சமர்ப்பிக்கவில்லை",
+  "rollNo": "ரோல் எண்",
+  "student": "மாணவர்",
+  "average": "சராசரி (%)",
+  "classAverage": "வகுப்பு சராசரி ({unit})",
+  "unitMarks": "மதிப்பெண்",
+  "columnMarks": "{title} ({points} மதிப்பெண்)"
+}

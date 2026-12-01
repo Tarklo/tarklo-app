@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/classes_logic.dart';
@@ -31,6 +32,7 @@ class ClassHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.t.classes.header;
     return LayoutBuilder(
       builder: (context, c) {
         final narrow = c.maxWidth < 760;
@@ -43,26 +45,26 @@ class ClassHeader extends StatelessWidget {
             TkMenu(
               width: 220,
               items: [
-                TkMenuItem(label: 'Edit class', icon: LucideIcons.penLine, onTap: onEdit),
-                TkMenuItem(label: 'Archive class', icon: LucideIcons.archive, onTap: onArchive),
-                if (klass.isOwner) ...[const TkMenuItem.divider(), TkMenuItem(label: 'Delete class', icon: LucideIcons.trash2, danger: true, onTap: onDelete)],
+                TkMenuItem(label: s.edit, icon: LucideIcons.penLine, onTap: onEdit),
+                TkMenuItem(label: s.archive, icon: LucideIcons.archive, onTap: onArchive),
+                if (klass.isOwner) ...[const TkMenuItem.divider(), TkMenuItem(label: s.delete, icon: LucideIcons.trash2, danger: true, onTap: onDelete)],
               ],
-              builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: 'Class options', active: isOpen, onPressed: open),
+              builder: (context, open, isOpen) => TkIconButton(icon: LucideIcons.ellipsis, label: s.options, active: isOpen, onPressed: open),
             ),
-            TkButton(label: 'Invite students', icon: LucideIcons.userPlus, variant: TkButtonVariant.outline, onPressed: onInvite),
-            TkButton(label: 'New assignment', icon: LucideIcons.plus, onPressed: onNewAssignment),
+            TkButton(label: s.invite, icon: LucideIcons.userPlus, variant: TkButtonVariant.outline, onPressed: onInvite),
+            TkButton(label: s.newAssignment, icon: LucideIcons.plus, onPressed: onNewAssignment),
           ],
         );
         final tabs = TkTabs<ClassTab>(
           selected: tab,
           onChanged: onTab,
           tabs: [
-            const TkTab(value: ClassTab.stream, label: 'Stream', icon: LucideIcons.messagesSquare),
-            TkTab(value: ClassTab.assignments, label: 'Assignments', icon: LucideIcons.clipboardList, count: klass.toMarkCount),
-            const TkTab(value: ClassTab.students, label: 'Students', icon: LucideIcons.users),
-            const TkTab(value: ClassTab.attendance, label: 'Attendance', icon: LucideIcons.calendarCheck),
-            const TkTab(value: ClassTab.marks, label: 'Marks', icon: LucideIcons.table2),
-            const TkTab(value: ClassTab.materials, label: 'Materials', icon: LucideIcons.paperclip),
+            TkTab(value: ClassTab.stream, label: s.tabs.stream, icon: LucideIcons.messagesSquare),
+            TkTab(value: ClassTab.assignments, label: s.tabs.assignments, icon: LucideIcons.clipboardList, count: klass.toMarkCount),
+            TkTab(value: ClassTab.students, label: s.tabs.students, icon: LucideIcons.users),
+            TkTab(value: ClassTab.attendance, label: s.tabs.attendance, icon: LucideIcons.calendarCheck),
+            TkTab(value: ClassTab.marks, label: s.tabs.marks, icon: LucideIcons.table2),
+            TkTab(value: ClassTab.materials, label: s.tabs.materials, icon: LucideIcons.paperclip),
           ],
         );
         return Column(
@@ -102,7 +104,8 @@ class _TitleBlock extends StatelessWidget {
     final k = klass;
     final muted = TkType.sans(fontSize: 14, color: tk.inkMuted);
     final mono = TkType.mono(fontSize: 14, color: tk.ink);
-    final teachers = [(k.teacher, 'owner'), for (final c in k.coTeachers) (c.user, c.label.isEmpty ? 'co-teacher' : c.label)];
+    final s = context.t.classes.header;
+    final teachers = [(k.teacher, s.owner), for (final c in k.coTeachers) (c.user, c.label.isEmpty ? s.coTeacher : c.label)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -117,7 +120,7 @@ class _TitleBlock extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(text: '${k.studentCount}', style: mono),
-                  TextSpan(text: k.studentCount == 1 ? ' student' : ' students'),
+                  TextSpan(text: ' ${context.t.classes.page.studentWord(n: k.studentCount)}'),
                 ],
               ),
               style: muted,
@@ -126,7 +129,7 @@ class _TitleBlock extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(text: '·  join code '),
+                    TextSpan(text: '·  ${s.joinCode} '),
                     TextSpan(text: k.joinCode, style: mono),
                   ],
                 ),
@@ -144,7 +147,7 @@ class _TitleBlock extends StatelessWidget {
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  'Taught by ${teachers.map((t) => '${t.$1.name} (${t.$2})').join(', ')}',
+                  s.taughtBy(names: teachers.map((t) => '${t.$1.name} (${t.$2})').join(', ')),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TkType.sans(fontSize: 13, color: tk.inkMuted),

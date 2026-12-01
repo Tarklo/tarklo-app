@@ -1,10 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'classes_logic.dart';
 import 'load_status.dart';
 
-const saveAttendanceError = "Couldn't save attendance. Check your connection and try again.";
+String get saveAttendanceError => t.classes.errors.saveAttendance;
 
 class AttendanceState {
   const AttendanceState({
@@ -94,7 +95,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       emit(state.copyWith(status: LoadStatus.loaded, days: days, selected: 0));
       await _loadSheet(days.first.date);
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load attendance. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadAttendance));
     }
   }
 
@@ -124,7 +125,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       if (_isShowing(key)) emit(state.copyWith(sheetStatus: LoadStatus.loaded, sheet: _shown(key)));
     } catch (_) {
       if (isClosed || !_isShowing(key)) return;
-      emit(state.copyWith(sheetStatus: LoadStatus.error, sheetError: "Couldn't load this day's register. Check your connection and try again."));
+      emit(state.copyWith(sheetStatus: LoadStatus.error, sheetError: t.classes.errors.loadDay));
     }
   }
 

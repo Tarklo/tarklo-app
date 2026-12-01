@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'classes_logic.dart';
 import 'load_status.dart';
@@ -48,7 +49,7 @@ class StudentsCubit extends Cubit<StudentsState> {
       if (!isClosed) emit(state.copyWith(status: LoadStatus.loaded, students: students.where((s) => !_undo.isPending(s.student.id)).toList()));
     } catch (_) {
       if (isClosed || silent) return;
-      emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load the students. Check your connection and try again."));
+      emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadStudents));
     }
   }
 
@@ -65,7 +66,7 @@ class StudentsCubit extends Cubit<StudentsState> {
         _removed.remove(studentId);
         onRemoved?.call();
       } catch (_) {
-        _restore(studentId, notice: "Couldn't remove the student. Check your connection and try again.");
+        _restore(studentId, notice: t.classes.errors.removeStudent);
       }
     });
   }

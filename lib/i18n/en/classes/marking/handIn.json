@@ -1,0 +1,16 @@
+{
+  "handedInAt": "handed in {date}, {time}",
+  "late": "late",
+  "noAnswers": "No answers from {name} yet.",
+  "theirAnswer": "Their answer",
+  "score": "{score} of {points}",
+  "scoreReleased": "{score} of {points} · released",
+  "close": "Close",
+  "noteTitle": "Note to the student",
+  "noteReleased": "Marks are released, so {name} sees this note straight away.",
+  "noteHeld": "{name} sees this note when you release the marks.",
+  "noteHint": "What went well, and what to work on next",
+  "saveNote": "Save note",
+  "saving": "Saving…",
+  "saved": "Saved"
+}

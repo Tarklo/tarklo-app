@@ -1,0 +1,10 @@
+{
+  "asSet": "As set",
+  "assigned": "Assigned to {name}, due {date}",
+  "deleted": "Draft deleted",
+  "hint": "Not assigned yet. Pick a due date to send it to {name}.",
+  "assign": "Assign to {name}",
+  "assigning": "Assigning…",
+  "delete": "Delete draft",
+  "options": "Draft options"
+}

@@ -1,0 +1,26 @@
+{
+  "removed": "Removed {student} from {name}",
+  "loading": "Loading students…",
+  "noneTitle": "No students yet",
+  "noneBody": "Students join {name} with this code in the Tarklo app.",
+  "searchHint": "Search students",
+  "noMatch": "No students match “{query}”.",
+  "cols": {
+    "roll": "Roll",
+    "student": "Student",
+    "average": "Average",
+    "onTime": "On time",
+    "trend": "Trend",
+    "flags": "Flags",
+    "lastSeen": "Last seen"
+  },
+  "noMarks": "No marks yet",
+  "notYet": "Not yet",
+  "report": "Report",
+  "removeFromClass": "Remove from class",
+  "options": "Options for {name}",
+  "flagMissing": "Missing work",
+  "flagLate": "Late",
+  "flagDropping": "Dropping",
+  "trendLabel": "Trend {values}"
+}

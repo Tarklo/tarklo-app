@@ -1,0 +1,13 @@
+{
+  "title": "Invite students",
+  "subtitle": "Students enter this code in the app to join {name}.",
+  "done": "Done",
+  "copy": "Copy code",
+  "copied": "Copied",
+  "newCode": "New code",
+  "making": "Making…",
+  "newCodeMade": "New code made. The old one no longer works.",
+  "newCodeFailed": "Couldn't make a new code. Try again.",
+  "noteNew": "A new code stops the old one from working. Students already in {name} stay in.",
+  "noteFound": "You can find this code again under Invite students."
+}

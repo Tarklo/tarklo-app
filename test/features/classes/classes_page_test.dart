@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/features/classes/classes_page.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 class _Server implements HttpClientAdapter {
@@ -505,6 +506,21 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('10 B · Physics'), findsOneWidget);
     });
+  }
+
+  for (final lang in const [AppLocale.hi, AppLocale.mr, AppLocale.ta]) {
+    for (final tab in const ['stream', 'assignments', 'students', 'attendance', 'marks', 'materials']) {
+      testWidgets('$tab speaks ${lang.name}', (tester) async {
+        configurePlurals();
+        LocaleSettings.setLocaleSync(lang);
+        addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+        await _pump(tester, location: '/classes?class=1&tab=$tab');
+        expect(tester.takeException(), isNull);
+        expect(find.text(lang.strings.classes.page.title), findsOneWidget);
+        expect(find.text('Your classes'), findsNothing);
+        expect(find.text(lang.strings.classes.header.invite), findsWidgets);
+      });
+    }
   }
 
   testWidgets('with motion on, entrances, tab switches and opening an assignment run cleanly', (tester) async {

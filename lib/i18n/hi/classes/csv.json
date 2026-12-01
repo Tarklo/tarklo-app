@@ -1,0 +1,10 @@
+{
+  "toMark": "जाँचना बाकी",
+  "missing": "जमा नहीं किया",
+  "rollNo": "रोल नं.",
+  "student": "छात्र",
+  "average": "औसत (%)",
+  "classAverage": "कक्षा का औसत ({unit})",
+  "unitMarks": "अंक",
+  "columnMarks": "{title} ({points} अंक)"
+}

@@ -1,0 +1,36 @@
+{
+  "attendance": {
+    "present": "हजर",
+    "late": "उशिरा",
+    "absent": "गैरहजर",
+    "notMarked": "नोंद नाही"
+  },
+  "kind": {
+    "practice": "सराव",
+    "worksheet": "वर्कशीट",
+    "test": "चाचणी",
+    "quiz": "क्विझ",
+    "practiceSet": "सराव संच"
+  },
+  "group": {
+    "toMark": "तपासायचे",
+    "comingUp": "येणारे",
+    "done": "पूर्ण",
+    "drafts": "मसुदे"
+  },
+  "type": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लेखी",
+    "fillBlank": "रिकाम्या जागा भरा",
+    "match": "जोड्या लावा",
+    "ordering": "क्रमाने लावा",
+    "group": "प्रश्न गट"
+  },
+  "preset": {
+    "trueFalse": "बरोबर की चूक",
+    "assertionReason": "विधान आणि कारण",
+    "essay": "निबंध"
+  }
+}

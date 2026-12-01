@@ -1,0 +1,20 @@
+{
+  "loading": "असाइनमेंट लोड हो रहे हैं…",
+  "noneTitle": "अभी कोई असाइनमेंट नहीं",
+  "noneBody": "किसी पेपर या अपने प्रश्न बैंक से काम दें। जमा किया गया काम और अंक यहाँ दिखेंगे।",
+  "marksSaved": {
+    "one": "{title} में {n} अंक सहेजा गया",
+    "other": "{title} में {n} अंक सहेजे गए"
+  },
+  "rowLabel": "{title}। {status}। {action}",
+  "open": "खोलें",
+  "close": "बंद करें",
+  "draft": "ड्राफ़्ट",
+  "nothingIn": "कुछ जमा नहीं हुआ",
+  "released": "जारी किया गया",
+  "markWithZuro": "Zuro से जाँचें",
+  "notAssigned": "अभी असाइन नहीं किया",
+  "handedIn": "{total} में से {count} ने जमा किया",
+  "late": "{n} देर से",
+  "missing": "{n} छूटे"
+}

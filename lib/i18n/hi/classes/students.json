@@ -1,0 +1,26 @@
+{
+  "removed": "{student} को {name} से हटाया गया",
+  "loading": "छात्र लोड हो रहे हैं…",
+  "noneTitle": "अभी कोई छात्र नहीं",
+  "noneBody": "छात्र Tarklo ऐप में इस कोड से {name} से जुड़ते हैं।",
+  "searchHint": "छात्र खोजें",
+  "noMatch": "“{query}” से कोई छात्र मेल नहीं खाता।",
+  "cols": {
+    "roll": "रोल",
+    "student": "छात्र",
+    "average": "औसत",
+    "onTime": "समय पर",
+    "trend": "रुझान",
+    "flags": "चेतावनी",
+    "lastSeen": "आख़िरी बार देखा"
+  },
+  "noMarks": "अभी कोई अंक नहीं",
+  "notYet": "अभी तक नहीं",
+  "report": "रिपोर्ट",
+  "removeFromClass": "कक्षा से हटाएँ",
+  "options": "{name} के विकल्प",
+  "flagMissing": "काम जमा नहीं",
+  "flagLate": "देर से",
+  "flagDropping": "गिरावट",
+  "trendLabel": "रुझान {values}"
+}

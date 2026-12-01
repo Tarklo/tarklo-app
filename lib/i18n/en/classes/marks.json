@@ -1,0 +1,30 @@
+{
+  "exported": "Marks for {name} exported as a spreadsheet",
+  "exportFailed": "Couldn't export the marks. Try again.",
+  "loading": "Loading marks…",
+  "noneTitle": "No marks yet",
+  "noStudentsBody": "Marks show here once students join {name} and hand in work.",
+  "noAssignmentsBody": "Marks show here once you set an assignment and students hand it in.",
+  "percent": "Percent",
+  "marks": "Marks",
+  "export": "Export",
+  "exporting": "Exporting…",
+  "exportDone": "Exported",
+  "legend": "Colour scale: lighter is lower, darker is higher",
+  "low": "Low",
+  "high": "High",
+  "average": "Average",
+  "classAverage": "Class average",
+  "cell": {
+    "toMark": "To mark",
+    "missing": "Missing",
+    "notIn": "Not in"
+  },
+  "detail": {
+    "score": "{score}/{points} ({percent}%)",
+    "scoreLate": "{score}/{points} ({percent}%), late",
+    "toMark": "handed in, to mark",
+    "missing": "missing",
+    "notIn": "not handed in yet"
+  }
+}

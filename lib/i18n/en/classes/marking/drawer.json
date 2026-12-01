@@ -1,0 +1,30 @@
+{
+  "title": "Mark with Zuro",
+  "loading": "Loading the answers…",
+  "noneTitle": "Nothing handed in yet",
+  "noneBody": "Answers show here as students hand in.",
+  "toMarkSubtitle": {
+    "one": "{title} · {n} answer to mark",
+    "other": "{title} · {n} answers to mark"
+  },
+  "markedOf": {
+    "one": "{done} of {n} answer marked",
+    "other": "{done} of {n} answers marked"
+  },
+  "done": "Done",
+  "reviewLater": "Review later",
+  "autoMarked": {
+    "one": "The answer is marked automatically. Check each student's working, add the method mark, then save.",
+    "other": "The answer is marked automatically. Check each student's working, add the {n} method marks, then save."
+  },
+  "subjectiveNoPoints": "Set each mark with the stepper, add a line of feedback, then save.",
+  "subjectivePoints": "Tick the marking points each answer meets. The mark follows the ticks until you change it with the stepper.",
+  "autoOnly": "{type} answers are marked automatically when students hand in.",
+  "noAnswers": "No answers to this question yet.",
+  "chipPending": "{type} · {pending} of {total} to mark",
+  "chipDone": "{type} · all marked",
+  "workingRequired": "Working required",
+  "workingOptional": "Working optional",
+  "markingPoints": "Marking points",
+  "modelAnswer": "Model answer"
+}

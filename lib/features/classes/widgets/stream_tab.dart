@@ -2,10 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/assignments_cubit.dart';
 import '../state/classes_logic.dart';
+import '../state/classes_text.dart';
 import '../state/load_status.dart';
 import '../state/stream_cubit.dart';
 import 'common.dart';
@@ -33,12 +35,12 @@ class _StreamTabState extends State<StreamTab> {
     final state = context.watch<StreamCubit>().state;
     final cubit = context.read<StreamCubit>();
     final Widget posts = switch (state.status) {
-      LoadStatus.loading => const TkLoading(label: 'Loading the stream…'),
+      LoadStatus.loading => TkLoading(label: context.t.classes.stream.loading),
       LoadStatus.error => TkErrorState(message: state.error ?? '', onRetry: cubit.load),
       LoadStatus.loaded when state.posts.isEmpty => Padding(
         padding: const EdgeInsets.symmetric(vertical: 30),
         child: Text(
-          'Nothing posted yet. Share a note to get the class started.',
+          context.t.classes.stream.empty,
           textAlign: TextAlign.center,
           style: TkType.sans(fontSize: 15, color: tk.inkMuted),
         ),
@@ -144,11 +146,11 @@ class _ComposerState extends State<_Composer> {
       if (!mounted) return;
       widget.onPosted(post);
       _cancel();
-      TkToast.show(context, 'Posted to ${widget.klass.name}');
+      TkToast.show(context, context.t.classes.stream.posted(name: widget.klass.name));
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
-      if (mounted) setState(() => _error = "Couldn't post that. Check your connection and try again.");
+      if (mounted) setState(() => _error = context.t.classes.stream.postFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -183,6 +185,7 @@ class _ComposerState extends State<_Composer> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final open = _open;
+    final l = context.t.classes.stream;
     final bodyStyle = TkType.sans(fontSize: 15, color: tk.ink).copyWith(height: 22 / 15);
     final titleStyle = TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink);
     return Padding(
@@ -209,13 +212,7 @@ class _ComposerState extends State<_Composer> {
                   children: [
                     _reveal(
                       open,
-                      TextField(
-                        controller: _title,
-                        style: titleStyle,
-                        cursorColor: tk.cobalt,
-                        textInputAction: TextInputAction.next,
-                        decoration: _bare('Title (optional)', titleStyle),
-                      ),
+                      TextField(controller: _title, style: titleStyle, cursorColor: tk.cobalt, textInputAction: TextInputAction.next, decoration: _bare(l.titleHint, titleStyle)),
                     ),
                     SmoothSize(
                       duration: TkMotion.of(context, const Duration(milliseconds: 220)),
@@ -228,7 +225,7 @@ class _ComposerState extends State<_Composer> {
                         cursorColor: tk.cobalt,
                         minLines: open ? 4 : 1,
                         maxLines: open ? 10 : 1,
-                        decoration: _bare('Share something with the class', bodyStyle),
+                        decoration: _bare(l.bodyHint, bodyStyle),
                       ),
                     ),
                     _reveal(
@@ -248,7 +245,7 @@ class _ComposerState extends State<_Composer> {
                                   focusNode: _attachFocus,
                                   style: TkType.sans(fontSize: 14, color: tk.ink),
                                   cursorColor: tk.cobalt,
-                                  decoration: _bare('Attachment name, e.g. Unit test syllabus.pdf', TkType.sans(fontSize: 14, color: tk.ink)),
+                                  decoration: _bare(l.attachHint, TkType.sans(fontSize: 14, color: tk.ink)),
                                 ),
                               ),
                             ],
@@ -271,7 +268,7 @@ class _ComposerState extends State<_Composer> {
                               children: [
                                 TkIconButton(
                                   icon: LucideIcons.paperclip,
-                                  label: _showAttach ? 'Remove the attachment name' : 'Add an attachment name',
+                                  label: _showAttach ? l.removeAttach : l.addAttach,
                                   active: _showAttach,
                                   color: _showAttach ? tk.cobalt : null,
                                   onPressed: () {
@@ -285,7 +282,7 @@ class _ComposerState extends State<_Composer> {
                                 ),
                                 TkIconButton(
                                   icon: _pinned ? LucideIcons.pinOff : LucideIcons.pin,
-                                  label: _pinned ? "Don't pin" : 'Pin to top',
+                                  label: _pinned ? l.dontPin : context.t.classes.post.pinToTop,
                                   active: _pinned,
                                   color: _pinned ? tk.cobalt : null,
                                   onPressed: () => setState(() => _pinned = !_pinned),
@@ -296,7 +293,7 @@ class _ComposerState extends State<_Composer> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 4),
                                     child: Text(
-                                      'Pinned to top',
+                                      l.pinnedToTop,
                                       style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: tk.cobalt),
                                     ),
                                   ),
@@ -306,9 +303,9 @@ class _ComposerState extends State<_Composer> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                TkButton(label: 'Cancel', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _busy ? null : _cancel),
+                                TkButton(label: l.cancel, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: _busy ? null : _cancel),
                                 const SizedBox(width: 8),
-                                TkButton(label: 'Post', size: TkButtonSize.sm, busy: _busy, busyLabel: 'Posting…', onPressed: _body.text.trim().isEmpty ? null : _post),
+                                TkButton(label: l.post, size: TkButtonSize.sm, busy: _busy, busyLabel: l.posting, onPressed: _body.text.trim().isEmpty ? null : _post),
                               ],
                             ),
                           ],
@@ -336,19 +333,20 @@ class _SideColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.stream;
     final state = context.watch<AssignmentsCubit>().state;
     final far = DateTime(9999);
     final upcoming = state.items.where((a) => a.status == AssignmentStatus.comingUp).toList()..sort((a, b) => (a.dueAt ?? far).compareTo(b.dueAt ?? far));
-    final teachers = [(klass.teacher, 'Owner'), for (final c in klass.coTeachers) (c.user, c.label.isEmpty ? 'Co-teacher' : c.label)];
+    final teachers = [(klass.teacher, l.owner), for (final c in klass.coTeachers) (c.user, c.label.isEmpty ? l.coTeacher : c.label)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SideCard(
-          title: 'Coming up',
+          title: l.comingUp,
           child: switch (state.status) {
             LoadStatus.loading => const TkLoading(padding: EdgeInsets.all(8)),
-            LoadStatus.error => Text("Couldn't load what's due.", style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
-            LoadStatus.loaded when upcoming.isEmpty => Text('Nothing due.', style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            LoadStatus.error => Text(l.loadDueFailed, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
+            LoadStatus.loaded when upcoming.isEmpty => Text(l.nothingDue, style: TkType.sans(fontSize: 14, color: tk.inkMuted)),
             LoadStatus.loaded => Column(
               children: [
                 for (var i = 0; i < upcoming.length && i < 5; i++)
@@ -374,7 +372,7 @@ class _SideColumn extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            Text(upcoming[i].dueAt == null ? 'No date' : tkRelDay(upcoming[i].dueAt!), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                            Text(upcoming[i].dueAt == null ? l.noDate : classesRelDay(upcoming[i].dueAt!), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                           ],
                         ),
                       ),
@@ -387,7 +385,7 @@ class _SideColumn extends StatelessWidget {
         if (klass.joinCode.isNotEmpty) ...[
           const SizedBox(height: 14),
           _SideCard(
-            title: 'Join code',
+            title: l.joinCode,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -397,7 +395,7 @@ class _SideColumn extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 TkButton(
-                  label: 'Copy code',
+                  label: l.copyCode,
                   icon: LucideIcons.copy,
                   variant: TkButtonVariant.outline,
                   size: TkButtonSize.sm,
@@ -409,7 +407,7 @@ class _SideColumn extends StatelessWidget {
         ],
         const SizedBox(height: 14),
         _SideCard(
-          title: 'Teachers',
+          title: l.teachers,
           child: Column(
             children: [
               for (final (u, role) in teachers)

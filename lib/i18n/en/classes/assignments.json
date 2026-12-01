@@ -1,0 +1,20 @@
+{
+  "loading": "Loading assignments…",
+  "noneTitle": "No assignments yet",
+  "noneBody": "Set work from a paper or your question banks. Hand-ins and marks show up here.",
+  "marksSaved": {
+    "one": "{n} mark saved to {title}",
+    "other": "{n} marks saved to {title}"
+  },
+  "rowLabel": "{title}. {status}. {action}",
+  "open": "Open",
+  "close": "Close",
+  "draft": "Draft",
+  "nothingIn": "Nothing handed in",
+  "released": "Released",
+  "markWithZuro": "Mark with Zuro",
+  "notAssigned": "Not assigned yet",
+  "handedIn": "{count} of {total} handed in",
+  "late": "{n} late",
+  "missing": "{n} missing"
+}

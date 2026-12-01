@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'load_status.dart';
 
-const loadAssignmentError = "Couldn't load this assignment. Check your connection and try again.";
+String get loadAssignmentError => t.classes.errors.loadAssignment;
 
 class AssignmentsState {
   const AssignmentsState({
@@ -87,7 +88,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       if (!isClosed) emit(state.copyWith(status: LoadStatus.loaded, items: items.where((a) => !_undo.isPending('assignment:${a.id}')).toList()));
     } catch (_) {
       if (isClosed || silent) return;
-      emit(state.copyWith(status: LoadStatus.error, error: "Couldn't load the assignments. Check your connection and try again."));
+      emit(state.copyWith(status: LoadStatus.error, error: t.classes.errors.loadAssignments));
     }
   }
 
@@ -121,7 +122,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       if (!isClosed) emit(state.copyWith(reminded: {...state.reminded, assignmentId: ids}, clearNotice: true));
       return count;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(notice: "Couldn't send the reminder. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(notice: t.classes.errors.remind));
       return null;
     }
   }
@@ -133,7 +134,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       await Future.wait([load(silent: true), ensureDetail(assignmentId, force: true)]);
       return count;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(notice: "Couldn't release the marks. Check your connection and try again."));
+      if (!isClosed) emit(state.copyWith(notice: t.classes.errors.release));
       return null;
     }
   }
@@ -148,7 +149,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't assign it. Check your connection and try again.";
+      return t.classes.errors.assign;
     }
   }
 
@@ -162,7 +163,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
         await _api.assignments.deleteAssignment(assignmentId);
         _removed.remove(assignmentId);
       } catch (_) {
-        _restore(assignmentId, notice: "Couldn't delete the assignment. Check your connection and try again.");
+        _restore(assignmentId, notice: t.classes.errors.deleteAssignment);
       }
     });
   }
@@ -190,7 +191,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
     } on ApiException catch (e) {
       return e.message;
     } catch (_) {
-      return "Couldn't save the note. Check your connection and try again.";
+      return t.classes.errors.saveNote;
     }
   }
 

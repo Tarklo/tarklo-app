@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/answer_logic.dart';
@@ -25,12 +26,13 @@ class AnswerBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.answer;
     final q = question;
     final response = answer.response;
     final raw = answer.rawResponse;
     final stored = AnswerResponse(raw);
     if (response.trim().isEmpty && stored.isEmpty) {
-      return Text(q.type == QuestionType.subjective ? 'No answer written.' : 'No answer', style: _body(tk, color: tk.inkMuted));
+      return Text(q.type == QuestionType.subjective ? l.noAnswerWritten : l.noAnswer, style: _body(tk, color: tk.inkMuted));
     }
     // The stored response when the server sends it; the display text read back otherwise.
     return switch (q.type) {
@@ -56,7 +58,12 @@ class RightMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    return Icon(right ? LucideIcons.check : LucideIcons.x, size: size, color: right ? tk.mintInk : tk.coralInk, semanticLabel: right ? 'right' : 'wrong');
+    return Icon(
+      right ? LucideIcons.check : LucideIcons.x,
+      size: size,
+      color: right ? tk.mintInk : tk.coralInk,
+      semanticLabel: right ? context.t.classes.marking.answer.tickRight : context.t.classes.marking.answer.tickWrong,
+    );
   }
 }
 
@@ -84,6 +91,7 @@ class FillBlankAnswer extends StatelessWidget {
       for (final id in ids)
         if (!right(id) && blanks[id] != null && blanks[id]!.accepted.isNotEmpty) id,
     ];
+    final wrongKey = wrong.map((id) => '($id) ${blanks[id]!.accepted.join(' / ')}').join(' · '); // i18n-ignore
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -111,7 +119,10 @@ class FillBlankAnswer extends StatelessWidget {
           ),
         if (wrong.isNotEmpty) ...[
           const SizedBox(height: 6),
-          Text('Key: ${wrong.map((id) => '($id) ${blanks[id]!.accepted.join(' / ')}').join(' · ')}', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+          Text(
+            context.t.classes.marking.answer.keyLine(items: wrongKey),
+            style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+          ),
         ],
       ],
     );
@@ -129,10 +140,11 @@ class _BlankChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.classes.marking.answer;
     final empty = value.trim().isEmpty;
     final fg = right ? tk.mintInk : tk.coralInk;
     return Semantics(
-      label: 'Blank $id: ${empty ? 'left empty' : value}, ${right ? 'right' : 'wrong'}',
+      label: l.blank(id: id, answer: empty ? l.leftEmpty : value, verdict: right ? l.tickRight : l.tickWrong),
       child: ExcludeSemantics(
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
@@ -143,7 +155,7 @@ class _BlankChip extends StatelessWidget {
             children: [
               if (numbered) Text('($id) ', style: TkType.mono(fontSize: 12, color: fg)),
               Text(
-                empty ? 'empty' : value,
+                empty ? l.empty : value,
                 style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: fg),
               ),
               const SizedBox(width: 4),
@@ -194,10 +206,14 @@ class MatchAnswer extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        r.chosen.isEmpty ? 'Not matched' : right(r.chosen),
+                        r.chosen.isEmpty ? context.t.classes.marking.answer.notMatched : right(r.chosen),
                         style: _body(tk, color: r.chosen.isEmpty ? tk.inkMuted : (r.correct ? tk.mintInk : tk.coralInk)).copyWith(fontWeight: FontWeight.w600),
                       ),
-                      if (!r.correct && r.key.isNotEmpty) Text('Key: ${right(r.key)}', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                      if (!r.correct && r.key.isNotEmpty)
+                        Text(
+                          context.t.classes.marking.answer.keyLine(items: right(r.key)),
+                          style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                        ),
                     ],
                   ),
                 ),
@@ -248,7 +264,13 @@ class OrderingAnswer extends StatelessWidget {
               ],
             ),
           ),
-        if (!allRight && items.isNotEmpty) ...[const SizedBox(height: 4), Text('Right order: ${items.join(' → ')}', style: TkType.sans(fontSize: 13, color: tk.inkMuted))],
+        if (!allRight && items.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            context.t.classes.marking.answer.rightOrderLine(items: items.join(' → ')),
+            style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+          ),
+        ],
       ],
     );
   }
@@ -276,7 +298,10 @@ class GroupContext extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TkOverline(q.groupTitle.trim().isEmpty ? 'Shared by every part' : q.groupTitle.trim(), leading: Icon(TkQuestionTypes.icon('group'), size: 13, color: tk.inkMuted)),
+          TkOverline(
+            q.groupTitle.trim().isEmpty ? context.t.classes.marking.answer.shared : q.groupTitle.trim(),
+            leading: Icon(TkQuestionTypes.icon('group'), size: 13, color: tk.inkMuted),
+          ),
           if (q.stimulus.trim().isNotEmpty) ...[const SizedBox(height: 4), Text(q.stimulus.trim(), style: _body(tk, color: tk.inkMuted))],
         ],
       ),
@@ -297,7 +322,7 @@ class QuestionKey extends StatelessWidget {
     final muted = _body(tk, color: tk.inkMuted);
     final lines = switch (q.type) {
       QuestionType.fillBlank => [
-        for (final b in q.blanks) '(${b.id}) ${b.accepted.join(' / ')}${b.kind == BlankKind.number && b.tolerance > 0 ? ' ± ${tkMarks(b.tolerance)}' : ''}',
+        for (final b in q.blanks) '(${b.id}) ${b.accepted.join(' / ')}${b.kind == BlankKind.number && b.tolerance > 0 ? ' ± ${tkMarks(b.tolerance)}' : ''}', // i18n-ignore
       ],
       QuestionType.match => [
         for (final p in q.pairs)
@@ -311,7 +336,7 @@ class QuestionKey extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 10),
-        TkOverline(q.type == QuestionType.ordering ? 'Right order' : 'Key'),
+        TkOverline(q.type == QuestionType.ordering ? context.t.classes.marking.answer.rightOrder : context.t.classes.marking.answer.key),
         const SizedBox(height: 4),
         for (final l in lines) Text(l, style: muted),
       ],
@@ -336,7 +361,7 @@ class WorkingStrip extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (a.attachments.isNotEmpty) ...[
-            const TkOverline('Working'),
+            TkOverline(context.t.classes.marking.answer.working),
             const SizedBox(height: 6),
             Wrap(
               spacing: 8,
@@ -345,7 +370,7 @@ class WorkingStrip extends StatelessWidget {
               children: [for (final u in a.attachments) u.isImage ? UploadThumb(upload: u) : UploadChip(upload: u)],
             ),
           ],
-          if (a.workingMissing) const TkPill(label: 'Working missing', icon: LucideIcons.fileX, tone: TkTone.coral),
+          if (a.workingMissing) TkPill(label: context.t.classes.marking.answer.workingMissing, icon: LucideIcons.fileX, tone: TkTone.coral),
         ],
       ),
     );
@@ -388,7 +413,7 @@ class UploadThumb extends StatelessWidget {
         }
         return TkPressable(
           onTap: snap.hasData ? () => _show(context, snap.data!) : null,
-          semanticLabel: 'Working photo ${upload.name}',
+          semanticLabel: context.t.classes.marking.answer.workingPhoto(name: upload.name),
           focusRadius: 10,
           builder: (context, s) => AnimatedContainer(
             duration: TkMotion.of(context, TkMotion.hover),
@@ -434,7 +459,7 @@ class UploadThumb extends StatelessWidget {
                         style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
                       ),
                     ),
-                    TkIconButton(icon: LucideIcons.x, label: 'Close', onPressed: () => Navigator.of(dialogContext).pop()),
+                    TkIconButton(icon: LucideIcons.x, label: dialogContext.t.classes.marking.answer.close, onPressed: () => Navigator.of(dialogContext).pop()),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -473,10 +498,10 @@ class _UploadChipState extends State<UploadChip> {
     setState(() => _busy = true);
     try {
       final bytes = await uploadBytes(context.read<TarkloApi>().uploads, u.id);
-      await saveBytesFile(u.name.isEmpty ? 'working-${u.id}.pdf' : u.name, bytes, mimeType: u.mimeType.isEmpty ? 'application/pdf' : u.mimeType);
-      if (mounted) TkToast.show(context, 'Downloaded ${u.name}', icon: LucideIcons.download);
+      await saveBytesFile(u.name.isEmpty ? 'working-${u.id}.pdf' : u.name, bytes, mimeType: u.mimeType.isEmpty ? 'application/pdf' : u.mimeType); // i18n-ignore
+      if (mounted) TkToast.show(context, context.t.classes.marking.answer.downloaded(name: u.name), icon: LucideIcons.download);
     } catch (_) {
-      if (mounted) TkToast.show(context, "Couldn't download ${u.name}. Try again.", icon: LucideIcons.circleAlert);
+      if (mounted) TkToast.show(context, context.t.classes.marking.answer.downloadFailed(name: u.name), icon: LucideIcons.circleAlert);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -489,7 +514,7 @@ class _UploadChipState extends State<UploadChip> {
     final kb = u.sizeBytes >= 1024 * 1024 ? '${(u.sizeBytes / (1024 * 1024)).toStringAsFixed(1)} MB' : '${(u.sizeBytes / 1024).ceil()} KB';
     return TkPressable(
       onTap: _busy ? null : _download,
-      semanticLabel: 'Download ${u.name}',
+      semanticLabel: context.t.classes.marking.answer.download(name: u.name),
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
         height: 36,

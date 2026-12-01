@@ -1,0 +1,20 @@
+{
+  "edit": "कक्षा बदलें",
+  "archive": "कक्षा संग्रहित करें",
+  "delete": "कक्षा हटाएँ",
+  "options": "कक्षा के विकल्प",
+  "invite": "छात्रों को बुलाएँ",
+  "newAssignment": "नया असाइनमेंट",
+  "owner": "मुख्य शिक्षक",
+  "coTeacher": "सह-शिक्षक",
+  "joinCode": "जॉइन कोड",
+  "taughtBy": "पढ़ाने वाले: {names}",
+  "tabs": {
+    "stream": "स्ट्रीम",
+    "assignments": "असाइनमेंट",
+    "students": "छात्र",
+    "attendance": "उपस्थिति",
+    "marks": "अंक",
+    "materials": "सामग्री"
+  }
+}
