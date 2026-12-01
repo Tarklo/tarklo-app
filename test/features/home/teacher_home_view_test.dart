@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/features/home/state/home_cubit.dart';
 import 'package:tarklo/features/home/teacher_home_page.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'home_fixtures.dart';
@@ -166,4 +167,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Mark 9 written answers'), findsOneWidget);
   });
+
+  for (final lang in const [AppLocale.hi, AppLocale.mr, AppLocale.ta]) {
+    group('in ${lang.name}', () {
+      setUp(() {
+        configurePlurals();
+        LocaleSettings.setLocaleSync(lang);
+      });
+      tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+
+      for (final size in const [Size(1440, 1400), Size(820, 2200), Size(380, 3600)]) {
+        testWidgets('a busy day speaks ${lang.name} without overflow at ${size.width.toInt()}px', (tester) async {
+          await pumpHome(tester, (_) async => jsonBody(busyDayJson()), size: size);
+          expect(tester.takeException(), isNull);
+          final l = lang.strings.home;
+          expect(find.text(l.progress.doneToday(done: 2, total: 5)), findsOneWidget);
+          expect(find.text(l.nextUp.markWritten(n: 9)), findsOneWidget);
+          expect(find.text(l.tomorrow.headline.allReady(n: 3)), findsOneWidget);
+          expect(find.text(l.doubts.open), findsOneWidget);
+          expect(find.text(l.nextUp.start), findsOneWidget);
+          expect(find.text('Mark 9 written answers'), findsNothing);
+          expect(find.text('Start marking'), findsNothing);
+        });
+      }
+
+      testWidgets('a quiet day and a new teacher speak ${lang.name} at phone width', (tester) async {
+        final l = lang.strings.home;
+        await pumpHome(tester, (_) async => jsonBody(quietDayJson()), size: const Size(380, 3600));
+        expect(tester.takeException(), isNull);
+        expect(find.text(l.progress.nothingTitle), findsOneWidget);
+        expect(find.text(l.nextUp.nothingTitle), findsOneWidget);
+        expect(find.text(l.tomorrow.headline.none), findsOneWidget);
+        expect(find.text(l.doubts.headline.none), findsOneWidget);
+        await pumpHome(tester, (_) async => jsonBody(newTeacherJson()), size: const Size(380, 3600));
+        expect(tester.takeException(), isNull);
+        expect(find.text(l.firstClass.title), findsOneWidget);
+        expect(find.text(l.firstClass.button), findsOneWidget);
+      });
+
+      testWidgets('Later says so in ${lang.name}, and the error line too', (tester) async {
+        final l = lang.strings.home;
+        await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
+        await tester.tap(find.text(l.nextUp.later));
+        await tester.pumpAndSettle();
+        expect(find.text(l.page.later), findsOneWidget);
+        await tester.tap(find.text('Undo'));
+        await tester.pumpAndSettle();
+        await pumpHome(tester, (o) async => throw DioException.connectionError(requestOptions: o, reason: 'refused'));
+        expect(find.text(l.page.loadFailed), findsOneWidget);
+      });
+    });
+  }
 }

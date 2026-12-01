@@ -1,6 +1,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 
 /// An outline pill with Zuro's spark, for actions only Zuro can take ("Draft with Zuro").
@@ -113,7 +114,7 @@ class InlineError extends StatelessWidget {
                     Expanded(
                       child: Text(m, style: TkType.sans(fontSize: 13, color: tk.ink)),
                     ),
-                    if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: 'Dismiss', size: 28, onPressed: onDismiss),
+                    if (onDismiss != null) TkIconButton(icon: LucideIcons.x, label: context.t.doubts.common.dismiss, size: 28, onPressed: onDismiss),
                   ],
                 ),
               ),

@@ -3,6 +3,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -183,19 +184,23 @@ class CountUp extends StatelessWidget {
 
 /// "+3 pts vs last month" with a trend icon: mint-ink when it went the good way, danger when not.
 class DeltaLine extends StatelessWidget {
-  const DeltaLine({super.key, required this.change, this.note = 'vs last month', this.upIsGood = true});
+  const DeltaLine({super.key, required this.change, this.note, this.upIsGood = true});
 
   final double? change;
-  final String note;
+
+  /// The words after the change; "vs last month" when null.
+  final String? note;
   final bool upIsGood;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final k = context.t.reports.kpi;
+    final words = note ?? k.vsLastMonth;
     final c = change;
-    if (c == null) return MutedLine('No earlier marks to compare');
+    if (c == null) return MutedLine(k.noEarlier);
     final r = c.round();
-    if (r == 0) return MutedLine('No change $note', icon: LucideIcons.minus);
+    if (r == 0) return MutedLine(k.noChangeNote(note: words), icon: LucideIcons.minus);
     final good = (r > 0) == upIsGood;
     final color = good ? tk.mintInk : tk.danger;
     return Wrap(
@@ -207,7 +212,7 @@ class DeltaLine extends StatelessWidget {
           changeText(c),
           style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: color),
         ),
-        Text(note, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+        Text(words, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
       ],
     );
   }

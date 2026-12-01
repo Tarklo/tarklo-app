@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/doubts_cubit.dart';
 import '../state/doubts_logic.dart';
@@ -15,6 +16,7 @@ class GroupList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.groups;
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       buildWhen: (a, b) => a.groups != b.groups,
       builder: (context, s) {
@@ -23,21 +25,16 @@ class GroupList extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(bottom: 10, top: 4),
-              child: Row(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 2,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    'Where they’re stuck',
+                    l.title,
                     style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                   ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      'Open doubts, grouped by class and question',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TkType.sans(fontSize: 13, color: tk.inkMuted),
-                    ),
-                  ),
+                  Text(l.subtitle, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                 ],
               ),
             ),
@@ -78,7 +75,7 @@ class _NoGroups extends StatelessWidget {
           Icon(LucideIcons.circleCheck, size: 28, color: tk.mintInk),
           const SizedBox(height: 8),
           Text(
-            'No open doubts here. New ones group here by class and question as students ask.',
+            context.t.doubts.groups.none,
             textAlign: TextAlign.center,
             style: TkType.sans(fontSize: 14, color: tk.inkMuted),
           ),
@@ -110,6 +107,7 @@ class _GroupCardState extends State<GroupCard> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts;
     final key = widget.groupKey;
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       builder: (context, s) {
@@ -144,15 +142,23 @@ class _GroupCardState extends State<GroupCard> {
                 runSpacing: 6,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  TkPill(label: tkCount(n, 'student', 'students'), icon: LucideIcons.circleAlert, tone: TkTone.coral),
+                  TkPill(
+                    label: l.groups.students(n: n),
+                    icon: LucideIcons.circleAlert,
+                    tone: TkTone.coral,
+                  ),
                   TkPill(label: g.classInfo.name),
                   Text(whereLabel(g.where), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
-                  if (g.count > n) Text('· ${tkCount(g.count, 'doubt', 'doubts')}', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                  if (g.count > n)
+                    Text(
+                      l.groups.moreDoubts(n: g.count),
+                      style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+                    ),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
-                g.where == null || g.where!.questionText.trim().isEmpty ? 'Doubts not tied to an assignment question' : g.where!.questionText.trim(),
+                g.where == null || g.where!.questionText.trim().isEmpty ? l.groups.noQuestion : g.where!.questionText.trim(),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
                 style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w700, color: tk.ink).copyWith(height: 1.3),
@@ -175,27 +181,27 @@ class _GroupCardState extends State<GroupCard> {
                   runSpacing: 8,
                   children: [
                     ZuroActionButton(
-                      label: one == null ? 'Make a practice set for these $n' : 'Make a practice set for $one',
+                      label: one == null ? l.groups.practiceMany(n: n) : l.groups.practiceOne(name: one),
                       onPressed: () => practiceAsked ? cubit.dismissZuro(DoubtKeys.practice(key)) : cubit.askZuro(DoubtKeys.practice(key)),
                     ),
                     TkButton(
-                      label: one == null ? 'Reply to all $n' : 'Reply to $one',
+                      label: one == null ? l.groups.replyMany(n: n) : l.groups.replyOne(name: one),
                       icon: LucideIcons.replyAll,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
                       onPressed: busyClass ? null : () => cubit.openComposer(key),
                     ),
                     TkButton(
-                      label: 'I’ll teach it in class',
+                      label: l.groups.teachInClass,
                       icon: LucideIcons.presentation,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
                       busy: busyClass,
-                      busyLabel: 'Marking…',
+                      busyLabel: l.common.marking,
                       onPressed: () => cubit.groupInClass(key),
                     ),
                     TkButton(
-                      label: selected ? 'Show all doubts' : 'Show their doubts',
+                      label: selected ? l.groups.showAll : l.groups.showTheirs,
                       icon: LucideIcons.list,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
@@ -206,9 +212,9 @@ class _GroupCardState extends State<GroupCard> {
               ),
               Reveal(
                 show: practiceAsked && !composing,
-                child: const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: ZuroNotConnected(message: "Zuro isn't connected yet, so it can't make a practice set. This will work once the Zuro service is live.", compact: true),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: ZuroNotConnected(message: l.groups.practiceNotConnected, compact: true),
                 ),
               ),
               Reveal(
@@ -232,7 +238,7 @@ class _GroupCardState extends State<GroupCard> {
               if (!composing)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
-                  child: Text('In class marks these doubts for class, and each student gets a note that you’ll go over it.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                  child: Text(l.groups.inClassNote, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                 ),
             ],
           ),
@@ -266,6 +272,7 @@ class _ReplyAll extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts;
     return Container(
       margin: const EdgeInsets.only(top: 4),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -282,14 +289,14 @@ class _ReplyAll extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'One reply to $names',
+                  l.replyAll.title(names: names),
                   style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          ReplyBox(controller: controller, hint: 'Write one reply. Each student sees it in their doubts.', autofocus: true),
+          ReplyBox(controller: controller, hint: l.replyAll.hint, autofocus: true),
           const SizedBox(height: 10),
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
@@ -299,23 +306,23 @@ class _ReplyAll extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 TkButton(
-                  label: count == 1 ? 'Send' : 'Send to $count',
+                  label: count == 1 ? l.replyAll.sendOne : l.replyAll.sendMany(n: count),
                   icon: LucideIcons.send,
                   size: TkButtonSize.sm,
                   busy: busy,
-                  busyLabel: 'Sending…',
+                  busyLabel: l.common.sending,
                   onPressed: v.text.trim().isEmpty ? null : onSend,
                 ),
-                TkButton(label: 'Cancel', variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: busy ? null : onCancel),
-                ZuroActionButton(label: 'Draft with Zuro', onPressed: onDraft),
+                TkButton(label: l.common.cancel, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: busy ? null : onCancel),
+                ZuroActionButton(label: l.common.draft, onPressed: onDraft),
               ],
             ),
           ),
           Reveal(
             show: draftAsked,
-            child: const Padding(
-              padding: EdgeInsets.only(top: 10),
-              child: ZuroNotConnected(message: "Zuro isn't connected yet, so it can't draft this reply. Write it yourself for now.", compact: true),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: ZuroNotConnected(message: l.common.draftNotConnected, compact: true),
             ),
           ),
         ],

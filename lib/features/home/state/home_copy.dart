@@ -4,7 +4,7 @@
 import 'dart:math' as math;
 
 import '../../../api/api.dart';
-import '../../../ui/tk_format.dart';
+import '../../../i18n/app_locale.dart';
 
 enum DayPart { morning, afternoon, evening }
 
@@ -17,13 +17,14 @@ DayPart dayPartOf(int hour) {
 
 /// "Evening, Meera." — or just "Evening." when there is no name to use.
 String greetingLine(DayPart part, String firstName) {
+  final g = t.home.greeting;
   final word = switch (part) {
-    DayPart.morning => 'Morning',
-    DayPart.afternoon => 'Afternoon',
-    DayPart.evening => 'Evening',
+    DayPart.morning => g.morning,
+    DayPart.afternoon => g.afternoon,
+    DayPart.evening => g.evening,
   };
   final name = firstName.trim();
-  return name.isEmpty ? '$word.' : '$word, $name.';
+  return name.isEmpty ? g.plain(part: word) : g.named(part: word, name: name);
 }
 
 /// The first word of a display name; the part before "@" when the server fell back to an email.
@@ -36,77 +37,92 @@ String firstNameOf(String name) {
 
 /// The greeting's second line as (lead-in, words under the marigold highlighter).
 (String, String) deskLine(HomeToday today) {
-  if (today.counts.classes == 0) return ("Let's ", 'get you set up.');
-  if (openTasks(today.tasks) == 0) return ('The desk ', 'is clear.');
-  return ("Let's ", 'clear the desk.');
+  final g = t.home.greeting;
+  if (today.counts.classes == 0) return ('${g.deskSetup.lead} ', g.deskSetup.marked);
+  if (openTasks(today.tasks) == 0) return ('${g.deskClear.lead} ', g.deskClear.marked);
+  return ('${g.deskBusy.lead} ', g.deskBusy.marked);
 }
 
-int openTasks(HomeTasks t) => math.max(0, t.total - t.done);
+int openTasks(HomeTasks tasks) => math.max(0, tasks.total - tasks.done);
 
 /// (headline, line under it) beside the progress ring. Progress that ends: the evening is yours.
-(String, String) progressCopy(HomeTasks t) {
-  if (t.total <= 0) return ('Nothing on today', 'No marking or classes waiting. The evening is yours.');
-  final done = math.min(t.done, t.total);
-  final headline = '$done of ${t.total} done today';
-  if (openTasks(t) == 0) return (headline, 'Nothing else is waiting. The evening is yours.');
-  return (headline, '${minutesLeftLine(t.minutesLeft)} Then the evening is yours.');
+(String, String) progressCopy(HomeTasks tasks) {
+  final p = t.home.progress;
+  if (tasks.total <= 0) return (p.nothingTitle, p.nothingLine);
+  final done = math.min(tasks.done, tasks.total);
+  final headline = p.doneToday(done: done, total: tasks.total);
+  if (openTasks(tasks) == 0) return (headline, p.allDone);
+  return (headline, p.thenEvening(left: minutesLeftLine(tasks.minutesLeft)));
 }
 
 /// "About 40 minutes left.", "About 1 h 20 min left."
 String minutesLeftLine(int minutes) {
-  if (minutes <= 0) return 'Only a few minutes left.';
-  if (minutes == 1) return 'About 1 minute left.';
-  if (minutes < 60) return 'About $minutes minutes left.';
+  final left = t.home.progress.left;
+  if (minutes <= 0) return left.fewMinutes;
+  if (minutes < 60) return left.minutes(n: minutes);
   final h = minutes ~/ 60, m = minutes % 60;
-  if (m == 0) return 'About $h ${h == 1 ? 'hour' : 'hours'} left.';
-  return 'About $h h $m min left.';
+  if (m == 0) return left.hours(n: h);
+  return left.hoursMinutes(h: h, m: m);
+}
+
+/// "about 15 min", "about 1 h 20 min".
+String aboutMinutes(int minutes) {
+  final f = t.home.format.about;
+  if (minutes < 60) return f.minutes(n: minutes);
+  final h = minutes ~/ 60, m = minutes % 60;
+  return m == 0 ? f.hours(h: h) : f.hoursMinutes(h: h, m: m);
+}
+
+/// "4h 20m" for compact durations.
+String durationShort(int minutes) {
+  final f = t.home.format.duration;
+  final h = minutes ~/ 60, m = minutes % 60;
+  if (h == 0) return f.minutes(m: m);
+  return m == 0 ? f.hours(h: h) : f.hoursMinutes(h: h, m: m);
 }
 
 // ---- Next up ----
 
-String nextUpOverline(NextUp n) => n.estimateMinutes > 0 ? 'Up next · ${tkAbout(n.estimateMinutes)}' : 'Up next';
+String nextUpOverline(NextUp n) => n.estimateMinutes > 0 ? t.home.nextUp.overlineAbout(about: aboutMinutes(n.estimateMinutes)) : t.home.nextUp.overline;
 
 /// "Mark 9 written answers", or the hand-ins when nothing written is waiting.
-String nextUpTitle(NextUp n) => n.writtenToMark > 0 ? 'Mark ${tkCount(n.writtenToMark, 'written answer', 'written answers')}' : 'Mark ${tkCount(n.toMark, 'hand-in', 'hand-ins')}';
+String nextUpTitle(NextUp n) => n.writtenToMark > 0 ? t.home.nextUp.markWritten(n: n.writtenToMark) : t.home.nextUp.markHandIns(n: n.toMark);
 
 /// "Ohm's law practice set · 10 B".
 String nextUpContext(NextUp n) => [n.title.trim(), n.className.trim()].where((s) => s.isNotEmpty).join(' · ');
 
 /// "9 hand-ins are waiting for you." — empty when the count is zero.
-String nextUpWaiting(NextUp n) => switch (n.toMark) {
-  <= 0 => '',
-  1 => '1 hand-in is waiting for you.',
-  final k => '$k hand-ins are waiting for you.',
-};
+String nextUpWaiting(NextUp n) => n.toMark <= 0 ? '' : t.home.nextUp.waiting(n: n.toMark);
 
 /// The marking screen for this batch.
 String markingRoute(NextUp n) => '/classes?class=${n.classId}&tab=assignments&assignment=${n.assignmentId}';
 
 // ---- Zuro ----
 
-String zuroQuestion(DayPart part) => part == DayPart.evening ? 'What should we make tonight?' : 'What should we make today?';
+String zuroQuestion(DayPart part) => part == DayPart.evening ? t.home.zuro.questionTonight : t.home.zuro.questionToday;
 
 /// Up to three things to ask Zuro, drawn from the teacher's own day, then sensible defaults.
 List<String> zuroSuggestions(HomeToday today) {
   final out = <String>[];
   void add(String s) {
-    final t = s.trim();
-    if (t.isNotEmpty && !out.contains(t)) out.add(t);
+    final line = s.trim();
+    if (line.isNotEmpty && !out.contains(line)) out.add(line);
   }
 
+  final z = t.home.zuro.suggest;
   final needs = today.needsYou;
   if (needs != null && needs.chapter.trim().isNotEmpty) {
-    add(needs.className.trim().isEmpty ? 'A 10-minute recap on ${needs.chapter.trim()}' : 'A 10-minute recap on ${needs.chapter.trim()} for ${needs.className.trim()}');
+    add(needs.className.trim().isEmpty ? z.recap(chapter: needs.chapter.trim()) : z.recapFor(chapter: needs.chapter.trim(), className: needs.className.trim()));
   }
   final next = today.nextUp;
-  if (next != null && next.title.trim().isNotEmpty) add('Feedback drafts for ${next.title.trim()}');
+  if (next != null && next.title.trim().isNotEmpty) add(z.feedback(title: next.title.trim()));
   final sessions = today.tomorrow.sessions;
-  if (sessions.isNotEmpty && sessions.first.title.trim().isNotEmpty) add('A warm-up quiz for ${sessions.first.title.trim()}');
+  if (sessions.isNotEmpty && sessions.first.title.trim().isNotEmpty) add(z.warmUp(title: sessions.first.title.trim()));
   if (needs != null && needs.students.isNotEmpty) {
     final name = firstNameOf(needs.students.first.name);
-    if (name.isNotEmpty) add('Report card for $name');
+    if (name.isNotEmpty) add(z.reportCard(name: name));
   }
-  for (final s in const ['A 10-question practice set', 'A unit test from my banks', 'Report cards for a class']) {
+  for (final s in z.defaults) {
     add(s);
   }
   return out.take(3).toList();
@@ -118,13 +134,13 @@ bool sessionReady(Session s) => s.material.trim().isNotEmpty;
 
 /// "3 classes, all ready", "3 classes, 2 ready", "2 classes to prepare", "No classes tomorrow".
 String tomorrowHeadline(List<Session> sessions) {
-  if (sessions.isEmpty) return 'No classes tomorrow';
+  final h = t.home.tomorrow.headline;
+  if (sessions.isEmpty) return h.none;
   final n = sessions.length;
   final ready = sessions.where(sessionReady).length;
-  final classes = tkCount(n, 'class', 'classes');
-  if (ready == n) return n == 1 ? '1 class, ready' : '$classes, all ready';
-  if (ready == 0) return '$classes to prepare';
-  return '$classes, $ready ready';
+  if (ready == n) return h.allReady(n: n);
+  if (ready == 0) return h.toPrepare(n: n);
+  return h.someReady(n: n, ready: ready);
 }
 
 /// "10 B · Physics".
@@ -135,18 +151,19 @@ String sessionLabel(Session s) => [s.className.trim(), s.subject.trim()].where((
 /// "6 students in 10 B asked about Q3", "Diya in 9 A asked about Q2", "4 open doubts from your
 /// students", or "No open doubts". Phrased from the class and question only.
 String doubtsHeadline(HomeDoubts d) {
-  if (d.open <= 0) return 'No open doubts';
+  final h = t.home.doubts.headline;
+  if (d.open <= 0) return h.none;
   final g = d.topGroup;
-  if (g == null) return '${tkCount(d.open, 'open doubt', 'open doubts')} from your students';
+  if (g == null) return h.fromStudents(n: d.open);
   final cls = g.classInfo.name.trim();
   final n = g.students.isNotEmpty ? g.students.length : g.count;
-  final who = n == 1 && g.students.isNotEmpty ? firstNameOf(g.students.first.name) : tkCount(n, 'student', 'students');
-  final inClass = cls.isEmpty ? who : '$who in $cls';
+  final who = n == 1 && g.students.isNotEmpty ? h.whoName(name: firstNameOf(g.students.first.name)) : h.whoCount(n: n);
+  final inClass = cls.isEmpty ? who : h.inClass(who: who, className: cls);
   final where = g.where;
-  if (where == null) return n == 1 ? '$inClass has a doubt' : '$inClass have doubts';
+  if (where == null) return n == 1 ? h.hasOne(who: inClass) : h.hasMany(who: inClass);
   return where.position > 0
-      ? '$inClass asked about Q${where.position}'
-      : '$inClass asked about ${where.assignmentTitle.trim().isEmpty ? 'the same question' : where.assignmentTitle.trim()}';
+      ? h.askedQ(who: inClass, q: where.position)
+      : h.askedTitle(who: inClass, title: where.assignmentTitle.trim().isEmpty ? h.sameQuestion : where.assignmentTitle.trim());
 }
 
 /// "Aarav, Sana, Dev, Ishaan".
@@ -154,17 +171,17 @@ String doubtsNames(HomeDoubts d) => d.students.map((s) => firstNameOf(s.name)).w
 
 /// The meter's label: "6 of 14 open doubts are on Lens practice, Q3", or "14 open doubts".
 String doubtsMeterLabel(HomeDoubts d) {
+  final m = t.home.doubts.meter;
   final g = d.topGroup;
-  final total = tkCount(d.open, 'open doubt', 'open doubts');
+  final total = m.total(n: d.open);
   if (g == null || g.count >= d.open) {
     final title = g?.where?.assignmentTitle.trim() ?? '';
-    return title.isEmpty ? total : '$total, on $title';
+    return title.isEmpty ? total : m.onTitle(total: total, title: title);
   }
   final where = g.where;
-  final place = where == null
-      ? 'from ${g.classInfo.name.trim()}'
-      : 'on ${[where.assignmentTitle.trim(), if (where.position > 0) 'Q${where.position}'].where((x) => x.isNotEmpty).join(', ')}';
-  return '${g.count} of $total are $place';
+  if (where == null) return m.fromClass(n: g.count, total: total, className: g.classInfo.name.trim());
+  final place = [where.assignmentTitle.trim(), if (where.position > 0) 'Q${where.position}'].where((x) => x.isNotEmpty).join(', ');
+  return m.onPlace(n: g.count, total: total, place: place);
 }
 
 /// How much of the bar the top question fills (all of it with no group).
@@ -181,11 +198,11 @@ int weekAutoMarked(HomeWeek w) => w.days.fold(0, (sum, d) => sum + math.max(0, d
 
 /// The line under the big number.
 String givenBackLine(HomeWeek w) {
+  final g = t.home.givenBack;
   final auto = weekAutoMarked(w);
-  if (auto == 0) return 'Objective answers are marked for you as they come in. The time adds up here.';
-  final answers = tkCount(auto, 'answer', 'answers');
-  if (w.estimatedMinutesSaved >= 180) return 'One whole evening, from $answers marked for you.';
-  return 'From $answers marked for you.';
+  if (auto == 0) return g.none;
+  if (w.estimatedMinutesSaved >= 180) return g.evening(n: auto);
+  return g.from(n: auto);
 }
 
 /// One column of the week chart, Monday to Sunday.
@@ -194,7 +211,7 @@ class WeekBar {
 
   final DateTime date;
 
-  /// "M" … "S", or "Today".
+  /// "M" … "S", or "Today" (each in the language showing now).
   final String label;
 
   /// Answers auto-marked that day.
@@ -214,13 +231,13 @@ List<WeekBar> weekBars(HomeWeek w, DateTime today) {
   for (final d in w.days) {
     counts.update(key(d.date), (v) => v + d.autoMarked, ifAbsent: () => d.autoMarked);
   }
-  const letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  final letters = t.home.givenBack.letters;
   return [
     for (var i = 0; i < 7; i++)
       () {
         final date = DateTime(monday.year, monday.month, monday.day + i);
         final isToday = date == day;
-        return WeekBar(date: date, label: isToday ? 'Today' : letters[i], value: math.max(0, counts[key(date)] ?? 0), isToday: isToday, isFuture: date.isAfter(day));
+        return WeekBar(date: date, label: isToday ? t.home.givenBack.today : letters[i], value: math.max(0, counts[key(date)] ?? 0), isToday: isToday, isFuture: date.isAfter(day));
       }(),
   ];
 }

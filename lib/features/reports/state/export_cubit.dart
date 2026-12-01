@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart' show TkAssets;
 
 import '../export/file_saver.dart';
@@ -65,8 +66,8 @@ class ExportCubit extends Cubit<ExportState> {
   final DateTime Function() _clock;
   int _run = 0;
 
-  static const reportCardsErrorText = "Couldn't make the report cards. Check your connection and try again.";
-  static const fileErrorText = "Couldn't save the file. Try again in a moment.";
+  static String get reportCardsErrorText => t.reports.errors.reportCards;
+  static String get fileErrorText => t.reports.errors.file;
 
   static Future<String?> _defaultMark() async {
     try {
@@ -83,24 +84,26 @@ class ExportCubit extends Cubit<ExportState> {
 
   String _stamp() => isoDate(_clock());
 
+  /// [scope] is "All classes" or a class name; it heads the PDF (always English, see report_pdf.dart)
+  /// and names the files. [scopeLabel] is the same in the language showing now, for the spreadsheet.
   Future<void> exportOverviewPdf(ReportOverview o, {required String scope}) => _single(ExportKind.pdf, () async {
     final bytes = await overviewPdf(o, scope: scope, markSvg: await _loadMark(), now: _clock());
-    return (bytes, 'tarklo-report-${slug(scope)}-${o.weeks}-weeks-${_stamp()}.pdf', 'application/pdf');
+    return (bytes, 'tarklo-report-${slug(scope)}-${o.weeks}-weeks-${_stamp()}.pdf', 'application/pdf'); // i18n-ignore
   });
 
-  Future<void> exportOverviewSpreadsheet(ReportOverview o, {required String scope}) => _single(ExportKind.spreadsheet, () async {
-    final bytes = utf8.encode('\uFEFF${overviewCsv(o, scope: scope)}');
-    return (bytes, 'tarklo-marks-${slug(scope)}-${o.weeks}-weeks-${_stamp()}.csv', 'text/csv');
+  Future<void> exportOverviewSpreadsheet(ReportOverview o, {required String scope, String? scopeLabel}) => _single(ExportKind.spreadsheet, () async {
+    final bytes = utf8.encode('\uFEFF${overviewCsv(o, scope: scopeLabel ?? scope)}');
+    return (bytes, 'tarklo-marks-${slug(scope)}-${o.weeks}-weeks-${_stamp()}.csv', 'text/csv'); // i18n-ignore
   });
 
   Future<void> exportStudentPdf(StudentReport r, {required int weeks}) => _single(ExportKind.pdf, () async {
     final bytes = await reportCardsPdf([r], weeks: weeks, markSvg: await _loadMark(), now: _clock());
-    return (bytes, 'tarklo-report-card-${slug(r.student.name)}-${_stamp()}.pdf', 'application/pdf');
+    return (bytes, 'tarklo-report-card-${slug(r.student.name)}-${_stamp()}.pdf', 'application/pdf'); // i18n-ignore
   });
 
   Future<void> exportStudentSpreadsheet(StudentReport r, {required int weeks}) => _single(ExportKind.spreadsheet, () async {
     final bytes = utf8.encode('\uFEFF${studentCsv(r, weeks: weeks)}');
-    return (bytes, 'tarklo-marks-${slug(r.student.name)}-${_stamp()}.csv', 'text/csv');
+    return (bytes, 'tarklo-marks-${slug(r.student.name)}-${_stamp()}.csv', 'text/csv'); // i18n-ignore
   });
 
   /// Report cards need a class: open the inline "pick a class" step.
@@ -128,7 +131,7 @@ class ExportCubit extends Cubit<ExportState> {
             failed: ExportKind.reportCards,
             classId: classId,
             className: className,
-            error: 'No students in $className yet.',
+            error: t.reports.errors.noStudents(className: className),
             savedTick: state.savedTick,
             savedMessage: state.savedMessage,
           ),
@@ -145,10 +148,15 @@ class ExportCubit extends Cubit<ExportState> {
       }
       final bytes = await reportCardsPdf(reports, weeks: weeks, markSvg: await _loadMark(), now: _clock());
       if (run != _run) return;
-      final name = 'tarklo-report-cards-${slug(className)}-${_stamp()}.pdf';
+      final name = 'tarklo-report-cards-${slug(className)}-${_stamp()}.pdf'; // i18n-ignore
       await _save(bytes, name, 'application/pdf');
       if (run != _run) return;
-      emit(ExportState(savedTick: state.savedTick + 1, savedMessage: 'Report cards for $className saved as $name'));
+      emit(
+        ExportState(
+          savedTick: state.savedTick + 1,
+          savedMessage: t.reports.export.savedCards(className: className, file: name),
+        ),
+      );
     } catch (_) {
       if (run != _run) return;
       emit(
@@ -175,7 +183,12 @@ class ExportCubit extends Cubit<ExportState> {
       final (bytes, name, mime) = await build();
       await _save(bytes, name, mime);
       if (run != _run) return;
-      emit(ExportState(savedTick: state.savedTick + 1, savedMessage: 'Saved $name'));
+      emit(
+        ExportState(
+          savedTick: state.savedTick + 1,
+          savedMessage: t.reports.export.saved(file: name),
+        ),
+      );
     } catch (_) {
       if (run != _run) return;
       emit(ExportState(failed: kind, error: fileErrorText, savedTick: state.savedTick, savedMessage: state.savedMessage));

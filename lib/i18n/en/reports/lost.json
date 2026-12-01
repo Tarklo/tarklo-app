@@ -1,0 +1,9 @@
+{
+  "title": "Where marks are lost",
+  "sub": "Of the marks {name} dropped {period}, by question type",
+  "noAnswers": "No marked answers yet.",
+  "noneLost": "No marks lost so far.",
+  "lost": "lost",
+  "ofMarks": "{lost} of {possible}",
+  "label": "{type}: {lost} of {possible} marks lost"
+}

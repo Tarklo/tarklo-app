@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../blocs/auth/auth_bloc.dart';
+import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
 import 'state/home_copy.dart';
 import 'state/home_cubit.dart';
@@ -31,7 +32,7 @@ class TeacherHomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) => switch (state) {
-        HomeLoading() => const TkLoading(label: 'Getting your day ready…'),
+        HomeLoading() => TkLoading(label: context.t.home.page.loading),
         HomeError(:final message) => TkErrorState(message: message, onRetry: () => context.read<HomeCubit>().load()),
         HomeLoaded() => _Today(state: state),
       },
@@ -93,7 +94,7 @@ class _Bento extends StatelessWidget {
   void _later(BuildContext context) {
     final cubit = context.read<HomeCubit>();
     cubit.hideNextUp();
-    TkToast.undo(context, "Moved to later. It's back next time you open Today.", cubit.showNextUp);
+    TkToast.undo(context, context.t.home.page.later, cubit.showNextUp);
   }
 
   @override

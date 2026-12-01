@@ -5,18 +5,23 @@ import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
+
+// Most helpers here read the language showing now. The PDF export draws in a built-in font that has
+// no Devanagari or Tamil letters, so it asks for English by passing `l: AppLocale.en.strings`.
 
 /// One choice in the period menu.
 class ReportPeriod {
-  const ReportPeriod(this.weeks, this.label);
+  const ReportPeriod(this.weeks);
 
   final int weeks;
-  final String label;
 
-  String get hint => '$weeks weeks';
+  String get label => periodLabel(weeks);
+
+  String get hint => t.reports.period.weeks(n: weeks);
 }
 
-const reportPeriods = [ReportPeriod(4, 'Last month'), ReportPeriod(8, 'Last 2 months'), ReportPeriod(12, 'This term'), ReportPeriod(26, 'Last 6 months')];
+const reportPeriods = [ReportPeriod(4), ReportPeriod(8), ReportPeriod(12), ReportPeriod(26)];
 
 const defaultWeeks = 12;
 
@@ -24,10 +29,28 @@ const defaultWeeks = 12;
 int normaliseWeeks(int? weeks) => reportPeriods.any((p) => p.weeks == weeks) ? weeks! : defaultWeeks;
 
 /// "This term".
-String periodLabel(int weeks) => reportPeriods.firstWhere((p) => p.weeks == weeks, orElse: () => ReportPeriod(weeks, 'Last $weeks weeks')).label;
+String periodLabel(int weeks, {Translations? l}) {
+  final p = (l ?? t).reports.period;
+  return switch (weeks) {
+    4 => p.label.w4,
+    8 => p.label.w8,
+    12 => p.label.w12,
+    26 => p.label.w26,
+    _ => p.lastWeeks(n: weeks),
+  };
+}
 
 /// "this term", for running text.
-String periodPhrase(int weeks) => periodLabel(weeks).toLowerCase();
+String periodPhrase(int weeks) {
+  final p = t.reports.period;
+  return switch (weeks) {
+    4 => p.phrase.w4,
+    8 => p.phrase.w8,
+    12 => p.phrase.w12,
+    26 => p.phrase.w26,
+    _ => p.lastWeeks(n: weeks).toLowerCase(),
+  };
+}
 
 /// "1 Sep – 26 Nov".
 String dateRange(DateTime from, DateTime to) {
@@ -35,48 +58,41 @@ String dateRange(DateTime from, DateTime to) {
   return '${f.format(from)} – ${f.format(to)}';
 }
 
-/// "2026-11-24", for files.
-String isoDate(DateTime d) => DateFormat('yyyy-MM-dd').format(d);
+/// "2026-11-24", for files and spreadsheets: always plain digits.
+String isoDate(DateTime d) => DateFormat('yyyy-MM-dd', 'en_US').format(d);
 
-/// "24 Nov".
-String shortDate(DateTime d) => DateFormat('d MMM').format(d);
+/// "24 Nov" (in English with [locale] `'en_US'`, for the PDF).
+String shortDate(DateTime d, {String? locale}) => DateFormat('d MMM', locale).format(d);
 
 /// A change in percentage points: "+3 pts", "-2 pts", "No change".
-String changeText(double change) {
+String changeText(double change, {Translations? l}) {
+  final k = (l ?? t).reports.kpi;
   final r = change.round();
-  if (r == 0) return 'No change';
-  return '${r > 0 ? '+' : '-'}${r.abs()} ${r.abs() == 1 ? 'pt' : 'pts'}';
+  if (r == 0) return k.noChange;
+  return k.points(n: r.abs(), sign: r > 0 ? '+' : '-');
 }
 
 /// "Kabir" from "Kabir Mehta".
 String firstName(String name) {
-  final t = name.trim();
-  if (t.isEmpty) return 'This student';
-  return t.split(RegExp(r'\s+')).first;
+  final trimmed = name.trim();
+  if (trimmed.isEmpty) return t.reports.header.thisStudent;
+  return trimmed.split(RegExp(r'\s+')).first;
 }
 
 /// "Kabir's".
 String possessive(String name) => name.endsWith('s') ? "$name'" : "$name's";
 
-/// "1st", "2nd", "23rd".
-String ordinal(int n) {
-  final mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return '${n}th';
-  return switch (n % 10) {
-    1 => '${n}st',
-    2 => '${n}nd',
-    3 => '${n}rd',
-    _ => '${n}th',
-  };
-}
+/// "1st", "2nd", "23rd" in English; other languages give the bare number.
+String ordinal(int n, {Translations? l}) => (l ?? t).reports.labels.ordinal(n: n);
 
 /// Standing as the wireframe words it: "Top 20%" or "Lower 30%", in tens.
-String standingLabel(Standing s) {
+String standingLabel(Standing s, {Translations? l}) {
+  final k = (l ?? t).reports.labels;
   if (s.of <= 0) return '–';
   final fromTop = s.rank / s.of * 100;
-  if (fromTop <= 50) return 'Top ${math.max(10, (fromTop / 10 - 1e-9).ceil() * 10)}%';
+  if (fromTop <= 50) return k.standingTop(pct: math.max(10, (fromTop / 10 - 1e-9).ceil() * 10));
   final fromBottom = (s.of - s.rank + 1) / s.of * 100;
-  return 'Lower ${math.max(10, (fromBottom / 10 - 1e-9).ceil() * 10)}%';
+  return k.standingLower(pct: math.max(10, (fromBottom / 10 - 1e-9).ceil() * 10));
 }
 
 /// Counts per 10-point band: index 0 = 0–9, …, index 9 = 90–100.
@@ -144,12 +160,44 @@ bool overviewIsEmpty(ReportOverview o) =>
     o.average == null && o.answersMarked == 0 && o.chapters.isEmpty && o.latestTest == null && o.watchlist.isEmpty && o.weekly.every((w) => w.overall == null);
 
 /// Label for a submission status in the assignment list.
-String statusLabel(SubmissionStatus s) => switch (s) {
-  SubmissionStatus.handedIn => 'On time',
-  SubmissionStatus.late => 'Late',
-  SubmissionStatus.missing => 'Missing',
-  SubmissionStatus.none => 'Not due yet',
-};
+String statusLabel(SubmissionStatus s, {Translations? l}) {
+  final k = (l ?? t).reports.labels.status;
+  return switch (s) {
+    SubmissionStatus.handedIn => k.onTime,
+    SubmissionStatus.late => k.late,
+    SubmissionStatus.missing => k.missing,
+    SubmissionStatus.none => k.none,
+  };
+}
+
+/// The label of a question type in the language showing now.
+extension ReportQuestionTypeText on QuestionType {
+  String get text {
+    final k = t.reports.labels.type;
+    return switch (this) {
+      QuestionType.mcq => k.mcq,
+      QuestionType.msq => k.msq,
+      QuestionType.nat => k.nat,
+      QuestionType.subjective => k.subjective,
+      QuestionType.fillBlank => k.fillBlank,
+      QuestionType.match => k.match,
+      QuestionType.ordering => k.ordering,
+    };
+  }
+}
+
+/// For a due date: "Due tomorrow, 17:00", "Due Thu 27 Nov". Never says "overdue".
+String reportsDue(DateTime d, {DateTime? now}) {
+  final f = t.reports.format.due;
+  DateTime day(DateTime x) => DateTime(x.year, x.month, x.day);
+  final diff = day(d).difference(day(now ?? DateTime.now())).inDays;
+  final time = DateFormat('HH:mm').format(d);
+  final date = DateFormat('EEE, d MMM').format(d);
+  if (diff == 0) return f.todayAt(time: time);
+  if (diff == 1) return f.tomorrowAt(time: time);
+  if (diff == -1) return f.closedYesterday;
+  return diff < 0 ? f.closed(date: date) : f.on(date: date);
+}
 
 /// Display order of the question types.
 const questionTypeOrder = [QuestionType.mcq, QuestionType.msq, QuestionType.nat, QuestionType.subjective];

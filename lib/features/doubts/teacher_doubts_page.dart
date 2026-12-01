@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'state/doubts_cubit.dart';
@@ -89,17 +90,18 @@ class _Body extends StatelessWidget {
       buildWhen: (a, b) => a.status != b.status || a.classes != b.classes || a.classId != b.classId,
       builder: (context, s) {
         final cubit = context.read<DoubtsCubit>();
+        final l = context.t.doubts.page;
         final Widget content;
         if (s.status == DoubtsLoad.failed) {
           content = TkErrorState(message: s.error ?? DoubtsCubit.loadErrorText, onRetry: cubit.retry);
         } else if (s.status == DoubtsLoad.loading) {
-          content = const TkLoading(label: 'Loading doubts…');
+          content = TkLoading(label: l.loading);
         } else if (s.classes.isEmpty) {
           content = TkEmptyState(
             art: Icon(LucideIcons.usersRound, size: 32, color: context.tk.inkMuted),
-            title: 'No classes yet',
-            body: 'Doubts arrive here once students in your classes ask. Start with a class.',
-            action: TkButton(label: 'Create a class', icon: LucideIcons.plus, onPressed: () => GoRouter.maybeOf(context)?.go('/classes')),
+            title: l.emptyTitle,
+            body: l.emptyBody,
+            action: TkButton(label: l.createClass, icon: LucideIcons.plus, onPressed: () => GoRouter.maybeOf(context)?.go('/classes')),
           );
         } else {
           content = const _Columns();
@@ -132,6 +134,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.page;
     final filter = classes.length < 2
         ? null
         : SingleChildScrollView(
@@ -140,7 +143,7 @@ class _Header extends StatelessWidget {
               selected: classId,
               onChanged: onClass,
               tabs: [
-                const TkTab(value: null, label: 'All classes'),
+                TkTab(value: null, label: l.allClasses),
                 for (final c in classes) TkTab(value: c.id, label: c.name),
               ],
             ),
@@ -152,11 +155,11 @@ class _Header extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Doubts',
+              l.title,
               style: TkType.display(fontSize: narrow ? 32 : 40, color: tk.ink).copyWith(height: 1.05),
             ),
             const SizedBox(height: 6),
-            Text('What students asked and passed on to you, grouped by where they got stuck.', style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
+            Text(l.subtitle, style: TkType.sans(fontSize: 15, color: tk.inkMuted)),
           ],
         );
         if (filter == null) return Padding(padding: const EdgeInsets.only(top: 10), child: title);

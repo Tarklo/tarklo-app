@@ -4,6 +4,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -14,17 +15,24 @@ import 'student_picker.dart';
 
 /// "4 classes, 52 students · this term · 1 Sep – 26 Nov".
 String reportSummary(ReportsState s) {
+  final l = t.reports.header;
   if (s.view == ReportsView.student) {
     final r = s.student?.student.id == s.studentId ? s.student : null;
     if (r == null) return periodLabel(s.weeks);
-    return [r.classInfo.name, if (r.rollNo.isNotEmpty) 'roll ${r.rollNo}', periodPhrase(s.weeks)].join(' · ');
+    return [r.classInfo.name, if (r.rollNo.isNotEmpty) l.roll(no: r.rollNo), periodPhrase(s.weeks)].join(' · ');
   }
   final o = s.overview;
   final cls = s.selectedClass;
   final students = o != null ? o.classes.fold<int>(0, (p, c) => p + c.studentCount) : (cls?.studentCount ?? s.classes.fold<int>(0, (p, c) => p + c.studentCount));
   final who = cls == null
-      ? '${tkCount(s.classes.length, 'class', 'classes')}, ${tkCount(students, 'student', 'students')}'
-      : '${cls.name} · ${tkCount(students, 'student', 'students')}';
+      ? l.summaryAll(
+          classes: l.classCount(n: s.classes.length),
+          students: l.studentCount(n: students),
+        )
+      : l.summaryOne(
+          className: cls.name,
+          students: l.studentCount(n: students),
+        );
   return [who, periodPhrase(s.weeks), if (o != null) dateRange(o.from, o.to)].join(' · ');
 }
 
@@ -34,14 +42,15 @@ class ReportHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.header;
     final s = context.watch<ReportsCubit>().state;
     final r = s.student?.student.id == s.studentId ? s.student : null;
-    final title = s.view == ReportsView.student && r != null ? 'How ${firstName(r.student.name)} is doing' : 'How your classes are doing';
+    final title = s.view == ReportsView.student && r != null ? l.titleStudent(name: firstName(r.student.name)) : l.titleClasses;
     final ready = s.classesLoad == Load.ready && s.classes.isNotEmpty;
     final head = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TkOverline('Reports', color: tk.cobalt),
+        TkOverline(l.overline, color: tk.cobalt),
         const SizedBox(height: 6),
         _Fade(
           id: title,
@@ -105,11 +114,14 @@ class _ExportMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.reports;
     final s = context.watch<ReportsCubit>().state;
     final export = context.watch<ExportCubit>();
     final student = s.view == ReportsView.student && s.student?.student.id == s.studentId ? s.student : null;
     final o = s.overview;
-    final scope = s.selectedClass?.name ?? 'All classes';
+    // The PDF and the file names use the English scope; the screen and the spreadsheet use the language showing.
+    final scope = s.selectedClass?.name ?? 'All classes'; // i18n-ignore
+    final scopeLabel = s.selectedClass?.name ?? l.filters.allClasses;
     final busy = export.state.running == ExportKind.pdf || export.state.running == ExportKind.spreadsheet;
 
     void reportCards() {
@@ -125,36 +137,36 @@ class _ExportMenu extends StatelessWidget {
     final items = s.view == ReportsView.student
         ? [
             TkMenuItem(
-              label: 'Report card as PDF',
+              label: l.export.cardAsPdf,
               icon: LucideIcons.fileText,
               onTap: student == null ? null : () => export.exportStudentPdf(student, weeks: s.weeks),
             ),
             TkMenuItem(
-              label: 'Marks as a spreadsheet',
+              label: l.export.marksSheet,
               icon: LucideIcons.table2,
               onTap: student == null ? null : () => export.exportStudentSpreadsheet(student, weeks: s.weeks),
             ),
-            TkMenuItem(label: 'Report card for each student', subtitle: s.classById(s.studentClassId)?.name, icon: LucideIcons.users, onTap: reportCards),
+            TkMenuItem(label: l.export.cardForEach, subtitle: s.classById(s.studentClassId)?.name, icon: LucideIcons.users, onTap: reportCards),
           ]
         : [
             TkMenuItem(
-              label: 'Report as PDF',
-              subtitle: scope,
+              label: l.export.reportAsPdf,
+              subtitle: scopeLabel,
               icon: LucideIcons.fileText,
               onTap: o == null ? null : () => export.exportOverviewPdf(o, scope: scope),
             ),
             TkMenuItem(
-              label: 'Marks as a spreadsheet',
-              subtitle: scope,
+              label: l.export.marksSheet,
+              subtitle: scopeLabel,
               icon: LucideIcons.table2,
-              onTap: o == null ? null : () => export.exportOverviewSpreadsheet(o, scope: scope),
+              onTap: o == null ? null : () => export.exportOverviewSpreadsheet(o, scope: scope, scopeLabel: scopeLabel),
             ),
-            TkMenuItem(label: 'Report card for each student', subtitle: s.selectedClass?.name ?? 'Pick a class', icon: LucideIcons.users, onTap: reportCards),
+            TkMenuItem(label: l.export.cardForEach, subtitle: s.selectedClass?.name ?? l.export.pickClass, icon: LucideIcons.users, onTap: reportCards),
           ];
     return TkMenu(
       width: 280,
       items: items,
-      builder: (context, open, isOpen) => PillAnchor(label: busy ? 'Exporting…' : 'Export', icon: LucideIcons.download, busy: busy, open: isOpen, onTap: open),
+      builder: (context, open, isOpen) => PillAnchor(label: busy ? l.export.exporting : l.export.export, icon: LucideIcons.download, busy: busy, open: isOpen, onTap: open),
     );
   }
 }
@@ -164,15 +176,21 @@ class ReportFilters extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.reports.filters;
     final s = context.watch<ReportsCubit>().state;
     final cubit = context.read<ReportsCubit>();
-    final viewSwitch = TkTabs<ReportsView>(
-      tabs: const [
-        TkTab(value: ReportsView.classes, label: 'Classes', icon: LucideIcons.users),
-        TkTab(value: ReportsView.student, label: 'One student', icon: LucideIcons.user),
-      ],
-      selected: s.view,
-      onChanged: (v) => v == ReportsView.classes ? cubit.showClasses() : cubit.showStudentView(),
+    // Scales down a little rather than overflow on a phone when a language's tab names are long.
+    final viewSwitch = FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: TkTabs<ReportsView>(
+        tabs: [
+          TkTab(value: ReportsView.classes, label: l.classes, icon: LucideIcons.users),
+          TkTab(value: ReportsView.student, label: l.oneStudent, icon: LucideIcons.user),
+        ],
+        selected: s.view,
+        onChanged: (v) => v == ReportsView.classes ? cubit.showClasses() : cubit.showStudentView(),
+      ),
     );
     if (s.view == ReportsView.student) {
       return Wrap(spacing: 10, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [viewSwitch, const StudentPicker()]);
@@ -181,7 +199,7 @@ class ReportFilters extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: TkTabs<int?>(
         tabs: [
-          const TkTab<int?>(value: null, label: 'All classes'),
+          TkTab<int?>(value: null, label: l.allClasses),
           for (final c in s.classes) TkTab<int?>(value: c.id, label: c.name),
         ],
         selected: s.classId,
@@ -191,8 +209,13 @@ class ReportFilters extends StatelessWidget {
     final period = TkMenu(
       width: 240,
       items: [for (final p in reportPeriods) TkMenuItem(label: p.label, trailing: p.hint, checked: p.weeks == s.weeks, onTap: () => cubit.selectWeeks(p.weeks))],
-      builder: (context, open, isOpen) =>
-          PillAnchor(label: periodLabel(s.weeks), icon: LucideIcons.calendar, open: isOpen, onTap: open, semanticLabel: 'Period: ${periodLabel(s.weeks)}'),
+      builder: (context, open, isOpen) => PillAnchor(
+        label: periodLabel(s.weeks),
+        icon: LucideIcons.calendar,
+        open: isOpen,
+        onTap: open,
+        semanticLabel: context.t.reports.period.semantic(label: periodLabel(s.weeks)),
+      ),
     );
     return LayoutBuilder(
       builder: (context, c) {
@@ -241,6 +264,7 @@ class ExportPanel extends StatelessWidget {
 
   Widget _panel(BuildContext context, ExportState e) {
     final tk = context.tk;
+    final l = context.t.reports.export;
     final export = context.read<ExportCubit>();
     final reports = context.read<ReportsCubit>();
     final s = reports.state;
@@ -257,7 +281,7 @@ class ExportPanel extends StatelessWidget {
           const SizedBox(width: 10),
           if (e.failed == ExportKind.reportCards && e.classId != null) ...[
             TkButton(
-              label: 'Try again',
+              label: l.tryAgain,
               icon: LucideIcons.refreshCw,
               variant: TkButtonVariant.outline,
               size: TkButtonSize.sm,
@@ -265,7 +289,7 @@ class ExportPanel extends StatelessWidget {
             ),
             const SizedBox(width: 6),
           ],
-          TkButton(label: 'Close', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: export.dismiss),
+          TkButton(label: l.close, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: export.dismiss),
         ],
       );
     } else if (e.pickClass) {
@@ -278,15 +302,15 @@ class ExportPanel extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Report cards for which class?',
+                  l.whichClass,
                   style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
-              TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: export.dismiss),
+              TkButton(label: l.cancel, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: export.dismiss),
             ],
           ),
           const SizedBox(height: 4),
-          Text('Report cards are made one class at a time, a page for each student.', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+          Text(l.oneClassAtATime, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -316,13 +340,17 @@ class ExportPanel extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  started ? 'Making report cards for ${e.className}' : 'Finding the students in ${e.className}…',
+                  started ? l.making(className: e.className) : l.finding(className: e.className),
                   style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
-              if (started) Text('${e.done} of ${e.total}', style: TkType.mono(fontSize: 13, color: tk.inkMuted)),
+              if (started)
+                Text(
+                  l.progress(done: e.done, total: e.total),
+                  style: TkType.mono(fontSize: 13, color: tk.inkMuted),
+                ),
               const SizedBox(width: 8),
-              TkButton(label: 'Cancel', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: export.cancel),
+              TkButton(label: l.cancel, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: export.cancel),
             ],
           ),
           const SizedBox(height: 10),

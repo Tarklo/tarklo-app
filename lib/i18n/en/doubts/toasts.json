@@ -1,0 +1,14 @@
+{
+  "sent": "Sent. {name} sees it in their doubts",
+  "replied": "{name} sees your reply in their doubts",
+  "markedOne": "Marked for class. {name} gets a note that you’ll go over it",
+  "markedMany": {
+    "one": "Marked for class. The {n} student gets a note that you’ll go over it",
+    "other": "Marked for class. The {n} students get a note that you’ll go over it"
+  },
+  "groupSentOne": "Sent. {name} sees your reply in their doubts",
+  "groupSentMany": {
+    "one": "Sent. {n} student sees your reply in their doubts",
+    "other": "Sent. {n} students see your reply in their doubts"
+  }
+}

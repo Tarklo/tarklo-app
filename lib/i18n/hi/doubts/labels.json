@@ -1,0 +1,18 @@
+{
+  "theStudent": "छात्र",
+  "assignment": "असाइनमेंट",
+  "noAssignment": "किसी असाइनमेंट में नहीं",
+  "namesAnd": "{names} और {last}",
+  "namesMore": "{names} और {n} और",
+  "kind": {
+    "extension": "ज़्यादा समय माँगा",
+    "markQuery": "अंक के बारे में पूछा"
+  },
+  "status": {
+    "answered": "जवाब दिया",
+    "inClass": "कक्षा में",
+    "solved": "सुलझा",
+    "withdrawn": "वापस लिया",
+    "open": "खुला"
+  }
+}

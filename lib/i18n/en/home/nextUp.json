@@ -1,0 +1,21 @@
+{
+  "overline": "Up next",
+  "overlineAbout": "Up next · {about}",
+  "markWritten": {
+    "one": "Mark {n} written answer",
+    "other": "Mark {n} written answers"
+  },
+  "markHandIns": {
+    "one": "Mark {n} hand-in",
+    "other": "Mark {n} hand-ins"
+  },
+  "waiting": {
+    "one": "{n} hand-in is waiting for you.",
+    "other": "{n} hand-ins are waiting for you."
+  },
+  "start": "Start marking",
+  "later": "Later",
+  "nothingTitle": "Nothing to mark.",
+  "nothingBody": "Every hand-in that's due has been marked. New ones land here once they're due.",
+  "setNew": "Set new work"
+}

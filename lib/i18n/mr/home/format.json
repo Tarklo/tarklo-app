@@ -1,0 +1,12 @@
+{
+  "about": {
+    "minutes": "सुमारे {n} मिनिटे",
+    "hours": "सुमारे {h} तास",
+    "hoursMinutes": "सुमारे {h} तास {m} मिनिटे"
+  },
+  "duration": {
+    "minutes": "{m} मि",
+    "hours": "{h} ता",
+    "hoursMinutes": "{h} ता {m} मि"
+  }
+}

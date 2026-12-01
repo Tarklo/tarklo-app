@@ -1,0 +1,19 @@
+{
+  "title": "Average over time",
+  "sub": "Weekly average on marked work",
+  "all": "All",
+  "noMarks": "No marks",
+  "weekOf": "Week of {date}",
+  "chart": {
+    "one": "Weekly average chart, {n} week. Latest week {pct}. Use the left and right arrow keys to read each week.",
+    "other": "Weekly average chart, {n} weeks. Latest week {pct}. Use the left and right arrow keys to read each week."
+  },
+  "showNumbers": "Show the numbers",
+  "hideNumbers": "Hide the numbers",
+  "emptyTitle": "No weeks to show",
+  "emptyBody": "Marked work shows here week by week.",
+  "colWeek": "WEEK OF",
+  "colAll": "ALL",
+  "showAll": "Show all classes",
+  "show": "Show {className}"
+}

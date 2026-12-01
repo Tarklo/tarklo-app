@@ -3,6 +3,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'report_parts.dart';
@@ -21,12 +22,13 @@ class ChapterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.chapters;
     final focus = chapters.where((c) => c.bankId == focusBankId).firstOrNull;
     return ReportSection(
-      title: 'By chapter',
-      sub: 'Average score. Click one to ask Zuro about it.',
+      title: l.title,
+      sub: l.sub,
       child: chapters.isEmpty
-          ? const TkEmptyState(title: 'No chapters yet', body: 'Chapters fill in as answers are marked.', padding: EdgeInsets.symmetric(vertical: 24))
+          ? TkEmptyState(title: l.emptyTitle, body: l.emptyBody, padding: const EdgeInsets.symmetric(vertical: 24))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -48,7 +50,7 @@ class ChapterCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Ask Zuro about ${focus.name}',
+                                l.ask(name: focus.name),
                                 style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.ink),
                               ),
                               const SizedBox(height: 6),
@@ -58,7 +60,7 @@ class ChapterCard extends StatelessWidget {
                         ),
                 ),
                 const SizedBox(height: 10),
-                MutedLine('Paler bars are under 60%.', icon: LucideIcons.info),
+                MutedLine(l.paler, icon: LucideIcons.info),
               ],
             ),
     );
@@ -75,15 +77,16 @@ class _ChapterRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.chapters;
     final pct = chapter.average;
     return Tooltip(
-      message: '${chapter.name}: ${tkPct(pct)} over ${tkCount(chapter.answered, 'answer', 'answers')}',
+      message: l.tip(name: chapter.name, pct: tkPct(pct), n: chapter.answered),
       waitDuration: const Duration(milliseconds: 500),
       child: TkPressable(
         onTap: onTap,
         focusRadius: 10,
         pressScale: .99,
-        semanticLabel: '${chapter.name}, ${tkPct(pct)}. Ask Zuro about it',
+        semanticLabel: l.rowLabel(name: chapter.name, pct: tkPct(pct)),
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),

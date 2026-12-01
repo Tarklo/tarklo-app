@@ -2,49 +2,52 @@
 // written as given.
 
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../report_format.dart';
 
 /// The overview as a spreadsheet: summary, weekly averages, chapters, question types,
-/// the latest test's scores and the students who need a look.
+/// the latest test's scores and the students who need a look. Headings are in the language showing
+/// now; the file is UTF-8 with a byte-order mark, so spreadsheet apps read every script.
 String overviewCsv(ReportOverview o, {required String scope}) {
+  final c = t.reports.csv;
   final rows = <List<Object?>>[
-    ['Tarklo report', scope],
-    ['Period', '${isoDate(o.from)} to ${isoDate(o.to)}', '${o.weeks} weeks'],
+    [c.title, scope],
+    [c.period, c.range(from: isoDate(o.from), to: isoDate(o.to)), t.reports.period.weeks(n: o.weeks)],
     [],
-    ['Summary'],
-    ['Measure', 'Value', 'Change vs last month (pts)'],
-    ['Average (%)', o.average, o.averageChange],
-    ['Handed in on time (%)', o.onTimeRate, o.onTimeChange],
-    ['Answers marked', o.answersMarked],
-    ['Marked automatically', o.autoMarked],
-    ['Students to watch', o.watchlist.length],
+    [c.summary],
+    [c.measure, c.value, c.change],
+    [c.average, o.average, o.averageChange],
+    [c.onTimeRate, o.onTimeRate, o.onTimeChange],
+    [c.answersMarked, o.answersMarked],
+    [c.autoMarked, o.autoMarked],
+    [c.toWatch, o.watchlist.length],
     [],
-    ['Weekly average (%)'],
-    ['Week starting', 'All classes', for (final c in o.classes) c.name],
-    for (final w in o.weekly) [isoDate(w.weekStart), w.overall, for (final c in o.classes) _classAverage(w, c.id)],
+    [c.weekly],
+    [c.weekStarting, t.reports.filters.allClasses, for (final k in o.classes) k.name],
+    for (final w in o.weekly) [isoDate(w.weekStart), w.overall, for (final k in o.classes) _classAverage(w, k.id)],
     [],
-    ['Chapters'],
-    ['Chapter', 'Average (%)', 'Answers'],
-    for (final c in o.chapters) [c.name, c.average, c.answered],
+    [c.chapters],
+    [c.chapter, c.average, c.answers],
+    for (final ch in o.chapters) [ch.name, ch.average, ch.answered],
     [],
-    ['Average by question type'],
-    ['Type', 'Average (%)'],
-    for (final t in questionTypeOrder) [t.label, o.byType.of(t)],
+    [c.byType],
+    [c.type, c.average],
+    for (final q in questionTypeOrder) [q.text, o.byType.of(q)],
   ];
   final test = o.latestTest;
   if (test != null) {
     rows.addAll([
       [],
-      ['Latest test', test.title, test.className, isoDate(test.dueAt)],
-      ['Score (%)'],
+      [c.latestTest, test.title, test.className, isoDate(test.dueAt)],
+      [c.score],
       for (final s in test.scores) [s],
     ]);
   }
   rows.addAll([
     [],
-    ['Students who need a look'],
-    ['Student', 'Class', 'Average (%)', 'Points down', 'Trend (%)', 'Weakest chapter'],
+    [c.needLook],
+    [c.student, c.className, c.average, c.pointsDown, c.trend, c.weakestChapter],
     for (final s in o.watchlist) [s.student.name, s.className, s.average, s.drop, s.trend.map(_num).join(' / '), s.weakestChapter],
   ]);
   return toCsv(rows);
@@ -52,33 +55,34 @@ String overviewCsv(ReportOverview o, {required String scope}) {
 
 /// One student's report as a spreadsheet.
 String studentCsv(StudentReport r, {required int weeks}) {
+  final c = t.reports.csv;
   final h = r.handIns;
   return toCsv([
-    ['Student', r.student.name],
-    ['Class', r.classInfo.name, r.classInfo.subject],
-    ['Roll no', r.rollNo],
-    ['Period', '$weeks weeks'],
+    [c.student, r.student.name],
+    [c.className, r.classInfo.name, r.classInfo.subject],
+    [c.rollNo, r.rollNo],
+    [c.period, t.reports.period.weeks(n: weeks)],
     [],
-    ['Average (%)', r.average],
-    ['Class average (%)', r.classAverage],
-    ['Change vs last month (pts)', r.averageChange],
-    ['Handed in', h.total],
-    ['On time', h.onTime],
-    ['Late', h.late],
-    ['Missing', h.missing],
-    if (r.standing != null) ['Standing', '${r.standing!.rank} of ${r.standing!.of}'],
+    [c.average, r.average],
+    [c.classAverage, r.classAverage],
+    [c.change, r.averageChange],
+    [c.handedIn, h.total],
+    [c.onTime, h.onTime],
+    [c.late, h.late],
+    [c.missing, h.missing],
+    if (r.standing != null) [c.standing, c.standingOf(rank: r.standing!.rank, total: r.standing!.of)],
     [],
-    ['Work'],
-    ['Assignment', 'Due', 'Score (%)', 'Class average (%)', 'Status'],
+    [c.work],
+    [c.assignment, c.due, c.score, c.classAverage, c.status],
     for (final w in r.work) [w.title, w.dueAt == null ? '' : isoDate(w.dueAt!), w.percent, w.classAverage, statusLabel(w.status)],
     [],
-    ['Chapters'],
-    ['Chapter', 'Score (%)', 'Class average (%)'],
-    for (final c in r.chapters) [c.name, c.percent, c.classAverage],
+    [c.chapters],
+    [c.chapter, c.score, c.classAverage],
+    for (final ch in r.chapters) [ch.name, ch.percent, ch.classAverage],
     [],
-    ['Marks lost by question type'],
-    ['Type', 'Lost', 'Possible'],
-    for (final l in r.lostMarks) [l.type.label, l.lost, l.possible],
+    [c.lostByType],
+    [c.type, c.lost, c.possible],
+    for (final l in r.lostMarks) [l.type.text, l.lost, l.possible],
   ]);
 }
 

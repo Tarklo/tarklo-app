@@ -1,0 +1,14 @@
+{
+  "opening": "Opening the thread…",
+  "replyHint": "Reply to {name}. They see it in their doubts.",
+  "reply": "Reply",
+  "inClass": "In class",
+  "inClassNote": "In class tells {name} you’ll go over it in class.",
+  "piloChat": "Pilo chat · shared by {name}",
+  "notShared": "{name} asked from a Pilo chat but didn’t share it.",
+  "thread": "Thread",
+  "noReplies": "No replies yet. Yours is the first.",
+  "pilo": "PILO",
+  "piloHint": "PILO · HINT {hint}",
+  "teacherTag": "{name} · teacher"
+}

@@ -1,0 +1,18 @@
+{
+  "theStudent": "the student",
+  "assignment": "Assignment",
+  "noAssignment": "Not in an assignment",
+  "namesAnd": "{names} and {last}",
+  "namesMore": "{names} and {n} more",
+  "kind": {
+    "extension": "Asks for more time",
+    "markQuery": "Asks about a mark"
+  },
+  "status": {
+    "answered": "Answered",
+    "inClass": "In class",
+    "solved": "Solved",
+    "withdrawn": "Withdrawn",
+    "open": "Open"
+  }
+}

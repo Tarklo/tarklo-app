@@ -1,0 +1,25 @@
+{
+  "status": {
+    "onTime": "समय पर",
+    "late": "देर से",
+    "missing": "जमा नहीं किया",
+    "none": "अभी देय नहीं"
+  },
+  "type": {
+    "mcq": "MCQ",
+    "msq": "MSQ",
+    "nat": "संख्यात्मक",
+    "subjective": "लिखित",
+    "fillBlank": "रिक्त स्थान भरें",
+    "match": "मिलान करें",
+    "ordering": "क्रम में लगाएँ"
+  },
+  "standingTop": "शीर्ष {pct}%",
+  "standingLower": "निचले {pct}%",
+  "ordinal(ordinal)": {
+    "one": "{n}",
+    "two": "{n}",
+    "few": "{n}",
+    "other": "{n}"
+  }
+}

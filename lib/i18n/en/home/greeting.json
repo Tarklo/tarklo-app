@@ -1,0 +1,19 @@
+{
+  "morning": "Morning",
+  "afternoon": "Afternoon",
+  "evening": "Evening",
+  "named": "{part}, {name}.",
+  "plain": "{part}.",
+  "deskSetup": {
+    "lead": "Let's",
+    "marked": "get you set up."
+  },
+  "deskClear": {
+    "lead": "The desk",
+    "marked": "is clear."
+  },
+  "deskBusy": {
+    "lead": "Let's",
+    "marked": "clear the desk."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "One reply to {names}",
+  "hint": "Write one reply. Each student sees it in their doubts.",
+  "sendOne": "Send",
+  "sendMany": "Send to {n}"
+}

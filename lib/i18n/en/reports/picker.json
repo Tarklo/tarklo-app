@@ -1,0 +1,9 @@
+{
+  "pick": "Pick a student",
+  "label": "Choose a student. Now showing {name}",
+  "find": "Find a student",
+  "toWatch": "to watch",
+  "none": "No students have joined your classes yet.",
+  "noMatch": "No one matches \"{query}\".",
+  "item": "{name}, {className}"
+}

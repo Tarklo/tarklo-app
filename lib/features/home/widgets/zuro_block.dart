@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 
 /// The marigold Zuro block: Zuro, a question for the time of day, suggestions drawn from the
@@ -97,9 +98,9 @@ class _ZuroBlockState extends State<ZuroBlock> {
                 child: ZuroMascot(state: _asked ? MascotState.waiting : MascotState.ready, size: 44),
               ),
               const SizedBox(width: 10),
-              TkOverline('Zuro', color: tk.onMarigoldMuted),
+              TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
               const Spacer(),
-              const _OpenZuro(),
+              const Flexible(child: _OpenZuro()),
             ],
           ),
           const SizedBox(height: 10),
@@ -127,20 +128,24 @@ class _OpenZuro extends StatelessWidget {
     final tk = context.tk;
     return TkPressable(
       onTap: () => context.go('/zuro'),
-      semanticLabel: 'Open Zuro',
+      semanticLabel: context.t.home.zuro.open,
       focusRadius: TkSize.radiusSm,
       builder: (context, s) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              'Open Zuro',
-              style: TkType.sans(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: tk.onMarigold,
-              ).copyWith(decoration: s.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.onMarigold),
+            Flexible(
+              child: Text(
+                context.t.home.zuro.open,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TkType.sans(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: tk.onMarigold,
+                ).copyWith(decoration: s.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.onMarigold),
+              ),
             ),
             const SizedBox(width: 4),
             AnimatedSlide(
@@ -168,7 +173,7 @@ class _Suggestion extends StatelessWidget {
     final tk = context.tk;
     return TkPressable(
       onTap: onTap,
-      semanticLabel: 'Ask Zuro: $label',
+      semanticLabel: context.t.home.zuro.ask(label: label),
       pressScale: .96,
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
@@ -245,7 +250,7 @@ class _AskBox extends StatelessWidget {
               decoration: InputDecoration(
                 isDense: true,
                 filled: false,
-                hintText: 'Ask, or attach a student, paper or file',
+                hintText: context.t.home.zuro.hint,
                 hintStyle: style.copyWith(color: tk.inkMuted),
                 hintMaxLines: 1,
                 border: InputBorder.none,
@@ -258,7 +263,7 @@ class _AskBox extends StatelessWidget {
           const SizedBox(width: 8),
           TkPressable(
             onTap: hasText ? onSend : null,
-            semanticLabel: 'Send to Zuro',
+            semanticLabel: context.t.home.zuro.send,
             pressScale: .96,
             builder: (context, s) => AnimatedOpacity(
               opacity: hasText ? 1 : .45,

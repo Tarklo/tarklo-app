@@ -23,7 +23,7 @@ Future<String> saveReportFile(List<int> bytes, String fileName, String mimeType)
     anchor.click();
     html.document.body?.children.remove(anchor);
     html.Url.revokeObjectUrl(url);
-    return 'Downloads';
+    return 'Downloads'; // i18n-ignore
   }
   final dir = await getApplicationDocumentsDirectory();
   final file = File('${dir.path}/$fileName');

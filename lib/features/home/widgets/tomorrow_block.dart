@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/home_copy.dart';
 import 'home_parts.dart';
@@ -19,6 +20,7 @@ class TomorrowBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.home.tomorrow;
     final sessions = [...tomorrow.sessions]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     const inset = EdgeInsets.symmetric(horizontal: 8);
     return TkBlock(
@@ -28,7 +30,12 @@ class TomorrowBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          BlockTitle(overline: 'Tomorrow · ${tkDate(tomorrow.date)}', title: tomorrowHeadline(sessions), pen: tk.cobalt, padding: inset),
+          BlockTitle(
+            overline: l.overline(date: tkDate(tomorrow.date)),
+            title: tomorrowHeadline(sessions),
+            pen: tk.cobalt,
+            padding: inset,
+          ),
           if (sessions.isEmpty)
             Padding(
               padding: inset,
@@ -36,11 +43,11 @@ class TomorrowBlock extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Nothing on the timetable. Add a session from a class when you plan one.',
+                    l.empty,
                     style: TkType.sans(fontSize: 14, color: tk.inkMuted).copyWith(height: 20 / 14),
                   ),
                   const SizedBox(height: 14),
-                  TkLink(label: 'Open classes', icon: LucideIcons.arrowRight, onPressed: () => context.go('/classes')),
+                  TkLink(label: l.openClasses, icon: LucideIcons.arrowRight, onPressed: () => context.go('/classes')),
                 ],
               ),
             )
@@ -49,7 +56,11 @@ class TomorrowBlock extends StatelessWidget {
             if (sessions.length > _shown)
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
-                child: TkLink(label: '${sessions.length - _shown} more in Classes', icon: LucideIcons.arrowRight, onPressed: () => context.go('/classes')),
+                child: TkLink(
+                  label: l.more(n: sessions.length - _shown),
+                  icon: LucideIcons.arrowRight,
+                  onPressed: () => context.go('/classes'),
+                ),
               ),
           ],
         ],
@@ -66,12 +77,15 @@ class _SessionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.home.tomorrow;
     final s = session;
     final label = sessionLabel(s);
     final ready = sessionReady(s);
     return TkPressable(
       onTap: () => context.go('/classes?class=${s.classId}'),
-      semanticLabel: '${tkTime(s.startsAt)}, $label, ${s.title}${ready ? ', ${s.material} ready' : ''}. Open the class',
+      semanticLabel: ready
+          ? l.rowLabelReady(time: tkTime(s.startsAt), label: label, title: s.title, material: s.material)
+          : l.rowLabel(time: tkTime(s.startsAt), label: label, title: s.title),
       pressScale: .99,
       focusRadius: 10,
       builder: (context, st) => AnimatedContainer(

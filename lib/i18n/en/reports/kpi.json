@@ -1,0 +1,18 @@
+{
+  "average": "Average",
+  "classAverage": "Class average",
+  "onTime": "Handed in on time",
+  "answersMarked": "Answers marked",
+  "toWatch": "Students to watch",
+  "autoMarked": "{count} marked for you automatically",
+  "keepingUp": "Everyone is keeping up",
+  "watchRule": "10+ points below class, or dropping",
+  "noEarlier": "No earlier marks to compare",
+  "noChange": "No change",
+  "noChangeNote": "No change {note}",
+  "vsLastMonth": "vs last month",
+  "points": {
+    "one": "{sign}{n} pt",
+    "other": "{sign}{n} pts"
+  }
+}

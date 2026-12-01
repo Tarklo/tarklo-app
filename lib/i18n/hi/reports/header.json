@@ -1,0 +1,17 @@
+{
+  "overline": "रिपोर्ट",
+  "titleClasses": "आपकी कक्षाओं का प्रदर्शन",
+  "titleStudent": "{name} का प्रदर्शन",
+  "thisStudent": "यह छात्र",
+  "roll": "रोल नं. {no}",
+  "summaryAll": "{classes}, {students}",
+  "summaryOne": "{className} · {students}",
+  "classCount": {
+    "one": "{n} कक्षा",
+    "other": "{n} कक्षाएँ"
+  },
+  "studentCount": {
+    "one": "{n} छात्र",
+    "other": "{n} छात्र"
+  }
+}

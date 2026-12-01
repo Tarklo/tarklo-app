@@ -1,0 +1,17 @@
+{
+  "overline": "Reports",
+  "titleClasses": "How your classes are doing",
+  "titleStudent": "How {name} is doing",
+  "thisStudent": "This student",
+  "roll": "roll {no}",
+  "summaryAll": "{classes}, {students}",
+  "summaryOne": "{className} · {students}",
+  "classCount": {
+    "one": "{n} class",
+    "other": "{n} classes"
+  },
+  "studentCount": {
+    "one": "{n} student",
+    "other": "{n} students"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "due": {
+    "todayAt": "Due today, {time}",
+    "tomorrowAt": "Due tomorrow, {time}",
+    "closedYesterday": "Closed yesterday",
+    "closed": "Closed {date}",
+    "on": "Due {date}"
+  }
+}

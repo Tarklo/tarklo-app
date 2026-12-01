@@ -1,0 +1,6 @@
+{
+  "load": "Couldn't load your doubts. Check your connection and try again.",
+  "detail": "Couldn't open this doubt. Check your connection and try again.",
+  "send": "Couldn't send your reply. Check your connection and try again.",
+  "inClass": "Couldn't mark this for class. Check your connection and try again."
+}

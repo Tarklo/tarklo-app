@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import 'doubts_logic.dart';
 import 'doubts_state.dart';
@@ -21,10 +22,10 @@ class DoubtsCubit extends Cubit<DoubtsState> {
   /// How long answered rows take to slide out before they're removed.
   final Duration leaveDelay;
 
-  static const loadErrorText = "Couldn't load your doubts. Check your connection and try again.";
-  static const detailErrorText = "Couldn't open this doubt. Check your connection and try again.";
-  static const sendErrorText = "Couldn't send your reply. Check your connection and try again.";
-  static const inClassErrorText = "Couldn't mark this for class. Check your connection and try again.";
+  static String get loadErrorText => t.doubts.errors.load;
+  static String get detailErrorText => t.doubts.errors.detail;
+  static String get sendErrorText => t.doubts.errors.send;
+  static String get inClassErrorText => t.doubts.errors.inClass;
 
   int _loadToken = 0;
   int _detailToken = 0;
@@ -177,11 +178,11 @@ class DoubtsCubit extends Cubit<DoubtsState> {
     _end(key);
     final who = firstName(d?.student.name ?? '');
     if (d != null && d.status != DoubtStatus.open) {
-      _notify('Sent. $who sees it in their doubts');
+      _notify(t.doubts.toasts.sent(name: who));
       await _loadDetail(id);
       return true;
     }
-    await _resolve({id}, DoubtStatus.answered, '$who sees your reply in their doubts');
+    await _resolve({id}, DoubtStatus.answered, t.doubts.toasts.replied(name: who));
     return true;
   }
 
@@ -197,7 +198,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
       return false;
     }
     _end(key);
-    await _resolve({id}, DoubtStatus.inClass, 'Marked for class. ${firstName(d?.student.name ?? '')} gets a note that you’ll go over it');
+    await _resolve({id}, DoubtStatus.inClass, t.doubts.toasts.markedOne(name: firstName(d?.student.name ?? '')));
     return true;
   }
 
@@ -218,7 +219,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
     await _resolve(
       g.doubtIds.toSet(),
       DoubtStatus.inClass,
-      n == 1 ? 'Marked for class. ${firstName(g.students.first.name)} gets a note that you’ll go over it' : 'Marked for class. The $n students get a note that you’ll go over it',
+      n == 1 && g.students.isNotEmpty ? t.doubts.toasts.markedOne(name: firstName(g.students.first.name)) : t.doubts.toasts.markedMany(n: n),
     );
     return true;
   }
@@ -242,7 +243,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
     await _resolve(
       g.doubtIds.toSet(),
       DoubtStatus.answered,
-      n == 1 ? 'Sent. ${firstName(g.students.first.name)} sees your reply in their doubts' : 'Sent. $n students see your reply in their doubts',
+      n == 1 && g.students.isNotEmpty ? t.doubts.toasts.groupSentOne(name: firstName(g.students.first.name)) : t.doubts.toasts.groupSentMany(n: n),
     );
     return true;
   }

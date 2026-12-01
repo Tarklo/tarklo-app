@@ -1,0 +1,23 @@
+{
+  "overline": "Tomorrow · {date}",
+  "empty": "Nothing on the timetable. Add a session from a class when you plan one.",
+  "openClasses": "Open classes",
+  "more": "{n} more in Classes",
+  "rowLabel": "{time}, {label}, {title}. Open the class",
+  "rowLabelReady": "{time}, {label}, {title}, {material} ready. Open the class",
+  "headline": {
+    "none": "No classes tomorrow",
+    "allReady": {
+      "one": "{n} class, ready",
+      "other": "{n} classes, all ready"
+    },
+    "toPrepare": {
+      "one": "{n} class to prepare",
+      "other": "{n} classes to prepare"
+    },
+    "someReady": {
+      "one": "{n} class, {ready} ready",
+      "other": "{n} classes, {ready} ready"
+    }
+  }
+}

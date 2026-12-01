@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 
 /// What the Today page shows: loading, an error with a message, or the day.
 sealed class HomeState extends Equatable {
@@ -48,7 +49,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   final TarkloApi _api;
 
-  static const loadFailedMessage = "Couldn't load your day. Check your connection and try again.";
+  static String get loadFailedMessage => t.home.page.loadFailed;
 
   Future<void> load() async {
     if (state is! HomeLoaded) emit(const HomeLoading());
@@ -67,7 +68,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(HomeError(code == null || code >= 500 ? loadFailedMessage : e.message));
     } catch (_) {
       if (isClosed) return;
-      emit(const HomeError(loadFailedMessage));
+      emit(HomeError(loadFailedMessage));
     }
   }
 

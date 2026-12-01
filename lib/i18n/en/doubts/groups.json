@@ -1,0 +1,23 @@
+{
+  "title": "Where they’re stuck",
+  "subtitle": "Open doubts, grouped by class and question",
+  "none": "No open doubts here. New ones group here by class and question as students ask.",
+  "noQuestion": "Doubts not tied to an assignment question",
+  "students": {
+    "one": "{n} student",
+    "other": "{n} students"
+  },
+  "moreDoubts": {
+    "one": "· {n} doubt",
+    "other": "· {n} doubts"
+  },
+  "practiceMany": "Make a practice set for these {n}",
+  "practiceOne": "Make a practice set for {name}",
+  "replyMany": "Reply to all {n}",
+  "replyOne": "Reply to {name}",
+  "teachInClass": "I’ll teach it in class",
+  "showAll": "Show all doubts",
+  "showTheirs": "Show their doubts",
+  "inClassNote": "In class marks these doubts for class, and each student gets a note that you’ll go over it.",
+  "practiceNotConnected": "Zuro isn't connected yet, so it can't make a practice set. This will work once the Zuro service is live."
+}

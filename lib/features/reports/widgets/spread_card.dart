@@ -2,6 +2,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -15,20 +16,19 @@ class SpreadCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = test;
-    final mean = t == null ? null : meanOf(t.scores);
+    final l = context.t.reports.spread;
+    final latest = test;
+    final mean = latest == null ? null : meanOf(latest.scores);
     return ReportSection(
-      title: 'Score spread',
-      sub: t == null
-          ? 'The latest marked test shows here.'
-          : '${t.title} · ${t.className} · ${tkCount(t.scores.length, 'student', 'students')} · average ${tkPct(mean)} (the solid bar)',
+      title: l.title,
+      sub: latest == null ? l.subNone : l.sub(title: latest.title, className: latest.className, n: latest.scores.length, pct: tkPct(mean)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (t == null || t.scores.isEmpty)
-            const TkEmptyState(title: 'No marked test yet', body: 'Once a test is marked, its scores spread out here.', padding: EdgeInsets.symmetric(vertical: 20))
+          if (latest == null || latest.scores.isEmpty)
+            TkEmptyState(title: l.emptyTitle, body: l.emptyBody, padding: const EdgeInsets.symmetric(vertical: 20))
           else
-            _Histogram(scores: t.scores, mean: mean),
+            _Histogram(scores: latest.scores, mean: mean),
           _TypeAverages(byType: byType),
         ],
       ),
@@ -102,7 +102,7 @@ class _BarState extends State<_Bar> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final range = widget.band == 9 ? '90–100%' : '${widget.band * 10}–${widget.band * 10 + 9}%';
-    final label = '${tkCount(widget.count, 'student', 'students')} scored $range';
+    final label = context.t.reports.spread.band(n: widget.count, range: range);
     final base = widget.mid ? tk.cobalt : Color.lerp(tk.cobalt, tk.paperRaised, .7)!;
     final color = _hover ? Color.lerp(base, tk.cobaltStrong, .35)! : base;
     final frac = widget.max == 0 ? 0.0 : widget.count / widget.max;
@@ -156,7 +156,8 @@ class _TypeAverages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final types = questionTypeOrder.where((t) => byType.of(t) != null).toList();
+    final l = context.t.reports.spread;
+    final types = questionTypeOrder.where((q) => byType.of(q) != null).toList();
     return Container(
       margin: const EdgeInsets.only(top: 18),
       padding: const EdgeInsets.only(top: 16),
@@ -166,30 +167,30 @@ class _TypeAverages extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const TkOverline('By question type'),
+          TkOverline(l.byType),
           const SizedBox(height: 10),
           if (types.isEmpty)
-            MutedLine('No answers marked by type yet.')
+            MutedLine(l.noType)
           else
-            for (final t in types)
+            for (final q in types)
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Semantics(
-                  label: '${t.label}: ${tkPct(byType.of(t))}',
+                  label: l.typeValue(type: q.text, pct: tkPct(byType.of(q))),
                   excludeSemantics: true,
                   child: Row(
                     children: [
-                      Icon(TkQuestionTypes.icon(t.wire), size: 16, color: tk.inkMuted),
+                      Icon(TkQuestionTypes.icon(q.wire), size: 16, color: tk.inkMuted),
                       const SizedBox(width: 8),
                       SizedBox(
                         width: 86,
-                        child: Text(t.label, style: TkType.sans(fontSize: 13, color: tk.ink)),
+                        child: Text(q.text, style: TkType.sans(fontSize: 13, color: tk.ink)),
                       ),
-                      Expanded(child: TkMeter(value: (byType.of(t) ?? 0) / 100, height: 8)),
+                      Expanded(child: TkMeter(value: (byType.of(q) ?? 0) / 100, height: 8)),
                       SizedBox(
                         width: 46,
                         child: Text(
-                          tkPct(byType.of(t)),
+                          tkPct(byType.of(q)),
                           textAlign: TextAlign.right,
                           style: TkType.mono(fontSize: 13, color: tk.ink),
                         ),

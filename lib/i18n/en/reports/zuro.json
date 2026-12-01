@@ -1,0 +1,20 @@
+{
+  "action": "Make a practice set",
+  "asking": "Asking Zuro…",
+  "weakest": "Weakest chapter",
+  "focusOverline": "Zuro · {name}",
+  "focusAll": {
+    "one": "{name} averages {pct} over {n} answer. Zuro can make a short practice set on it, easiest questions first.",
+    "other": "{name} averages {pct} over {n} answers. Zuro can make a short practice set on it, easiest questions first."
+  },
+  "focusIn": {
+    "one": "{name} averages {pct} over {n} answer in {className}. Zuro can make a short practice set on it, easiest questions first.",
+    "other": "{name} averages {pct} over {n} answers in {className}. Zuro can make a short practice set on it, easiest questions first."
+  },
+  "weakAll": "Across your classes, {name} is the weakest chapter at {pct}. Zuro can make a short practice set on it before the next test.",
+  "weakAllIn": "Across your classes, {name} is the weakest chapter at {pct} ({className}). Zuro can make a short practice set on it before the next test.",
+  "weakIn": "In {className}, {name} is the weakest chapter at {pct}. Zuro can make a short practice set on it before the next test.",
+  "none": "No chapter stands out yet. Once more answers are marked, the one to revisit shows here.",
+  "studentRead": "Zuro's read on {name}",
+  "studentBody": "Zuro's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match."
+}

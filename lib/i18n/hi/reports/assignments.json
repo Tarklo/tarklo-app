@@ -1,0 +1,12 @@
+{
+  "title": "असाइनमेंट",
+  "sub": "सबसे नए पहले",
+  "empty": "अभी कोई असाइनमेंट नहीं",
+  "colAssignment": "असाइनमेंट",
+  "colScore": "स्कोर",
+  "colAgainst": "कक्षा के मुकाबले",
+  "colHandedIn": "जमा किया",
+  "notMarked": "जाँचा नहीं गया",
+  "noScore": "स्कोर नहीं",
+  "classPct": "कक्षा {pct}"
+}

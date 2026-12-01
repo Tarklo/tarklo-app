@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/home_copy.dart';
 import 'answer_stack.dart';
@@ -53,6 +54,7 @@ class _NextUpCopy extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.home.nextUp;
     final waiting = nextUpWaiting(nextUp);
     final where = nextUpContext(nextUp);
     return Column(
@@ -95,8 +97,8 @@ class _NextUpCopy extends StatelessWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
-            OnBlockButton(label: 'Start marking', icon: LucideIcons.penLine, ink: tk.onCobalt, ground: tk.cobalt, onPressed: () => context.go(markingRoute(nextUp))),
-            OnBlockButton(label: 'Later', style: OnBlockButtonStyle.outline, ink: tk.onCobalt, ground: tk.cobalt, onPressed: onLater),
+            OnBlockButton(label: l.start, icon: LucideIcons.penLine, ink: tk.onCobalt, ground: tk.cobalt, onPressed: () => context.go(markingRoute(nextUp))),
+            OnBlockButton(label: l.later, style: OnBlockButtonStyle.outline, ink: tk.onCobalt, ground: tk.cobalt, onPressed: onLater),
           ],
         ),
       ],
@@ -112,23 +114,24 @@ class _NothingToMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.home.nextUp;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        TkOverline('Up next', color: tk.onCobalt),
+        TkOverline(l.overline, color: tk.onCobalt),
         const SizedBox(height: 10),
         Text(
-          'Nothing to mark.',
+          l.nothingTitle,
           style: TkType.display(fontSize: titleSize, color: tk.onCobalt).copyWith(height: 46 / 44),
         ),
         const SizedBox(height: 8),
         Text(
-          "Every hand-in that's due has been marked. New ones land here once they're due.",
+          l.nothingBody,
           style: TkType.sans(fontSize: 15, color: tk.onCobalt).copyWith(height: 24 / 15),
         ),
         const SizedBox(height: 22),
-        OnBlockButton(label: 'Set new work', icon: LucideIcons.plus, ink: tk.onCobalt, ground: tk.cobalt, onPressed: () => context.go('/assignments/new')),
+        OnBlockButton(label: l.setNew, icon: LucideIcons.plus, ink: tk.onCobalt, ground: tk.cobalt, onPressed: () => context.go('/assignments/new')),
       ],
     );
   }
@@ -146,6 +149,7 @@ class FirstClassBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.home.firstClass;
     final titleSize = _titleSize(width);
     return _StackBlock(
       width: width,
@@ -155,19 +159,19 @@ class FirstClassBlock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          TkOverline('Getting started', color: tk.onCobalt),
+          TkOverline(l.overline, color: tk.onCobalt),
           const SizedBox(height: 10),
           Text(
-            'Start with your first class.',
+            l.title,
             style: TkType.display(fontSize: titleSize, color: tk.onCobalt).copyWith(height: 46 / 44),
           ),
           const SizedBox(height: 8),
           Text(
-            "Create a class and share its join code. Once your students hand work in, today's marking, tomorrow's timetable and who needs a hand all show up here.",
+            l.body,
             style: TkType.sans(fontSize: 15, color: tk.onCobalt).copyWith(height: 24 / 15),
           ),
           const SizedBox(height: 22),
-          OnBlockButton(label: 'Create a class', icon: LucideIcons.plus, ink: tk.onCobalt, ground: tk.cobalt, onPressed: () => context.go('/classes')),
+          OnBlockButton(label: l.button, icon: LucideIcons.plus, ink: tk.onCobalt, ground: tk.cobalt, onPressed: () => context.go('/classes')),
         ],
       ),
     );

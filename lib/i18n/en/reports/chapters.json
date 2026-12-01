@@ -1,0 +1,15 @@
+{
+  "title": "By chapter",
+  "sub": "Average score. Click one to ask Zuro about it.",
+  "emptyTitle": "No chapters yet",
+  "emptyBody": "Chapters fill in as answers are marked.",
+  "ask": "Ask Zuro about {name}",
+  "paler": "Paler bars are under 60%.",
+  "tip": {
+    "one": "{name}: {pct} over {n} answer",
+    "other": "{name}: {pct} over {n} answers"
+  },
+  "rowLabel": "{name}, {pct}. Ask Zuro about it",
+  "studentSub": "Bar: {name}. Line: the class.",
+  "studentTip": "{name}: {pct} (class {classPct})"
+}

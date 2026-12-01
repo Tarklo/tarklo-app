@@ -1,0 +1,12 @@
+{
+  "about": {
+    "minutes": "about {n} min",
+    "hours": "about {h} h",
+    "hoursMinutes": "about {h} h {m} min"
+  },
+  "duration": {
+    "minutes": "{m}m",
+    "hours": "{h}h",
+    "hoursMinutes": "{h}h {m}m"
+  }
+}

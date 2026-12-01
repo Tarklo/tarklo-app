@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/home_copy.dart';
 import 'home_parts.dart';
@@ -23,10 +24,10 @@ class GivenBackBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TkOverline('Given back this week', color: tk.mintInk),
+          TkOverline(context.t.home.givenBack.overline, color: tk.mintInk),
           const SizedBox(height: 10),
           Text(
-            tkDuration(math.max(0, week.estimatedMinutesSaved)),
+            durationShort(math.max(0, week.estimatedMinutesSaved)),
             style: TkType.display(fontSize: 52, color: tk.ink).copyWith(height: 1, letterSpacing: -52 * .035),
           ),
           const SizedBox(height: 6),
@@ -57,10 +58,11 @@ class _WeekChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.home.givenBack;
     final top = bars.fold(0, (m, b) => math.max(m, b.value));
-    final summary = bars.where((b) => !b.isFuture).map((b) => '${b.isToday ? 'today' : tkDate(b.date)} ${b.value}').join(', ');
+    final summary = bars.where((b) => !b.isFuture).map((b) => '${b.isToday ? l.todayLower : tkDate(b.date)} ${b.value}').join(', ');
     return Semantics(
-      label: 'Answers marked for you each day: $summary',
+      label: l.chart(summary: summary),
       child: ExcludeSemantics(
         child: SizedBox(
           height: 72,
@@ -127,7 +129,7 @@ class _Bar extends StatelessWidget {
     );
     if (bar.isFuture) return column;
     return Tooltip(
-      message: '${bar.isToday ? 'Today' : tkDate(bar.date)} · ${tkCount(bar.value, 'answer', 'answers')} marked for you',
+      message: context.t.home.givenBack.tip(day: bar.isToday ? context.t.home.givenBack.today : tkDate(bar.date), n: bar.value),
       waitDuration: const Duration(milliseconds: 300),
       child: column,
     );

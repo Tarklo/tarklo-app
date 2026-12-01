@@ -1,0 +1,15 @@
+{
+  "about": {
+    "minutes": "about {n} min",
+    "hours": "about {h} h",
+    "hoursMinutes": "about {h} h {m} min"
+  },
+  "ago": {
+    "now": "Just now",
+    "minutes": "{n} min ago",
+    "hours": "{n} h ago",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "export": "एक्सपोर्ट",
+  "exporting": "एक्सपोर्ट हो रहा है…",
+  "reportAsPdf": "रिपोर्ट PDF में",
+  "marksSheet": "अंक स्प्रेडशीट में",
+  "cardAsPdf": "रिपोर्ट कार्ड PDF में",
+  "cardForEach": "हर छात्र का रिपोर्ट कार्ड",
+  "pickClass": "कक्षा चुनें",
+  "tryAgain": "फिर कोशिश करें",
+  "close": "बंद करें",
+  "cancel": "रद्द करें",
+  "whichClass": "किस कक्षा के रिपोर्ट कार्ड?",
+  "oneClassAtATime": "रिपोर्ट कार्ड एक बार में एक कक्षा के बनते हैं, हर छात्र का एक पेज।",
+  "making": "{className} के रिपोर्ट कार्ड बन रहे हैं",
+  "finding": "{className} के छात्र ढूँढे जा रहे हैं…",
+  "progress": "{total} में से {done}",
+  "savedCards": "{className} के रिपोर्ट कार्ड {file} नाम से सेव हुए",
+  "saved": "{file} सेव हुई"
+}

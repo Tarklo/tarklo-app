@@ -1,0 +1,12 @@
+{
+  "title": "Assignments",
+  "sub": "Newest first",
+  "empty": "No assignments yet",
+  "colAssignment": "Assignment",
+  "colScore": "Score",
+  "colAgainst": "Against class",
+  "colHandedIn": "Handed in",
+  "notMarked": "Not marked",
+  "noScore": "No score",
+  "classPct": "class {pct}"
+}

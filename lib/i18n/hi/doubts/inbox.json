@@ -1,0 +1,12 @@
+{
+  "title": "इनबॉक्स",
+  "open": "खुले",
+  "answered": "जवाब दिए",
+  "answeredCount": "जवाब दिए · {n}",
+  "emptyOpen": "यहाँ कुछ खुला नहीं है।",
+  "emptyAnswered": "अभी कोई जवाब दिया हुआ सवाल नहीं। आपके जवाब यहाँ दिखेंगे।",
+  "showAll": "सभी सवाल दिखाएँ",
+  "piloPrefix": "Pilo:",
+  "openDoubt": "{name} का सवाल खोलें",
+  "closeDoubt": "{name} का सवाल बंद करें"
+}

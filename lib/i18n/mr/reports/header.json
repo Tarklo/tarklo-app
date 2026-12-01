@@ -1,0 +1,17 @@
+{
+  "overline": "अहवाल",
+  "titleClasses": "तुमच्या वर्गांची प्रगती",
+  "titleStudent": "{name} ची प्रगती",
+  "thisStudent": "हा विद्यार्थी",
+  "roll": "रोल नं. {no}",
+  "summaryAll": "{classes}, {students}",
+  "summaryOne": "{className} · {students}",
+  "classCount": {
+    "one": "{n} वर्ग",
+    "other": "{n} वर्ग"
+  },
+  "studentCount": {
+    "one": "{n} विद्यार्थी",
+    "other": "{n} विद्यार्थी"
+  }
+}

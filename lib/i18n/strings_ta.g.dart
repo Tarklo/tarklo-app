@@ -2619,7 +2619,7 @@ class _Translations$reports$csv$ta extends Translations$reports$csv$en {
 	@override String get onTimeRate => 'நேரத்தில் சமர்ப்பித்தவை (%)';
 	@override String get answersMarked => 'மதிப்பிடப்பட்ட பதில்கள்';
 	@override String get autoMarked => 'தானாக மதிப்பிடப்பட்டவை';
-	@override String get toWatch => 'கவனிக்க வேண்டிய மாணவர்கள்';
+	@override String get toWatch => 'கவனிக்க வேண்டியவர்கள்';
 	@override String get weekly => 'வாராந்திர சராசரி (%)';
 	@override String get weekStarting => 'வாரத் தொடக்கம்';
 	@override String get chapters => 'அத்தியாயங்கள்';
@@ -2765,7 +2765,7 @@ class _Translations$reports$kpi$ta extends Translations$reports$kpi$en {
 	@override String get classAverage => 'வகுப்பு சராசரி';
 	@override String get onTime => 'நேரத்தில் சமர்ப்பித்தவை';
 	@override String get answersMarked => 'மதிப்பிடப்பட்ட பதில்கள்';
-	@override String get toWatch => 'கவனிக்க வேண்டிய மாணவர்கள்';
+	@override String get toWatch => 'கவனிக்க வேண்டியவர்கள்';
 	@override String autoMarked({required Object count}) => '${count} உங்களுக்காகத் தானாக மதிப்பிடப்பட்டன';
 	@override String get keepingUp => 'எல்லோரும் ஈடுகொடுக்கிறார்கள்';
 	@override String get watchRule => 'வகுப்பைவிட 10+ புள்ளிகள் குறைவு, அல்லது சரிவு';
@@ -6475,7 +6475,7 @@ extension on TranslationsTa {
 			'reports.csv.onTimeRate' => 'நேரத்தில் சமர்ப்பித்தவை (%)',
 			'reports.csv.answersMarked' => 'மதிப்பிடப்பட்ட பதில்கள்',
 			'reports.csv.autoMarked' => 'தானாக மதிப்பிடப்பட்டவை',
-			'reports.csv.toWatch' => 'கவனிக்க வேண்டிய மாணவர்கள்',
+			'reports.csv.toWatch' => 'கவனிக்க வேண்டியவர்கள்',
 			'reports.csv.weekly' => 'வாராந்திர சராசரி (%)',
 			'reports.csv.weekStarting' => 'வாரத் தொடக்கம்',
 			'reports.csv.chapters' => 'அத்தியாயங்கள்',
@@ -6556,7 +6556,7 @@ extension on TranslationsTa {
 			'reports.kpi.classAverage' => 'வகுப்பு சராசரி',
 			'reports.kpi.onTime' => 'நேரத்தில் சமர்ப்பித்தவை',
 			'reports.kpi.answersMarked' => 'மதிப்பிடப்பட்ட பதில்கள்',
-			'reports.kpi.toWatch' => 'கவனிக்க வேண்டிய மாணவர்கள்',
+			'reports.kpi.toWatch' => 'கவனிக்க வேண்டியவர்கள்',
 			'reports.kpi.autoMarked' => ({required Object count}) => '${count} உங்களுக்காகத் தானாக மதிப்பிடப்பட்டன',
 			'reports.kpi.keepingUp' => 'எல்லோரும் ஈடுகொடுக்கிறார்கள்',
 			'reports.kpi.watchRule' => 'வகுப்பைவிட 10+ புள்ளிகள் குறைவு, அல்லது சரிவு',

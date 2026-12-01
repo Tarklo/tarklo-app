@@ -1,0 +1,18 @@
+{
+  "average": "सरासरी",
+  "classAverage": "वर्गाची सरासरी",
+  "onTime": "वेळेवर जमा केले",
+  "answersMarked": "तपासलेली उत्तरे",
+  "toWatch": "लक्ष द्यायचे विद्यार्थी",
+  "autoMarked": "{count} तुमच्यासाठी आपोआप तपासली",
+  "keepingUp": "सगळे नीट चालले आहेत",
+  "watchRule": "वर्गापेक्षा 10+ गुण कमी, किंवा घसरत आहेत",
+  "noEarlier": "तुलनेसाठी आधीचे गुण नाहीत",
+  "noChange": "बदल नाही",
+  "noChangeNote": "{note} बदल नाही",
+  "vsLastMonth": "मागील महिन्याच्या तुलनेत",
+  "points": {
+    "one": "{sign}{n} गुण",
+    "other": "{sign}{n} गुण"
+  }
+}

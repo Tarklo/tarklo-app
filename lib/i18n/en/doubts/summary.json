@@ -1,0 +1,20 @@
+{
+  "caughtUp": "All caught up. New doubts from students land here.",
+  "open": {
+    "one": "{n} open doubt",
+    "other": "{n} open doubts"
+  },
+  "places": {
+    "one": "{n} place",
+    "other": "{n} places"
+  },
+  "count": "{doubts}.",
+  "inPlaces": "{doubts}, in {places}.",
+  "mostIn": {
+    "one": "{doubts}, in {places}. The most: {n} student in {className} on {where}.",
+    "other": "{doubts}, in {places}. The most: {n} students in {className} on {where}."
+  },
+  "explainer": "Grouped by class and assignment question. Zuro’s read on why they stop comes once Zuro is connected.",
+  "hear": "Hear it",
+  "hearNotConnected": "Zuro isn't connected yet, so it can't read this aloud. Hear it will work once the Zuro service is live."
+}

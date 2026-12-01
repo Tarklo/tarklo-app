@@ -1,0 +1,17 @@
+{
+  "title": "Score spread",
+  "subNone": "The latest marked test shows here.",
+  "sub": {
+    "one": "{title} · {className} · {n} student · average {pct} (the solid bar)",
+    "other": "{title} · {className} · {n} students · average {pct} (the solid bar)"
+  },
+  "emptyTitle": "No marked test yet",
+  "emptyBody": "Once a test is marked, its scores spread out here.",
+  "byType": "By question type",
+  "noType": "No answers marked by type yet.",
+  "band": {
+    "one": "{n} student scored {range}",
+    "other": "{n} students scored {range}"
+  },
+  "typeValue": "{type}: {pct}"
+}

@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/doubts_cubit.dart';
 import '../state/doubts_logic.dart';
@@ -32,6 +33,7 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts;
     final d = widget.doubt;
     final who = firstName(d.student.name);
     return BlocBuilder<DoubtsCubit, DoubtsState>(
@@ -50,7 +52,7 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
         } else if (s.detailStatus == DoubtsLoad.failed) {
           history = TkErrorState(message: s.detailError ?? DoubtsCubit.detailErrorText, onRetry: cubit.retryDetail, padding: const EdgeInsets.symmetric(vertical: 12));
         } else {
-          history = const TkLoading(label: 'Opening the thread…', padding: EdgeInsets.symmetric(vertical: 12));
+          history = TkLoading(label: l.detail.opening, padding: const EdgeInsets.symmetric(vertical: 12));
         }
 
         return Column(
@@ -61,7 +63,11 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
               child: KeyedSubtree(key: ValueKey(detail == null ? s.detailStatus : 'ready'), child: history),
             ),
             const SizedBox(height: 8),
-            ReplyBox(controller: _reply, hint: 'Reply to $who. They see it in their doubts.', onChanged: (_) => cubit.clearError(replyKey)),
+            ReplyBox(
+              controller: _reply,
+              hint: l.detail.replyHint(name: who),
+              onChanged: (_) => cubit.clearError(replyKey),
+            ),
             const SizedBox(height: 8),
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: _reply,
@@ -71,11 +77,11 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   TkButton(
-                    label: 'Reply',
+                    label: l.detail.reply,
                     icon: LucideIcons.send,
                     size: TkButtonSize.sm,
                     busy: sending,
-                    busyLabel: 'Sending…',
+                    busyLabel: l.common.sending,
                     onPressed: v.text.trim().isEmpty || marking
                         ? null
                         : () async {
@@ -85,23 +91,23 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
                   ),
                   if (canClass)
                     TkButton(
-                      label: 'In class',
+                      label: l.detail.inClass,
                       icon: LucideIcons.presentation,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
                       busy: marking,
-                      busyLabel: 'Marking…',
+                      busyLabel: l.common.marking,
                       onPressed: sending ? null : () => cubit.inClass(d.id),
                     ),
-                  ZuroActionButton(label: 'Draft with Zuro', onPressed: () => s.zuroAsked.contains(draftKey) ? cubit.dismissZuro(draftKey) : cubit.askZuro(draftKey)),
+                  ZuroActionButton(label: l.common.draft, onPressed: () => s.zuroAsked.contains(draftKey) ? cubit.dismissZuro(draftKey) : cubit.askZuro(draftKey)),
                 ],
               ),
             ),
             Reveal(
               show: s.zuroAsked.contains(draftKey),
-              child: const Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: ZuroNotConnected(message: "Zuro isn't connected yet, so it can't draft this reply. Write it yourself for now.", compact: true),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: ZuroNotConnected(message: l.common.draftNotConnected, compact: true),
               ),
             ),
             InlineError(message: s.errors[replyKey], onDismiss: () => cubit.clearError(replyKey)),
@@ -109,7 +115,10 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
             if (canClass)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('In class tells $who you’ll go over it in class.', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                child: Text(
+                  l.detail.inClassNote(name: who),
+                  style: TkType.sans(fontSize: 12, color: tk.inkMuted),
+                ),
               ),
           ],
         );
@@ -127,11 +136,12 @@ class _History extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.detail;
     final who = firstName(detail.student.name);
     final children = <Widget>[];
     if (detail.chat.isNotEmpty) {
       children
-        ..add(TkOverline('Pilo chat · shared by $who'))
+        ..add(TkOverline(l.piloChat(name: who)))
         ..add(const SizedBox(height: 6));
       for (final m in detail.chat) {
         children.add(_ChatBubble(message: m));
@@ -141,20 +151,23 @@ class _History extends StatelessWidget {
       children.add(
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Text('$who asked from a Pilo chat but didn’t share it.', style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)),
+          child: Text(
+            l.notShared(name: who),
+            style: TkType.sans(fontSize: 12.5, color: tk.inkMuted),
+          ),
         ),
       );
     }
     if (detail.thread.isNotEmpty) {
       children
-        ..add(const TkOverline('Thread'))
+        ..add(TkOverline(l.thread))
         ..add(const SizedBox(height: 6));
       for (final m in detail.thread) {
         children.add(_ThreadMessage(message: m));
       }
     }
     if (children.isEmpty) {
-      children.add(Text('No replies yet. Yours is the first.', style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)));
+      children.add(Text(l.noReplies, style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)));
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
   }
@@ -168,6 +181,7 @@ class _ChatBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.detail;
     final student = message.role == PiloRole.student;
     final style = TkType.sans(fontSize: 13, color: tk.ink).copyWith(height: 19 / 13);
     return Align(
@@ -192,7 +206,7 @@ class _ChatBubble extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        message.hint == null ? 'PILO' : 'PILO · HINT ${message.hint}',
+                        message.hint == null ? l.pilo : l.piloHint(hint: message.hint!),
                         style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.marigoldInk).copyWith(letterSpacing: .66),
                       ),
                       Text(message.text, style: style),
@@ -214,6 +228,7 @@ class _ThreadMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final teacher = message.role == AuthorRole.teacher;
+    final l = context.t.doubts.detail;
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 7),
@@ -229,13 +244,13 @@ class _ThreadMessage extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  teacher ? '${message.author.name} · teacher' : message.author.name,
+                  teacher ? l.teacherTag(name: message.author.name) : message.author.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TkType.sans(fontSize: 12, fontWeight: FontWeight.w600, color: teacher ? tk.coralInk : tk.cobalt),
                 ),
               ),
-              Text(tkAgo(message.createdAt.toLocal()), style: TkType.mono(fontSize: 11, color: tk.inkMuted)),
+              Text(doubtsAgo(message.createdAt.toLocal()), style: TkType.mono(fontSize: 11, color: tk.inkMuted)),
             ],
           ),
           const SizedBox(height: 2),

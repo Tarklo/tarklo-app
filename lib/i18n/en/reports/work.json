@@ -1,0 +1,15 @@
+{
+  "title": "Every piece of work",
+  "sub": "Score on each assignment against the class average",
+  "classAverage": "Class average",
+  "missing": "Missing",
+  "emptyTitle": "Nothing to plot yet",
+  "emptyBody": "Work shows here once it is due.",
+  "notMarkedYet": "Not marked yet",
+  "classShort": "Class",
+  "handedLate": "Handed in late",
+  "chart": {
+    "one": "{name}'s scores on {n} piece of work against the class average. Use the arrow keys to read each one.",
+    "other": "{name}'s scores on {n} pieces of work against the class average. Use the arrow keys to read each one."
+  }
+}

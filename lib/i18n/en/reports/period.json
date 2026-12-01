@@ -1,0 +1,23 @@
+{
+  "label": {
+    "w4": "Last month",
+    "w8": "Last 2 months",
+    "w12": "This term",
+    "w26": "Last 6 months"
+  },
+  "phrase": {
+    "w4": "last month",
+    "w8": "last 2 months",
+    "w12": "this term",
+    "w26": "last 6 months"
+  },
+  "lastWeeks": {
+    "one": "Last {n} week",
+    "other": "Last {n} weeks"
+  },
+  "weeks": {
+    "one": "{n} week",
+    "other": "{n} weeks"
+  },
+  "semantic": "Period: {label}"
+}

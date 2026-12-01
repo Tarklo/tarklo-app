@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/doubts_cubit.dart';
 import '../state/doubts_logic.dart';
@@ -18,6 +19,7 @@ class DoubtInbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.inbox;
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       buildWhen: (a, b) =>
           a.tab != b.tab ||
@@ -54,20 +56,27 @@ class DoubtInbox extends StatelessWidget {
                         Icon(LucideIcons.inbox, size: 18, color: tk.ink),
                         const SizedBox(width: 8),
                         Text(
-                          'Inbox',
+                          l.title,
                           style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),
                         ),
                       ],
                     ),
                     const SizedBox(height: 10),
-                    TkTabs<InboxTab>(
-                      dense: true,
-                      selected: s.tab,
-                      onChanged: cubit.chooseTab,
-                      tabs: [
-                        TkTab(value: InboxTab.open, label: 'Open', count: s.open.length),
-                        TkTab(value: InboxTab.answered, label: s.answered.isEmpty ? 'Answered' : 'Answered · ${s.answered.length}'),
-                      ],
+                    // Scrolls sideways rather than overflow when a language's tab names are long.
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: TkTabs<InboxTab>(
+                        dense: true,
+                        selected: s.tab,
+                        onChanged: cubit.chooseTab,
+                        tabs: [
+                          TkTab(value: InboxTab.open, label: l.open, count: s.open.length),
+                          TkTab(
+                            value: InboxTab.answered,
+                            label: s.answered.isEmpty ? l.answered : l.answeredCount(n: s.answered.length),
+                          ),
+                        ],
+                      ),
                     ),
                     SmoothSize(
                       alignment: Alignment.topLeft,
@@ -155,7 +164,7 @@ class _FilterChip extends StatelessWidget {
             const SizedBox(width: 4),
             TkPressable(
               onTap: onClear,
-              semanticLabel: 'Show all doubts',
+              semanticLabel: context.t.doubts.inbox.showAll,
               pressScale: .9,
               builder: (context, s) => Container(
                 width: 20,
@@ -183,6 +192,7 @@ class _EmptyInbox extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final open = tab == InboxTab.open;
+    final l = context.t.doubts.inbox;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
       child: Column(
@@ -190,7 +200,7 @@ class _EmptyInbox extends StatelessWidget {
           Icon(open ? LucideIcons.circleCheck : LucideIcons.inbox, size: 28, color: open ? tk.mintInk : tk.inkMuted),
           const SizedBox(height: 8),
           Text(
-            open ? 'Nothing open here.' : 'No answered doubts yet. Your replies show up here.',
+            open ? l.emptyOpen : l.emptyAnswered,
             textAlign: TextAlign.center,
             style: TkType.sans(fontSize: 14, color: tk.inkMuted),
           ),
@@ -212,6 +222,7 @@ class DoubtRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.inbox;
     final d = doubt;
     final cubit = context.read<DoubtsCubit>();
     final kind = kindLabel(d.kind);
@@ -291,13 +302,13 @@ class DoubtRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Text(tkAgo(d.createdAt.toLocal()), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
+        Text(doubtsAgo(d.createdAt.toLocal()), style: TkType.mono(fontSize: 12, color: tk.inkMuted)),
       ],
     );
 
     final header = TkPressable(
       onTap: () => cubit.toggle(d.id),
-      semanticLabel: open ? 'Close the doubt from ${d.student.name}' : 'Open the doubt from ${d.student.name}',
+      semanticLabel: open ? l.closeDoubt(name: d.student.name) : l.openDoubt(name: d.student.name),
       pressScale: open ? 1 : .99,
       focusRadius: 16,
       builder: (context, st) => AnimatedContainer(
@@ -348,6 +359,7 @@ class _PiloNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final prefix = context.t.doubts.inbox.piloPrefix;
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(
@@ -366,7 +378,7 @@ class _PiloNote extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(
-                    text: 'Pilo: ',
+                    text: '$prefix ',
                     style: TkType.sans(fontSize: 12.5, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                   ),
                   TextSpan(

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/doubts_cubit.dart';
 import '../state/doubts_logic.dart';
@@ -16,6 +17,7 @@ class ZuroSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.doubts.summary;
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       buildWhen: (a, b) => a.groups != b.groups || a.stats != b.stats || a.open != b.open || a.zuroAsked != b.zuroAsked,
       builder: (context, s) {
@@ -37,13 +39,10 @@ class ZuroSummary extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  'Grouped by class and assignment question. Zuro’s read on why they stop comes once Zuro is connected.',
-                  style: TkType.sans(fontSize: 14, color: tk.onMarigoldMuted),
-                ),
+                Text(l.explainer, style: TkType.sans(fontSize: 14, color: tk.onMarigoldMuted)),
               ],
             );
-            final hear = BlockButton(label: 'Hear it', icon: LucideIcons.volume2, onPressed: () => asked ? cubit.dismissZuro(DoubtKeys.hear) : cubit.askZuro(DoubtKeys.hear));
+            final hear = BlockButton(label: l.hear, icon: LucideIcons.volume2, onPressed: () => asked ? cubit.dismissZuro(DoubtKeys.hear) : cubit.askZuro(DoubtKeys.hear));
             return Container(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
               decoration: BoxDecoration(color: tk.marigold, borderRadius: BorderRadius.circular(24)),
@@ -62,9 +61,9 @@ class ZuroSummary extends StatelessWidget {
                   if (narrow) ...[const SizedBox(height: 12), Align(alignment: Alignment.centerLeft, child: hear)],
                   Reveal(
                     show: asked,
-                    child: const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: ZuroNotConnected(message: "Zuro isn't connected yet, so it can't read this aloud. Hear it will work once the Zuro service is live.", compact: true),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: ZuroNotConnected(message: l.hearNotConnected, compact: true),
                     ),
                   ),
                 ],
@@ -86,12 +85,13 @@ class DoubtStatsRow extends StatelessWidget {
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       buildWhen: (a, b) => a.stats != b.stats,
       builder: (context, s) {
+        final l = context.t.doubts.stats;
         final st = s.stats;
         final median = st?.medianReplyMinutes;
         final cells = [
-          _Stat(value: null, empty: 'Not tracked yet', label: 'Doubts Pilo settled itself this week'),
-          _Stat(value: '${s.openCount}', label: 'Passed to you, still open'),
-          _Stat(value: median == null ? null : tkAbout(median), empty: 'No replies yet', label: 'Median time to your reply'),
+          _Stat(value: null, empty: l.notTracked, label: l.settled),
+          _Stat(value: '${s.openCount}', label: l.passedOn),
+          _Stat(value: median == null ? null : doubtsAbout(median), empty: l.noReplies, label: l.median),
         ];
         return LayoutBuilder(
           builder: (context, c) {

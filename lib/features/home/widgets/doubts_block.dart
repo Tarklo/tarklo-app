@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/api.dart';
+import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 import '../state/home_copy.dart';
 import 'home_parts.dart';
@@ -16,6 +17,7 @@ class DoubtsBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.home.doubts;
     final d = doubts;
     if (d.open <= 0) {
       return TkBlock(
@@ -23,9 +25,9 @@ class DoubtsBlock extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BlockTitle(overline: 'Doubts from Pilo', title: doubtsHeadline(d), pen: tk.coralInk),
+            BlockTitle(overline: l.overline, title: doubtsHeadline(d), pen: tk.coralInk),
             Text(
-              "When Pilo can't settle a student's question with hints, the doubt comes to you here.",
+              l.empty,
               style: TkType.sans(fontSize: 14, color: tk.inkMuted).copyWith(height: 20 / 14),
             ),
           ],
@@ -40,7 +42,7 @@ class DoubtsBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          BlockTitle(overline: 'Doubts from Pilo', title: doubtsHeadline(d), pen: tk.coralInk),
+          BlockTitle(overline: l.overline, title: doubtsHeadline(d), pen: tk.coralInk),
           if (d.students.isNotEmpty) ...[
             Row(
               children: [
@@ -106,7 +108,7 @@ class DoubtsBlock extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          TkButton(label: 'Open Doubts', variant: TkButtonVariant.outline, onPressed: () => context.go('/doubts')),
+          TkButton(label: l.open, variant: TkButtonVariant.outline, onPressed: () => context.go('/doubts')),
         ],
       ),
     );
@@ -153,7 +155,7 @@ class _FacesState extends State<_Faces> {
                 top: 0,
                 child: TkPressable(
                   onTap: () => context.go('/doubts'),
-                  semanticLabel: "Open ${widget.students[i].name}'s doubts",
+                  semanticLabel: context.t.home.doubts.faceLabel(name: widget.students[i].name),
                   pressScale: .94,
                   builder: (context, s) => AnimatedContainer(
                     duration: duration,

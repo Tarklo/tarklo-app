@@ -1,0 +1,33 @@
+{
+  "overline": "Pilo से आए सवाल",
+  "empty": "जब Pilo किसी छात्र का सवाल संकेतों से नहीं सुलझा पाता, तो वह सवाल यहाँ आपके पास आता है।",
+  "open": "सवाल खोलें",
+  "faceLabel": "{name} के सवाल खोलें",
+  "headline": {
+    "none": "कोई खुला सवाल नहीं",
+    "fromStudents": {
+      "one": "आपके छात्रों के {n} खुला सवाल",
+      "other": "आपके छात्रों के {n} खुले सवाल"
+    },
+    "whoName": "{name}",
+    "whoCount": {
+      "one": "{n} छात्र",
+      "other": "{n} छात्रों"
+    },
+    "inClass": "{className} के {who}",
+    "hasOne": "{who} को एक सवाल है",
+    "hasMany": "{who} को सवाल हैं",
+    "askedQ": "{who} ने Q{q} के बारे में पूछा",
+    "askedTitle": "{who} ने {title} के बारे में पूछा",
+    "sameQuestion": "उसी सवाल"
+  },
+  "meter": {
+    "total": {
+      "one": "{n} खुला सवाल",
+      "other": "{n} खुले सवाल"
+    },
+    "onTitle": "{total}, {title} पर",
+    "fromClass": "{total} में से {n} {className} से हैं",
+    "onPlace": "{total} में से {n} {place} पर हैं"
+  }
+}

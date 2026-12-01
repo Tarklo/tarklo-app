@@ -1,0 +1,12 @@
+{
+  "about": {
+    "minutes": "लगभग {n} मिनट",
+    "hours": "लगभग {h} घंटे",
+    "hoursMinutes": "लगभग {h} घंटे {m} मिनट"
+  },
+  "duration": {
+    "minutes": "{m} मि",
+    "hours": "{h} घं",
+    "hoursMinutes": "{h} घं {m} मि"
+  }
+}

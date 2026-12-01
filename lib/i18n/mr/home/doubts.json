@@ -1,0 +1,33 @@
+{
+  "overline": "Pilo कडून आलेल्या शंका",
+  "empty": "Pilo ला एखाद्या विद्यार्थ्याची शंका सूचनांनी सोडवता आली नाही, तर ती शंका इथे तुमच्याकडे येते.",
+  "open": "शंका उघडा",
+  "faceLabel": "{name} च्या शंका उघडा",
+  "headline": {
+    "none": "खुल्या शंका नाहीत",
+    "fromStudents": {
+      "one": "तुमच्या विद्यार्थ्यांची {n} खुली शंका",
+      "other": "तुमच्या विद्यार्थ्यांच्या {n} खुल्या शंका"
+    },
+    "whoName": "{name} ने",
+    "whoCount": {
+      "one": "{n} विद्यार्थ्याने",
+      "other": "{n} विद्यार्थ्यांनी"
+    },
+    "inClass": "{className} मधील {who}",
+    "hasOne": "{who} शंका विचारली आहे",
+    "hasMany": "{who} शंका विचारल्या आहेत",
+    "askedQ": "{who} Q{q} बद्दल विचारले",
+    "askedTitle": "{who} {title} बद्दल विचारले",
+    "sameQuestion": "त्याच प्रश्ना"
+  },
+  "meter": {
+    "total": {
+      "one": "{n} खुली शंका",
+      "other": "{n} खुल्या शंका"
+    },
+    "onTitle": "{total}, {title} वर",
+    "fromClass": "{total} पैकी {n} {className} मधील",
+    "onPlace": "{total} पैकी {n} {place} वर"
+  }
+}

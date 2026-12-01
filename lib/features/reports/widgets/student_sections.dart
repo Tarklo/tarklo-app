@@ -4,6 +4,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -20,6 +21,7 @@ class WorkChartCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.work;
     final first = firstName(report.student.name);
     // Work not yet due has nothing to plot.
     final work = report.work.where((w) => w.status != SubmissionStatus.none).toList();
@@ -27,11 +29,11 @@ class WorkChartCard extends StatelessWidget {
     String v(StudentWork w) => w.percent != null
         ? tkPct(w.percent)
         : w.status == SubmissionStatus.missing
-        ? 'Missing'
-        : 'Not marked yet';
+        ? l.missing
+        : l.notMarkedYet;
     return ReportSection(
-      title: 'Every piece of work',
-      sub: 'Score on each assignment against the class average',
+      title: l.title,
+      sub: l.sub,
       trailing: Wrap(
         spacing: 14,
         runSpacing: 6,
@@ -43,7 +45,7 @@ class WorkChartCard extends StatelessWidget {
           ),
           _Key(
             key1: LineKey(color: tk.inkMuted, dash: const [5, 4], thickness: 2),
-            label: 'Class average',
+            label: l.classAverage,
           ),
           _Key(
             key1: Container(
@@ -54,12 +56,12 @@ class WorkChartCard extends StatelessWidget {
                 border: Border.all(color: tk.danger, width: 2),
               ),
             ),
-            label: 'Missing',
+            label: l.missing,
           ),
         ],
       ),
       child: work.isEmpty
-          ? const TkEmptyState(title: 'Nothing to plot yet', body: 'Work shows here once it is due.', padding: EdgeInsets.symmetric(vertical: 24))
+          ? TkEmptyState(title: l.emptyTitle, body: l.emptyBody, padding: const EdgeInsets.symmetric(vertical: 24))
           : ReportLineChart(
               height: 260,
               xLabels: labels,
@@ -68,7 +70,7 @@ class WorkChartCard extends StatelessWidget {
               focusSeries: 'me',
               drawKey: '${report.student.id}|${report.classInfo.id}|${work.length}',
               series: [
-                ChartSeries(id: 'class', label: 'Class average', values: [for (final w in work) w.classAverage], color: tk.inkMuted, dash: const [5, 5]),
+                ChartSeries(id: 'class', label: l.classAverage, values: [for (final w in work) w.classAverage], color: tk.inkMuted, dash: const [5, 5]),
                 ChartSeries(id: 'me', label: first, values: [for (final w in work) w.percent], color: tk.cobalt, width: 3, bridgeGaps: false, points: true),
               ],
               markers: [
@@ -78,10 +80,10 @@ class WorkChartCard extends StatelessWidget {
               tooltipTitle: (i) => work[i].dueAt == null ? work[i].title : '${work[i].title} · ${tkDate(work[i].dueAt!)}',
               tooltipRows: (i) => [
                 TipRow(label: first, value: v(work[i]), color: tk.cobalt),
-                TipRow(label: 'Class', value: tkPct(work[i].classAverage), color: tk.inkMuted, dash: const [3, 3]),
-                if (work[i].status == SubmissionStatus.late) const TipRow(label: 'Handed in late', value: ''),
+                TipRow(label: l.classShort, value: tkPct(work[i].classAverage), color: tk.inkMuted, dash: const [3, 3]),
+                if (work[i].status == SubmissionStatus.late) TipRow(label: l.handedLate, value: ''),
               ],
-              semanticLabel: "$first's scores on ${tkCount(work.length, 'piece', 'pieces')} of work against the class average. Use the arrow keys to read each one.",
+              semanticLabel: l.chart(name: first, n: work.length),
             ),
     );
   }
@@ -112,19 +114,20 @@ class StudentChaptersCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.chapters;
     final first = firstName(report.student.name);
     final chapters = [...report.chapters]..sort((a, b) => (a.percent ?? -1).compareTo(b.percent ?? -1));
     return ReportSection(
-      title: 'By chapter',
-      sub: 'Bar: $first. Line: the class.',
+      title: l.title,
+      sub: l.studentSub(name: first),
       child: chapters.isEmpty
-          ? const TkEmptyState(title: 'No chapters yet', body: 'Chapters fill in as answers are marked.', padding: EdgeInsets.symmetric(vertical: 24))
+          ? TkEmptyState(title: l.emptyTitle, body: l.emptyBody, padding: const EdgeInsets.symmetric(vertical: 24))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final c in chapters)
                   Tooltip(
-                    message: '${c.name}: ${tkPct(c.percent)} (class ${tkPct(c.classAverage)})',
+                    message: l.studentTip(name: c.name, pct: tkPct(c.percent), classPct: tkPct(c.classAverage)),
                     waitDuration: const Duration(milliseconds: 500),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
@@ -156,7 +159,7 @@ class StudentChaptersCard extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(height: 8),
-                MutedLine('Paler bars are under 60%.', icon: LucideIcons.info),
+                MutedLine(l.paler, icon: LucideIcons.info),
               ],
             ),
     );
@@ -212,16 +215,17 @@ class LostMarksCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.lost;
     final first = firstName(report.student.name);
     final rows = [...report.lostMarks]..sort((a, b) => questionTypeOrder.indexOf(a.type).compareTo(questionTypeOrder.indexOf(b.type)));
     final total = rows.fold<double>(0, (p, l) => p + l.lost);
     return ReportSection(
-      title: 'Where marks are lost',
-      sub: 'Of the marks $first dropped ${periodPhrase(weeks)}, by question type',
+      title: l.title,
+      sub: l.sub(name: first, period: periodPhrase(weeks)),
       child: total <= 0
           ? Padding(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              child: MutedLine(rows.isEmpty ? 'No marked answers yet.' : 'No marks lost so far.', icon: rows.isEmpty ? null : LucideIcons.check),
+              child: MutedLine(rows.isEmpty ? l.noAnswers : l.noneLost, icon: rows.isEmpty ? null : LucideIcons.check),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -234,11 +238,11 @@ class LostMarksCard extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final l in rows.where((l) => l.lost > 0)) ...[
-                          if (l != rows.firstWhere((x) => x.lost > 0)) const SizedBox(width: 2),
+                        for (final m in rows.where((m) => m.lost > 0)) ...[
+                          if (m != rows.firstWhere((x) => x.lost > 0)) const SizedBox(width: 2),
                           Expanded(
-                            flex: (l.lost * 100).round().clamp(1, 1 << 30),
-                            child: ColoredBox(color: typeColor(l.type, tk)),
+                            flex: (m.lost * 100).round().clamp(1, 1 << 30),
+                            child: ColoredBox(color: typeColor(m.type, tk)),
                           ),
                         ],
                       ],
@@ -246,28 +250,31 @@ class LostMarksCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                for (final l in rows)
+                for (final m in rows)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 9),
                     child: Semantics(
-                      label: '${l.type.label}: ${tkMarks(l.lost)} of ${tkMarks(l.possible)} marks lost',
+                      label: l.label(type: m.type.text, lost: tkMarks(m.lost), possible: tkMarks(m.possible)),
                       excludeSemantics: true,
                       child: Row(
                         children: [
                           Container(
                             width: 10,
                             height: 10,
-                            decoration: BoxDecoration(color: typeColor(l.type, tk), borderRadius: BorderRadius.circular(3)),
+                            decoration: BoxDecoration(color: typeColor(m.type, tk), borderRadius: BorderRadius.circular(3)),
                           ),
                           const SizedBox(width: 8),
-                          Icon(TkQuestionTypes.icon(l.type.wire), size: 15, color: tk.inkMuted),
+                          Icon(TkQuestionTypes.icon(m.type.wire), size: 15, color: tk.inkMuted),
                           const SizedBox(width: 6),
                           Expanded(
-                            child: Text(l.type.label, style: TkType.sans(fontSize: 13, color: tk.ink)),
+                            child: Text(m.type.text, style: TkType.sans(fontSize: 13, color: tk.ink)),
                           ),
-                          Text('${tkMarks(l.lost)} of ${tkMarks(l.possible)}', style: TkType.mono(fontSize: 13, color: tk.ink)),
+                          Text(
+                            l.ofMarks(lost: tkMarks(m.lost), possible: tkMarks(m.possible)),
+                            style: TkType.mono(fontSize: 13, color: tk.ink),
+                          ),
                           const SizedBox(width: 4),
-                          Text('lost', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                          Text(l.lost, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                         ],
                       ),
                     ),
@@ -287,12 +294,13 @@ class AssignmentsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.reports.assignments;
     final work = report.work.reversed.toList();
     return ReportSection(
-      title: 'Assignments',
-      sub: 'Newest first',
+      title: l.title,
+      sub: l.sub,
       child: work.isEmpty
-          ? const TkEmptyState(title: 'No assignments yet', padding: EdgeInsets.symmetric(vertical: 20))
+          ? TkEmptyState(title: l.empty, padding: const EdgeInsets.symmetric(vertical: 20))
           : LayoutBuilder(
               builder: (context, c) {
                 final table = Column(
@@ -300,10 +308,10 @@ class AssignmentsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        _cell(const TkOverline('Assignment')),
-                        _cell(const TkOverline('Score'), w: 76),
-                        _cell(const TkOverline('Against class'), w: 176),
-                        _cell(const TkOverline('Handed in'), w: 136),
+                        _cell(TkOverline(l.colAssignment)),
+                        _cell(TkOverline(l.colScore), w: 76),
+                        _cell(TkOverline(l.colAgainst), w: 176),
+                        _cell(TkOverline(l.colHandedIn), w: 136),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -339,6 +347,7 @@ class _AssignmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.assignments;
     final (tone, icon) = switch (w.status) {
       SubmissionStatus.handedIn => (TkTone.mint, LucideIcons.check),
       SubmissionStatus.late => (TkTone.neutral, LucideIcons.clock),
@@ -347,7 +356,7 @@ class _AssignmentRow extends StatelessWidget {
     };
     final score = w.percent != null
         ? Text(tkPct(w.percent), style: TkType.mono(fontSize: 14, color: tk.ink))
-        : Text(w.status == SubmissionStatus.handedIn || w.status == SubmissionStatus.late ? 'Not marked' : '—', style: TkType.sans(fontSize: 13, color: tk.inkMuted));
+        : Text(w.status == SubmissionStatus.handedIn || w.status == SubmissionStatus.late ? l.notMarked : '—', style: TkType.sans(fontSize: 13, color: tk.inkMuted));
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 9),
       decoration: BoxDecoration(
@@ -365,14 +374,14 @@ class _AssignmentRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TkType.sans(fontSize: 14, color: tk.ink),
                 ),
-                if (w.dueAt != null) Text(tkDue(w.dueAt), style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                if (w.dueAt != null) Text(reportsDue(w.dueAt!), style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
               ],
             ),
           ),
           _cell(score, w: 76),
           _cell(
             w.percent == null
-                ? Text('No score', style: TkType.sans(fontSize: 13, color: tk.inkMuted))
+                ? Text(l.noScore, style: TkType.sans(fontSize: 13, color: tk.inkMuted))
                 : Row(
                     children: [
                       SizedBox(
@@ -382,7 +391,7 @@ class _AssignmentRow extends StatelessWidget {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          'class ${tkPct(w.classAverage)}',
+                          l.classPct(pct: tkPct(w.classAverage)),
                           overflow: TextOverflow.ellipsis,
                           style: TkType.mono(fontSize: 11.5, color: tk.inkMuted),
                         ),

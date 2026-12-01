@@ -1,0 +1,23 @@
+{
+  "overline": "उद्या · {date}",
+  "empty": "वेळापत्रकात काही नाही. सत्र ठरवल्यावर ते वर्गातून जोडा.",
+  "openClasses": "वर्ग उघडा",
+  "more": "वर्गांमध्ये आणखी {n}",
+  "rowLabel": "{time}, {label}, {title}. वर्ग उघडा",
+  "rowLabelReady": "{time}, {label}, {title}, {material} तयार. वर्ग उघडा",
+  "headline": {
+    "none": "उद्या वर्ग नाही",
+    "allReady": {
+      "one": "{n} वर्ग, तयार",
+      "other": "{n} वर्ग, सर्व तयार"
+    },
+    "toPrepare": {
+      "one": "{n} वर्गाची तयारी बाकी",
+      "other": "{n} वर्गांची तयारी बाकी"
+    },
+    "someReady": {
+      "one": "{n} वर्ग, {ready} तयार",
+      "other": "{n} वर्ग, {ready} तयार"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "nothingTitle": "Nothing on today",
+  "nothingLine": "No marking or classes waiting. The evening is yours.",
+  "doneToday": "{done} of {total} done today",
+  "allDone": "Nothing else is waiting. The evening is yours.",
+  "thenEvening": "{left} Then the evening is yours.",
+  "left": {
+    "fewMinutes": "Only a few minutes left.",
+    "minutes": {
+      "one": "About {n} minute left.",
+      "other": "About {n} minutes left."
+    },
+    "hours": {
+      "one": "About {n} hour left.",
+      "other": "About {n} hours left."
+    },
+    "hoursMinutes": "About {h} h {m} min left."
+  }
+}

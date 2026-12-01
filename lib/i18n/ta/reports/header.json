@@ -1,0 +1,17 @@
+{
+  "overline": "அறிக்கைகள்",
+  "titleClasses": "உங்கள் வகுப்புகளின் முன்னேற்றம்",
+  "titleStudent": "{name}-இன் முன்னேற்றம்",
+  "thisStudent": "இந்த மாணவர்",
+  "roll": "ரோல் எண் {no}",
+  "summaryAll": "{classes}, {students}",
+  "summaryOne": "{className} · {students}",
+  "classCount": {
+    "one": "{n} வகுப்பு",
+    "other": "{n} வகுப்புகள்"
+  },
+  "studentCount": {
+    "one": "{n} மாணவர்",
+    "other": "{n} மாணவர்கள்"
+  }
+}

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -25,6 +26,7 @@ class StudentView extends StatelessWidget {
       buildWhen: (a, b) => a.student != b.student || a.studentLoad != b.studentLoad || a.studentId != b.studentId || a.rostersLoad != b.rostersLoad || a.weeks != b.weeks,
       builder: (context, s) {
         final cubit = context.read<ReportsCubit>();
+        final l = context.t.reports;
         if (s.studentLoad == Load.failed) {
           return TkErrorState(message: s.studentError ?? ReportsCubit.studentErrorText, onRetry: cubit.retry);
         }
@@ -33,12 +35,17 @@ class StudentView extends StatelessWidget {
         if (s.studentId == null && s.studentLoad == Load.ready) {
           return TkEmptyState(
             art: const Icon(LucideIcons.usersRound, size: 32),
-            title: 'No students yet',
-            body: 'Students show here once they join one of your classes with its code.',
-            action: TkButton(label: 'Go to Classes', variant: TkButtonVariant.outline, icon: LucideIcons.arrowRight, onPressed: () => GoRouter.maybeOf(context)?.go('/classes')),
+            title: l.student.noStudentsTitle,
+            body: l.student.noStudentsBody,
+            action: TkButton(
+              label: l.student.goClasses,
+              variant: TkButtonVariant.outline,
+              icon: LucideIcons.arrowRight,
+              onPressed: () => GoRouter.maybeOf(context)?.go('/classes'),
+            ),
           );
         }
-        if (!current) return const TkLoading(label: 'Loading the report…');
+        if (!current) return TkLoading(label: l.page.loadingReport);
         return Refetching(
           active: s.studentLoad == Load.loading,
           child: _StudentReportBody(key: ValueKey('${r.student.id}|${r.classInfo.id}'), report: r, weeks: s.weeks),
@@ -57,6 +64,7 @@ class _StudentReportBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = report;
+    final l = context.t.reports;
     final first = firstName(r.student.name);
     final noWork = r.work.isEmpty;
     return Column(
@@ -70,8 +78,8 @@ class _StudentReportBody extends StatelessWidget {
         TkEntrance(
           index: 1,
           child: ZuroBlock(
-            overline: "Zuro's read on $first",
-            text: "Zuro's read on $first goes here: what's going well, the chapter to work on, and a practice set to match.",
+            overline: l.zuro.studentRead(name: first),
+            text: l.zuro.studentBody(name: first),
             alwaysNotConnected: true,
             resetKey: r.student.id,
           ),
@@ -83,8 +91,8 @@ class _StudentReportBody extends StatelessWidget {
             child: TkCard(
               child: TkEmptyState(
                 art: const Icon(LucideIcons.fileText, size: 30),
-                title: 'No work from $first yet',
-                body: 'Scores show here once an assignment for ${r.classInfo.name} is marked and released.',
+                title: l.student.noWorkTitle(name: first),
+                body: l.student.noWorkBody(className: r.classInfo.name),
               ),
             ),
           )
@@ -121,52 +129,59 @@ class _Kpis extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports;
     final r = report;
     final h = r.handIns;
     final standing = r.standing;
     final evening = Theme.of(context).brightness == Brightness.dark;
+    // "{done} of {total}" with the number in big mono, whichever side of it each language puts its words.
+    final (onTimeBefore, onTimeAfter) = around((v) => l.student.onTimeOf(done: v, total: h.total));
     return EvenGrid(
       children: [
         KpiTile(
-          label: 'Average',
+          label: l.kpi.average,
           figure: CountUp(value: r.average, suffix: '%'),
           footer: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DeltaLine(change: r.averageChange),
               const SizedBox(height: 2),
-              MutedLine('Class average ${tkPct(r.classAverage)}'),
+              MutedLine(l.student.classAverage(pct: tkPct(r.classAverage))),
             ],
           ),
         ),
         KpiTile(
-          label: 'Handed in on time',
+          label: l.kpi.onTime,
           figure: Text.rich(
             TextSpan(
               children: [
+                TextSpan(
+                  text: onTimeBefore,
+                  style: TkType.sans(fontSize: 22, color: tk.inkMuted),
+                ),
                 TextSpan(
                   text: '${h.onTime}',
                   style: TkType.mono(fontSize: 40, fontWeight: FontWeight.w600, color: tk.ink).copyWith(height: 1.05),
                 ),
                 TextSpan(
-                  text: ' of ${h.total}',
+                  text: onTimeAfter,
                   style: TkType.sans(fontSize: 22, color: tk.inkMuted),
                 ),
               ],
             ),
           ),
           footer: h.total == 0
-              ? MutedLine('Nothing due yet')
+              ? MutedLine(l.student.nothingDue)
               : h.late == 0 && h.missing == 0
-              ? MutedLine('Never late', icon: LucideIcons.check, color: tk.mintInk)
+              ? MutedLine(l.student.neverLate, icon: LucideIcons.check, color: tk.mintInk)
               : MutedLine(
-                  [if (h.late > 0) '${h.late} late', if (h.missing > 0) '${h.missing} missing'].join(' · '),
+                  [if (h.late > 0) l.student.late(n: h.late), if (h.missing > 0) l.student.missing(n: h.missing)].join(' · '),
                   icon: h.missing > 0 ? LucideIcons.circleAlert : LucideIcons.clock,
                   color: h.missing > 0 ? tk.danger : tk.inkMuted,
                 ),
         ),
         KpiTile(
-          label: 'Practice with Pilo',
+          label: l.student.pilo,
           figure: Row(
             children: [
               Container(
@@ -174,26 +189,26 @@ class _Kpis extends StatelessWidget {
                 height: 40,
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(color: tk.marigoldSoft, shape: BoxShape.circle),
-                child: SvgPicture.asset(TkMascots.pilo(PiloMood.hello, evening: evening), semanticsLabel: 'Pilo'),
+                child: SvgPicture.asset(TkMascots.pilo(PiloMood.hello, evening: evening), semanticsLabel: 'Pilo'), // i18n-ignore
               ),
               const SizedBox(width: 10),
               Flexible(
                 child: Text(
-                  'Not tracked yet',
+                  l.student.notTracked,
                   style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w600, color: tk.ink),
                 ),
               ),
             ],
           ),
-          footer: MutedLine('Minutes with Pilo show here once practice is tracked'),
+          footer: MutedLine(l.student.piloNote),
         ),
         KpiTile(
-          label: 'Standing in class',
+          label: l.student.standing,
           figure: Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(standing == null ? '–' : standingLabel(standing), style: TkType.display(fontSize: 32, color: tk.ink).copyWith(height: 1.1)),
           ),
-          footer: MutedLine(standing == null ? 'Not enough marks yet' : '${ordinal(standing.rank)} of ${standing.of} in ${r.classInfo.name}, by average'),
+          footer: MutedLine(standing == null ? l.student.standingNone : l.student.standingLine(rank: ordinal(standing.rank), total: standing.of, className: r.classInfo.name)),
         ),
       ],
     );
@@ -230,12 +245,13 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports;
     final r = widget.report;
     final first = firstName(r.student.name);
     final sub = [
       r.classInfo.name,
       if (r.classInfo.subject.isNotEmpty) r.classInfo.subject,
-      if (r.rollNo.isNotEmpty) 'roll ${r.rollNo}',
+      if (r.rollNo.isNotEmpty) l.header.roll(no: r.rollNo),
       if (r.email.isNotEmpty) r.email,
     ].join(' · ');
     final exporting = context.select<ExportCubit, bool>((c) => c.state.running == ExportKind.pdf);
@@ -243,13 +259,13 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
       spacing: 8,
       runSpacing: 8,
       children: [
-        TkButton(label: 'Draft a note to parents', icon: LucideIcons.mail, variant: TkButtonVariant.outline, onPressed: _toggleNote),
+        TkButton(label: l.student.draftNote, icon: LucideIcons.mail, variant: TkButtonVariant.outline, onPressed: _toggleNote),
         TkButton(
-          label: 'Report card',
+          label: l.student.card,
           icon: LucideIcons.fileText,
           variant: TkButtonVariant.outline,
           busy: exporting,
-          busyLabel: 'Making it…',
+          busyLabel: l.student.making,
           onPressed: () => context.read<ExportCubit>().exportStudentPdf(r, weeks: widget.weeks),
         ),
       ],
@@ -312,7 +328,7 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
-                                      'Zuro is drafting a note about $first',
+                                      l.student.drafting(name: first),
                                       style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.marigoldInk),
                                     ),
                                   ),
@@ -323,7 +339,7 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
                               key: const ValueKey('waiting'),
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const TkOverline('Note for parents'),
+                                TkOverline(l.student.noteTitle),
                                 const SizedBox(height: 10),
                                 const ZuroNotConnected(),
                                 const SizedBox(height: 10),
@@ -331,12 +347,12 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        "Zuro drafts the note from $first's report; you edit it before it goes to the parent contact on $first's profile.",
+                                        l.student.noteBody(name: first),
                                         style: TkType.sans(fontSize: 13, color: tk.inkMuted),
                                       ),
                                     ),
                                     const SizedBox(width: 12),
-                                    TkButton(label: 'Close', variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: _toggleNote),
+                                    TkButton(label: l.export.close, variant: TkButtonVariant.ghost, size: TkButtonSize.sm, onPressed: _toggleNote),
                                   ],
                                 ),
                               ],

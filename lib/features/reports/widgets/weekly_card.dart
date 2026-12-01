@@ -3,6 +3,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -41,6 +42,7 @@ class _WeeklyCardState extends State<WeeklyCard> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.weekly;
     final data = _data;
     final weeks = data.weekly;
     final classes = data.classes;
@@ -65,12 +67,12 @@ class _WeeklyCardState extends State<WeeklyCard> {
     ];
     final overall = ChartSeries(
       id: 'all',
-      label: 'All classes',
+      label: context.t.reports.filters.allClasses,
       values: [for (final w in weeks) w.overall],
       color: tk.ink,
       width: sel == null ? 2.5 : 2,
       opacity: sel == null ? 1 : .35,
-      endLabel: 'All',
+      endLabel: l.all,
     );
     // Dimmed lines first, the emphasised one on top.
     final series = multi ? [...classSeries.where((s) => s.id != 'c$sel'), overall, ...classSeries.where((s) => s.id == 'c$sel')] : classSeries;
@@ -80,17 +82,17 @@ class _WeeklyCardState extends State<WeeklyCard> {
     final latest = weeks.lastWhere((w) => w.overall != null, orElse: () => weeks.isEmpty ? WeeklyAverage(weekStart: DateTime(1970)) : weeks.last);
 
     List<TipRow> rows(int i) {
-      String v(double? x) => x == null ? 'No marks' : tkPct(x);
+      String v(double? x) => x == null ? l.noMarks : tkPct(x);
       final w = weeks[i];
       return [
-        if (multi) TipRow(label: 'All classes', value: v(w.overall), color: tk.paper),
+        if (multi) TipRow(label: context.t.reports.filters.allClasses, value: v(w.overall), color: tk.paper),
         for (final c in classes) TipRow(label: c.name, value: v(avgFor(w, c.id)), color: penFor(c.id).color, dash: penFor(c.id).dash),
       ];
     }
 
     return ReportSection(
-      title: 'Average over time',
-      sub: 'Weekly average on marked work',
+      title: l.title,
+      sub: l.sub,
       trailing: multi
           ? _Legend(classes: classes, selected: sel, penFor: penFor, onTap: (id) => widget.onSelectClass(id == sel ? null : id), onAll: () => widget.onSelectClass(null))
           : null,
@@ -98,7 +100,7 @@ class _WeeklyCardState extends State<WeeklyCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (weeks.isEmpty)
-            const TkEmptyState(title: 'No weeks to show', body: 'Marked work shows here week by week.', padding: EdgeInsets.all(24))
+            TkEmptyState(title: l.emptyTitle, body: l.emptyBody, padding: const EdgeInsets.all(24))
           else
             ReportLineChart(
               xLabels: labels,
@@ -106,15 +108,15 @@ class _WeeklyCardState extends State<WeeklyCard> {
               lo: range.lo,
               hi: range.hi,
               focusSeries: focus,
-              tooltipTitle: (i) => 'Week of ${shortDate(weeks[i].weekStart)}',
+              tooltipTitle: (i) => l.weekOf(date: shortDate(weeks[i].weekStart)),
               tooltipRows: rows,
               drawKey: '${data.weeks}|${weeks.first.weekStart}',
-              semanticLabel: 'Weekly average chart, ${weeks.length} weeks. Latest week ${tkPct(latest.overall)}. Use the left and right arrow keys to read each week.',
+              semanticLabel: l.chart(n: weeks.length, pct: tkPct(latest.overall)),
             ),
           const SizedBox(height: 8),
           Align(
             alignment: Alignment.centerLeft,
-            child: TkLink(label: _table ? 'Hide the numbers' : 'Show the numbers', fontSize: 13, onPressed: () => setState(() => _table = !_table)),
+            child: TkLink(label: _table ? l.hideNumbers : l.showNumbers, fontSize: 13, onPressed: () => setState(() => _table = !_table)),
           ),
           AnimatedSize(
             duration: TkMotion.of(context, TkMotion.field),
@@ -140,6 +142,7 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports;
     Widget chip({required String label, required Color color, List<double>? dash, required bool on, VoidCallback? onTap, String? semantic}) => TkPressable(
       onTap: onTap,
       semanticLabel: semantic ?? label,
@@ -168,7 +171,7 @@ class _Legend extends StatelessWidget {
       spacing: 6,
       runSpacing: 6,
       children: [
-        chip(label: 'All classes', color: tk.ink, on: selected == null, onTap: selected == null ? null : onAll),
+        chip(label: l.filters.allClasses, color: tk.ink, on: selected == null, onTap: selected == null ? null : onAll),
         for (final c in classes)
           chip(
             label: c.name,
@@ -176,7 +179,7 @@ class _Legend extends StatelessWidget {
             dash: penFor(c.id).dash,
             on: selected == c.id,
             onTap: () => onTap(c.id),
-            semantic: selected == c.id ? 'Show all classes' : 'Show ${c.name}',
+            semantic: selected == c.id ? l.weekly.showAll : l.weekly.show(className: c.name),
           ),
       ],
     );
@@ -195,6 +198,7 @@ class _WeeklyTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.weekly;
     final head = TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.inkMuted).copyWith(letterSpacing: 1.1);
     final cell = TkType.mono(fontSize: 12.5, color: tk.ink);
     Widget box(Widget child, {double width = 92}) => SizedBox(
@@ -210,8 +214,8 @@ class _WeeklyTable extends StatelessWidget {
           children: [
             Row(
               children: [
-                box(Text('WEEK OF', style: head), width: 100),
-                if (multi) box(Text('ALL', style: head)),
+                box(Text(l.colWeek, style: head), width: 100),
+                if (multi) box(Text(l.colAll, style: head)),
                 for (final c in classes) box(Text(c.name.toUpperCase(), style: head, overflow: TextOverflow.ellipsis)),
               ],
             ),

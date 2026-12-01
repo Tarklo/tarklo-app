@@ -1,0 +1,10 @@
+{
+  "classes": "Couldn't load your classes. Check your connection and try again.",
+  "overview": "Couldn't load the report. Check your connection and try again.",
+  "student": "Couldn't load this student's report. Check your connection and try again.",
+  "rosters": "Couldn't load your students. Check your connection and try again.",
+  "studentNotFound": "Couldn't find that student in your classes.",
+  "reportCards": "Couldn't make the report cards. Check your connection and try again.",
+  "file": "Couldn't save the file. Try again in a moment.",
+  "noStudents": "No students in {className} yet."
+}

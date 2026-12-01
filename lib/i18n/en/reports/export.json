@@ -1,0 +1,19 @@
+{
+  "export": "Export",
+  "exporting": "Exporting…",
+  "reportAsPdf": "Report as PDF",
+  "marksSheet": "Marks as a spreadsheet",
+  "cardAsPdf": "Report card as PDF",
+  "cardForEach": "Report card for each student",
+  "pickClass": "Pick a class",
+  "tryAgain": "Try again",
+  "close": "Close",
+  "cancel": "Cancel",
+  "whichClass": "Report cards for which class?",
+  "oneClassAtATime": "Report cards are made one class at a time, a page for each student.",
+  "making": "Making report cards for {className}",
+  "finding": "Finding the students in {className}…",
+  "progress": "{done} of {total}",
+  "savedCards": "Report cards for {className} saved as {file}",
+  "saved": "Saved {file}"
+}

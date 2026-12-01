@@ -102,9 +102,13 @@ class OnBlockButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 8)],
-              Text(
-                label,
-                style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: fg),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: fg),
+                ),
               ),
             ],
           ),

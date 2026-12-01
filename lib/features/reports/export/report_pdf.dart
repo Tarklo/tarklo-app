@@ -1,14 +1,26 @@
 // PDF exports: the overview as a summary report, and report cards (one student per page).
 // Colours come from the Tarklo day tokens; the printed mark is `tarklo-mark-ink`.
+//
+// The PDF is always in English, on purpose: the built-in PDF font has no Devanagari or Tamil
+// letters (and the `pdf` package cannot shape them), so translated words would print as blanks.
+// Helpers shared with the screen take `l: _en` and dates use the English locale. The spreadsheet
+// export (report_csv.dart) is translated, since spreadsheet apps draw every script.
 
 import 'dart:typed_data';
 
+import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:tarklo/api/api.dart';
-import 'package:tarklo/ui/ui.dart' show Tk, tkDate, tkMarks;
+import 'package:tarklo/i18n/app_locale.dart';
+import 'package:tarklo/ui/ui.dart' show Tk, tkMarks;
 
 import '../report_format.dart';
+
+final _en = AppLocale.en.strings;
+
+/// "Tue, 24 Nov", always in English.
+String _date(DateTime d) => DateFormat('EEE, d MMM', 'en_US').format(d);
 
 PdfColor _c(int argb) => PdfColor.fromInt(argb);
 final _ink = _c(Tk.ink.toARGB32());
@@ -19,11 +31,11 @@ final _cobalt = _c(Tk.cobalt.toARGB32());
 
 String _pct(double? v) => v == null ? '-' : '${v.round()}%';
 
-String _change(double? v) => v == null ? 'No earlier marks to compare' : '${changeText(v)} vs last month';
+String _change(double? v) => v == null ? 'No earlier marks to compare' : '${changeText(v, l: _en)} vs last month'; // i18n-ignore
 
 /// The overview as a summary report.
 Future<Uint8List> overviewPdf(ReportOverview o, {required String scope, String? markSvg, DateTime? now}) {
-  final doc = pw.Document(title: 'Tarklo report · $scope', creator: 'Tarklo');
+  final doc = pw.Document(title: 'Tarklo report · $scope', creator: 'Tarklo'); // i18n-ignore
   final test = o.latestTest;
   doc.addPage(
     pw.MultiPage(
@@ -31,32 +43,33 @@ Future<Uint8List> overviewPdf(ReportOverview o, {required String scope, String? 
       margin: const pw.EdgeInsets.all(36),
       footer: (context) => _footer(context, now),
       build: (context) => [
-        _header('How your classes are doing', '$scope · ${periodLabel(o.weeks)} (${o.weeks} weeks) · ${isoDate(o.from)} to ${isoDate(o.to)}', markSvg),
+        _header('How your classes are doing', '$scope · ${periodLabel(o.weeks, l: _en)} (${o.weeks} weeks) · ${isoDate(o.from)} to ${isoDate(o.to)}', markSvg), // i18n-ignore
         pw.SizedBox(height: 18),
         _figures([
-          ('Average', _pct(o.average), _change(o.averageChange)),
-          ('Handed in on time', _pct(o.onTimeRate), _change(o.onTimeChange)),
-          ('Answers marked', '${o.answersMarked}', '${o.autoMarked} marked automatically'),
-          ('Students to watch', '${o.watchlist.length}', '10+ points below their class, or dropping'),
+          ('Average', _pct(o.average), _change(o.averageChange)), // i18n-ignore
+          ('Handed in on time', _pct(o.onTimeRate), _change(o.onTimeChange)), // i18n-ignore
+          ('Answers marked', '${o.answersMarked}', '${o.autoMarked} marked automatically'), // i18n-ignore
+          ('Students to watch', '${o.watchlist.length}', '10+ points below their class, or dropping'), // i18n-ignore
         ]),
         if (o.weakestChapter != null) ...[
           pw.SizedBox(height: 14),
           pw.Text(
-            'Weakest chapter: ${o.weakestChapter!.name} at ${_pct(o.weakestChapter!.average)}'
-            '${o.weakestChapter!.className.isEmpty ? '' : ' (${o.weakestChapter!.className})'}.',
+            'Weakest chapter: ${o.weakestChapter!.name} at ${_pct(o.weakestChapter!.average)}' // i18n-ignore
+            '${o.weakestChapter!.className.isEmpty ? '' : ' (${o.weakestChapter!.className})'}.', // i18n-ignore
             style: pw.TextStyle(fontSize: 11, color: _ink),
           ),
         ],
-        _section('Weekly average'),
+        _section('Weekly average'), // i18n-ignore
         _table(
           ['Week starting', 'All classes', for (final c in o.classes) c.name],
           [
-            for (final w in o.weekly) [shortDate(w.weekStart), _pct(w.overall), for (final c in o.classes) _pct(w.byClass.where((b) => b.classId == c.id).firstOrNull?.average)],
+            for (final w in o.weekly)
+              [shortDate(w.weekStart, locale: 'en_US'), _pct(w.overall), for (final c in o.classes) _pct(w.byClass.where((b) => b.classId == c.id).firstOrNull?.average)],
           ],
         ),
-        _section('By chapter'),
+        _section('By chapter'), // i18n-ignore
         if (o.chapters.isEmpty)
-          _muted11('No chapters yet.')
+          _muted11('No chapters yet.') // i18n-ignore
         else
           _table(
             ['Chapter', 'Average', 'Answers'],
@@ -64,7 +77,7 @@ Future<Uint8List> overviewPdf(ReportOverview o, {required String scope, String? 
               for (final c in o.chapters) [c.name, _pct(c.average), '${c.answered}'],
             ],
           ),
-        _section('By question type'),
+        _section('By question type'), // i18n-ignore
         _table(
           ['Type', 'Average'],
           [
@@ -72,8 +85,8 @@ Future<Uint8List> overviewPdf(ReportOverview o, {required String scope, String? 
           ],
         ),
         if (test != null) ...[
-          _section('Score spread: ${test.title}'),
-          _muted11('${test.className} · due ${tkDate(test.dueAt)} · ${test.scores.length} marked · average ${_pct(meanOf(test.scores))}'),
+          _section('Score spread: ${test.title}'), // i18n-ignore
+          _muted11('${test.className} · due ${_date(test.dueAt)} · ${test.scores.length} marked · average ${_pct(meanOf(test.scores))}'), // i18n-ignore
           pw.SizedBox(height: 6),
           _table(
             ['Band', for (var i = 0; i < 10; i++) i == 9 ? '90-100' : '${i * 10}-${i * 10 + 9}'],
@@ -82,9 +95,9 @@ Future<Uint8List> overviewPdf(ReportOverview o, {required String scope, String? 
             ],
           ),
         ],
-        _section('Students who need a look'),
+        _section('Students who need a look'), // i18n-ignore
         if (o.watchlist.isEmpty)
-          _muted11('Nobody is 10 points below their class or dropping.')
+          _muted11('Nobody is 10 points below their class or dropping.') // i18n-ignore
         else
           _table(
             ['Student', 'Class', 'Average', 'Down', 'Weakest chapter'],
@@ -100,7 +113,7 @@ Future<Uint8List> overviewPdf(ReportOverview o, {required String scope, String? 
 
 /// Report cards: each student starts on a new page.
 Future<Uint8List> reportCardsPdf(List<StudentReport> reports, {required int weeks, String? markSvg, DateTime? now}) {
-  final doc = pw.Document(title: 'Tarklo report cards', creator: 'Tarklo');
+  final doc = pw.Document(title: 'Tarklo report cards', creator: 'Tarklo'); // i18n-ignore
   for (final r in reports) {
     doc.addPage(
       pw.MultiPage(pageFormat: PdfPageFormat.a4, margin: const pw.EdgeInsets.all(36), footer: (context) => _footer(context, now), build: (context) => _card(r, weeks, markSvg)),
@@ -116,30 +129,34 @@ List<pw.Widget> _card(StudentReport r, int weeks, String? markSvg) {
   return [
     _header(
       r.student.name,
-      '${r.classInfo.name}${r.classInfo.subject.isEmpty ? '' : ' · ${r.classInfo.subject}'}${r.rollNo.isEmpty ? '' : ' · roll ${r.rollNo}'} · ${periodLabel(weeks)} ($weeks weeks)',
+      '${r.classInfo.name}${r.classInfo.subject.isEmpty ? '' : ' · ${r.classInfo.subject}'}${r.rollNo.isEmpty ? '' : ' · roll ${r.rollNo}'} · ${periodLabel(weeks, l: _en)} ($weeks weeks)', // i18n-ignore
       markSvg,
-      overline: 'Report card',
+      overline: 'Report card', // i18n-ignore
     ),
     pw.SizedBox(height: 18),
     _figures([
-      ('Average', _pct(r.average), 'Class ${_pct(r.classAverage)}'),
-      ('Change', r.averageChange == null ? '-' : changeText(r.averageChange!), 'vs last month'),
-      ('Handed in on time', '${h.onTime} of ${h.total}', handInNote.isEmpty ? 'Never late' : handInNote),
-      ('Standing', standing == null ? '-' : standingLabel(standing), standing == null ? 'Not enough marks yet' : '${ordinal(standing.rank)} of ${standing.of} by average'),
+      ('Average', _pct(r.average), 'Class ${_pct(r.classAverage)}'), // i18n-ignore
+      ('Change', r.averageChange == null ? '-' : changeText(r.averageChange!, l: _en), 'vs last month'), // i18n-ignore
+      ('Handed in on time', '${h.onTime} of ${h.total}', handInNote.isEmpty ? 'Never late' : handInNote), // i18n-ignore
+      (
+        'Standing', // i18n-ignore
+        standing == null ? '-' : standingLabel(standing, l: _en),
+        standing == null ? 'Not enough marks yet' : '${ordinal(standing.rank, l: _en)} of ${standing.of} by average', // i18n-ignore
+      ),
     ]),
-    _section('Every piece of work'),
+    _section('Every piece of work'), // i18n-ignore
     if (r.work.isEmpty)
-      _muted11('No marked work yet.')
+      _muted11('No marked work yet.') // i18n-ignore
     else
       _table(
         ['Assignment', 'Due', 'Score', 'Class', 'Handed in'],
         [
-          for (final w in r.work.reversed) [w.title, w.dueAt == null ? '-' : tkDate(w.dueAt!), _pct(w.percent), _pct(w.classAverage), statusLabel(w.status)],
+          for (final w in r.work.reversed) [w.title, w.dueAt == null ? '-' : _date(w.dueAt!), _pct(w.percent), _pct(w.classAverage), statusLabel(w.status, l: _en)],
         ],
       ),
-    _section('By chapter'),
+    _section('By chapter'), // i18n-ignore
     if (r.chapters.isEmpty)
-      _muted11('No chapters yet.')
+      _muted11('No chapters yet.') // i18n-ignore
     else
       _table(
         ['Chapter', 'Score', 'Class'],
@@ -147,9 +164,9 @@ List<pw.Widget> _card(StudentReport r, int weeks, String? markSvg) {
           for (final c in r.chapters) [c.name, _pct(c.percent), _pct(c.classAverage)],
         ],
       ),
-    _section('Where marks are lost'),
+    _section('Where marks are lost'), // i18n-ignore
     if (r.lostMarks.isEmpty)
-      _muted11('No marks lost yet.')
+      _muted11('No marks lost yet.') // i18n-ignore
     else
       _table(
         ['Question type', 'Marks lost', 'Out of'],
@@ -160,7 +177,9 @@ List<pw.Widget> _card(StudentReport r, int weeks, String? markSvg) {
   ];
 }
 
-pw.Widget _header(String title, String sub, String? markSvg, {String overline = 'Reports'}) => pw.Row(
+const _reportsOverline = 'Reports'; // i18n-ignore
+
+pw.Widget _header(String title, String sub, String? markSvg, {String overline = _reportsOverline}) => pw.Row(
   crossAxisAlignment: pw.CrossAxisAlignment.start,
   children: [
     pw.Expanded(
@@ -244,7 +263,7 @@ pw.Widget _table(List<String> headers, List<List<String>> rows) => pw.TableHelpe
 pw.Widget _footer(pw.Context context, DateTime? now) => pw.Row(
   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
   children: [
-    pw.Text('Made with Tarklo · ${tkDate(now ?? DateTime.now())}', style: pw.TextStyle(fontSize: 8, color: _muted)),
-    pw.Text('Page ${context.pageNumber} of ${context.pagesCount}', style: pw.TextStyle(fontSize: 8, color: _muted)),
+    pw.Text('Made with Tarklo · ${_date(now ?? DateTime.now())}', style: pw.TextStyle(fontSize: 8, color: _muted)), // i18n-ignore
+    pw.Text('Page ${context.pageNumber} of ${context.pagesCount}', style: pw.TextStyle(fontSize: 8, color: _muted)), // i18n-ignore
   ],
 );

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
@@ -36,21 +37,23 @@ class _ClassViewState extends State<ClassView> {
           a.overview != b.overview || a.contextOverview != b.contextOverview || a.overviewLoad != b.overviewLoad || a.classId != b.classId || a.classes != b.classes,
       builder: (context, s) {
         final cubit = context.read<ReportsCubit>();
+        final l = context.t.reports;
         final o = s.overview;
         if (s.overviewLoad == Load.failed) {
           return TkErrorState(message: s.overviewError ?? ReportsCubit.overviewErrorText, onRetry: cubit.retry);
         }
-        if (o == null) return const TkLoading(label: 'Loading the report…');
+        if (o == null) return TkLoading(label: l.page.loadingReport);
         final refetching = s.overviewLoad == Load.loading;
         if (overviewIsEmpty(o)) {
-          final scope = s.selectedClass == null ? '' : ' in ${s.selectedClass!.name}';
+          final className = s.selectedClass?.name;
+          final period = periodPhrase(s.weeks);
           return Refetching(
             active: refetching,
             child: TkEmptyState(
               art: const Icon(LucideIcons.chartColumn, size: 32),
-              title: 'Reports fill in once marks are released',
-              body: 'Nothing has been marked$scope ${periodPhrase(s.weeks)}. Release marks from an assignment, or look further back.',
-              action: s.weeks < 26 ? TkButton(label: 'Show the last 6 months', variant: TkButtonVariant.outline, onPressed: () => cubit.selectWeeks(26)) : null,
+              title: l.empty.title,
+              body: className == null ? l.empty.body(period: period) : l.empty.bodyIn(className: className, period: period),
+              action: s.weeks < 26 ? TkButton(label: l.empty.showSixMonths, variant: TkButtonVariant.outline, onPressed: () => cubit.selectWeeks(26)) : null,
             ),
           );
         }
@@ -61,48 +64,49 @@ class _ClassViewState extends State<ClassView> {
 
   Widget _content(BuildContext context, ReportsState s, ReportOverview o) {
     final cubit = context.read<ReportsCubit>();
+    final l = context.t.reports;
     final focus = o.chapters.where((c) => c.bankId == _focusBankId).firstOrNull;
     final weak = o.weakestChapter;
     final allScope = s.classId == null;
 
     final String overline, text;
+    final z = l.zuro;
     if (focus != null) {
-      overline = 'Zuro · ${focus.name}';
-      text =
-          '${focus.name} averages ${tkPct(focus.average)} over ${tkCount(focus.answered, 'answer', 'answers')}'
-          '${allScope ? '' : ' in ${s.selectedClass?.name ?? ''}'}. Zuro can make a short practice set on it, easiest questions first.';
+      overline = z.focusOverline(name: focus.name);
+      text = allScope
+          ? z.focusAll(name: focus.name, pct: tkPct(focus.average), n: focus.answered)
+          : z.focusIn(name: focus.name, pct: tkPct(focus.average), n: focus.answered, className: s.selectedClass?.name ?? '');
     } else if (weak != null) {
-      overline = 'Weakest chapter';
-      final where = allScope && weak.className.isNotEmpty ? ' (${weak.className})' : '';
-      text =
-          '${allScope ? 'Across your classes' : 'In ${s.selectedClass?.name ?? weak.className}'}, ${weak.name} is the weakest chapter at ${tkPct(weak.average)}$where. '
-          'Zuro can make a short practice set on it before the next test.';
+      overline = z.weakest;
+      text = allScope
+          ? (weak.className.isNotEmpty ? z.weakAllIn(name: weak.name, pct: tkPct(weak.average), className: weak.className) : z.weakAll(name: weak.name, pct: tkPct(weak.average)))
+          : z.weakIn(className: s.selectedClass?.name ?? weak.className, name: weak.name, pct: tkPct(weak.average));
     } else {
-      overline = 'Weakest chapter';
-      text = 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.';
+      overline = z.weakest;
+      text = z.none;
     }
 
     final kpis = EvenGrid(
       children: [
         KpiTile(
-          label: allScope ? 'Average' : 'Class average',
+          label: allScope ? l.kpi.average : l.kpi.classAverage,
           figure: CountUp(value: o.average, suffix: '%'),
           footer: DeltaLine(change: o.averageChange),
         ),
         KpiTile(
-          label: 'Handed in on time',
+          label: l.kpi.onTime,
           figure: CountUp(value: o.onTimeRate, suffix: '%'),
           footer: DeltaLine(change: o.onTimeChange),
         ),
         KpiTile(
-          label: 'Answers marked',
+          label: l.kpi.answersMarked,
           figure: CountUp(value: o.answersMarked.toDouble()),
-          footer: MutedLine('${o.autoMarked} marked for you automatically', icon: LucideIcons.check),
+          footer: MutedLine(l.kpi.autoMarked(count: o.autoMarked), icon: LucideIcons.check),
         ),
         KpiTile(
-          label: 'Students to watch',
+          label: l.kpi.toWatch,
           figure: CountUp(value: o.watchlist.length.toDouble()),
-          footer: MutedLine(o.watchlist.isEmpty ? 'Everyone is keeping up' : '10+ points below class, or dropping'),
+          footer: MutedLine(o.watchlist.isEmpty ? l.kpi.keepingUp : l.kpi.watchRule),
         ),
       ],
     );

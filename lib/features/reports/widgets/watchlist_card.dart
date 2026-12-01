@@ -4,6 +4,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'chart_bits.dart';
@@ -20,13 +21,14 @@ class WatchlistCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.watchlist;
     return ReportSection(
-      title: 'Students who need a look',
-      sub: '10 or more points below their class, or dropping over recent work',
+      title: l.title,
+      sub: l.sub,
       child: students.isEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(vertical: 18),
-              child: MutedLine('Nobody needs a look right now. No one is 10 points below their class or dropping.', icon: LucideIcons.check, color: tk.mintInk),
+              child: MutedLine(l.none, icon: LucideIcons.check, color: tk.mintInk),
             )
           : LayoutBuilder(
               builder: (context, c) {
@@ -60,17 +62,18 @@ class _HeadRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget h(String t, {double? w, TextAlign align = TextAlign.left}) {
-      final label = Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 8), child: TkOverline(t));
+    final l = context.t.reports.watchlist;
+    Widget h(String text, {double? w, TextAlign align = TextAlign.left}) {
+      final label = Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 8), child: TkOverline(text));
       return w == null ? Expanded(child: label) : SizedBox(width: w, child: label);
     }
 
     return Row(
       children: [
-        h('Student'),
-        h('Average', w: _wAvg),
-        h('Trend', w: _wTrend),
-        h('Weakest', w: _wWeak),
+        h(l.student),
+        h(l.average, w: _wAvg),
+        h(l.trend, w: _wTrend),
+        h(l.weakest, w: _wWeak),
         const SizedBox(width: _wAct),
       ],
     );
@@ -99,6 +102,7 @@ class _WatchRowState extends State<_WatchRow> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.watchlist;
     final s = widget.s;
     final drop = s.drop.round();
     return DecoratedBox(
@@ -121,7 +125,7 @@ class _WatchRowState extends State<_WatchRow> {
                         onTap: widget.onOpen,
                         focusRadius: 10,
                         pressScale: .98,
-                        semanticLabel: "Open ${s.student.name}'s report",
+                        semanticLabel: l.openReport(name: s.student.name),
                         builder: (context, st) => Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -155,7 +159,7 @@ class _WatchRowState extends State<_WatchRow> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Semantics(
-                      label: 'Average ${tkPct(s.average)}, down $drop points',
+                      label: l.avgLabel(pct: tkPct(s.average), n: drop),
                       excludeSemantics: true,
                       child: Row(
                         children: [
@@ -178,7 +182,7 @@ class _WatchRowState extends State<_WatchRow> {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Semantics(
-                        label: 'Trend ${s.trend.map((v) => tkPct(v)).join(', ')}',
+                        label: l.trendLabel(values: s.trend.map((v) => tkPct(v)).join(', ')),
                         child: Sparkline(values: s.trend),
                       ),
                     ),
@@ -242,11 +246,12 @@ class _PracticeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.watchlist;
     final busy = state == MascotState.working;
     final waiting = state == MascotState.waiting;
     return TkPressable(
       onTap: busy ? null : onTap,
-      semanticLabel: 'Make a practice set',
+      semanticLabel: l.makePractice,
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, const Duration(milliseconds: 200)),
         height: 34,
@@ -263,7 +268,7 @@ class _PracticeButton extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                busy ? 'Zuro is on it' : 'Practice set',
+                busy ? l.working : l.practice,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: busy || waiting ? tk.marigoldInk : tk.ink),

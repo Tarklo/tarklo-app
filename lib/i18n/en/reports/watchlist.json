@@ -1,0 +1,18 @@
+{
+  "title": "Students who need a look",
+  "sub": "10 or more points below their class, or dropping over recent work",
+  "none": "Nobody needs a look right now. No one is 10 points below their class or dropping.",
+  "student": "Student",
+  "average": "Average",
+  "trend": "Trend",
+  "weakest": "Weakest",
+  "openReport": "Open {name}'s report",
+  "avgLabel": {
+    "one": "Average {pct}, down {n} point",
+    "other": "Average {pct}, down {n} points"
+  },
+  "trendLabel": "Trend {values}",
+  "practice": "Practice set",
+  "working": "Zuro is on it",
+  "makePractice": "Make a practice set"
+}

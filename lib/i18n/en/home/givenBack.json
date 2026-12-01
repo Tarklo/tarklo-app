@@ -1,0 +1,20 @@
+{
+  "overline": "Given back this week",
+  "none": "Objective answers are marked for you as they come in. The time adds up here.",
+  "evening": {
+    "one": "One whole evening, from {n} answer marked for you.",
+    "other": "One whole evening, from {n} answers marked for you."
+  },
+  "from": {
+    "one": "From {n} answer marked for you.",
+    "other": "From {n} answers marked for you."
+  },
+  "chart": "Answers marked for you each day: {summary}",
+  "today": "Today",
+  "todayLower": "today",
+  "tip": {
+    "one": "{day} · {n} answer marked for you",
+    "other": "{day} · {n} answers marked for you"
+  },
+  "letters": ["M", "T", "W", "T", "F", "S", "S"]
+}

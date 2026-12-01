@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 
 import '../report_format.dart';
 import 'reports_state.dart';
@@ -20,11 +21,11 @@ class ReportsCubit extends Cubit<ReportsState> {
   int _studentToken = 0;
   Future<void>? _rosterFuture;
 
-  static const classesErrorText = "Couldn't load your classes. Check your connection and try again.";
-  static const overviewErrorText = "Couldn't load the report. Check your connection and try again.";
-  static const studentErrorText = "Couldn't load this student's report. Check your connection and try again.";
-  static const rostersErrorText = "Couldn't load your students. Check your connection and try again.";
-  static const studentNotFoundText = "Couldn't find that student in your classes.";
+  static String get classesErrorText => t.reports.errors.classes;
+  static String get overviewErrorText => t.reports.errors.overview;
+  static String get studentErrorText => t.reports.errors.student;
+  static String get rostersErrorText => t.reports.errors.rosters;
+  static String get studentNotFoundText => t.reports.errors.studentNotFound;
 
   TarkloApi get api => _api;
 
@@ -139,7 +140,7 @@ class ReportsCubit extends Cubit<ReportsState> {
 
   // ---------------------------------------------------------------------------
 
-  String _key(int? classId, int weeks) => '${classId ?? 'all'}|$weeks';
+  String _key(int? classId, int weeks) => '${classId ?? 'all'}|$weeks'; // i18n-ignore
 
   Future<void> _loadClasses() async {
     emit(state.copyWith(classesLoad: Load.loading, classesError: () => null));

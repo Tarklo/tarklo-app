@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../state/reports_cubit.dart';
@@ -67,9 +68,10 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
     return BlocBuilder<ReportsCubit, ReportsState>(
       buildWhen: (a, b) => a.student != b.student || a.studentId != b.studentId || a.rosters != b.rosters || a.classes != b.classes,
       builder: (context, s) {
+        final l = context.t.reports.picker;
         final r = s.student?.student.id == s.studentId ? s.student : null;
         final entry = s.studentEntry;
-        final name = r?.student.name ?? entry?.student.name ?? 'Pick a student';
+        final name = r?.student.name ?? entry?.student.name ?? l.pick;
         final initials = r?.student.initials ?? entry?.student.initials;
         final cls = r?.classInfo.name ?? s.classById(s.studentClassId)?.name;
         return CompositedTransformTarget(
@@ -82,7 +84,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
               trailingNote: cls,
               open: _open,
               onTap: _toggle,
-              semanticLabel: 'Choose a student. Now showing $name',
+              semanticLabel: l.label(name: name),
               leading: initials == null
                   ? Container(
                       width: 34,
@@ -100,6 +102,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
 
   Widget _overlay(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.picker;
     final a = CurvedAnimation(parent: _c, curve: TkMotion.spring, reverseCurve: Curves.easeIn);
     return Stack(
       children: [
@@ -142,12 +145,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
                       children: [
                         Padding(
                           padding: const EdgeInsets.fromLTRB(2, 2, 2, 6),
-                          child: TkSearchField(
-                            controller: _search,
-                            focusNode: _searchFocus,
-                            hint: 'Find a student',
-                            onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
-                          ),
+                          child: TkSearchField(controller: _search, focusNode: _searchFocus, hint: l.find, onChanged: (v) => setState(() => _query = v.trim().toLowerCase())),
                         ),
                         Flexible(child: BlocBuilder<ReportsCubit, ReportsState>(builder: (context, s) => _list(context, s))),
                       ],
@@ -164,6 +162,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
 
   Widget _list(BuildContext context, ReportsState s) {
     final tk = context.tk;
+    final l = context.t.reports.picker;
     final cubit = context.read<ReportsCubit>();
     if (s.rostersLoad == Load.failed) {
       return TkErrorState(message: s.rostersError ?? ReportsCubit.rostersErrorText, onRetry: () => cubit.loadRosters(force: true), padding: const EdgeInsets.all(16));
@@ -187,7 +186,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
                 await _close();
                 cubit.openStudent(st.student.id, classId: c.id);
               },
-              semanticLabel: '${st.student.name}, ${c.name}',
+              semanticLabel: l.item(name: st.student.name, className: c.name),
               focusRadius: 9,
               pressScale: .98,
               builder: (context, p) => AnimatedContainer(
@@ -205,7 +204,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
                         style: TkType.sans(fontSize: 14, fontWeight: current ? FontWeight.w600 : FontWeight.w400, color: current ? tk.cobalt : tk.ink),
                       ),
                     ),
-                    if (watched.contains('${c.id}|${st.student.id}')) Text('to watch', style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                    if (watched.contains('${c.id}|${st.student.id}')) Text(l.toWatch, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                     if (current) ...[const SizedBox(width: 6), Icon(LucideIcons.check, size: 16, color: tk.cobalt)],
                   ],
                 ),
@@ -219,7 +218,10 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
       final none = s.rosters.values.every((l) => l.isEmpty);
       return Padding(
         padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
-        child: Text(none ? 'No students have joined your classes yet.' : 'No one matches "$_query".', style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+        child: Text(
+          none ? l.none : l.noMatch(query: _query),
+          style: TkType.sans(fontSize: 13, color: tk.inkMuted),
+        ),
       );
     }
     return ListView(shrinkWrap: true, padding: EdgeInsets.zero, children: groups);

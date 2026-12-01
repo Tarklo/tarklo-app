@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../i18n/app_locale.dart';
 import '../../ui/ui.dart';
 import 'state/export_cubit.dart';
 import 'state/reports_cubit.dart';
@@ -120,17 +121,18 @@ class _Body extends StatelessWidget {
       buildWhen: (a, b) => a.classesLoad != b.classesLoad || a.view != b.view || a.classes != b.classes,
       builder: (context, s) {
         final cubit = context.read<ReportsCubit>();
+        final l = context.t.reports.page;
         final Widget content;
         if (s.classesLoad == Load.failed) {
           content = TkErrorState(message: s.classesError ?? ReportsCubit.classesErrorText, onRetry: cubit.retry);
         } else if (s.classesLoad != Load.ready) {
-          content = const TkLoading(label: 'Loading your reports…');
+          content = TkLoading(label: l.loading);
         } else if (s.classes.isEmpty) {
           content = TkEmptyState(
             art: const Icon(LucideIcons.usersRound, size: 32),
-            title: 'No classes yet',
-            body: 'Reports fill in once you have a class and its marked work. Start with a class.',
-            action: TkButton(label: 'Create a class', icon: LucideIcons.plus, onPressed: () => GoRouter.maybeOf(context)?.go('/classes')),
+            title: l.emptyTitle,
+            body: l.emptyBody,
+            action: TkButton(label: l.createClass, icon: LucideIcons.plus, onPressed: () => GoRouter.maybeOf(context)?.go('/classes')),
           );
         } else {
           content = s.view == ReportsView.student ? const StudentView() : const ClassView();

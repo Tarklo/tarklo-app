@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/features/doubts/state/doubts_cubit.dart';
 import 'package:tarklo/features/doubts/teacher_doubts_page.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import 'doubts_fakes.dart';
@@ -101,4 +102,60 @@ void main() {
     expect(find.text(DoubtsCubit.loadErrorText), findsOneWidget);
     expect(find.text('Try again'), findsOneWidget);
   });
+
+  for (final lang in const [AppLocale.hi, AppLocale.mr, AppLocale.ta]) {
+    group('in ${lang.name}', () {
+      setUp(() {
+        configurePlurals();
+        LocaleSettings.setLocaleSync(lang);
+      });
+      tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+
+      for (final size in const [Size(1440, 1400), Size(820, 2400), Size(380, 2400)]) {
+        testWidgets('the inbox and groups speak ${lang.name} without overflow at ${size.width.toInt()}px', (tester) async {
+          await pumpDoubts(tester, standardServer(), size: size);
+          expect(tester.takeException(), isNull);
+          final l = lang.strings.doubts;
+          expect(find.text(l.page.title), findsOneWidget);
+          expect(find.text(l.groups.title), findsOneWidget);
+          expect(find.text(l.inbox.title), findsOneWidget);
+          expect(find.text(l.groups.replyMany(n: 2)), findsOneWidget);
+          expect(find.text(l.labels.kind.extension), findsOneWidget);
+          expect(find.text(l.summary.hear), findsOneWidget);
+          expect(find.text('Where they’re stuck'), findsNothing);
+          expect(find.text('Inbox'), findsNothing);
+        });
+      }
+
+      testWidgets('an opened doubt, the reply-all box and the answered tab speak ${lang.name}', (tester) async {
+        final l = lang.strings.doubts;
+        await pumpDoubts(tester, standardServer(), size: const Size(1440, 2400));
+        await tester.tap(find.text('Why is it 2 A?').first);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text(l.detail.reply), findsOneWidget);
+        expect(find.text(l.common.draft), findsOneWidget);
+        expect(find.text(l.detail.piloHint(hint: 1)), findsOneWidget);
+        await tester.tap(find.text(l.common.draft));
+        await tester.pumpAndSettle();
+        expect(find.textContaining(l.common.draftNotConnected), findsOneWidget);
+        await tester.tap(find.text(l.groups.replyMany(n: 2)));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.enterText(find.byType(TextField).last, 'x');
+        await tester.pump();
+        expect(find.text(l.replyAll.sendMany(n: 2)), findsOneWidget);
+        await tester.tap(find.text(l.inbox.answeredCount(n: 1)));
+        await tester.pumpAndSettle();
+        expect(find.text(l.labels.status.answered), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a failed load shows the error line in ${lang.name}', (tester) async {
+        final l = lang.strings.doubts;
+        await pumpDoubts(tester, standardServer(extra: {'GET /doubts/groups': (_) => const Fail.offline()}));
+        expect(find.text(l.errors.load), findsOneWidget);
+      });
+    });
+  }
 }

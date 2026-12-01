@@ -1,0 +1,23 @@
+{
+  "overline": "कल · {date}",
+  "empty": "टाइमटेबल में कुछ नहीं है। कोई सत्र तय करें तो उसे कक्षा से जोड़ें।",
+  "openClasses": "कक्षाएँ खोलें",
+  "more": "कक्षाओं में {n} और",
+  "rowLabel": "{time}, {label}, {title}। कक्षा खोलें",
+  "rowLabelReady": "{time}, {label}, {title}, {material} तैयार। कक्षा खोलें",
+  "headline": {
+    "none": "कल कोई कक्षा नहीं",
+    "allReady": {
+      "one": "{n} कक्षा, तैयार",
+      "other": "{n} कक्षाएँ, सब तैयार"
+    },
+    "toPrepare": {
+      "one": "{n} कक्षा की तैयारी बाकी",
+      "other": "{n} कक्षाओं की तैयारी बाकी"
+    },
+    "someReady": {
+      "one": "{n} कक्षा, {ready} तैयार",
+      "other": "{n} कक्षाएँ, {ready} तैयार"
+    }
+  }
+}

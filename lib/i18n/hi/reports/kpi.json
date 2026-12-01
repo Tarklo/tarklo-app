@@ -1,0 +1,18 @@
+{
+  "average": "औसत",
+  "classAverage": "कक्षा का औसत",
+  "onTime": "समय पर जमा किया",
+  "answersMarked": "जाँचे गए उत्तर",
+  "toWatch": "ध्यान देने वाले छात्र",
+  "autoMarked": "{count} आपके लिए अपने आप जाँचे गए",
+  "keepingUp": "सब ठीक चल रहे हैं",
+  "watchRule": "कक्षा से 10+ अंक नीचे, या गिरावट में",
+  "noEarlier": "तुलना के लिए पहले के अंक नहीं हैं",
+  "noChange": "कोई बदलाव नहीं",
+  "noChangeNote": "{note} कोई बदलाव नहीं",
+  "vsLastMonth": "पिछले महीने की तुलना में",
+  "points": {
+    "one": "{sign}{n} अंक",
+    "other": "{sign}{n} अंक"
+  }
+}

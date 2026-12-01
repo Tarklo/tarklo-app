@@ -1,0 +1,19 @@
+{
+  "morning": "सुप्रभात",
+  "afternoon": "नमस्कार",
+  "evening": "शुभ संध्या",
+  "named": "{part}, {name}।",
+  "plain": "{part}।",
+  "deskSetup": {
+    "lead": "चलिए,",
+    "marked": "आपका सेटअप कर लें।"
+  },
+  "deskClear": {
+    "lead": "आपका डेस्क",
+    "marked": "साफ़ है।"
+  },
+  "deskBusy": {
+    "lead": "चलिए,",
+    "marked": "डेस्क साफ़ करें।"
+  }
+}

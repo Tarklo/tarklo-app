@@ -3,22 +3,17 @@
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 class ZuroBlock extends StatefulWidget {
-  const ZuroBlock({
-    super.key,
-    required this.overline,
-    required this.text,
-    this.actionLabel = 'Make a practice set',
-    this.actionEnabled = true,
-    this.alwaysNotConnected = false,
-    this.resetKey,
-  });
+  const ZuroBlock({super.key, required this.overline, required this.text, this.actionLabel, this.actionEnabled = true, this.alwaysNotConnected = false, this.resetKey});
 
   final String overline;
   final String text;
-  final String actionLabel;
+
+  /// The button's words; "Make a practice set" when null.
+  final String? actionLabel;
   final bool actionEnabled;
 
   /// The slot itself needs Zuro (a read the server leaves null), so say so up front.
@@ -60,6 +55,7 @@ class _ZuroBlockState extends State<ZuroBlock> {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
+    final l = context.t.reports.zuro;
     final working = _mascot == MascotState.working;
     final mascot = Container(
       width: 62,
@@ -79,7 +75,7 @@ class _ZuroBlockState extends State<ZuroBlock> {
         _Swap(
           id: working ? 'working' : widget.text,
           child: Text(
-            working ? 'Asking Zuro…' : widget.text,
+            working ? l.asking : widget.text,
             style: TkType.sans(fontSize: 15, color: tk.onMarigold).copyWith(height: 22 / 15),
           ),
         ),
@@ -97,11 +93,11 @@ class _ZuroBlockState extends State<ZuroBlock> {
       ],
     );
     final button = TkButton(
-      label: widget.actionLabel,
+      label: widget.actionLabel ?? l.action,
       icon: LucideIcons.filePlus,
       variant: TkButtonVariant.ink,
       busy: working,
-      busyLabel: 'Asking Zuro…',
+      busyLabel: l.asking,
       onPressed: widget.actionEnabled ? _ask : null,
     );
     return TkBlock(

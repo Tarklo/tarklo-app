@@ -1,0 +1,33 @@
+{
+  "overline": "Doubts from Pilo",
+  "empty": "When Pilo can't settle a student's question with hints, the doubt comes to you here.",
+  "open": "Open Doubts",
+  "faceLabel": "Open {name}'s doubts",
+  "headline": {
+    "none": "No open doubts",
+    "fromStudents": {
+      "one": "{n} open doubt from your students",
+      "other": "{n} open doubts from your students"
+    },
+    "whoName": "{name}",
+    "whoCount": {
+      "one": "{n} student",
+      "other": "{n} students"
+    },
+    "inClass": "{who} in {className}",
+    "hasOne": "{who} has a doubt",
+    "hasMany": "{who} have doubts",
+    "askedQ": "{who} asked about Q{q}",
+    "askedTitle": "{who} asked about {title}",
+    "sameQuestion": "the same question"
+  },
+  "meter": {
+    "total": {
+      "one": "{n} open doubt",
+      "other": "{n} open doubts"
+    },
+    "onTitle": "{total}, on {title}",
+    "fromClass": "{n} of {total} are from {className}",
+    "onPlace": "{n} of {total} are on {place}"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Reports fill in once marks are released",
+  "body": "Nothing has been marked {period}. Release marks from an assignment, or look further back.",
+  "bodyIn": "Nothing has been marked in {className} {period}. Release marks from an assignment, or look further back.",
+  "showSixMonths": "Show the last 6 months"
+}

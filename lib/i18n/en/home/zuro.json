@@ -1,0 +1,20 @@
+{
+  "questionTonight": "What should we make tonight?",
+  "questionToday": "What should we make today?",
+  "open": "Open Zuro",
+  "ask": "Ask Zuro: {label}",
+  "hint": "Ask, or attach a student, paper or file",
+  "send": "Send to Zuro",
+  "suggest": {
+    "recap": "A 10-minute recap on {chapter}",
+    "recapFor": "A 10-minute recap on {chapter} for {className}",
+    "feedback": "Feedback drafts for {title}",
+    "warmUp": "A warm-up quiz for {title}",
+    "reportCard": "Report card for {name}",
+    "defaults": [
+      "A 10-question practice set",
+      "A unit test from my banks",
+      "Report cards for a class"
+    ]
+  }
+}
