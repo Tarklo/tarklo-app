@@ -1,4 +1,4 @@
-// The bell's panel (tarklo-design previews/wireframes/desktop/common/notifications.html): a title
+// The bell's panel (tarklo-design wireframes/desktop/common/notifications.html): a title
 // with how many are new, Mark all read, help and settings; tabs for All, Needs you (To do) and
 // From Zuro (From Pilo); the list grouped by day; See older and Quiet until 7 am underneath. The ?
 // button swaps the list for "What these mean".

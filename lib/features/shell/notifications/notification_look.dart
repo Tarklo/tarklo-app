@@ -1,5 +1,5 @@
 // How each kind of notification looks in the bell, for a teacher or a student
-// (tarklo-design previews/wireframes/desktop/common/notifications.html).
+// (tarklo-design wireframes/desktop/common/notifications.html).
 //
 // Colours carry the kind: Zuro or Pilo (the mascot on marigold), needs you (coral, teachers
 // only), work in (cobalt), schedule or good news (mint), class activity (sunk). The student side

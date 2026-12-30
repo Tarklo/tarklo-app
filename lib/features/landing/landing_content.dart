@@ -1,11 +1,11 @@
 // Copy and scripted illustrations for the public landing page (/welcome).
 //
 // The page uses no API. Everything here is marketing copy from the wireframe
-// (tarklo-design/previews/wireframes/desktop/common/landing.html). The chats and the
+// (tarklo-design/wireframes/desktop/common/landing.html). The chats and the
 // Pilo demo are marketing illustrations played from these scripts; they are not live AI.
 //
 // Before shipping, confirm [heroClaims] and fill the footer's [pendingFooterColumns]
-// (previews/README.md, WireframeDesktopCommonLanding).
+// (wireframes/README.md, WireframeDesktopCommonLanding).
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:tarklo/i18n/app_locale.dart';

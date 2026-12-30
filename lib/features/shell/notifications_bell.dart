@@ -14,7 +14,7 @@ import 'notifications/notifications_controller.dart';
 import 'notifications/notifications_panel.dart';
 import 'notifications_live.dart';
 
-/// The dock's bell (tarklo-design previews/wireframes/desktop/common/notifications.html): a count
+/// The dock's bell (tarklo-design wireframes/desktop/common/notifications.html): a count
 /// badge (coral for teachers, cobalt for students), ink while its panel is open, and a short ring
 /// when something arrives. It follows the server's live stream ([NotificationsLive]); with the
 /// panel closed, a new notification also slides in as a dark card for six seconds, unless Quiet
