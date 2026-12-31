@@ -1936,6 +1936,9 @@ class _Translations$common$ui$mr extends Translations$common$ui$en {
 	@override String remove({required Object label}) => '${label} काढा';
 	@override String get zuroNotConnected => 'Zuro अजून जोडलेले नाही. Zuro सेवा सुरू झाली की हे चालेल.';
 	@override String get piloNotConnected => 'Pilo अजून जोडलेले नाही. तुमचे शिक्षक तरीही मदत करू शकतात: शंका विभागातून त्यांना विचारा.';
+	@override String people({required Object n}) => '${n} जण';
+	@override String morePeople({required Object n}) => 'आणखी ${n} दाखवा';
+	@override String get peopleFailed => 'यादी लोड करता आली नाही.';
 }
 
 // Path: doubts.common
@@ -10039,6 +10042,9 @@ extension on TranslationsMr {
 			'common.ui.remove' => ({required Object label}) => '${label} काढा',
 			'common.ui.zuroNotConnected' => 'Zuro अजून जोडलेले नाही. Zuro सेवा सुरू झाली की हे चालेल.',
 			'common.ui.piloNotConnected' => 'Pilo अजून जोडलेले नाही. तुमचे शिक्षक तरीही मदत करू शकतात: शंका विभागातून त्यांना विचारा.',
+			'common.ui.people' => ({required Object n}) => '${n} जण',
+			'common.ui.morePeople' => ({required Object n}) => 'आणखी ${n} दाखवा',
+			'common.ui.peopleFailed' => 'यादी लोड करता आली नाही.',
 			'doubts.common.draft' => 'Zuro कडून मसुदा बनवा',
 			'doubts.common.sending' => 'पाठवत आहे…',
 			'doubts.common.marking' => 'चिन्हांकित करत आहे…',
@@ -10360,11 +10366,11 @@ extension on TranslationsMr {
 			'landing.footer.help.helpCentre' => 'मदत केंद्र',
 			'landing.footer.help.privacy' => 'गोपनीयता धोरण',
 			'landing.footer.help.terms' => 'अटी',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.badge' => 'Zuro आणि Pilo यांना भेटा',
 			'landing.hero.eyebrow' => 'शिक्षक आणि विद्यार्थ्यांसाठी एकच वर्ग',
 			'landing.hero.headlineLead' => 'शिकवणे म्हणजे फक्त ',
-			_ => null,
-		} ?? switch (path) {
 			'landing.hero.headlineMark' => 'कागदपत्रे',
 			'landing.hero.headlineTail' => ' नव्हे.',
 			'landing.hero.lede' => 'Tarklo प्रश्नपत्रिका बनवते, तपासणीचे मसुदे तयार करते आणि अहवाल लिहिते, म्हणजे शिक्षकांना त्यांच्या संध्याकाळी परत मिळतात. विद्यार्थ्यांना एक संयमी शिक्षक मिळतो, जो एक-एक पाऊल टाकत विचार करायला मदत करतो.',
@@ -10874,11 +10880,11 @@ extension on TranslationsMr {
 			'shell.notifications.actions.seeMarks' => 'गुण पाहा',
 			'shell.notifications.actions.openWork' => 'उघडा',
 			'shell.notificationsHelp.back' => 'सूचनांकडे परत',
+			_ => null,
+		} ?? switch (path) {
 			'shell.notificationsHelp.teacherIntro' => 'प्रत्येक प्रकारच्या सूचनेचा स्वतःचा रंग आहे, त्यामुळे वाचण्याआधीच एका नजरेत ती कशाबद्दल आहे ते कळते.',
 			'shell.notificationsHelp.studentIntro' => 'प्रत्येक प्रकारच्या सूचनेचा स्वतःचा रंग आहे, त्यामुळे एका नजरेत कळते.',
 			'shell.notificationsHelp.zuro' => 'Zuro',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.zuroBody' => 'Zuro ने पूर्ण केलेले practice set आणि मसुदे. पाहण्यासाठी उघडा; काहीही आपोआप लागू होत नाही.',
 			'shell.notificationsHelp.needsYou' => 'तुमची गरज',
 			'shell.notificationsHelp.needsYouBody' => 'विद्यार्थ्यांच्या शंका आणि त्यांचे पाठपुरावे. हे \'तुमची गरज\' मध्ये असतात.',
@@ -11388,11 +11394,11 @@ extension on TranslationsMr {
 			'student.profile.language.speed' => 'Pilo च्या बोलण्याचा वेग',
 			'student.profile.language.englishLines' => 'Pilo च्या उत्तरांखाली इंग्रजी दाखवा',
 			'student.profile.language.englishHelp' => 'विषयातील शब्द इंग्रजीत असतात तेव्हा मदत होते',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.language.speeds.slow' => 'हळू',
 			'student.profile.language.speeds.normal' => 'सामान्य',
 			'student.profile.language.speeds.fast' => 'जलद',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.notify.title' => 'सूचना',
 			'student.profile.notify.newHomework' => 'नवीन गृहपाठ',
 			'student.profile.notify.newHomeworkHelp' => 'शिक्षकांनी काही दिले की',
@@ -11902,11 +11908,11 @@ extension on TranslationsMr {
 			'teacherProfile.notify.events.billing.detail' => 'पावत्या, अयशस्वी पेमेंट, ट्रायलचा शेवट',
 			'teacherProfile.notify.digestBefore' => 'शंकांचा सारांश पाठवा',
 			'teacherProfile.notify.digestLabel' => 'सारांशाची वेळ',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.notify.weeklyBefore' => 'साप्ताहिक सारांश',
 			'teacherProfile.notify.weeklyLabel' => 'साप्ताहिक सारांशाचा दिवस',
 			'teacherProfile.notify.weekly.sunday' => 'रविवार, संध्याकाळी 6',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.notify.weekly.saturday' => 'शनिवार, संध्याकाळी 6',
 			'teacherProfile.notify.weekly.monday' => 'सोमवार, सकाळी 7',
 			'teacherProfile.notify.quiet' => 'शांत तास',

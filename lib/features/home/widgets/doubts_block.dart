@@ -46,7 +46,7 @@ class DoubtsBlock extends StatelessWidget {
           if (d.students.isNotEmpty) ...[
             Row(
               children: [
-                _Faces(students: d.students.take(4).toList()),
+                _Faces(students: d.students),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -134,7 +134,9 @@ class _FacesState extends State<_Faces> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final step = _size - (_hover ? 2 : 8);
-    final count = widget.students.length;
+    final shown = widget.students.take(4).toList();
+    final extra = widget.students.length - shown.length;
+    final count = shown.length + (extra > 0 ? 1 : 0);
     final duration = TkMotion.of(context, const Duration(milliseconds: 200));
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
@@ -147,7 +149,7 @@ class _FacesState extends State<_Faces> {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            for (var i = 0; i < count; i++)
+            for (var i = 0; i < shown.length; i++)
               AnimatedPositioned(
                 duration: duration,
                 curve: TkMotion.easeOut,
@@ -155,7 +157,7 @@ class _FacesState extends State<_Faces> {
                 top: 0,
                 child: TkPressable(
                   onTap: () => context.go('/doubts'),
-                  semanticLabel: context.t.home.doubts.faceLabel(name: widget.students[i].name),
+                  semanticLabel: context.t.home.doubts.faceLabel(name: shown[i].name),
                   pressScale: .94,
                   builder: (context, s) => AnimatedContainer(
                     duration: duration,
@@ -165,8 +167,21 @@ class _FacesState extends State<_Faces> {
                     height: _size,
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(color: tk.coralSoft, shape: BoxShape.circle),
-                    child: TkAvatar(initials: widget.students[i].initials, seed: widget.students[i].id, size: _size - 6),
+                    child: TkAvatar(initials: shown[i].initials, seed: shown[i].id, size: _size - 6),
                   ),
+                ),
+              ),
+            if (extra > 0)
+              AnimatedPositioned(
+                duration: duration,
+                curve: TkMotion.easeOut,
+                left: step * shown.length,
+                top: 3,
+                child: TkMoreChip(
+                  extra: extra,
+                  size: _size - 6,
+                  onTap: () =>
+                      showTkPeople(context, total: widget.students.length, load: () async => [for (final u in widget.students) (initials: u.initials, seed: u.id, name: u.name)]),
                 ),
               ),
           ],

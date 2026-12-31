@@ -98,11 +98,12 @@ class _ClassCard extends StatelessWidget {
               if (s.hovered && !selected) BoxShadow(color: tk.ink.withValues(alpha: .08), blurRadius: 20, offset: const Offset(0, 8)),
             ],
           ),
-          child: ExcludeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+          // The card's label says all of this; only the faces' "+N" chip is read on its own.
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ExcludeSemantics(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
@@ -117,29 +118,38 @@ class _ClassCard extends StatelessWidget {
                     if (k.joinCode.isNotEmpty) ...[const SizedBox(width: 8), Text(splitJoinCode(k.joinCode), style: TkType.mono(fontSize: 12, color: tk.inkMuted))],
                   ],
                 ),
-                const SizedBox(height: 2),
-                Text(
+              ),
+              const SizedBox(height: 2),
+              ExcludeSemantics(
+                child: Text(
                   sub,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TkType.sans(fontSize: 14, color: tk.inkMuted),
                 ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 26,
-                  child: k.studentCount == 0
-                      ? Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(cs.noStudents, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
-                        )
-                      : Align(
-                          alignment: Alignment.centerLeft,
-                          child: TkFaceStack(people: [for (final u in k.studentsPreview) (u.initials, u.id)], total: k.studentCount, size: 26),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 26,
+                child: k.studentCount == 0
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(cs.noStudents, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
+                      )
+                    : Align(
+                        alignment: Alignment.centerLeft,
+                        child: TkFaceStack(
+                          people: [for (final u in k.studentsPreview) (initials: u.initials, seed: u.id, name: u.name)],
+                          total: k.studentCount,
+                          loadAll: () async => [for (final s in await ClassesApi().listStudents(k.id)) (initials: s.student.initials, seed: s.student.id, name: s.student.name)],
+                          size: 26,
                         ),
-                ),
-                const Spacer(),
-                const SizedBox(height: 12),
-                Row(
+                      ),
+              ),
+              const Spacer(),
+              const SizedBox(height: 12),
+              ExcludeSemantics(
+                child: Row(
                   children: [
                     if (k.toMarkCount > 0)
                       TkPill(
@@ -161,8 +171,8 @@ class _ClassCard extends StatelessWidget {
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

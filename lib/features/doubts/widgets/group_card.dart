@@ -169,7 +169,7 @@ class _GroupCardState extends State<GroupCard> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  TkFaceStack(people: [for (final u in g.students) (u.initials, u.id)], max: 6, size: 30),
+                  TkFaceStack(people: [for (final u in g.students) (initials: u.initials, seed: u.id, name: u.name)], size: 30),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(namesList(names, max: 6), style: TkType.sans(fontSize: 13, color: tk.inkMuted)),

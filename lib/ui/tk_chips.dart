@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_motion.dart';
+import 'tk_overlays.dart';
 
 /// Pen tones for pills, avatars and soft blocks.
 enum TkTone { neutral, cobalt, coral, marigold, mint, danger }
@@ -286,22 +287,32 @@ class TkAvatar extends StatelessWidget {
   }
 }
 
-/// Overlapping avatars with a "+N" disc when there are more than [max].
-class TkFaceStack extends StatelessWidget {
-  const TkFaceStack({super.key, required this.people, this.total, this.max = 5, this.size = 28});
+/// One person in a face stack; [seed] picks the disc's colour.
+typedef TkPerson = ({String initials, String seed, String name});
 
-  /// (initials, seed) pairs.
-  final List<(String, String)> people;
+/// Overlapping avatars. Beyond [max], a "+N" chip opens the full list.
+class TkFaceStack extends StatelessWidget {
+  const TkFaceStack({super.key, required this.people, this.total, this.loadAll, this.max = 4, this.size = 28});
+
+  final List<TkPerson> people;
+
+  /// How many there are in all, when [people] is only a preview of them.
   final int? total;
+
+  /// Fetches everyone for the "+N" list, when [people] is only a preview of them.
+  final Future<List<TkPerson>> Function()? loadAll;
   final int max;
   final double size;
 
+  /// How far apart the discs sit. Any closer and the next disc covers the initials.
+  static const spacing = .8;
+
   @override
   Widget build(BuildContext context) {
-    final tk = context.tk;
     final shown = people.take(max).toList();
-    final extra = (total ?? people.length) - shown.length;
-    final step = size * .7;
+    final all = total ?? people.length;
+    final extra = all - shown.length;
+    final step = size * spacing;
     final count = shown.length + (extra > 0 ? 1 : 0);
     return SizedBox(
       height: size,
@@ -311,27 +322,50 @@ class TkFaceStack extends StatelessWidget {
           for (var i = 0; i < shown.length; i++)
             Positioned(
               left: step * i,
-              child: TkAvatar(initials: shown[i].$1, seed: shown[i].$2, size: size, ring: true),
+              child: TkAvatar(initials: shown[i].initials, seed: shown[i].seed, size: size, ring: true),
             ),
           if (extra > 0)
             Positioned(
               left: step * shown.length,
-              child: Container(
-                width: size,
-                height: size,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: tk.paperSunk,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: tk.paperRaised, width: 2),
-                ),
-                child: Text(
-                  '+$extra',
-                  style: TkType.mono(fontSize: size * .34, fontWeight: FontWeight.w700, color: tk.inkMuted),
-                ),
+              child: TkMoreChip(
+                extra: extra,
+                size: size,
+                onTap: () => showTkPeople(context, load: loadAll ?? () async => people, total: all),
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// The "+N" disc at the end of a face stack.
+class TkMoreChip extends StatelessWidget {
+  const TkMoreChip({super.key, required this.extra, required this.size, required this.onTap});
+
+  final int extra;
+  final double size;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    return TkPressable(
+      onTap: onTap,
+      semanticLabel: context.t.common.ui.morePeople(n: extra),
+      builder: (context, s) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: s.hovered ? tk.ink : tk.paperSunk,
+          shape: BoxShape.circle,
+          border: Border.all(color: tk.paperRaised, width: 2),
+        ),
+        child: Text(
+          '+$extra',
+          style: TkType.mono(fontSize: size * .34, fontWeight: FontWeight.w700, color: s.hovered ? tk.paper : tk.inkMuted),
+        ),
       ),
     );
   }

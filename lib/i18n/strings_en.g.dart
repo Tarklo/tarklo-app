@@ -3351,6 +3351,15 @@ class Translations$common$ui$en {
 
 	/// en: 'Pilo isn't connected yet. Your teacher can still help: ask them from Doubts.'
 	String get piloNotConnected => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.';
+
+	/// en: '{n} people'
+	String people({required Object n}) => '${n} people';
+
+	/// en: 'Show {n} more'
+	String morePeople({required Object n}) => 'Show ${n} more';
+
+	/// en: 'Couldn't load the list.'
+	String get peopleFailed => 'Couldn\'t load the list.';
 }
 
 // Path: doubts.common
@@ -16801,6 +16810,9 @@ extension on Translations {
 			'common.ui.remove' => ({required Object label}) => 'Remove ${label}',
 			'common.ui.zuroNotConnected' => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.',
 			'common.ui.piloNotConnected' => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.',
+			'common.ui.people' => ({required Object n}) => '${n} people',
+			'common.ui.morePeople' => ({required Object n}) => 'Show ${n} more',
+			'common.ui.peopleFailed' => 'Couldn\'t load the list.',
 			'doubts.common.draft' => 'Draft with Zuro',
 			'doubts.common.sending' => 'Sending…',
 			'doubts.common.marking' => 'Marking…',
@@ -17122,11 +17134,11 @@ extension on Translations {
 			'landing.footer.help.helpCentre' => 'Help centre',
 			'landing.footer.help.privacy' => 'Privacy policy',
 			'landing.footer.help.terms' => 'Terms',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.badge' => 'Meet Zuro and Pilo',
 			'landing.hero.eyebrow' => 'One classroom for teachers and students',
 			'landing.hero.headlineLead' => 'Teaching is more than ',
-			_ => null,
-		} ?? switch (path) {
 			'landing.hero.headlineMark' => 'paperwork.',
 			'landing.hero.headlineTail' => '',
 			'landing.hero.lede' => 'Tarklo makes the papers, drafts the marking and writes the reports, so teachers get their evenings back. Students get a patient tutor that helps them reason it out, one step at a time.',
@@ -17636,11 +17648,11 @@ extension on Translations {
 			'shell.notifications.actions.seeMarks' => 'See marks',
 			'shell.notifications.actions.openWork' => 'Open',
 			'shell.notificationsHelp.back' => 'Back to notifications',
+			_ => null,
+		} ?? switch (path) {
 			'shell.notificationsHelp.teacherIntro' => 'Each kind of notification has its own colour, so you can tell at a glance what it is before you read it.',
 			'shell.notificationsHelp.studentIntro' => 'Each kind has its own colour, so you can tell at a glance what it is.',
 			'shell.notificationsHelp.zuro' => 'Zuro',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.zuroBody' => 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.',
 			'shell.notificationsHelp.needsYou' => 'Needs you',
 			'shell.notificationsHelp.needsYouBody' => 'Students\' doubts and follow-ups. These sit under Needs you.',
@@ -18150,11 +18162,11 @@ extension on Translations {
 			'student.profile.language.speed' => 'Pilo’s speaking speed',
 			'student.profile.language.englishLines' => 'Show English under Pilo’s replies',
 			'student.profile.language.englishHelp' => 'Helps when the subject’s words are in English',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.language.speeds.slow' => 'Slow',
 			'student.profile.language.speeds.normal' => 'Normal',
 			'student.profile.language.speeds.fast' => 'Fast',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.notify.title' => 'Notifications',
 			'student.profile.notify.newHomework' => 'New homework',
 			'student.profile.notify.newHomeworkHelp' => 'When a teacher sets something',
@@ -18664,11 +18676,11 @@ extension on Translations {
 			'teacherProfile.notify.events.billing.detail' => 'Receipts, failed payments, trial ending',
 			'teacherProfile.notify.digestBefore' => 'Send the doubts digest at',
 			'teacherProfile.notify.digestLabel' => 'Digest time',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.notify.weeklyBefore' => 'Weekly summary on',
 			'teacherProfile.notify.weeklyLabel' => 'Weekly summary day',
 			'teacherProfile.notify.weekly.sunday' => 'Sunday, 6 pm',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.notify.weekly.saturday' => 'Saturday, 6 pm',
 			'teacherProfile.notify.weekly.monday' => 'Monday, 7 am',
 			'teacherProfile.notify.quiet' => 'Quiet hours',

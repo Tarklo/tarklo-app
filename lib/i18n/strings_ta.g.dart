@@ -1936,6 +1936,9 @@ class _Translations$common$ui$ta extends Translations$common$ui$en {
 	@override String remove({required Object label}) => '${label} நீக்கு';
 	@override String get zuroNotConnected => 'Zuro இன்னும் இணைக்கப்படவில்லை. Zuro சேவை தொடங்கியதும் இது செயல்படும்.';
 	@override String get piloNotConnected => 'Pilo இன்னும் இணைக்கப்படவில்லை. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியில் அவரிடம் கேளுங்கள்.';
+	@override String people({required Object n}) => '${n} பேர்';
+	@override String morePeople({required Object n}) => 'மேலும் ${n} பேரைக் காட்டு';
+	@override String get peopleFailed => 'பட்டியலை ஏற்ற முடியவில்லை.';
 }
 
 // Path: doubts.common
@@ -10039,6 +10042,9 @@ extension on TranslationsTa {
 			'common.ui.remove' => ({required Object label}) => '${label} நீக்கு',
 			'common.ui.zuroNotConnected' => 'Zuro இன்னும் இணைக்கப்படவில்லை. Zuro சேவை தொடங்கியதும் இது செயல்படும்.',
 			'common.ui.piloNotConnected' => 'Pilo இன்னும் இணைக்கப்படவில்லை. உங்கள் ஆசிரியர் இன்னும் உதவலாம்: சந்தேகங்கள் பகுதியில் அவரிடம் கேளுங்கள்.',
+			'common.ui.people' => ({required Object n}) => '${n} பேர்',
+			'common.ui.morePeople' => ({required Object n}) => 'மேலும் ${n} பேரைக் காட்டு',
+			'common.ui.peopleFailed' => 'பட்டியலை ஏற்ற முடியவில்லை.',
 			'doubts.common.draft' => 'Zuro-வைக் கொண்டு வரைவு செய்',
 			'doubts.common.sending' => 'அனுப்பப்படுகிறது…',
 			'doubts.common.marking' => 'குறிக்கப்படுகிறது…',
@@ -10360,11 +10366,11 @@ extension on TranslationsTa {
 			'landing.footer.help.helpCentre' => 'உதவி மையம்',
 			'landing.footer.help.privacy' => 'தனியுரிமைக் கொள்கை',
 			'landing.footer.help.terms' => 'விதிமுறைகள்',
+			_ => null,
+		} ?? switch (path) {
 			'landing.hero.badge' => 'Zuro மற்றும் Pilo-வைச் சந்தியுங்கள்',
 			'landing.hero.eyebrow' => 'ஆசிரியர்களுக்கும் மாணவர்களுக்கும் ஒரே வகுப்பறை',
 			'landing.hero.headlineLead' => 'கற்பித்தல் என்பது ',
-			_ => null,
-		} ?? switch (path) {
 			'landing.hero.headlineMark' => 'காகித வேலை',
 			'landing.hero.headlineTail' => ' மட்டுமல்ல.',
 			'landing.hero.lede' => 'Tarklo வினாத்தாள்களைத் தயாரிக்கிறது, மதிப்பீட்டின் வரைவுகளை எழுதுகிறது, அறிக்கைகளை உருவாக்குகிறது; ஆசிரியர்களுக்கு மாலை நேரங்கள் திரும்பக் கிடைக்கின்றன. மாணவர்களுக்கு, ஒவ்வொரு படியாகச் சிந்திக்க உதவும் பொறுமையான ஆசிரியர் கிடைக்கிறார்.',
@@ -10874,11 +10880,11 @@ extension on TranslationsTa {
 			'shell.notifications.actions.seeMarks' => 'மதிப்பெண்கள் பார்',
 			'shell.notifications.actions.openWork' => 'திற',
 			'shell.notificationsHelp.back' => 'அறிவிப்புகளுக்குத் திரும்பு',
+			_ => null,
+		} ?? switch (path) {
 			'shell.notificationsHelp.teacherIntro' => 'ஒவ்வொரு வகை அறிவிப்புக்கும் தனி நிறம் உண்டு, படிப்பதற்கு முன்பே அது என்ன என்று ஒரே பார்வையில் தெரியும்.',
 			'shell.notificationsHelp.studentIntro' => 'ஒவ்வொரு வகைக்கும் தனி நிறம் உண்டு, ஒரே பார்வையில் தெரியும்.',
 			'shell.notificationsHelp.zuro' => 'Zuro',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.zuroBody' => 'Zuro முடித்த practice set-களும் வரைவுகளும். பார்க்கத் திறங்கள்; எதுவும் தானாகச் செயல்படாது.',
 			'shell.notificationsHelp.needsYou' => 'உங்கள் கவனம் தேவை',
 			'shell.notificationsHelp.needsYouBody' => 'மாணவர்களின் சந்தேகங்களும் தொடர் கேள்விகளும். இவை \'உங்கள் கவனம் தேவை\'யில் இருக்கும்.',
@@ -11388,11 +11394,11 @@ extension on TranslationsTa {
 			'student.profile.language.speed' => 'Pilo பேசும் வேகம்',
 			'student.profile.language.englishLines' => 'Pilo-வின் பதில்களுக்குக் கீழே ஆங்கிலத்தைக் காட்டவும்',
 			'student.profile.language.englishHelp' => 'பாடத்தின் சொற்கள் ஆங்கிலத்தில் இருக்கும்போது உதவும்',
+			_ => null,
+		} ?? switch (path) {
 			'student.profile.language.speeds.slow' => 'மெதுவாக',
 			'student.profile.language.speeds.normal' => 'சாதாரணம்',
 			'student.profile.language.speeds.fast' => 'வேகமாக',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.notify.title' => 'அறிவிப்புகள்',
 			'student.profile.notify.newHomework' => 'புதிய வீட்டுப்பாடம்',
 			'student.profile.notify.newHomeworkHelp' => 'ஆசிரியர் ஏதாவது கொடுக்கும்போது',
@@ -11902,11 +11908,11 @@ extension on TranslationsTa {
 			'teacherProfile.notify.events.billing.detail' => 'ரசீதுகள், தோல்வியடைந்த கட்டணங்கள், சோதனைக் காலத்தின் முடிவு',
 			'teacherProfile.notify.digestBefore' => 'சந்தேகங்களின் சுருக்கத்தை அனுப்பு',
 			'teacherProfile.notify.digestLabel' => 'சுருக்கத்தின் நேரம்',
+			_ => null,
+		} ?? switch (path) {
 			'teacherProfile.notify.weeklyBefore' => 'வாராந்திரச் சுருக்கம்',
 			'teacherProfile.notify.weeklyLabel' => 'வாராந்திரச் சுருக்கத்தின் நாள்',
 			'teacherProfile.notify.weekly.sunday' => 'ஞாயிறு, மாலை 6 மணி',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.notify.weekly.saturday' => 'சனி, மாலை 6 மணி',
 			'teacherProfile.notify.weekly.monday' => 'திங்கள், காலை 7 மணி',
 			'teacherProfile.notify.quiet' => 'அமைதி நேரம்',

@@ -167,7 +167,7 @@ String doubtsHeadline(HomeDoubts d) {
 }
 
 /// "Aarav, Sana, Dev, Ishaan".
-String doubtsNames(HomeDoubts d) => d.students.map((s) => firstNameOf(s.name)).where((s) => s.isNotEmpty).join(', ');
+String doubtsNames(HomeDoubts d) => d.students.take(4).map((s) => firstNameOf(s.name)).where((s) => s.isNotEmpty).join(', ');
 
 /// The meter's label: "6 of 14 open doubts are on Lens practice, Q3", or "14 open doubts".
 String doubtsMeterLabel(HomeDoubts d) {

@@ -143,7 +143,7 @@ class _TitleBlock extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TkFaceStack(people: [for (final (u, _) in teachers) (u.initials, u.id)], size: 24),
+              TkFaceStack(people: [for (final (u, _) in teachers) (initials: u.initials, seed: u.id, name: u.name)], size: 24),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(

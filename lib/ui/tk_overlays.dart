@@ -9,6 +9,7 @@ import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_buttons.dart';
 import 'tk_chips.dart';
+import 'tk_states.dart';
 import 'tk_motion.dart';
 import 'tk_surfaces.dart';
 
@@ -627,4 +628,96 @@ Future<bool> confirmTk(BuildContext context, {required String title, required St
     ),
   );
   return ok ?? false;
+}
+
+/// Everyone behind a face stack, in a small dialog.
+Future<void> showTkPeople(BuildContext context, {required Future<List<TkPerson>> Function() load, required int total}) => showDialog<void>(
+  context: context,
+  barrierColor: Tk.ink.withValues(alpha: .28),
+  builder: (context) => _PeopleDialog(load: load, total: total),
+);
+
+class _PeopleDialog extends StatefulWidget {
+  const _PeopleDialog({required this.load, required this.total});
+
+  final Future<List<TkPerson>> Function() load;
+  final int total;
+
+  @override
+  State<_PeopleDialog> createState() => _PeopleDialogState();
+}
+
+class _PeopleDialogState extends State<_PeopleDialog> {
+  late Future<List<TkPerson>> _people = widget.load();
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = context.tk;
+    final l = context.t.common.ui;
+    return Dialog(
+      backgroundColor: tk.paperRaised,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TkSize.radiusLg)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360, maxHeight: 480),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 12, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l.people(n: widget.total),
+                      style: TkType.display(fontSize: 20, color: tk.ink),
+                    ),
+                  ),
+                  TkIconButton(icon: LucideIcons.x, label: l.close, size: 32, onPressed: () => Navigator.of(context).pop()),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Flexible(
+                child: FutureBuilder<List<TkPerson>>(
+                  future: _people,
+                  builder: (context, snap) {
+                    const padding = EdgeInsets.symmetric(vertical: 24);
+                    if (snap.connectionState != ConnectionState.done) return const TkLoading(padding: padding);
+                    final people = snap.data;
+                    if (people == null) {
+                      return TkErrorState(
+                        message: l.peopleFailed,
+                        onRetry: () => setState(() {
+                          _people = widget.load();
+                        }),
+                        padding: padding,
+                      );
+                    }
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: people.length,
+                      itemBuilder: (context, i) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(
+                          children: [
+                            ExcludeSemantics(
+                              child: TkAvatar(initials: people[i].initials, seed: people[i].seed, size: 32),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(people[i].name, style: TkType.sans(fontSize: 15, color: tk.ink)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

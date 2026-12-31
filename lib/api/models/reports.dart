@@ -594,7 +594,7 @@ class HomeDoubts {
 
   final int open;
 
-  /// Up to 4, most recent first.
+  /// Everyone with an open doubt, most recent first.
   final List<UserRef> students;
   final DoubtGroup? topGroup;
 
