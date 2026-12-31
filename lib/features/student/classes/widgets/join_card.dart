@@ -282,7 +282,7 @@ class _Dashed extends StatelessWidget {
     return AnimatedContainer(
       duration: TkMotion.of(context, TkMotion.hover),
       decoration: BoxDecoration(
-        color: dashed ? Colors.transparent : tk.paperRaised,
+        color: dashed ? tk.paperRaised.clear : tk.paperRaised,
         borderRadius: BorderRadius.circular(r),
         border: dashed ? null : Border.all(color: tk.rule),
       ),

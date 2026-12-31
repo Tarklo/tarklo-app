@@ -95,7 +95,7 @@ class _ChapterRow extends StatelessWidget {
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(color: selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : Colors.transparent), borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(color: selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(10)),
           child: Row(
             children: [
               SizedBox(

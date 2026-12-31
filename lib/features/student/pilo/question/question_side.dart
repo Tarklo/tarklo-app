@@ -204,7 +204,7 @@ class _StepTile extends StatelessWidget {
     final (Color bg, Color fg, Color border) = current
         ? (tk.ink, tk.paper, tk.ink)
         : done
-        ? (tk.mintSoft, tk.mintInk, Colors.transparent)
+        ? (tk.mintSoft, tk.mintInk, tk.ruleStrong.clear)
         : (tk.paperRaised, tk.ink, tk.ruleStrong);
     return Semantics(
       selected: current,

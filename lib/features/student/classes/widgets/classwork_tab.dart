@@ -83,7 +83,7 @@ class _WorkRow extends StatelessWidget {
           AnimatedContainer(
             duration: TkMotion.of(context, TkMotion.hover),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-            decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
+            decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
             child: LayoutBuilder(
               builder: (context, c) {
                 final arrow = AnimatedSlide(

@@ -176,7 +176,7 @@ class _RightToggle extends StatelessWidget {
             duration: TkMotion.of(context, TkMotion.hover),
             width: 34,
             height: 34,
-            decoration: BoxDecoration(color: on ? tk.mintSoft : (s.hovered ? tk.paperSunk : Colors.transparent), borderRadius: BorderRadius.circular(10)),
+            decoration: BoxDecoration(color: on ? tk.mintSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(10)),
             child: AnimatedSwitcher(
               duration: TkMotion.of(context, const Duration(milliseconds: 160)),
               child: Icon(on ? LucideIcons.check : (multi ? LucideIcons.square : LucideIcons.circle), key: ValueKey(on), size: 18, color: on ? tk.mintInk : tk.inkMuted),

@@ -135,7 +135,7 @@ class _OnFillIconButton extends StatelessWidget {
           duration: TkMotion.of(context, TkMotion.hover),
           width: 36,
           height: 36,
-          decoration: BoxDecoration(color: s.hovered || active ? color.withValues(alpha: .15) : Colors.transparent, borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(color: s.hovered || active ? color.withValues(alpha: .15) : color.clear, borderRadius: BorderRadius.circular(10)),
           child: Icon(icon, size: 20, color: color),
         ),
       ),

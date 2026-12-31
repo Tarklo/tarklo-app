@@ -161,7 +161,7 @@ class _Criterion extends StatelessWidget {
           duration: TkMotion.of(context, TkMotion.hover),
           margin: const EdgeInsets.only(bottom: 4),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(color: checked ? tk.mintSoft : (s.hovered ? tk.paperSunk : Colors.transparent), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(color: checked ? tk.mintSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(8)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

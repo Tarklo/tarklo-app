@@ -314,7 +314,7 @@ class DoubtRow extends StatelessWidget {
       builder: (context, st) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
         padding: EdgeInsets.fromLTRB(10, 12, 10, open ? 0 : 12),
-        decoration: BoxDecoration(color: !open && st.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: !open && st.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(16)),
         child: head,
       ),
     );
@@ -329,7 +329,7 @@ class DoubtRow extends StatelessWidget {
         duration: TkMotion.of(context, const Duration(milliseconds: 240)),
         child: AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
-          decoration: BoxDecoration(color: open ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: open ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(16)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

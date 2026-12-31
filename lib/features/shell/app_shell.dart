@@ -167,7 +167,7 @@ class _BottomPills extends StatelessWidget {
                       duration: TkMotion.of(context, TkMotion.slide),
                       curve: TkMotion.spring,
                       height: 48,
-                      decoration: BoxDecoration(color: on ? tk.cobalt : Colors.transparent, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+                      decoration: BoxDecoration(color: on ? tk.cobalt : tk.cobalt.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -258,7 +258,7 @@ class _AccountAvatarMenuState extends State<AccountAvatarMenu> {
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: s.hovered || isOpen || languagesOpen ? widget.tone.ink(tk) : Colors.transparent, width: 2),
+                border: Border.all(color: s.hovered || isOpen || languagesOpen ? widget.tone.ink(tk) : widget.tone.ink(tk).clear, width: 2),
               ),
               child: TkAvatar(initials: widget.initials, size: 36, tone: widget.tone),
             ),

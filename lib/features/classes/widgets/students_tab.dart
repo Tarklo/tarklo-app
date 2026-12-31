@@ -212,7 +212,7 @@ class _StudentRowState extends State<_StudentRow> {
         duration: TkMotion.of(context, TkMotion.hover),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          color: _hover ? tk.paperSunk : Colors.transparent,
+          color: _hover ? tk.paperSunk : tk.paperSunk.clear,
           border: Border(top: BorderSide(color: tk.rule)),
         ),
         child: _cells([

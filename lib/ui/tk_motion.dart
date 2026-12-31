@@ -11,6 +11,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/tarklo_theme.dart';
 
+extension TkClear on Color {
+  /// This colour at zero opacity: the resting end of a fade. `Colors.transparent` is
+  /// transparent black, so fading to it passes through a grey that looks still highlighted.
+  Color get clear => withValues(alpha: 0);
+}
+
 abstract final class TkMotion {
   /// `cubic-bezier(.2,.8,.2,1)` — most things.
   static const Curve easeOut = Cubic(.2, .8, .2, 1);

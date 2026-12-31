@@ -125,7 +125,7 @@ class TodayRow extends StatelessWidget {
             duration: TkMotion.of(context, TkMotion.hover),
             curve: TkMotion.easeOut,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
+            decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
             child: child,
           ),
         ),

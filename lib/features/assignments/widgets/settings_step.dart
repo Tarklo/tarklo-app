@@ -406,7 +406,7 @@ class _OptionRow extends StatelessWidget {
         focusRadius: 0,
         builder: (context, s) => AnimatedContainer(
           duration: TkMotion.of(context, TkMotion.hover),
-          color: s.hovered ? tk.paperSunk : Colors.transparent,
+          color: s.hovered ? tk.paperSunk : tk.paperSunk.clear,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [

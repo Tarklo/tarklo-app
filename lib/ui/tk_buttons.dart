@@ -78,7 +78,7 @@ class TkButton extends StatelessWidget {
             fg = tk.ink;
             border = tk.ruleStrong;
           case TkButtonVariant.ghost:
-            bg = s.hovered ? tk.paperSunk : Colors.transparent;
+            bg = s.hovered ? tk.paperSunk : tk.paperSunk.clear;
             fg = tk.ink;
             border = Colors.transparent;
           case TkButtonVariant.danger:
@@ -216,7 +216,7 @@ class TkIconButton extends StatelessWidget {
             width: box,
             height: box,
             decoration: BoxDecoration(
-              color: round ? (on ? tk.paperSunk : tk.paperRaised) : (on ? tk.paperSunk : Colors.transparent),
+              color: round ? (on ? tk.paperSunk : tk.paperRaised) : (on ? tk.paperSunk : tk.paperSunk.clear),
               borderRadius: BorderRadius.circular(round ? TkSize.radiusPill : 10),
               border: round ? Border.all(color: tk.rule) : null,
             ),

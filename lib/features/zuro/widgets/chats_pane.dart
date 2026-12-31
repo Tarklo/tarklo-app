@@ -184,7 +184,7 @@ class _ChatRowState extends State<_ChatRow> {
           builder: (context, s) => AnimatedContainer(
             duration: TkMotion.of(context, TkMotion.hover),
             padding: const EdgeInsets.fromLTRB(10, 9, 4, 9),
-            decoration: BoxDecoration(color: widget.selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : Colors.transparent), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: widget.selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(12)),
             child: Row(
               children: [
                 Expanded(

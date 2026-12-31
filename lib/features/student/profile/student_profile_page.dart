@@ -269,9 +269,9 @@ class _SideNav extends StatelessWidget {
                     curve: TkMotion.easeOut,
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
-                      color: on ? tk.paperRaised : (st.hovered ? tk.paperSunk : Colors.transparent),
+                      color: on ? tk.paperRaised : (st.hovered ? tk.paperSunk : tk.paperSunk.clear),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: on ? tk.rule : Colors.transparent),
+                      border: Border.all(color: on ? tk.rule : tk.rule.clear),
                       boxShadow: on ? TkShadow.raise(context) : null,
                     ),
                     child: Row(

@@ -143,7 +143,7 @@ class BlockGhostButton extends StatelessWidget {
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: s.hovered ? tk.onMarigold.withValues(alpha: .08) : Colors.transparent, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+        decoration: BoxDecoration(color: s.hovered ? tk.onMarigold.withValues(alpha: .08) : tk.onMarigold.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
         child: Text(
           label,
           style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.onMarigold),

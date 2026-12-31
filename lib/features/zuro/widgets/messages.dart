@@ -291,7 +291,7 @@ class _ZuroStepsState extends State<ZuroSteps> {
             focusRadius: 14,
             builder: (context, s) => AnimatedContainer(
               duration: TkMotion.of(context, TkMotion.hover),
-              color: s.hovered ? tk.paperSunk : Colors.transparent,
+              color: s.hovered ? tk.paperSunk : tk.paperSunk.clear,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               child: Row(
                 children: [

@@ -286,7 +286,7 @@ class _PracticeButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: busy || waiting ? tk.marigoldSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
           borderRadius: BorderRadius.circular(TkSize.radiusPill),
-          border: Border.all(color: busy || waiting ? Colors.transparent : tk.ruleStrong, width: 1.5),
+          border: Border.all(color: busy || waiting ? tk.ruleStrong.clear : tk.ruleStrong, width: 1.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

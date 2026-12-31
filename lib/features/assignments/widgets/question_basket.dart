@@ -287,7 +287,7 @@ class _PointsStepper extends StatelessWidget {
         duration: TkMotion.of(context, TkMotion.hover),
         width: 24,
         height: 24,
-        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, shape: BoxShape.circle),
         child: Icon(icon, size: 13, color: next == null ? tk.ruleStrong : tk.ink),
       ),
     );

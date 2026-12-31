@@ -133,7 +133,7 @@ class NavTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: answered ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: current ? tk.ink : (answered ? Colors.transparent : tk.ruleStrong), width: current ? 2.5 : 1.5),
+            border: Border.all(color: current ? tk.ink : (answered ? tk.ruleStrong.clear : tk.ruleStrong), width: current ? 2.5 : 1.5),
           ),
           child: Stack(
             alignment: Alignment.center,

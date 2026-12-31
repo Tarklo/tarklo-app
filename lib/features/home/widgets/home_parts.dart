@@ -90,7 +90,7 @@ class OnBlockButton extends StatelessWidget {
           height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           decoration: BoxDecoration(
-            color: invert ? ink : (s.hovered ? ink.withValues(alpha: .12) : Colors.transparent),
+            color: invert ? ink : (s.hovered ? ink.withValues(alpha: .12) : ink.clear),
             borderRadius: BorderRadius.circular(TkSize.radiusPill),
             border: Border.all(color: invert ? Colors.transparent : ink, width: 1.5),
             boxShadow: [

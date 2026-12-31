@@ -241,7 +241,7 @@ class _RegisterRowState extends State<_RegisterRow> {
         duration: TkMotion.of(context, TkMotion.hover),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          color: _hover ? tk.paperSunk : Colors.transparent,
+          color: _hover ? tk.paperSunk : tk.paperSunk.clear,
           border: Border(top: BorderSide(color: tk.rule)),
         ),
         child: _cells([
@@ -346,7 +346,7 @@ class _SegmentButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 11),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: on ? bg : (s.hovered ? tk.paperRaised.withValues(alpha: .6) : Colors.transparent),
+            color: on ? bg : (s.hovered ? tk.paperRaised.withValues(alpha: .6) : tk.paperRaised.clear),
             borderRadius: BorderRadius.circular(TkSize.radiusPill),
           ),
           child: Text(

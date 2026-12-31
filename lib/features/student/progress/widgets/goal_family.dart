@@ -88,7 +88,7 @@ class _GoalStepper extends StatelessWidget {
         duration: TkMotion.of(context, TkMotion.hover),
         width: 32,
         height: 32,
-        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, shape: BoxShape.circle),
         child: Icon(icon, size: 16, color: next == null ? tk.ruleStrong : tk.ink),
       ),
     );

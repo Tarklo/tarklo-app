@@ -92,7 +92,7 @@ class _SessionRow extends StatelessWidget {
         duration: TkMotion.of(context, TkMotion.hover),
         curve: TkMotion.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 11),
-        decoration: BoxDecoration(color: st.hovered ? tk.paperRaised.withValues(alpha: .55) : Colors.transparent, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(color: st.hovered ? tk.paperRaised.withValues(alpha: .55) : tk.paperRaised.clear, borderRadius: BorderRadius.circular(10)),
         child: Row(
           children: [
             SizedBox(

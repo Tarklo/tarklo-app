@@ -220,7 +220,7 @@ class IntStepper extends StatelessWidget {
         duration: TkMotion.of(context, TkMotion.hover),
         width: 28,
         height: 28,
-        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, shape: BoxShape.circle),
         child: Icon(icon, size: 15, color: next == null ? tk.ruleStrong : tk.ink),
       ),
     );

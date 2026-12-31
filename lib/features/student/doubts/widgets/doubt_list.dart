@@ -140,9 +140,9 @@ class _DoubtRow extends StatelessWidget {
           curve: TkMotion.easeOut,
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: selected ? tk.paperRaised : (s.hovered ? tk.paperSunk : Colors.transparent),
+            color: selected ? tk.paperRaised : (s.hovered ? tk.paperSunk : tk.paperSunk.clear),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: selected ? tk.ink : Colors.transparent, width: 1.5),
+            border: Border.all(color: selected ? tk.ink : tk.ink.clear, width: 1.5),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

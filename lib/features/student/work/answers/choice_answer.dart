@@ -122,7 +122,7 @@ class _OptionTile extends StatelessWidget {
                 height: 30,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: selected ? tk.cobalt : Colors.transparent,
+                  color: selected ? tk.cobalt : tk.cobalt.clear,
                   shape: multi ? BoxShape.rectangle : BoxShape.circle,
                   borderRadius: multi ? BorderRadius.circular(8) : null,
                   border: Border.all(color: selected ? tk.cobalt : tk.ruleStrong, width: 1.5),

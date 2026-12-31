@@ -86,7 +86,7 @@ class _ChatRow extends StatelessWidget {
           duration: TkMotion.of(context, TkMotion.hover),
           curve: TkMotion.easeOut,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-          decoration: BoxDecoration(color: selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : Colors.transparent), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

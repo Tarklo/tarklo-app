@@ -556,7 +556,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
       builder: (context, s) => AnimatedContainer(
         duration: TkMotion.of(context, TkMotion.hover),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(9)),
+        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(9)),
         child: Row(
           children: [
             if (item.leading != null) ...[

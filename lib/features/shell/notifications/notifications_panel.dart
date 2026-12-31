@@ -391,7 +391,7 @@ class _TextLink extends StatelessWidget {
       builder: (context, s) => AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(color: on && s.hovered ? tk.cobaltSoft : Colors.transparent, borderRadius: BorderRadius.circular(8)),
+        decoration: BoxDecoration(color: on && s.hovered ? tk.cobaltSoft : tk.cobaltSoft.clear, borderRadius: BorderRadius.circular(8)),
         child: Text(
           label,
           maxLines: 1,
@@ -423,7 +423,7 @@ class _TabChip extends StatelessWidget {
         builder: (context, s) => AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(color: on ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+          decoration: BoxDecoration(color: on ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -540,7 +540,7 @@ class _Item extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 2),
         padding: const EdgeInsets.fromLTRB(12, 12, 6, 12),
         decoration: BoxDecoration(
-          color: unread ? (s.hovered ? tk.cobaltSoft : Color.lerp(tk.paperRaised, tk.cobaltSoft, .45)) : (s.hovered ? tk.paperSunk : Colors.transparent),
+          color: unread ? (s.hovered ? tk.cobaltSoft : Color.lerp(tk.paperRaised, tk.cobaltSoft, .45)) : (s.hovered ? tk.paperSunk : tk.paperSunk.clear),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
@@ -650,7 +650,7 @@ class _FooterButton extends StatelessWidget {
       builder: (context, s) => AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(8)),
+        decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(8)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

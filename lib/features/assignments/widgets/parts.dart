@@ -186,7 +186,7 @@ class TickBox extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: checked ? tk.cobalt : (round ? Colors.transparent : tk.paperRaised),
+        color: checked ? tk.cobalt : (round ? tk.cobalt.clear : tk.paperRaised),
         borderRadius: BorderRadius.circular(round ? size : 7),
         border: Border.all(color: checked ? tk.cobalt : tk.ruleStrong, width: 1.5),
       ),

@@ -192,7 +192,7 @@ class _StudentPickerState extends State<StudentPicker> with SingleTickerProvider
               builder: (context, p) => AnimatedContainer(
                 duration: TkMotion.of(context, TkMotion.hover),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(color: p.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(9)),
+                decoration: BoxDecoration(color: p.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(9)),
                 child: Row(
                   children: [
                     TkAvatar(initials: st.student.initials, seed: st.student.id, size: 26),

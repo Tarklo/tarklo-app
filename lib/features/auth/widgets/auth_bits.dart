@@ -328,7 +328,7 @@ class PeekButton extends StatelessWidget {
               width: 36,
               height: 36,
               margin: const EdgeInsets.only(left: 4),
-              decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : Colors.transparent, borderRadius: BorderRadius.circular(10)),
+              decoration: BoxDecoration(color: s.hovered ? tk.paperSunk : tk.paperSunk.clear, borderRadius: BorderRadius.circular(10)),
               child: Stack(alignment: Alignment.center, children: [icon(LucideIcons.eye, !shown, 25 / 360, color), icon(LucideIcons.eyeOff, shown, -25 / 360, color)]),
             );
           },
