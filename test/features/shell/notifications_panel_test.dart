@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarklo/api/api.dart';
 import 'package:tarklo/features/shell/notifications/notification_look.dart';
+import 'package:tarklo/features/shell/notifications/notifications_panel.dart';
 import 'package:tarklo/features/shell/notifications/notifications_controller.dart';
 import 'package:tarklo/features/shell/notifications_bell.dart';
 import 'package:tarklo/features/shell/notifications_live.dart';
@@ -105,6 +106,16 @@ void main() {
     expect(find.text('Doesn’t that mean the image is virtual?'), findsOneWidget, reason: 'a doubt is quoted');
     expect(find.text('Review'), findsOneWidget);
     expect(find.text('Reply'), findsOneWidget);
+    await _leave(tester);
+  });
+
+  testWidgets('the header and footer actions sit at the right edge of the panel', (tester) async {
+    await _pump(tester);
+    await tester.tap(find.byTooltip('Notifications, 2 unread'));
+    await _settle(tester);
+    final panel = tester.getRect(find.byType(NotificationsPanel));
+    expect(panel.right - tester.getRect(find.byTooltip('Notification settings')).right, lessThan(16));
+    expect(panel.right - tester.getRect(find.text('Quiet until 7 am')).right, lessThan(24));
     await _leave(tester);
   });
 

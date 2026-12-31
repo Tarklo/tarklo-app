@@ -124,33 +124,42 @@ class _NotificationsPanelState extends State<NotificationsPanel> {
       padding: const EdgeInsets.fromLTRB(18, 18, 12, 10),
       child: Row(
         children: [
+          // The title keeps its full width; Mark all read sits at the right, and drops
+          // under the title only when a long translation leaves no room beside it.
           Expanded(
-            child: Row(
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              runSpacing: 4,
               children: [
-                Flexible(
-                  child: Text(
-                    l.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TkType.display(fontSize: 22, color: tk.ink).copyWith(height: 1),
-                  ),
-                ),
-                if (_c.unread > 0) ...[
-                  const SizedBox(width: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(color: tk.ink, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
-                    child: Text(
-                      l.newCount(n: _c.unread),
-                      style: TkType.mono(fontSize: 12, fontWeight: FontWeight.w600, color: tk.paper),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        l.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TkType.display(fontSize: 22, color: tk.ink).copyWith(height: 1),
+                      ),
                     ),
-                  ),
-                ],
+                    if (_c.unread > 0) ...[
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(color: tk.ink, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+                        child: Text(
+                          l.newCount(n: _c.unread),
+                          style: TkType.mono(fontSize: 12, fontWeight: FontWeight.w600, color: tk.paper),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                _TextLink(label: l.markAll, onPressed: _c.unread > 0 ? _markAll : null),
               ],
             ),
-          ),
-          Flexible(
-            child: _TextLink(label: l.markAll, onPressed: _c.unread > 0 ? _markAll : null),
           ),
           TkIconButton(icon: LucideIcons.circleQuestionMark, label: l.help, size: 32, onPressed: () => setState(() => _help = true)),
           TkIconButton(icon: LucideIcons.settings2, label: l.settings, size: 32, onPressed: widget.onSettings),
@@ -232,17 +241,12 @@ class _NotificationsPanelState extends State<NotificationsPanel> {
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: tk.rule)),
       ),
-      child: Row(
+      child: Wrap(
+        alignment: _c.hasOlder ? WrapAlignment.spaceBetween : WrapAlignment.end,
+        runSpacing: 4,
         children: [
-          if (_c.hasOlder)
-            Flexible(
-              child: _FooterButton(icon: LucideIcons.history, label: l.older, busy: _c.loadingOlder, onPressed: _c.loadOlder),
-            ),
-          const Spacer(),
-          Flexible(
-            flex: 2,
-            child: _FooterButton(icon: LucideIcons.moon, label: _quiet ? l.quietOn : l.quiet, onPressed: _toggleQuiet),
-          ),
+          if (_c.hasOlder) _FooterButton(icon: LucideIcons.history, label: l.older, busy: _c.loadingOlder, onPressed: _c.loadOlder),
+          _FooterButton(icon: LucideIcons.moon, label: _quiet ? l.quietOn : l.quiet, onPressed: _toggleQuiet),
         ],
       ),
     );
