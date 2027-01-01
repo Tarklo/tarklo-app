@@ -48,6 +48,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$doubts$en doubts = Translations$doubts$en.internal(_root);
 	late final Translations$errors$en errors = Translations$errors$en.internal(_root);
+	late final Translations$folio$en folio = Translations$folio$en.internal(_root);
+	late final Translations$folioVoice$en folioVoice = Translations$folioVoice$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$landing$en landing = Translations$landing$en.internal(_root);
 	late final Translations$papers$en papers = Translations$papers$en.internal(_root);
@@ -56,8 +58,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$student$en student = Translations$student$en.internal(_root);
 	late final Translations$system$en system = Translations$system$en.internal(_root);
 	late final Translations$teacherProfile$en teacherProfile = Translations$teacherProfile$en.internal(_root);
-	late final Translations$zuro$en zuro = Translations$zuro$en.internal(_root);
-	late final Translations$zuroVoice$en zuroVoice = Translations$zuroVoice$en.internal(_root);
 }
 
 // Path: assignments
@@ -73,6 +73,7 @@ class Translations$assignments$en {
 	late final Translations$assignments$counts$en counts = Translations$assignments$counts$en.internal(_root);
 	late final Translations$assignments$due$en due = Translations$assignments$due$en.internal(_root);
 	late final Translations$assignments$errors$en errors = Translations$assignments$errors$en.internal(_root);
+	late final Translations$assignments$folio$en folio = Translations$assignments$folio$en.internal(_root);
 	late final Translations$assignments$footer$en footer = Translations$assignments$footer$en.internal(_root);
 	late final Translations$assignments$kinds$en kinds = Translations$assignments$kinds$en.internal(_root);
 	late final Translations$assignments$labels$en labels = Translations$assignments$labels$en.internal(_root);
@@ -86,7 +87,6 @@ class Translations$assignments$en {
 	late final Translations$assignments$sources$en sources = Translations$assignments$sources$en.internal(_root);
 	late final Translations$assignments$steps$en steps = Translations$assignments$steps$en.internal(_root);
 	late final Translations$assignments$summary$en summary = Translations$assignments$summary$en.internal(_root);
-	late final Translations$assignments$zuro$en zuro = Translations$assignments$zuro$en.internal(_root);
 }
 
 // Path: auth
@@ -123,6 +123,7 @@ class Translations$banks$en {
 	late final Translations$banks$detail$en detail = Translations$banks$detail$en.internal(_root);
 	late final Translations$banks$editor$en editor = Translations$banks$editor$en.internal(_root);
 	late final Translations$banks$errors$en errors = Translations$banks$errors$en.internal(_root);
+	late final Translations$banks$folio$en folio = Translations$banks$folio$en.internal(_root);
 	late final Translations$banks$labels$en labels = Translations$banks$labels$en.internal(_root);
 	late final Translations$banks$list$en list = Translations$banks$list$en.internal(_root);
 	late final Translations$banks$more$en more = Translations$banks$more$en.internal(_root);
@@ -133,7 +134,6 @@ class Translations$banks$en {
 	late final Translations$banks$tags$en tags = Translations$banks$tags$en.internal(_root);
 	late final Translations$banks$toasts$en toasts = Translations$banks$toasts$en.internal(_root);
 	late final Translations$banks$types$en types = Translations$banks$types$en.internal(_root);
-	late final Translations$banks$zuro$en zuro = Translations$banks$zuro$en.internal(_root);
 }
 
 // Path: classes
@@ -151,6 +151,7 @@ class Translations$classes$en {
 	late final Translations$classes$counts$en counts = Translations$classes$counts$en.internal(_root);
 	late final Translations$classes$csv$en csv = Translations$classes$csv$en.internal(_root);
 	late final Translations$classes$errors$en errors = Translations$classes$errors$en.internal(_root);
+	late final Translations$classes$folio$en folio = Translations$classes$folio$en.internal(_root);
 	late final Translations$classes$form$en form = Translations$classes$form$en.internal(_root);
 	late final Translations$classes$format$en format = Translations$classes$format$en.internal(_root);
 	late final Translations$classes$header$en header = Translations$classes$header$en.internal(_root);
@@ -164,7 +165,6 @@ class Translations$classes$en {
 	late final Translations$classes$stream$en stream = Translations$classes$stream$en.internal(_root);
 	late final Translations$classes$students$en students = Translations$classes$students$en.internal(_root);
 	late final Translations$classes$typeMix$en typeMix = Translations$classes$typeMix$en.internal(_root);
-	late final Translations$classes$zuro$en zuro = Translations$classes$zuro$en.internal(_root);
 }
 
 // Path: common
@@ -189,6 +189,7 @@ class Translations$doubts$en {
 	late final Translations$doubts$common$en common = Translations$doubts$common$en.internal(_root);
 	late final Translations$doubts$detail$en detail = Translations$doubts$detail$en.internal(_root);
 	late final Translations$doubts$errors$en errors = Translations$doubts$errors$en.internal(_root);
+	late final Translations$doubts$folio$en folio = Translations$doubts$folio$en.internal(_root);
 	late final Translations$doubts$format$en format = Translations$doubts$format$en.internal(_root);
 	late final Translations$doubts$groups$en groups = Translations$doubts$groups$en.internal(_root);
 	late final Translations$doubts$inbox$en inbox = Translations$doubts$inbox$en.internal(_root);
@@ -198,7 +199,6 @@ class Translations$doubts$en {
 	late final Translations$doubts$stats$en stats = Translations$doubts$stats$en.internal(_root);
 	late final Translations$doubts$summary$en summary = Translations$doubts$summary$en.internal(_root);
 	late final Translations$doubts$toasts$en toasts = Translations$doubts$toasts$en.internal(_root);
-	late final Translations$doubts$zuro$en zuro = Translations$doubts$zuro$en.internal(_root);
 }
 
 // Path: errors
@@ -212,6 +212,44 @@ class Translations$errors$en {
 	late final Translations$errors$auth$en auth = Translations$errors$auth$en.internal(_root);
 }
 
+// Path: folio
+class Translations$folio$en {
+	Translations$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$folio$approval$en approval = Translations$folio$approval$en.internal(_root);
+	late final Translations$folio$card$en card = Translations$folio$card$en.internal(_root);
+	late final Translations$folio$chats$en chats = Translations$folio$chats$en.internal(_root);
+	late final Translations$folio$composer$en composer = Translations$folio$composer$en.internal(_root);
+	late final Translations$folio$context$en context = Translations$folio$context$en.internal(_root);
+	late final Translations$folio$docs$en docs = Translations$folio$docs$en.internal(_root);
+	late final Translations$folio$errors$en errors = Translations$folio$errors$en.internal(_root);
+	late final Translations$folio$format$en format = Translations$folio$format$en.internal(_root);
+	late final Translations$folio$greeting$en greeting = Translations$folio$greeting$en.internal(_root);
+	late final Translations$folio$page$en page = Translations$folio$page$en.internal(_root);
+	late final Translations$folio$picker$en picker = Translations$folio$picker$en.internal(_root);
+	late final Translations$folio$status$en status = Translations$folio$status$en.internal(_root);
+	late final Translations$folio$thread$en thread = Translations$folio$thread$en.internal(_root);
+}
+
+// Path: folioVoice
+class Translations$folioVoice$en {
+	Translations$folioVoice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$folioVoice$examples$en examples = Translations$folioVoice$examples$en.internal(_root);
+	late final Translations$folioVoice$intro$en intro = Translations$folioVoice$intro$en.internal(_root);
+	late final Translations$folioVoice$mic$en mic = Translations$folioVoice$mic$en.internal(_root);
+	late final Translations$folioVoice$page$en page = Translations$folioVoice$page$en.internal(_root);
+	late final Translations$folioVoice$readback$en readback = Translations$folioVoice$readback$en.internal(_root);
+	late final Translations$folioVoice$side$en side = Translations$folioVoice$side$en.internal(_root);
+	late final Translations$folioVoice$stage$en stage = Translations$folioVoice$stage$en.internal(_root);
+}
+
 // Path: home
 class Translations$home$en {
 	Translations$home$en.internal(this._root);
@@ -221,6 +259,7 @@ class Translations$home$en {
 	// Translations
 	late final Translations$home$doubts$en doubts = Translations$home$doubts$en.internal(_root);
 	late final Translations$home$firstClass$en firstClass = Translations$home$firstClass$en.internal(_root);
+	late final Translations$home$folio$en folio = Translations$home$folio$en.internal(_root);
 	late final Translations$home$format$en format = Translations$home$format$en.internal(_root);
 	late final Translations$home$givenBack$en givenBack = Translations$home$givenBack$en.internal(_root);
 	late final Translations$home$greeting$en greeting = Translations$home$greeting$en.internal(_root);
@@ -228,7 +267,6 @@ class Translations$home$en {
 	late final Translations$home$page$en page = Translations$home$page$en.internal(_root);
 	late final Translations$home$progress$en progress = Translations$home$progress$en.internal(_root);
 	late final Translations$home$tomorrow$en tomorrow = Translations$home$tomorrow$en.internal(_root);
-	late final Translations$home$zuro$en zuro = Translations$home$zuro$en.internal(_root);
 }
 
 // Path: landing
@@ -266,6 +304,7 @@ class Translations$papers$en {
 	late final Translations$papers$detail$en detail = Translations$papers$detail$en.internal(_root);
 	late final Translations$papers$drawer$en drawer = Translations$papers$drawer$en.internal(_root);
 	late final Translations$papers$errors$en errors = Translations$papers$errors$en.internal(_root);
+	late final Translations$papers$folio$en folio = Translations$papers$folio$en.internal(_root);
 	late final Translations$papers$form$en form = Translations$papers$form$en.internal(_root);
 	late final Translations$papers$labels$en labels = Translations$papers$labels$en.internal(_root);
 	late final Translations$papers$list$en list = Translations$papers$list$en.internal(_root);
@@ -274,7 +313,6 @@ class Translations$papers$en {
 	late final Translations$papers$preview$en preview = Translations$papers$preview$en.internal(_root);
 	late final Translations$papers$sections$en sections = Translations$papers$sections$en.internal(_root);
 	late final Translations$papers$time$en time = Translations$papers$time$en.internal(_root);
-	late final Translations$papers$zuro$en zuro = Translations$papers$zuro$en.internal(_root);
 }
 
 // Path: reports
@@ -291,6 +329,7 @@ class Translations$reports$en {
 	late final Translations$reports$errors$en errors = Translations$reports$errors$en.internal(_root);
 	late final Translations$reports$export$en export = Translations$reports$export$en.internal(_root);
 	late final Translations$reports$filters$en filters = Translations$reports$filters$en.internal(_root);
+	late final Translations$reports$folio$en folio = Translations$reports$folio$en.internal(_root);
 	late final Translations$reports$format$en format = Translations$reports$format$en.internal(_root);
 	late final Translations$reports$header$en header = Translations$reports$header$en.internal(_root);
 	late final Translations$reports$kpi$en kpi = Translations$reports$kpi$en.internal(_root);
@@ -304,7 +343,6 @@ class Translations$reports$en {
 	late final Translations$reports$watchlist$en watchlist = Translations$reports$watchlist$en.internal(_root);
 	late final Translations$reports$weekly$en weekly = Translations$reports$weekly$en.internal(_root);
 	late final Translations$reports$work$en work = Translations$reports$work$en.internal(_root);
-	late final Translations$reports$zuro$en zuro = Translations$reports$zuro$en.internal(_root);
 }
 
 // Path: shell
@@ -329,9 +367,9 @@ class Translations$student$en {
 
 	// Translations
 	late final Translations$student$classes$en classes = Translations$student$classes$en.internal(_root);
+	late final Translations$student$doodle$en doodle = Translations$student$doodle$en.internal(_root);
 	late final Translations$student$doubts$en doubts = Translations$student$doubts$en.internal(_root);
 	late final Translations$student$homework$en homework = Translations$student$homework$en.internal(_root);
-	late final Translations$student$pilo$en pilo = Translations$student$pilo$en.internal(_root);
 	late final Translations$student$profile$en profile = Translations$student$profile$en.internal(_root);
 	late final Translations$student$progress$en progress = Translations$student$progress$en.internal(_root);
 	late final Translations$student$today$en today = Translations$student$today$en.internal(_root);
@@ -360,50 +398,12 @@ class Translations$teacherProfile$en {
 	late final Translations$teacherProfile$account$en account = Translations$teacherProfile$account$en.internal(_root);
 	late final Translations$teacherProfile$billing$en billing = Translations$teacherProfile$billing$en.internal(_root);
 	late final Translations$teacherProfile$data$en data = Translations$teacherProfile$data$en.internal(_root);
+	late final Translations$teacherProfile$folio$en folio = Translations$teacherProfile$folio$en.internal(_root);
 	late final Translations$teacherProfile$notify$en notify = Translations$teacherProfile$notify$en.internal(_root);
 	late final Translations$teacherProfile$page$en page = Translations$teacherProfile$page$en.internal(_root);
 	late final Translations$teacherProfile$profile$en profile = Translations$teacherProfile$profile$en.internal(_root);
 	late final Translations$teacherProfile$school$en school = Translations$teacherProfile$school$en.internal(_root);
 	late final Translations$teacherProfile$teaching$en teaching = Translations$teacherProfile$teaching$en.internal(_root);
-	late final Translations$teacherProfile$zuro$en zuro = Translations$teacherProfile$zuro$en.internal(_root);
-}
-
-// Path: zuro
-class Translations$zuro$en {
-	Translations$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$zuro$approval$en approval = Translations$zuro$approval$en.internal(_root);
-	late final Translations$zuro$card$en card = Translations$zuro$card$en.internal(_root);
-	late final Translations$zuro$chats$en chats = Translations$zuro$chats$en.internal(_root);
-	late final Translations$zuro$composer$en composer = Translations$zuro$composer$en.internal(_root);
-	late final Translations$zuro$context$en context = Translations$zuro$context$en.internal(_root);
-	late final Translations$zuro$docs$en docs = Translations$zuro$docs$en.internal(_root);
-	late final Translations$zuro$errors$en errors = Translations$zuro$errors$en.internal(_root);
-	late final Translations$zuro$format$en format = Translations$zuro$format$en.internal(_root);
-	late final Translations$zuro$greeting$en greeting = Translations$zuro$greeting$en.internal(_root);
-	late final Translations$zuro$page$en page = Translations$zuro$page$en.internal(_root);
-	late final Translations$zuro$picker$en picker = Translations$zuro$picker$en.internal(_root);
-	late final Translations$zuro$status$en status = Translations$zuro$status$en.internal(_root);
-	late final Translations$zuro$thread$en thread = Translations$zuro$thread$en.internal(_root);
-}
-
-// Path: zuroVoice
-class Translations$zuroVoice$en {
-	Translations$zuroVoice$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$zuroVoice$examples$en examples = Translations$zuroVoice$examples$en.internal(_root);
-	late final Translations$zuroVoice$intro$en intro = Translations$zuroVoice$intro$en.internal(_root);
-	late final Translations$zuroVoice$mic$en mic = Translations$zuroVoice$mic$en.internal(_root);
-	late final Translations$zuroVoice$page$en page = Translations$zuroVoice$page$en.internal(_root);
-	late final Translations$zuroVoice$readback$en readback = Translations$zuroVoice$readback$en.internal(_root);
-	late final Translations$zuroVoice$side$en side = Translations$zuroVoice$side$en.internal(_root);
-	late final Translations$zuroVoice$stage$en stage = Translations$zuroVoice$stage$en.internal(_root);
 }
 
 // Path: assignments.assigned
@@ -629,6 +629,24 @@ class Translations$assignments$errors$en {
 	String get paperSave => 'Couldn\'t save it to Papers. Check your connection and try again.';
 }
 
+// Path: assignments.folio
+class Translations$assignments$folio$en {
+	Translations$assignments$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Folio's check'
+	String get title => 'Folio\'s check';
+
+	/// en: 'Folio can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.'
+	String get body => 'Folio can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.';
+
+	/// en: 'Ask Folio to check it'
+	String get ask => 'Ask Folio to check it';
+}
+
 // Path: assignments.footer
 class Translations$assignments$footer$en {
 	Translations$assignments$footer$en.internal(this._root);
@@ -737,11 +755,11 @@ class Translations$assignments$options$en {
 	/// en: 'Neighbours get different orders.'
 	String get shuffleHelp => 'Neighbours get different orders.';
 
-	/// en: 'Let Pilo give hints'
-	String get piloTitle => 'Let Pilo give hints';
+	/// en: 'Let Doodle give hints'
+	String get doodleTitle => 'Let Doodle give hints';
 
-	/// en: 'Pilo nudges without giving answers. Hints used show up in Reports.'
-	String get piloHelp => 'Pilo nudges without giving answers. Hints used show up in Reports.';
+	/// en: 'Doodle nudges without giving answers. Hints used show up in Reports.'
+	String get doodleHelp => 'Doodle nudges without giving answers. Hints used show up in Reports.';
 
 	/// en: 'Show answers after the due date'
 	String get answersTitle => 'Show answers after the due date';
@@ -812,8 +830,8 @@ class Translations$assignments$preview$en {
 	/// en: 'Not started'
 	String get notStarted => 'Not started';
 
-	/// en: 'Stuck? Pilo can give you a hint.'
-	String get hint => 'Stuck? Pilo can give you a hint.';
+	/// en: 'Stuck? Doodle can give you a hint.'
+	String get hint => 'Stuck? Doodle can give you a hint.';
 
 	/// en: 'Question 1 of {count}'
 	String questionOf({required Object count}) => 'Question 1 of ${count}';
@@ -976,24 +994,6 @@ class Translations$assignments$summary$en {
 	late final Translations$assignments$summary$mix$en mix = Translations$assignments$summary$mix$en.internal(_root);
 	late final Translations$assignments$summary$options$en options = Translations$assignments$summary$options$en.internal(_root);
 	late final Translations$assignments$summary$due$en due = Translations$assignments$summary$due$en.internal(_root);
-}
-
-// Path: assignments.zuro
-class Translations$assignments$zuro$en {
-	Translations$assignments$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Zuro's check'
-	String get title => 'Zuro\'s check';
-
-	/// en: 'Zuro can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.'
-	String get body => 'Zuro can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.';
-
-	/// en: 'Ask Zuro to check it'
-	String get ask => 'Ask Zuro to check it';
 }
 
 // Path: auth.a11y
@@ -1199,10 +1199,10 @@ class Translations$auth$hero$en {
 	String get sub => 'One classroom for teachers and students. Tarklo takes the paperwork, so you keep the teaching.';
 
 	/// en: 'for teachers. Marks, drafts and plans with you.'
-	String get zuroCap => 'for teachers. Marks, drafts and plans with you.';
+	String get folioCap => 'for teachers. Marks, drafts and plans with you.';
 
 	/// en: 'for students. A patient tutor, one step at a time.'
-	String get piloCap => 'for students. A patient tutor, one step at a time.';
+	String get doodleCap => 'for students. A patient tutor, one step at a time.';
 }
 
 // Path: auth.judges
@@ -1699,11 +1699,11 @@ class Translations$banks$detail$en {
 	/// en: 'No questions yet'
 	String get emptyTitle => 'No questions yet';
 
-	/// en: 'Add your first question, or ask Zuro to draft a few from the topic.'
-	String get emptyBody => 'Add your first question, or ask Zuro to draft a few from the topic.';
+	/// en: 'Add your first question, or ask Folio to draft a few from the topic.'
+	String get emptyBody => 'Add your first question, or ask Folio to draft a few from the topic.';
 
-	/// en: 'Ask Zuro'
-	String get askZuro => 'Ask Zuro';
+	/// en: 'Ask Folio'
+	String get askFolio => 'Ask Folio';
 
 	/// en: 'Nothing matches “{query}”'
 	String noMatchTitle({required Object query}) => 'Nothing matches “${query}”';
@@ -1818,6 +1818,39 @@ class Translations$banks$errors$en {
 	String get takePartOut => 'Couldn\'t take the part out. Check your connection and try again.';
 }
 
+// Path: banks.folio
+class Translations$banks$folio$en {
+	Translations$banks$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Original'
+	String get original => 'Original';
+
+	/// en: 'Folio is making variants'
+	String get makingVariants => 'Folio is making variants';
+
+	/// en: 'Folio is splitting the question'
+	String get splitting => 'Folio is splitting the question';
+
+	/// en: 'When it is, Folio changes only the values in blue and works out each new answer. You pick which variants to keep.'
+	String get whenVariables => 'When it is, Folio changes only the values in blue and works out each new answer. You pick which variants to keep.';
+
+	/// en: 'When it is, Folio reshuffles the options so the answer moves with them. You pick which variants to keep.'
+	String get whenOptions => 'When it is, Folio reshuffles the options so the answer moves with them. You pick which variants to keep.';
+
+	/// en: 'When it is, Folio splits this into parts with marks for each, and saves the ones you keep under the original.'
+	String get whenSplit => 'When it is, Folio splits this into parts with marks for each, and saves the ones you keep under the original.';
+
+	/// en: 'Save variants'
+	String get saveVariants => 'Save variants';
+
+	/// en: 'Save as new questions'
+	String get saveNew => 'Save as new questions';
+}
+
 // Path: banks.labels
 class Translations$banks$labels$en {
 	Translations$banks$labels$en.internal(this._root);
@@ -1888,8 +1921,8 @@ class Translations$banks$more$en {
 	/// en: 'How variants work'
 	String get howVariants => 'How variants work';
 
-	/// en: 'Zuro changes only the values in blue and works out the new answer, so the method stays the same.'
-	String get howVariantsBody => 'Zuro changes only the values in blue and works out the new answer, so the method stays the same.';
+	/// en: 'Folio changes only the values in blue and works out the new answer, so the method stays the same.'
+	String get howVariantsBody => 'Folio changes only the values in blue and works out the new answer, so the method stays the same.';
 
 	/// en: 'Marking points'
 	String get markingPoints => 'Marking points';
@@ -1912,8 +1945,8 @@ class Translations$banks$more$en {
 	/// en: 'Variants'
 	String get variants => 'Variants';
 
-	/// en: 'Zuro reshuffles the options so neighbours don't share answers.'
-	String get reshuffle => 'Zuro reshuffles the options so neighbours don\'t share answers.';
+	/// en: 'Folio reshuffles the options so neighbours don't share answers.'
+	String get reshuffle => 'Folio reshuffles the options so neighbours don\'t share answers.';
 
 	/// en: 'No tags yet.'
 	String get noTags => 'No tags yet.';
@@ -2091,11 +2124,11 @@ class Translations$banks$tags$en {
 	/// en: 'Up to {max} tags.'
 	String upTo({required Object max}) => 'Up to ${max} tags.';
 
-	/// en: 'Up to 5 tags. They help you and Zuro find questions later.'
-	String get bankHelp => 'Up to 5 tags. They help you and Zuro find questions later.';
+	/// en: 'Up to 5 tags. They help you and Folio find questions later.'
+	String get bankHelp => 'Up to 5 tags. They help you and Folio find questions later.';
 
-	/// en: 'Tags help you and Zuro find questions later.'
-	String get editorHelp => 'Tags help you and Zuro find questions later.';
+	/// en: 'Tags help you and Folio find questions later.'
+	String get editorHelp => 'Tags help you and Folio find questions later.';
 
 	/// en: 'Fewer {what}'
 	String fewer({required Object what}) => 'Fewer ${what}';
@@ -2204,39 +2237,6 @@ class Translations$banks$types$en {
 	late final Translations$banks$types$kind$en kind = Translations$banks$types$kind$en.internal(_root);
 }
 
-// Path: banks.zuro
-class Translations$banks$zuro$en {
-	Translations$banks$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Original'
-	String get original => 'Original';
-
-	/// en: 'Zuro is making variants'
-	String get makingVariants => 'Zuro is making variants';
-
-	/// en: 'Zuro is splitting the question'
-	String get splitting => 'Zuro is splitting the question';
-
-	/// en: 'When it is, Zuro changes only the values in blue and works out each new answer. You pick which variants to keep.'
-	String get whenVariables => 'When it is, Zuro changes only the values in blue and works out each new answer. You pick which variants to keep.';
-
-	/// en: 'When it is, Zuro reshuffles the options so the answer moves with them. You pick which variants to keep.'
-	String get whenOptions => 'When it is, Zuro reshuffles the options so the answer moves with them. You pick which variants to keep.';
-
-	/// en: 'When it is, Zuro splits this into parts with marks for each, and saves the ones you keep under the original.'
-	String get whenSplit => 'When it is, Zuro splits this into parts with marks for each, and saves the ones you keep under the original.';
-
-	/// en: 'Save variants'
-	String get saveVariants => 'Save variants';
-
-	/// en: 'Save as new questions'
-	String get saveNew => 'Save as new questions';
-}
-
 // Path: classes.assignment
 class Translations$classes$assignment$en {
 	Translations$classes$assignment$en.internal(this._root);
@@ -2290,8 +2290,8 @@ class Translations$classes$assignments$en {
 	/// en: 'Released'
 	String get released => 'Released';
 
-	/// en: 'Mark with Zuro'
-	String get markWithZuro => 'Mark with Zuro';
+	/// en: 'Mark with Folio'
+	String get markWithFolio => 'Mark with Folio';
 
 	/// en: 'Not assigned yet'
 	String get notAssigned => 'Not assigned yet';
@@ -2576,6 +2576,45 @@ class Translations$classes$errors$en {
 
 	/// en: 'Couldn't remove the student. Check your connection and try again.'
 	String get removeStudent => 'Couldn\'t remove the student. Check your connection and try again.';
+}
+
+// Path: classes.folio
+class Translations$classes$folio$en {
+	Translations$classes$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '(one) {{n} student hasn't handed in {title}, {due}. Want me to send them a nudge?} (other) {{n} students haven't handed in {title}, {due}. Want me to send them a nudge?}'
+	String ready({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} student hasn\'t handed in ${title}, ${due}. Want me to send them a nudge?',
+		other: '${n} students haven\'t handed in ${title}, ${due}. Want me to send them a nudge?',
+	);
+
+	/// en: '(one) {Getting a nudge ready for {n} student…} (other) {Getting a nudge ready for {n} students…}'
+	String working({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Getting a nudge ready for ${n} student…',
+		other: 'Getting a nudge ready for ${n} students…',
+	);
+
+	/// en: '(one) {Reminded {n} student} (other) {Reminded {n} students}'
+	String reminded({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Reminded ${n} student',
+		other: 'Reminded ${n} students',
+	);
+
+	/// en: 'Send nudge'
+	String get sendNudge => 'Send nudge';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'Send a reminder instead'
+	String get sendReminder => 'Send a reminder instead';
+
+	/// en: 'Sending…'
+	String get sending => 'Sending…';
 }
 
 // Path: classes.form
@@ -3236,45 +3275,6 @@ class Translations$classes$typeMix$en {
 	);
 }
 
-// Path: classes.zuro
-class Translations$classes$zuro$en {
-	Translations$classes$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: '(one) {{n} student hasn't handed in {title}, {due}. Want me to send them a nudge?} (other) {{n} students haven't handed in {title}, {due}. Want me to send them a nudge?}'
-	String ready({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} student hasn\'t handed in ${title}, ${due}. Want me to send them a nudge?',
-		other: '${n} students haven\'t handed in ${title}, ${due}. Want me to send them a nudge?',
-	);
-
-	/// en: '(one) {Getting a nudge ready for {n} student…} (other) {Getting a nudge ready for {n} students…}'
-	String working({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: 'Getting a nudge ready for ${n} student…',
-		other: 'Getting a nudge ready for ${n} students…',
-	);
-
-	/// en: '(one) {Reminded {n} student} (other) {Reminded {n} students}'
-	String reminded({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: 'Reminded ${n} student',
-		other: 'Reminded ${n} students',
-	);
-
-	/// en: 'Send nudge'
-	String get sendNudge => 'Send nudge';
-
-	/// en: 'Not now'
-	String get notNow => 'Not now';
-
-	/// en: 'Send a reminder instead'
-	String get sendReminder => 'Send a reminder instead';
-
-	/// en: 'Sending…'
-	String get sending => 'Sending…';
-}
-
 // Path: common.enums
 class Translations$common$enums$en {
 	Translations$common$enums$en.internal(this._root);
@@ -3346,11 +3346,11 @@ class Translations$common$ui$en {
 	/// en: 'Remove {label}'
 	String remove({required Object label}) => 'Remove ${label}';
 
-	/// en: 'Zuro isn't connected yet. This will work once the Zuro service is live.'
-	String get zuroNotConnected => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.';
+	/// en: 'Folio isn't connected yet. This will work once the Folio service is live.'
+	String get folioNotConnected => 'Folio isn\'t connected yet. This will work once the Folio service is live.';
 
-	/// en: 'Pilo isn't connected yet. Your teacher can still help: ask them from Doubts.'
-	String get piloNotConnected => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.';
+	/// en: 'Doodle isn't connected yet. Your teacher can still help: ask them from Doubts.'
+	String get doodleNotConnected => 'Doodle isn\'t connected yet. Your teacher can still help: ask them from Doubts.';
 
 	/// en: '{n} people'
 	String people({required Object n}) => '${n} people';
@@ -3370,8 +3370,8 @@ class Translations$doubts$common$en {
 
 	// Translations
 
-	/// en: 'Draft with Zuro'
-	String get draft => 'Draft with Zuro';
+	/// en: 'Draft with Folio'
+	String get draft => 'Draft with Folio';
 
 	/// en: 'Sending…'
 	String get sending => 'Sending…';
@@ -3409,11 +3409,11 @@ class Translations$doubts$detail$en {
 	/// en: 'In class tells {name} you’ll go over it in class.'
 	String inClassNote({required Object name}) => 'In class tells ${name} you’ll go over it in class.';
 
-	/// en: 'Pilo chat · shared by {name}'
-	String piloChat({required Object name}) => 'Pilo chat · shared by ${name}';
+	/// en: 'Doodle chat · shared by {name}'
+	String doodleChat({required Object name}) => 'Doodle chat · shared by ${name}';
 
-	/// en: '{name} asked from a Pilo chat but didn’t share it.'
-	String notShared({required Object name}) => '${name} asked from a Pilo chat but didn’t share it.';
+	/// en: '{name} asked from a Doodle chat but didn’t share it.'
+	String notShared({required Object name}) => '${name} asked from a Doodle chat but didn’t share it.';
 
 	/// en: 'Thread'
 	String get thread => 'Thread';
@@ -3421,11 +3421,11 @@ class Translations$doubts$detail$en {
 	/// en: 'No replies yet. Yours is the first.'
 	String get noReplies => 'No replies yet. Yours is the first.';
 
-	/// en: 'PILO'
-	String get pilo => 'PILO';
+	/// en: 'DOODLE'
+	String get doodle => 'DOODLE';
 
-	/// en: 'PILO · HINT {hint}'
-	String piloHint({required Object hint}) => 'PILO · HINT ${hint}';
+	/// en: 'DOODLE · HINT {hint}'
+	String doodleHint({required Object hint}) => 'DOODLE · HINT ${hint}';
 
 	/// en: '{name} · teacher'
 	String teacherTag({required Object name}) => '${name} · teacher';
@@ -3450,6 +3450,42 @@ class Translations$doubts$errors$en {
 
 	/// en: 'Couldn't mark this for class. Check your connection and try again.'
 	String get inClass => 'Couldn\'t mark this for class. Check your connection and try again.';
+}
+
+// Path: doubts.folio
+class Translations$doubts$folio$en {
+	Translations$doubts$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Folio is reading their doubts…'
+	String get reading => 'Folio is reading their doubts…';
+
+	/// en: 'Re-teach: {text}'
+	String reteach({required Object text}) => 'Re-teach: ${text}';
+
+	/// en: 'Folio is drafting…'
+	String get drafting => 'Folio is drafting…';
+
+	/// en: 'Folio couldn't answer just now. Try again in a minute.'
+	String get unavailable => 'Folio couldn\'t answer just now. Try again in a minute.';
+
+	/// en: 'That didn't work. Try again.'
+	String get failed => 'That didn\'t work. Try again.';
+
+	/// en: 'This browser can't read aloud.'
+	String get noVoice => 'This browser can\'t read aloud.';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: 'Asking Folio…'
+	String get asking => 'Asking Folio…';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
 }
 
 // Path: doubts.format
@@ -3549,8 +3585,8 @@ class Translations$doubts$inbox$en {
 	/// en: 'Show all doubts'
 	String get showAll => 'Show all doubts';
 
-	/// en: 'Pilo:'
-	String get piloPrefix => 'Pilo:';
+	/// en: 'Doodle:'
+	String get doodlePrefix => 'Doodle:';
 
 	/// en: 'Open the doubt from {name}'
 	String openDoubt({required Object name}) => 'Open the doubt from ${name}';
@@ -3648,8 +3684,8 @@ class Translations$doubts$stats$en {
 	/// en: 'Not tracked yet'
 	String get notTracked => 'Not tracked yet';
 
-	/// en: 'Doubts Pilo settled itself this week'
-	String get settled => 'Doubts Pilo settled itself this week';
+	/// en: 'Doubts Doodle settled itself this week'
+	String get settled => 'Doubts Doodle settled itself this week';
 
 	/// en: 'Passed to you, still open'
 	String get passedOn => 'Passed to you, still open';
@@ -3734,42 +3770,6 @@ class Translations$doubts$toasts$en {
 		one: 'Sent. ${n} student sees your reply in their doubts',
 		other: 'Sent. ${n} students see your reply in their doubts',
 	);
-}
-
-// Path: doubts.zuro
-class Translations$doubts$zuro$en {
-	Translations$doubts$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Zuro is reading their doubts…'
-	String get reading => 'Zuro is reading their doubts…';
-
-	/// en: 'Re-teach: {text}'
-	String reteach({required Object text}) => 'Re-teach: ${text}';
-
-	/// en: 'Zuro is drafting…'
-	String get drafting => 'Zuro is drafting…';
-
-	/// en: 'Zuro couldn't answer just now. Try again in a minute.'
-	String get unavailable => 'Zuro couldn\'t answer just now. Try again in a minute.';
-
-	/// en: 'That didn't work. Try again.'
-	String get failed => 'That didn\'t work. Try again.';
-
-	/// en: 'This browser can't read aloud.'
-	String get noVoice => 'This browser can\'t read aloud.';
-
-	/// en: 'Stop'
-	String get stop => 'Stop';
-
-	/// en: 'Asking Zuro…'
-	String get asking => 'Asking Zuro…';
-
-	/// en: 'Try again'
-	String get retry => 'Try again';
 }
 
 // Path: errors.api
@@ -3883,6 +3883,743 @@ class Translations$errors$auth$en {
 	String get signOutFailed => 'An error occurred while signing out';
 }
 
+// Path: folio.approval
+class Translations$folio$approval$en {
+	Translations$folio$approval$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Waiting for your approval'
+	String get waiting => 'Waiting for your approval';
+
+	/// en: 'Folio hasn't changed anything. Approve it here after the call.'
+	String get afterCall => 'Folio hasn\'t changed anything. Approve it here after the call.';
+
+	/// en: 'Approved'
+	String get approved => 'Approved';
+
+	/// en: 'Rejected'
+	String get rejected => 'Rejected';
+
+	/// en: 'Approve'
+	String get approve => 'Approve';
+
+	/// en: 'Reject'
+	String get reject => 'Reject';
+
+	/// en: 'Doing it…'
+	String get approving => 'Doing it…';
+
+	/// en: 'That didn't work. Try again.'
+	String get failed => 'That didn\'t work. Try again.';
+
+	/// en: '(one) {{n} change to approve} (other) {{n} changes to approve}'
+	String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} change to approve',
+		other: '${n} changes to approve',
+	);
+}
+
+// Path: folio.card
+class Translations$folio$card$en {
+	Translations$folio$card$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Save to a bank'
+	String get saveToBank => 'Save to a bank';
+
+	/// en: 'Add to a paper'
+	String get addToPaper => 'Add to a paper';
+
+	/// en: 'Edit'
+	String get edit => 'Edit';
+
+	/// en: 'Report'
+	String get report => 'Report';
+
+	/// en: 'Make practice sets for both'
+	String get practiceBoth => 'Make practice sets for both';
+
+	/// en: 'Make practice sets'
+	String get practice => 'Make practice sets';
+
+	/// en: '(one) {{value} mark} (other) {{value} marks}'
+	String marks({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${value} mark',
+		other: '${value} marks',
+	);
+
+	late final Translations$folio$card$types$en types = Translations$folio$card$types$en.internal(_root);
+	late final Translations$folio$card$difficulty$en difficulty = Translations$folio$card$difficulty$en.internal(_root);
+}
+
+// Path: folio.chats
+class Translations$folio$chats$en {
+	Translations$folio$chats$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New chat'
+	String get newChat => 'New chat';
+
+	/// en: 'Search chats'
+	String get search => 'Search chats';
+
+	/// en: 'Loading your chats…'
+	String get loading => 'Loading your chats…';
+
+	/// en: 'No chats match “{q}”.'
+	String noMatchTitle({required Object q}) => 'No chats match “${q}”.';
+
+	/// en: 'Try other words from the title or the messages.'
+	String get noMatchBody => 'Try other words from the title or the messages.';
+
+	/// en: 'Clear search'
+	String get clearSearch => 'Clear search';
+
+	/// en: 'No chats yet.'
+	String get emptyTitle => 'No chats yet.';
+
+	/// en: 'Ask Folio something and the chat lands here.'
+	String get emptyBody => 'Ask Folio something and the chat lands here.';
+
+	/// en: 'Chat deleted'
+	String get deleted => 'Chat deleted';
+
+	/// en: 'No messages yet'
+	String get noMessages => 'No messages yet';
+
+	/// en: 'Rename'
+	String get rename => 'Rename';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'More for {title}'
+	String moreFor({required Object title}) => 'More for ${title}';
+
+	/// en: '{title}, open'
+	String rowOpen({required Object title}) => '${title}, open';
+
+	/// en: 'Chat title'
+	String get titleHint => 'Chat title';
+
+	late final Translations$folio$chats$groups$en groups = Translations$folio$chats$groups$en.internal(_root);
+}
+
+// Path: folio.composer
+class Translations$folio$composer$en {
+	Translations$folio$composer$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Add context'
+	String get addContext => 'Add context';
+
+	/// en: 'Ask Folio, or attach a class, student or file'
+	String get hint => 'Ask Folio, or attach a class, student or file';
+
+	/// en: 'Folio drafts; you decide. Nothing goes to students until you send it.'
+	String get disclaimer => 'Folio drafts; you decide. Nothing goes to students until you send it.';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: 'Send'
+	String get send => 'Send';
+
+	/// en: 'Stop waiting for Folio'
+	String get stopTip => 'Stop waiting for Folio';
+
+	/// en: 'Send (Enter)'
+	String get sendTip => 'Send (Enter)';
+
+	/// en: 'Talk to Folio'
+	String get talk => 'Talk to Folio';
+}
+
+// Path: folio.context
+class Translations$folio$context$en {
+	Translations$folio$context$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What Folio is using'
+	String get title => 'What Folio is using';
+
+	/// en: 'Context for this chat. Remove anything that doesn't belong.'
+	String get sub => 'Context for this chat. Remove anything that doesn\'t belong.';
+
+	/// en: 'Nothing yet. Use + in the message box to add a class, student, assignment or file.'
+	String get empty => 'Nothing yet. Use + in the message box to add a class, student, assignment or file.';
+
+	/// en: 'Remove {label}'
+	String remove({required Object label}) => 'Remove ${label}';
+
+	/// en: '{label} removed from this chat'
+	String removed({required Object label}) => '${label} removed from this chat';
+
+	/// en: 'Folio only sees your classes, banks and the documents here.'
+	String get onlySees => 'Folio only sees your classes, banks and the documents here.';
+
+	/// en: '{label}, added'
+	String added({required Object label}) => '${label}, added';
+
+	/// en: 'Dismiss'
+	String get dismiss => 'Dismiss';
+}
+
+// Path: folio.docs
+class Translations$folio$docs$en {
+	Translations$folio$docs$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your documents'
+	String get title => 'Your documents';
+
+	/// en: 'Upload'
+	String get upload => 'Upload';
+
+	/// en: 'Uploading…'
+	String get uploading => 'Uploading…';
+
+	/// en: 'Folio reads these and cites the page it used.'
+	String get sub => 'Folio reads these and cites the page it used.';
+
+	/// en: 'No documents yet.'
+	String get emptyTitle => 'No documents yet.';
+
+	/// en: 'Upload a syllabus, a chapter or a worksheet for Folio to read.'
+	String get emptyBody => 'Upload a syllabus, a chapter or a worksheet for Folio to read.';
+
+	/// en: 'Delete this document?'
+	String get deleteTitle => 'Delete this document?';
+
+	/// en: '{name} leaves your documents, and Folio stops using it. Chats that cited it keep their text.'
+	String deleteBody({required Object name}) => '${name} leaves your documents, and Folio stops using it. Chats that cited it keep their text.';
+
+	/// en: 'Delete document'
+	String get deleteConfirm => 'Delete document';
+
+	/// en: 'Delete {name}'
+	String delete({required Object name}) => 'Delete ${name}';
+
+	/// en: '(one) {{n} page} (other) {{n} pages}'
+	String pages({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} page',
+		other: '${n} pages',
+	);
+
+	late final Translations$folio$docs$status$en status = Translations$folio$docs$status$en.internal(_root);
+}
+
+// Path: folio.errors
+class Translations$folio$errors$en {
+	Translations$folio$errors$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Couldn't load your chats. Check your connection and try again.'
+	String get chatsLoad => 'Couldn\'t load your chats. Check your connection and try again.';
+
+	/// en: 'Couldn't open this chat. Check your connection and try again.'
+	String get threadLoad => 'Couldn\'t open this chat. Check your connection and try again.';
+
+	/// en: 'This chat isn't here any more. It may have been deleted.'
+	String get chatMissing => 'This chat isn\'t here any more. It may have been deleted.';
+
+	/// en: 'Couldn't send your message. Check your connection and try again.'
+	String get send => 'Couldn\'t send your message. Check your connection and try again.';
+
+	/// en: 'Couldn't update what Folio is using. Check your connection and try again.'
+	String get contextSave => 'Couldn\'t update what Folio is using. Check your connection and try again.';
+
+	/// en: 'Couldn't rename the chat. Check your connection and try again.'
+	String get rename => 'Couldn\'t rename the chat. Check your connection and try again.';
+
+	/// en: 'Couldn't delete the chat. Check your connection and try again.'
+	String get delete => 'Couldn\'t delete the chat. Check your connection and try again.';
+
+	/// en: 'Couldn't load your documents. Check your connection and try again.'
+	String get docsLoad => 'Couldn\'t load your documents. Check your connection and try again.';
+
+	/// en: 'Couldn't load your classes. Check your connection and try again.'
+	String get classesLoad => 'Couldn\'t load your classes. Check your connection and try again.';
+
+	/// en: 'Couldn't load the students. Check your connection and try again.'
+	String get studentsLoad => 'Couldn\'t load the students. Check your connection and try again.';
+
+	/// en: 'Couldn't load the assignments. Check your connection and try again.'
+	String get assignmentsLoad => 'Couldn\'t load the assignments. Check your connection and try again.';
+
+	/// en: 'Couldn't upload {name}. Check your connection and try again.'
+	String upload({required Object name}) => 'Couldn\'t upload ${name}. Check your connection and try again.';
+
+	/// en: 'Couldn't delete {name}. Check your connection and try again.'
+	String deleteDoc({required Object name}) => 'Couldn\'t delete ${name}. Check your connection and try again.';
+}
+
+// Path: folio.format
+class Translations$folio$format$en {
+	Translations$folio$format$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$folio$format$due$en due = Translations$folio$format$due$en.internal(_root);
+}
+
+// Path: folio.greeting
+class Translations$folio$greeting$en {
+	Translations$folio$greeting$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What shall we work on?'
+	String get title => 'What shall we work on?';
+
+	/// en: 'What shall we work on, {name}?'
+	String titleNamed({required Object name}) => 'What shall we work on, ${name}?';
+
+	/// en: 'Ask anything about your classes, or start with one of these.'
+	String get sub => 'Ask anything about your classes, or start with one of these.';
+
+	late final Translations$folio$greeting$suggest$en suggest = Translations$folio$greeting$suggest$en.internal(_root);
+}
+
+// Path: folio.page
+class Translations$folio$page$en {
+	Translations$folio$page$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Upload a document for Folio'
+	String get uploadDialog => 'Upload a document for Folio';
+
+	/// en: 'Couldn't open that file. Try another one.'
+	String get openFailed => 'Couldn\'t open that file. Try another one.';
+
+	/// en: '{name} uploaded'
+	String uploaded({required Object name}) => '${name} uploaded';
+
+	/// en: '{name} uploaded and added to this chat'
+	String uploadedToChat({required Object name}) => '${name} uploaded and added to this chat';
+
+	/// en: 'Context and documents'
+	String get contextTitle => 'Context and documents';
+
+	/// en: 'What Folio uses for this chat'
+	String get contextSub => 'What Folio uses for this chat';
+
+	/// en: 'Context and documents'
+	String get contextLabel => 'Context and documents';
+
+	/// en: 'Context and documents, {n} in use'
+	String contextLabelUsed({required Object n}) => 'Context and documents, ${n} in use';
+
+	/// en: 'Context'
+	String get contextButton => 'Context';
+
+	/// en: 'Context · {n}'
+	String contextButtonUsed({required Object n}) => 'Context · ${n}';
+
+	/// en: 'Chats'
+	String get chats => 'Chats';
+
+	/// en: 'Close chats'
+	String get closeChats => 'Close chats';
+
+	/// en: 'Chats: {title}'
+	String chatsTitle({required Object title}) => 'Chats: ${title}';
+}
+
+// Path: folio.picker
+class Translations$folio$picker$en {
+	Translations$folio$picker$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'A class'
+	String get aClass => 'A class';
+
+	/// en: 'A student'
+	String get aStudent => 'A student';
+
+	/// en: 'An assignment'
+	String get anAssignment => 'An assignment';
+
+	/// en: 'A document'
+	String get aDocument => 'A document';
+
+	/// en: 'A student · pick their class'
+	String get pickClassForStudent => 'A student · pick their class';
+
+	/// en: 'An assignment · pick the class'
+	String get pickClassForAssignment => 'An assignment · pick the class';
+
+	/// en: 'Pick a class'
+	String get pickClass => 'Pick a class';
+
+	/// en: 'No classes yet. Make one in Classes.'
+	String get noClasses => 'No classes yet. Make one in Classes.';
+
+	/// en: 'Students in {name}'
+	String studentsIn({required Object name}) => 'Students in ${name}';
+
+	/// en: 'No students in {name} yet.'
+	String noStudents({required Object name}) => 'No students in ${name} yet.';
+
+	/// en: 'Roll no {rollNo}'
+	String rollNo({required Object rollNo}) => 'Roll no ${rollNo}';
+
+	/// en: 'Assignments in {name}'
+	String assignmentsIn({required Object name}) => 'Assignments in ${name}';
+
+	/// en: 'No assignments in {name} yet.'
+	String noAssignments({required Object name}) => 'No assignments in ${name} yet.';
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Your documents'
+	String get documents => 'Your documents';
+
+	/// en: 'No documents yet.'
+	String get noDocuments => 'No documents yet.';
+
+	/// en: 'Upload a file'
+	String get uploadFile => 'Upload a file';
+
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Try again'
+	String get tryAgain => 'Try again';
+
+	/// en: '(one) {{n} student} (other) {{n} students}'
+	String students({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} student',
+		other: '${n} students',
+	);
+}
+
+// Path: folio.status
+class Translations$folio$status$en {
+	Translations$folio$status$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ready'
+	String get ready => 'Ready';
+
+	/// en: 'Reading your message'
+	String get reading => 'Reading your message';
+
+	/// en: 'Writing'
+	String get writing => 'Writing';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: 'Not connected yet'
+	String get notConnected => 'Not connected yet';
+}
+
+// Path: folio.thread
+class Translations$folio$thread$en {
+	Translations$folio$thread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Opening the chat…'
+	String get opening => 'Opening the chat…';
+
+	/// en: 'This chat isn't here any more.'
+	String get missingTitle => 'This chat isn\'t here any more.';
+
+	/// en: 'It may have been deleted.'
+	String get missingBody => 'It may have been deleted.';
+
+	/// en: 'Start a new chat'
+	String get startNew => 'Start a new chat';
+
+	/// en: 'Nothing here yet.'
+	String get emptyTitle => 'Nothing here yet.';
+
+	/// en: 'Ask Folio something below. Add a class, student or file with + so it knows what you mean.'
+	String get emptyBody => 'Ask Folio something below. Add a class, student or file with + so it knows what you mean.';
+
+	/// en: 'Sending…'
+	String get sending => 'Sending…';
+
+	/// en: 'Stopped. Folio won’t answer this one.'
+	String get stoppedMine => 'Stopped. Folio won’t answer this one.';
+
+	/// en: 'Try again'
+	String get tryAgain => 'Try again';
+
+	/// en: 'Copy'
+	String get copy => 'Copy';
+
+	/// en: 'Copied'
+	String get copied => 'Copied';
+
+	/// en: 'Source: {label}'
+	String source({required Object label}) => 'Source: ${label}';
+
+	/// en: 'Source: {label}. Show the document'
+	String sourceOpen({required Object label}) => 'Source: ${label}. Show the document';
+
+	/// en: 'Hide how Folio did it'
+	String get hideSteps => 'Hide how Folio did it';
+
+	/// en: 'Show how Folio did it'
+	String get showSteps => 'Show how Folio did it';
+
+	/// en: 'How Folio did it · {steps}'
+	String stepsHeader({required Object steps}) => 'How Folio did it · ${steps}';
+
+	/// en: '(one) {{n} step} (other) {{n} steps}'
+	String steps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} step',
+		other: '${n} steps',
+	);
+
+	/// en: 'Folio is reading your message'
+	String get readingNote => 'Folio is reading your message';
+
+	/// en: 'Stopped. Folio may still finish this in the background; reopen the chat to see it.'
+	String get stoppedNote => 'Stopped. Folio may still finish this in the background; reopen the chat to see it.';
+
+	/// en: 'The connection dropped before Folio finished. Reopen the chat in a moment to see the full reply.'
+	String get cutOffNote => 'The connection dropped before Folio finished. Reopen the chat in a moment to see the full reply.';
+
+	/// en: 'Folio couldn't finish this reply. Please ask again.'
+	String get failed => 'Folio couldn\'t finish this reply. Please ask again.';
+}
+
+// Path: folioVoice.examples
+class Translations$folioVoice$examples$en {
+	Translations$folioVoice$examples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$folioVoice$examples$test$en test = Translations$folioVoice$examples$test$en.internal(_root);
+	late final Translations$folioVoice$examples$attendance$en attendance = Translations$folioVoice$examples$attendance$en.internal(_root);
+	late final Translations$folioVoice$examples$remind$en remind = Translations$folioVoice$examples$remind$en.internal(_root);
+	late final Translations$folioVoice$examples$report$en report = Translations$folioVoice$examples$report$en.internal(_root);
+	late final Translations$folioVoice$examples$doubts$en doubts = Translations$folioVoice$examples$doubts$en.internal(_root);
+}
+
+// Path: folioVoice.intro
+class Translations$folioVoice$intro$en {
+	Translations$folioVoice$intro$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Talk to Folio in Hindi, Hinglish or English'
+	String get title => 'Talk to Folio in Hindi, Hinglish or English';
+
+	/// en: 'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Folio hears them, and Folio’s answers under them.'
+	String get body => 'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Folio hears them, and Folio’s answers under them.';
+
+	/// en: 'If you say'
+	String get ifYouSay => 'If you say';
+
+	/// en: 'Changes something'
+	String get changes => 'Changes something';
+
+	/// en: 'Read only'
+	String get readOnly => 'Read only';
+
+	/// en: 'This explains what Folio will do. Tap the mic and say it; nothing has been done yet.'
+	String get explains => 'This explains what Folio will do. Tap the mic and say it; nothing has been done yet.';
+
+	/// en: 'Try saying'
+	String get trySaying => 'Try saying';
+}
+
+// Path: folioVoice.mic
+class Translations$folioVoice$mic$en {
+	Translations$folioVoice$mic$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'End'
+	String get tipEnd => 'End';
+
+	/// en: 'Talk'
+	String get tipTalk => 'Talk';
+
+	/// en: 'End the conversation with Folio'
+	String get labelEnd => 'End the conversation with Folio';
+
+	/// en: 'Talk to Folio'
+	String get labelTalk => 'Talk to Folio';
+}
+
+// Path: folioVoice.page
+class Translations$folioVoice$page$en {
+	Translations$folioVoice$page$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Talk to Folio'
+	String get title => 'Talk to Folio';
+
+	/// en: 'Back to the Folio chat'
+	String get back => 'Back to the Folio chat';
+
+	/// en: 'Type instead'
+	String get typeInstead => 'Type instead';
+
+	/// en: 'Folio will answer in {language} when you speak it. You can mix languages too.'
+	String languageToast({required Object language}) => 'Folio will answer in ${language} when you speak it. You can mix languages too.';
+
+	/// en: 'Folio answers in {language}. Change language'
+	String languageLabel({required Object language}) => 'Folio answers in ${language}. Change language';
+
+	/// en: 'Talking to Folio'
+	String get chatTitle => 'Talking to Folio';
+
+	/// en: 'Mixed'
+	String get mixed => 'Mixed';
+}
+
+// Path: folioVoice.readback
+class Translations$folioVoice$readback$en {
+	Translations$folioVoice$readback$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$folioVoice$readback$rows$en rows = Translations$folioVoice$readback$rows$en.internal(_root);
+	late final Translations$folioVoice$readback$pill$en pill = Translations$folioVoice$readback$pill$en.internal(_root);
+
+	/// en: 'Folio will do this once you say yes'
+	String get titleLive => 'Folio will do this once you say yes';
+
+	/// en: 'Before any change, Folio reads it back'
+	String get titleIdle => 'Before any change, Folio reads it back';
+
+	/// en: 'Haan, go ahead'
+	String get yes => 'Haan, go ahead';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Or say “haan” or “nahi”'
+	String get orSay => 'Or say “haan” or “nahi”';
+
+	/// en: 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.'
+	String get note => 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.';
+
+	/// en: 'View what Folio made'
+	String get view => 'View what Folio made';
+
+	/// en: 'What Folio made'
+	String get viewTitle => 'What Folio made';
+
+	/// en: 'Look it over. Nothing is saved until you say yes.'
+	String get viewSub => 'Look it over. Nothing is saved until you say yes.';
+}
+
+// Path: folioVoice.side
+class Translations$folioVoice$side$en {
+	Translations$folioVoice$side$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Response time'
+	String get responseTitle => 'Response time';
+
+	/// en: 'From when you stop speaking to Folio’s first word.'
+	String get responseSub => 'From when you stop speaking to Folio’s first word.';
+
+	/// en: 'Last turn'
+	String get lastTurn => 'Last turn';
+
+	/// en: 'Median'
+	String get median => 'Median';
+
+	/// en: 'A bar for each turn appears here.'
+	String get bars => 'A bar for each turn appears here.';
+
+	/// en: 'What Folio did'
+	String get didTitle => 'What Folio did';
+
+	/// en: 'Every step Folio took, as it happened.'
+	String get didSub => 'Every step Folio took, as it happened.';
+
+	/// en: 'Steps appear here as Folio works.'
+	String get stepsEmptyTitle => 'Steps appear here as Folio works.';
+
+	/// en: 'Each step shows its time. Changes wait for your yes.'
+	String get stepsEmptyBody => 'Each step shows its time. Changes wait for your yes.';
+
+	/// en: 'Changes wait for your yes. Folio only sees your classes and banks.'
+	String get foot => 'Changes wait for your yes. Folio only sees your classes and banks.';
+}
+
+// Path: folioVoice.stage
+class Translations$folioVoice$stage$en {
+	Translations$folioVoice$stage$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Folio can't listen right now: the Folio service didn't answer. Try again in a moment, or type to Folio in the chat.'
+	String get unavailable => 'Folio can\'t listen right now: the Folio service didn\'t answer. Try again in a moment, or type to Folio in the chat.';
+
+	/// en: 'Folio needs your microphone. Allow it in the browser’s address bar, then tap the mic again.'
+	String get noMic => 'Folio needs your microphone. Allow it in the browser’s address bar, then tap the mic again.';
+
+	/// en: 'Talking to Folio works in Chrome on a computer for now. On this device, type to Folio in the chat.'
+	String get unsupported => 'Talking to Folio works in Chrome on a computer for now. On this device, type to Folio in the chat.';
+
+	late final Translations$folioVoice$stage$hint$en hint = Translations$folioVoice$stage$hint$en.internal(_root);
+	late final Translations$folioVoice$stage$head$en head = Translations$folioVoice$stage$head$en.internal(_root);
+
+	/// en: 'You'
+	String get you => 'You';
+}
+
 // Path: home.doubts
 class Translations$home$doubts$en {
 	Translations$home$doubts$en.internal(this._root);
@@ -3891,11 +4628,11 @@ class Translations$home$doubts$en {
 
 	// Translations
 
-	/// en: 'Doubts from Pilo'
-	String get overline => 'Doubts from Pilo';
+	/// en: 'Doubts from Doodle'
+	String get overline => 'Doubts from Doodle';
 
-	/// en: 'When Pilo can't settle a student's question with hints, the doubt comes to you here.'
-	String get empty => 'When Pilo can\'t settle a student\'s question with hints, the doubt comes to you here.';
+	/// en: 'When Doodle can't settle a student's question with hints, the doubt comes to you here.'
+	String get empty => 'When Doodle can\'t settle a student\'s question with hints, the doubt comes to you here.';
 
 	/// en: 'Open Doubts'
 	String get open => 'Open Doubts';
@@ -3926,6 +4663,35 @@ class Translations$home$firstClass$en {
 
 	/// en: 'Create a class'
 	String get button => 'Create a class';
+}
+
+// Path: home.folio
+class Translations$home$folio$en {
+	Translations$home$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What should we make tonight?'
+	String get questionTonight => 'What should we make tonight?';
+
+	/// en: 'What should we make today?'
+	String get questionToday => 'What should we make today?';
+
+	/// en: 'Open Folio'
+	String get open => 'Open Folio';
+
+	/// en: 'Ask Folio: {label}'
+	String ask({required Object label}) => 'Ask Folio: ${label}';
+
+	/// en: 'Ask, or attach a student, paper or file'
+	String get hint => 'Ask, or attach a student, paper or file';
+
+	/// en: 'Send to Folio'
+	String get send => 'Send to Folio';
+
+	late final Translations$home$folio$suggest$en suggest = Translations$home$folio$suggest$en.internal(_root);
 }
 
 // Path: home.format
@@ -4140,35 +4906,6 @@ class Translations$home$tomorrow$en {
 	late final Translations$home$tomorrow$headline$en headline = Translations$home$tomorrow$headline$en.internal(_root);
 }
 
-// Path: home.zuro
-class Translations$home$zuro$en {
-	Translations$home$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'What should we make tonight?'
-	String get questionTonight => 'What should we make tonight?';
-
-	/// en: 'What should we make today?'
-	String get questionToday => 'What should we make today?';
-
-	/// en: 'Open Zuro'
-	String get open => 'Open Zuro';
-
-	/// en: 'Ask Zuro: {label}'
-	String ask({required Object label}) => 'Ask Zuro: ${label}';
-
-	/// en: 'Ask, or attach a student, paper or file'
-	String get hint => 'Ask, or attach a student, paper or file';
-
-	/// en: 'Send to Zuro'
-	String get send => 'Send to Zuro';
-
-	late final Translations$home$zuro$suggest$en suggest = Translations$home$zuro$suggest$en.internal(_root);
-}
-
 // Path: landing.ais
 class Translations$landing$ais$en {
 	Translations$landing$ais$en.internal(this._root);
@@ -4180,16 +4917,16 @@ class Translations$landing$ais$en {
 	/// en: 'Two AIs, one classroom'
 	String get overline => 'Two AIs, one classroom';
 
-	/// en: 'Zuro works with the teacher. Pilo sits with the student.'
-	String get title => 'Zuro works with the teacher. Pilo sits with the student.';
+	/// en: 'Folio works with the teacher. Doodle sits with the student.'
+	String get title => 'Folio works with the teacher. Doodle sits with the student.';
 
-	/// en: 'They never swap places. Zuro drafts and the teacher decides. Pilo hints and the student works it out.'
-	String get lede => 'They never swap places. Zuro drafts and the teacher decides. Pilo hints and the student works it out.';
+	/// en: 'They never swap places. Folio drafts and the teacher decides. Doodle hints and the student works it out.'
+	String get lede => 'They never swap places. Folio drafts and the teacher decides. Doodle hints and the student works it out.';
 
 	/// en: 'Your sharp colleague in the staff room'
-	String get zuroTag => 'Your sharp colleague in the staff room';
+	String get folioTag => 'Your sharp colleague in the staff room';
 
-	List<String> get zuroPoints => [
+	List<String> get folioPoints => [
 		'Builds a paper from your question bank in minutes',
 		'Makes fresh variants of any question, with the changes marked',
 		'Drafts marks and feedback. You check, tweak and release',
@@ -4197,9 +4934,9 @@ class Translations$landing$ais$en {
 	];
 
 	/// en: 'A patient older classmate, any time'
-	String get piloTag => 'A patient older classmate, any time';
+	String get doodleTag => 'A patient older classmate, any time';
 
-	List<String> get piloPoints => [
+	List<String> get doodlePoints => [
 		'Gives a hint before it ever gives an answer',
 		'Asks what you tried, and starts from what you got right',
 		'Goes one step at a time, at your pace',
@@ -4243,8 +4980,8 @@ class Translations$landing$chats$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final Translations$landing$chats$zuro$en zuro = Translations$landing$chats$zuro$en.internal(_root);
-	late final Translations$landing$chats$pilo$en pilo = Translations$landing$chats$pilo$en.internal(_root);
+	late final Translations$landing$chats$folio$en folio = Translations$landing$chats$folio$en.internal(_root);
+	late final Translations$landing$chats$doodle$en doodle = Translations$landing$chats$doodle$en.internal(_root);
 }
 
 // Path: landing.closing
@@ -4258,8 +4995,8 @@ class Translations$landing$closing$en {
 	/// en: 'Give your evenings back.'
 	String get title => 'Give your evenings back.';
 
-	/// en: 'Set up your first class in a few minutes. Bring your own questions, or start with Zuro.'
-	String get lede => 'Set up your first class in a few minutes. Bring your own questions, or start with Zuro.';
+	/// en: 'Set up your first class in a few minutes. Bring your own questions, or start with Folio.'
+	String get lede => 'Set up your first class in a few minutes. Bring your own questions, or start with Folio.';
 
 	/// en: 'Get started'
 	String get getStarted => 'Get started';
@@ -4277,8 +5014,8 @@ class Translations$landing$desk$en {
 	// Translations
 	late final Translations$landing$desk$sheet$en sheet = Translations$landing$desk$sheet$en.internal(_root);
 	late final Translations$landing$desk$progress$en progress = Translations$landing$desk$progress$en.internal(_root);
-	late final Translations$landing$desk$zuro$en zuro = Translations$landing$desk$zuro$en.internal(_root);
-	late final Translations$landing$desk$pilo$en pilo = Translations$landing$desk$pilo$en.internal(_root);
+	late final Translations$landing$desk$folio$en folio = Translations$landing$desk$folio$en.internal(_root);
+	late final Translations$landing$desk$doodle$en doodle = Translations$landing$desk$doodle$en.internal(_root);
 }
 
 // Path: landing.features
@@ -4313,11 +5050,11 @@ class Translations$landing$footer$en {
 	/// en: 'Product'
 	String get productTitle => 'Product';
 
-	/// en: 'Zuro for teachers'
-	String get zuro => 'Zuro for teachers';
+	/// en: 'Folio for teachers'
+	String get folio => 'Folio for teachers';
 
-	/// en: 'Pilo for students'
-	String get pilo => 'Pilo for students';
+	/// en: 'Doodle for students'
+	String get doodle => 'Doodle for students';
 
 	/// en: 'What it does'
 	String get features => 'What it does';
@@ -4340,8 +5077,8 @@ class Translations$landing$hero$en {
 
 	// Translations
 
-	/// en: 'Meet Zuro and Pilo'
-	String get badge => 'Meet Zuro and Pilo';
+	/// en: 'Meet Folio and Doodle'
+	String get badge => 'Meet Folio and Doodle';
 
 	/// en: 'One classroom for teachers and students'
 	String get eyebrow => 'One classroom for teachers and students';
@@ -4473,8 +5210,8 @@ class Translations$landing$students$en {
 	/// en: 'One question at a time. No red badges.'
 	String get title => 'One question at a time. No red badges.';
 
-	/// en: 'Student screens stay calm on purpose. Tap an answer to see how Pilo responds.'
-	String get lede => 'Student screens stay calm on purpose. Tap an answer to see how Pilo responds.';
+	/// en: 'Student screens stay calm on purpose. Tap an answer to see how Doodle responds.'
+	String get lede => 'Student screens stay calm on purpose. Tap an answer to see how Doodle responds.';
 
 	List<String> get points => [
 		'One task per screen, with how long it takes',
@@ -4690,6 +5427,39 @@ class Translations$papers$errors$en {
 	String get loadPast => 'Couldn\'t load past assignments. Check your connection and try again.';
 }
 
+// Path: papers.folio
+class Translations$papers$folio$en {
+	Translations$papers$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Want me to draft this paper? I'll pick questions from your banks to fit {marks} marks, with a mix of easy, medium and hard.'
+	String draftLine({required Object marks}) => 'Want me to draft this paper? I\'ll pick questions from your banks to fit ${marks} marks, with a mix of easy, medium and hard.';
+
+	/// en: 'Folio isn't connected yet. This will work once the Folio service is live.'
+	String get draftNotConnected => 'Folio isn\'t connected yet. This will work once the Folio service is live.';
+
+	/// en: 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.'
+	String get setBReady => 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.';
+
+	/// en: 'Changing the numbers in Set B needs Folio, which isn't connected yet. This will work once the Folio service is live.'
+	String get setBNotConnected => 'Changing the numbers in Set B needs Folio, which isn\'t connected yet. This will work once the Folio service is live.';
+
+	/// en: 'Want a second set so neighbours get different papers? I'll reshuffle options and change the numbers.'
+	String get setBOffer => 'Want a second set so neighbours get different papers? I\'ll reshuffle options and change the numbers.';
+
+	/// en: 'Draft with Folio'
+	String get draftButton => 'Draft with Folio';
+
+	/// en: 'Make Set B'
+	String get setBButton => 'Make Set B';
+
+	/// en: 'Making Set B…'
+	String get makingSetB => 'Making Set B…';
+}
+
 // Path: papers.form
 class Translations$papers$form$en {
 	Translations$papers$form$en.internal(this._root);
@@ -4719,11 +5489,11 @@ class Translations$papers$form$en {
 	/// en: 'Total marks'
 	String get marks => 'Total marks';
 
-	/// en: 'Let Zuro draft it'
-	String get zuroTitle => 'Let Zuro draft it';
+	/// en: 'Let Folio draft it'
+	String get folioTitle => 'Let Folio draft it';
 
-	/// en: 'Zuro picks questions from your banks to fit the marks, with a mix of easy, medium and hard.'
-	String get zuroBody => 'Zuro picks questions from your banks to fit the marks, with a mix of easy, medium and hard.';
+	/// en: 'Folio picks questions from your banks to fit the marks, with a mix of easy, medium and hard.'
+	String get folioBody => 'Folio picks questions from your banks to fit the marks, with a mix of easy, medium and hard.';
 
 	/// en: 'Create paper'
 	String get create => 'Create paper';
@@ -4977,39 +5747,6 @@ class Translations$papers$time$en {
 	late final Translations$papers$time$edited$en edited = Translations$papers$time$edited$en.internal(_root);
 }
 
-// Path: papers.zuro
-class Translations$papers$zuro$en {
-	Translations$papers$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Want me to draft this paper? I'll pick questions from your banks to fit {marks} marks, with a mix of easy, medium and hard.'
-	String draftLine({required Object marks}) => 'Want me to draft this paper? I\'ll pick questions from your banks to fit ${marks} marks, with a mix of easy, medium and hard.';
-
-	/// en: 'Zuro isn't connected yet. This will work once the Zuro service is live.'
-	String get draftNotConnected => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.';
-
-	/// en: 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.'
-	String get setBReady => 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.';
-
-	/// en: 'Changing the numbers in Set B needs Zuro, which isn't connected yet. This will work once the Zuro service is live.'
-	String get setBNotConnected => 'Changing the numbers in Set B needs Zuro, which isn\'t connected yet. This will work once the Zuro service is live.';
-
-	/// en: 'Want a second set so neighbours get different papers? I'll reshuffle options and change the numbers.'
-	String get setBOffer => 'Want a second set so neighbours get different papers? I\'ll reshuffle options and change the numbers.';
-
-	/// en: 'Draft with Zuro'
-	String get draftButton => 'Draft with Zuro';
-
-	/// en: 'Make Set B'
-	String get setBButton => 'Make Set B';
-
-	/// en: 'Making Set B…'
-	String get makingSetB => 'Making Set B…';
-}
-
 // Path: reports.assignments
 class Translations$reports$assignments$en {
 	Translations$reports$assignments$en.internal(this._root);
@@ -5060,8 +5797,8 @@ class Translations$reports$chapters$en {
 	/// en: 'By chapter'
 	String get title => 'By chapter';
 
-	/// en: 'Average score. Click one to ask Zuro about it.'
-	String get sub => 'Average score. Click one to ask Zuro about it.';
+	/// en: 'Average score. Click one to ask Folio about it.'
+	String get sub => 'Average score. Click one to ask Folio about it.';
 
 	/// en: 'No chapters yet'
 	String get emptyTitle => 'No chapters yet';
@@ -5069,8 +5806,8 @@ class Translations$reports$chapters$en {
 	/// en: 'Chapters fill in as answers are marked.'
 	String get emptyBody => 'Chapters fill in as answers are marked.';
 
-	/// en: 'Ask Zuro about {name}'
-	String ask({required Object name}) => 'Ask Zuro about ${name}';
+	/// en: 'Ask Folio about {name}'
+	String ask({required Object name}) => 'Ask Folio about ${name}';
 
 	/// en: 'Paler bars are under 60%.'
 	String get paler => 'Paler bars are under 60%.';
@@ -5081,8 +5818,8 @@ class Translations$reports$chapters$en {
 		other: '${name}: ${pct} over ${n} answers',
 	);
 
-	/// en: '{name}, {pct}. Ask Zuro about it'
-	String rowLabel({required Object name, required Object pct}) => '${name}, ${pct}. Ask Zuro about it';
+	/// en: '{name}, {pct}. Ask Folio about it'
+	String rowLabel({required Object name, required Object pct}) => '${name}, ${pct}. Ask Folio about it';
 
 	/// en: 'Bar: {name}. Line: the class.'
 	String studentSub({required Object name}) => 'Bar: ${name}. Line: the class.';
@@ -5356,6 +6093,75 @@ class Translations$reports$filters$en {
 
 	/// en: 'All classes'
 	String get allClasses => 'All classes';
+}
+
+// Path: reports.folio
+class Translations$reports$folio$en {
+	Translations$reports$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Make a practice set'
+	String get action => 'Make a practice set';
+
+	/// en: 'Asking Folio…'
+	String get asking => 'Asking Folio…';
+
+	/// en: 'Weakest chapter'
+	String get weakest => 'Weakest chapter';
+
+	/// en: 'Folio · {name}'
+	String focusOverline({required Object name}) => 'Folio · ${name}';
+
+	/// en: '(one) {{name} averages {pct} over {n} answer. Folio can make a short practice set on it, easiest questions first.} (other) {{name} averages {pct} over {n} answers. Folio can make a short practice set on it, easiest questions first.}'
+	String focusAll({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${name} averages ${pct} over ${n} answer. Folio can make a short practice set on it, easiest questions first.',
+		other: '${name} averages ${pct} over ${n} answers. Folio can make a short practice set on it, easiest questions first.',
+	);
+
+	/// en: '(one) {{name} averages {pct} over {n} answer in {className}. Folio can make a short practice set on it, easiest questions first.} (other) {{name} averages {pct} over {n} answers in {className}. Folio can make a short practice set on it, easiest questions first.}'
+	String focusIn({required num n, required Object name, required Object pct, required Object className}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${name} averages ${pct} over ${n} answer in ${className}. Folio can make a short practice set on it, easiest questions first.',
+		other: '${name} averages ${pct} over ${n} answers in ${className}. Folio can make a short practice set on it, easiest questions first.',
+	);
+
+	/// en: 'Across your classes, {name} is the weakest chapter at {pct}. Folio can make a short practice set on it before the next test.'
+	String weakAll({required Object name, required Object pct}) => 'Across your classes, ${name} is the weakest chapter at ${pct}. Folio can make a short practice set on it before the next test.';
+
+	/// en: 'Across your classes, {name} is the weakest chapter at {pct} ({className}). Folio can make a short practice set on it before the next test.'
+	String weakAllIn({required Object name, required Object pct, required Object className}) => 'Across your classes, ${name} is the weakest chapter at ${pct} (${className}). Folio can make a short practice set on it before the next test.';
+
+	/// en: 'In {className}, {name} is the weakest chapter at {pct}. Folio can make a short practice set on it before the next test.'
+	String weakIn({required Object className, required Object name, required Object pct}) => 'In ${className}, ${name} is the weakest chapter at ${pct}. Folio can make a short practice set on it before the next test.';
+
+	/// en: 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.'
+	String get none => 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.';
+
+	/// en: 'Folio's read on {name}'
+	String studentRead({required Object name}) => 'Folio\'s read on ${name}';
+
+	/// en: 'Folio's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match.'
+	String studentBody({required Object name}) => 'Folio\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.';
+
+	/// en: 'Folio is reading {name}'s report…'
+	String reading({required Object name}) => 'Folio is reading ${name}\'s report…';
+
+	/// en: 'Next: {text}'
+	String nextStep({required Object text}) => 'Next: ${text}';
+
+	/// en: 'Open in Folio'
+	String get openChat => 'Open in Folio';
+
+	/// en: 'Folio couldn't answer just now. Try again in a minute.'
+	String get unavailable => 'Folio couldn\'t answer just now. Try again in a minute.';
+
+	/// en: 'That didn't work. Try again.'
+	String get failed => 'That didn\'t work. Try again.';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
 }
 
 // Path: reports.format
@@ -5670,14 +6476,14 @@ class Translations$reports$student$en {
 	/// en: 'Making it…'
 	String get making => 'Making it…';
 
-	/// en: 'Zuro is drafting a note about {name}'
-	String drafting({required Object name}) => 'Zuro is drafting a note about ${name}';
+	/// en: 'Folio is drafting a note about {name}'
+	String drafting({required Object name}) => 'Folio is drafting a note about ${name}';
 
 	/// en: 'Note for parents'
 	String get noteTitle => 'Note for parents';
 
-	/// en: 'Zuro drafts the note from {name}'s report; you edit it before it goes to the parent contact on {name}'s profile.'
-	String noteBody({required Object name}) => 'Zuro drafts the note from ${name}\'s report; you edit it before it goes to the parent contact on ${name}\'s profile.';
+	/// en: 'Folio drafts the note from {name}'s report; you edit it before it goes to the parent contact on {name}'s profile.'
+	String noteBody({required Object name}) => 'Folio drafts the note from ${name}\'s report; you edit it before it goes to the parent contact on ${name}\'s profile.';
 
 	/// en: '{done} of {total}'
 	String onTimeOf({required Object done, required Object total}) => '${done} of ${total}';
@@ -5697,14 +6503,14 @@ class Translations$reports$student$en {
 	/// en: 'Class average {pct}'
 	String classAverage({required Object pct}) => 'Class average ${pct}';
 
-	/// en: 'Practice with Pilo'
-	String get pilo => 'Practice with Pilo';
+	/// en: 'Practice with Doodle'
+	String get doodle => 'Practice with Doodle';
 
 	/// en: 'Not tracked yet'
 	String get notTracked => 'Not tracked yet';
 
-	/// en: 'Minutes with Pilo show here once practice is tracked'
-	String get piloNote => 'Minutes with Pilo show here once practice is tracked';
+	/// en: 'Minutes with Doodle show here once practice is tracked'
+	String get doodleNote => 'Minutes with Doodle show here once practice is tracked';
 
 	/// en: 'Standing in class'
 	String get standing => 'Standing in class';
@@ -5715,8 +6521,8 @@ class Translations$reports$student$en {
 	/// en: '{rank} of {total} in {className}, by average'
 	String standingLine({required Object rank, required Object total, required Object className}) => '${rank} of ${total} in ${className}, by average';
 
-	/// en: 'Zuro wrote this from {name}'s report. Check it, then copy it into your message to the parents.'
-	String noteHint({required Object name}) => 'Zuro wrote this from ${name}\'s report. Check it, then copy it into your message to the parents.';
+	/// en: 'Folio wrote this from {name}'s report. Check it, then copy it into your message to the parents.'
+	String noteHint({required Object name}) => 'Folio wrote this from ${name}\'s report. Check it, then copy it into your message to the parents.';
 
 	/// en: 'Copy'
 	String get copy => 'Copy';
@@ -5772,8 +6578,8 @@ class Translations$reports$watchlist$en {
 	/// en: 'Practice set'
 	String get practice => 'Practice set';
 
-	/// en: 'Zuro is on it'
-	String get working => 'Zuro is on it';
+	/// en: 'Folio is on it'
+	String get working => 'Folio is on it';
 
 	/// en: 'Make a practice set'
 	String get makePractice => 'Make a practice set';
@@ -5873,75 +6679,6 @@ class Translations$reports$work$en {
 		one: '${name}\'s scores on ${n} piece of work against the class average. Use the arrow keys to read each one.',
 		other: '${name}\'s scores on ${n} pieces of work against the class average. Use the arrow keys to read each one.',
 	);
-}
-
-// Path: reports.zuro
-class Translations$reports$zuro$en {
-	Translations$reports$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Make a practice set'
-	String get action => 'Make a practice set';
-
-	/// en: 'Asking Zuro…'
-	String get asking => 'Asking Zuro…';
-
-	/// en: 'Weakest chapter'
-	String get weakest => 'Weakest chapter';
-
-	/// en: 'Zuro · {name}'
-	String focusOverline({required Object name}) => 'Zuro · ${name}';
-
-	/// en: '(one) {{name} averages {pct} over {n} answer. Zuro can make a short practice set on it, easiest questions first.} (other) {{name} averages {pct} over {n} answers. Zuro can make a short practice set on it, easiest questions first.}'
-	String focusAll({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${name} averages ${pct} over ${n} answer. Zuro can make a short practice set on it, easiest questions first.',
-		other: '${name} averages ${pct} over ${n} answers. Zuro can make a short practice set on it, easiest questions first.',
-	);
-
-	/// en: '(one) {{name} averages {pct} over {n} answer in {className}. Zuro can make a short practice set on it, easiest questions first.} (other) {{name} averages {pct} over {n} answers in {className}. Zuro can make a short practice set on it, easiest questions first.}'
-	String focusIn({required num n, required Object name, required Object pct, required Object className}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${name} averages ${pct} over ${n} answer in ${className}. Zuro can make a short practice set on it, easiest questions first.',
-		other: '${name} averages ${pct} over ${n} answers in ${className}. Zuro can make a short practice set on it, easiest questions first.',
-	);
-
-	/// en: 'Across your classes, {name} is the weakest chapter at {pct}. Zuro can make a short practice set on it before the next test.'
-	String weakAll({required Object name, required Object pct}) => 'Across your classes, ${name} is the weakest chapter at ${pct}. Zuro can make a short practice set on it before the next test.';
-
-	/// en: 'Across your classes, {name} is the weakest chapter at {pct} ({className}). Zuro can make a short practice set on it before the next test.'
-	String weakAllIn({required Object name, required Object pct, required Object className}) => 'Across your classes, ${name} is the weakest chapter at ${pct} (${className}). Zuro can make a short practice set on it before the next test.';
-
-	/// en: 'In {className}, {name} is the weakest chapter at {pct}. Zuro can make a short practice set on it before the next test.'
-	String weakIn({required Object className, required Object name, required Object pct}) => 'In ${className}, ${name} is the weakest chapter at ${pct}. Zuro can make a short practice set on it before the next test.';
-
-	/// en: 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.'
-	String get none => 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.';
-
-	/// en: 'Zuro's read on {name}'
-	String studentRead({required Object name}) => 'Zuro\'s read on ${name}';
-
-	/// en: 'Zuro's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match.'
-	String studentBody({required Object name}) => 'Zuro\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.';
-
-	/// en: 'Zuro is reading {name}'s report…'
-	String reading({required Object name}) => 'Zuro is reading ${name}\'s report…';
-
-	/// en: 'Next: {text}'
-	String nextStep({required Object text}) => 'Next: ${text}';
-
-	/// en: 'Open in Zuro'
-	String get openChat => 'Open in Zuro';
-
-	/// en: 'Zuro couldn't answer just now. Try again in a minute.'
-	String get unavailable => 'Zuro couldn\'t answer just now. Try again in a minute.';
-
-	/// en: 'That didn't work. Try again.'
-	String get failed => 'That didn\'t work. Try again.';
-
-	/// en: 'Try again'
-	String get retry => 'Try again';
 }
 
 // Path: shell.account
@@ -6066,11 +6803,11 @@ class Translations$shell$notifications$en {
 	/// en: 'Try again'
 	String get retry => 'Try again';
 
-	/// en: 'Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.'
-	String get emptyTeacher => 'Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.';
+	/// en: 'Nothing needs you right now. Folio will tap you when marks are drafted or students get stuck.'
+	String get emptyTeacher => 'Nothing needs you right now. Folio will tap you when marks are drafted or students get stuck.';
 
-	/// en: 'Nothing new. Pilo will tell you when your teacher replies or marks come back.'
-	String get emptyStudent => 'Nothing new. Pilo will tell you when your teacher replies or marks come back.';
+	/// en: 'Nothing new. Doodle will tell you when your teacher replies or marks come back.'
+	String get emptyStudent => 'Nothing new. Doodle will tell you when your teacher replies or marks come back.';
 
 	/// en: 'Nothing here'
 	String get emptyTab => 'Nothing here';
@@ -6140,11 +6877,11 @@ class Translations$shell$notificationsHelp$en {
 	/// en: 'Each kind has its own colour, so you can tell at a glance what it is.'
 	String get studentIntro => 'Each kind has its own colour, so you can tell at a glance what it is.';
 
-	/// en: 'Zuro'
-	String get zuro => 'Zuro';
+	/// en: 'Folio'
+	String get folio => 'Folio';
 
-	/// en: 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.'
-	String get zuroBody => 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.';
+	/// en: 'Practice sets and drafts Folio finished. Open it to review; nothing is applied on its own.'
+	String get folioBody => 'Practice sets and drafts Folio finished. Open it to review; nothing is applied on its own.';
 
 	/// en: 'Needs you'
 	String get needsYou => 'Needs you';
@@ -6170,11 +6907,11 @@ class Translations$shell$notificationsHelp$en {
 	/// en: 'Posts, joins and everything else.'
 	String get activityBody => 'Posts, joins and everything else.';
 
-	/// en: 'Pilo'
-	String get pilo => 'Pilo';
+	/// en: 'Doodle'
+	String get doodle => 'Doodle';
 
-	/// en: 'Practice and help from Pilo. Never a nag.'
-	String get piloBody => 'Practice and help from Pilo. Never a nag.';
+	/// en: 'Practice and help from Doodle. Never a nag.'
+	String get doodleBody => 'Practice and help from Doodle. Never a nag.';
 
 	/// en: 'Teachers'
 	String get teachers => 'Teachers';
@@ -6257,6 +6994,26 @@ class Translations$student$classes$en {
 	late final Translations$student$classes$waiting$en waiting = Translations$student$classes$waiting$en.internal(_root);
 }
 
+// Path: student.doodle
+class Translations$student$doodle$en {
+	Translations$student$doodle$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$student$doodle$chats$en chats = Translations$student$doodle$chats$en.internal(_root);
+	late final Translations$student$doodle$composer$en composer = Translations$student$doodle$composer$en.internal(_root);
+	late final Translations$student$doodle$connection$en connection = Translations$student$doodle$connection$en.internal(_root);
+	late final Translations$student$doodle$conversation$en conversation = Translations$student$doodle$conversation$en.internal(_root);
+	late final Translations$student$doodle$errors$en errors = Translations$student$doodle$errors$en.internal(_root);
+	late final Translations$student$doodle$escalation$en escalation = Translations$student$doodle$escalation$en.internal(_root);
+	late final Translations$student$doodle$format$en format = Translations$student$doodle$format$en.internal(_root);
+	late final Translations$student$doodle$page$en page = Translations$student$doodle$page$en.internal(_root);
+	late final Translations$student$doodle$question$en question = Translations$student$doodle$question$en.internal(_root);
+	late final Translations$student$doodle$side$en side = Translations$student$doodle$side$en.internal(_root);
+	late final Translations$student$doodle$suggestions$en suggestions = Translations$student$doodle$suggestions$en.internal(_root);
+}
+
 // Path: student.doubts
 class Translations$student$doubts$en {
 	Translations$student$doubts$en.internal(this._root);
@@ -6293,26 +7050,6 @@ class Translations$student$homework$en {
 	late final Translations$student$homework$status$en status = Translations$student$homework$status$en.internal(_root);
 	late final Translations$student$homework$tabs$en tabs = Translations$student$homework$tabs$en.internal(_root);
 	late final Translations$student$homework$week$en week = Translations$student$homework$week$en.internal(_root);
-}
-
-// Path: student.pilo
-class Translations$student$pilo$en {
-	Translations$student$pilo$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$student$pilo$chats$en chats = Translations$student$pilo$chats$en.internal(_root);
-	late final Translations$student$pilo$composer$en composer = Translations$student$pilo$composer$en.internal(_root);
-	late final Translations$student$pilo$connection$en connection = Translations$student$pilo$connection$en.internal(_root);
-	late final Translations$student$pilo$conversation$en conversation = Translations$student$pilo$conversation$en.internal(_root);
-	late final Translations$student$pilo$errors$en errors = Translations$student$pilo$errors$en.internal(_root);
-	late final Translations$student$pilo$escalation$en escalation = Translations$student$pilo$escalation$en.internal(_root);
-	late final Translations$student$pilo$format$en format = Translations$student$pilo$format$en.internal(_root);
-	late final Translations$student$pilo$page$en page = Translations$student$pilo$page$en.internal(_root);
-	late final Translations$student$pilo$question$en question = Translations$student$pilo$question$en.internal(_root);
-	late final Translations$student$pilo$side$en side = Translations$student$pilo$side$en.internal(_root);
-	late final Translations$student$pilo$suggestions$en suggestions = Translations$student$pilo$suggestions$en.internal(_root);
 }
 
 // Path: student.profile
@@ -6363,6 +7100,7 @@ class Translations$student$today$en {
 
 	// Translations
 	late final Translations$student$today$counts$en counts = Translations$student$today$counts$en.internal(_root);
+	late final Translations$student$today$doodle$en doodle = Translations$student$today$doodle$en.internal(_root);
 	late final Translations$student$today$doubts$en doubts = Translations$student$today$doubts$en.internal(_root);
 	late final Translations$student$today$errors$en errors = Translations$student$today$errors$en.internal(_root);
 	late final Translations$student$today$format$en format = Translations$student$today$format$en.internal(_root);
@@ -6370,7 +7108,6 @@ class Translations$student$today$en {
 	late final Translations$student$today$line$en line = Translations$student$today$line$en.internal(_root);
 	late final Translations$student$today$marked$en marked = Translations$student$today$marked$en.internal(_root);
 	late final Translations$student$today$page$en page = Translations$student$today$page$en.internal(_root);
-	late final Translations$student$today$pilo$en pilo = Translations$student$today$pilo$en.internal(_root);
 	late final Translations$student$today$posts$en posts = Translations$student$today$posts$en.internal(_root);
 	late final Translations$student$today$timetable$en timetable = Translations$student$today$timetable$en.internal(_root);
 	late final Translations$student$today$week$en week = Translations$student$today$week$en.internal(_root);
@@ -6568,7 +7305,7 @@ class Translations$teacherProfile$billing$en {
 
 	List<String> get points => [
 		'Your plan and when it renews',
-		'Zuro actions used this month',
+		'Folio actions used this month',
 		'Invoices with GST downloads',
 		'Payment method',
 	];
@@ -6608,6 +7345,78 @@ class Translations$teacherProfile$data$en {
 
 	/// en: 'Deleting an account is not available in the app yet.'
 	String get deleteHelp => 'Deleting an account is not available in the app yet.';
+}
+
+// Path: teacherProfile.folio
+class Translations$teacherProfile$folio$en {
+	Translations$teacherProfile$folio$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Folio'
+	String get title => 'Folio';
+
+	/// en: 'Folio drafts; you decide.'
+	String get introTitle => 'Folio drafts; you decide.';
+
+	/// en: 'Nothing reaches students until you send it. These settings change how Folio talks and what it gets ready for you.'
+	String get introBody => 'Nothing reaches students until you send it. These settings change how Folio talks and what it gets ready for you.';
+
+	/// en: 'Folio’s language'
+	String get language => 'Folio’s language';
+
+	/// en: 'For replies and voice. You can still speak any language.'
+	String get languageHelp => 'For replies and voice. You can still speak any language.';
+
+	/// en: 'English'
+	String get langEn => 'English';
+
+	/// en: 'Hinglish'
+	String get langHinglish => 'Hinglish';
+
+	/// en: 'Hindi'
+	String get langHi => 'Hindi';
+
+	/// en: 'Read back before every change'
+	String get readBack => 'Read back before every change';
+
+	/// en: 'Folio says what it will create, send or mark, and waits for your yes. Always on.'
+	String get readBackHelp => 'Folio says what it will create, send or mark, and waits for your yes. Always on.';
+
+	/// en: 'Draft marks for written answers when they come in'
+	String get draftMarks => 'Draft marks for written answers when they come in';
+
+	/// en: 'Ready for you to review in Classes. Students see nothing until you release.'
+	String get draftMarksHelp => 'Ready for you to review in Classes. Students see nothing until you release.';
+
+	/// en: 'Group student doubts into themes'
+	String get groupDoubts => 'Group student doubts into themes';
+
+	/// en: 'Doubts shows where students stop, with a suggested re-teach.'
+	String get groupDoubtsHelp => 'Doubts shows where students stop, with a suggested re-teach.';
+
+	/// en: 'Let Folio read my uploaded documents'
+	String get readDocs => 'Let Folio read my uploaded documents';
+
+	/// en: 'Your syllabus, notes and NCERT chapters, so answers cite the page.'
+	String get readDocsHelp => 'Your syllabus, notes and NCERT chapters, so answers cite the page.';
+
+	/// en: 'Folio’s voice speed'
+	String get voiceSpeed => 'Folio’s voice speed';
+
+	/// en: 'For Talk to Folio'
+	String get voiceSpeedHelp => 'For Talk to Folio';
+
+	/// en: 'Slower'
+	String get slower => 'Slower';
+
+	/// en: 'Normal'
+	String get normal => 'Normal';
+
+	/// en: 'Faster'
+	String get faster => 'Faster';
 }
 
 // Path: teacherProfile.notify
@@ -6677,8 +7486,8 @@ class Translations$teacherProfile$page$en {
 	/// en: 'Profile and settings'
 	String get title => 'Profile and settings';
 
-	/// en: 'Your details, how Zuro works for you, what we email you, and your plan.'
-	String get sub => 'Your details, how Zuro works for you, what we email you, and your plan.';
+	/// en: 'Your details, how Folio works for you, what we email you, and your plan.'
+	String get sub => 'Your details, how Folio works for you, what we email you, and your plan.';
 
 	/// en: 'Loading your settings…'
 	String get loading => 'Loading your settings…';
@@ -6742,8 +7551,8 @@ class Translations$teacherProfile$profile$en {
 	/// en: 'Language for Tarklo'
 	String get language => 'Language for Tarklo';
 
-	/// en: 'Buttons, menus and what Pilo says. Hinglish keeps the app in English.'
-	String get languageHelp => 'Buttons, menus and what Pilo says. Hinglish keeps the app in English.';
+	/// en: 'Buttons, menus and what Doodle says. Hinglish keeps the app in English.'
+	String get languageHelp => 'Buttons, menus and what Doodle says. Hinglish keeps the app in English.';
 
 	/// en: 'Hinglish'
 	String get languageHinglish => 'Hinglish';
@@ -6751,8 +7560,8 @@ class Translations$teacherProfile$profile$en {
 	/// en: 'A line for students and parents'
 	String get bio => 'A line for students and parents';
 
-	/// en: 'Physics, Classes 9 and 10. Ask your doubts through Pilo; I reply by the next morning.'
-	String get bioHint => 'Physics, Classes 9 and 10. Ask your doubts through Pilo; I reply by the next morning.';
+	/// en: 'Physics, Classes 9 and 10. Ask your doubts through Doodle; I reply by the next morning.'
+	String get bioHint => 'Physics, Classes 9 and 10. Ask your doubts through Doodle; I reply by the next morning.';
 
 	/// en: 'Add your first name.'
 	String get firstNameRequired => 'Add your first name.';
@@ -6801,8 +7610,8 @@ class Translations$teacherProfile$teaching$en {
 	/// en: 'Teaching'
 	String get title => 'Teaching';
 
-	/// en: 'Zuro uses this to pick questions, set papers and match your marking.'
-	String get sub => 'Zuro uses this to pick questions, set papers and match your marking.';
+	/// en: 'Folio uses this to pick questions, set papers and match your marking.'
+	String get sub => 'Folio uses this to pick questions, set papers and match your marking.';
 
 	/// en: 'Subjects'
 	String get subjects => 'Subjects';
@@ -6819,8 +7628,8 @@ class Translations$teacherProfile$teaching$en {
 	/// en: 'Add a subject'
 	String get addTitle => 'Add a subject';
 
-	/// en: 'Zuro uses it to suggest banks and papers.'
-	String get addBody => 'Zuro uses it to suggest banks and papers.';
+	/// en: 'Folio uses it to suggest banks and papers.'
+	String get addBody => 'Folio uses it to suggest banks and papers.';
 
 	/// en: 'For example: Chemistry (Class 10)'
 	String get addHint => 'For example: Chemistry (Class 10)';
@@ -6866,815 +7675,6 @@ class Translations$teacherProfile$teaching$en {
 
 	/// en: 'Don’t accept'
 	String get lateNone => 'Don’t accept';
-}
-
-// Path: teacherProfile.zuro
-class Translations$teacherProfile$zuro$en {
-	Translations$teacherProfile$zuro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Zuro'
-	String get title => 'Zuro';
-
-	/// en: 'Zuro drafts; you decide.'
-	String get introTitle => 'Zuro drafts; you decide.';
-
-	/// en: 'Nothing reaches students until you send it. These settings change how Zuro talks and what it gets ready for you.'
-	String get introBody => 'Nothing reaches students until you send it. These settings change how Zuro talks and what it gets ready for you.';
-
-	/// en: 'Zuro’s language'
-	String get language => 'Zuro’s language';
-
-	/// en: 'For replies and voice. You can still speak any language.'
-	String get languageHelp => 'For replies and voice. You can still speak any language.';
-
-	/// en: 'English'
-	String get langEn => 'English';
-
-	/// en: 'Hinglish'
-	String get langHinglish => 'Hinglish';
-
-	/// en: 'Hindi'
-	String get langHi => 'Hindi';
-
-	/// en: 'Read back before every change'
-	String get readBack => 'Read back before every change';
-
-	/// en: 'Zuro says what it will create, send or mark, and waits for your yes. Always on.'
-	String get readBackHelp => 'Zuro says what it will create, send or mark, and waits for your yes. Always on.';
-
-	/// en: 'Draft marks for written answers when they come in'
-	String get draftMarks => 'Draft marks for written answers when they come in';
-
-	/// en: 'Ready for you to review in Classes. Students see nothing until you release.'
-	String get draftMarksHelp => 'Ready for you to review in Classes. Students see nothing until you release.';
-
-	/// en: 'Group student doubts into themes'
-	String get groupDoubts => 'Group student doubts into themes';
-
-	/// en: 'Doubts shows where students stop, with a suggested re-teach.'
-	String get groupDoubtsHelp => 'Doubts shows where students stop, with a suggested re-teach.';
-
-	/// en: 'Let Zuro read my uploaded documents'
-	String get readDocs => 'Let Zuro read my uploaded documents';
-
-	/// en: 'Your syllabus, notes and NCERT chapters, so answers cite the page.'
-	String get readDocsHelp => 'Your syllabus, notes and NCERT chapters, so answers cite the page.';
-
-	/// en: 'Zuro’s voice speed'
-	String get voiceSpeed => 'Zuro’s voice speed';
-
-	/// en: 'For Talk to Zuro'
-	String get voiceSpeedHelp => 'For Talk to Zuro';
-
-	/// en: 'Slower'
-	String get slower => 'Slower';
-
-	/// en: 'Normal'
-	String get normal => 'Normal';
-
-	/// en: 'Faster'
-	String get faster => 'Faster';
-}
-
-// Path: zuro.approval
-class Translations$zuro$approval$en {
-	Translations$zuro$approval$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Waiting for your approval'
-	String get waiting => 'Waiting for your approval';
-
-	/// en: 'Zuro hasn't changed anything. Approve it here after the call.'
-	String get afterCall => 'Zuro hasn\'t changed anything. Approve it here after the call.';
-
-	/// en: 'Approved'
-	String get approved => 'Approved';
-
-	/// en: 'Rejected'
-	String get rejected => 'Rejected';
-
-	/// en: 'Approve'
-	String get approve => 'Approve';
-
-	/// en: 'Reject'
-	String get reject => 'Reject';
-
-	/// en: 'Doing it…'
-	String get approving => 'Doing it…';
-
-	/// en: 'That didn't work. Try again.'
-	String get failed => 'That didn\'t work. Try again.';
-
-	/// en: '(one) {{n} change to approve} (other) {{n} changes to approve}'
-	String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} change to approve',
-		other: '${n} changes to approve',
-	);
-}
-
-// Path: zuro.card
-class Translations$zuro$card$en {
-	Translations$zuro$card$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Save to a bank'
-	String get saveToBank => 'Save to a bank';
-
-	/// en: 'Add to a paper'
-	String get addToPaper => 'Add to a paper';
-
-	/// en: 'Edit'
-	String get edit => 'Edit';
-
-	/// en: 'Report'
-	String get report => 'Report';
-
-	/// en: 'Make practice sets for both'
-	String get practiceBoth => 'Make practice sets for both';
-
-	/// en: 'Make practice sets'
-	String get practice => 'Make practice sets';
-
-	/// en: '(one) {{value} mark} (other) {{value} marks}'
-	String marks({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${value} mark',
-		other: '${value} marks',
-	);
-
-	late final Translations$zuro$card$types$en types = Translations$zuro$card$types$en.internal(_root);
-	late final Translations$zuro$card$difficulty$en difficulty = Translations$zuro$card$difficulty$en.internal(_root);
-}
-
-// Path: zuro.chats
-class Translations$zuro$chats$en {
-	Translations$zuro$chats$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'New chat'
-	String get newChat => 'New chat';
-
-	/// en: 'Search chats'
-	String get search => 'Search chats';
-
-	/// en: 'Loading your chats…'
-	String get loading => 'Loading your chats…';
-
-	/// en: 'No chats match “{q}”.'
-	String noMatchTitle({required Object q}) => 'No chats match “${q}”.';
-
-	/// en: 'Try other words from the title or the messages.'
-	String get noMatchBody => 'Try other words from the title or the messages.';
-
-	/// en: 'Clear search'
-	String get clearSearch => 'Clear search';
-
-	/// en: 'No chats yet.'
-	String get emptyTitle => 'No chats yet.';
-
-	/// en: 'Ask Zuro something and the chat lands here.'
-	String get emptyBody => 'Ask Zuro something and the chat lands here.';
-
-	/// en: 'Chat deleted'
-	String get deleted => 'Chat deleted';
-
-	/// en: 'No messages yet'
-	String get noMessages => 'No messages yet';
-
-	/// en: 'Rename'
-	String get rename => 'Rename';
-
-	/// en: 'Delete'
-	String get delete => 'Delete';
-
-	/// en: 'More for {title}'
-	String moreFor({required Object title}) => 'More for ${title}';
-
-	/// en: '{title}, open'
-	String rowOpen({required Object title}) => '${title}, open';
-
-	/// en: 'Chat title'
-	String get titleHint => 'Chat title';
-
-	late final Translations$zuro$chats$groups$en groups = Translations$zuro$chats$groups$en.internal(_root);
-}
-
-// Path: zuro.composer
-class Translations$zuro$composer$en {
-	Translations$zuro$composer$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Add context'
-	String get addContext => 'Add context';
-
-	/// en: 'Ask Zuro, or attach a class, student or file'
-	String get hint => 'Ask Zuro, or attach a class, student or file';
-
-	/// en: 'Zuro drafts; you decide. Nothing goes to students until you send it.'
-	String get disclaimer => 'Zuro drafts; you decide. Nothing goes to students until you send it.';
-
-	/// en: 'Stop'
-	String get stop => 'Stop';
-
-	/// en: 'Send'
-	String get send => 'Send';
-
-	/// en: 'Stop waiting for Zuro'
-	String get stopTip => 'Stop waiting for Zuro';
-
-	/// en: 'Send (Enter)'
-	String get sendTip => 'Send (Enter)';
-
-	/// en: 'Talk to Zuro'
-	String get talk => 'Talk to Zuro';
-}
-
-// Path: zuro.context
-class Translations$zuro$context$en {
-	Translations$zuro$context$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'What Zuro is using'
-	String get title => 'What Zuro is using';
-
-	/// en: 'Context for this chat. Remove anything that doesn't belong.'
-	String get sub => 'Context for this chat. Remove anything that doesn\'t belong.';
-
-	/// en: 'Nothing yet. Use + in the message box to add a class, student, assignment or file.'
-	String get empty => 'Nothing yet. Use + in the message box to add a class, student, assignment or file.';
-
-	/// en: 'Remove {label}'
-	String remove({required Object label}) => 'Remove ${label}';
-
-	/// en: '{label} removed from this chat'
-	String removed({required Object label}) => '${label} removed from this chat';
-
-	/// en: 'Zuro only sees your classes, banks and the documents here.'
-	String get onlySees => 'Zuro only sees your classes, banks and the documents here.';
-
-	/// en: '{label}, added'
-	String added({required Object label}) => '${label}, added';
-
-	/// en: 'Dismiss'
-	String get dismiss => 'Dismiss';
-}
-
-// Path: zuro.docs
-class Translations$zuro$docs$en {
-	Translations$zuro$docs$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Your documents'
-	String get title => 'Your documents';
-
-	/// en: 'Upload'
-	String get upload => 'Upload';
-
-	/// en: 'Uploading…'
-	String get uploading => 'Uploading…';
-
-	/// en: 'Zuro reads these and cites the page it used.'
-	String get sub => 'Zuro reads these and cites the page it used.';
-
-	/// en: 'No documents yet.'
-	String get emptyTitle => 'No documents yet.';
-
-	/// en: 'Upload a syllabus, a chapter or a worksheet for Zuro to read.'
-	String get emptyBody => 'Upload a syllabus, a chapter or a worksheet for Zuro to read.';
-
-	/// en: 'Delete this document?'
-	String get deleteTitle => 'Delete this document?';
-
-	/// en: '{name} leaves your documents, and Zuro stops using it. Chats that cited it keep their text.'
-	String deleteBody({required Object name}) => '${name} leaves your documents, and Zuro stops using it. Chats that cited it keep their text.';
-
-	/// en: 'Delete document'
-	String get deleteConfirm => 'Delete document';
-
-	/// en: 'Delete {name}'
-	String delete({required Object name}) => 'Delete ${name}';
-
-	/// en: '(one) {{n} page} (other) {{n} pages}'
-	String pages({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} page',
-		other: '${n} pages',
-	);
-
-	late final Translations$zuro$docs$status$en status = Translations$zuro$docs$status$en.internal(_root);
-}
-
-// Path: zuro.errors
-class Translations$zuro$errors$en {
-	Translations$zuro$errors$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Couldn't load your chats. Check your connection and try again.'
-	String get chatsLoad => 'Couldn\'t load your chats. Check your connection and try again.';
-
-	/// en: 'Couldn't open this chat. Check your connection and try again.'
-	String get threadLoad => 'Couldn\'t open this chat. Check your connection and try again.';
-
-	/// en: 'This chat isn't here any more. It may have been deleted.'
-	String get chatMissing => 'This chat isn\'t here any more. It may have been deleted.';
-
-	/// en: 'Couldn't send your message. Check your connection and try again.'
-	String get send => 'Couldn\'t send your message. Check your connection and try again.';
-
-	/// en: 'Couldn't update what Zuro is using. Check your connection and try again.'
-	String get contextSave => 'Couldn\'t update what Zuro is using. Check your connection and try again.';
-
-	/// en: 'Couldn't rename the chat. Check your connection and try again.'
-	String get rename => 'Couldn\'t rename the chat. Check your connection and try again.';
-
-	/// en: 'Couldn't delete the chat. Check your connection and try again.'
-	String get delete => 'Couldn\'t delete the chat. Check your connection and try again.';
-
-	/// en: 'Couldn't load your documents. Check your connection and try again.'
-	String get docsLoad => 'Couldn\'t load your documents. Check your connection and try again.';
-
-	/// en: 'Couldn't load your classes. Check your connection and try again.'
-	String get classesLoad => 'Couldn\'t load your classes. Check your connection and try again.';
-
-	/// en: 'Couldn't load the students. Check your connection and try again.'
-	String get studentsLoad => 'Couldn\'t load the students. Check your connection and try again.';
-
-	/// en: 'Couldn't load the assignments. Check your connection and try again.'
-	String get assignmentsLoad => 'Couldn\'t load the assignments. Check your connection and try again.';
-
-	/// en: 'Couldn't upload {name}. Check your connection and try again.'
-	String upload({required Object name}) => 'Couldn\'t upload ${name}. Check your connection and try again.';
-
-	/// en: 'Couldn't delete {name}. Check your connection and try again.'
-	String deleteDoc({required Object name}) => 'Couldn\'t delete ${name}. Check your connection and try again.';
-}
-
-// Path: zuro.format
-class Translations$zuro$format$en {
-	Translations$zuro$format$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$zuro$format$due$en due = Translations$zuro$format$due$en.internal(_root);
-}
-
-// Path: zuro.greeting
-class Translations$zuro$greeting$en {
-	Translations$zuro$greeting$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'What shall we work on?'
-	String get title => 'What shall we work on?';
-
-	/// en: 'What shall we work on, {name}?'
-	String titleNamed({required Object name}) => 'What shall we work on, ${name}?';
-
-	/// en: 'Ask anything about your classes, or start with one of these.'
-	String get sub => 'Ask anything about your classes, or start with one of these.';
-
-	late final Translations$zuro$greeting$suggest$en suggest = Translations$zuro$greeting$suggest$en.internal(_root);
-}
-
-// Path: zuro.page
-class Translations$zuro$page$en {
-	Translations$zuro$page$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Upload a document for Zuro'
-	String get uploadDialog => 'Upload a document for Zuro';
-
-	/// en: 'Couldn't open that file. Try another one.'
-	String get openFailed => 'Couldn\'t open that file. Try another one.';
-
-	/// en: '{name} uploaded'
-	String uploaded({required Object name}) => '${name} uploaded';
-
-	/// en: '{name} uploaded and added to this chat'
-	String uploadedToChat({required Object name}) => '${name} uploaded and added to this chat';
-
-	/// en: 'Context and documents'
-	String get contextTitle => 'Context and documents';
-
-	/// en: 'What Zuro uses for this chat'
-	String get contextSub => 'What Zuro uses for this chat';
-
-	/// en: 'Context and documents'
-	String get contextLabel => 'Context and documents';
-
-	/// en: 'Context and documents, {n} in use'
-	String contextLabelUsed({required Object n}) => 'Context and documents, ${n} in use';
-
-	/// en: 'Context'
-	String get contextButton => 'Context';
-
-	/// en: 'Context · {n}'
-	String contextButtonUsed({required Object n}) => 'Context · ${n}';
-
-	/// en: 'Chats'
-	String get chats => 'Chats';
-
-	/// en: 'Close chats'
-	String get closeChats => 'Close chats';
-
-	/// en: 'Chats: {title}'
-	String chatsTitle({required Object title}) => 'Chats: ${title}';
-}
-
-// Path: zuro.picker
-class Translations$zuro$picker$en {
-	Translations$zuro$picker$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'A class'
-	String get aClass => 'A class';
-
-	/// en: 'A student'
-	String get aStudent => 'A student';
-
-	/// en: 'An assignment'
-	String get anAssignment => 'An assignment';
-
-	/// en: 'A document'
-	String get aDocument => 'A document';
-
-	/// en: 'A student · pick their class'
-	String get pickClassForStudent => 'A student · pick their class';
-
-	/// en: 'An assignment · pick the class'
-	String get pickClassForAssignment => 'An assignment · pick the class';
-
-	/// en: 'Pick a class'
-	String get pickClass => 'Pick a class';
-
-	/// en: 'No classes yet. Make one in Classes.'
-	String get noClasses => 'No classes yet. Make one in Classes.';
-
-	/// en: 'Students in {name}'
-	String studentsIn({required Object name}) => 'Students in ${name}';
-
-	/// en: 'No students in {name} yet.'
-	String noStudents({required Object name}) => 'No students in ${name} yet.';
-
-	/// en: 'Roll no {rollNo}'
-	String rollNo({required Object rollNo}) => 'Roll no ${rollNo}';
-
-	/// en: 'Assignments in {name}'
-	String assignmentsIn({required Object name}) => 'Assignments in ${name}';
-
-	/// en: 'No assignments in {name} yet.'
-	String noAssignments({required Object name}) => 'No assignments in ${name} yet.';
-
-	/// en: 'Draft'
-	String get draft => 'Draft';
-
-	/// en: 'Your documents'
-	String get documents => 'Your documents';
-
-	/// en: 'No documents yet.'
-	String get noDocuments => 'No documents yet.';
-
-	/// en: 'Upload a file'
-	String get uploadFile => 'Upload a file';
-
-	/// en: 'Back'
-	String get back => 'Back';
-
-	/// en: 'Try again'
-	String get tryAgain => 'Try again';
-
-	/// en: '(one) {{n} student} (other) {{n} students}'
-	String students({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} student',
-		other: '${n} students',
-	);
-}
-
-// Path: zuro.status
-class Translations$zuro$status$en {
-	Translations$zuro$status$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Ready'
-	String get ready => 'Ready';
-
-	/// en: 'Reading your message'
-	String get reading => 'Reading your message';
-
-	/// en: 'Writing'
-	String get writing => 'Writing';
-
-	/// en: 'Done'
-	String get done => 'Done';
-
-	/// en: 'Not connected yet'
-	String get notConnected => 'Not connected yet';
-}
-
-// Path: zuro.thread
-class Translations$zuro$thread$en {
-	Translations$zuro$thread$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Opening the chat…'
-	String get opening => 'Opening the chat…';
-
-	/// en: 'This chat isn't here any more.'
-	String get missingTitle => 'This chat isn\'t here any more.';
-
-	/// en: 'It may have been deleted.'
-	String get missingBody => 'It may have been deleted.';
-
-	/// en: 'Start a new chat'
-	String get startNew => 'Start a new chat';
-
-	/// en: 'Nothing here yet.'
-	String get emptyTitle => 'Nothing here yet.';
-
-	/// en: 'Ask Zuro something below. Add a class, student or file with + so it knows what you mean.'
-	String get emptyBody => 'Ask Zuro something below. Add a class, student or file with + so it knows what you mean.';
-
-	/// en: 'Sending…'
-	String get sending => 'Sending…';
-
-	/// en: 'Stopped. Zuro won’t answer this one.'
-	String get stoppedMine => 'Stopped. Zuro won’t answer this one.';
-
-	/// en: 'Try again'
-	String get tryAgain => 'Try again';
-
-	/// en: 'Copy'
-	String get copy => 'Copy';
-
-	/// en: 'Copied'
-	String get copied => 'Copied';
-
-	/// en: 'Source: {label}'
-	String source({required Object label}) => 'Source: ${label}';
-
-	/// en: 'Source: {label}. Show the document'
-	String sourceOpen({required Object label}) => 'Source: ${label}. Show the document';
-
-	/// en: 'Hide how Zuro did it'
-	String get hideSteps => 'Hide how Zuro did it';
-
-	/// en: 'Show how Zuro did it'
-	String get showSteps => 'Show how Zuro did it';
-
-	/// en: 'How Zuro did it · {steps}'
-	String stepsHeader({required Object steps}) => 'How Zuro did it · ${steps}';
-
-	/// en: '(one) {{n} step} (other) {{n} steps}'
-	String steps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} step',
-		other: '${n} steps',
-	);
-
-	/// en: 'Zuro is reading your message'
-	String get readingNote => 'Zuro is reading your message';
-
-	/// en: 'Stopped. Zuro may still finish this in the background; reopen the chat to see it.'
-	String get stoppedNote => 'Stopped. Zuro may still finish this in the background; reopen the chat to see it.';
-
-	/// en: 'The connection dropped before Zuro finished. Reopen the chat in a moment to see the full reply.'
-	String get cutOffNote => 'The connection dropped before Zuro finished. Reopen the chat in a moment to see the full reply.';
-
-	/// en: 'Zuro couldn't finish this reply. Please ask again.'
-	String get failed => 'Zuro couldn\'t finish this reply. Please ask again.';
-}
-
-// Path: zuroVoice.examples
-class Translations$zuroVoice$examples$en {
-	Translations$zuroVoice$examples$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$zuroVoice$examples$test$en test = Translations$zuroVoice$examples$test$en.internal(_root);
-	late final Translations$zuroVoice$examples$attendance$en attendance = Translations$zuroVoice$examples$attendance$en.internal(_root);
-	late final Translations$zuroVoice$examples$remind$en remind = Translations$zuroVoice$examples$remind$en.internal(_root);
-	late final Translations$zuroVoice$examples$report$en report = Translations$zuroVoice$examples$report$en.internal(_root);
-	late final Translations$zuroVoice$examples$doubts$en doubts = Translations$zuroVoice$examples$doubts$en.internal(_root);
-}
-
-// Path: zuroVoice.intro
-class Translations$zuroVoice$intro$en {
-	Translations$zuroVoice$intro$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Talk to Zuro in Hindi, Hinglish or English'
-	String get title => 'Talk to Zuro in Hindi, Hinglish or English';
-
-	/// en: 'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Zuro hears them, and Zuro’s answers under them.'
-	String get body => 'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Zuro hears them, and Zuro’s answers under them.';
-
-	/// en: 'If you say'
-	String get ifYouSay => 'If you say';
-
-	/// en: 'Changes something'
-	String get changes => 'Changes something';
-
-	/// en: 'Read only'
-	String get readOnly => 'Read only';
-
-	/// en: 'This explains what Zuro will do. Tap the mic and say it; nothing has been done yet.'
-	String get explains => 'This explains what Zuro will do. Tap the mic and say it; nothing has been done yet.';
-
-	/// en: 'Try saying'
-	String get trySaying => 'Try saying';
-}
-
-// Path: zuroVoice.mic
-class Translations$zuroVoice$mic$en {
-	Translations$zuroVoice$mic$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'End'
-	String get tipEnd => 'End';
-
-	/// en: 'Talk'
-	String get tipTalk => 'Talk';
-
-	/// en: 'End the conversation with Zuro'
-	String get labelEnd => 'End the conversation with Zuro';
-
-	/// en: 'Talk to Zuro'
-	String get labelTalk => 'Talk to Zuro';
-}
-
-// Path: zuroVoice.page
-class Translations$zuroVoice$page$en {
-	Translations$zuroVoice$page$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Talk to Zuro'
-	String get title => 'Talk to Zuro';
-
-	/// en: 'Back to the Zuro chat'
-	String get back => 'Back to the Zuro chat';
-
-	/// en: 'Type instead'
-	String get typeInstead => 'Type instead';
-
-	/// en: 'Zuro will answer in {language} when you speak it. You can mix languages too.'
-	String languageToast({required Object language}) => 'Zuro will answer in ${language} when you speak it. You can mix languages too.';
-
-	/// en: 'Zuro answers in {language}. Change language'
-	String languageLabel({required Object language}) => 'Zuro answers in ${language}. Change language';
-
-	/// en: 'Talking to Zuro'
-	String get chatTitle => 'Talking to Zuro';
-
-	/// en: 'Mixed'
-	String get mixed => 'Mixed';
-}
-
-// Path: zuroVoice.readback
-class Translations$zuroVoice$readback$en {
-	Translations$zuroVoice$readback$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$zuroVoice$readback$rows$en rows = Translations$zuroVoice$readback$rows$en.internal(_root);
-	late final Translations$zuroVoice$readback$pill$en pill = Translations$zuroVoice$readback$pill$en.internal(_root);
-
-	/// en: 'Zuro will do this once you say yes'
-	String get titleLive => 'Zuro will do this once you say yes';
-
-	/// en: 'Before any change, Zuro reads it back'
-	String get titleIdle => 'Before any change, Zuro reads it back';
-
-	/// en: 'Haan, go ahead'
-	String get yes => 'Haan, go ahead';
-
-	/// en: 'Cancel'
-	String get cancel => 'Cancel';
-
-	/// en: 'Or say “haan” or “nahi”'
-	String get orSay => 'Or say “haan” or “nahi”';
-
-	/// en: 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.'
-	String get note => 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.';
-
-	/// en: 'View what Zuro made'
-	String get view => 'View what Zuro made';
-
-	/// en: 'What Zuro made'
-	String get viewTitle => 'What Zuro made';
-
-	/// en: 'Look it over. Nothing is saved until you say yes.'
-	String get viewSub => 'Look it over. Nothing is saved until you say yes.';
-}
-
-// Path: zuroVoice.side
-class Translations$zuroVoice$side$en {
-	Translations$zuroVoice$side$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Response time'
-	String get responseTitle => 'Response time';
-
-	/// en: 'From when you stop speaking to Zuro’s first word.'
-	String get responseSub => 'From when you stop speaking to Zuro’s first word.';
-
-	/// en: 'Last turn'
-	String get lastTurn => 'Last turn';
-
-	/// en: 'Median'
-	String get median => 'Median';
-
-	/// en: 'A bar for each turn appears here.'
-	String get bars => 'A bar for each turn appears here.';
-
-	/// en: 'What Zuro did'
-	String get didTitle => 'What Zuro did';
-
-	/// en: 'Every step Zuro took, as it happened.'
-	String get didSub => 'Every step Zuro took, as it happened.';
-
-	/// en: 'Steps appear here as Zuro works.'
-	String get stepsEmptyTitle => 'Steps appear here as Zuro works.';
-
-	/// en: 'Each step shows its time. Changes wait for your yes.'
-	String get stepsEmptyBody => 'Each step shows its time. Changes wait for your yes.';
-
-	/// en: 'Changes wait for your yes. Zuro only sees your classes and banks.'
-	String get foot => 'Changes wait for your yes. Zuro only sees your classes and banks.';
-}
-
-// Path: zuroVoice.stage
-class Translations$zuroVoice$stage$en {
-	Translations$zuroVoice$stage$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Zuro can't listen right now: the Zuro service didn't answer. Try again in a moment, or type to Zuro in the chat.'
-	String get unavailable => 'Zuro can\'t listen right now: the Zuro service didn\'t answer. Try again in a moment, or type to Zuro in the chat.';
-
-	/// en: 'Zuro needs your microphone. Allow it in the browser’s address bar, then tap the mic again.'
-	String get noMic => 'Zuro needs your microphone. Allow it in the browser’s address bar, then tap the mic again.';
-
-	/// en: 'Talking to Zuro works in Chrome on a computer for now. On this device, type to Zuro in the chat.'
-	String get unsupported => 'Talking to Zuro works in Chrome on a computer for now. On this device, type to Zuro in the chat.';
-
-	late final Translations$zuroVoice$stage$hint$en hint = Translations$zuroVoice$stage$hint$en.internal(_root);
-	late final Translations$zuroVoice$stage$head$en head = Translations$zuroVoice$stage$head$en.internal(_root);
-
-	/// en: 'You'
-	String get you => 'You';
 }
 
 // Path: assignments.due.presets
@@ -7787,8 +7787,8 @@ class Translations$assignments$kinds$help$en {
 	/// en: 'Classwork or homework.'
 	String get worksheet => 'Classwork or homework.';
 
-	/// en: 'Pilo's hints start off for a test.'
-	String get test => 'Pilo\'s hints start off for a test.';
+	/// en: 'Doodle's hints start off for a test.'
+	String get test => 'Doodle\'s hints start off for a test.';
 
 	/// en: 'A short check on one topic.'
 	String get quiz => 'A short check on one topic.';
@@ -8120,8 +8120,8 @@ class Translations$assignments$summary$options$en {
 	/// en: 'shuffled for each student'
 	String get shuffle => 'shuffled for each student';
 
-	/// en: 'Pilo hints on'
-	String get pilo => 'Pilo hints on';
+	/// en: 'Doodle hints on'
+	String get doodle => 'Doodle hints on';
 
 	/// en: 'answers shown after it closes'
 	String get answers => 'answers shown after it closes';
@@ -8616,8 +8616,8 @@ class Translations$banks$editor$shell$en {
 	/// en: 'Variables'
 	String get variables => 'Variables';
 
-	/// en: 'Zuro changes these between variants. Keep their names in braces as they are.'
-	String get variablesNote => 'Zuro changes these between variants. Keep their names in braces as they are.';
+	/// en: 'Folio changes these between variants. Keep their names in braces as they are.'
+	String get variablesNote => 'Folio changes these between variants. Keep their names in braces as they are.';
 
 	/// en: 'Marks'
 	String get marks => 'Marks';
@@ -9432,8 +9432,8 @@ class Translations$classes$marking$drawer$en {
 
 	// Translations
 
-	/// en: 'Mark with Zuro'
-	String get title => 'Mark with Zuro';
+	/// en: 'Mark with Folio'
+	String get title => 'Mark with Folio';
 
 	/// en: 'Loading the answers…'
 	String get loading => 'Loading the answers…';
@@ -9967,6 +9967,375 @@ class Translations$doubts$labels$status$en {
 	String get open => 'Open';
 }
 
+// Path: folio.card.types
+class Translations$folio$card$types$en {
+	Translations$folio$card$types$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'MCQ'
+	String get mcq => 'MCQ';
+
+	/// en: 'MSQ'
+	String get msq => 'MSQ';
+
+	/// en: 'Numerical'
+	String get nat => 'Numerical';
+
+	/// en: 'Written'
+	String get subjective => 'Written';
+
+	/// en: 'Blanks'
+	String get fillBlank => 'Blanks';
+
+	/// en: 'Match'
+	String get match => 'Match';
+
+	/// en: 'Ordering'
+	String get ordering => 'Ordering';
+
+	/// en: 'Group'
+	String get group => 'Group';
+}
+
+// Path: folio.card.difficulty
+class Translations$folio$card$difficulty$en {
+	Translations$folio$card$difficulty$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Easy'
+	String get easy => 'Easy';
+
+	/// en: 'Medium'
+	String get medium => 'Medium';
+
+	/// en: 'Hard'
+	String get hard => 'Hard';
+}
+
+// Path: folio.chats.groups
+class Translations$folio$chats$groups$en {
+	Translations$folio$chats$groups$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+
+	/// en: 'This week'
+	String get thisWeek => 'This week';
+
+	/// en: 'Earlier'
+	String get earlier => 'Earlier';
+}
+
+// Path: folio.docs.status
+class Translations$folio$docs$status$en {
+	Translations$folio$docs$status$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Uploaded · Folio reads it once connected'
+	String get uploaded => 'Uploaded · Folio reads it once connected';
+
+	/// en: 'Folio is reading it'
+	String get reading => 'Folio is reading it';
+
+	/// en: 'Ready'
+	String get ready => 'Ready';
+
+	/// en: 'Couldn't read this file. Try uploading it again.'
+	String get failed => 'Couldn\'t read this file. Try uploading it again.';
+}
+
+// Path: folio.format.due
+class Translations$folio$format$due$en {
+	Translations$folio$format$due$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No due date'
+	String get none => 'No due date';
+
+	/// en: 'Due today, {time}'
+	String todayAt({required Object time}) => 'Due today, ${time}';
+
+	/// en: 'Due tomorrow, {time}'
+	String tomorrowAt({required Object time}) => 'Due tomorrow, ${time}';
+
+	/// en: 'Closed yesterday'
+	String get closedYesterday => 'Closed yesterday';
+
+	/// en: 'Closed {date}'
+	String closed({required Object date}) => 'Closed ${date}';
+
+	/// en: 'Due {date}'
+	String on({required Object date}) => 'Due ${date}';
+}
+
+// Path: folio.greeting.suggest
+class Translations$folio$greeting$suggest$en {
+	Translations$folio$greeting$suggest$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Make a 20 mark test on {chapter} for {className}'
+	String testChapter({required Object chapter, required Object className}) => 'Make a 20 mark test on ${chapter} for ${className}';
+
+	/// en: 'Make a 20 mark test for {name}'
+	String testClass({required Object name}) => 'Make a 20 mark test for ${name}';
+
+	/// en: 'Make a 20 mark test from my banks'
+	String get testAny => 'Make a 20 mark test from my banks';
+
+	/// en: 'Picks from your banks'
+	String get testSub => 'Picks from your banks';
+
+	/// en: 'Help me mark {title}'
+	String mark({required Object title}) => 'Help me mark ${title}';
+
+	/// en: '(one) {{n} written answer waiting} (other) {{n} written answers waiting}'
+	String markWritten({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} written answer waiting',
+		other: '${n} written answers waiting',
+	);
+
+	/// en: '{n} to mark in {className}'
+	String markCount({required Object n, required Object className}) => '${n} to mark in ${className}';
+
+	/// en: 'Help me write a marking scheme'
+	String get markScheme => 'Help me write a marking scheme';
+
+	/// en: 'For a written question'
+	String get markSchemeSub => 'For a written question';
+
+	/// en: 'Plan tomorrow’s lesson: {title}'
+	String plan({required Object title}) => 'Plan tomorrow’s lesson: ${title}';
+
+	/// en: '{minutes} minutes, with an exit ticket'
+	String planMinutes({required Object minutes}) => '${minutes} minutes, with an exit ticket';
+
+	/// en: 'Plan a 40 minute lesson'
+	String get planAny => 'Plan a 40 minute lesson';
+
+	/// en: 'With an exit ticket'
+	String get planAnySub => 'With an exit ticket';
+
+	/// en: 'Why is {name} slipping on {chapter}?'
+	String student({required Object name, required Object chapter}) => 'Why is ${name} slipping on ${chapter}?';
+
+	/// en: 'Looks at their recent work'
+	String get studentSub => 'Looks at their recent work';
+
+	/// en: 'Who needs help this week?'
+	String get studentAny => 'Who needs help this week?';
+
+	/// en: 'Looks at recent marks across your classes'
+	String get studentAnySub => 'Looks at recent marks across your classes';
+}
+
+// Path: folioVoice.examples.test
+class Translations$folioVoice$examples$test$en {
+	Translations$folioVoice$examples$test$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Make an electricity test for tomorrow'
+	String get gloss => 'Make an electricity test for tomorrow';
+
+	/// en: 'Folio picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.'
+	String get what => 'Folio picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.';
+}
+
+// Path: folioVoice.examples.attendance
+class Translations$folioVoice$examples$attendance$en {
+	Translations$folioVoice$examples$attendance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Take attendance, everyone is here'
+	String get gloss => 'Take attendance, everyone is here';
+
+	/// en: 'Folio matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.'
+	String get what => 'Folio matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.';
+}
+
+// Path: folioVoice.examples.remind
+class Translations$folioVoice$examples$remind$en {
+	Translations$folioVoice$examples$remind$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Remind everyone who hasn’t handed in'
+	String get gloss => 'Remind everyone who hasn’t handed in';
+
+	/// en: 'Folio finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.'
+	String get what => 'Folio finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.';
+}
+
+// Path: folioVoice.examples.report
+class Translations$folioVoice$examples$report$en {
+	Translations$folioVoice$examples$report$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How is my class doing?'
+	String get gloss => 'How is my class doing?';
+
+	/// en: 'Read only. Folio speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.'
+	String get what => 'Read only. Folio speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.';
+}
+
+// Path: folioVoice.examples.doubts
+class Translations$folioVoice$examples$doubts$en {
+	Translations$folioVoice$examples$doubts$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Where are students getting stuck?'
+	String get gloss => 'Where are students getting stuck?';
+
+	/// en: 'Read only. Folio speaks back where students are stuck, from Doubts, with a button to open them.'
+	String get what => 'Read only. Folio speaks back where students are stuck, from Doubts, with a button to open them.';
+}
+
+// Path: folioVoice.readback.rows
+class Translations$folioVoice$readback$rows$en {
+	Translations$folioVoice$readback$rows$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What'
+	String get change => 'What';
+
+	/// en: 'The change, in one line: a test, attendance, a reminder'
+	String get changeHint => 'The change, in one line: a test, attendance, a reminder';
+
+	/// en: 'Class'
+	String get classroom => 'Class';
+
+	/// en: 'Which class, and how many students'
+	String get classroomHint => 'Which class, and how many students';
+
+	/// en: 'When'
+	String get due => 'When';
+
+	/// en: 'The due date or the time'
+	String get dueHint => 'The due date or the time';
+
+	/// en: 'Who is told'
+	String get told => 'Who is told';
+
+	/// en: 'Students notified, if anyone'
+	String get toldHint => 'Students notified, if anyone';
+}
+
+// Path: folioVoice.readback.pill
+class Translations$folioVoice$readback$pill$en {
+	Translations$folioVoice$readback$pill$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Nothing to confirm yet'
+	String get none => 'Nothing to confirm yet';
+
+	/// en: 'Waiting for your yes'
+	String get waiting => 'Waiting for your yes';
+
+	/// en: 'Confirmed'
+	String get confirmed => 'Confirmed';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+}
+
+// Path: folioVoice.stage.hint
+class Translations$folioVoice$stage$hint$en {
+	Translations$folioVoice$stage$hint$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Stopped. Folio is listening.'
+	String get interrupted => 'Stopped. Folio is listening.';
+
+	/// en: 'Tap to talk. Speak over Folio any time to stop it.'
+	String get idle => 'Tap to talk. Speak over Folio any time to stop it.';
+
+	/// en: 'Connecting to Folio…'
+	String get connecting => 'Connecting to Folio…';
+
+	/// en: 'Listening. Tap the mic to end.'
+	String get listening => 'Listening. Tap the mic to end.';
+
+	/// en: 'Folio is answering. Speak to interrupt.'
+	String get speaking => 'Folio is answering. Speak to interrupt.';
+
+	/// en: 'Folio is building your practice set. It takes about half a minute; keep the call open.'
+	String get workingPractice => 'Folio is building your practice set. It takes about half a minute; keep the call open.';
+
+	/// en: 'Folio is working on it. It takes about half a minute; keep the call open.'
+	String get working => 'Folio is working on it. It takes about half a minute; keep the call open.';
+}
+
+// Path: folioVoice.stage.head
+class Translations$folioVoice$stage$head$en {
+	Translations$folioVoice$stage$head$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Waiting for the Folio service'
+	String get waiting => 'Waiting for the Folio service';
+
+	/// en: 'Tap the mic to talk'
+	String get idle => 'Tap the mic to talk';
+
+	/// en: 'Connecting…'
+	String get connecting => 'Connecting…';
+
+	/// en: 'Listening'
+	String get listening => 'Listening';
+
+	/// en: 'Speaking'
+	String get speaking => 'Speaking';
+
+	/// en: 'Working…'
+	String get working => 'Working…';
+}
+
 // Path: home.doubts.headline
 class Translations$home$doubts$headline$en {
 	Translations$home$doubts$headline$en.internal(this._root);
@@ -10034,6 +10403,36 @@ class Translations$home$doubts$meter$en {
 
 	/// en: '{n} of {total} are on {place}'
 	String onPlace({required Object n, required Object total, required Object place}) => '${n} of ${total} are on ${place}';
+}
+
+// Path: home.folio.suggest
+class Translations$home$folio$suggest$en {
+	Translations$home$folio$suggest$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'A 10-minute recap on {chapter}'
+	String recap({required Object chapter}) => 'A 10-minute recap on ${chapter}';
+
+	/// en: 'A 10-minute recap on {chapter} for {className}'
+	String recapFor({required Object chapter, required Object className}) => 'A 10-minute recap on ${chapter} for ${className}';
+
+	/// en: 'Feedback drafts for {title}'
+	String feedback({required Object title}) => 'Feedback drafts for ${title}';
+
+	/// en: 'A warm-up quiz for {title}'
+	String warmUp({required Object title}) => 'A warm-up quiz for ${title}';
+
+	/// en: 'Report card for {name}'
+	String reportCard({required Object name}) => 'Report card for ${name}';
+
+	List<String> get defaults => [
+		'A 10-question practice set',
+		'A unit test from my banks',
+		'Report cards for a class',
+	];
 }
 
 // Path: home.format.about
@@ -10174,36 +10573,6 @@ class Translations$home$tomorrow$headline$en {
 	);
 }
 
-// Path: home.zuro.suggest
-class Translations$home$zuro$suggest$en {
-	Translations$home$zuro$suggest$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'A 10-minute recap on {chapter}'
-	String recap({required Object chapter}) => 'A 10-minute recap on ${chapter}';
-
-	/// en: 'A 10-minute recap on {chapter} for {className}'
-	String recapFor({required Object chapter, required Object className}) => 'A 10-minute recap on ${chapter} for ${className}';
-
-	/// en: 'Feedback drafts for {title}'
-	String feedback({required Object title}) => 'Feedback drafts for ${title}';
-
-	/// en: 'A warm-up quiz for {title}'
-	String warmUp({required Object title}) => 'A warm-up quiz for ${title}';
-
-	/// en: 'Report card for {name}'
-	String reportCard({required Object name}) => 'Report card for ${name}';
-
-	List<String> get defaults => [
-		'A 10-question practice set',
-		'A unit test from my banks',
-		'Report cards for a class',
-	];
-}
-
 // Path: landing.bento.banks
 class Translations$landing$bento$banks$en {
 	Translations$landing$bento$banks$en.internal(this._root);
@@ -10218,8 +10587,8 @@ class Translations$landing$bento$banks$en {
 	/// en: 'Every question you've ever set, ready to reuse'
 	String get title => 'Every question you\'ve ever set, ready to reuse';
 
-	/// en: 'Sorted by class, chapter and difficulty. Search it, filter it, or let Zuro pick a balanced set.'
-	String get body => 'Sorted by class, chapter and difficulty. Search it, filter it, or let Zuro pick a balanced set.';
+	/// en: 'Sorted by class, chapter and difficulty. Search it, filter it, or let Folio pick a balanced set.'
+	String get body => 'Sorted by class, chapter and difficulty. Search it, filter it, or let Folio pick a balanced set.';
 
 	List<String> get tags => [
 		'Ohm\'s law',
@@ -10267,8 +10636,8 @@ class Translations$landing$bento$marking$en {
 	/// en: 'Marking'
 	String get overline => 'Marking';
 
-	/// en: 'Zuro drafts. You decide.'
-	String get title => 'Zuro drafts. You decide.';
+	/// en: 'Folio drafts. You decide.'
+	String get title => 'Folio drafts. You decide.';
 
 	/// en: 'Feedback that starts with what went right.'
 	String get body => 'Feedback that starts with what went right.';
@@ -10313,9 +10682,9 @@ class Translations$landing$bento$plans$en {
 	];
 }
 
-// Path: landing.chats.zuro
-class Translations$landing$chats$zuro$en {
-	Translations$landing$chats$zuro$en.internal(this._root);
+// Path: landing.chats.folio
+class Translations$landing$chats$folio$en {
+	Translations$landing$chats$folio$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -10337,9 +10706,9 @@ class Translations$landing$chats$zuro$en {
 	String get added => 'Added to tomorrow\'s paper. That\'s 3 of 5 done.';
 }
 
-// Path: landing.chats.pilo
-class Translations$landing$chats$pilo$en {
-	Translations$landing$chats$pilo$en.internal(this._root);
+// Path: landing.chats.doodle
+class Translations$landing$chats$doodle$en {
+	Translations$landing$chats$doodle$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -10397,9 +10766,9 @@ class Translations$landing$desk$progress$en {
 	String get line => 'Then the evening is yours';
 }
 
-// Path: landing.desk.zuro
-class Translations$landing$desk$zuro$en {
-	Translations$landing$desk$zuro$en.internal(this._root);
+// Path: landing.desk.folio
+class Translations$landing$desk$folio$en {
+	Translations$landing$desk$folio$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -10415,9 +10784,9 @@ class Translations$landing$desk$zuro$en {
 	];
 }
 
-// Path: landing.desk.pilo
-class Translations$landing$desk$pilo$en {
-	Translations$landing$desk$pilo$en.internal(this._root);
+// Path: landing.desk.doodle
+class Translations$landing$desk$doodle$en {
+	Translations$landing$desk$doodle$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -10483,8 +10852,8 @@ class Translations$landing$how$steps$0$en {
 	/// en: 'Make'
 	String get title => 'Make';
 
-	/// en: 'Pick questions from your bank or ask Zuro. Variants keep every student honest without extra work.'
-	String get body => 'Pick questions from your bank or ask Zuro. Variants keep every student honest without extra work.';
+	/// en: 'Pick questions from your bank or ask Folio. Variants keep every student honest without extra work.'
+	String get body => 'Pick questions from your bank or ask Folio. Variants keep every student honest without extra work.';
 }
 
 // Path: landing.how.steps.1
@@ -10498,8 +10867,8 @@ class Translations$landing$how$steps$1$en {
 	/// en: 'Mark'
 	String get title => 'Mark';
 
-	/// en: 'Students submit on paper or on screen. Zuro drafts marks and feedback; you check and release.'
-	String get body => 'Students submit on paper or on screen. Zuro drafts marks and feedback; you check and release.';
+	/// en: 'Students submit on paper or on screen. Folio drafts marks and feedback; you check and release.'
+	String get body => 'Students submit on paper or on screen. Folio drafts marks and feedback; you check and release.';
 }
 
 // Path: landing.how.steps.2
@@ -10513,8 +10882,8 @@ class Translations$landing$how$steps$2$en {
 	/// en: 'Grow'
 	String get title => 'Grow';
 
-	/// en: 'Pilo picks up where each student got stuck, and you see who needs you before the next class.'
-	String get body => 'Pilo picks up where each student got stuck, and you see who needs you before the next class.';
+	/// en: 'Doodle picks up where each student got stuck, and you see who needs you before the next class.'
+	String get body => 'Doodle picks up where each student got stuck, and you see who needs you before the next class.';
 }
 
 // Path: landing.nav.sections
@@ -10525,8 +10894,8 @@ class Translations$landing$nav$sections$en {
 
 	// Translations
 
-	/// en: 'Zuro and Pilo'
-	String get ais => 'Zuro and Pilo';
+	/// en: 'Folio and Doodle'
+	String get ais => 'Folio and Doodle';
 
 	/// en: 'How it works'
 	String get how => 'How it works';
@@ -10786,11 +11155,11 @@ class Translations$shell$notifications$tabs$en {
 	/// en: 'To do'
 	String get toDo => 'To do';
 
-	/// en: 'From Zuro'
-	String get fromZuro => 'From Zuro';
+	/// en: 'From Folio'
+	String get fromFolio => 'From Folio';
 
-	/// en: 'From Pilo'
-	String get fromPilo => 'From Pilo';
+	/// en: 'From Doodle'
+	String get fromDoodle => 'From Doodle';
 }
 
 // Path: shell.notifications.groups
@@ -11106,11 +11475,11 @@ class Translations$student$classes$materials$en {
 	/// en: 'Opening…'
 	String get opening => 'Opening…';
 
-	/// en: 'Ask Pilo about it'
-	String get askPilo => 'Ask Pilo about it';
+	/// en: 'Ask Doodle about it'
+	String get askDoodle => 'Ask Doodle about it';
 
-	/// en: 'Pilo isn't connected yet, so it can't talk you through {title}. Your teacher can still help: ask them from Doubts.'
-	String piloOff({required Object title}) => 'Pilo isn\'t connected yet, so it can\'t talk you through ${title}. Your teacher can still help: ask them from Doubts.';
+	/// en: 'Doodle isn't connected yet, so it can't talk you through {title}. Your teacher can still help: ask them from Doubts.'
+	String doodleOff({required Object title}) => 'Doodle isn\'t connected yet, so it can\'t talk you through ${title}. Your teacher can still help: ask them from Doubts.';
 
 	/// en: 'File'
 	String get kindFile => 'File';
@@ -11187,8 +11556,8 @@ class Translations$student$classes$people$en {
 	/// en: '(you)'
 	String get you => '(you)';
 
-	/// en: 'Classmates see your first name only. Your marks and Pilo chats are private.'
-	String get privacy => 'Classmates see your first name only. Your marks and Pilo chats are private.';
+	/// en: 'Classmates see your first name only. Your marks and Doodle chats are private.'
+	String get privacy => 'Classmates see your first name only. Your marks and Doodle chats are private.';
 }
 
 // Path: student.classes.status
@@ -11344,6 +11713,357 @@ class Translations$student$classes$waiting$en {
 	String more({required Object n}) => '${n} more after that.';
 }
 
+// Path: student.doodle.chats
+class Translations$student$doodle$chats$en {
+	Translations$student$doodle$chats$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No chats yet. What you ask Doodle shows up here.'
+	String get empty => 'No chats yet. What you ask Doodle shows up here.';
+
+	/// en: 'New chat'
+	String get newChat => 'New chat';
+
+	late final Translations$student$doodle$chats$groups$en groups = Translations$student$doodle$chats$groups$en.internal(_root);
+
+	/// en: 'Talk with Doodle'
+	String get untitledVoice => 'Talk with Doodle';
+
+	/// en: 'Chat with Doodle'
+	String get untitledChat => 'Chat with Doodle';
+
+	/// en: 'Talk · {when}'
+	String talkWhen({required Object when}) => 'Talk · ${when}';
+}
+
+// Path: student.doodle.composer
+class Translations$student$doodle$composer$en {
+	Translations$student$doodle$composer$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Add a photo'
+	String get addPhoto => 'Add a photo';
+
+	/// en: 'Ask Doodle, in any language'
+	String get hint => 'Ask Doodle, in any language';
+
+	/// en: 'Talk'
+	String get talk => 'Talk';
+
+	/// en: 'Doodle gives hints, not answers. It asks before passing anything to your teacher.'
+	String get footer => 'Doodle gives hints, not answers. It asks before passing anything to your teacher.';
+
+	/// en: 'Send (Enter)'
+	String get sendTip => 'Send (Enter)';
+
+	/// en: 'Send'
+	String get send => 'Send';
+}
+
+// Path: student.doodle.connection
+class Translations$student$doodle$connection$en {
+	Translations$student$doodle$connection$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Doodle isn't connected yet, so it can't reply. Your message is saved here. If you're stuck now, ask your teacher from Doubts.'
+	String get reply => 'Doodle isn\'t connected yet, so it can\'t reply. Your message is saved here. If you\'re stuck now, ask your teacher from Doubts.';
+
+	/// en: 'Doodle reads photos of your working once it's connected. For now, type where you got stuck, or ask your teacher from Doubts.'
+	String get photo => 'Doodle reads photos of your working once it\'s connected. For now, type where you got stuck, or ask your teacher from Doubts.';
+
+	/// en: 'Talking to Doodle works once Doodle is connected. For now, type your question, or ask your teacher from Doubts.'
+	String get voice => 'Talking to Doodle works once Doodle is connected. For now, type your question, or ask your teacher from Doubts.';
+
+	/// en: 'Doodle can make practice sets from the marks you lost once it is connected.'
+	String get sets => 'Doodle can make practice sets from the marks you lost once it is connected.';
+
+	/// en: 'Doodle isn't connected yet, so it can't reply. Your message is saved. You can ask your teacher instead.'
+	String get question => 'Doodle isn\'t connected yet, so it can\'t reply. Your message is saved. You can ask your teacher instead.';
+
+	/// en: 'Doodle's voice isn't connected yet, so it can't listen or speak. Use Chat to save your questions, or ask your teacher.'
+	String get voicePane => 'Doodle\'s voice isn\'t connected yet, so it can\'t listen or speak. Use Chat to save your questions, or ask your teacher.';
+}
+
+// Path: student.doodle.conversation
+class Translations$student$doodle$conversation$en {
+	Translations$student$doodle$conversation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Opening your chat…'
+	String get opening => 'Opening your chat…';
+
+	/// en: 'Hints, not answers'
+	String get hints => 'Hints, not answers';
+
+	/// en: 'Go to the question'
+	String get goToQuestion => 'Go to the question';
+
+	/// en: 'Talk instead'
+	String get talkInstead => 'Talk instead';
+
+	/// en: 'What are we learning today?'
+	String get helloTitle => 'What are we learning today?';
+
+	/// en: 'What are we learning, {name}?'
+	String helloTitleName({required Object name}) => 'What are we learning, ${name}?';
+
+	/// en: 'Ask about your homework, a chapter, or something you got wrong.'
+	String get helloSub => 'Ask about your homework, a chapter, or something you got wrong.';
+
+	/// en: 'Nothing in this chat yet. Ask Doodle below.'
+	String get empty => 'Nothing in this chat yet. Ask Doodle below.';
+
+	/// en: 'Hint {hint}'
+	String hint({required Object hint}) => 'Hint ${hint}';
+
+	/// en: 'Doodle is thinking'
+	String get thinking => 'Doodle is thinking';
+}
+
+// Path: student.doodle.errors
+class Translations$student$doodle$errors$en {
+	Translations$student$doodle$errors$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Couldn't load your chats. Check your connection and try again.'
+	String get chats => 'Couldn\'t load your chats. Check your connection and try again.';
+
+	/// en: 'Couldn't open this chat. Check your connection and try again.'
+	String get thread => 'Couldn\'t open this chat. Check your connection and try again.';
+
+	/// en: 'This chat isn't here any more.'
+	String get chatMissing => 'This chat isn\'t here any more.';
+
+	/// en: 'Couldn't send your message. Check your connection and try again.'
+	String get send => 'Couldn\'t send your message. Check your connection and try again.';
+
+	/// en: 'Couldn't load your practice sets. Check your connection and try again.'
+	String get context => 'Couldn\'t load your practice sets. Check your connection and try again.';
+
+	/// en: 'Couldn't load this question. Check your connection and try again.'
+	String get question => 'Couldn\'t load this question. Check your connection and try again.';
+
+	/// en: 'This question isn't here any more.'
+	String get questionMissing => 'This question isn\'t here any more.';
+
+	/// en: 'Couldn't send that. Check your connection and try again.'
+	String get sendFailed => 'Couldn\'t send that. Check your connection and try again.';
+
+	/// en: 'Couldn't send it to your teacher. Check your connection and try again.'
+	String get doubt => 'Couldn\'t send it to your teacher. Check your connection and try again.';
+
+	/// en: 'Couldn't add the photo. Check your connection and try again.'
+	String get photo => 'Couldn\'t add the photo. Check your connection and try again.';
+
+	/// en: 'Write what you want to ask.'
+	String get writeQuestion => 'Write what you want to ask.';
+}
+
+// Path: student.doodle.escalation
+class Translations$student$doodle$escalation$en {
+	Translations$student$doodle$escalation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sent to your teacher'
+	String get sent => 'Sent to your teacher';
+
+	/// en: 'Your teacher can help with this'
+	String get canHelp => 'Your teacher can help with this';
+
+	/// en: 'Sending…'
+	String get sending => 'Sending…';
+
+	/// en: 'Send to my teacher'
+	String get sendMine => 'Send to my teacher';
+
+	/// en: 'Ask in Doubts'
+	String get askDoubts => 'Ask in Doubts';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'Couldn't send it. Try again.'
+	String get failed => 'Couldn\'t send it. Try again.';
+
+	/// en: 'Open My doubts'
+	String get openDoubts => 'Open My doubts';
+}
+
+// Path: student.doodle.format
+class Translations$student$doodle$format$en {
+	Translations$student$doodle$format$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '(one) {{n} question} (other) {{n} questions}'
+	String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} question',
+		other: '${n} questions',
+	);
+
+	/// en: 'after your doubt'
+	String get afterDoubt => 'after your doubt';
+
+	/// en: 'Handed in'
+	String get handedIn => 'Handed in';
+}
+
+// Path: student.doodle.page
+class Translations$student$doodle$page$en {
+	Translations$student$doodle$page$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your chats'
+	String get chatsTitle => 'Your chats';
+
+	/// en: 'Typed and spoken, with what came of each'
+	String get chatsSub => 'Typed and spoken, with what came of each';
+
+	/// en: 'Practice and Doodle'
+	String get sideTitle => 'Practice and Doodle';
+
+	/// en: 'Practice sets, your time today and how Doodle works'
+	String get sideSub => 'Practice sets, your time today and how Doodle works';
+
+	/// en: 'Practice sets and how Doodle works'
+	String get sideButton => 'Practice sets and how Doodle works';
+}
+
+// Path: student.doodle.question
+class Translations$student$doodle$question$en {
+	Translations$student$doodle$question$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$student$doodle$question$chat$en chat = Translations$student$doodle$question$chat$en.internal(_root);
+	late final Translations$student$doodle$question$handoff$en handoff = Translations$student$doodle$question$handoff$en.internal(_root);
+	late final Translations$student$doodle$question$note$en note = Translations$student$doodle$question$note$en.internal(_root);
+	late final Translations$student$doodle$question$page$en page = Translations$student$doodle$question$page$en.internal(_root);
+	late final Translations$student$doodle$question$side$en side = Translations$student$doodle$question$side$en.internal(_root);
+	late final Translations$student$doodle$question$voice$en voice = Translations$student$doodle$question$voice$en.internal(_root);
+}
+
+// Path: student.doodle.side
+class Translations$student$doodle$side$en {
+	Translations$student$doodle$side$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Practice sets'
+	String get setsTitle => 'Practice sets';
+
+	/// en: 'From your teachers, sent for you.'
+	String get setsSub => 'From your teachers, sent for you.';
+
+	/// en: 'No practice sets from your teachers right now.'
+	String get setsEmpty => 'No practice sets from your teachers right now.';
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Not tracked yet'
+	String get notTracked => 'Not tracked yet';
+
+	/// en: 'Your minutes with Doodle, against your school's daily limit, show here once Doodle is connected.'
+	String get todayHelp => 'Your minutes with Doodle, against your school\'s daily limit, show here once Doodle is connected.';
+
+	/// en: 'How Doodle works'
+	String get how => 'How Doodle works';
+
+	List<String> get rules => [
+		'On homework, Doodle gives hints and asks questions. It doesn\'t give answers.',
+		'In a test, Doodle is off if your teacher says so.',
+		'When hints aren\'t enough, Doodle offers to pass your doubt to your teacher. Nothing goes without your OK.',
+		'Your chats are private. A teacher only sees one if you share it with a doubt.',
+	];
+
+	/// en: 'From {teacher}'
+	String from({required Object teacher}) => 'From ${teacher}';
+
+	/// en: 'From your teacher'
+	String get fromYours => 'From your teacher';
+
+	/// en: 'Continue'
+	String get resume => 'Continue';
+
+	/// en: 'Start'
+	String get start => 'Start';
+}
+
+// Path: student.doodle.suggestions
+class Translations$student$doodle$suggestions$en {
+	Translations$student$doodle$suggestions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Go over what I lost in {title}'
+	String lostTitle({required Object title}) => 'Go over what I lost in ${title}';
+
+	/// en: 'You got {score} of {total}'
+	String lostDetail({required Object score, required Object total}) => 'You got ${score} of ${total}';
+
+	/// en: 'Help me understand the marks I lost in {title}.'
+	String lostPrompt({required Object title}) => 'Help me understand the marks I lost in ${title}.';
+
+	/// en: 'Revise for {title}'
+	String reviseTitle({required Object title}) => 'Revise for ${title}';
+
+	/// en: 'Help me revise for {title}.'
+	String revisePrompt({required Object title}) => 'Help me revise for ${title}.';
+
+	/// en: 'Help me finish {title}'
+	String finishTitle({required Object title}) => 'Help me finish ${title}';
+
+	/// en: 'Help me start {title}'
+	String startTitle({required Object title}) => 'Help me start ${title}';
+
+	/// en: 'Help me finish {title}. Give me a hint, not the answer.'
+	String finishPrompt({required Object title}) => 'Help me finish ${title}. Give me a hint, not the answer.';
+
+	/// en: 'Help me start {title}. Give me a hint, not the answer.'
+	String startPrompt({required Object title}) => 'Help me start ${title}. Give me a hint, not the answer.';
+
+	/// en: 'Explain something from class'
+	String get explainTitle => 'Explain something from class';
+
+	/// en: 'Any chapter, in your language'
+	String get explainDetail => 'Any chapter, in your language';
+
+	/// en: 'Can you explain this from class in simple words: '
+	String get explainPrompt => 'Can you explain this from class in simple words: ';
+}
+
 // Path: student.doubts.actions
 class Translations$student$doubts$actions$en {
 	Translations$student$doubts$actions$en.internal(this._root);
@@ -11361,8 +12081,8 @@ class Translations$student$doubts$actions$en {
 	/// en: 'Still confused'
 	String get stillConfused => 'Still confused';
 
-	/// en: 'Try it again with Pilo'
-	String get tryAgain => 'Try it again with Pilo';
+	/// en: 'Try it again with Doodle'
+	String get tryAgain => 'Try it again with Doodle';
 
 	/// en: 'Add more detail for {teacher}'
 	String addDetail({required Object teacher}) => 'Add more detail for ${teacher}';
@@ -11439,8 +12159,8 @@ class Translations$student$doubts$list$en {
 	/// en: 'Nothing open'
 	String get openTitle => 'Nothing open';
 
-	/// en: 'When Pilo passes a doubt to your teacher, it shows up here with their reply.'
-	String get openBody => 'When Pilo passes a doubt to your teacher, it shows up here with their reply.';
+	/// en: 'When Doodle passes a doubt to your teacher, it shows up here with their reply.'
+	String get openBody => 'When Doodle passes a doubt to your teacher, it shows up here with their reply.';
 
 	/// en: 'Nothing solved yet'
 	String get solvedTitle => 'Nothing solved yet';
@@ -11448,8 +12168,8 @@ class Translations$student$doubts$list$en {
 	/// en: 'Doubts you mark as solved move here.'
 	String get solvedBody => 'Doubts you mark as solved move here.';
 
-	/// en: 'Ask Pilo first. If hints aren't enough, Pilo offers to pass your doubt on, with where you got stuck. Only that teacher sees it.'
-	String get foot => 'Ask Pilo first. If hints aren\'t enough, Pilo offers to pass your doubt on, with where you got stuck. Only that teacher sees it.';
+	/// en: 'Ask Doodle first. If hints aren't enough, Doodle offers to pass your doubt on, with where you got stuck. Only that teacher sees it.'
+	String get foot => 'Ask Doodle first. If hints aren\'t enough, Doodle offers to pass your doubt on, with where you got stuck. Only that teacher sees it.';
 }
 
 // Path: student.doubts.notes
@@ -11490,11 +12210,11 @@ class Translations$student$doubts$page$en {
 	/// en: 'My doubts'
 	String get title => 'My doubts';
 
-	/// en: 'Questions Pilo passed to your teachers, and their replies.'
-	String get subtitle => 'Questions Pilo passed to your teachers, and their replies.';
+	/// en: 'Questions Doodle passed to your teachers, and their replies.'
+	String get subtitle => 'Questions Doodle passed to your teachers, and their replies.';
 
-	/// en: 'Ask Pilo first'
-	String get askPilo => 'Ask Pilo first';
+	/// en: 'Ask Doodle first'
+	String get askDoodle => 'Ask Doodle first';
 }
 
 // Path: student.doubts.status
@@ -11547,23 +12267,23 @@ class Translations$student$doubts$thread$en {
 	/// en: 'No doubt open'
 	String get noneTitle => 'No doubt open';
 
-	/// en: 'Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.'
-	String get noneBody => 'Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.';
+	/// en: 'Stuck on something? Ask Doodle first. If hints are not enough, Doodle can pass it to your teacher.'
+	String get noneBody => 'Stuck on something? Ask Doodle first. If hints are not enough, Doodle can pass it to your teacher.';
 
 	/// en: 'Pick one from the list to see the replies.'
 	String get nonePick => 'Pick one from the list to see the replies.';
 
-	/// en: 'Open your chat with Pilo'
-	String get openChat => 'Open your chat with Pilo';
+	/// en: 'Open your chat with Doodle'
+	String get openChat => 'Open your chat with Doodle';
 
 	/// en: 'Sending…'
 	String get sending => 'Sending…';
 
 	/// en: ' added, for {teacher}'
-	String piloAdded({required Object teacher}) => ' added, for ${teacher}';
+	String doodleAdded({required Object teacher}) => ' added, for ${teacher}';
 
 	/// en: ' added, for your teacher'
-	String get piloAddedYours => ' added, for your teacher';
+	String get doodleAddedYours => ' added, for your teacher';
 }
 
 // Path: student.doubts.toasts
@@ -11607,8 +12327,8 @@ class Translations$student$doubts$where$en {
 	/// en: 'More time for {title}'
 	String moreTimeFor({required Object title}) => 'More time for ${title}';
 
-	/// en: 'From a chat with Pilo'
-	String get fromPilo => 'From a chat with Pilo';
+	/// en: 'From a chat with Doodle'
+	String get fromDoodle => 'From a chat with Doodle';
 
 	/// en: 'Not from homework'
 	String get notHomework => 'Not from homework';
@@ -11860,357 +12580,6 @@ class Translations$student$homework$week$en {
 	late final Translations$student$homework$week$label$en label = Translations$student$homework$week$label$en.internal(_root);
 }
 
-// Path: student.pilo.chats
-class Translations$student$pilo$chats$en {
-	Translations$student$pilo$chats$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'No chats yet. What you ask Pilo shows up here.'
-	String get empty => 'No chats yet. What you ask Pilo shows up here.';
-
-	/// en: 'New chat'
-	String get newChat => 'New chat';
-
-	late final Translations$student$pilo$chats$groups$en groups = Translations$student$pilo$chats$groups$en.internal(_root);
-
-	/// en: 'Talk with Pilo'
-	String get untitledVoice => 'Talk with Pilo';
-
-	/// en: 'Chat with Pilo'
-	String get untitledChat => 'Chat with Pilo';
-
-	/// en: 'Talk · {when}'
-	String talkWhen({required Object when}) => 'Talk · ${when}';
-}
-
-// Path: student.pilo.composer
-class Translations$student$pilo$composer$en {
-	Translations$student$pilo$composer$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Close'
-	String get close => 'Close';
-
-	/// en: 'Add a photo'
-	String get addPhoto => 'Add a photo';
-
-	/// en: 'Ask Pilo, in any language'
-	String get hint => 'Ask Pilo, in any language';
-
-	/// en: 'Talk'
-	String get talk => 'Talk';
-
-	/// en: 'Pilo gives hints, not answers. It asks before passing anything to your teacher.'
-	String get footer => 'Pilo gives hints, not answers. It asks before passing anything to your teacher.';
-
-	/// en: 'Send (Enter)'
-	String get sendTip => 'Send (Enter)';
-
-	/// en: 'Send'
-	String get send => 'Send';
-}
-
-// Path: student.pilo.connection
-class Translations$student$pilo$connection$en {
-	Translations$student$pilo$connection$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Pilo isn't connected yet, so it can't reply. Your message is saved here. If you're stuck now, ask your teacher from Doubts.'
-	String get reply => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved here. If you\'re stuck now, ask your teacher from Doubts.';
-
-	/// en: 'Pilo reads photos of your working once it's connected. For now, type where you got stuck, or ask your teacher from Doubts.'
-	String get photo => 'Pilo reads photos of your working once it\'s connected. For now, type where you got stuck, or ask your teacher from Doubts.';
-
-	/// en: 'Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.'
-	String get voice => 'Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.';
-
-	/// en: 'Pilo can make practice sets from the marks you lost once it is connected.'
-	String get sets => 'Pilo can make practice sets from the marks you lost once it is connected.';
-
-	/// en: 'Pilo isn't connected yet, so it can't reply. Your message is saved. You can ask your teacher instead.'
-	String get question => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved. You can ask your teacher instead.';
-
-	/// en: 'Pilo's voice isn't connected yet, so it can't listen or speak. Use Chat to save your questions, or ask your teacher.'
-	String get voicePane => 'Pilo\'s voice isn\'t connected yet, so it can\'t listen or speak. Use Chat to save your questions, or ask your teacher.';
-}
-
-// Path: student.pilo.conversation
-class Translations$student$pilo$conversation$en {
-	Translations$student$pilo$conversation$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Opening your chat…'
-	String get opening => 'Opening your chat…';
-
-	/// en: 'Hints, not answers'
-	String get hints => 'Hints, not answers';
-
-	/// en: 'Go to the question'
-	String get goToQuestion => 'Go to the question';
-
-	/// en: 'Talk instead'
-	String get talkInstead => 'Talk instead';
-
-	/// en: 'What are we learning today?'
-	String get helloTitle => 'What are we learning today?';
-
-	/// en: 'What are we learning, {name}?'
-	String helloTitleName({required Object name}) => 'What are we learning, ${name}?';
-
-	/// en: 'Ask about your homework, a chapter, or something you got wrong.'
-	String get helloSub => 'Ask about your homework, a chapter, or something you got wrong.';
-
-	/// en: 'Nothing in this chat yet. Ask Pilo below.'
-	String get empty => 'Nothing in this chat yet. Ask Pilo below.';
-
-	/// en: 'Hint {hint}'
-	String hint({required Object hint}) => 'Hint ${hint}';
-
-	/// en: 'Pilo is thinking'
-	String get thinking => 'Pilo is thinking';
-}
-
-// Path: student.pilo.errors
-class Translations$student$pilo$errors$en {
-	Translations$student$pilo$errors$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Couldn't load your chats. Check your connection and try again.'
-	String get chats => 'Couldn\'t load your chats. Check your connection and try again.';
-
-	/// en: 'Couldn't open this chat. Check your connection and try again.'
-	String get thread => 'Couldn\'t open this chat. Check your connection and try again.';
-
-	/// en: 'This chat isn't here any more.'
-	String get chatMissing => 'This chat isn\'t here any more.';
-
-	/// en: 'Couldn't send your message. Check your connection and try again.'
-	String get send => 'Couldn\'t send your message. Check your connection and try again.';
-
-	/// en: 'Couldn't load your practice sets. Check your connection and try again.'
-	String get context => 'Couldn\'t load your practice sets. Check your connection and try again.';
-
-	/// en: 'Couldn't load this question. Check your connection and try again.'
-	String get question => 'Couldn\'t load this question. Check your connection and try again.';
-
-	/// en: 'This question isn't here any more.'
-	String get questionMissing => 'This question isn\'t here any more.';
-
-	/// en: 'Couldn't send that. Check your connection and try again.'
-	String get sendFailed => 'Couldn\'t send that. Check your connection and try again.';
-
-	/// en: 'Couldn't send it to your teacher. Check your connection and try again.'
-	String get doubt => 'Couldn\'t send it to your teacher. Check your connection and try again.';
-
-	/// en: 'Couldn't add the photo. Check your connection and try again.'
-	String get photo => 'Couldn\'t add the photo. Check your connection and try again.';
-
-	/// en: 'Write what you want to ask.'
-	String get writeQuestion => 'Write what you want to ask.';
-}
-
-// Path: student.pilo.escalation
-class Translations$student$pilo$escalation$en {
-	Translations$student$pilo$escalation$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Sent to your teacher'
-	String get sent => 'Sent to your teacher';
-
-	/// en: 'Your teacher can help with this'
-	String get canHelp => 'Your teacher can help with this';
-
-	/// en: 'Sending…'
-	String get sending => 'Sending…';
-
-	/// en: 'Send to my teacher'
-	String get sendMine => 'Send to my teacher';
-
-	/// en: 'Ask in Doubts'
-	String get askDoubts => 'Ask in Doubts';
-
-	/// en: 'Not now'
-	String get notNow => 'Not now';
-
-	/// en: 'Couldn't send it. Try again.'
-	String get failed => 'Couldn\'t send it. Try again.';
-
-	/// en: 'Open My doubts'
-	String get openDoubts => 'Open My doubts';
-}
-
-// Path: student.pilo.format
-class Translations$student$pilo$format$en {
-	Translations$student$pilo$format$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: '(one) {{n} question} (other) {{n} questions}'
-	String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} question',
-		other: '${n} questions',
-	);
-
-	/// en: 'after your doubt'
-	String get afterDoubt => 'after your doubt';
-
-	/// en: 'Handed in'
-	String get handedIn => 'Handed in';
-}
-
-// Path: student.pilo.page
-class Translations$student$pilo$page$en {
-	Translations$student$pilo$page$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Your chats'
-	String get chatsTitle => 'Your chats';
-
-	/// en: 'Typed and spoken, with what came of each'
-	String get chatsSub => 'Typed and spoken, with what came of each';
-
-	/// en: 'Practice and Pilo'
-	String get sideTitle => 'Practice and Pilo';
-
-	/// en: 'Practice sets, your time today and how Pilo works'
-	String get sideSub => 'Practice sets, your time today and how Pilo works';
-
-	/// en: 'Practice sets and how Pilo works'
-	String get sideButton => 'Practice sets and how Pilo works';
-}
-
-// Path: student.pilo.question
-class Translations$student$pilo$question$en {
-	Translations$student$pilo$question$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$student$pilo$question$chat$en chat = Translations$student$pilo$question$chat$en.internal(_root);
-	late final Translations$student$pilo$question$handoff$en handoff = Translations$student$pilo$question$handoff$en.internal(_root);
-	late final Translations$student$pilo$question$note$en note = Translations$student$pilo$question$note$en.internal(_root);
-	late final Translations$student$pilo$question$page$en page = Translations$student$pilo$question$page$en.internal(_root);
-	late final Translations$student$pilo$question$side$en side = Translations$student$pilo$question$side$en.internal(_root);
-	late final Translations$student$pilo$question$voice$en voice = Translations$student$pilo$question$voice$en.internal(_root);
-}
-
-// Path: student.pilo.side
-class Translations$student$pilo$side$en {
-	Translations$student$pilo$side$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Practice sets'
-	String get setsTitle => 'Practice sets';
-
-	/// en: 'From your teachers, sent for you.'
-	String get setsSub => 'From your teachers, sent for you.';
-
-	/// en: 'No practice sets from your teachers right now.'
-	String get setsEmpty => 'No practice sets from your teachers right now.';
-
-	/// en: 'Today'
-	String get today => 'Today';
-
-	/// en: 'Not tracked yet'
-	String get notTracked => 'Not tracked yet';
-
-	/// en: 'Your minutes with Pilo, against your school's daily limit, show here once Pilo is connected.'
-	String get todayHelp => 'Your minutes with Pilo, against your school\'s daily limit, show here once Pilo is connected.';
-
-	/// en: 'How Pilo works'
-	String get how => 'How Pilo works';
-
-	List<String> get rules => [
-		'On homework, Pilo gives hints and asks questions. It doesn\'t give answers.',
-		'In a test, Pilo is off if your teacher says so.',
-		'When hints aren\'t enough, Pilo offers to pass your doubt to your teacher. Nothing goes without your OK.',
-		'Your chats are private. A teacher only sees one if you share it with a doubt.',
-	];
-
-	/// en: 'From {teacher}'
-	String from({required Object teacher}) => 'From ${teacher}';
-
-	/// en: 'From your teacher'
-	String get fromYours => 'From your teacher';
-
-	/// en: 'Continue'
-	String get resume => 'Continue';
-
-	/// en: 'Start'
-	String get start => 'Start';
-}
-
-// Path: student.pilo.suggestions
-class Translations$student$pilo$suggestions$en {
-	Translations$student$pilo$suggestions$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Go over what I lost in {title}'
-	String lostTitle({required Object title}) => 'Go over what I lost in ${title}';
-
-	/// en: 'You got {score} of {total}'
-	String lostDetail({required Object score, required Object total}) => 'You got ${score} of ${total}';
-
-	/// en: 'Help me understand the marks I lost in {title}.'
-	String lostPrompt({required Object title}) => 'Help me understand the marks I lost in ${title}.';
-
-	/// en: 'Revise for {title}'
-	String reviseTitle({required Object title}) => 'Revise for ${title}';
-
-	/// en: 'Help me revise for {title}.'
-	String revisePrompt({required Object title}) => 'Help me revise for ${title}.';
-
-	/// en: 'Help me finish {title}'
-	String finishTitle({required Object title}) => 'Help me finish ${title}';
-
-	/// en: 'Help me start {title}'
-	String startTitle({required Object title}) => 'Help me start ${title}';
-
-	/// en: 'Help me finish {title}. Give me a hint, not the answer.'
-	String finishPrompt({required Object title}) => 'Help me finish ${title}. Give me a hint, not the answer.';
-
-	/// en: 'Help me start {title}. Give me a hint, not the answer.'
-	String startPrompt({required Object title}) => 'Help me start ${title}. Give me a hint, not the answer.';
-
-	/// en: 'Explain something from class'
-	String get explainTitle => 'Explain something from class';
-
-	/// en: 'Any chapter, in your language'
-	String get explainDetail => 'Any chapter, in your language';
-
-	/// en: 'Can you explain this from class in simple words: '
-	String get explainPrompt => 'Can you explain this from class in simple words: ';
-}
-
 // Path: student.profile.account
 class Translations$student$profile$account$en {
 	Translations$student$profile$account$en.internal(this._root);
@@ -12237,8 +12606,8 @@ class Translations$student$profile$account$en {
 	/// en: 'Download my data'
 	String get download => 'Download my data';
 
-	/// en: 'Your profile, settings, classes, answers, doubts and Pilo chats as a JSON file.'
-	String get downloadHelp => 'Your profile, settings, classes, answers, doubts and Pilo chats as a JSON file.';
+	/// en: 'Your profile, settings, classes, answers, doubts and Doodle chats as a JSON file.'
+	String get downloadHelp => 'Your profile, settings, classes, answers, doubts and Doodle chats as a JSON file.';
 
 	/// en: 'Saved to {where}.'
 	String savedTo({required Object where}) => 'Saved to ${where}.';
@@ -12340,14 +12709,14 @@ class Translations$student$profile$language$en {
 	/// en: 'Language and voice'
 	String get title => 'Language and voice';
 
-	/// en: 'The language Pilo answers in. Pilo still understands whatever you speak.'
-	String get sub => 'The language Pilo answers in. Pilo still understands whatever you speak.';
+	/// en: 'The language Doodle answers in. Doodle still understands whatever you speak.'
+	String get sub => 'The language Doodle answers in. Doodle still understands whatever you speak.';
 
-	/// en: 'Pilo’s speaking speed'
-	String get speed => 'Pilo’s speaking speed';
+	/// en: 'Doodle’s speaking speed'
+	String get speed => 'Doodle’s speaking speed';
 
-	/// en: 'Show English under Pilo’s replies'
-	String get englishLines => 'Show English under Pilo’s replies';
+	/// en: 'Show English under Doodle’s replies'
+	String get englishLines => 'Show English under Doodle’s replies';
 
 	/// en: 'Helps when the subject’s words are in English'
 	String get englishHelp => 'Helps when the subject’s words are in English';
@@ -12441,14 +12810,14 @@ class Translations$student$profile$privacy$en {
 	/// en: 'Who sees what'
 	String get title => 'Who sees what';
 
-	/// en: 'Teachers can read my Pilo chats'
-	String get teacherChats => 'Teachers can read my Pilo chats';
+	/// en: 'Teachers can read my Doodle chats'
+	String get teacherChats => 'Teachers can read my Doodle chats';
 
-	/// en: 'Your teachers can open your chats with Pilo.'
-	String get teacherChatsOn => 'Your teachers can open your chats with Pilo.';
+	/// en: 'Your teachers can open your chats with Doodle.'
+	String get teacherChatsOn => 'Your teachers can open your chats with Doodle.';
 
-	/// en: 'Off: they see time spent with Pilo, not the chats.'
-	String get teacherChatsOff => 'Off: they see time spent with Pilo, not the chats.';
+	/// en: 'Off: they see time spent with Doodle, not the chats.'
+	String get teacherChatsOff => 'Off: they see time spent with Doodle, not the chats.';
 
 	/// en: 'Classmates see my full name'
 	String get classmateFull => 'Classmates see my full name';
@@ -12510,11 +12879,11 @@ class Translations$student$profile$sees$en {
 	/// en: 'Doubts you send them'
 	String get doubts => 'Doubts you send them';
 
-	/// en: 'Your Pilo chats'
-	String get chats => 'Your Pilo chats';
+	/// en: 'Your Doodle chats'
+	String get chats => 'Your Doodle chats';
 
-	/// en: 'Time spent with Pilo, not the chats'
-	String get time => 'Time spent with Pilo, not the chats';
+	/// en: 'Time spent with Doodle, not the chats'
+	String get time => 'Time spent with Doodle, not the chats';
 
 	/// en: 'Attendance'
 	String get attendance => 'Attendance';
@@ -12522,8 +12891,8 @@ class Translations$student$profile$sees$en {
 	/// en: 'Only you see'
 	String get you => 'Only you see';
 
-	/// en: 'Your Pilo chats, unless you share one with a doubt'
-	String get yourChats => 'Your Pilo chats, unless you share one with a doubt';
+	/// en: 'Your Doodle chats, unless you share one with a doubt'
+	String get yourChats => 'Your Doodle chats, unless you share one with a doubt';
 
 	/// en: 'Your settings and your downloaded data'
 	String get yourData => 'Your settings and your downloaded data';
@@ -12655,11 +13024,11 @@ class Translations$student$progress$chapters$en {
 	/// en: 'Chapters show here once some of your work is marked.'
 	String get empty => 'Chapters show here once some of your work is marked.';
 
-	/// en: 'Practise with Pilo'
-	String get practise => 'Practise with Pilo';
+	/// en: 'Practise with Doodle'
+	String get practise => 'Practise with Doodle';
 
-	/// en: 'Pilo isn't connected yet, so it can't make a practice set on {chapter}. Your teacher can still help: ask them from Doubts.'
-	String notConnected({required Object chapter}) => 'Pilo isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.';
+	/// en: 'Doodle isn't connected yet, so it can't make a practice set on {chapter}. Your teacher can still help: ask them from Doubts.'
+	String notConnected({required Object chapter}) => 'Doodle isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.';
 }
 
 // Path: student.progress.errors
@@ -12697,11 +13066,11 @@ class Translations$student$progress$family$en {
 	/// en: 'Weekly summary'
 	String get weekly => 'Weekly summary';
 
-	/// en: 'Your marks and work handed in, once a week. Never your Pilo chats.'
-	String get help => 'Your marks and work handed in, once a week. Never your Pilo chats.';
+	/// en: 'Your marks and work handed in, once a week. Never your Doodle chats.'
+	String get help => 'Your marks and work handed in, once a week. Never your Doodle chats.';
 
-	/// en: '{who} Never your Pilo chats.'
-	String helpWho({required Object who}) => '${who} Never your Pilo chats.';
+	/// en: '{who} Never your Doodle chats.'
+	String helpWho({required Object who}) => '${who} Never your Doodle chats.';
 
 	/// en: 'No one added yet.'
 	String get none => 'No one added yet.';
@@ -12864,14 +13233,14 @@ class Translations$student$progress$numbers$en {
 	/// en: 'Not tracked yet'
 	String get notTracked => 'Not tracked yet';
 
-	/// en: 'With Pilo this week'
-	String get withPilo => 'With Pilo this week';
+	/// en: 'With Doodle this week'
+	String get withDoodle => 'With Doodle this week';
 
-	/// en: 'With Pilo on {subject}'
-	String withPiloOn({required Object subject}) => 'With Pilo on ${subject}';
+	/// en: 'With Doodle on {subject}'
+	String withDoodleOn({required Object subject}) => 'With Doodle on ${subject}';
 
-	/// en: 'Shows once Pilo is connected'
-	String get connectedNote => 'Shows once Pilo is connected';
+	/// en: 'Shows once Doodle is connected'
+	String get connectedNote => 'Shows once Doodle is connected';
 
 	/// en: 'In a row'
 	String get inARow => 'In a row';
@@ -12991,6 +13360,27 @@ class Translations$student$today$counts$en {
 	String done({required Object done, required Object total}) => '${done} of ${total} done';
 }
 
+// Path: student.today.doodle
+class Translations$student$today$doodle$en {
+	Translations$student$today$doodle$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Stuck? Ask Doodle.'
+	String get title => 'Stuck? Ask Doodle.';
+
+	/// en: 'Type or talk in Hindi, Hinglish, Tamil or English. Doodle gives hints, not answers.'
+	String get body => 'Type or talk in Hindi, Hinglish, Tamil or English. Doodle gives hints, not answers.';
+
+	/// en: 'Talk to Doodle'
+	String get talk => 'Talk to Doodle';
+
+	/// en: 'Type instead'
+	String get type => 'Type instead';
+}
+
 // Path: student.today.doubts
 class Translations$student$today$doubts$en {
 	Translations$student$today$doubts$en.internal(this._root);
@@ -13011,8 +13401,8 @@ class Translations$student$today$doubts$en {
 	/// en: '{n} open'
 	String open({required Object n}) => '${n} open';
 
-	/// en: 'No doubts yet. When you’re stuck, ask Pilo or your teacher.'
-	String get empty => 'No doubts yet. When you’re stuck, ask Pilo or your teacher.';
+	/// en: 'No doubts yet. When you’re stuck, ask Doodle or your teacher.'
+	String get empty => 'No doubts yet. When you’re stuck, ask Doodle or your teacher.';
 
 	/// en: 'Open doubt: {text}'
 	String openDoubt({required Object text}) => 'Open doubt: ${text}';
@@ -13149,27 +13539,6 @@ class Translations$student$today$page$en {
 	String namasteName({required Object name}) => 'Namaste, ${name}';
 }
 
-// Path: student.today.pilo
-class Translations$student$today$pilo$en {
-	Translations$student$today$pilo$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Stuck? Ask Pilo.'
-	String get title => 'Stuck? Ask Pilo.';
-
-	/// en: 'Type or talk in Hindi, Hinglish, Tamil or English. Pilo gives hints, not answers.'
-	String get body => 'Type or talk in Hindi, Hinglish, Tamil or English. Pilo gives hints, not answers.';
-
-	/// en: 'Talk to Pilo'
-	String get talk => 'Talk to Pilo';
-
-	/// en: 'Type instead'
-	String get type => 'Type instead';
-}
-
 // Path: student.today.posts
 class Translations$student$today$posts$en {
 	Translations$student$today$posts$en.internal(this._root);
@@ -13244,8 +13613,8 @@ class Translations$student$today$week$en {
 	/// en: 'Average, once marked'
 	String get averageOnceMarked => 'Average, once marked';
 
-	/// en: 'With Pilo'
-	String get withPilo => 'With Pilo';
+	/// en: 'With Doodle'
+	String get withDoodle => 'With Doodle';
 
 	/// en: 'Not tracked yet'
 	String get notTracked => 'Not tracked yet';
@@ -13418,11 +13787,11 @@ class Translations$student$work$handedIn$en {
 	/// en: ' · {date}, {time}'
 	String at({required Object date, required Object time}) => ' · ${date}, ${time}';
 
-	/// en: '{teacher} releases marks after checking the written answers. You'll get a notification, and Pilo can then help you with anything you lost marks on.'
-	String releasesWritten({required Object teacher}) => '${teacher} releases marks after checking the written answers. You\'ll get a notification, and Pilo can then help you with anything you lost marks on.';
+	/// en: '{teacher} releases marks after checking the written answers. You'll get a notification, and Doodle can then help you with anything you lost marks on.'
+	String releasesWritten({required Object teacher}) => '${teacher} releases marks after checking the written answers. You\'ll get a notification, and Doodle can then help you with anything you lost marks on.';
 
-	/// en: '{teacher} releases marks after checking them. You'll get a notification, and Pilo can then help you with anything you lost marks on.'
-	String releases({required Object teacher}) => '${teacher} releases marks after checking them. You\'ll get a notification, and Pilo can then help you with anything you lost marks on.';
+	/// en: '{teacher} releases marks after checking them. You'll get a notification, and Doodle can then help you with anything you lost marks on.'
+	String releases({required Object teacher}) => '${teacher} releases marks after checking them. You\'ll get a notification, and Doodle can then help you with anything you lost marks on.';
 
 	/// en: 'Marks come after {teacher} checks them. You'll get a notification when they're out.'
 	String marksLater({required Object teacher}) => 'Marks come after ${teacher} checks them. You\'ll get a notification when they\'re out.';
@@ -13496,8 +13865,8 @@ class Translations$student$work$page$en {
 	/// en: 'Missed · you can still hand it in'
 	String get missedStill => 'Missed · you can still hand it in';
 
-	/// en: 'Pilo is off for this {kind}'
-	String piloOff({required Object kind}) => 'Pilo is off for this ${kind}';
+	/// en: 'Doodle is off for this {kind}'
+	String doodleOff({required Object kind}) => 'Doodle is off for this ${kind}';
 }
 
 // Path: student.work.question
@@ -13508,8 +13877,8 @@ class Translations$student$work$question$en {
 
 	// Translations
 
-	/// en: 'Get a hint from Pilo'
-	String get hint => 'Get a hint from Pilo';
+	/// en: 'Get a hint from Doodle'
+	String get hint => 'Get a hint from Doodle';
 
 	/// en: 'Previous'
 	String get previous => 'Previous';
@@ -13715,8 +14084,8 @@ class Translations$system$soon$liveClasses$en {
 	/// en: 'Doubts after class'
 	String get doubtsTitle => 'Doubts after class';
 
-	/// en: 'Questions in the chat go to Doubts, grouped by Zuro.'
-	String get doubtsBody => 'Questions in the chat go to Doubts, grouped by Zuro.';
+	/// en: 'Questions in the chat go to Doubts, grouped by Folio.'
+	String get doubtsBody => 'Questions in the chat go to Doubts, grouped by Folio.';
 }
 
 // Path: system.status.notFound
@@ -13855,7 +14224,7 @@ class Translations$teacherProfile$notify$events$en {
 	late final Translations$teacherProfile$notify$events$homeworkHandedIn$en homeworkHandedIn = Translations$teacherProfile$notify$events$homeworkHandedIn$en.internal(_root);
 	late final Translations$teacherProfile$notify$events$studentsJoined$en studentsJoined = Translations$teacherProfile$notify$events$studentsJoined$en.internal(_root);
 	late final Translations$teacherProfile$notify$events$classComments$en classComments = Translations$teacherProfile$notify$events$classComments$en.internal(_root);
-	late final Translations$teacherProfile$notify$events$zuroDraftedMarks$en zuroDraftedMarks = Translations$teacherProfile$notify$events$zuroDraftedMarks$en.internal(_root);
+	late final Translations$teacherProfile$notify$events$folioDraftedMarks$en folioDraftedMarks = Translations$teacherProfile$notify$events$folioDraftedMarks$en.internal(_root);
 	late final Translations$teacherProfile$notify$events$extensionRequests$en extensionRequests = Translations$teacherProfile$notify$events$extensionRequests$en.internal(_root);
 	late final Translations$teacherProfile$notify$events$markQuestions$en markQuestions = Translations$teacherProfile$notify$events$markQuestions$en.internal(_root);
 	late final Translations$teacherProfile$notify$events$doubtsDigest$en doubtsDigest = Translations$teacherProfile$notify$events$doubtsDigest$en.internal(_root);
@@ -13898,8 +14267,8 @@ class Translations$teacherProfile$page$sections$en {
 	/// en: 'Teaching'
 	String get teaching => 'Teaching';
 
-	/// en: 'Zuro'
-	String get zuro => 'Zuro';
+	/// en: 'Folio'
+	String get folio => 'Folio';
 
 	/// en: 'Notifications'
 	String get notify => 'Notifications';
@@ -13942,375 +14311,6 @@ class Translations$teacherProfile$profile$suggest$en {
 
 	/// en: '{first} sir'
 	String sir({required Object first}) => '${first} sir';
-}
-
-// Path: zuro.card.types
-class Translations$zuro$card$types$en {
-	Translations$zuro$card$types$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'MCQ'
-	String get mcq => 'MCQ';
-
-	/// en: 'MSQ'
-	String get msq => 'MSQ';
-
-	/// en: 'Numerical'
-	String get nat => 'Numerical';
-
-	/// en: 'Written'
-	String get subjective => 'Written';
-
-	/// en: 'Blanks'
-	String get fillBlank => 'Blanks';
-
-	/// en: 'Match'
-	String get match => 'Match';
-
-	/// en: 'Ordering'
-	String get ordering => 'Ordering';
-
-	/// en: 'Group'
-	String get group => 'Group';
-}
-
-// Path: zuro.card.difficulty
-class Translations$zuro$card$difficulty$en {
-	Translations$zuro$card$difficulty$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Easy'
-	String get easy => 'Easy';
-
-	/// en: 'Medium'
-	String get medium => 'Medium';
-
-	/// en: 'Hard'
-	String get hard => 'Hard';
-}
-
-// Path: zuro.chats.groups
-class Translations$zuro$chats$groups$en {
-	Translations$zuro$chats$groups$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Today'
-	String get today => 'Today';
-
-	/// en: 'Yesterday'
-	String get yesterday => 'Yesterday';
-
-	/// en: 'This week'
-	String get thisWeek => 'This week';
-
-	/// en: 'Earlier'
-	String get earlier => 'Earlier';
-}
-
-// Path: zuro.docs.status
-class Translations$zuro$docs$status$en {
-	Translations$zuro$docs$status$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Uploaded · Zuro reads it once connected'
-	String get uploaded => 'Uploaded · Zuro reads it once connected';
-
-	/// en: 'Zuro is reading it'
-	String get reading => 'Zuro is reading it';
-
-	/// en: 'Ready'
-	String get ready => 'Ready';
-
-	/// en: 'Couldn't read this file. Try uploading it again.'
-	String get failed => 'Couldn\'t read this file. Try uploading it again.';
-}
-
-// Path: zuro.format.due
-class Translations$zuro$format$due$en {
-	Translations$zuro$format$due$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'No due date'
-	String get none => 'No due date';
-
-	/// en: 'Due today, {time}'
-	String todayAt({required Object time}) => 'Due today, ${time}';
-
-	/// en: 'Due tomorrow, {time}'
-	String tomorrowAt({required Object time}) => 'Due tomorrow, ${time}';
-
-	/// en: 'Closed yesterday'
-	String get closedYesterday => 'Closed yesterday';
-
-	/// en: 'Closed {date}'
-	String closed({required Object date}) => 'Closed ${date}';
-
-	/// en: 'Due {date}'
-	String on({required Object date}) => 'Due ${date}';
-}
-
-// Path: zuro.greeting.suggest
-class Translations$zuro$greeting$suggest$en {
-	Translations$zuro$greeting$suggest$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Make a 20 mark test on {chapter} for {className}'
-	String testChapter({required Object chapter, required Object className}) => 'Make a 20 mark test on ${chapter} for ${className}';
-
-	/// en: 'Make a 20 mark test for {name}'
-	String testClass({required Object name}) => 'Make a 20 mark test for ${name}';
-
-	/// en: 'Make a 20 mark test from my banks'
-	String get testAny => 'Make a 20 mark test from my banks';
-
-	/// en: 'Picks from your banks'
-	String get testSub => 'Picks from your banks';
-
-	/// en: 'Help me mark {title}'
-	String mark({required Object title}) => 'Help me mark ${title}';
-
-	/// en: '(one) {{n} written answer waiting} (other) {{n} written answers waiting}'
-	String markWritten({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} written answer waiting',
-		other: '${n} written answers waiting',
-	);
-
-	/// en: '{n} to mark in {className}'
-	String markCount({required Object n, required Object className}) => '${n} to mark in ${className}';
-
-	/// en: 'Help me write a marking scheme'
-	String get markScheme => 'Help me write a marking scheme';
-
-	/// en: 'For a written question'
-	String get markSchemeSub => 'For a written question';
-
-	/// en: 'Plan tomorrow’s lesson: {title}'
-	String plan({required Object title}) => 'Plan tomorrow’s lesson: ${title}';
-
-	/// en: '{minutes} minutes, with an exit ticket'
-	String planMinutes({required Object minutes}) => '${minutes} minutes, with an exit ticket';
-
-	/// en: 'Plan a 40 minute lesson'
-	String get planAny => 'Plan a 40 minute lesson';
-
-	/// en: 'With an exit ticket'
-	String get planAnySub => 'With an exit ticket';
-
-	/// en: 'Why is {name} slipping on {chapter}?'
-	String student({required Object name, required Object chapter}) => 'Why is ${name} slipping on ${chapter}?';
-
-	/// en: 'Looks at their recent work'
-	String get studentSub => 'Looks at their recent work';
-
-	/// en: 'Who needs help this week?'
-	String get studentAny => 'Who needs help this week?';
-
-	/// en: 'Looks at recent marks across your classes'
-	String get studentAnySub => 'Looks at recent marks across your classes';
-}
-
-// Path: zuroVoice.examples.test
-class Translations$zuroVoice$examples$test$en {
-	Translations$zuroVoice$examples$test$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Make an electricity test for tomorrow'
-	String get gloss => 'Make an electricity test for tomorrow';
-
-	/// en: 'Zuro picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.'
-	String get what => 'Zuro picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.';
-}
-
-// Path: zuroVoice.examples.attendance
-class Translations$zuroVoice$examples$attendance$en {
-	Translations$zuroVoice$examples$attendance$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Take attendance, everyone is here'
-	String get gloss => 'Take attendance, everyone is here';
-
-	/// en: 'Zuro matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.'
-	String get what => 'Zuro matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.';
-}
-
-// Path: zuroVoice.examples.remind
-class Translations$zuroVoice$examples$remind$en {
-	Translations$zuroVoice$examples$remind$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Remind everyone who hasn’t handed in'
-	String get gloss => 'Remind everyone who hasn’t handed in';
-
-	/// en: 'Zuro finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.'
-	String get what => 'Zuro finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.';
-}
-
-// Path: zuroVoice.examples.report
-class Translations$zuroVoice$examples$report$en {
-	Translations$zuroVoice$examples$report$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'How is my class doing?'
-	String get gloss => 'How is my class doing?';
-
-	/// en: 'Read only. Zuro speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.'
-	String get what => 'Read only. Zuro speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.';
-}
-
-// Path: zuroVoice.examples.doubts
-class Translations$zuroVoice$examples$doubts$en {
-	Translations$zuroVoice$examples$doubts$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Where are students getting stuck?'
-	String get gloss => 'Where are students getting stuck?';
-
-	/// en: 'Read only. Zuro speaks back where students are stuck, from Doubts, with a button to open them.'
-	String get what => 'Read only. Zuro speaks back where students are stuck, from Doubts, with a button to open them.';
-}
-
-// Path: zuroVoice.readback.rows
-class Translations$zuroVoice$readback$rows$en {
-	Translations$zuroVoice$readback$rows$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'What'
-	String get change => 'What';
-
-	/// en: 'The change, in one line: a test, attendance, a reminder'
-	String get changeHint => 'The change, in one line: a test, attendance, a reminder';
-
-	/// en: 'Class'
-	String get classroom => 'Class';
-
-	/// en: 'Which class, and how many students'
-	String get classroomHint => 'Which class, and how many students';
-
-	/// en: 'When'
-	String get due => 'When';
-
-	/// en: 'The due date or the time'
-	String get dueHint => 'The due date or the time';
-
-	/// en: 'Who is told'
-	String get told => 'Who is told';
-
-	/// en: 'Students notified, if anyone'
-	String get toldHint => 'Students notified, if anyone';
-}
-
-// Path: zuroVoice.readback.pill
-class Translations$zuroVoice$readback$pill$en {
-	Translations$zuroVoice$readback$pill$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Nothing to confirm yet'
-	String get none => 'Nothing to confirm yet';
-
-	/// en: 'Waiting for your yes'
-	String get waiting => 'Waiting for your yes';
-
-	/// en: 'Confirmed'
-	String get confirmed => 'Confirmed';
-
-	/// en: 'Cancelled'
-	String get cancelled => 'Cancelled';
-}
-
-// Path: zuroVoice.stage.hint
-class Translations$zuroVoice$stage$hint$en {
-	Translations$zuroVoice$stage$hint$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Stopped. Zuro is listening.'
-	String get interrupted => 'Stopped. Zuro is listening.';
-
-	/// en: 'Tap to talk. Speak over Zuro any time to stop it.'
-	String get idle => 'Tap to talk. Speak over Zuro any time to stop it.';
-
-	/// en: 'Connecting to Zuro…'
-	String get connecting => 'Connecting to Zuro…';
-
-	/// en: 'Listening. Tap the mic to end.'
-	String get listening => 'Listening. Tap the mic to end.';
-
-	/// en: 'Zuro is answering. Speak to interrupt.'
-	String get speaking => 'Zuro is answering. Speak to interrupt.';
-
-	/// en: 'Zuro is building your practice set. It takes about half a minute; keep the call open.'
-	String get workingPractice => 'Zuro is building your practice set. It takes about half a minute; keep the call open.';
-
-	/// en: 'Zuro is working on it. It takes about half a minute; keep the call open.'
-	String get working => 'Zuro is working on it. It takes about half a minute; keep the call open.';
-}
-
-// Path: zuroVoice.stage.head
-class Translations$zuroVoice$stage$head$en {
-	Translations$zuroVoice$stage$head$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Waiting for the Zuro service'
-	String get waiting => 'Waiting for the Zuro service';
-
-	/// en: 'Tap the mic to talk'
-	String get idle => 'Tap the mic to talk';
-
-	/// en: 'Connecting…'
-	String get connecting => 'Connecting…';
-
-	/// en: 'Listening'
-	String get listening => 'Listening';
-
-	/// en: 'Speaking'
-	String get speaking => 'Speaking';
-
-	/// en: 'Working…'
-	String get working => 'Working…';
 }
 
 // Path: student.classes.format.relDay
@@ -14356,6 +14356,251 @@ class Translations$student$classes$format$due$en {
 
 	/// en: 'Closed {date}'
 	String closed({required Object date}) => 'Closed ${date}';
+}
+
+// Path: student.doodle.chats.groups
+class Translations$student$doodle$chats$groups$en {
+	Translations$student$doodle$chats$groups$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+
+	/// en: 'Earlier'
+	String get earlier => 'Earlier';
+}
+
+// Path: student.doodle.question.chat
+class Translations$student$doodle$question$chat$en {
+	Translations$student$doodle$question$chat$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ask Doodle about this question.'
+	String get askAbout => 'Ask Doodle about this question.';
+
+	/// en: 'Doodle gives hints, not answers.'
+	String get hintsNot => 'Doodle gives hints, not answers.';
+
+	/// en: 'Doodle is thinking'
+	String get thinking => 'Doodle is thinking';
+
+	/// en: '{teacher} can help with this'
+	String canHelp({required Object teacher}) => '${teacher} can help with this';
+
+	/// en: 'Your teacher can help with this'
+	String get canHelpYours => 'Your teacher can help with this';
+
+	/// en: 'Ask {teacher}'
+	String ask({required Object teacher}) => 'Ask ${teacher}';
+
+	/// en: 'Ask Your teacher'
+	String get askYours => 'Ask Your teacher';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'hint {hint}'
+	String hint({required Object hint}) => 'hint ${hint}';
+
+	/// en: 'Doodle se poocho…'
+	String get input => 'Doodle se poocho…';
+
+	/// en: 'Send to Doodle'
+	String get sendToDoodle => 'Send to Doodle';
+
+	late final Translations$student$doodle$question$chat$quick$en quick = Translations$student$doodle$question$chat$quick$en.internal(_root);
+}
+
+// Path: student.doodle.question.handoff
+class Translations$student$doodle$question$handoff$en {
+	Translations$student$doodle$question$handoff$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your question'
+	String get yourQuestion => 'Your question';
+
+	/// en: 'What do you want to ask {teacher}?'
+	String ask({required Object teacher}) => 'What do you want to ask ${teacher}?';
+
+	/// en: 'What do you want to ask Your teacher?'
+	String get askYours => 'What do you want to ask Your teacher?';
+
+	/// en: 'Doodle adds'
+	String get doodleAdds => 'Doodle adds';
+
+	/// en: 'Share my chat with Doodle for this question'
+	String get share => 'Share my chat with Doodle for this question';
+
+	/// en: 'Nothing to share yet.'
+	String get nothingToShare => 'Nothing to share yet.';
+
+	/// en: 'Send to {teacher}'
+	String sendTo({required Object teacher}) => 'Send to ${teacher}';
+
+	/// en: 'Send to Your teacher'
+	String get sendToYours => 'Send to Your teacher';
+
+	/// en: 'Sending…'
+	String get sending => 'Sending…';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: '{teacher} replied. Read it below.'
+	String replied({required Object teacher}) => '${teacher} replied. Read it below.';
+
+	/// en: 'Your teacher replied. Read it below.'
+	String get repliedYours => 'Your teacher replied. Read it below.';
+
+	/// en: 'Sent to {teacher}. Their reply shows up here.'
+	String sent({required Object teacher}) => 'Sent to ${teacher}. Their reply shows up here.';
+
+	/// en: 'Sent to Your teacher. Their reply shows up here.'
+	String get sentYours => 'Sent to Your teacher. Their reply shows up here.';
+
+	/// en: 'Try the next question meanwhile'
+	String get tryNext => 'Try the next question meanwhile';
+}
+
+// Path: student.doodle.question.note
+class Translations$student$doodle$question$note$en {
+	Translations$student$doodle$question$note$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Answer so far: {summary}'
+	String answerSoFar({required Object summary}) => 'Answer so far: ${summary}';
+
+	/// en: 'With a photo of the working'
+	String get photo => 'With a photo of the working';
+
+	/// en: '(one) {Had {n} hint from Doodle} (other) {Had {n} hints from Doodle}'
+	String hints({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Had ${n} hint from Doodle',
+		other: 'Had ${n} hints from Doodle',
+	);
+}
+
+// Path: student.doodle.question.page
+class Translations$student$doodle$question$page$en {
+	Translations$student$doodle$question$page$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Opening the question…'
+	String get opening => 'Opening the question…';
+
+	/// en: 'Hints, not answers'
+	String get hints => 'Hints, not answers';
+
+	/// en: 'Tap the mic and talk'
+	String get tapTalk => 'Tap the mic and talk';
+
+	/// en: 'Chat'
+	String get chatTab => 'Chat';
+
+	/// en: 'Voice'
+	String get voiceTab => 'Voice';
+}
+
+// Path: student.doodle.question.side
+class Translations$student$doodle$question$side$en {
+	Translations$student$doodle$question$side$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Back to the work'
+	String get back => 'Back to the work';
+
+	/// en: 'Handed in, so this answer stays as it is. Doodle and {teacher} can still help you understand it.'
+	String readOnly({required Object teacher}) => 'Handed in, so this answer stays as it is. Doodle and ${teacher} can still help you understand it.';
+
+	/// en: 'Handed in, so this answer stays as it is. Doodle and Your teacher can still help you understand it.'
+	String get readOnlyYours => 'Handed in, so this answer stays as it is. Doodle and Your teacher can still help you understand it.';
+
+	/// en: 'Check'
+	String get check => 'Check';
+
+	/// en: 'Saved. Doodle will check it once it’s connected.'
+	String get saved => 'Saved. Doodle will check it once it’s connected.';
+
+	/// en: 'Couldn't save your answer. Check your connection and try again.'
+	String get saveFailed => 'Couldn\'t save your answer. Check your connection and try again.';
+
+	/// en: 'Your working'
+	String get working => 'Your working';
+
+	/// en: '{teacher} asks for your working on this one. Doodle reads it to see where you are.'
+	String workingAsked({required Object teacher}) => '${teacher} asks for your working on this one. Doodle reads it to see where you are.';
+
+	/// en: 'Your teacher asks for your working on this one. Doodle reads it to see where you are.'
+	String get workingAskedYours => 'Your teacher asks for your working on this one. Doodle reads it to see where you are.';
+
+	/// en: 'Optional. Doodle reads it to see where you are, and {teacher} sees it if you ask.'
+	String workingOptional({required Object teacher}) => 'Optional. Doodle reads it to see where you are, and ${teacher} sees it if you ask.';
+
+	/// en: 'Optional. Doodle reads it to see where you are, and Your teacher sees it if you ask.'
+	String get workingOptionalYours => 'Optional. Doodle reads it to see where you are, and Your teacher sees it if you ask.';
+
+	/// en: 'No photo of your working.'
+	String get noPhoto => 'No photo of your working.';
+
+	/// en: 'Question {number}'
+	String step({required Object number}) => 'Question ${number}';
+
+	/// en: ', done'
+	String get stepDone => ', done';
+
+	/// en: ', current'
+	String get stepCurrent => ', current';
+
+	/// en: 'Your teacher'
+	String get yourTeacher => 'Your teacher';
+}
+
+// Path: student.doodle.question.voice
+class Translations$student$doodle$question$voice$en {
+	Translations$student$doodle$question$voice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Talk it through with Doodle'
+	String get title => 'Talk it through with Doodle';
+
+	/// en: 'In any language. Doodle reads your working, gives a hint at a time, and reads your answer back before anything is submitted.'
+	String get body => 'In any language. Doodle reads your working, gives a hint at a time, and reads your answer back before anything is submitted.';
+
+	/// en: 'Use Chat instead'
+	String get useChat => 'Use Chat instead';
+
+	/// en: 'Doodle can't listen yet. Nothing was recorded or sent.'
+	String get tried => 'Doodle can\'t listen yet. Nothing was recorded or sent.';
+
+	/// en: 'Tap to talk, in any language. Nothing is submitted without your yes.'
+	String get prompt => 'Tap to talk, in any language. Nothing is submitted without your yes.';
+
+	/// en: 'Talk to Doodle'
+	String get mic => 'Talk to Doodle';
 }
 
 // Path: student.homework.detail.actions
@@ -14486,14 +14731,14 @@ class Translations$student$homework$detail$notes$en {
 	/// en: 'Note from {teacher}'
 	String noteFrom({required Object teacher}) => 'Note from ${teacher}';
 
-	/// en: 'Pilo can help with hints on this. It won’t give answers.'
-	String get piloOn => 'Pilo can help with hints on this. It won’t give answers.';
+	/// en: 'Doodle can help with hints on this. It won’t give answers.'
+	String get doodleOn => 'Doodle can help with hints on this. It won’t give answers.';
 
-	/// en: 'Pilo is off for this test.'
-	String get piloOffTest => 'Pilo is off for this test.';
+	/// en: 'Doodle is off for this test.'
+	String get doodleOffTest => 'Doodle is off for this test.';
 
-	/// en: 'Pilo is off for this one.'
-	String get piloOff => 'Pilo is off for this one.';
+	/// en: 'Doodle is off for this one.'
+	String get doodleOff => 'Doodle is off for this one.';
 }
 
 // Path: student.homework.week.label
@@ -14515,251 +14760,6 @@ class Translations$student$homework$week$label$en {
 
 	/// en: '{count} due, {names}'
 	String some({required Object count, required Object names}) => '${count} due, ${names}';
-}
-
-// Path: student.pilo.chats.groups
-class Translations$student$pilo$chats$groups$en {
-	Translations$student$pilo$chats$groups$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Today'
-	String get today => 'Today';
-
-	/// en: 'Yesterday'
-	String get yesterday => 'Yesterday';
-
-	/// en: 'Earlier'
-	String get earlier => 'Earlier';
-}
-
-// Path: student.pilo.question.chat
-class Translations$student$pilo$question$chat$en {
-	Translations$student$pilo$question$chat$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Ask Pilo about this question.'
-	String get askAbout => 'Ask Pilo about this question.';
-
-	/// en: 'Pilo gives hints, not answers.'
-	String get hintsNot => 'Pilo gives hints, not answers.';
-
-	/// en: 'Pilo is thinking'
-	String get thinking => 'Pilo is thinking';
-
-	/// en: '{teacher} can help with this'
-	String canHelp({required Object teacher}) => '${teacher} can help with this';
-
-	/// en: 'Your teacher can help with this'
-	String get canHelpYours => 'Your teacher can help with this';
-
-	/// en: 'Ask {teacher}'
-	String ask({required Object teacher}) => 'Ask ${teacher}';
-
-	/// en: 'Ask Your teacher'
-	String get askYours => 'Ask Your teacher';
-
-	/// en: 'Not now'
-	String get notNow => 'Not now';
-
-	/// en: 'hint {hint}'
-	String hint({required Object hint}) => 'hint ${hint}';
-
-	/// en: 'Pilo se poocho…'
-	String get input => 'Pilo se poocho…';
-
-	/// en: 'Send to Pilo'
-	String get sendToPilo => 'Send to Pilo';
-
-	late final Translations$student$pilo$question$chat$quick$en quick = Translations$student$pilo$question$chat$quick$en.internal(_root);
-}
-
-// Path: student.pilo.question.handoff
-class Translations$student$pilo$question$handoff$en {
-	Translations$student$pilo$question$handoff$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Your question'
-	String get yourQuestion => 'Your question';
-
-	/// en: 'What do you want to ask {teacher}?'
-	String ask({required Object teacher}) => 'What do you want to ask ${teacher}?';
-
-	/// en: 'What do you want to ask Your teacher?'
-	String get askYours => 'What do you want to ask Your teacher?';
-
-	/// en: 'Pilo adds'
-	String get piloAdds => 'Pilo adds';
-
-	/// en: 'Share my chat with Pilo for this question'
-	String get share => 'Share my chat with Pilo for this question';
-
-	/// en: 'Nothing to share yet.'
-	String get nothingToShare => 'Nothing to share yet.';
-
-	/// en: 'Send to {teacher}'
-	String sendTo({required Object teacher}) => 'Send to ${teacher}';
-
-	/// en: 'Send to Your teacher'
-	String get sendToYours => 'Send to Your teacher';
-
-	/// en: 'Sending…'
-	String get sending => 'Sending…';
-
-	/// en: 'Not now'
-	String get notNow => 'Not now';
-
-	/// en: '{teacher} replied. Read it below.'
-	String replied({required Object teacher}) => '${teacher} replied. Read it below.';
-
-	/// en: 'Your teacher replied. Read it below.'
-	String get repliedYours => 'Your teacher replied. Read it below.';
-
-	/// en: 'Sent to {teacher}. Their reply shows up here.'
-	String sent({required Object teacher}) => 'Sent to ${teacher}. Their reply shows up here.';
-
-	/// en: 'Sent to Your teacher. Their reply shows up here.'
-	String get sentYours => 'Sent to Your teacher. Their reply shows up here.';
-
-	/// en: 'Try the next question meanwhile'
-	String get tryNext => 'Try the next question meanwhile';
-}
-
-// Path: student.pilo.question.note
-class Translations$student$pilo$question$note$en {
-	Translations$student$pilo$question$note$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Answer so far: {summary}'
-	String answerSoFar({required Object summary}) => 'Answer so far: ${summary}';
-
-	/// en: 'With a photo of the working'
-	String get photo => 'With a photo of the working';
-
-	/// en: '(one) {Had {n} hint from Pilo} (other) {Had {n} hints from Pilo}'
-	String hints({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: 'Had ${n} hint from Pilo',
-		other: 'Had ${n} hints from Pilo',
-	);
-}
-
-// Path: student.pilo.question.page
-class Translations$student$pilo$question$page$en {
-	Translations$student$pilo$question$page$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Opening the question…'
-	String get opening => 'Opening the question…';
-
-	/// en: 'Hints, not answers'
-	String get hints => 'Hints, not answers';
-
-	/// en: 'Tap the mic and talk'
-	String get tapTalk => 'Tap the mic and talk';
-
-	/// en: 'Chat'
-	String get chatTab => 'Chat';
-
-	/// en: 'Voice'
-	String get voiceTab => 'Voice';
-}
-
-// Path: student.pilo.question.side
-class Translations$student$pilo$question$side$en {
-	Translations$student$pilo$question$side$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Back to the work'
-	String get back => 'Back to the work';
-
-	/// en: 'Handed in, so this answer stays as it is. Pilo and {teacher} can still help you understand it.'
-	String readOnly({required Object teacher}) => 'Handed in, so this answer stays as it is. Pilo and ${teacher} can still help you understand it.';
-
-	/// en: 'Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.'
-	String get readOnlyYours => 'Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.';
-
-	/// en: 'Check'
-	String get check => 'Check';
-
-	/// en: 'Saved. Pilo will check it once it’s connected.'
-	String get saved => 'Saved. Pilo will check it once it’s connected.';
-
-	/// en: 'Couldn't save your answer. Check your connection and try again.'
-	String get saveFailed => 'Couldn\'t save your answer. Check your connection and try again.';
-
-	/// en: 'Your working'
-	String get working => 'Your working';
-
-	/// en: '{teacher} asks for your working on this one. Pilo reads it to see where you are.'
-	String workingAsked({required Object teacher}) => '${teacher} asks for your working on this one. Pilo reads it to see where you are.';
-
-	/// en: 'Your teacher asks for your working on this one. Pilo reads it to see where you are.'
-	String get workingAskedYours => 'Your teacher asks for your working on this one. Pilo reads it to see where you are.';
-
-	/// en: 'Optional. Pilo reads it to see where you are, and {teacher} sees it if you ask.'
-	String workingOptional({required Object teacher}) => 'Optional. Pilo reads it to see where you are, and ${teacher} sees it if you ask.';
-
-	/// en: 'Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.'
-	String get workingOptionalYours => 'Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.';
-
-	/// en: 'No photo of your working.'
-	String get noPhoto => 'No photo of your working.';
-
-	/// en: 'Question {number}'
-	String step({required Object number}) => 'Question ${number}';
-
-	/// en: ', done'
-	String get stepDone => ', done';
-
-	/// en: ', current'
-	String get stepCurrent => ', current';
-
-	/// en: 'Your teacher'
-	String get yourTeacher => 'Your teacher';
-}
-
-// Path: student.pilo.question.voice
-class Translations$student$pilo$question$voice$en {
-	Translations$student$pilo$question$voice$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Talk it through with Pilo'
-	String get title => 'Talk it through with Pilo';
-
-	/// en: 'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.'
-	String get body => 'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.';
-
-	/// en: 'Use Chat instead'
-	String get useChat => 'Use Chat instead';
-
-	/// en: 'Pilo can't listen yet. Nothing was recorded or sent.'
-	String get tried => 'Pilo can\'t listen yet. Nothing was recorded or sent.';
-
-	/// en: 'Tap to talk, in any language. Nothing is submitted without your yes.'
-	String get prompt => 'Tap to talk, in any language. Nothing is submitted without your yes.';
-
-	/// en: 'Talk to Pilo'
-	String get mic => 'Talk to Pilo';
 }
 
 // Path: student.profile.family.code
@@ -14842,8 +14842,8 @@ class Translations$student$profile$family$list$en {
 	/// en: 'Family'
 	String get title => 'Family';
 
-	/// en: 'People who get your weekly summary. They never see your Pilo chats.'
-	String get sub => 'People who get your weekly summary. They never see your Pilo chats.';
+	/// en: 'People who get your weekly summary. They never see your Doodle chats.'
+	String get sub => 'People who get your weekly summary. They never see your Doodle chats.';
 
 	/// en: 'Weekly summary'
 	String get weekly => 'Weekly summary';
@@ -15264,14 +15264,14 @@ class Translations$student$work$result$box$en {
 	/// en: 'Get those {marks} back'
 	String getBack({required Object marks}) => 'Get those ${marks} back';
 
-	/// en: 'Pilo can make a short practice on exactly what you lost.'
-	String get piloOffer => 'Pilo can make a short practice on exactly what you lost.';
+	/// en: 'Doodle can make a short practice on exactly what you lost.'
+	String get doodleOffer => 'Doodle can make a short practice on exactly what you lost.';
 
-	/// en: 'Practise with Pilo'
-	String get practise => 'Practise with Pilo';
+	/// en: 'Practise with Doodle'
+	String get practise => 'Practise with Doodle';
 
-	/// en: 'Pilo isn't connected yet, so it can't make this practice. You can still ask your teacher about a mark below.'
-	String get piloOff => 'Pilo isn\'t connected yet, so it can\'t make this practice. You can still ask your teacher about a mark below.';
+	/// en: 'Doodle isn't connected yet, so it can't make this practice. You can still ask your teacher about a mark below.'
+	String get doodleOff => 'Doodle isn\'t connected yet, so it can\'t make this practice. You can still ask your teacher about a mark below.';
 }
 
 // Path: student.work.result.list
@@ -15333,8 +15333,8 @@ class Translations$student$work$result$question$en {
 	/// en: 'Answer: {answer}'
 	String answerKey({required Object answer}) => 'Answer: ${answer}';
 
-	/// en: 'Practise this with Pilo'
-	String get practiseThis => 'Practise this with Pilo';
+	/// en: 'Practise this with Doodle'
+	String get practiseThis => 'Practise this with Doodle';
 
 	/// en: 'Ask about this mark'
 	String get askAbout => 'Ask about this mark';
@@ -15412,16 +15412,16 @@ class Translations$teacherProfile$notify$events$classComments$en {
 	String get detail => '';
 }
 
-// Path: teacherProfile.notify.events.zuroDraftedMarks
-class Translations$teacherProfile$notify$events$zuroDraftedMarks$en {
-	Translations$teacherProfile$notify$events$zuroDraftedMarks$en.internal(this._root);
+// Path: teacherProfile.notify.events.folioDraftedMarks
+class Translations$teacherProfile$notify$events$folioDraftedMarks$en {
+	Translations$teacherProfile$notify$events$folioDraftedMarks$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Zuro drafted marks'
-	String get title => 'Zuro drafted marks';
+	/// en: 'Folio drafted marks'
+	String get title => 'Folio drafted marks';
 
 	/// en: 'Written answers ready for you to review'
 	String get detail => 'Written answers ready for you to review';
@@ -15468,8 +15468,8 @@ class Translations$teacherProfile$notify$events$doubtsDigest$en {
 	/// en: 'Doubts digest'
 	String get title => 'Doubts digest';
 
-	/// en: 'Open doubts grouped by Zuro, once a day'
-	String get detail => 'Open doubts grouped by Zuro, once a day';
+	/// en: 'Open doubts grouped by Folio, once a day'
+	String get detail => 'Open doubts grouped by Folio, once a day';
 }
 
 // Path: teacherProfile.notify.events.urgentDoubts
@@ -15547,9 +15547,9 @@ class Translations$teacherProfile$notify$events$billing$en {
 	String get detail => 'Receipts, failed payments, trial ending';
 }
 
-// Path: student.pilo.question.chat.quick
-class Translations$student$pilo$question$chat$quick$en {
-	Translations$student$pilo$question$chat$quick$en.internal(this._root);
+// Path: student.doodle.question.chat.quick
+class Translations$student$doodle$question$chat$quick$en {
+	Translations$student$doodle$question$chat$quick$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -15659,6 +15659,9 @@ extension on Translations {
 			'assignments.errors.assign' => 'Couldn\'t assign it. Check your connection and try again.',
 			'assignments.errors.draft' => 'Couldn\'t save the draft. Check your connection and try again.',
 			'assignments.errors.paperSave' => 'Couldn\'t save it to Papers. Check your connection and try again.',
+			'assignments.folio.title' => 'Folio\'s check',
+			'assignments.folio.body' => 'Folio can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.',
+			'assignments.folio.ask' => 'Ask Folio to check it',
 			'assignments.footer.next' => 'Continue',
 			'assignments.footer.back' => 'Back',
 			'assignments.footer.assign' => 'Assign',
@@ -15678,7 +15681,7 @@ extension on Translations {
 			'assignments.kinds.practiceSet' => 'Practice set',
 			'assignments.kinds.help.practice' => 'Low stakes, for practising at home.',
 			'assignments.kinds.help.worksheet' => 'Classwork or homework.',
-			'assignments.kinds.help.test' => 'Pilo\'s hints start off for a test.',
+			'assignments.kinds.help.test' => 'Doodle\'s hints start off for a test.',
 			'assignments.kinds.help.quiz' => 'A short check on one topic.',
 			'assignments.kinds.help.practiceSet' => 'Extra practice on something a student asked about.',
 			'assignments.labels.type.mcq' => 'MCQ',
@@ -15698,8 +15701,8 @@ extension on Translations {
 			'assignments.options.anyTime' => 'Any time',
 			'assignments.options.shuffleTitle' => 'Shuffle questions and options for each student',
 			'assignments.options.shuffleHelp' => 'Neighbours get different orders.',
-			'assignments.options.piloTitle' => 'Let Pilo give hints',
-			'assignments.options.piloHelp' => 'Pilo nudges without giving answers. Hints used show up in Reports.',
+			'assignments.options.doodleTitle' => 'Let Doodle give hints',
+			'assignments.options.doodleHelp' => 'Doodle nudges without giving answers. Hints used show up in Reports.',
 			'assignments.options.answersTitle' => 'Show answers after the due date',
 			'assignments.options.answersHelp' => 'Students see the right answers once it closes.',
 			'assignments.page.title' => 'New assignment',
@@ -15714,7 +15717,7 @@ extension on Translations {
 			'assignments.pick.groupLine' => ({required Object parts, required Object marks}) => 'Group · ${parts} · ${marks}',
 			'assignments.preview.title' => 'What a student sees',
 			'assignments.preview.notStarted' => 'Not started',
-			'assignments.preview.hint' => 'Stuck? Pilo can give you a hint.',
+			'assignments.preview.hint' => 'Stuck? Doodle can give you a hint.',
 			'assignments.preview.questionOf' => ({required Object count}) => 'Question 1 of ${count}',
 			'assignments.preview.partA' => 'Part (a)',
 			'assignments.preview.typeAnswer' => 'Type your answer',
@@ -15813,16 +15816,13 @@ extension on Translations {
 			'assignments.summary.options.late' => 'late work accepted',
 			'assignments.summary.options.lateUntil' => ({required Object date}) => 'late work accepted until ${date}',
 			'assignments.summary.options.shuffle' => 'shuffled for each student',
-			'assignments.summary.options.pilo' => 'Pilo hints on',
+			'assignments.summary.options.doodle' => 'Doodle hints on',
 			'assignments.summary.options.answers' => 'answers shown after it closes',
 			'assignments.summary.options.none' => 'None',
 			'assignments.summary.due.today' => 'Due today',
 			'assignments.summary.due.tomorrow' => 'Due tomorrow',
 			'assignments.summary.due.day' => ({required Object day}) => 'Due ${day}',
 			'assignments.summary.due.on' => ({required Object date}) => 'Due ${date}',
-			'assignments.zuro.title' => 'Zuro\'s check',
-			'assignments.zuro.body' => 'Zuro can read it through before it goes out: how long it takes, what needs marking by hand, and whether the mix of easy and hard is fair.',
-			'assignments.zuro.ask' => 'Ask Zuro to check it',
 			'auth.a11y.language' => 'Language',
 			'auth.a11y.showPassword' => 'Show password',
 			'auth.a11y.hidePassword' => 'Hide password',
@@ -15879,8 +15879,8 @@ extension on Translations {
 			'auth.hero.mark' => 'paperwork',
 			'auth.hero.post' => '.',
 			'auth.hero.sub' => 'One classroom for teachers and students. Tarklo takes the paperwork, so you keep the teaching.',
-			'auth.hero.zuroCap' => 'for teachers. Marks, drafts and plans with you.',
-			'auth.hero.piloCap' => 'for students. A patient tutor, one step at a time.',
+			'auth.hero.folioCap' => 'for teachers. Marks, drafts and plans with you.',
+			'auth.hero.doodleCap' => 'for students. A patient tutor, one step at a time.',
 			'auth.judges.welcome' => 'Welcome, judges',
 			'auth.judges.body' => 'To make your journey easy, we have set up ready-made accounts with a classroom already in it. Prefer to start from scratch? Create an account or sign in below. You have both options.',
 			'auth.judges.signingIn' => 'Signing in…',
@@ -16009,8 +16009,8 @@ extension on Translations {
 			'banks.detail.passageParts' => 'passage + parts',
 			'banks.detail.labelImageSoon' => 'Label the image is coming soon: students will label parts of a diagram or place pins on a map.',
 			'banks.detail.emptyTitle' => 'No questions yet',
-			'banks.detail.emptyBody' => 'Add your first question, or ask Zuro to draft a few from the topic.',
-			'banks.detail.askZuro' => 'Ask Zuro',
+			'banks.detail.emptyBody' => 'Add your first question, or ask Folio to draft a few from the topic.',
+			'banks.detail.askFolio' => 'Ask Folio',
 			'banks.detail.noMatchTitle' => ({required Object query}) => 'Nothing matches “${query}”',
 			'banks.detail.noMatchBody' => 'Try another word, or clear the search.',
 			'banks.detail.clearSearch' => 'Clear search',
@@ -16141,7 +16141,7 @@ extension on Translations {
 			'banks.editor.shell.loading' => 'Loading the question…',
 			'banks.editor.shell.save' => 'Save question',
 			'banks.editor.shell.variables' => 'Variables',
-			'banks.editor.shell.variablesNote' => 'Zuro changes these between variants. Keep their names in braces as they are.',
+			'banks.editor.shell.variablesNote' => 'Folio changes these between variants. Keep their names in braces as they are.',
 			'banks.editor.shell.marks' => 'Marks',
 			'banks.editor.shell.difficulty' => 'Difficulty',
 			'banks.editor.trueFalse.statement' => 'Statement',
@@ -16188,6 +16188,14 @@ extension on Translations {
 			'banks.errors.saveGroup' => 'Couldn\'t save the group. Check your connection and try again.',
 			'banks.errors.reorderParts' => 'Couldn\'t reorder the parts. Check your connection and try again.',
 			'banks.errors.takePartOut' => 'Couldn\'t take the part out. Check your connection and try again.',
+			'banks.folio.original' => 'Original',
+			'banks.folio.makingVariants' => 'Folio is making variants',
+			'banks.folio.splitting' => 'Folio is splitting the question',
+			'banks.folio.whenVariables' => 'When it is, Folio changes only the values in blue and works out each new answer. You pick which variants to keep.',
+			'banks.folio.whenOptions' => 'When it is, Folio reshuffles the options so the answer moves with them. You pick which variants to keep.',
+			'banks.folio.whenSplit' => 'When it is, Folio splits this into parts with marks for each, and saves the ones you keep under the original.',
+			'banks.folio.saveVariants' => 'Save variants',
+			'banks.folio.saveNew' => 'Save as new questions',
 			'banks.labels.sort.newest' => 'Newest first',
 			'banks.labels.sort.hardest' => 'Hardest first',
 			'banks.labels.sort.mostMarks' => 'Most marks first',
@@ -16209,7 +16217,7 @@ extension on Translations {
 			'banks.more.marksSum' => ({required Object sum, required Object total}) => '${sum} = ${total}, added up from the parts.',
 			'banks.more.variables' => 'Variables',
 			'banks.more.howVariants' => 'How variants work',
-			'banks.more.howVariantsBody' => 'Zuro changes only the values in blue and works out the new answer, so the method stays the same.',
+			'banks.more.howVariantsBody' => 'Folio changes only the values in blue and works out the new answer, so the method stays the same.',
 			'banks.more.markingPoints' => 'Marking points',
 			'banks.more.noMarkingPoints' => 'No marking points yet. Add them with Edit.',
 			'banks.more.idealAnswer' => 'Ideal answer',
@@ -16217,7 +16225,7 @@ extension on Translations {
 			'banks.more.answer' => 'Answer',
 			'banks.more.noAnswer' => 'No answer set.',
 			'banks.more.variants' => 'Variants',
-			'banks.more.reshuffle' => 'Zuro reshuffles the options so neighbours don\'t share answers.',
+			'banks.more.reshuffle' => 'Folio reshuffles the options so neighbours don\'t share answers.',
 			'banks.more.noTags' => 'No tags yet.',
 			'banks.more.blanks' => 'Blanks',
 			'banks.more.kindNumber' => 'Number',
@@ -16267,8 +16275,8 @@ extension on Translations {
 			'banks.tags.typeOne' => 'Type a tag and press Enter',
 			'banks.tags.another' => 'Add another',
 			'banks.tags.upTo' => ({required Object max}) => 'Up to ${max} tags.',
-			'banks.tags.bankHelp' => 'Up to 5 tags. They help you and Zuro find questions later.',
-			'banks.tags.editorHelp' => 'Tags help you and Zuro find questions later.',
+			'banks.tags.bankHelp' => 'Up to 5 tags. They help you and Folio find questions later.',
+			'banks.tags.editorHelp' => 'Tags help you and Folio find questions later.',
 			'banks.tags.fewer' => ({required Object what}) => 'Fewer ${what}',
 			'banks.tags.more' => ({required Object what}) => 'More ${what}',
 			'banks.tags.marksNoun' => 'marks',
@@ -16312,14 +16320,6 @@ extension on Translations {
 			'banks.types.kind.trueFalse' => 'True or false',
 			'banks.types.kind.assertionReason' => 'Assertion and reason',
 			'banks.types.kind.essay' => 'Essay or long answer',
-			'banks.zuro.original' => 'Original',
-			'banks.zuro.makingVariants' => 'Zuro is making variants',
-			'banks.zuro.splitting' => 'Zuro is splitting the question',
-			'banks.zuro.whenVariables' => 'When it is, Zuro changes only the values in blue and works out each new answer. You pick which variants to keep.',
-			'banks.zuro.whenOptions' => 'When it is, Zuro reshuffles the options so the answer moves with them. You pick which variants to keep.',
-			'banks.zuro.whenSplit' => 'When it is, Zuro splits this into parts with marks for each, and saves the ones you keep under the original.',
-			'banks.zuro.saveVariants' => 'Save variants',
-			'banks.zuro.saveNew' => 'Save as new questions',
 			'classes.assignment.chip.missing' => 'missing',
 			'classes.assignment.chip.notIn' => 'not in',
 			'classes.assignment.chip.toMark' => 'to mark',
@@ -16362,7 +16362,7 @@ extension on Translations {
 			'classes.assignments.draft' => 'Draft',
 			'classes.assignments.nothingIn' => 'Nothing handed in',
 			'classes.assignments.released' => 'Released',
-			'classes.assignments.markWithZuro' => 'Mark with Zuro',
+			'classes.assignments.markWithFolio' => 'Mark with Folio',
 			'classes.assignments.notAssigned' => 'Not assigned yet',
 			'classes.assignments.handedIn' => ({required Object count, required Object total}) => '${count} of ${total} handed in',
 			'classes.assignments.late' => ({required Object n}) => '${n} late',
@@ -16437,6 +16437,13 @@ extension on Translations {
 			'classes.errors.deleteComment' => 'Couldn\'t delete the comment. Check your connection and try again.',
 			'classes.errors.loadStudents' => 'Couldn\'t load the students. Check your connection and try again.',
 			'classes.errors.removeStudent' => 'Couldn\'t remove the student. Check your connection and try again.',
+			'classes.folio.ready' => ({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} student hasn\'t handed in ${title}, ${due}. Want me to send them a nudge?', other: '${n} students haven\'t handed in ${title}, ${due}. Want me to send them a nudge?', ), 
+			'classes.folio.working' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Getting a nudge ready for ${n} student…', other: 'Getting a nudge ready for ${n} students…', ), 
+			'classes.folio.reminded' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Reminded ${n} student', other: 'Reminded ${n} students', ), 
+			'classes.folio.sendNudge' => 'Send nudge',
+			'classes.folio.notNow' => 'Not now',
+			'classes.folio.sendReminder' => 'Send a reminder instead',
+			'classes.folio.sending' => 'Sending…',
 			'classes.form.newTitle' => 'New class',
 			'classes.form.editTitle' => 'Edit class',
 			'classes.form.readyBody' => ({required Object name}) => '${name} is ready. Students join with this code.',
@@ -16564,7 +16571,7 @@ extension on Translations {
 			'classes.marking.card.notCorrect' => 'Not correct',
 			'classes.marking.card.autoMarked' => 'Auto-marked',
 			'classes.marking.card.autoScore' => ({required num n, required Object auto, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Auto-marked ${auto} of ${total} — the method mark is yours', other: 'Auto-marked ${auto} of ${total} — the ${n} method marks are yours', ), 
-			'classes.marking.drawer.title' => 'Mark with Zuro',
+			'classes.marking.drawer.title' => 'Mark with Folio',
 			'classes.marking.drawer.loading' => 'Loading the answers…',
 			'classes.marking.drawer.noneTitle' => 'Nothing handed in yet',
 			'classes.marking.drawer.noneBody' => 'Answers show here as students hand in.',
@@ -16613,6 +16620,8 @@ extension on Translations {
 			'classes.marks.high' => 'High',
 			'classes.marks.average' => 'Average',
 			'classes.marks.classAverage' => 'Class average',
+			_ => null,
+		} ?? switch (path) {
 			'classes.marks.cell.toMark' => 'To mark',
 			'classes.marks.cell.missing' => 'Missing',
 			'classes.marks.cell.notIn' => 'Not in',
@@ -16620,8 +16629,6 @@ extension on Translations {
 			'classes.marks.detail.scoreLate' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%), late',
 			'classes.marks.detail.toMark' => 'handed in, to mark',
 			'classes.marks.detail.missing' => 'missing',
-			_ => null,
-		} ?? switch (path) {
 			'classes.marks.detail.notIn' => 'not handed in yet',
 			'classes.materials.deleteTitle' => ({required Object title}) => 'Delete ${title}?',
 			'classes.materials.deleteBody' => ({required Object name}) => 'Students in ${name} won\'t see it in Materials any more.',
@@ -16740,13 +16747,6 @@ extension on Translations {
 			'classes.typeMix.match' => ({required Object n}) => '${n} match',
 			'classes.typeMix.ordering' => ({required Object n}) => '${n} ordering',
 			'classes.typeMix.group' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} group', other: '${n} groups', ), 
-			'classes.zuro.ready' => ({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} student hasn\'t handed in ${title}, ${due}. Want me to send them a nudge?', other: '${n} students haven\'t handed in ${title}, ${due}. Want me to send them a nudge?', ), 
-			'classes.zuro.working' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Getting a nudge ready for ${n} student…', other: 'Getting a nudge ready for ${n} students…', ), 
-			'classes.zuro.reminded' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Reminded ${n} student', other: 'Reminded ${n} students', ), 
-			'classes.zuro.sendNudge' => 'Send nudge',
-			'classes.zuro.notNow' => 'Not now',
-			'classes.zuro.sendReminder' => 'Send a reminder instead',
-			'classes.zuro.sending' => 'Sending…',
 			'common.enums.questionType.mcq' => 'MCQ',
 			'common.enums.questionType.msq' => 'MSQ',
 			'common.enums.questionType.nat' => 'Numerical',
@@ -16808,12 +16808,12 @@ extension on Translations {
 			'common.ui.stepLess' => 'One step less',
 			'common.ui.stepMore' => 'One step more',
 			'common.ui.remove' => ({required Object label}) => 'Remove ${label}',
-			'common.ui.zuroNotConnected' => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.',
-			'common.ui.piloNotConnected' => 'Pilo isn\'t connected yet. Your teacher can still help: ask them from Doubts.',
+			'common.ui.folioNotConnected' => 'Folio isn\'t connected yet. This will work once the Folio service is live.',
+			'common.ui.doodleNotConnected' => 'Doodle isn\'t connected yet. Your teacher can still help: ask them from Doubts.',
 			'common.ui.people' => ({required Object n}) => '${n} people',
 			'common.ui.morePeople' => ({required Object n}) => 'Show ${n} more',
 			'common.ui.peopleFailed' => 'Couldn\'t load the list.',
-			'doubts.common.draft' => 'Draft with Zuro',
+			'doubts.common.draft' => 'Draft with Folio',
 			'doubts.common.sending' => 'Sending…',
 			'doubts.common.marking' => 'Marking…',
 			'doubts.common.cancel' => 'Cancel',
@@ -16823,17 +16823,26 @@ extension on Translations {
 			'doubts.detail.reply' => 'Reply',
 			'doubts.detail.inClass' => 'In class',
 			'doubts.detail.inClassNote' => ({required Object name}) => 'In class tells ${name} you’ll go over it in class.',
-			'doubts.detail.piloChat' => ({required Object name}) => 'Pilo chat · shared by ${name}',
-			'doubts.detail.notShared' => ({required Object name}) => '${name} asked from a Pilo chat but didn’t share it.',
+			'doubts.detail.doodleChat' => ({required Object name}) => 'Doodle chat · shared by ${name}',
+			'doubts.detail.notShared' => ({required Object name}) => '${name} asked from a Doodle chat but didn’t share it.',
 			'doubts.detail.thread' => 'Thread',
 			'doubts.detail.noReplies' => 'No replies yet. Yours is the first.',
-			'doubts.detail.pilo' => 'PILO',
-			'doubts.detail.piloHint' => ({required Object hint}) => 'PILO · HINT ${hint}',
+			'doubts.detail.doodle' => 'DOODLE',
+			'doubts.detail.doodleHint' => ({required Object hint}) => 'DOODLE · HINT ${hint}',
 			'doubts.detail.teacherTag' => ({required Object name}) => '${name} · teacher',
 			'doubts.errors.load' => 'Couldn\'t load your doubts. Check your connection and try again.',
 			'doubts.errors.detail' => 'Couldn\'t open this doubt. Check your connection and try again.',
 			'doubts.errors.send' => 'Couldn\'t send your reply. Check your connection and try again.',
 			'doubts.errors.inClass' => 'Couldn\'t mark this for class. Check your connection and try again.',
+			'doubts.folio.reading' => 'Folio is reading their doubts…',
+			'doubts.folio.reteach' => ({required Object text}) => 'Re-teach: ${text}',
+			'doubts.folio.drafting' => 'Folio is drafting…',
+			'doubts.folio.unavailable' => 'Folio couldn\'t answer just now. Try again in a minute.',
+			'doubts.folio.failed' => 'That didn\'t work. Try again.',
+			'doubts.folio.noVoice' => 'This browser can\'t read aloud.',
+			'doubts.folio.stop' => 'Stop',
+			'doubts.folio.asking' => 'Asking Folio…',
+			'doubts.folio.retry' => 'Try again',
 			'doubts.format.about.minutes' => ({required Object n}) => 'about ${n} min',
 			'doubts.format.about.hours' => ({required Object h}) => 'about ${h} h',
 			'doubts.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'about ${h} h ${m} min',
@@ -16864,7 +16873,7 @@ extension on Translations {
 			'doubts.inbox.emptyOpen' => 'Nothing open here.',
 			'doubts.inbox.emptyAnswered' => 'No answered doubts yet. Your replies show up here.',
 			'doubts.inbox.showAll' => 'Show all doubts',
-			'doubts.inbox.piloPrefix' => 'Pilo:',
+			'doubts.inbox.doodlePrefix' => 'Doodle:',
 			'doubts.inbox.openDoubt' => ({required Object name}) => 'Open the doubt from ${name}',
 			'doubts.inbox.closeDoubt' => ({required Object name}) => 'Close the doubt from ${name}',
 			'doubts.labels.theStudent' => 'the student',
@@ -16891,7 +16900,7 @@ extension on Translations {
 			'doubts.replyAll.sendOne' => 'Send',
 			'doubts.replyAll.sendMany' => ({required Object n}) => 'Send to ${n}',
 			'doubts.stats.notTracked' => 'Not tracked yet',
-			'doubts.stats.settled' => 'Doubts Pilo settled itself this week',
+			'doubts.stats.settled' => 'Doubts Doodle settled itself this week',
 			'doubts.stats.passedOn' => 'Passed to you, still open',
 			'doubts.stats.noReplies' => 'No replies yet',
 			'doubts.stats.median' => 'Median time to your reply',
@@ -16909,15 +16918,6 @@ extension on Translations {
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Marked for class. The ${n} student gets a note that you’ll go over it', other: 'Marked for class. The ${n} students get a note that you’ll go over it', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'Sent. ${name} sees your reply in their doubts',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Sent. ${n} student sees your reply in their doubts', other: 'Sent. ${n} students see your reply in their doubts', ), 
-			'doubts.zuro.reading' => 'Zuro is reading their doubts…',
-			'doubts.zuro.reteach' => ({required Object text}) => 'Re-teach: ${text}',
-			'doubts.zuro.drafting' => 'Zuro is drafting…',
-			'doubts.zuro.unavailable' => 'Zuro couldn\'t answer just now. Try again in a minute.',
-			'doubts.zuro.failed' => 'That didn\'t work. Try again.',
-			'doubts.zuro.noVoice' => 'This browser can\'t read aloud.',
-			'doubts.zuro.stop' => 'Stop',
-			'doubts.zuro.asking' => 'Asking Zuro…',
-			'doubts.zuro.retry' => 'Try again',
 			'errors.api.offline' => 'Couldn\'t reach Tarklo. Check your connection and try again.',
 			'errors.api.server' => 'Tarklo ran into a problem. Please try again in a moment.',
 			'errors.api.failed' => 'Something went wrong. Please try again.',
@@ -16949,8 +16949,261 @@ extension on Translations {
 			'errors.auth.signInUnexpected' => 'An unexpected error occurred during sign in',
 			'errors.auth.resetUnexpected' => 'An unexpected error occurred while sending password reset email',
 			'errors.auth.signOutFailed' => 'An error occurred while signing out',
-			'home.doubts.overline' => 'Doubts from Pilo',
-			'home.doubts.empty' => 'When Pilo can\'t settle a student\'s question with hints, the doubt comes to you here.',
+			'folio.approval.waiting' => 'Waiting for your approval',
+			'folio.approval.afterCall' => 'Folio hasn\'t changed anything. Approve it here after the call.',
+			'folio.approval.approved' => 'Approved',
+			'folio.approval.rejected' => 'Rejected',
+			'folio.approval.approve' => 'Approve',
+			'folio.approval.reject' => 'Reject',
+			'folio.approval.approving' => 'Doing it…',
+			'folio.approval.failed' => 'That didn\'t work. Try again.',
+			'folio.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} change to approve', other: '${n} changes to approve', ), 
+			'folio.card.saveToBank' => 'Save to a bank',
+			'folio.card.addToPaper' => 'Add to a paper',
+			'folio.card.edit' => 'Edit',
+			'folio.card.report' => 'Report',
+			'folio.card.practiceBoth' => 'Make practice sets for both',
+			'folio.card.practice' => 'Make practice sets',
+			'folio.card.marks' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${value} mark', other: '${value} marks', ), 
+			'folio.card.types.mcq' => 'MCQ',
+			'folio.card.types.msq' => 'MSQ',
+			'folio.card.types.nat' => 'Numerical',
+			'folio.card.types.subjective' => 'Written',
+			'folio.card.types.fillBlank' => 'Blanks',
+			'folio.card.types.match' => 'Match',
+			'folio.card.types.ordering' => 'Ordering',
+			'folio.card.types.group' => 'Group',
+			'folio.card.difficulty.easy' => 'Easy',
+			'folio.card.difficulty.medium' => 'Medium',
+			'folio.card.difficulty.hard' => 'Hard',
+			'folio.chats.newChat' => 'New chat',
+			'folio.chats.search' => 'Search chats',
+			'folio.chats.loading' => 'Loading your chats…',
+			'folio.chats.noMatchTitle' => ({required Object q}) => 'No chats match “${q}”.',
+			'folio.chats.noMatchBody' => 'Try other words from the title or the messages.',
+			'folio.chats.clearSearch' => 'Clear search',
+			'folio.chats.emptyTitle' => 'No chats yet.',
+			'folio.chats.emptyBody' => 'Ask Folio something and the chat lands here.',
+			'folio.chats.deleted' => 'Chat deleted',
+			'folio.chats.noMessages' => 'No messages yet',
+			'folio.chats.rename' => 'Rename',
+			'folio.chats.delete' => 'Delete',
+			'folio.chats.moreFor' => ({required Object title}) => 'More for ${title}',
+			'folio.chats.rowOpen' => ({required Object title}) => '${title}, open',
+			'folio.chats.titleHint' => 'Chat title',
+			'folio.chats.groups.today' => 'Today',
+			'folio.chats.groups.yesterday' => 'Yesterday',
+			'folio.chats.groups.thisWeek' => 'This week',
+			'folio.chats.groups.earlier' => 'Earlier',
+			'folio.composer.addContext' => 'Add context',
+			'folio.composer.hint' => 'Ask Folio, or attach a class, student or file',
+			'folio.composer.disclaimer' => 'Folio drafts; you decide. Nothing goes to students until you send it.',
+			'folio.composer.stop' => 'Stop',
+			'folio.composer.send' => 'Send',
+			'folio.composer.stopTip' => 'Stop waiting for Folio',
+			'folio.composer.sendTip' => 'Send (Enter)',
+			'folio.composer.talk' => 'Talk to Folio',
+			'folio.context.title' => 'What Folio is using',
+			'folio.context.sub' => 'Context for this chat. Remove anything that doesn\'t belong.',
+			'folio.context.empty' => 'Nothing yet. Use + in the message box to add a class, student, assignment or file.',
+			'folio.context.remove' => ({required Object label}) => 'Remove ${label}',
+			'folio.context.removed' => ({required Object label}) => '${label} removed from this chat',
+			'folio.context.onlySees' => 'Folio only sees your classes, banks and the documents here.',
+			'folio.context.added' => ({required Object label}) => '${label}, added',
+			'folio.context.dismiss' => 'Dismiss',
+			'folio.docs.title' => 'Your documents',
+			'folio.docs.upload' => 'Upload',
+			'folio.docs.uploading' => 'Uploading…',
+			'folio.docs.sub' => 'Folio reads these and cites the page it used.',
+			'folio.docs.emptyTitle' => 'No documents yet.',
+			'folio.docs.emptyBody' => 'Upload a syllabus, a chapter or a worksheet for Folio to read.',
+			'folio.docs.deleteTitle' => 'Delete this document?',
+			'folio.docs.deleteBody' => ({required Object name}) => '${name} leaves your documents, and Folio stops using it. Chats that cited it keep their text.',
+			'folio.docs.deleteConfirm' => 'Delete document',
+			'folio.docs.delete' => ({required Object name}) => 'Delete ${name}',
+			'folio.docs.pages' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} page', other: '${n} pages', ), 
+			'folio.docs.status.uploaded' => 'Uploaded · Folio reads it once connected',
+			'folio.docs.status.reading' => 'Folio is reading it',
+			'folio.docs.status.ready' => 'Ready',
+			'folio.docs.status.failed' => 'Couldn\'t read this file. Try uploading it again.',
+			'folio.errors.chatsLoad' => 'Couldn\'t load your chats. Check your connection and try again.',
+			'folio.errors.threadLoad' => 'Couldn\'t open this chat. Check your connection and try again.',
+			'folio.errors.chatMissing' => 'This chat isn\'t here any more. It may have been deleted.',
+			'folio.errors.send' => 'Couldn\'t send your message. Check your connection and try again.',
+			'folio.errors.contextSave' => 'Couldn\'t update what Folio is using. Check your connection and try again.',
+			'folio.errors.rename' => 'Couldn\'t rename the chat. Check your connection and try again.',
+			'folio.errors.delete' => 'Couldn\'t delete the chat. Check your connection and try again.',
+			'folio.errors.docsLoad' => 'Couldn\'t load your documents. Check your connection and try again.',
+			'folio.errors.classesLoad' => 'Couldn\'t load your classes. Check your connection and try again.',
+			'folio.errors.studentsLoad' => 'Couldn\'t load the students. Check your connection and try again.',
+			'folio.errors.assignmentsLoad' => 'Couldn\'t load the assignments. Check your connection and try again.',
+			'folio.errors.upload' => ({required Object name}) => 'Couldn\'t upload ${name}. Check your connection and try again.',
+			'folio.errors.deleteDoc' => ({required Object name}) => 'Couldn\'t delete ${name}. Check your connection and try again.',
+			'folio.format.due.none' => 'No due date',
+			'folio.format.due.todayAt' => ({required Object time}) => 'Due today, ${time}',
+			'folio.format.due.tomorrowAt' => ({required Object time}) => 'Due tomorrow, ${time}',
+			'folio.format.due.closedYesterday' => 'Closed yesterday',
+			'folio.format.due.closed' => ({required Object date}) => 'Closed ${date}',
+			'folio.format.due.on' => ({required Object date}) => 'Due ${date}',
+			'folio.greeting.title' => 'What shall we work on?',
+			'folio.greeting.titleNamed' => ({required Object name}) => 'What shall we work on, ${name}?',
+			'folio.greeting.sub' => 'Ask anything about your classes, or start with one of these.',
+			'folio.greeting.suggest.testChapter' => ({required Object chapter, required Object className}) => 'Make a 20 mark test on ${chapter} for ${className}',
+			'folio.greeting.suggest.testClass' => ({required Object name}) => 'Make a 20 mark test for ${name}',
+			'folio.greeting.suggest.testAny' => 'Make a 20 mark test from my banks',
+			'folio.greeting.suggest.testSub' => 'Picks from your banks',
+			'folio.greeting.suggest.mark' => ({required Object title}) => 'Help me mark ${title}',
+			'folio.greeting.suggest.markWritten' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} written answer waiting', other: '${n} written answers waiting', ), 
+			'folio.greeting.suggest.markCount' => ({required Object n, required Object className}) => '${n} to mark in ${className}',
+			'folio.greeting.suggest.markScheme' => 'Help me write a marking scheme',
+			'folio.greeting.suggest.markSchemeSub' => 'For a written question',
+			'folio.greeting.suggest.plan' => ({required Object title}) => 'Plan tomorrow’s lesson: ${title}',
+			'folio.greeting.suggest.planMinutes' => ({required Object minutes}) => '${minutes} minutes, with an exit ticket',
+			'folio.greeting.suggest.planAny' => 'Plan a 40 minute lesson',
+			'folio.greeting.suggest.planAnySub' => 'With an exit ticket',
+			'folio.greeting.suggest.student' => ({required Object name, required Object chapter}) => 'Why is ${name} slipping on ${chapter}?',
+			'folio.greeting.suggest.studentSub' => 'Looks at their recent work',
+			'folio.greeting.suggest.studentAny' => 'Who needs help this week?',
+			'folio.greeting.suggest.studentAnySub' => 'Looks at recent marks across your classes',
+			'folio.page.uploadDialog' => 'Upload a document for Folio',
+			'folio.page.openFailed' => 'Couldn\'t open that file. Try another one.',
+			'folio.page.uploaded' => ({required Object name}) => '${name} uploaded',
+			'folio.page.uploadedToChat' => ({required Object name}) => '${name} uploaded and added to this chat',
+			'folio.page.contextTitle' => 'Context and documents',
+			'folio.page.contextSub' => 'What Folio uses for this chat',
+			'folio.page.contextLabel' => 'Context and documents',
+			'folio.page.contextLabelUsed' => ({required Object n}) => 'Context and documents, ${n} in use',
+			'folio.page.contextButton' => 'Context',
+			'folio.page.contextButtonUsed' => ({required Object n}) => 'Context · ${n}',
+			'folio.page.chats' => 'Chats',
+			'folio.page.closeChats' => 'Close chats',
+			'folio.page.chatsTitle' => ({required Object title}) => 'Chats: ${title}',
+			'folio.picker.aClass' => 'A class',
+			'folio.picker.aStudent' => 'A student',
+			'folio.picker.anAssignment' => 'An assignment',
+			'folio.picker.aDocument' => 'A document',
+			'folio.picker.pickClassForStudent' => 'A student · pick their class',
+			'folio.picker.pickClassForAssignment' => 'An assignment · pick the class',
+			'folio.picker.pickClass' => 'Pick a class',
+			'folio.picker.noClasses' => 'No classes yet. Make one in Classes.',
+			'folio.picker.studentsIn' => ({required Object name}) => 'Students in ${name}',
+			'folio.picker.noStudents' => ({required Object name}) => 'No students in ${name} yet.',
+			'folio.picker.rollNo' => ({required Object rollNo}) => 'Roll no ${rollNo}',
+			'folio.picker.assignmentsIn' => ({required Object name}) => 'Assignments in ${name}',
+			'folio.picker.noAssignments' => ({required Object name}) => 'No assignments in ${name} yet.',
+			'folio.picker.draft' => 'Draft',
+			'folio.picker.documents' => 'Your documents',
+			'folio.picker.noDocuments' => 'No documents yet.',
+			'folio.picker.uploadFile' => 'Upload a file',
+			'folio.picker.back' => 'Back',
+			'folio.picker.tryAgain' => 'Try again',
+			'folio.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} student', other: '${n} students', ), 
+			'folio.status.ready' => 'Ready',
+			'folio.status.reading' => 'Reading your message',
+			'folio.status.writing' => 'Writing',
+			'folio.status.done' => 'Done',
+			'folio.status.notConnected' => 'Not connected yet',
+			'folio.thread.opening' => 'Opening the chat…',
+			'folio.thread.missingTitle' => 'This chat isn\'t here any more.',
+			'folio.thread.missingBody' => 'It may have been deleted.',
+			'folio.thread.startNew' => 'Start a new chat',
+			'folio.thread.emptyTitle' => 'Nothing here yet.',
+			'folio.thread.emptyBody' => 'Ask Folio something below. Add a class, student or file with + so it knows what you mean.',
+			'folio.thread.sending' => 'Sending…',
+			'folio.thread.stoppedMine' => 'Stopped. Folio won’t answer this one.',
+			'folio.thread.tryAgain' => 'Try again',
+			'folio.thread.copy' => 'Copy',
+			'folio.thread.copied' => 'Copied',
+			'folio.thread.source' => ({required Object label}) => 'Source: ${label}',
+			'folio.thread.sourceOpen' => ({required Object label}) => 'Source: ${label}. Show the document',
+			'folio.thread.hideSteps' => 'Hide how Folio did it',
+			'folio.thread.showSteps' => 'Show how Folio did it',
+			'folio.thread.stepsHeader' => ({required Object steps}) => 'How Folio did it · ${steps}',
+			'folio.thread.steps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} step', other: '${n} steps', ), 
+			'folio.thread.readingNote' => 'Folio is reading your message',
+			'folio.thread.stoppedNote' => 'Stopped. Folio may still finish this in the background; reopen the chat to see it.',
+			'folio.thread.cutOffNote' => 'The connection dropped before Folio finished. Reopen the chat in a moment to see the full reply.',
+			'folio.thread.failed' => 'Folio couldn\'t finish this reply. Please ask again.',
+			'folioVoice.examples.test.gloss' => 'Make an electricity test for tomorrow',
+			'folioVoice.examples.test.what' => 'Folio picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.',
+			'folioVoice.examples.attendance.gloss' => 'Take attendance, everyone is here',
+			'folioVoice.examples.attendance.what' => 'Folio matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.',
+			'folioVoice.examples.remind.gloss' => 'Remind everyone who hasn’t handed in',
+			'folioVoice.examples.remind.what' => 'Folio finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.',
+			'folioVoice.examples.report.gloss' => 'How is my class doing?',
+			'folioVoice.examples.report.what' => 'Read only. Folio speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.',
+			'folioVoice.examples.doubts.gloss' => 'Where are students getting stuck?',
+			'folioVoice.examples.doubts.what' => 'Read only. Folio speaks back where students are stuck, from Doubts, with a button to open them.',
+			_ => null,
+		} ?? switch (path) {
+			'folioVoice.intro.title' => 'Talk to Folio in Hindi, Hinglish or English',
+			'folioVoice.intro.body' => 'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Folio hears them, and Folio’s answers under them.',
+			'folioVoice.intro.ifYouSay' => 'If you say',
+			'folioVoice.intro.changes' => 'Changes something',
+			'folioVoice.intro.readOnly' => 'Read only',
+			'folioVoice.intro.explains' => 'This explains what Folio will do. Tap the mic and say it; nothing has been done yet.',
+			'folioVoice.intro.trySaying' => 'Try saying',
+			'folioVoice.mic.tipEnd' => 'End',
+			'folioVoice.mic.tipTalk' => 'Talk',
+			'folioVoice.mic.labelEnd' => 'End the conversation with Folio',
+			'folioVoice.mic.labelTalk' => 'Talk to Folio',
+			'folioVoice.page.title' => 'Talk to Folio',
+			'folioVoice.page.back' => 'Back to the Folio chat',
+			'folioVoice.page.typeInstead' => 'Type instead',
+			'folioVoice.page.languageToast' => ({required Object language}) => 'Folio will answer in ${language} when you speak it. You can mix languages too.',
+			'folioVoice.page.languageLabel' => ({required Object language}) => 'Folio answers in ${language}. Change language',
+			'folioVoice.page.chatTitle' => 'Talking to Folio',
+			'folioVoice.page.mixed' => 'Mixed',
+			'folioVoice.readback.rows.change' => 'What',
+			'folioVoice.readback.rows.changeHint' => 'The change, in one line: a test, attendance, a reminder',
+			'folioVoice.readback.rows.classroom' => 'Class',
+			'folioVoice.readback.rows.classroomHint' => 'Which class, and how many students',
+			'folioVoice.readback.rows.due' => 'When',
+			'folioVoice.readback.rows.dueHint' => 'The due date or the time',
+			'folioVoice.readback.rows.told' => 'Who is told',
+			'folioVoice.readback.rows.toldHint' => 'Students notified, if anyone',
+			'folioVoice.readback.pill.none' => 'Nothing to confirm yet',
+			'folioVoice.readback.pill.waiting' => 'Waiting for your yes',
+			'folioVoice.readback.pill.confirmed' => 'Confirmed',
+			'folioVoice.readback.pill.cancelled' => 'Cancelled',
+			'folioVoice.readback.titleLive' => 'Folio will do this once you say yes',
+			'folioVoice.readback.titleIdle' => 'Before any change, Folio reads it back',
+			'folioVoice.readback.yes' => 'Haan, go ahead',
+			'folioVoice.readback.cancel' => 'Cancel',
+			'folioVoice.readback.orSay' => 'Or say “haan” or “nahi”',
+			'folioVoice.readback.note' => 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.',
+			'folioVoice.readback.view' => 'View what Folio made',
+			'folioVoice.readback.viewTitle' => 'What Folio made',
+			'folioVoice.readback.viewSub' => 'Look it over. Nothing is saved until you say yes.',
+			'folioVoice.side.responseTitle' => 'Response time',
+			'folioVoice.side.responseSub' => 'From when you stop speaking to Folio’s first word.',
+			'folioVoice.side.lastTurn' => 'Last turn',
+			'folioVoice.side.median' => 'Median',
+			'folioVoice.side.bars' => 'A bar for each turn appears here.',
+			'folioVoice.side.didTitle' => 'What Folio did',
+			'folioVoice.side.didSub' => 'Every step Folio took, as it happened.',
+			'folioVoice.side.stepsEmptyTitle' => 'Steps appear here as Folio works.',
+			'folioVoice.side.stepsEmptyBody' => 'Each step shows its time. Changes wait for your yes.',
+			'folioVoice.side.foot' => 'Changes wait for your yes. Folio only sees your classes and banks.',
+			'folioVoice.stage.unavailable' => 'Folio can\'t listen right now: the Folio service didn\'t answer. Try again in a moment, or type to Folio in the chat.',
+			'folioVoice.stage.noMic' => 'Folio needs your microphone. Allow it in the browser’s address bar, then tap the mic again.',
+			'folioVoice.stage.unsupported' => 'Talking to Folio works in Chrome on a computer for now. On this device, type to Folio in the chat.',
+			'folioVoice.stage.hint.interrupted' => 'Stopped. Folio is listening.',
+			'folioVoice.stage.hint.idle' => 'Tap to talk. Speak over Folio any time to stop it.',
+			'folioVoice.stage.hint.connecting' => 'Connecting to Folio…',
+			'folioVoice.stage.hint.listening' => 'Listening. Tap the mic to end.',
+			'folioVoice.stage.hint.speaking' => 'Folio is answering. Speak to interrupt.',
+			'folioVoice.stage.hint.workingPractice' => 'Folio is building your practice set. It takes about half a minute; keep the call open.',
+			'folioVoice.stage.hint.working' => 'Folio is working on it. It takes about half a minute; keep the call open.',
+			'folioVoice.stage.head.waiting' => 'Waiting for the Folio service',
+			'folioVoice.stage.head.idle' => 'Tap the mic to talk',
+			'folioVoice.stage.head.connecting' => 'Connecting…',
+			'folioVoice.stage.head.listening' => 'Listening',
+			'folioVoice.stage.head.speaking' => 'Speaking',
+			'folioVoice.stage.head.working' => 'Working…',
+			'folioVoice.stage.you' => 'You',
+			'home.doubts.overline' => 'Doubts from Doodle',
+			'home.doubts.empty' => 'When Doodle can\'t settle a student\'s question with hints, the doubt comes to you here.',
 			'home.doubts.open' => 'Open Doubts',
 			'home.doubts.faceLabel' => ({required Object name}) => 'Open ${name}\'s doubts',
 			'home.doubts.headline.none' => 'No open doubts',
@@ -16971,6 +17224,20 @@ extension on Translations {
 			'home.firstClass.title' => 'Start with your first class.',
 			'home.firstClass.body' => 'Create a class and share its join code. Once your students hand work in, today\'s marking, tomorrow\'s timetable and who needs a hand all show up here.',
 			'home.firstClass.button' => 'Create a class',
+			'home.folio.questionTonight' => 'What should we make tonight?',
+			'home.folio.questionToday' => 'What should we make today?',
+			'home.folio.open' => 'Open Folio',
+			'home.folio.ask' => ({required Object label}) => 'Ask Folio: ${label}',
+			'home.folio.hint' => 'Ask, or attach a student, paper or file',
+			'home.folio.send' => 'Send to Folio',
+			'home.folio.suggest.recap' => ({required Object chapter}) => 'A 10-minute recap on ${chapter}',
+			'home.folio.suggest.recapFor' => ({required Object chapter, required Object className}) => 'A 10-minute recap on ${chapter} for ${className}',
+			'home.folio.suggest.feedback' => ({required Object title}) => 'Feedback drafts for ${title}',
+			'home.folio.suggest.warmUp' => ({required Object title}) => 'A warm-up quiz for ${title}',
+			'home.folio.suggest.reportCard' => ({required Object name}) => 'Report card for ${name}',
+			'home.folio.suggest.defaults.0' => 'A 10-question practice set',
+			'home.folio.suggest.defaults.1' => 'A unit test from my banks',
+			'home.folio.suggest.defaults.2' => 'Report cards for a class',
 			'home.format.about.minutes' => ({required Object n}) => 'about ${n} min',
 			'home.format.about.hours' => ({required Object h}) => 'about ${h} h',
 			'home.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'about ${h} h ${m} min',
@@ -17035,38 +17302,24 @@ extension on Translations {
 			'home.tomorrow.headline.allReady' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} class, ready', other: '${n} classes, all ready', ), 
 			'home.tomorrow.headline.toPrepare' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} class to prepare', other: '${n} classes to prepare', ), 
 			'home.tomorrow.headline.someReady' => ({required num n, required Object ready}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} class, ${ready} ready', other: '${n} classes, ${ready} ready', ), 
-			'home.zuro.questionTonight' => 'What should we make tonight?',
-			'home.zuro.questionToday' => 'What should we make today?',
-			'home.zuro.open' => 'Open Zuro',
-			'home.zuro.ask' => ({required Object label}) => 'Ask Zuro: ${label}',
-			'home.zuro.hint' => 'Ask, or attach a student, paper or file',
-			'home.zuro.send' => 'Send to Zuro',
-			'home.zuro.suggest.recap' => ({required Object chapter}) => 'A 10-minute recap on ${chapter}',
-			'home.zuro.suggest.recapFor' => ({required Object chapter, required Object className}) => 'A 10-minute recap on ${chapter} for ${className}',
-			'home.zuro.suggest.feedback' => ({required Object title}) => 'Feedback drafts for ${title}',
-			'home.zuro.suggest.warmUp' => ({required Object title}) => 'A warm-up quiz for ${title}',
-			'home.zuro.suggest.reportCard' => ({required Object name}) => 'Report card for ${name}',
-			'home.zuro.suggest.defaults.0' => 'A 10-question practice set',
-			'home.zuro.suggest.defaults.1' => 'A unit test from my banks',
-			'home.zuro.suggest.defaults.2' => 'Report cards for a class',
 			'landing.ais.overline' => 'Two AIs, one classroom',
-			'landing.ais.title' => 'Zuro works with the teacher. Pilo sits with the student.',
-			'landing.ais.lede' => 'They never swap places. Zuro drafts and the teacher decides. Pilo hints and the student works it out.',
-			'landing.ais.zuroTag' => 'Your sharp colleague in the staff room',
-			'landing.ais.zuroPoints.0' => 'Builds a paper from your question bank in minutes',
-			'landing.ais.zuroPoints.1' => 'Makes fresh variants of any question, with the changes marked',
-			'landing.ais.zuroPoints.2' => 'Drafts marks and feedback. You check, tweak and release',
-			'landing.ais.zuroPoints.3' => 'Writes report cards from the term’s real work',
-			'landing.ais.piloTag' => 'A patient older classmate, any time',
-			'landing.ais.piloPoints.0' => 'Gives a hint before it ever gives an answer',
-			'landing.ais.piloPoints.1' => 'Asks what you tried, and starts from what you got right',
-			'landing.ais.piloPoints.2' => 'Goes one step at a time, at your pace',
-			'landing.ais.piloPoints.3' => 'Explains in the language you think in',
+			'landing.ais.title' => 'Folio works with the teacher. Doodle sits with the student.',
+			'landing.ais.lede' => 'They never swap places. Folio drafts and the teacher decides. Doodle hints and the student works it out.',
+			'landing.ais.folioTag' => 'Your sharp colleague in the staff room',
+			'landing.ais.folioPoints.0' => 'Builds a paper from your question bank in minutes',
+			'landing.ais.folioPoints.1' => 'Makes fresh variants of any question, with the changes marked',
+			'landing.ais.folioPoints.2' => 'Drafts marks and feedback. You check, tweak and release',
+			'landing.ais.folioPoints.3' => 'Writes report cards from the term’s real work',
+			'landing.ais.doodleTag' => 'A patient older classmate, any time',
+			'landing.ais.doodlePoints.0' => 'Gives a hint before it ever gives an answer',
+			'landing.ais.doodlePoints.1' => 'Asks what you tried, and starts from what you got right',
+			'landing.ais.doodlePoints.2' => 'Goes one step at a time, at your pace',
+			'landing.ais.doodlePoints.3' => 'Explains in the language you think in',
 			'landing.audience.teacher' => 'I\'m a teacher',
 			'landing.audience.student' => 'I\'m a student',
 			'landing.bento.banks.overline' => 'Question banks',
 			'landing.bento.banks.title' => 'Every question you\'ve ever set, ready to reuse',
-			'landing.bento.banks.body' => 'Sorted by class, chapter and difficulty. Search it, filter it, or let Zuro pick a balanced set.',
+			'landing.bento.banks.body' => 'Sorted by class, chapter and difficulty. Search it, filter it, or let Folio pick a balanced set.',
 			'landing.bento.banks.tags.0' => 'Ohm\'s law',
 			'landing.bento.banks.tags.1' => 'Refraction',
 			'landing.bento.banks.tags.2' => 'Lens formula',
@@ -17080,7 +17333,7 @@ extension on Translations {
 			'landing.bento.variants.resistance' => 'Resistance',
 			'landing.bento.variants.current' => 'Current',
 			'landing.bento.marking.overline' => 'Marking',
-			'landing.bento.marking.title' => 'Zuro drafts. You decide.',
+			'landing.bento.marking.title' => 'Folio drafts. You decide.',
 			'landing.bento.marking.body' => 'Feedback that starts with what went right.',
 			'landing.bento.reports.overline' => 'Reports',
 			'landing.bento.reports.title' => 'Report cards from real work',
@@ -17090,18 +17343,18 @@ extension on Translations {
 			'landing.bento.plans.topics.0' => 'Refraction, part 2',
 			'landing.bento.plans.topics.1' => 'The lens formula',
 			'landing.bento.plans.topics.2' => 'Unit test review',
-			'landing.chats.zuro.context' => 'Class 10 B · Physics',
-			'landing.chats.zuro.ask' => 'Make 3 variants of Q4 for tomorrow.',
-			'landing.chats.zuro.reply' => 'Done. I changed only the numbers, so the method stays the same.',
-			'landing.chats.zuro.keep' => 'Keep all three.',
-			'landing.chats.zuro.added' => 'Added to tomorrow\'s paper. That\'s 3 of 5 done.',
-			'landing.chats.pilo.context' => 'Physics · Ohm\'s law',
-			'landing.chats.pilo.stuck' => 'I don\'t get Q4.',
-			'landing.chats.pilo.slow' => 'Let\'s take it slowly. Which two values does the question give you?',
-			'landing.chats.pilo.values' => 'R = 12 Ω and I = 0.5 A',
-			'landing.chats.pilo.formula' => 'Right, both of them. Now, which formula links V, I and R?',
+			'landing.chats.folio.context' => 'Class 10 B · Physics',
+			'landing.chats.folio.ask' => 'Make 3 variants of Q4 for tomorrow.',
+			'landing.chats.folio.reply' => 'Done. I changed only the numbers, so the method stays the same.',
+			'landing.chats.folio.keep' => 'Keep all three.',
+			'landing.chats.folio.added' => 'Added to tomorrow\'s paper. That\'s 3 of 5 done.',
+			'landing.chats.doodle.context' => 'Physics · Ohm\'s law',
+			'landing.chats.doodle.stuck' => 'I don\'t get Q4.',
+			'landing.chats.doodle.slow' => 'Let\'s take it slowly. Which two values does the question give you?',
+			'landing.chats.doodle.values' => 'R = 12 Ω and I = 0.5 A',
+			'landing.chats.doodle.formula' => 'Right, both of them. Now, which formula links V, I and R?',
 			'landing.closing.title' => 'Give your evenings back.',
-			'landing.closing.lede' => 'Set up your first class in a few minutes. Bring your own questions, or start with Zuro.',
+			'landing.closing.lede' => 'Set up your first class in a few minutes. Bring your own questions, or start with Folio.',
 			'landing.closing.getStarted' => 'Get started',
 			'landing.closing.signIn' => 'Sign in',
 			'landing.desk.sheet.student' => 'Diya S. · Class 10 B',
@@ -17110,19 +17363,19 @@ extension on Translations {
 			'landing.desk.sheet.question' => ({required Object resistance, required Object current}) => 'A wire has resistance ${resistance} and carries ${current}. Find the voltage.',
 			'landing.desk.progress.title' => '2 of 5 done today',
 			'landing.desk.progress.line' => 'Then the evening is yours',
-			'landing.desk.zuro.line' => 'I made 3 variants of Q4 for 10 B. Keep, edit or discard?',
-			'landing.desk.zuro.chips.0' => 'Keep all',
-			'landing.desk.zuro.chips.1' => 'Edit',
-			'landing.desk.zuro.chips.2' => 'Discard',
-			'landing.desk.pilo.withStudent' => 'with Kabir · Q4',
-			'landing.desk.pilo.line' => 'What did you get for the current? Try I = V / R.',
+			'landing.desk.folio.line' => 'I made 3 variants of Q4 for 10 B. Keep, edit or discard?',
+			'landing.desk.folio.chips.0' => 'Keep all',
+			'landing.desk.folio.chips.1' => 'Edit',
+			'landing.desk.folio.chips.2' => 'Discard',
+			'landing.desk.doodle.withStudent' => 'with Kabir · Q4',
+			'landing.desk.doodle.line' => 'What did you get for the current? Try I = V / R.',
 			'landing.features.overline' => 'What it does',
 			'landing.features.title' => 'Everything between the lesson and the report card.',
 			'landing.footer.line' => 'Teaching is more than paperwork. Tarklo, read as तर्क लो: reason it out.',
 			'landing.footer.madeFor' => 'Made for teachers and students',
 			'landing.footer.productTitle' => 'Product',
-			'landing.footer.zuro' => 'Zuro for teachers',
-			'landing.footer.pilo' => 'Pilo for students',
+			'landing.footer.folio' => 'Folio for teachers',
+			'landing.footer.doodle' => 'Doodle for students',
 			'landing.footer.features' => 'What it does',
 			'landing.footer.how' => 'How it works',
 			'landing.footer.comingSoon' => 'Coming soon',
@@ -17134,9 +17387,7 @@ extension on Translations {
 			'landing.footer.help.helpCentre' => 'Help centre',
 			'landing.footer.help.privacy' => 'Privacy policy',
 			'landing.footer.help.terms' => 'Terms',
-			_ => null,
-		} ?? switch (path) {
-			'landing.hero.badge' => 'Meet Zuro and Pilo',
+			'landing.hero.badge' => 'Meet Folio and Doodle',
 			'landing.hero.eyebrow' => 'One classroom for teachers and students',
 			'landing.hero.headlineLead' => 'Teaching is more than ',
 			'landing.hero.headlineMark' => 'paperwork.',
@@ -17150,11 +17401,11 @@ extension on Translations {
 			'landing.how.overline' => 'How it works',
 			'landing.how.title' => 'Make it. Mark it. Watch them grow.',
 			'landing.how.steps.0.title' => 'Make',
-			'landing.how.steps.0.body' => 'Pick questions from your bank or ask Zuro. Variants keep every student honest without extra work.',
+			'landing.how.steps.0.body' => 'Pick questions from your bank or ask Folio. Variants keep every student honest without extra work.',
 			'landing.how.steps.1.title' => 'Mark',
-			'landing.how.steps.1.body' => 'Students submit on paper or on screen. Zuro drafts marks and feedback; you check and release.',
+			'landing.how.steps.1.body' => 'Students submit on paper or on screen. Folio drafts marks and feedback; you check and release.',
 			'landing.how.steps.2.title' => 'Grow',
-			'landing.how.steps.2.body' => 'Pilo picks up where each student got stuck, and you see who needs you before the next class.',
+			'landing.how.steps.2.body' => 'Doodle picks up where each student got stuck, and you see who needs you before the next class.',
 			'landing.marquee.jobs.0' => 'Question papers',
 			'landing.marquee.jobs.1' => 'Fresh variants',
 			'landing.marquee.jobs.2' => 'Marking and feedback',
@@ -17163,7 +17414,7 @@ extension on Translations {
 			'landing.marquee.jobs.5' => 'Lesson plans',
 			'landing.marquee.jobs.6' => 'Question banks',
 			'landing.marquee.jobs.7' => 'One-to-one tutoring',
-			'landing.nav.sections.ais' => 'Zuro and Pilo',
+			'landing.nav.sections.ais' => 'Folio and Doodle',
 			'landing.nav.sections.how' => 'How it works',
 			'landing.nav.sections.features' => 'What it does',
 			'landing.nav.sections.students' => 'For students',
@@ -17181,7 +17432,7 @@ extension on Translations {
 			'landing.studentDemo.reply.miss' => 'Not quite. Which formula links V, I and R?',
 			'landing.students.overline' => 'For students',
 			'landing.students.title' => 'One question at a time. No red badges.',
-			'landing.students.lede' => 'Student screens stay calm on purpose. Tap an answer to see how Pilo responds.',
+			'landing.students.lede' => 'Student screens stay calm on purpose. Tap an answer to see how Doodle responds.',
 			'landing.students.points.0' => 'One task per screen, with how long it takes',
 			'landing.students.points.1' => 'Feedback starts with what went right',
 			'landing.students.points.2' => '“Due Thursday”, never “overdue”',
@@ -17234,6 +17485,14 @@ extension on Translations {
 			'papers.errors.markReady' => 'The PDF is saved, but the paper couldn\'t be marked ready. Check your connection and try again.',
 			'papers.errors.loadBanks' => 'Couldn\'t load your question banks. Check your connection and try again.',
 			'papers.errors.loadPast' => 'Couldn\'t load past assignments. Check your connection and try again.',
+			'papers.folio.draftLine' => ({required Object marks}) => 'Want me to draft this paper? I\'ll pick questions from your banks to fit ${marks} marks, with a mix of easy, medium and hard.',
+			'papers.folio.draftNotConnected' => 'Folio isn\'t connected yet. This will work once the Folio service is live.',
+			'papers.folio.setBReady' => 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.',
+			'papers.folio.setBNotConnected' => 'Changing the numbers in Set B needs Folio, which isn\'t connected yet. This will work once the Folio service is live.',
+			'papers.folio.setBOffer' => 'Want a second set so neighbours get different papers? I\'ll reshuffle options and change the numbers.',
+			'papers.folio.draftButton' => 'Draft with Folio',
+			'papers.folio.setBButton' => 'Make Set B',
+			'papers.folio.makingSetB' => 'Making Set B…',
 			'papers.form.title' => 'New paper',
 			'papers.form.lead' => 'Set the basics. You can change anything later.',
 			'papers.form.titleLabel' => 'Title',
@@ -17241,8 +17500,8 @@ extension on Translations {
 			'papers.form.classLabel' => 'Class',
 			'papers.form.time' => 'Time (min)',
 			'papers.form.marks' => 'Total marks',
-			'papers.form.zuroTitle' => 'Let Zuro draft it',
-			'papers.form.zuroBody' => 'Zuro picks questions from your banks to fit the marks, with a mix of easy, medium and hard.',
+			'papers.form.folioTitle' => 'Let Folio draft it',
+			'papers.form.folioBody' => 'Folio picks questions from your banks to fit the marks, with a mix of easy, medium and hard.',
 			'papers.form.create' => 'Create paper',
 			'papers.form.creating' => 'Creating…',
 			'papers.form.titleMissing' => 'Give the paper a title.',
@@ -17321,14 +17580,6 @@ extension on Translations {
 			'papers.time.edited.now' => 'edited just now',
 			'papers.time.edited.yesterday' => 'edited yesterday',
 			'papers.time.edited.when' => ({required Object when}) => 'edited ${when}',
-			'papers.zuro.draftLine' => ({required Object marks}) => 'Want me to draft this paper? I\'ll pick questions from your banks to fit ${marks} marks, with a mix of easy, medium and hard.',
-			'papers.zuro.draftNotConnected' => 'Zuro isn\'t connected yet. This will work once the Zuro service is live.',
-			'papers.zuro.setBReady' => 'Set B is ready: the same questions and marks, with every option list in a new order. The answer key follows.',
-			'papers.zuro.setBNotConnected' => 'Changing the numbers in Set B needs Zuro, which isn\'t connected yet. This will work once the Zuro service is live.',
-			'papers.zuro.setBOffer' => 'Want a second set so neighbours get different papers? I\'ll reshuffle options and change the numbers.',
-			'papers.zuro.draftButton' => 'Draft with Zuro',
-			'papers.zuro.setBButton' => 'Make Set B',
-			'papers.zuro.makingSetB' => 'Making Set B…',
 			'reports.assignments.title' => 'Assignments',
 			'reports.assignments.sub' => 'Newest first',
 			'reports.assignments.empty' => 'No assignments yet',
@@ -17340,13 +17591,13 @@ extension on Translations {
 			'reports.assignments.noScore' => 'No score',
 			'reports.assignments.classPct' => ({required Object pct}) => 'class ${pct}',
 			'reports.chapters.title' => 'By chapter',
-			'reports.chapters.sub' => 'Average score. Click one to ask Zuro about it.',
+			'reports.chapters.sub' => 'Average score. Click one to ask Folio about it.',
 			'reports.chapters.emptyTitle' => 'No chapters yet',
 			'reports.chapters.emptyBody' => 'Chapters fill in as answers are marked.',
-			'reports.chapters.ask' => ({required Object name}) => 'Ask Zuro about ${name}',
+			'reports.chapters.ask' => ({required Object name}) => 'Ask Folio about ${name}',
 			'reports.chapters.paler' => 'Paler bars are under 60%.',
 			'reports.chapters.tip' => ({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name}: ${pct} over ${n} answer', other: '${name}: ${pct} over ${n} answers', ), 
-			'reports.chapters.rowLabel' => ({required Object name, required Object pct}) => '${name}, ${pct}. Ask Zuro about it',
+			'reports.chapters.rowLabel' => ({required Object name, required Object pct}) => '${name}, ${pct}. Ask Folio about it',
 			'reports.chapters.studentSub' => ({required Object name}) => 'Bar: ${name}. Line: the class.',
 			'reports.chapters.studentTip' => ({required Object name, required Object pct, required Object classPct}) => '${name}: ${pct} (class ${classPct})',
 			'reports.csv.title' => 'Tarklo report',
@@ -17397,6 +17648,8 @@ extension on Translations {
 			'reports.empty.showSixMonths' => 'Show the last 6 months',
 			'reports.errors.classes' => 'Couldn\'t load your classes. Check your connection and try again.',
 			'reports.errors.overview' => 'Couldn\'t load the report. Check your connection and try again.',
+			_ => null,
+		} ?? switch (path) {
 			'reports.errors.student' => 'Couldn\'t load this student\'s report. Check your connection and try again.',
 			'reports.errors.rosters' => 'Couldn\'t load your students. Check your connection and try again.',
 			'reports.errors.studentNotFound' => 'Couldn\'t find that student in your classes.',
@@ -17423,6 +17676,24 @@ extension on Translations {
 			'reports.filters.classes' => 'Classes',
 			'reports.filters.oneStudent' => 'One student',
 			'reports.filters.allClasses' => 'All classes',
+			'reports.folio.action' => 'Make a practice set',
+			'reports.folio.asking' => 'Asking Folio…',
+			'reports.folio.weakest' => 'Weakest chapter',
+			'reports.folio.focusOverline' => ({required Object name}) => 'Folio · ${name}',
+			'reports.folio.focusAll' => ({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name} averages ${pct} over ${n} answer. Folio can make a short practice set on it, easiest questions first.', other: '${name} averages ${pct} over ${n} answers. Folio can make a short practice set on it, easiest questions first.', ), 
+			'reports.folio.focusIn' => ({required num n, required Object name, required Object pct, required Object className}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name} averages ${pct} over ${n} answer in ${className}. Folio can make a short practice set on it, easiest questions first.', other: '${name} averages ${pct} over ${n} answers in ${className}. Folio can make a short practice set on it, easiest questions first.', ), 
+			'reports.folio.weakAll' => ({required Object name, required Object pct}) => 'Across your classes, ${name} is the weakest chapter at ${pct}. Folio can make a short practice set on it before the next test.',
+			'reports.folio.weakAllIn' => ({required Object name, required Object pct, required Object className}) => 'Across your classes, ${name} is the weakest chapter at ${pct} (${className}). Folio can make a short practice set on it before the next test.',
+			'reports.folio.weakIn' => ({required Object className, required Object name, required Object pct}) => 'In ${className}, ${name} is the weakest chapter at ${pct}. Folio can make a short practice set on it before the next test.',
+			'reports.folio.none' => 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.',
+			'reports.folio.studentRead' => ({required Object name}) => 'Folio\'s read on ${name}',
+			'reports.folio.studentBody' => ({required Object name}) => 'Folio\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.',
+			'reports.folio.reading' => ({required Object name}) => 'Folio is reading ${name}\'s report…',
+			'reports.folio.nextStep' => ({required Object text}) => 'Next: ${text}',
+			'reports.folio.openChat' => 'Open in Folio',
+			'reports.folio.unavailable' => 'Folio couldn\'t answer just now. Try again in a minute.',
+			'reports.folio.failed' => 'That didn\'t work. Try again.',
+			'reports.folio.retry' => 'Try again',
 			'reports.format.due.todayAt' => ({required Object time}) => 'Due today, ${time}',
 			'reports.format.due.tomorrowAt' => ({required Object time}) => 'Due tomorrow, ${time}',
 			'reports.format.due.closedYesterday' => 'Closed yesterday',
@@ -17511,22 +17782,22 @@ extension on Translations {
 			'reports.student.draftNote' => 'Draft a note to parents',
 			'reports.student.card' => 'Report card',
 			'reports.student.making' => 'Making it…',
-			'reports.student.drafting' => ({required Object name}) => 'Zuro is drafting a note about ${name}',
+			'reports.student.drafting' => ({required Object name}) => 'Folio is drafting a note about ${name}',
 			'reports.student.noteTitle' => 'Note for parents',
-			'reports.student.noteBody' => ({required Object name}) => 'Zuro drafts the note from ${name}\'s report; you edit it before it goes to the parent contact on ${name}\'s profile.',
+			'reports.student.noteBody' => ({required Object name}) => 'Folio drafts the note from ${name}\'s report; you edit it before it goes to the parent contact on ${name}\'s profile.',
 			'reports.student.onTimeOf' => ({required Object done, required Object total}) => '${done} of ${total}',
 			'reports.student.nothingDue' => 'Nothing due yet',
 			'reports.student.neverLate' => 'Never late',
 			'reports.student.late' => ({required Object n}) => '${n} late',
 			'reports.student.missing' => ({required Object n}) => '${n} missing',
 			'reports.student.classAverage' => ({required Object pct}) => 'Class average ${pct}',
-			'reports.student.pilo' => 'Practice with Pilo',
+			'reports.student.doodle' => 'Practice with Doodle',
 			'reports.student.notTracked' => 'Not tracked yet',
-			'reports.student.piloNote' => 'Minutes with Pilo show here once practice is tracked',
+			'reports.student.doodleNote' => 'Minutes with Doodle show here once practice is tracked',
 			'reports.student.standing' => 'Standing in class',
 			'reports.student.standingNone' => 'Not enough marks yet',
 			'reports.student.standingLine' => ({required Object rank, required Object total, required Object className}) => '${rank} of ${total} in ${className}, by average',
-			'reports.student.noteHint' => ({required Object name}) => 'Zuro wrote this from ${name}\'s report. Check it, then copy it into your message to the parents.',
+			'reports.student.noteHint' => ({required Object name}) => 'Folio wrote this from ${name}\'s report. Check it, then copy it into your message to the parents.',
 			'reports.student.copy' => 'Copy',
 			'reports.student.copied' => 'Note copied',
 			'reports.student.again' => 'Write again',
@@ -17541,7 +17812,7 @@ extension on Translations {
 			'reports.watchlist.avgLabel' => ({required num n, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Average ${pct}, down ${n} point', other: 'Average ${pct}, down ${n} points', ), 
 			'reports.watchlist.trendLabel' => ({required Object values}) => 'Trend ${values}',
 			'reports.watchlist.practice' => 'Practice set',
-			'reports.watchlist.working' => 'Zuro is on it',
+			'reports.watchlist.working' => 'Folio is on it',
 			'reports.watchlist.makePractice' => 'Make a practice set',
 			'reports.weekly.title' => 'Average over time',
 			'reports.weekly.sub' => 'Weekly average on marked work',
@@ -17567,24 +17838,6 @@ extension on Translations {
 			'reports.work.classShort' => 'Class',
 			'reports.work.handedLate' => 'Handed in late',
 			'reports.work.chart' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name}\'s scores on ${n} piece of work against the class average. Use the arrow keys to read each one.', other: '${name}\'s scores on ${n} pieces of work against the class average. Use the arrow keys to read each one.', ), 
-			'reports.zuro.action' => 'Make a practice set',
-			'reports.zuro.asking' => 'Asking Zuro…',
-			'reports.zuro.weakest' => 'Weakest chapter',
-			'reports.zuro.focusOverline' => ({required Object name}) => 'Zuro · ${name}',
-			'reports.zuro.focusAll' => ({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name} averages ${pct} over ${n} answer. Zuro can make a short practice set on it, easiest questions first.', other: '${name} averages ${pct} over ${n} answers. Zuro can make a short practice set on it, easiest questions first.', ), 
-			'reports.zuro.focusIn' => ({required num n, required Object name, required Object pct, required Object className}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name} averages ${pct} over ${n} answer in ${className}. Zuro can make a short practice set on it, easiest questions first.', other: '${name} averages ${pct} over ${n} answers in ${className}. Zuro can make a short practice set on it, easiest questions first.', ), 
-			'reports.zuro.weakAll' => ({required Object name, required Object pct}) => 'Across your classes, ${name} is the weakest chapter at ${pct}. Zuro can make a short practice set on it before the next test.',
-			'reports.zuro.weakAllIn' => ({required Object name, required Object pct, required Object className}) => 'Across your classes, ${name} is the weakest chapter at ${pct} (${className}). Zuro can make a short practice set on it before the next test.',
-			'reports.zuro.weakIn' => ({required Object className, required Object name, required Object pct}) => 'In ${className}, ${name} is the weakest chapter at ${pct}. Zuro can make a short practice set on it before the next test.',
-			'reports.zuro.none' => 'No chapter stands out yet. Once more answers are marked, the one to revisit shows here.',
-			'reports.zuro.studentRead' => ({required Object name}) => 'Zuro\'s read on ${name}',
-			'reports.zuro.studentBody' => ({required Object name}) => 'Zuro\'s read on ${name} goes here: what\'s going well, the chapter to work on, and a practice set to match.',
-			'reports.zuro.reading' => ({required Object name}) => 'Zuro is reading ${name}\'s report…',
-			'reports.zuro.nextStep' => ({required Object text}) => 'Next: ${text}',
-			'reports.zuro.openChat' => 'Open in Zuro',
-			'reports.zuro.unavailable' => 'Zuro couldn\'t answer just now. Try again in a minute.',
-			'reports.zuro.failed' => 'That didn\'t work. Try again.',
-			'reports.zuro.retry' => 'Try again',
 			'shell.account.account' => 'Account',
 			'shell.account.profile' => 'Profile and settings',
 			'shell.account.myProgress' => 'My progress',
@@ -17618,14 +17871,14 @@ extension on Translations {
 			'shell.notifications.tabs.all' => 'All',
 			'shell.notifications.tabs.needsYou' => 'Needs you',
 			'shell.notifications.tabs.toDo' => 'To do',
-			'shell.notifications.tabs.fromZuro' => 'From Zuro',
-			'shell.notifications.tabs.fromPilo' => 'From Pilo',
+			'shell.notifications.tabs.fromFolio' => 'From Folio',
+			'shell.notifications.tabs.fromDoodle' => 'From Doodle',
 			'shell.notifications.groups.today' => 'Today',
 			'shell.notifications.groups.yesterday' => 'Yesterday',
 			'shell.notifications.groups.earlier' => 'Earlier',
 			'shell.notifications.retry' => 'Try again',
-			'shell.notifications.emptyTeacher' => 'Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.',
-			'shell.notifications.emptyStudent' => 'Nothing new. Pilo will tell you when your teacher replies or marks come back.',
+			'shell.notifications.emptyTeacher' => 'Nothing needs you right now. Folio will tap you when marks are drafted or students get stuck.',
+			'shell.notifications.emptyStudent' => 'Nothing new. Doodle will tell you when your teacher replies or marks come back.',
 			'shell.notifications.emptyTab' => 'Nothing here',
 			'shell.notifications.emptyTabBody' => 'Nothing in this list right now.',
 			'shell.notifications.older' => 'See older',
@@ -17648,12 +17901,10 @@ extension on Translations {
 			'shell.notifications.actions.seeMarks' => 'See marks',
 			'shell.notifications.actions.openWork' => 'Open',
 			'shell.notificationsHelp.back' => 'Back to notifications',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.teacherIntro' => 'Each kind of notification has its own colour, so you can tell at a glance what it is before you read it.',
 			'shell.notificationsHelp.studentIntro' => 'Each kind has its own colour, so you can tell at a glance what it is.',
-			'shell.notificationsHelp.zuro' => 'Zuro',
-			'shell.notificationsHelp.zuroBody' => 'Practice sets and drafts Zuro finished. Open it to review; nothing is applied on its own.',
+			'shell.notificationsHelp.folio' => 'Folio',
+			'shell.notificationsHelp.folioBody' => 'Practice sets and drafts Folio finished. Open it to review; nothing is applied on its own.',
 			'shell.notificationsHelp.needsYou' => 'Needs you',
 			'shell.notificationsHelp.needsYouBody' => 'Students\' doubts and follow-ups. These sit under Needs you.',
 			'shell.notificationsHelp.workIn' => 'Work in',
@@ -17662,8 +17913,8 @@ extension on Translations {
 			'shell.notificationsHelp.scheduleBody' => 'Reminders, deadlines and marks going out.',
 			'shell.notificationsHelp.activity' => 'Class activity',
 			'shell.notificationsHelp.activityBody' => 'Posts, joins and everything else.',
-			'shell.notificationsHelp.pilo' => 'Pilo',
-			'shell.notificationsHelp.piloBody' => 'Practice and help from Pilo. Never a nag.',
+			'shell.notificationsHelp.doodle' => 'Doodle',
+			'shell.notificationsHelp.doodleBody' => 'Practice and help from Doodle. Never a nag.',
 			'shell.notificationsHelp.teachers' => 'Teachers',
 			'shell.notificationsHelp.teachersBody' => 'Replies to your doubts and new homework.',
 			'shell.notificationsHelp.goodNews' => 'Good news',
@@ -17745,8 +17996,8 @@ extension on Translations {
 			'student.classes.materials.emptyBody' => 'Notes, videos and links from your teacher show up here.',
 			'student.classes.materials.open' => 'Open',
 			'student.classes.materials.opening' => 'Opening…',
-			'student.classes.materials.askPilo' => 'Ask Pilo about it',
-			'student.classes.materials.piloOff' => ({required Object title}) => 'Pilo isn\'t connected yet, so it can\'t talk you through ${title}. Your teacher can still help: ask them from Doubts.',
+			'student.classes.materials.askDoodle' => 'Ask Doodle about it',
+			'student.classes.materials.doodleOff' => ({required Object title}) => 'Doodle isn\'t connected yet, so it can\'t talk you through ${title}. Your teacher can still help: ask them from Doubts.',
 			'student.classes.materials.kindFile' => 'File',
 			'student.classes.materials.kindPdf' => 'PDF',
 			'student.classes.materials.kindImage' => 'Image',
@@ -17766,7 +18017,7 @@ extension on Translations {
 			'student.classes.people.classmates' => 'Classmates',
 			'student.classes.people.noClassmates' => 'No classmates yet.',
 			'student.classes.people.you' => '(you)',
-			'student.classes.people.privacy' => 'Classmates see your first name only. Your marks and Pilo chats are private.',
+			'student.classes.people.privacy' => 'Classmates see your first name only. Your marks and Doodle chats are private.',
 			'student.classes.status.todo' => 'To do',
 			'student.classes.status.started' => 'Started',
 			'student.classes.status.startedOf' => ({required Object done, required Object total}) => 'Started · ${done} of ${total}',
@@ -17803,10 +18054,156 @@ extension on Translations {
 			'student.classes.waiting.one' => ({required Object title}) => '${title} is waiting.',
 			'student.classes.waiting.oneDue' => ({required Object title, required Object due}) => '${title} is waiting, ${due}.',
 			'student.classes.waiting.more' => ({required Object n}) => '${n} more after that.',
+			'student.doodle.chats.empty' => 'No chats yet. What you ask Doodle shows up here.',
+			'student.doodle.chats.newChat' => 'New chat',
+			'student.doodle.chats.groups.today' => 'Today',
+			'student.doodle.chats.groups.yesterday' => 'Yesterday',
+			'student.doodle.chats.groups.earlier' => 'Earlier',
+			'student.doodle.chats.untitledVoice' => 'Talk with Doodle',
+			'student.doodle.chats.untitledChat' => 'Chat with Doodle',
+			'student.doodle.chats.talkWhen' => ({required Object when}) => 'Talk · ${when}',
+			'student.doodle.composer.close' => 'Close',
+			'student.doodle.composer.addPhoto' => 'Add a photo',
+			'student.doodle.composer.hint' => 'Ask Doodle, in any language',
+			'student.doodle.composer.talk' => 'Talk',
+			'student.doodle.composer.footer' => 'Doodle gives hints, not answers. It asks before passing anything to your teacher.',
+			'student.doodle.composer.sendTip' => 'Send (Enter)',
+			'student.doodle.composer.send' => 'Send',
+			'student.doodle.connection.reply' => 'Doodle isn\'t connected yet, so it can\'t reply. Your message is saved here. If you\'re stuck now, ask your teacher from Doubts.',
+			'student.doodle.connection.photo' => 'Doodle reads photos of your working once it\'s connected. For now, type where you got stuck, or ask your teacher from Doubts.',
+			'student.doodle.connection.voice' => 'Talking to Doodle works once Doodle is connected. For now, type your question, or ask your teacher from Doubts.',
+			'student.doodle.connection.sets' => 'Doodle can make practice sets from the marks you lost once it is connected.',
+			'student.doodle.connection.question' => 'Doodle isn\'t connected yet, so it can\'t reply. Your message is saved. You can ask your teacher instead.',
+			'student.doodle.connection.voicePane' => 'Doodle\'s voice isn\'t connected yet, so it can\'t listen or speak. Use Chat to save your questions, or ask your teacher.',
+			'student.doodle.conversation.opening' => 'Opening your chat…',
+			'student.doodle.conversation.hints' => 'Hints, not answers',
+			'student.doodle.conversation.goToQuestion' => 'Go to the question',
+			'student.doodle.conversation.talkInstead' => 'Talk instead',
+			'student.doodle.conversation.helloTitle' => 'What are we learning today?',
+			'student.doodle.conversation.helloTitleName' => ({required Object name}) => 'What are we learning, ${name}?',
+			'student.doodle.conversation.helloSub' => 'Ask about your homework, a chapter, or something you got wrong.',
+			'student.doodle.conversation.empty' => 'Nothing in this chat yet. Ask Doodle below.',
+			'student.doodle.conversation.hint' => ({required Object hint}) => 'Hint ${hint}',
+			'student.doodle.conversation.thinking' => 'Doodle is thinking',
+			'student.doodle.errors.chats' => 'Couldn\'t load your chats. Check your connection and try again.',
+			'student.doodle.errors.thread' => 'Couldn\'t open this chat. Check your connection and try again.',
+			'student.doodle.errors.chatMissing' => 'This chat isn\'t here any more.',
+			'student.doodle.errors.send' => 'Couldn\'t send your message. Check your connection and try again.',
+			'student.doodle.errors.context' => 'Couldn\'t load your practice sets. Check your connection and try again.',
+			'student.doodle.errors.question' => 'Couldn\'t load this question. Check your connection and try again.',
+			'student.doodle.errors.questionMissing' => 'This question isn\'t here any more.',
+			'student.doodle.errors.sendFailed' => 'Couldn\'t send that. Check your connection and try again.',
+			'student.doodle.errors.doubt' => 'Couldn\'t send it to your teacher. Check your connection and try again.',
+			'student.doodle.errors.photo' => 'Couldn\'t add the photo. Check your connection and try again.',
+			'student.doodle.errors.writeQuestion' => 'Write what you want to ask.',
+			'student.doodle.escalation.sent' => 'Sent to your teacher',
+			'student.doodle.escalation.canHelp' => 'Your teacher can help with this',
+			'student.doodle.escalation.sending' => 'Sending…',
+			'student.doodle.escalation.sendMine' => 'Send to my teacher',
+			'student.doodle.escalation.askDoubts' => 'Ask in Doubts',
+			'student.doodle.escalation.notNow' => 'Not now',
+			'student.doodle.escalation.failed' => 'Couldn\'t send it. Try again.',
+			'student.doodle.escalation.openDoubts' => 'Open My doubts',
+			'student.doodle.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} question', other: '${n} questions', ), 
+			'student.doodle.format.afterDoubt' => 'after your doubt',
+			'student.doodle.format.handedIn' => 'Handed in',
+			'student.doodle.page.chatsTitle' => 'Your chats',
+			'student.doodle.page.chatsSub' => 'Typed and spoken, with what came of each',
+			'student.doodle.page.sideTitle' => 'Practice and Doodle',
+			'student.doodle.page.sideSub' => 'Practice sets, your time today and how Doodle works',
+			'student.doodle.page.sideButton' => 'Practice sets and how Doodle works',
+			'student.doodle.question.chat.askAbout' => 'Ask Doodle about this question.',
+			'student.doodle.question.chat.hintsNot' => 'Doodle gives hints, not answers.',
+			'student.doodle.question.chat.thinking' => 'Doodle is thinking',
+			'student.doodle.question.chat.canHelp' => ({required Object teacher}) => '${teacher} can help with this',
+			'student.doodle.question.chat.canHelpYours' => 'Your teacher can help with this',
+			'student.doodle.question.chat.ask' => ({required Object teacher}) => 'Ask ${teacher}',
+			'student.doodle.question.chat.askYours' => 'Ask Your teacher',
+			'student.doodle.question.chat.notNow' => 'Not now',
+			'student.doodle.question.chat.hint' => ({required Object hint}) => 'hint ${hint}',
+			'student.doodle.question.chat.input' => 'Doodle se poocho…',
+			'student.doodle.question.chat.sendToDoodle' => 'Send to Doodle',
+			'student.doodle.question.chat.quick.hint' => 'Ek aur hint',
+			'student.doodle.question.chat.quick.why' => 'Yeh kyun?',
+			'student.doodle.question.chat.quick.ask' => 'Teacher se poochna hai',
+			'student.doodle.question.handoff.yourQuestion' => 'Your question',
+			'student.doodle.question.handoff.ask' => ({required Object teacher}) => 'What do you want to ask ${teacher}?',
+			'student.doodle.question.handoff.askYours' => 'What do you want to ask Your teacher?',
+			'student.doodle.question.handoff.doodleAdds' => 'Doodle adds',
+			'student.doodle.question.handoff.share' => 'Share my chat with Doodle for this question',
+			'student.doodle.question.handoff.nothingToShare' => 'Nothing to share yet.',
+			'student.doodle.question.handoff.sendTo' => ({required Object teacher}) => 'Send to ${teacher}',
+			'student.doodle.question.handoff.sendToYours' => 'Send to Your teacher',
+			'student.doodle.question.handoff.sending' => 'Sending…',
+			'student.doodle.question.handoff.notNow' => 'Not now',
+			'student.doodle.question.handoff.replied' => ({required Object teacher}) => '${teacher} replied. Read it below.',
+			'student.doodle.question.handoff.repliedYours' => 'Your teacher replied. Read it below.',
+			'student.doodle.question.handoff.sent' => ({required Object teacher}) => 'Sent to ${teacher}. Their reply shows up here.',
+			'student.doodle.question.handoff.sentYours' => 'Sent to Your teacher. Their reply shows up here.',
+			'student.doodle.question.handoff.tryNext' => 'Try the next question meanwhile',
+			'student.doodle.question.note.answerSoFar' => ({required Object summary}) => 'Answer so far: ${summary}',
+			'student.doodle.question.note.photo' => 'With a photo of the working',
+			'student.doodle.question.note.hints' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Had ${n} hint from Doodle', other: 'Had ${n} hints from Doodle', ), 
+			'student.doodle.question.page.opening' => 'Opening the question…',
+			'student.doodle.question.page.hints' => 'Hints, not answers',
+			'student.doodle.question.page.tapTalk' => 'Tap the mic and talk',
+			'student.doodle.question.page.chatTab' => 'Chat',
+			'student.doodle.question.page.voiceTab' => 'Voice',
+			'student.doodle.question.side.back' => 'Back to the work',
+			'student.doodle.question.side.readOnly' => ({required Object teacher}) => 'Handed in, so this answer stays as it is. Doodle and ${teacher} can still help you understand it.',
+			'student.doodle.question.side.readOnlyYours' => 'Handed in, so this answer stays as it is. Doodle and Your teacher can still help you understand it.',
+			'student.doodle.question.side.check' => 'Check',
+			'student.doodle.question.side.saved' => 'Saved. Doodle will check it once it’s connected.',
+			'student.doodle.question.side.saveFailed' => 'Couldn\'t save your answer. Check your connection and try again.',
+			'student.doodle.question.side.working' => 'Your working',
+			'student.doodle.question.side.workingAsked' => ({required Object teacher}) => '${teacher} asks for your working on this one. Doodle reads it to see where you are.',
+			'student.doodle.question.side.workingAskedYours' => 'Your teacher asks for your working on this one. Doodle reads it to see where you are.',
+			'student.doodle.question.side.workingOptional' => ({required Object teacher}) => 'Optional. Doodle reads it to see where you are, and ${teacher} sees it if you ask.',
+			'student.doodle.question.side.workingOptionalYours' => 'Optional. Doodle reads it to see where you are, and Your teacher sees it if you ask.',
+			'student.doodle.question.side.noPhoto' => 'No photo of your working.',
+			'student.doodle.question.side.step' => ({required Object number}) => 'Question ${number}',
+			_ => null,
+		} ?? switch (path) {
+			'student.doodle.question.side.stepDone' => ', done',
+			'student.doodle.question.side.stepCurrent' => ', current',
+			'student.doodle.question.side.yourTeacher' => 'Your teacher',
+			'student.doodle.question.voice.title' => 'Talk it through with Doodle',
+			'student.doodle.question.voice.body' => 'In any language. Doodle reads your working, gives a hint at a time, and reads your answer back before anything is submitted.',
+			'student.doodle.question.voice.useChat' => 'Use Chat instead',
+			'student.doodle.question.voice.tried' => 'Doodle can\'t listen yet. Nothing was recorded or sent.',
+			'student.doodle.question.voice.prompt' => 'Tap to talk, in any language. Nothing is submitted without your yes.',
+			'student.doodle.question.voice.mic' => 'Talk to Doodle',
+			'student.doodle.side.setsTitle' => 'Practice sets',
+			'student.doodle.side.setsSub' => 'From your teachers, sent for you.',
+			'student.doodle.side.setsEmpty' => 'No practice sets from your teachers right now.',
+			'student.doodle.side.today' => 'Today',
+			'student.doodle.side.notTracked' => 'Not tracked yet',
+			'student.doodle.side.todayHelp' => 'Your minutes with Doodle, against your school\'s daily limit, show here once Doodle is connected.',
+			'student.doodle.side.how' => 'How Doodle works',
+			'student.doodle.side.rules.0' => 'On homework, Doodle gives hints and asks questions. It doesn\'t give answers.',
+			'student.doodle.side.rules.1' => 'In a test, Doodle is off if your teacher says so.',
+			'student.doodle.side.rules.2' => 'When hints aren\'t enough, Doodle offers to pass your doubt to your teacher. Nothing goes without your OK.',
+			'student.doodle.side.rules.3' => 'Your chats are private. A teacher only sees one if you share it with a doubt.',
+			'student.doodle.side.from' => ({required Object teacher}) => 'From ${teacher}',
+			'student.doodle.side.fromYours' => 'From your teacher',
+			'student.doodle.side.resume' => 'Continue',
+			'student.doodle.side.start' => 'Start',
+			'student.doodle.suggestions.lostTitle' => ({required Object title}) => 'Go over what I lost in ${title}',
+			'student.doodle.suggestions.lostDetail' => ({required Object score, required Object total}) => 'You got ${score} of ${total}',
+			'student.doodle.suggestions.lostPrompt' => ({required Object title}) => 'Help me understand the marks I lost in ${title}.',
+			'student.doodle.suggestions.reviseTitle' => ({required Object title}) => 'Revise for ${title}',
+			'student.doodle.suggestions.revisePrompt' => ({required Object title}) => 'Help me revise for ${title}.',
+			'student.doodle.suggestions.finishTitle' => ({required Object title}) => 'Help me finish ${title}',
+			'student.doodle.suggestions.startTitle' => ({required Object title}) => 'Help me start ${title}',
+			'student.doodle.suggestions.finishPrompt' => ({required Object title}) => 'Help me finish ${title}. Give me a hint, not the answer.',
+			'student.doodle.suggestions.startPrompt' => ({required Object title}) => 'Help me start ${title}. Give me a hint, not the answer.',
+			'student.doodle.suggestions.explainTitle' => 'Explain something from class',
+			'student.doodle.suggestions.explainDetail' => 'Any chapter, in your language',
+			'student.doodle.suggestions.explainPrompt' => 'Can you explain this from class in simple words: ',
 			'student.doubts.actions.thanks' => 'Thanks, got it',
 			'student.doubts.actions.saving' => 'Saving…',
 			'student.doubts.actions.stillConfused' => 'Still confused',
-			'student.doubts.actions.tryAgain' => 'Try it again with Pilo',
+			'student.doubts.actions.tryAgain' => 'Try it again with Doodle',
 			'student.doubts.actions.addDetail' => ({required Object teacher}) => 'Add more detail for ${teacher}',
 			'student.doubts.actions.addDetailYours' => 'Add more detail for your teacher',
 			'student.doubts.actions.reply' => ({required Object teacher}) => 'Reply to ${teacher}',
@@ -17826,10 +18223,10 @@ extension on Translations {
 			'student.doubts.list.solvedTab' => 'Solved',
 			'student.doubts.list.loading' => 'Loading your doubts…',
 			'student.doubts.list.openTitle' => 'Nothing open',
-			'student.doubts.list.openBody' => 'When Pilo passes a doubt to your teacher, it shows up here with their reply.',
+			'student.doubts.list.openBody' => 'When Doodle passes a doubt to your teacher, it shows up here with their reply.',
 			'student.doubts.list.solvedTitle' => 'Nothing solved yet',
 			'student.doubts.list.solvedBody' => 'Doubts you mark as solved move here.',
-			'student.doubts.list.foot' => 'Ask Pilo first. If hints aren\'t enough, Pilo offers to pass your doubt on, with where you got stuck. Only that teacher sees it.',
+			'student.doubts.list.foot' => 'Ask Doodle first. If hints aren\'t enough, Doodle offers to pass your doubt on, with where you got stuck. Only that teacher sees it.',
 			'student.doubts.notes.waiting' => ({required Object teacher}) => 'Waiting for ${teacher}. You get a notification when they reply.',
 			'student.doubts.notes.waitingYours' => 'Waiting for your teacher. You get a notification when they reply.',
 			'student.doubts.notes.sent' => ({required Object teacher}) => 'Sent to ${teacher}. You get a notification when they reply.',
@@ -17837,8 +18234,8 @@ extension on Translations {
 			'student.doubts.notes.inClass' => ({required Object teacher}) => '${teacher} will go over this in class.',
 			'student.doubts.notes.inClassYours' => 'your teacher will go over this in class.',
 			'student.doubts.page.title' => 'My doubts',
-			'student.doubts.page.subtitle' => 'Questions Pilo passed to your teachers, and their replies.',
-			'student.doubts.page.askPilo' => 'Ask Pilo first',
+			'student.doubts.page.subtitle' => 'Questions Doodle passed to your teachers, and their replies.',
+			'student.doubts.page.askDoodle' => 'Ask Doodle first',
 			'student.doubts.status.waiting' => 'Waiting',
 			'student.doubts.status.answered' => 'Answered',
 			'student.doubts.status.inClass' => 'In class',
@@ -17850,12 +18247,12 @@ extension on Translations {
 			'student.doubts.thread.theQuestion' => 'The question',
 			'student.doubts.thread.opening' => 'Opening the doubt…',
 			'student.doubts.thread.noneTitle' => 'No doubt open',
-			'student.doubts.thread.noneBody' => 'Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.',
+			'student.doubts.thread.noneBody' => 'Stuck on something? Ask Doodle first. If hints are not enough, Doodle can pass it to your teacher.',
 			'student.doubts.thread.nonePick' => 'Pick one from the list to see the replies.',
-			'student.doubts.thread.openChat' => 'Open your chat with Pilo',
+			'student.doubts.thread.openChat' => 'Open your chat with Doodle',
 			'student.doubts.thread.sending' => 'Sending…',
-			'student.doubts.thread.piloAdded' => ({required Object teacher}) => ' added, for ${teacher}',
-			'student.doubts.thread.piloAddedYours' => ' added, for your teacher',
+			'student.doubts.thread.doodleAdded' => ({required Object teacher}) => ' added, for ${teacher}',
+			'student.doubts.thread.doodleAddedYours' => ' added, for your teacher',
 			'student.doubts.toasts.sent' => ({required Object teacher}) => 'Sent to ${teacher}',
 			'student.doubts.toasts.sentYours' => 'Sent to your teacher',
 			'student.doubts.toasts.solved' => 'Marked as solved',
@@ -17864,7 +18261,7 @@ extension on Translations {
 			'student.doubts.where.aboutMarkOf' => ({required Object base}) => '${base} · about a mark',
 			'student.doubts.where.moreTime' => 'Asked for more time',
 			'student.doubts.where.moreTimeFor' => ({required Object title}) => 'More time for ${title}',
-			'student.doubts.where.fromPilo' => 'From a chat with Pilo',
+			'student.doubts.where.fromDoodle' => 'From a chat with Doodle',
 			'student.doubts.where.notHomework' => 'Not from homework',
 			'student.doubts.where.todayAt' => ({required Object time}) => 'Today, ${time}',
 			'student.doubts.where.yesterday' => 'Yesterday',
@@ -17905,9 +18302,9 @@ extension on Translations {
 			'student.homework.detail.notes.yourTeacherCap' => 'Your teacher',
 			'student.homework.detail.notes.from' => ({required Object teacher}) => 'From ${teacher}',
 			'student.homework.detail.notes.noteFrom' => ({required Object teacher}) => 'Note from ${teacher}',
-			'student.homework.detail.notes.piloOn' => 'Pilo can help with hints on this. It won’t give answers.',
-			'student.homework.detail.notes.piloOffTest' => 'Pilo is off for this test.',
-			'student.homework.detail.notes.piloOff' => 'Pilo is off for this one.',
+			'student.homework.detail.notes.doodleOn' => 'Doodle can help with hints on this. It won’t give answers.',
+			'student.homework.detail.notes.doodleOffTest' => 'Doodle is off for this test.',
+			'student.homework.detail.notes.doodleOff' => 'Doodle is off for this one.',
 			'student.homework.empty.todoTitle' => 'Nothing to do right now.',
 			'student.homework.empty.todoBody' => 'New homework from your teachers shows up here.',
 			'student.homework.empty.doneTitle' => 'Nothing handed in yet.',
@@ -17948,157 +18345,13 @@ extension on Translations {
 			'student.homework.week.label.dayToday' => ({required Object date, required Object what}) => '${date}, today: ${what}',
 			'student.homework.week.label.nothing' => 'nothing due',
 			'student.homework.week.label.some' => ({required Object count, required Object names}) => '${count} due, ${names}',
-			'student.pilo.chats.empty' => 'No chats yet. What you ask Pilo shows up here.',
-			'student.pilo.chats.newChat' => 'New chat',
-			'student.pilo.chats.groups.today' => 'Today',
-			'student.pilo.chats.groups.yesterday' => 'Yesterday',
-			'student.pilo.chats.groups.earlier' => 'Earlier',
-			'student.pilo.chats.untitledVoice' => 'Talk with Pilo',
-			'student.pilo.chats.untitledChat' => 'Chat with Pilo',
-			'student.pilo.chats.talkWhen' => ({required Object when}) => 'Talk · ${when}',
-			'student.pilo.composer.close' => 'Close',
-			'student.pilo.composer.addPhoto' => 'Add a photo',
-			'student.pilo.composer.hint' => 'Ask Pilo, in any language',
-			'student.pilo.composer.talk' => 'Talk',
-			'student.pilo.composer.footer' => 'Pilo gives hints, not answers. It asks before passing anything to your teacher.',
-			'student.pilo.composer.sendTip' => 'Send (Enter)',
-			'student.pilo.composer.send' => 'Send',
-			'student.pilo.connection.reply' => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved here. If you\'re stuck now, ask your teacher from Doubts.',
-			'student.pilo.connection.photo' => 'Pilo reads photos of your working once it\'s connected. For now, type where you got stuck, or ask your teacher from Doubts.',
-			'student.pilo.connection.voice' => 'Talking to Pilo works once Pilo is connected. For now, type your question, or ask your teacher from Doubts.',
-			'student.pilo.connection.sets' => 'Pilo can make practice sets from the marks you lost once it is connected.',
-			'student.pilo.connection.question' => 'Pilo isn\'t connected yet, so it can\'t reply. Your message is saved. You can ask your teacher instead.',
-			'student.pilo.connection.voicePane' => 'Pilo\'s voice isn\'t connected yet, so it can\'t listen or speak. Use Chat to save your questions, or ask your teacher.',
-			'student.pilo.conversation.opening' => 'Opening your chat…',
-			'student.pilo.conversation.hints' => 'Hints, not answers',
-			'student.pilo.conversation.goToQuestion' => 'Go to the question',
-			'student.pilo.conversation.talkInstead' => 'Talk instead',
-			'student.pilo.conversation.helloTitle' => 'What are we learning today?',
-			'student.pilo.conversation.helloTitleName' => ({required Object name}) => 'What are we learning, ${name}?',
-			'student.pilo.conversation.helloSub' => 'Ask about your homework, a chapter, or something you got wrong.',
-			'student.pilo.conversation.empty' => 'Nothing in this chat yet. Ask Pilo below.',
-			'student.pilo.conversation.hint' => ({required Object hint}) => 'Hint ${hint}',
-			'student.pilo.conversation.thinking' => 'Pilo is thinking',
-			'student.pilo.errors.chats' => 'Couldn\'t load your chats. Check your connection and try again.',
-			'student.pilo.errors.thread' => 'Couldn\'t open this chat. Check your connection and try again.',
-			'student.pilo.errors.chatMissing' => 'This chat isn\'t here any more.',
-			'student.pilo.errors.send' => 'Couldn\'t send your message. Check your connection and try again.',
-			'student.pilo.errors.context' => 'Couldn\'t load your practice sets. Check your connection and try again.',
-			'student.pilo.errors.question' => 'Couldn\'t load this question. Check your connection and try again.',
-			'student.pilo.errors.questionMissing' => 'This question isn\'t here any more.',
-			'student.pilo.errors.sendFailed' => 'Couldn\'t send that. Check your connection and try again.',
-			'student.pilo.errors.doubt' => 'Couldn\'t send it to your teacher. Check your connection and try again.',
-			'student.pilo.errors.photo' => 'Couldn\'t add the photo. Check your connection and try again.',
-			'student.pilo.errors.writeQuestion' => 'Write what you want to ask.',
-			'student.pilo.escalation.sent' => 'Sent to your teacher',
-			'student.pilo.escalation.canHelp' => 'Your teacher can help with this',
-			'student.pilo.escalation.sending' => 'Sending…',
-			'student.pilo.escalation.sendMine' => 'Send to my teacher',
-			'student.pilo.escalation.askDoubts' => 'Ask in Doubts',
-			'student.pilo.escalation.notNow' => 'Not now',
-			'student.pilo.escalation.failed' => 'Couldn\'t send it. Try again.',
-			'student.pilo.escalation.openDoubts' => 'Open My doubts',
-			'student.pilo.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} question', other: '${n} questions', ), 
-			'student.pilo.format.afterDoubt' => 'after your doubt',
-			'student.pilo.format.handedIn' => 'Handed in',
-			'student.pilo.page.chatsTitle' => 'Your chats',
-			'student.pilo.page.chatsSub' => 'Typed and spoken, with what came of each',
-			'student.pilo.page.sideTitle' => 'Practice and Pilo',
-			'student.pilo.page.sideSub' => 'Practice sets, your time today and how Pilo works',
-			'student.pilo.page.sideButton' => 'Practice sets and how Pilo works',
-			'student.pilo.question.chat.askAbout' => 'Ask Pilo about this question.',
-			'student.pilo.question.chat.hintsNot' => 'Pilo gives hints, not answers.',
-			'student.pilo.question.chat.thinking' => 'Pilo is thinking',
-			'student.pilo.question.chat.canHelp' => ({required Object teacher}) => '${teacher} can help with this',
-			'student.pilo.question.chat.canHelpYours' => 'Your teacher can help with this',
-			'student.pilo.question.chat.ask' => ({required Object teacher}) => 'Ask ${teacher}',
-			'student.pilo.question.chat.askYours' => 'Ask Your teacher',
-			'student.pilo.question.chat.notNow' => 'Not now',
-			'student.pilo.question.chat.hint' => ({required Object hint}) => 'hint ${hint}',
-			'student.pilo.question.chat.input' => 'Pilo se poocho…',
-			'student.pilo.question.chat.sendToPilo' => 'Send to Pilo',
-			'student.pilo.question.chat.quick.hint' => 'Ek aur hint',
-			'student.pilo.question.chat.quick.why' => 'Yeh kyun?',
-			'student.pilo.question.chat.quick.ask' => 'Teacher se poochna hai',
-			'student.pilo.question.handoff.yourQuestion' => 'Your question',
-			'student.pilo.question.handoff.ask' => ({required Object teacher}) => 'What do you want to ask ${teacher}?',
-			'student.pilo.question.handoff.askYours' => 'What do you want to ask Your teacher?',
-			'student.pilo.question.handoff.piloAdds' => 'Pilo adds',
-			'student.pilo.question.handoff.share' => 'Share my chat with Pilo for this question',
-			'student.pilo.question.handoff.nothingToShare' => 'Nothing to share yet.',
-			'student.pilo.question.handoff.sendTo' => ({required Object teacher}) => 'Send to ${teacher}',
-			'student.pilo.question.handoff.sendToYours' => 'Send to Your teacher',
-			'student.pilo.question.handoff.sending' => 'Sending…',
-			'student.pilo.question.handoff.notNow' => 'Not now',
-			'student.pilo.question.handoff.replied' => ({required Object teacher}) => '${teacher} replied. Read it below.',
-			'student.pilo.question.handoff.repliedYours' => 'Your teacher replied. Read it below.',
-			'student.pilo.question.handoff.sent' => ({required Object teacher}) => 'Sent to ${teacher}. Their reply shows up here.',
-			'student.pilo.question.handoff.sentYours' => 'Sent to Your teacher. Their reply shows up here.',
-			'student.pilo.question.handoff.tryNext' => 'Try the next question meanwhile',
-			'student.pilo.question.note.answerSoFar' => ({required Object summary}) => 'Answer so far: ${summary}',
-			'student.pilo.question.note.photo' => 'With a photo of the working',
-			'student.pilo.question.note.hints' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Had ${n} hint from Pilo', other: 'Had ${n} hints from Pilo', ), 
-			'student.pilo.question.page.opening' => 'Opening the question…',
-			'student.pilo.question.page.hints' => 'Hints, not answers',
-			'student.pilo.question.page.tapTalk' => 'Tap the mic and talk',
-			'student.pilo.question.page.chatTab' => 'Chat',
-			'student.pilo.question.page.voiceTab' => 'Voice',
-			'student.pilo.question.side.back' => 'Back to the work',
-			'student.pilo.question.side.readOnly' => ({required Object teacher}) => 'Handed in, so this answer stays as it is. Pilo and ${teacher} can still help you understand it.',
-			'student.pilo.question.side.readOnlyYours' => 'Handed in, so this answer stays as it is. Pilo and Your teacher can still help you understand it.',
-			'student.pilo.question.side.check' => 'Check',
-			'student.pilo.question.side.saved' => 'Saved. Pilo will check it once it’s connected.',
-			'student.pilo.question.side.saveFailed' => 'Couldn\'t save your answer. Check your connection and try again.',
-			'student.pilo.question.side.working' => 'Your working',
-			'student.pilo.question.side.workingAsked' => ({required Object teacher}) => '${teacher} asks for your working on this one. Pilo reads it to see where you are.',
-			'student.pilo.question.side.workingAskedYours' => 'Your teacher asks for your working on this one. Pilo reads it to see where you are.',
-			'student.pilo.question.side.workingOptional' => ({required Object teacher}) => 'Optional. Pilo reads it to see where you are, and ${teacher} sees it if you ask.',
-			'student.pilo.question.side.workingOptionalYours' => 'Optional. Pilo reads it to see where you are, and Your teacher sees it if you ask.',
-			'student.pilo.question.side.noPhoto' => 'No photo of your working.',
-			'student.pilo.question.side.step' => ({required Object number}) => 'Question ${number}',
-			'student.pilo.question.side.stepDone' => ', done',
-			'student.pilo.question.side.stepCurrent' => ', current',
-			'student.pilo.question.side.yourTeacher' => 'Your teacher',
-			'student.pilo.question.voice.title' => 'Talk it through with Pilo',
-			'student.pilo.question.voice.body' => 'In any language. Pilo reads your working, gives a hint at a time, and reads your answer back before anything is submitted.',
-			'student.pilo.question.voice.useChat' => 'Use Chat instead',
-			'student.pilo.question.voice.tried' => 'Pilo can\'t listen yet. Nothing was recorded or sent.',
-			'student.pilo.question.voice.prompt' => 'Tap to talk, in any language. Nothing is submitted without your yes.',
-			'student.pilo.question.voice.mic' => 'Talk to Pilo',
-			'student.pilo.side.setsTitle' => 'Practice sets',
-			'student.pilo.side.setsSub' => 'From your teachers, sent for you.',
-			'student.pilo.side.setsEmpty' => 'No practice sets from your teachers right now.',
-			'student.pilo.side.today' => 'Today',
-			'student.pilo.side.notTracked' => 'Not tracked yet',
-			'student.pilo.side.todayHelp' => 'Your minutes with Pilo, against your school\'s daily limit, show here once Pilo is connected.',
-			'student.pilo.side.how' => 'How Pilo works',
-			'student.pilo.side.rules.0' => 'On homework, Pilo gives hints and asks questions. It doesn\'t give answers.',
-			'student.pilo.side.rules.1' => 'In a test, Pilo is off if your teacher says so.',
-			'student.pilo.side.rules.2' => 'When hints aren\'t enough, Pilo offers to pass your doubt to your teacher. Nothing goes without your OK.',
-			'student.pilo.side.rules.3' => 'Your chats are private. A teacher only sees one if you share it with a doubt.',
-			'student.pilo.side.from' => ({required Object teacher}) => 'From ${teacher}',
-			'student.pilo.side.fromYours' => 'From your teacher',
-			'student.pilo.side.resume' => 'Continue',
-			'student.pilo.side.start' => 'Start',
-			'student.pilo.suggestions.lostTitle' => ({required Object title}) => 'Go over what I lost in ${title}',
-			'student.pilo.suggestions.lostDetail' => ({required Object score, required Object total}) => 'You got ${score} of ${total}',
-			'student.pilo.suggestions.lostPrompt' => ({required Object title}) => 'Help me understand the marks I lost in ${title}.',
-			'student.pilo.suggestions.reviseTitle' => ({required Object title}) => 'Revise for ${title}',
-			'student.pilo.suggestions.revisePrompt' => ({required Object title}) => 'Help me revise for ${title}.',
-			'student.pilo.suggestions.finishTitle' => ({required Object title}) => 'Help me finish ${title}',
-			'student.pilo.suggestions.startTitle' => ({required Object title}) => 'Help me start ${title}',
-			'student.pilo.suggestions.finishPrompt' => ({required Object title}) => 'Help me finish ${title}. Give me a hint, not the answer.',
-			'student.pilo.suggestions.startPrompt' => ({required Object title}) => 'Help me start ${title}. Give me a hint, not the answer.',
-			'student.pilo.suggestions.explainTitle' => 'Explain something from class',
-			'student.pilo.suggestions.explainDetail' => 'Any chapter, in your language',
-			'student.pilo.suggestions.explainPrompt' => 'Can you explain this from class in simple words: ',
 			'student.profile.account.title' => 'Account',
 			'student.profile.account.thisDevice' => 'Signed in on this device',
 			'student.profile.account.deviceHelp' => 'Signed-in devices aren’t listed yet.',
 			'student.profile.account.deviceHelpEmail' => ({required Object email}) => '${email}. Signed-in devices aren’t listed yet.',
 			'student.profile.account.signOut' => 'Sign out',
 			'student.profile.account.download' => 'Download my data',
-			'student.profile.account.downloadHelp' => 'Your profile, settings, classes, answers, doubts and Pilo chats as a JSON file.',
+			'student.profile.account.downloadHelp' => 'Your profile, settings, classes, answers, doubts and Doodle chats as a JSON file.',
 			'student.profile.account.savedTo' => ({required Object where}) => 'Saved to ${where}.',
 			'student.profile.account.preparing' => 'Preparing…',
 			'student.profile.account.downloaded' => 'Downloaded',
@@ -18136,7 +18389,7 @@ extension on Translations {
 			'student.profile.family.form.contactRequired' => 'Add their phone number or email.',
 			'student.profile.family.form.contactCheck' => 'Check the number or email and try again.',
 			'student.profile.family.list.title' => 'Family',
-			'student.profile.family.list.sub' => 'People who get your weekly summary. They never see your Pilo chats.',
+			'student.profile.family.list.sub' => 'People who get your weekly summary. They never see your Doodle chats.',
 			'student.profile.family.list.weekly' => 'Weekly summary',
 			'student.profile.family.list.weeklyHelp' => 'Your marks and work handed in, once a week, to everyone linked here.',
 			'student.profile.family.list.noOne' => 'No one added yet.',
@@ -18158,12 +18411,10 @@ extension on Translations {
 			'student.profile.family.removal.toast' => ({required Object name}) => '${name} won’t get your summary now',
 			'student.profile.family.removal.toastThey' => 'They won’t get your summary now',
 			'student.profile.language.title' => 'Language and voice',
-			'student.profile.language.sub' => 'The language Pilo answers in. Pilo still understands whatever you speak.',
-			'student.profile.language.speed' => 'Pilo’s speaking speed',
-			'student.profile.language.englishLines' => 'Show English under Pilo’s replies',
+			'student.profile.language.sub' => 'The language Doodle answers in. Doodle still understands whatever you speak.',
+			'student.profile.language.speed' => 'Doodle’s speaking speed',
+			'student.profile.language.englishLines' => 'Show English under Doodle’s replies',
 			'student.profile.language.englishHelp' => 'Helps when the subject’s words are in English',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.language.speeds.slow' => 'Slow',
 			'student.profile.language.speeds.normal' => 'Normal',
 			'student.profile.language.speeds.fast' => 'Fast',
@@ -18187,9 +18438,9 @@ extension on Translations {
 			'student.profile.page.loading' => 'Loading your settings…',
 			'student.profile.page.navLabel' => 'Settings sections',
 			'student.profile.privacy.title' => 'Who sees what',
-			'student.profile.privacy.teacherChats' => 'Teachers can read my Pilo chats',
-			'student.profile.privacy.teacherChatsOn' => 'Your teachers can open your chats with Pilo.',
-			'student.profile.privacy.teacherChatsOff' => 'Off: they see time spent with Pilo, not the chats.',
+			'student.profile.privacy.teacherChats' => 'Teachers can read my Doodle chats',
+			'student.profile.privacy.teacherChatsOn' => 'Your teachers can open your chats with Doodle.',
+			'student.profile.privacy.teacherChatsOff' => 'Off: they see time spent with Doodle, not the chats.',
 			'student.profile.privacy.classmateFull' => 'Classmates see my full name',
 			'student.profile.privacy.seeName' => ({required Object name}) => 'They see ${name}.',
 			'student.profile.privacy.seeFull' => 'They see your full name.',
@@ -18204,11 +18455,11 @@ extension on Translations {
 			'student.profile.sees.teachers' => 'Your teachers see',
 			'student.profile.sees.answers' => 'Your answers, marks and working',
 			'student.profile.sees.doubts' => 'Doubts you send them',
-			'student.profile.sees.chats' => 'Your Pilo chats',
-			'student.profile.sees.time' => 'Time spent with Pilo, not the chats',
+			'student.profile.sees.chats' => 'Your Doodle chats',
+			'student.profile.sees.time' => 'Time spent with Doodle, not the chats',
 			'student.profile.sees.attendance' => 'Attendance',
 			'student.profile.sees.you' => 'Only you see',
-			'student.profile.sees.yourChats' => 'Your Pilo chats, unless you share one with a doubt',
+			'student.profile.sees.yourChats' => 'Your Doodle chats, unless you share one with a doubt',
 			'student.profile.sees.yourData' => 'Your settings and your downloaded data',
 			'student.profile.sees.classmates' => 'Classmates see',
 			'student.profile.sees.fullName' => 'Your full name in class lists and comments',
@@ -18243,16 +18494,16 @@ extension on Translations {
 			'student.progress.chapters.title' => 'Chapters',
 			'student.progress.chapters.sub' => 'Weakest first',
 			'student.progress.chapters.empty' => 'Chapters show here once some of your work is marked.',
-			'student.progress.chapters.practise' => 'Practise with Pilo',
-			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.',
+			'student.progress.chapters.practise' => 'Practise with Doodle',
+			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Doodle isn\'t connected yet, so it can\'t make a practice set on ${chapter}. Your teacher can still help: ask them from Doubts.',
 			'student.progress.errors.load' => 'Couldn\'t load your progress. Check your connection and try again.',
 			'student.progress.errors.goal' => 'Couldn\'t save your goal. Check your connection and try again.',
 			'student.progress.errors.family' => 'Couldn\'t save that. Check your connection and try again.',
 			'student.progress.family.title' => 'Share with my family',
 			'student.progress.family.loadError' => 'Couldn\'t load your sharing settings. Check your connection and try again.',
 			'student.progress.family.weekly' => 'Weekly summary',
-			'student.progress.family.help' => 'Your marks and work handed in, once a week. Never your Pilo chats.',
-			'student.progress.family.helpWho' => ({required Object who}) => '${who} Never your Pilo chats.',
+			'student.progress.family.help' => 'Your marks and work handed in, once a week. Never your Doodle chats.',
+			'student.progress.family.helpWho' => ({required Object who}) => '${who} Never your Doodle chats.',
 			'student.progress.family.none' => 'No one added yet.',
 			'student.progress.family.waiting' => ({required Object names}) => 'Waiting for ${names} to enter their code.',
 			'student.progress.family.goesTo' => ({required Object names}) => 'Goes to ${names}.',
@@ -18296,9 +18547,9 @@ extension on Translations {
 			'student.progress.numbers.subjectAverage' => ({required Object subject}) => '${subject} average',
 			'student.progress.numbers.onTime' => 'Handed in on time',
 			'student.progress.numbers.notTracked' => 'Not tracked yet',
-			'student.progress.numbers.withPilo' => 'With Pilo this week',
-			'student.progress.numbers.withPiloOn' => ({required Object subject}) => 'With Pilo on ${subject}',
-			'student.progress.numbers.connectedNote' => 'Shows once Pilo is connected',
+			'student.progress.numbers.withDoodle' => 'With Doodle this week',
+			'student.progress.numbers.withDoodleOn' => ({required Object subject}) => 'With Doodle on ${subject}',
+			'student.progress.numbers.connectedNote' => 'Shows once Doodle is connected',
 			'student.progress.numbers.inARow' => 'In a row',
 			'student.progress.numbers.changeSame' => 'Same as the 3 months before',
 			'student.progress.numbers.changeUp' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Up ${n} point on the 3 months before', other: 'Up ${n} points on the 3 months before', ), 
@@ -18325,11 +18576,15 @@ extension on Translations {
 			'student.progress.save.failed' => 'Couldn\'t save that. Try again.',
 			'student.today.counts.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} question', other: '${n} questions', ), 
 			'student.today.counts.done' => ({required Object done, required Object total}) => '${done} of ${total} done',
+			'student.today.doodle.title' => 'Stuck? Ask Doodle.',
+			'student.today.doodle.body' => 'Type or talk in Hindi, Hinglish, Tamil or English. Doodle gives hints, not answers.',
+			'student.today.doodle.talk' => 'Talk to Doodle',
+			'student.today.doodle.type' => 'Type instead',
 			'student.today.doubts.title' => 'My doubts',
 			'student.today.doubts.all' => 'All',
 			'student.today.doubts.answered' => ({required Object n}) => '${n} answered',
 			'student.today.doubts.open' => ({required Object n}) => '${n} open',
-			'student.today.doubts.empty' => 'No doubts yet. When you’re stuck, ask Pilo or your teacher.',
+			'student.today.doubts.empty' => 'No doubts yet. When you’re stuck, ask Doodle or your teacher.',
 			'student.today.doubts.openDoubt' => ({required Object text}) => 'Open doubt: ${text}',
 			'student.today.doubts.moreTime' => ({required Object name}) => 'More time · ${name}',
 			'student.today.doubts.status.answered' => 'Answered',
@@ -18371,10 +18626,6 @@ extension on Translations {
 			'student.today.page.loading' => 'Getting your day ready…',
 			'student.today.page.namaste' => 'Namaste',
 			'student.today.page.namasteName' => ({required Object name}) => 'Namaste, ${name}',
-			'student.today.pilo.title' => 'Stuck? Ask Pilo.',
-			'student.today.pilo.body' => 'Type or talk in Hindi, Hinglish, Tamil or English. Pilo gives hints, not answers.',
-			'student.today.pilo.talk' => 'Talk to Pilo',
-			'student.today.pilo.type' => 'Type instead',
 			'student.today.posts.title' => 'From your classes',
 			'student.today.posts.all' => 'All classes',
 			'student.today.posts.empty' => 'No new posts from your classes.',
@@ -18391,7 +18642,7 @@ extension on Translations {
 			'student.today.week.due' => 'Due this week',
 			'student.today.week.average' => 'Average',
 			'student.today.week.averageOnceMarked' => 'Average, once marked',
-			'student.today.week.withPilo' => 'With Pilo',
+			'student.today.week.withDoodle' => 'With Doodle',
 			'student.today.week.notTracked' => 'Not tracked yet',
 			'student.work.answers.choice.pickEvery' => 'Pick every option that is right.',
 			'student.work.answers.choice.option' => ({required Object letter, required Object text}) => 'Option ${letter}: ${text}',
@@ -18425,6 +18676,8 @@ extension on Translations {
 			'student.work.answers.working.optional' => ({required Object teacher}) => 'A photo of your rough work helps ${teacher} see your method.',
 			'student.work.answers.working.pickerTitle' => 'Add a photo of your working',
 			'student.work.answers.written.label' => 'Your answer',
+			_ => null,
+		} ?? switch (path) {
 			'student.work.answers.written.hint' => 'Write your answer',
 			'student.work.answers.written.hintCompact' => 'Working and answer',
 			'student.work.attempt.questions' => 'Questions',
@@ -18465,8 +18718,8 @@ extension on Translations {
 			'student.work.handedIn.submittedTo' => ({required Object teacher}) => 'Submitted to ${teacher}',
 			'student.work.handedIn.summary' => ({required Object title, required Object answered, required Object total}) => '${title} · ${answered} of ${total} answered',
 			'student.work.handedIn.at' => ({required Object date, required Object time}) => ' · ${date}, ${time}',
-			'student.work.handedIn.releasesWritten' => ({required Object teacher}) => '${teacher} releases marks after checking the written answers. You\'ll get a notification, and Pilo can then help you with anything you lost marks on.',
-			'student.work.handedIn.releases' => ({required Object teacher}) => '${teacher} releases marks after checking them. You\'ll get a notification, and Pilo can then help you with anything you lost marks on.',
+			'student.work.handedIn.releasesWritten' => ({required Object teacher}) => '${teacher} releases marks after checking the written answers. You\'ll get a notification, and Doodle can then help you with anything you lost marks on.',
+			'student.work.handedIn.releases' => ({required Object teacher}) => '${teacher} releases marks after checking them. You\'ll get a notification, and Doodle can then help you with anything you lost marks on.',
 			'student.work.handedIn.marksLater' => ({required Object teacher}) => 'Marks come after ${teacher} checks them. You\'ll get a notification when they\'re out.',
 			'student.work.handedIn.back' => 'Back to homework',
 			'student.work.handedIn.show' => 'See my answers',
@@ -18485,8 +18738,8 @@ extension on Translations {
 			'student.work.page.noQuestionsBody' => 'Your teacher hasn’t added any questions to this one.',
 			'student.work.page.missedUntil' => ({required Object teacher, required Object date}) => 'Missed · ${teacher} accepts it until ${date}',
 			'student.work.page.missedStill' => 'Missed · you can still hand it in',
-			'student.work.page.piloOff' => ({required Object kind}) => 'Pilo is off for this ${kind}',
-			'student.work.question.hint' => 'Get a hint from Pilo',
+			'student.work.page.doodleOff' => ({required Object kind}) => 'Doodle is off for this ${kind}',
+			'student.work.question.hint' => 'Get a hint from Doodle',
 			'student.work.question.previous' => 'Previous',
 			'student.work.question.next' => 'Next',
 			'student.work.question.flag' => 'Flag to check',
@@ -18497,9 +18750,9 @@ extension on Translations {
 			'student.work.result.box.fullMarks' => 'Full marks on every question.',
 			'student.work.result.box.whereWent' => ({required Object marks}) => 'Where the ${marks} went',
 			'student.work.result.box.getBack' => ({required Object marks}) => 'Get those ${marks} back',
-			'student.work.result.box.piloOffer' => 'Pilo can make a short practice on exactly what you lost.',
-			'student.work.result.box.practise' => 'Practise with Pilo',
-			'student.work.result.box.piloOff' => 'Pilo isn\'t connected yet, so it can\'t make this practice. You can still ask your teacher about a mark below.',
+			'student.work.result.box.doodleOffer' => 'Doodle can make a short practice on exactly what you lost.',
+			'student.work.result.box.practise' => 'Practise with Doodle',
+			'student.work.result.box.doodleOff' => 'Doodle isn\'t connected yet, so it can\'t make this practice. You can still ask your teacher about a mark below.',
 			'student.work.result.list.title' => 'Question by question',
 			'student.work.result.list.all' => ({required Object n}) => 'All ${n}',
 			'student.work.result.list.lostOnly' => 'Where I lost marks',
@@ -18514,7 +18767,7 @@ extension on Translations {
 			'student.work.result.question.partNotAll' => 'Not all of it matched the answer',
 			'student.work.result.question.noMatch' => 'Didn\'t match the answer this time',
 			'student.work.result.question.answerKey' => ({required Object answer}) => 'Answer: ${answer}',
-			'student.work.result.question.practiseThis' => 'Practise this with Pilo',
+			'student.work.result.question.practiseThis' => 'Practise this with Doodle',
 			'student.work.result.question.askAbout' => 'Ask about this mark',
 			'student.work.result.question.askTitle' => ({required Object teacher, required Object label}) => 'Ask ${teacher} about ${label}',
 			'student.work.result.question.askBody' => ({required Object teacher}) => '${teacher} sees your answer and the marking points with your question. The mark only changes if your teacher decides.',
@@ -18576,7 +18829,7 @@ extension on Translations {
 			'system.soon.liveClasses.attendanceTitle' => 'Attendance on its own',
 			'system.soon.liveClasses.attendanceBody' => 'Whoever joins is marked present. You fix the rest.',
 			'system.soon.liveClasses.doubtsTitle' => 'Doubts after class',
-			'system.soon.liveClasses.doubtsBody' => 'Questions in the chat go to Doubts, grouped by Zuro.',
+			'system.soon.liveClasses.doubtsBody' => 'Questions in the chat go to Doubts, grouped by Folio.',
 			'system.status.goToToday' => 'Go to Today',
 			'system.status.tryAgain' => 'Try again',
 			'system.status.trying' => 'Trying',
@@ -18625,7 +18878,7 @@ extension on Translations {
 			'teacherProfile.billing.soonTitle' => 'Billing is not open yet',
 			'teacherProfile.billing.soonBody' => 'Nothing is being charged. When plans open, this is where you will see your plan, renewals, invoices and your payment method.',
 			'teacherProfile.billing.points.0' => 'Your plan and when it renews',
-			'teacherProfile.billing.points.1' => 'Zuro actions used this month',
+			'teacherProfile.billing.points.1' => 'Folio actions used this month',
 			'teacherProfile.billing.points.2' => 'Invoices with GST downloads',
 			'teacherProfile.billing.points.3' => 'Payment method',
 			'teacherProfile.data.title' => 'Your data',
@@ -18637,6 +18890,27 @@ extension on Translations {
 			'teacherProfile.data.downloadError' => 'Couldn\'t download your data. Check your connection and try again.',
 			'teacherProfile.data.delete' => 'Delete my account',
 			'teacherProfile.data.deleteHelp' => 'Deleting an account is not available in the app yet.',
+			'teacherProfile.folio.title' => 'Folio',
+			'teacherProfile.folio.introTitle' => 'Folio drafts; you decide.',
+			'teacherProfile.folio.introBody' => 'Nothing reaches students until you send it. These settings change how Folio talks and what it gets ready for you.',
+			'teacherProfile.folio.language' => 'Folio’s language',
+			'teacherProfile.folio.languageHelp' => 'For replies and voice. You can still speak any language.',
+			'teacherProfile.folio.langEn' => 'English',
+			'teacherProfile.folio.langHinglish' => 'Hinglish',
+			'teacherProfile.folio.langHi' => 'Hindi',
+			'teacherProfile.folio.readBack' => 'Read back before every change',
+			'teacherProfile.folio.readBackHelp' => 'Folio says what it will create, send or mark, and waits for your yes. Always on.',
+			'teacherProfile.folio.draftMarks' => 'Draft marks for written answers when they come in',
+			'teacherProfile.folio.draftMarksHelp' => 'Ready for you to review in Classes. Students see nothing until you release.',
+			'teacherProfile.folio.groupDoubts' => 'Group student doubts into themes',
+			'teacherProfile.folio.groupDoubtsHelp' => 'Doubts shows where students stop, with a suggested re-teach.',
+			'teacherProfile.folio.readDocs' => 'Let Folio read my uploaded documents',
+			'teacherProfile.folio.readDocsHelp' => 'Your syllabus, notes and NCERT chapters, so answers cite the page.',
+			'teacherProfile.folio.voiceSpeed' => 'Folio’s voice speed',
+			'teacherProfile.folio.voiceSpeedHelp' => 'For Talk to Folio',
+			'teacherProfile.folio.slower' => 'Slower',
+			'teacherProfile.folio.normal' => 'Normal',
+			'teacherProfile.folio.faster' => 'Faster',
 			'teacherProfile.notify.title' => 'Notifications',
 			'teacherProfile.notify.sub' => 'Choose where each one reaches you. Account and security emails always come, so you never miss a sign-in alert or a receipt.',
 			'teacherProfile.notify.colWhat' => 'What',
@@ -18656,14 +18930,14 @@ extension on Translations {
 			'teacherProfile.notify.events.studentsJoined.detail' => 'Once a day, if anyone joined with the code',
 			'teacherProfile.notify.events.classComments.title' => 'Comments on class posts',
 			'teacherProfile.notify.events.classComments.detail' => '',
-			'teacherProfile.notify.events.zuroDraftedMarks.title' => 'Zuro drafted marks',
-			'teacherProfile.notify.events.zuroDraftedMarks.detail' => 'Written answers ready for you to review',
+			'teacherProfile.notify.events.folioDraftedMarks.title' => 'Folio drafted marks',
+			'teacherProfile.notify.events.folioDraftedMarks.detail' => 'Written answers ready for you to review',
 			'teacherProfile.notify.events.extensionRequests.title' => 'Asked for more time',
 			'teacherProfile.notify.events.extensionRequests.detail' => 'A student requested an extension',
 			'teacherProfile.notify.events.markQuestions.title' => 'Asked about a mark',
 			'teacherProfile.notify.events.markQuestions.detail' => 'A student questioned a mark',
 			'teacherProfile.notify.events.doubtsDigest.title' => 'Doubts digest',
-			'teacherProfile.notify.events.doubtsDigest.detail' => 'Open doubts grouped by Zuro, once a day',
+			'teacherProfile.notify.events.doubtsDigest.detail' => 'Open doubts grouped by Folio, once a day',
 			'teacherProfile.notify.events.urgentDoubts.title' => 'Urgent doubts',
 			'teacherProfile.notify.events.urgentDoubts.detail' => 'Many students stuck before a test is due',
 			'teacherProfile.notify.events.weeklySummary.title' => 'Weekly summary',
@@ -18676,8 +18950,6 @@ extension on Translations {
 			'teacherProfile.notify.events.billing.detail' => 'Receipts, failed payments, trial ending',
 			'teacherProfile.notify.digestBefore' => 'Send the doubts digest at',
 			'teacherProfile.notify.digestLabel' => 'Digest time',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.notify.weeklyBefore' => 'Weekly summary on',
 			'teacherProfile.notify.weeklyLabel' => 'Weekly summary day',
 			'teacherProfile.notify.weekly.sunday' => 'Sunday, 6 pm',
@@ -18686,7 +18958,7 @@ extension on Translations {
 			'teacherProfile.notify.quiet' => 'Quiet hours',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => 'No notifications or emails between ${from} and ${to}.',
 			'teacherProfile.page.title' => 'Profile and settings',
-			'teacherProfile.page.sub' => 'Your details, how Zuro works for you, what we email you, and your plan.',
+			'teacherProfile.page.sub' => 'Your details, how Folio works for you, what we email you, and your plan.',
 			'teacherProfile.page.loading' => 'Loading your settings…',
 			'teacherProfile.page.loadError' => 'Couldn\'t load your settings. Check your connection and try again.',
 			'teacherProfile.page.saveError' => 'Couldn\'t save that. Check your connection and try again.',
@@ -18694,7 +18966,7 @@ extension on Translations {
 			'teacherProfile.page.soon' => 'Soon',
 			'teacherProfile.page.sections.profile' => 'Profile',
 			'teacherProfile.page.sections.teaching' => 'Teaching',
-			'teacherProfile.page.sections.zuro' => 'Zuro',
+			'teacherProfile.page.sections.folio' => 'Folio',
 			'teacherProfile.page.sections.notify' => 'Notifications',
 			'teacherProfile.page.sections.billing' => 'Plan and billing',
 			'teacherProfile.page.sections.school' => 'School',
@@ -18712,10 +18984,10 @@ extension on Translations {
 			'teacherProfile.profile.email' => 'Email',
 			'teacherProfile.profile.emailHelp' => 'To change it, see Sign-in and devices.',
 			'teacherProfile.profile.language' => 'Language for Tarklo',
-			'teacherProfile.profile.languageHelp' => 'Buttons, menus and what Pilo says. Hinglish keeps the app in English.',
+			'teacherProfile.profile.languageHelp' => 'Buttons, menus and what Doodle says. Hinglish keeps the app in English.',
 			'teacherProfile.profile.languageHinglish' => 'Hinglish',
 			'teacherProfile.profile.bio' => 'A line for students and parents',
-			'teacherProfile.profile.bioHint' => 'Physics, Classes 9 and 10. Ask your doubts through Pilo; I reply by the next morning.',
+			'teacherProfile.profile.bioHint' => 'Physics, Classes 9 and 10. Ask your doubts through Doodle; I reply by the next morning.',
 			'teacherProfile.profile.firstNameRequired' => 'Add your first name.',
 			'teacherProfile.profile.tooLong' => ({required Object max}) => 'Keep it under ${max} characters.',
 			'teacherProfile.profile.phoneChars' => 'Use digits only, with + and the country code if you like.',
@@ -18731,13 +19003,13 @@ extension on Translations {
 			'teacherProfile.school.soonTitle' => 'Schools are not connected yet',
 			'teacherProfile.school.soonBody' => 'When your school joins Tarklo you will see it here, with the banks and the timetable it shares with you. Your own classes and banks always stay yours.',
 			'teacherProfile.teaching.title' => 'Teaching',
-			'teacherProfile.teaching.sub' => 'Zuro uses this to pick questions, set papers and match your marking.',
+			'teacherProfile.teaching.sub' => 'Folio uses this to pick questions, set papers and match your marking.',
 			'teacherProfile.teaching.subjects' => 'Subjects',
 			'teacherProfile.teaching.noSubjects' => 'No subjects yet',
 			'teacherProfile.teaching.addSubject' => 'Add subject',
 			'teacherProfile.teaching.removeSubject' => ({required Object subject}) => 'Remove ${subject}',
 			'teacherProfile.teaching.addTitle' => 'Add a subject',
-			'teacherProfile.teaching.addBody' => 'Zuro uses it to suggest banks and papers.',
+			'teacherProfile.teaching.addBody' => 'Folio uses it to suggest banks and papers.',
 			'teacherProfile.teaching.addHint' => 'For example: Chemistry (Class 10)',
 			'teacherProfile.teaching.add' => 'Add',
 			'teacherProfile.teaching.cancel' => 'Cancel',
@@ -18753,278 +19025,6 @@ extension on Translations {
 			'teacherProfile.teaching.lateSeven' => 'Accept for 7 days, marked late',
 			'teacherProfile.teaching.lateUntil' => 'Accept until I close it',
 			'teacherProfile.teaching.lateNone' => 'Don’t accept',
-			'teacherProfile.zuro.title' => 'Zuro',
-			'teacherProfile.zuro.introTitle' => 'Zuro drafts; you decide.',
-			'teacherProfile.zuro.introBody' => 'Nothing reaches students until you send it. These settings change how Zuro talks and what it gets ready for you.',
-			'teacherProfile.zuro.language' => 'Zuro’s language',
-			'teacherProfile.zuro.languageHelp' => 'For replies and voice. You can still speak any language.',
-			'teacherProfile.zuro.langEn' => 'English',
-			'teacherProfile.zuro.langHinglish' => 'Hinglish',
-			'teacherProfile.zuro.langHi' => 'Hindi',
-			'teacherProfile.zuro.readBack' => 'Read back before every change',
-			'teacherProfile.zuro.readBackHelp' => 'Zuro says what it will create, send or mark, and waits for your yes. Always on.',
-			'teacherProfile.zuro.draftMarks' => 'Draft marks for written answers when they come in',
-			'teacherProfile.zuro.draftMarksHelp' => 'Ready for you to review in Classes. Students see nothing until you release.',
-			'teacherProfile.zuro.groupDoubts' => 'Group student doubts into themes',
-			'teacherProfile.zuro.groupDoubtsHelp' => 'Doubts shows where students stop, with a suggested re-teach.',
-			'teacherProfile.zuro.readDocs' => 'Let Zuro read my uploaded documents',
-			'teacherProfile.zuro.readDocsHelp' => 'Your syllabus, notes and NCERT chapters, so answers cite the page.',
-			'teacherProfile.zuro.voiceSpeed' => 'Zuro’s voice speed',
-			'teacherProfile.zuro.voiceSpeedHelp' => 'For Talk to Zuro',
-			'teacherProfile.zuro.slower' => 'Slower',
-			'teacherProfile.zuro.normal' => 'Normal',
-			'teacherProfile.zuro.faster' => 'Faster',
-			'zuro.approval.waiting' => 'Waiting for your approval',
-			'zuro.approval.afterCall' => 'Zuro hasn\'t changed anything. Approve it here after the call.',
-			'zuro.approval.approved' => 'Approved',
-			'zuro.approval.rejected' => 'Rejected',
-			'zuro.approval.approve' => 'Approve',
-			'zuro.approval.reject' => 'Reject',
-			'zuro.approval.approving' => 'Doing it…',
-			'zuro.approval.failed' => 'That didn\'t work. Try again.',
-			'zuro.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} change to approve', other: '${n} changes to approve', ), 
-			'zuro.card.saveToBank' => 'Save to a bank',
-			'zuro.card.addToPaper' => 'Add to a paper',
-			'zuro.card.edit' => 'Edit',
-			'zuro.card.report' => 'Report',
-			'zuro.card.practiceBoth' => 'Make practice sets for both',
-			'zuro.card.practice' => 'Make practice sets',
-			'zuro.card.marks' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${value} mark', other: '${value} marks', ), 
-			'zuro.card.types.mcq' => 'MCQ',
-			'zuro.card.types.msq' => 'MSQ',
-			'zuro.card.types.nat' => 'Numerical',
-			'zuro.card.types.subjective' => 'Written',
-			'zuro.card.types.fillBlank' => 'Blanks',
-			'zuro.card.types.match' => 'Match',
-			'zuro.card.types.ordering' => 'Ordering',
-			'zuro.card.types.group' => 'Group',
-			'zuro.card.difficulty.easy' => 'Easy',
-			'zuro.card.difficulty.medium' => 'Medium',
-			'zuro.card.difficulty.hard' => 'Hard',
-			'zuro.chats.newChat' => 'New chat',
-			'zuro.chats.search' => 'Search chats',
-			'zuro.chats.loading' => 'Loading your chats…',
-			'zuro.chats.noMatchTitle' => ({required Object q}) => 'No chats match “${q}”.',
-			'zuro.chats.noMatchBody' => 'Try other words from the title or the messages.',
-			'zuro.chats.clearSearch' => 'Clear search',
-			'zuro.chats.emptyTitle' => 'No chats yet.',
-			'zuro.chats.emptyBody' => 'Ask Zuro something and the chat lands here.',
-			'zuro.chats.deleted' => 'Chat deleted',
-			'zuro.chats.noMessages' => 'No messages yet',
-			'zuro.chats.rename' => 'Rename',
-			'zuro.chats.delete' => 'Delete',
-			'zuro.chats.moreFor' => ({required Object title}) => 'More for ${title}',
-			'zuro.chats.rowOpen' => ({required Object title}) => '${title}, open',
-			'zuro.chats.titleHint' => 'Chat title',
-			'zuro.chats.groups.today' => 'Today',
-			'zuro.chats.groups.yesterday' => 'Yesterday',
-			'zuro.chats.groups.thisWeek' => 'This week',
-			'zuro.chats.groups.earlier' => 'Earlier',
-			'zuro.composer.addContext' => 'Add context',
-			'zuro.composer.hint' => 'Ask Zuro, or attach a class, student or file',
-			'zuro.composer.disclaimer' => 'Zuro drafts; you decide. Nothing goes to students until you send it.',
-			'zuro.composer.stop' => 'Stop',
-			'zuro.composer.send' => 'Send',
-			'zuro.composer.stopTip' => 'Stop waiting for Zuro',
-			'zuro.composer.sendTip' => 'Send (Enter)',
-			'zuro.composer.talk' => 'Talk to Zuro',
-			'zuro.context.title' => 'What Zuro is using',
-			'zuro.context.sub' => 'Context for this chat. Remove anything that doesn\'t belong.',
-			'zuro.context.empty' => 'Nothing yet. Use + in the message box to add a class, student, assignment or file.',
-			'zuro.context.remove' => ({required Object label}) => 'Remove ${label}',
-			'zuro.context.removed' => ({required Object label}) => '${label} removed from this chat',
-			'zuro.context.onlySees' => 'Zuro only sees your classes, banks and the documents here.',
-			'zuro.context.added' => ({required Object label}) => '${label}, added',
-			'zuro.context.dismiss' => 'Dismiss',
-			'zuro.docs.title' => 'Your documents',
-			'zuro.docs.upload' => 'Upload',
-			'zuro.docs.uploading' => 'Uploading…',
-			'zuro.docs.sub' => 'Zuro reads these and cites the page it used.',
-			'zuro.docs.emptyTitle' => 'No documents yet.',
-			'zuro.docs.emptyBody' => 'Upload a syllabus, a chapter or a worksheet for Zuro to read.',
-			'zuro.docs.deleteTitle' => 'Delete this document?',
-			'zuro.docs.deleteBody' => ({required Object name}) => '${name} leaves your documents, and Zuro stops using it. Chats that cited it keep their text.',
-			'zuro.docs.deleteConfirm' => 'Delete document',
-			'zuro.docs.delete' => ({required Object name}) => 'Delete ${name}',
-			'zuro.docs.pages' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} page', other: '${n} pages', ), 
-			'zuro.docs.status.uploaded' => 'Uploaded · Zuro reads it once connected',
-			'zuro.docs.status.reading' => 'Zuro is reading it',
-			'zuro.docs.status.ready' => 'Ready',
-			'zuro.docs.status.failed' => 'Couldn\'t read this file. Try uploading it again.',
-			'zuro.errors.chatsLoad' => 'Couldn\'t load your chats. Check your connection and try again.',
-			'zuro.errors.threadLoad' => 'Couldn\'t open this chat. Check your connection and try again.',
-			'zuro.errors.chatMissing' => 'This chat isn\'t here any more. It may have been deleted.',
-			'zuro.errors.send' => 'Couldn\'t send your message. Check your connection and try again.',
-			'zuro.errors.contextSave' => 'Couldn\'t update what Zuro is using. Check your connection and try again.',
-			'zuro.errors.rename' => 'Couldn\'t rename the chat. Check your connection and try again.',
-			'zuro.errors.delete' => 'Couldn\'t delete the chat. Check your connection and try again.',
-			'zuro.errors.docsLoad' => 'Couldn\'t load your documents. Check your connection and try again.',
-			'zuro.errors.classesLoad' => 'Couldn\'t load your classes. Check your connection and try again.',
-			'zuro.errors.studentsLoad' => 'Couldn\'t load the students. Check your connection and try again.',
-			'zuro.errors.assignmentsLoad' => 'Couldn\'t load the assignments. Check your connection and try again.',
-			'zuro.errors.upload' => ({required Object name}) => 'Couldn\'t upload ${name}. Check your connection and try again.',
-			'zuro.errors.deleteDoc' => ({required Object name}) => 'Couldn\'t delete ${name}. Check your connection and try again.',
-			'zuro.format.due.none' => 'No due date',
-			'zuro.format.due.todayAt' => ({required Object time}) => 'Due today, ${time}',
-			'zuro.format.due.tomorrowAt' => ({required Object time}) => 'Due tomorrow, ${time}',
-			'zuro.format.due.closedYesterday' => 'Closed yesterday',
-			'zuro.format.due.closed' => ({required Object date}) => 'Closed ${date}',
-			'zuro.format.due.on' => ({required Object date}) => 'Due ${date}',
-			'zuro.greeting.title' => 'What shall we work on?',
-			'zuro.greeting.titleNamed' => ({required Object name}) => 'What shall we work on, ${name}?',
-			'zuro.greeting.sub' => 'Ask anything about your classes, or start with one of these.',
-			'zuro.greeting.suggest.testChapter' => ({required Object chapter, required Object className}) => 'Make a 20 mark test on ${chapter} for ${className}',
-			'zuro.greeting.suggest.testClass' => ({required Object name}) => 'Make a 20 mark test for ${name}',
-			'zuro.greeting.suggest.testAny' => 'Make a 20 mark test from my banks',
-			'zuro.greeting.suggest.testSub' => 'Picks from your banks',
-			'zuro.greeting.suggest.mark' => ({required Object title}) => 'Help me mark ${title}',
-			'zuro.greeting.suggest.markWritten' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} written answer waiting', other: '${n} written answers waiting', ), 
-			'zuro.greeting.suggest.markCount' => ({required Object n, required Object className}) => '${n} to mark in ${className}',
-			'zuro.greeting.suggest.markScheme' => 'Help me write a marking scheme',
-			'zuro.greeting.suggest.markSchemeSub' => 'For a written question',
-			'zuro.greeting.suggest.plan' => ({required Object title}) => 'Plan tomorrow’s lesson: ${title}',
-			'zuro.greeting.suggest.planMinutes' => ({required Object minutes}) => '${minutes} minutes, with an exit ticket',
-			'zuro.greeting.suggest.planAny' => 'Plan a 40 minute lesson',
-			'zuro.greeting.suggest.planAnySub' => 'With an exit ticket',
-			'zuro.greeting.suggest.student' => ({required Object name, required Object chapter}) => 'Why is ${name} slipping on ${chapter}?',
-			'zuro.greeting.suggest.studentSub' => 'Looks at their recent work',
-			'zuro.greeting.suggest.studentAny' => 'Who needs help this week?',
-			'zuro.greeting.suggest.studentAnySub' => 'Looks at recent marks across your classes',
-			'zuro.page.uploadDialog' => 'Upload a document for Zuro',
-			'zuro.page.openFailed' => 'Couldn\'t open that file. Try another one.',
-			'zuro.page.uploaded' => ({required Object name}) => '${name} uploaded',
-			'zuro.page.uploadedToChat' => ({required Object name}) => '${name} uploaded and added to this chat',
-			'zuro.page.contextTitle' => 'Context and documents',
-			'zuro.page.contextSub' => 'What Zuro uses for this chat',
-			'zuro.page.contextLabel' => 'Context and documents',
-			'zuro.page.contextLabelUsed' => ({required Object n}) => 'Context and documents, ${n} in use',
-			'zuro.page.contextButton' => 'Context',
-			'zuro.page.contextButtonUsed' => ({required Object n}) => 'Context · ${n}',
-			'zuro.page.chats' => 'Chats',
-			'zuro.page.closeChats' => 'Close chats',
-			'zuro.page.chatsTitle' => ({required Object title}) => 'Chats: ${title}',
-			'zuro.picker.aClass' => 'A class',
-			'zuro.picker.aStudent' => 'A student',
-			'zuro.picker.anAssignment' => 'An assignment',
-			'zuro.picker.aDocument' => 'A document',
-			'zuro.picker.pickClassForStudent' => 'A student · pick their class',
-			'zuro.picker.pickClassForAssignment' => 'An assignment · pick the class',
-			'zuro.picker.pickClass' => 'Pick a class',
-			'zuro.picker.noClasses' => 'No classes yet. Make one in Classes.',
-			'zuro.picker.studentsIn' => ({required Object name}) => 'Students in ${name}',
-			'zuro.picker.noStudents' => ({required Object name}) => 'No students in ${name} yet.',
-			'zuro.picker.rollNo' => ({required Object rollNo}) => 'Roll no ${rollNo}',
-			'zuro.picker.assignmentsIn' => ({required Object name}) => 'Assignments in ${name}',
-			'zuro.picker.noAssignments' => ({required Object name}) => 'No assignments in ${name} yet.',
-			'zuro.picker.draft' => 'Draft',
-			'zuro.picker.documents' => 'Your documents',
-			'zuro.picker.noDocuments' => 'No documents yet.',
-			'zuro.picker.uploadFile' => 'Upload a file',
-			'zuro.picker.back' => 'Back',
-			'zuro.picker.tryAgain' => 'Try again',
-			'zuro.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} student', other: '${n} students', ), 
-			'zuro.status.ready' => 'Ready',
-			'zuro.status.reading' => 'Reading your message',
-			'zuro.status.writing' => 'Writing',
-			'zuro.status.done' => 'Done',
-			'zuro.status.notConnected' => 'Not connected yet',
-			'zuro.thread.opening' => 'Opening the chat…',
-			'zuro.thread.missingTitle' => 'This chat isn\'t here any more.',
-			'zuro.thread.missingBody' => 'It may have been deleted.',
-			'zuro.thread.startNew' => 'Start a new chat',
-			'zuro.thread.emptyTitle' => 'Nothing here yet.',
-			'zuro.thread.emptyBody' => 'Ask Zuro something below. Add a class, student or file with + so it knows what you mean.',
-			'zuro.thread.sending' => 'Sending…',
-			'zuro.thread.stoppedMine' => 'Stopped. Zuro won’t answer this one.',
-			'zuro.thread.tryAgain' => 'Try again',
-			'zuro.thread.copy' => 'Copy',
-			'zuro.thread.copied' => 'Copied',
-			'zuro.thread.source' => ({required Object label}) => 'Source: ${label}',
-			'zuro.thread.sourceOpen' => ({required Object label}) => 'Source: ${label}. Show the document',
-			'zuro.thread.hideSteps' => 'Hide how Zuro did it',
-			'zuro.thread.showSteps' => 'Show how Zuro did it',
-			'zuro.thread.stepsHeader' => ({required Object steps}) => 'How Zuro did it · ${steps}',
-			'zuro.thread.steps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} step', other: '${n} steps', ), 
-			'zuro.thread.readingNote' => 'Zuro is reading your message',
-			'zuro.thread.stoppedNote' => 'Stopped. Zuro may still finish this in the background; reopen the chat to see it.',
-			'zuro.thread.cutOffNote' => 'The connection dropped before Zuro finished. Reopen the chat in a moment to see the full reply.',
-			'zuro.thread.failed' => 'Zuro couldn\'t finish this reply. Please ask again.',
-			'zuroVoice.examples.test.gloss' => 'Make an electricity test for tomorrow',
-			'zuroVoice.examples.test.what' => 'Zuro picks questions from your banks, sets the due date and reads the test back: class, questions, marks, due date and who is told. It is released only when you say “haan”.',
-			'zuroVoice.examples.attendance.gloss' => 'Take attendance, everyone is here',
-			'zuroVoice.examples.attendance.what' => 'Zuro matches the names to your class list, reads back who is present and absent, and saves it only when you say “haan”.',
-			'zuroVoice.examples.remind.gloss' => 'Remind everyone who hasn’t handed in',
-			'zuroVoice.examples.remind.what' => 'Zuro finds who hasn’t handed in the latest assignment, reads back the names and the message, and sends it only when you say “haan”.',
-			'zuroVoice.examples.report.gloss' => 'How is my class doing?',
-			'zuroVoice.examples.report.what' => 'Read only. Zuro speaks the averages, the weakest chapter and missed work from Reports. Nothing changes, so there is nothing to confirm.',
-			'zuroVoice.examples.doubts.gloss' => 'Where are students getting stuck?',
-			'zuroVoice.examples.doubts.what' => 'Read only. Zuro speaks back where students are stuck, from Doubts, with a button to open them.',
-			'zuroVoice.intro.title' => 'Talk to Zuro in Hindi, Hinglish or English',
-			'zuroVoice.intro.body' => 'Say what you need: set a test, take attendance, remind students who haven’t handed in, or ask how a class is doing. Your words appear here as Zuro hears them, and Zuro’s answers under them.',
-			'zuroVoice.intro.ifYouSay' => 'If you say',
-			'zuroVoice.intro.changes' => 'Changes something',
-			'zuroVoice.intro.readOnly' => 'Read only',
-			'zuroVoice.intro.explains' => 'This explains what Zuro will do. Tap the mic and say it; nothing has been done yet.',
-			'zuroVoice.intro.trySaying' => 'Try saying',
-			'zuroVoice.mic.tipEnd' => 'End',
-			'zuroVoice.mic.tipTalk' => 'Talk',
-			'zuroVoice.mic.labelEnd' => 'End the conversation with Zuro',
-			'zuroVoice.mic.labelTalk' => 'Talk to Zuro',
-			'zuroVoice.page.title' => 'Talk to Zuro',
-			'zuroVoice.page.back' => 'Back to the Zuro chat',
-			'zuroVoice.page.typeInstead' => 'Type instead',
-			'zuroVoice.page.languageToast' => ({required Object language}) => 'Zuro will answer in ${language} when you speak it. You can mix languages too.',
-			'zuroVoice.page.languageLabel' => ({required Object language}) => 'Zuro answers in ${language}. Change language',
-			'zuroVoice.page.chatTitle' => 'Talking to Zuro',
-			'zuroVoice.page.mixed' => 'Mixed',
-			'zuroVoice.readback.rows.change' => 'What',
-			'zuroVoice.readback.rows.changeHint' => 'The change, in one line: a test, attendance, a reminder',
-			'zuroVoice.readback.rows.classroom' => 'Class',
-			'zuroVoice.readback.rows.classroomHint' => 'Which class, and how many students',
-			'zuroVoice.readback.rows.due' => 'When',
-			'zuroVoice.readback.rows.dueHint' => 'The due date or the time',
-			'zuroVoice.readback.rows.told' => 'Who is told',
-			'zuroVoice.readback.rows.toldHint' => 'Students notified, if anyone',
-			'zuroVoice.readback.pill.none' => 'Nothing to confirm yet',
-			'zuroVoice.readback.pill.waiting' => 'Waiting for your yes',
-			'zuroVoice.readback.pill.confirmed' => 'Confirmed',
-			'zuroVoice.readback.pill.cancelled' => 'Cancelled',
-			'zuroVoice.readback.titleLive' => 'Zuro will do this once you say yes',
-			'zuroVoice.readback.titleIdle' => 'Before any change, Zuro reads it back',
-			'zuroVoice.readback.yes' => 'Haan, go ahead',
-			'zuroVoice.readback.cancel' => 'Cancel',
-			'zuroVoice.readback.orSay' => 'Or say “haan” or “nahi”',
-			'zuroVoice.readback.note' => 'Nothing changes until you say yes. Questions that only read, like how a class is doing, get an answer and no card.',
-			'zuroVoice.readback.view' => 'View what Zuro made',
-			'zuroVoice.readback.viewTitle' => 'What Zuro made',
-			'zuroVoice.readback.viewSub' => 'Look it over. Nothing is saved until you say yes.',
-			'zuroVoice.side.responseTitle' => 'Response time',
-			'zuroVoice.side.responseSub' => 'From when you stop speaking to Zuro’s first word.',
-			'zuroVoice.side.lastTurn' => 'Last turn',
-			'zuroVoice.side.median' => 'Median',
-			'zuroVoice.side.bars' => 'A bar for each turn appears here.',
-			'zuroVoice.side.didTitle' => 'What Zuro did',
-			'zuroVoice.side.didSub' => 'Every step Zuro took, as it happened.',
-			'zuroVoice.side.stepsEmptyTitle' => 'Steps appear here as Zuro works.',
-			'zuroVoice.side.stepsEmptyBody' => 'Each step shows its time. Changes wait for your yes.',
-			'zuroVoice.side.foot' => 'Changes wait for your yes. Zuro only sees your classes and banks.',
-			'zuroVoice.stage.unavailable' => 'Zuro can\'t listen right now: the Zuro service didn\'t answer. Try again in a moment, or type to Zuro in the chat.',
-			'zuroVoice.stage.noMic' => 'Zuro needs your microphone. Allow it in the browser’s address bar, then tap the mic again.',
-			'zuroVoice.stage.unsupported' => 'Talking to Zuro works in Chrome on a computer for now. On this device, type to Zuro in the chat.',
-			'zuroVoice.stage.hint.interrupted' => 'Stopped. Zuro is listening.',
-			'zuroVoice.stage.hint.idle' => 'Tap to talk. Speak over Zuro any time to stop it.',
-			'zuroVoice.stage.hint.connecting' => 'Connecting to Zuro…',
-			'zuroVoice.stage.hint.listening' => 'Listening. Tap the mic to end.',
-			'zuroVoice.stage.hint.speaking' => 'Zuro is answering. Speak to interrupt.',
-			'zuroVoice.stage.hint.workingPractice' => 'Zuro is building your practice set. It takes about half a minute; keep the call open.',
-			'zuroVoice.stage.hint.working' => 'Zuro is working on it. It takes about half a minute; keep the call open.',
-			'zuroVoice.stage.head.waiting' => 'Waiting for the Zuro service',
-			'zuroVoice.stage.head.idle' => 'Tap the mic to talk',
-			'zuroVoice.stage.head.connecting' => 'Connecting…',
-			'zuroVoice.stage.head.listening' => 'Listening',
-			'zuroVoice.stage.head.speaking' => 'Speaking',
-			'zuroVoice.stage.head.working' => 'Working…',
-			'zuroVoice.stage.you' => 'You',
 			_ => null,
 		};
 	}

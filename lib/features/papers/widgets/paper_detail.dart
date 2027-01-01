@@ -11,7 +11,7 @@ import 'marks_meter.dart';
 import 'paper_bits.dart';
 import 'paper_preview.dart';
 import 'paper_sections.dart';
-import 'zuro_offer.dart';
+import 'folio_offer.dart';
 
 /// What the detail asks of the page: the actions that need a context which outlives the
 /// chosen paper (toasts, the add drawer, confirming, navigating).
@@ -23,7 +23,7 @@ abstract interface class PaperActions {
   void remove(int section, int index);
 }
 
-/// The chosen paper: title and status, the marks meter, Zuro's offer, the sections and the
+/// The chosen paper: title and status, the marks meter, Folio's offer, the sections and the
 /// live preview.
 class PaperDetailPane extends StatelessWidget {
   const PaperDetailPane({super.key, required this.state, required this.actions, this.quiet = false});
@@ -121,13 +121,13 @@ class _Loaded extends StatelessWidget {
             final work = Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ZuroOffer(
+                FolioOffer(
                   paper: paper,
-                  note: state.zuroNote,
+                  note: state.folioNote,
                   makingSetB: state.makingSetB,
-                  onDraft: cubit.askZuroToDraft,
+                  onDraft: cubit.askFolioToDraft,
                   onMakeSetB: cubit.makeSetB,
-                  onDismiss: cubit.dismissZuroNote,
+                  onDismiss: cubit.dismissFolioNote,
                 ),
                 PaperSections(paper: paper, flash: state.flash, onMove: cubit.moveQuestion, onRemove: actions.remove, onAdd: actions.addTo, onRename: cubit.renameSectionAt),
               ],

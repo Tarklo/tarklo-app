@@ -43,7 +43,7 @@ String typeShortLabel(ItemType type) => switch (type) {
   GroupItemType.group => t.banks.types.short.group,
 };
 
-/// The type's name in the Zuro drawer's subtitle: "MCQ", "Numerical", "Fill in the blanks", …
+/// The type's name in the Folio drawer's subtitle: "MCQ", "Numerical", "Fill in the blanks", …
 String typeName(ItemType type) => switch (type) {
   QuestionType.mcq => t.banks.types.short.mcq,
   QuestionType.msq => t.banks.types.short.msq,

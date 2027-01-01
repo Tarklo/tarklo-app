@@ -1,0 +1,23 @@
+{
+  "unavailable": "Folio can't listen right now: the Folio service didn't answer. Try again in a moment, or type to Folio in the chat.",
+  "noMic": "Folio needs your microphone. Allow it in the browser’s address bar, then tap the mic again.",
+  "unsupported": "Talking to Folio works in Chrome on a computer for now. On this device, type to Folio in the chat.",
+  "hint": {
+    "interrupted": "Stopped. Folio is listening.",
+    "idle": "Tap to talk. Speak over Folio any time to stop it.",
+    "connecting": "Connecting to Folio…",
+    "listening": "Listening. Tap the mic to end.",
+    "speaking": "Folio is answering. Speak to interrupt.",
+    "workingPractice": "Folio is building your practice set. It takes about half a minute; keep the call open.",
+    "working": "Folio is working on it. It takes about half a minute; keep the call open."
+  },
+  "head": {
+    "waiting": "Waiting for the Folio service",
+    "idle": "Tap the mic to talk",
+    "connecting": "Connecting…",
+    "listening": "Listening",
+    "speaking": "Speaking",
+    "working": "Working…"
+  },
+  "you": "You"
+}

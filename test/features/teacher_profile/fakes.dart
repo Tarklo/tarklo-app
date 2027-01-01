@@ -57,10 +57,10 @@ Map<String, Object?> teacherSettingsJson() => {
   'phone': '+91 98765 43210',
   'board': 'CBSE',
   'language': 'en',
-  'piloSpeed': 'normal',
+  'doodleSpeed': 'normal',
   'englishLines': true,
   'notifications': {'newHomework': true, 'dueTomorrow': true, 'marks': true, 'doubtReplies': true, 'quietFrom': '21:00', 'quietTo': '07:00'},
-  'privacy': {'teachersSeePiloChats': false, 'classmatesSeeFullName': false},
+  'privacy': {'teachersSeeDoodleChats': false, 'classmatesSeeFullName': false},
   'goal': null,
   'family': {'weeklySummary': false},
   'teacher': {
@@ -69,13 +69,13 @@ Map<String, Object?> teacherSettingsJson() => {
     'paperFormat': 'sections',
     'roundMarks': 'whole',
     'lateWork': 'seven_days',
-    'zuro': {'language': 'en', 'voiceSpeed': 'normal', 'draftMarks': true, 'groupDoubts': true, 'readDocuments': true},
+    'folio': {'language': 'en', 'voiceSpeed': 'normal', 'draftMarks': true, 'groupDoubts': true, 'readDocuments': true},
     'notifications': {
       'channels': {
         'homeworkHandedIn': {'app': true, 'email': false},
         'studentsJoined': {'app': true, 'email': true},
         'classComments': {'app': true, 'email': false},
-        'zuroDraftedMarks': {'app': true, 'email': true},
+        'folioDraftedMarks': {'app': true, 'email': true},
         'extensionRequests': {'app': true, 'email': true},
         'markQuestions': {'app': true, 'email': true},
         'doubtsDigest': {'app': true, 'email': true},

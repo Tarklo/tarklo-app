@@ -16,7 +16,7 @@ GoRouter _router(String initial) => GoRouter(
       builder: (context, state, child) => Scaffold(body: child),
       routes: [
         GoRoute(path: '/student/homework', builder: (context, state) => const Text('Homework page')),
-        GoRoute(path: '/student/pilo/question', builder: (context, state) => Text('Pilo question ${state.uri.query}')),
+        GoRoute(path: '/student/doodle/question', builder: (context, state) => Text('Doodle question ${state.uri.query}')),
         GoRoute(path: '/student/doubts', builder: (context, state) => Text('Doubts ${state.uri.query}')),
         GoRoute(
           path: '/student/assignments/:id',
@@ -64,7 +64,7 @@ void main() {
     expect(find.text('Electricity · test 3'), findsOneWidget);
     expect(find.text('The SI unit of resistance is'), findsOneWidget);
     expect(find.text('0 of 6 answered'), findsOneWidget);
-    expect(find.text('Get a hint from Pilo'), findsOneWidget);
+    expect(find.text('Get a hint from Doodle'), findsOneWidget);
 
     await tester.tap(find.text('ohm'));
     await tester.pump(const Duration(milliseconds: 50));
@@ -98,11 +98,11 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('Pilo off shows the lock pill; on, the hint opens the question with Pilo', (tester) async {
-    server.detail = detailJson(piloHints: false);
+  testWidgets('Doodle off shows the lock pill; on, the hint opens the question with Doodle', (tester) async {
+    server.detail = detailJson(doodleHints: false);
     await open(tester, '/student/assignments/$assignmentId?step=q1');
-    expect(find.text('Pilo is off for this test'), findsOneWidget);
-    expect(find.text('Get a hint from Pilo'), findsNothing);
+    expect(find.text('Doodle is off for this test'), findsOneWidget);
+    expect(find.text('Get a hint from Doodle'), findsNothing);
   });
 
   testWidgets('a group step shows the stimulus and both parts', (tester) async {
@@ -110,9 +110,9 @@ void main() {
     expect(find.text('A 6 V battery and two resistors in series.'), findsOneWidget);
     expect(find.text('(a)'), findsOneWidget);
     expect(find.text('(b)'), findsOneWidget);
-    await tester.tap(find.text('Get a hint from Pilo'));
+    await tester.tap(find.text('Get a hint from Doodle'));
     await tester.pumpAndSettle();
-    expect(where(router), contains('/student/pilo/question?assignment=$assignmentId&question=105'));
+    expect(where(router), contains('/student/doodle/question?assignment=$assignmentId&question=105'));
   });
 
   testWidgets('handed in and waiting is calm', (tester) async {
@@ -148,9 +148,9 @@ void main() {
     expect((server.where('POST', '/doubts').single.data as Map)['kind'], 'mark_query');
     expect(find.textContaining('Sent to Ms Iyer'), findsOneWidget);
 
-    await tester.tap(find.text('Practise this with Pilo').first);
+    await tester.tap(find.text('Practise this with Doodle').first);
     await tester.pumpAndSettle();
-    expect(where(router), contains('/student/pilo/question'));
+    expect(where(router), contains('/student/doodle/question'));
   });
 
   testWidgets('holds up at phone width', (tester) async {

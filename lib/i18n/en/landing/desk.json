@@ -9,7 +9,7 @@
     "title": "2 of 5 done today",
     "line": "Then the evening is yours"
   },
-  "zuro": {
+  "folio": {
     "line": "I made 3 variants of Q4 for 10 B. Keep, edit or discard?",
     "chips": [
       "Keep all",
@@ -17,7 +17,7 @@
       "Discard"
     ]
   },
-  "pilo": {
+  "doodle": {
     "withStudent": "with Kabir · Q4",
     "line": "What did you get for the current? Try I = V / R."
   }

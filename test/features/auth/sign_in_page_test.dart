@@ -119,8 +119,8 @@ void main() {
   testWidgets('desktop shows the exercise book and the form', (tester) async {
     await pumpApp(tester);
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Zuro'), findsOneWidget);
-    expect(find.text('Pilo'), findsOneWidget);
+    expect(find.text('Folio'), findsOneWidget);
+    expect(find.text('Doodle'), findsOneWidget);
     expect(find.text('Continue with Google'), findsOneWidget);
     expect(find.text('Forgot password?'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -129,7 +129,7 @@ void main() {
   testWidgets('phones show the form alone with the lockup on top', (tester) async {
     await pumpApp(tester, size: const Size(380, 800));
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Zuro'), findsNothing);
+    expect(find.text('Folio'), findsNothing);
     expect(find.bySemanticsLabel('Tarklo'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

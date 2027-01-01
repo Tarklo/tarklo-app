@@ -346,7 +346,7 @@ void main() {
       'fromDoubtId': null,
       'note': null,
       'instructions': '',
-      'piloHints': true,
+      'doodleHints': true,
       'questions': [
         {
           'id': 100,
@@ -472,9 +472,9 @@ void main() {
       'text': 'Why did I lose a mark?',
       'language': 'en',
       'textEnglish': null,
-      'piloNote': ['Tried hint 1'],
+      'doodleNote': ['Tried hint 1'],
       'shareChat': true,
-      'piloChatId': 4,
+      'doodleChatId': 4,
       'messages': 2,
       'createdAt': '2026-11-26T08:00:00Z',
       'lastMessageAt': '2026-11-26T09:00:00Z',
@@ -490,7 +490,7 @@ void main() {
         },
       ],
       'chat': [
-        {'id': 8, 'role': 'pilo', 'text': 'Think about series.', 'hint': 1, 'createdAt': '2026-11-26T07:50:00Z'},
+        {'id': 8, 'role': 'doodle', 'text': 'Think about series.', 'hint': 1, 'createdAt': '2026-11-26T07:50:00Z'},
       ],
     };
 
@@ -502,7 +502,7 @@ void main() {
       expect(d.classInfo.subject, 'Physics');
       expect(d.where!.questionId, 100);
       expect(d.thread.last.role, AuthorRole.teacher);
-      expect(d.chat.single.role, PiloRole.pilo);
+      expect(d.chat.single.role, DoodleRole.doodle);
       expect(d.chat.single.hint, 1);
       expect(d.answeredAt, isNull);
     });
@@ -591,7 +591,7 @@ void main() {
           {'date': '2026-11-25', 'count': 3},
         ],
         'goal': {'targetPercent': 85},
-        'piloMinutes': null,
+        'doodleMinutes': null,
       });
       expect(p.streak.best, 9);
       expect(p.lostMarks.single.type, QuestionType.fillBlank);
@@ -624,12 +624,12 @@ void main() {
   group('settings', () {
     test('defaults when fields are missing', () {
       final s = UserSettings.fromJson(const {});
-      expect(s.piloSpeed, PiloSpeed.normal);
+      expect(s.doodleSpeed, DoodleSpeed.normal);
       expect(s.englishLines, isFalse);
       expect(s.notifications.newHomework, isTrue);
       expect(s.notifications.quietFrom, '21:00');
       expect(s.notifications.quietTo, '07:00');
-      expect(s.privacy.teachersSeePiloChats, isFalse);
+      expect(s.privacy.teachersSeeDoodleChats, isFalse);
       expect(s.goal, isNull);
       expect(s.family.weeklySummary, isFalse);
     });
@@ -637,13 +637,13 @@ void main() {
     test('parses a full document', () {
       final s = UserSettings.fromJson({
         'firstName': 'Kabir',
-        'piloSpeed': 'fast',
+        'doodleSpeed': 'fast',
         'notifications': {'newHomework': false, 'dueTomorrow': true, 'marks': true, 'doubtReplies': false, 'quietFrom': '22:00', 'quietTo': '06:30'},
-        'privacy': {'teachersSeePiloChats': true, 'classmatesSeeFullName': false},
+        'privacy': {'teachersSeeDoodleChats': true, 'classmatesSeeFullName': false},
         'goal': {'targetPercent': 80},
         'family': {'weeklySummary': true},
       });
-      expect(s.piloSpeed, PiloSpeed.fast);
+      expect(s.doodleSpeed, DoodleSpeed.fast);
       expect(s.notifications.newHomework, isFalse);
       expect(s.notifications.quietTo, '06:30');
       expect(s.goal!.targetPercent, 80);

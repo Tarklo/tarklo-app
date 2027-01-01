@@ -8,13 +8,13 @@ import 'paper_bits.dart';
 
 /// What the New paper step collects.
 class NewPaperValues {
-  const NewPaperValues({required this.title, required this.classLabel, required this.durationMinutes, required this.targetMarks, required this.zuroDraft});
+  const NewPaperValues({required this.title, required this.classLabel, required this.durationMinutes, required this.targetMarks, required this.folioDraft});
 
   final String title;
   final String classLabel;
   final int durationMinutes;
   final int targetMarks;
-  final bool zuroDraft;
+  final bool folioDraft;
 }
 
 /// The New paper step, inline in the list column: title, class, time and marks.
@@ -41,7 +41,7 @@ class _NewPaperFormState extends State<NewPaperForm> {
   final _marks = TextEditingController(text: '40');
   String? _titleError, _minutesError, _marksError;
   int _tries = 0;
-  bool _zuro = false;
+  bool _folio = false;
 
   @override
   void dispose() {
@@ -67,7 +67,7 @@ class _NewPaperFormState extends State<NewPaperForm> {
       _marksError = marks == null || marks < 1 || marks > 1000 ? err(l.marksInvalid) : null;
     });
     if (_titleError != null || _minutesError != null || _marksError != null) return;
-    widget.onCreate(NewPaperValues(title: title, classLabel: _class.text.trim(), durationMinutes: minutes!, targetMarks: marks!, zuroDraft: _zuro));
+    widget.onCreate(NewPaperValues(title: title, classLabel: _class.text.trim(), durationMinutes: minutes!, targetMarks: marks!, folioDraft: _folio));
   }
 
   @override
@@ -148,7 +148,7 @@ class _NewPaperFormState extends State<NewPaperForm> {
               ],
             ),
             const SizedBox(height: 14),
-            _ZuroCheck(value: _zuro, onChanged: (v) => setState(() => _zuro = v)),
+            _FolioCheck(value: _folio, onChanged: (v) => setState(() => _folio = v)),
             AppearSize(
               visible: widget.error != null,
               child: Padding(
@@ -173,9 +173,9 @@ class _NewPaperFormState extends State<NewPaperForm> {
   }
 }
 
-/// "Let Zuro draft it": Zuro's marigold-soft offer with a checkbox.
-class _ZuroCheck extends StatelessWidget {
-  const _ZuroCheck({required this.value, required this.onChanged});
+/// "Let Folio draft it": Folio's marigold-soft offer with a checkbox.
+class _FolioCheck extends StatelessWidget {
+  const _FolioCheck({required this.value, required this.onChanged});
 
   final bool value;
   final ValueChanged<bool> onChanged;
@@ -188,12 +188,12 @@ class _ZuroCheck extends StatelessWidget {
       checked: value,
       child: TkPressable(
         onTap: () => onChanged(!value),
-        semanticLabel: l.zuroTitle,
+        semanticLabel: l.folioTitle,
         pressScale: .99,
         focusRadius: 14,
         builder: (context, s) => Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: tk.folioSoft, borderRadius: BorderRadius.circular(14)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -203,9 +203,9 @@ class _ZuroCheck extends StatelessWidget {
                 height: 20,
                 margin: const EdgeInsets.only(top: 1),
                 decoration: BoxDecoration(
-                  color: value ? tk.marigoldInk : tk.paperRaised,
+                  color: value ? tk.folioInk : tk.paperRaised,
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: value ? tk.marigoldInk : tk.ruleStrong, width: 1.5),
+                  border: Border.all(color: value ? tk.folioInk : tk.ruleStrong, width: 1.5),
                 ),
                 child: AnimatedScale(
                   scale: value ? 1 : .5,
@@ -224,11 +224,11 @@ class _ZuroCheck extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l.zuroTitle,
-                      style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.marigoldInk),
+                      l.folioTitle,
+                      style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.folioInk),
                     ),
                     const SizedBox(height: 2),
-                    Text(l.zuroBody, style: TkType.sans(fontSize: 13, color: tk.ink)),
+                    Text(l.folioBody, style: TkType.sans(fontSize: 13, color: tk.ink)),
                   ],
                 ),
               ),

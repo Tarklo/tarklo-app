@@ -1,0 +1,19 @@
+{
+  "setsTitle": "Practice sets",
+  "setsSub": "From your teachers, sent for you.",
+  "setsEmpty": "No practice sets from your teachers right now.",
+  "today": "Today",
+  "notTracked": "Not tracked yet",
+  "todayHelp": "Your minutes with Doodle, against your school's daily limit, show here once Doodle is connected.",
+  "how": "How Doodle works",
+  "rules": [
+    "On homework, Doodle gives hints and asks questions. It doesn't give answers.",
+    "In a test, Doodle is off if your teacher says so.",
+    "When hints aren't enough, Doodle offers to pass your doubt to your teacher. Nothing goes without your OK.",
+    "Your chats are private. A teacher only sees one if you share it with a doubt."
+  ],
+  "from": "From {teacher}",
+  "fromYours": "From your teacher",
+  "resume": "Continue",
+  "start": "Start"
+}

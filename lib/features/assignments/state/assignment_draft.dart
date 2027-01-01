@@ -178,7 +178,7 @@ class AssignmentDraft {
     this.dueTime = DueTime.night,
     this.allowLate = true,
     this.shuffle = true,
-    this.piloHints = false,
+    this.doodleHints = false,
     this.showAnswers = true,
     this.kind = AssignmentKind.worksheet,
     this.lateUntilDay,
@@ -199,7 +199,7 @@ class AssignmentDraft {
   final DueTime dueTime;
   final bool allowLate;
   final bool shuffle;
-  final bool piloHints;
+  final bool doodleHints;
   final bool showAnswers;
   final AssignmentKind kind;
 
@@ -240,7 +240,7 @@ class AssignmentDraft {
     DueTime? dueTime,
     bool? allowLate,
     bool? shuffle,
-    bool? piloHints,
+    bool? doodleHints,
     bool? showAnswers,
     AssignmentKind? kind,
     Object? lateUntilDay = _keep,
@@ -255,7 +255,7 @@ class AssignmentDraft {
     dueTime: dueTime ?? this.dueTime,
     allowLate: allowLate ?? this.allowLate,
     shuffle: shuffle ?? this.shuffle,
-    piloHints: piloHints ?? this.piloHints,
+    doodleHints: doodleHints ?? this.doodleHints,
     showAnswers: showAnswers ?? this.showAnswers,
     kind: kind ?? this.kind,
     lateUntilDay: identical(lateUntilDay, _keep) ? this.lateUntilDay : lateUntilDay as DateTime?,
@@ -271,7 +271,7 @@ class AssignmentDraft {
       dueAt: dueAt,
       allowLate: allowLate,
       shuffle: shuffle,
-      piloHints: piloHints,
+      doodleHints: doodleHints,
       showAnswers: showAnswers,
       sourcePaperId: sourcePaperId,
       assign: assign,
@@ -386,7 +386,7 @@ String typeMixLine(List<PickedQuestion> questions) {
 String optionsLine(AssignmentDraft d) {
   final o = t.assignments.summary.options;
   final late = d.lateUntil;
-  final parts = [if (d.allowLate) late == null ? o.late : o.lateUntil(date: tkDate(late)), if (d.shuffle) o.shuffle, if (d.piloHints) o.pilo, if (d.showAnswers) o.answers];
+  final parts = [if (d.allowLate) late == null ? o.late : o.lateUntil(date: tkDate(late)), if (d.shuffle) o.shuffle, if (d.doodleHints) o.doodle, if (d.showAnswers) o.answers];
   if (parts.isEmpty) return o.none;
   final line = parts.join(' · ');
   return '${line[0].toUpperCase()}${line.substring(1)}';

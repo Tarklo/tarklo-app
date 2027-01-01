@@ -8,15 +8,15 @@ import '../../../../ui/ui.dart';
 import '../state/today_copy.dart';
 import 'today_parts.dart';
 
-/// Pilo's block on marigold-soft. Asking opens the Pilo tab.
-class PiloSection extends StatelessWidget {
-  const PiloSection({super.key});
+/// Doodle's block on marigold-soft. Asking opens the Doodle tab.
+class DoodleSection extends StatelessWidget {
+  const DoodleSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final l = context.t.student.today.pilo;
-    void open() => context.go('/student/pilo');
+    final l = context.t.student.today.doodle;
+    void open() => context.go('/student/doodle');
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -45,7 +45,7 @@ class PiloSection extends StatelessWidget {
       decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(20)),
       child: Row(
         children: [
-          const PiloMascot(size: 72),
+          const DoodleMascot(size: 72),
           const SizedBox(width: 16),
           Expanded(child: words),
         ],
@@ -217,7 +217,7 @@ class DoubtsSection extends StatelessWidget {
   }
 }
 
-/// This week against the student's own work: handed in, due, average, and Pilo minutes.
+/// This week against the student's own work: handed in, due, average, and Doodle minutes.
 class WeekSection extends StatelessWidget {
   const WeekSection({super.key, required this.week});
 
@@ -230,7 +230,7 @@ class WeekSection extends StatelessWidget {
       _Tile(value: '${week.handedIn}', label: l.handedIn),
       _Tile(value: '${week.due}', label: l.due),
       _Tile(value: tkPct(week.average), label: week.average == null ? l.averageOnceMarked : l.average),
-      _Tile(value: l.notTracked, label: l.withPilo, small: true),
+      _Tile(value: l.notTracked, label: l.withDoodle, small: true),
     ];
     return TodayBox(
       title: l.title,

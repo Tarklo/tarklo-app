@@ -8,7 +8,7 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-/// A chapter below this percent is a weak one and offers practice with Pilo.
+/// A chapter below this percent is a weak one and offers practice with Doodle.
 const weakBelow = 66.0;
 
 bool isWeakChapter(double? percent) => percent != null && percent < weakBelow;

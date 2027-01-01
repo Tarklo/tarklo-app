@@ -124,7 +124,7 @@ class _Intro extends StatelessWidget {
   }
 }
 
-/// "Meet Zuro and Pilo" on marigold-soft with the AI spark, then the line about the classroom.
+/// "Meet Folio and Doodle" on marigold-soft with the AI spark, then the line about the classroom.
 class _Eyebrow extends StatelessWidget {
   const _Eyebrow();
 

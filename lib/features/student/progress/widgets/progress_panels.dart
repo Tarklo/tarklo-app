@@ -1,4 +1,4 @@
-// Chapters (weakest first, with Practise with Pilo on the weak ones), where marks are lost,
+// Chapters (weakest first, with Practise with Doodle on the weak ones), where marks are lost,
 // and the last 8 weeks of activity as a contribution-style grid.
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -25,7 +25,7 @@ class ChaptersPanel extends StatefulWidget {
 }
 
 class _ChaptersPanelState extends State<ChaptersPanel> {
-  /// Chapters where the student asked Pilo for practice (shows the not-connected line).
+  /// Chapters where the student asked Doodle for practice (shows the not-connected line).
   final Set<int> _asked = {};
 
   String _subject(ProgressChapter c) {
@@ -105,10 +105,10 @@ class _ChaptersPanelState extends State<ChaptersPanel> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const PiloMascot(state: MascotState.waiting, size: 34, disc: true),
+                    const DoodleMascot(state: MascotState.waiting, size: 34, disc: true),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: PiloNotConnected(compact: true, message: context.t.student.progress.chapters.notConnected(chapter: c.name)),
+                      child: DoodleNotConnected(compact: true, message: context.t.student.progress.chapters.notConnected(chapter: c.name)),
                     ),
                   ],
                 ),

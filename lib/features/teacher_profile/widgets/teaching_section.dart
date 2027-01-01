@@ -11,7 +11,7 @@ import '../state/teacher_profile_cubit.dart';
 import '../teacher_profile_fields.dart';
 import 'teacher_parts.dart';
 
-/// Teaching: subjects, board, usual paper format, mark rounding and the late-work rule. Zuro
+/// Teaching: subjects, board, usual paper format, mark rounding and the late-work rule. Folio
 /// uses these to pick questions, set papers and match the teacher's marking.
 class TeachingSection extends StatelessWidget {
   const TeachingSection({super.key, required this.settings, required this.subjects});

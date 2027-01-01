@@ -20,7 +20,7 @@ abstract final class TeacherSection {
       ShellSection('/doubts', l.doubts, LucideIcons.messageCircleQuestion),
       ShellSection('/banks', l.banks, LucideIcons.library, short: l.banksShort),
       ShellSection('/papers', l.papers, LucideIcons.fileText, onPhone: false),
-      ShellSection('/zuro', 'Zuro', LucideIcons.messageCircle, dot: true), // i18n-ignore
+      ShellSection('/folio', 'Folio', LucideIcons.messageCircle, dot: true), // i18n-ignore
       ShellSection('/reports', l.reports, LucideIcons.chartColumn, onPhone: false),
     ];
   }

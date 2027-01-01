@@ -1,6 +1,6 @@
 import 'package:tarklo/api/api.dart';
 
-import '../../zuro/zuro_help.dart';
+import '../../folio/folio_help.dart';
 
 import 'doubts_logic.dart';
 
@@ -16,11 +16,11 @@ abstract final class DoubtKeys {
   static String groupReply(String key) => 'group-reply:$key';
   static String groupInClass(String key) => 'group-class:$key';
 
-  /// Zuro's work on this screen (busy while it runs; failures under [DoubtsState.zuroFailed]).
-  static const read = 'zuro:read';
-  static String practice(String key) => 'zuro:practice:$key';
-  static String groupDraft(String key) => 'zuro:group-draft:$key';
-  static String draft(int id) => 'zuro:draft:$id';
+  /// Folio's work on this screen (busy while it runs; failures under [DoubtsState.folioFailed]).
+  static const read = 'folio:read';
+  static String practice(String key) => 'folio:practice:$key';
+  static String groupDraft(String key) => 'folio:group-draft:$key';
+  static String draft(int id) => 'folio:draft:$id';
 }
 
 class DoubtsState {
@@ -43,9 +43,9 @@ class DoubtsState {
     this.busy = const {},
     this.errors = const {},
     this.leaving = const {},
-    this.zuroRead,
-    this.zuroFailed = const {},
-    this.zuroAsks = const {},
+    this.folioRead,
+    this.folioFailed = const {},
+    this.folioAsks = const {},
     this.notice,
     this.noticeTick = 0,
   });
@@ -83,14 +83,14 @@ class DoubtsState {
   /// Rows on their way out of the Open list.
   final Set<int> leaving;
 
-  /// Zuro's read on the top group: where and why they stop.
-  final DoubtsRead? zuroRead;
+  /// Folio's read on the top group: where and why they stop.
+  final DoubtsRead? folioRead;
 
-  /// What Zuro couldn't do, by key: true when Zuro itself is unavailable.
-  final Map<String, bool> zuroFailed;
+  /// What Folio couldn't do, by key: true when Folio itself is unavailable.
+  final Map<String, bool> folioFailed;
 
-  /// Zuro's answers to practice-set requests, by group key.
-  final Map<String, ZuroAsk> zuroAsks;
+  /// Folio's answers to practice-set requests, by group key.
+  final Map<String, FolioAsk> folioAsks;
 
   /// A small confirmation for a toast; [noticeTick] changes each time.
   final String? notice;
@@ -158,9 +158,9 @@ class DoubtsState {
     Set<String>? busy,
     Map<String, String>? errors,
     Set<int>? leaving,
-    DoubtsRead? Function()? zuroRead,
-    Map<String, bool>? zuroFailed,
-    Map<String, ZuroAsk>? zuroAsks,
+    DoubtsRead? Function()? folioRead,
+    Map<String, bool>? folioFailed,
+    Map<String, FolioAsk>? folioAsks,
     String? notice,
     int? noticeTick,
   }) => DoubtsState(
@@ -182,15 +182,15 @@ class DoubtsState {
     busy: busy ?? this.busy,
     errors: errors ?? this.errors,
     leaving: leaving ?? this.leaving,
-    zuroRead: zuroRead == null ? this.zuroRead : zuroRead(),
-    zuroFailed: zuroFailed ?? this.zuroFailed,
-    zuroAsks: zuroAsks ?? this.zuroAsks,
+    folioRead: folioRead == null ? this.folioRead : folioRead(),
+    folioFailed: folioFailed ?? this.folioFailed,
+    folioAsks: folioAsks ?? this.folioAsks,
     notice: notice ?? this.notice,
     noticeTick: noticeTick ?? this.noticeTick,
   );
 }
 
-/// Zuro's read on one group of doubts (the doubt_groups agent).
+/// Folio's read on one group of doubts (the doubt_groups agent).
 class DoubtsRead {
   const DoubtsRead({required this.groupKey, required this.summary, this.stuckStep = '', this.reteach = ''});
 

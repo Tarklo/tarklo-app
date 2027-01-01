@@ -67,7 +67,7 @@ void main() {
                 expect(find.text(l.status.missed), findsOneWidget);
                 expect(find.text(l.status.waiting), findsOneWidget);
               case 'materials':
-                expect(find.text(l.materials.askPilo), findsNWidgets(2));
+                expect(find.text(l.materials.askDoodle), findsNWidgets(2));
                 expect(find.text(l.materials.open), findsNWidgets(2));
               case 'people':
                 expect(find.text(l.people.privacy), findsOneWidget);

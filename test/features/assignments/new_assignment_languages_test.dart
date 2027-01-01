@@ -70,7 +70,7 @@ void main() {
       LocaleSettings.setLocaleSync(lang);
       addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
       final now = DateTime(2026, 11, 26, 15);
-      final draft = AssignmentDraft.fresh(now, classIds: [3]).copyWith(lateUntilDay: DateTime(2026, 12, 2), piloHints: true);
+      final draft = AssignmentDraft.fresh(now, classIds: [3]).copyWith(lateUntilDay: DateTime(2026, 12, 2), doodleHints: true);
       final lines = <String>[
         for (final s in AssignStep.values) s.label,
         for (final d in DueTime.values) d.label,
@@ -95,7 +95,7 @@ void main() {
         joinNames(['10 B', '10 A', '9 C']),
         typeMixLine([q(1, QuestionType.mcq), q(2, QuestionType.nat), q(3, QuestionType.fillBlank), q(4, QuestionType.match), q(5, QuestionType.ordering), groupOf(9, 3)]),
         optionsLine(draft),
-        optionsLine(draft.copyWith(allowLate: false, shuffle: false, piloHints: false, showAnswers: false)),
+        optionsLine(draft.copyWith(allowLate: false, shuffle: false, doodleHints: false, showAnswers: false)),
         studentDue(DateTime(2026, 11, 26, 9), now),
         studentDue(DateTime(2026, 11, 27, 9), now),
         studentDue(DateTime(2026, 12, 1, 9), now),
@@ -174,7 +174,7 @@ void main() {
             if (step == 'settings') expect(find.text(l.settings.title), findsOneWidget);
             if (step == 'review') {
               expect(find.text(l.review.title), findsOneWidget);
-              await tap(l.zuro.ask);
+              await tap(l.folio.ask);
             }
           }
           await tap(l.footer.assignTo(name: '10 B'));

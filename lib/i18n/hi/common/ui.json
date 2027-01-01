@@ -8,8 +8,8 @@
   "stepLess": "एक कदम कम",
   "stepMore": "एक कदम ज़्यादा",
   "remove": "{label} हटाएँ",
-  "zuroNotConnected": "Zuro अभी जुड़ा नहीं है। Zuro सेवा चालू होते ही यह काम करेगा।",
-  "piloNotConnected": "Pilo अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।",
+  "folioNotConnected": "Folio अभी जुड़ा नहीं है। Folio सेवा चालू होते ही यह काम करेगा।",
+  "doodleNotConnected": "Doodle अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।",
   "people": "{n} लोग",
   "morePeople": "{n} और दिखाएँ",
   "peopleFailed": "सूची लोड नहीं हो सकी।"

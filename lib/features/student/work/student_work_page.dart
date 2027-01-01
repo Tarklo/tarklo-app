@@ -140,10 +140,10 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
       title: d.title,
       subtitle: subtitle,
       trailing: [
-        if (!d.piloHints)
+        if (!d.doodleHints)
           TkPill(
             icon: LucideIcons.lock,
-            label: l.piloOff(kind: kindText(d.kind).toLowerCase()),
+            label: l.doodleOff(kind: kindText(d.kind).toLowerCase()),
           ),
         SaveIndicator(status: s.save, anySaved: s.responses.isNotEmpty, onRetry: _cubit.saveNow),
       ],
@@ -162,7 +162,7 @@ class _StudentWorkPageState extends State<StudentWorkPage> {
         onPrev: index == 0 ? null : () => _go(QuestionStep(index - 1)),
         onNext: () => _go(index == s.items.length - 1 ? const ReviewStep() : QuestionStep(index + 1)),
         onFlag: () => _cubit.toggleFlag(s.items[index]),
-        onHint: d.piloHints ? (qid) => context.go('/student/pilo/question?assignment=${d.id}&question=$qid&mode=chat') : null,
+        onHint: d.doodleHints ? (qid) => context.go('/student/doodle/question?assignment=${d.id}&question=$qid&mode=chat') : null,
       ),
       _ => ReviewStepView(key: const ValueKey('review'), state: s, onGo: (i) => _go(QuestionStep(i)), onSubmit: _submit),
     };

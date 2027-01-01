@@ -27,8 +27,8 @@
       "title": "वर्गाच्या पोस्टवर टिप्पण्या",
       "detail": ""
     },
-    "zuroDraftedMarks": {
-      "title": "Zuro ने गुणांचा मसुदा बनवला",
+    "folioDraftedMarks": {
+      "title": "Folio ने गुणांचा मसुदा बनवला",
       "detail": "लेखी उत्तरे तुमच्या तपासणीसाठी तयार"
     },
     "extensionRequests": {
@@ -41,7 +41,7 @@
     },
     "doubtsDigest": {
       "title": "शंकांचा सारांश",
-      "detail": "Zuro ने गटवलेल्या खुल्या शंका, दिवसातून एकदा"
+      "detail": "Folio ने गटवलेल्या खुल्या शंका, दिवसातून एकदा"
     },
     "urgentDoubts": {
       "title": "तातडीच्या शंका",

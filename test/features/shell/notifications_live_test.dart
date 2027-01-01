@@ -10,7 +10,7 @@ import 'package:tarklo/features/shell/notifications_live.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../../ui/language_setup.dart';
-import '../zuro/zuro_fakes.dart';
+import '../folio/folio_fakes.dart';
 
 /// A server stream per connection, controlled by the test.
 class _Streams {
@@ -23,7 +23,7 @@ class _Streams {
   }
 }
 
-Map<String, Object?> _note(int id, String title, {String kind = 'zuro', String link = '/zuro?chat=7', bool read = false}) => {
+Map<String, Object?> _note(int id, String title, {String kind = 'folio', String link = '/folio?chat=7', bool read = false}) => {
   'id': id,
   'kind': kind,
   'title': title,
@@ -91,8 +91,8 @@ void main() {
   });
 
   group('the bell', () {
-    Future<(ZuroFakeServer, _Streams)> pumpBell(WidgetTester tester) async {
-      final server = ZuroFakeServer();
+    Future<(FolioFakeServer, _Streams)> pumpBell(WidgetTester tester) async {
+      final server = FolioFakeServer();
       var feed = {
         'unread': 0,
         'items': [_note(4, 'Aarav handed in Ohm quiz', kind: 'submission', link: '/classes', read: true)],
@@ -132,7 +132,7 @@ void main() {
       await settle(tester);
       expect(server.sent('GET /notifications').length, loads + 1);
       expect(find.byTooltip('Notifications, 1 unread'), findsOneWidget);
-      // The dark arrival card, with Zuro's action.
+      // The dark arrival card, with Folio's action.
       expect(find.text('Practice set ready: lens formula'), findsOneWidget);
       expect(find.text('Review'), findsOneWidget);
       expect(find.text('Dismiss'), findsOneWidget);

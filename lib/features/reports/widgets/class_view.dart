@@ -1,4 +1,4 @@
-// The Classes view: Zuro's block, headline numbers, the weekly chart, chapters, the score
+// The Classes view: Folio's block, headline numbers, the weekly chart, chapters, the score
 // spread and the students who need a look.
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,14 +9,14 @@ import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
-import '../state/report_zuro.dart';
+import '../state/report_folio.dart';
 import '../state/reports_cubit.dart';
 import 'chapter_card.dart';
 import 'report_parts.dart';
 import 'spread_card.dart';
 import 'watchlist_card.dart';
 import 'weekly_card.dart';
-import 'zuro_block.dart';
+import 'folio_block.dart';
 
 class ClassView extends StatefulWidget {
   const ClassView({super.key});
@@ -26,7 +26,7 @@ class ClassView extends StatefulWidget {
 }
 
 class _ClassViewState extends State<ClassView> {
-  /// The chapter the teacher tapped; Zuro's block follows it.
+  /// The chapter the teacher tapped; Folio's block follows it.
   int? _focusBankId;
 
   @override
@@ -63,13 +63,13 @@ class _ClassViewState extends State<ClassView> {
     );
   }
 
-  /// Asks Zuro for a practice set on the chapter in focus (or the weakest one) for the class in view.
-  Future<ZuroAsk> _askPractice(ReportsState s, ChapterAverage? focus, WeakestChapter? weak) {
+  /// Asks Folio for a practice set on the chapter in focus (or the weakest one) for the class in view.
+  Future<FolioAsk> _askPractice(ReportsState s, ChapterAverage? focus, WeakestChapter? weak) {
     final chapter = focus?.name ?? weak!.name;
     final average = focus != null ? focus.average : weak!.average;
     final classId = s.classId ?? (focus == null ? weak!.classId : null);
     final className = s.selectedClass?.name ?? (focus == null ? weak!.className : '');
-    return ReportZuro.instance.askPractice(
+    return ReportFolio.instance.askPractice(
       title: 'Practice: $chapter${className.isEmpty ? '' : ' for $className'}', // i18n-ignore
       message: practiceMessage(chapter: chapter, className: className.isEmpty ? null : className, average: average),
       context: [if (classId != null) ContextChip(kind: ContextChipKind.classroom, id: '$classId', label: className)],
@@ -84,7 +84,7 @@ class _ClassViewState extends State<ClassView> {
     final allScope = s.classId == null;
 
     final String overline, text;
-    final z = l.zuro;
+    final z = l.folio;
     if (focus != null) {
       overline = z.focusOverline(name: focus.name);
       text = allScope
@@ -130,7 +130,7 @@ class _ClassViewState extends State<ClassView> {
       children: [
         TkEntrance(
           index: 0,
-          child: ZuroBlock(
+          child: FolioBlock(
             overline: overline,
             text: text,
             actionEnabled: focus != null || weak != null,

@@ -16,8 +16,8 @@ import 'widgets/students_section.dart';
 /// Tarklo's public landing page, shown at /welcome to signed-out visitors on the web.
 ///
 /// It sits outside the teacher shell and draws its own sticky nav. It uses no API: the
-/// chats and the Pilo demo are scripted marketing illustrations (see landing_content.dart).
-/// Sections: hero with the exercise-book desk, the marquee of jobs, Zuro and Pilo, How it
+/// chats and the Doodle demo are scripted marketing illustrations (see landing_content.dart).
+/// Sections: hero with the exercise-book desk, the marquee of jobs, Folio and Doodle, How it
 /// works, What it does, For students, the closing call to action and the footer.
 class LandingPage extends StatefulWidget {
   const LandingPage({super.key});

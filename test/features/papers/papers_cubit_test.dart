@@ -150,7 +150,7 @@ void main() {
     expect(((body['sections'] as List)[0]['items'] as List).length, 3);
   });
 
-  test('Make Set B records hasSetB and shows Set B with Zuro’s note', () async {
+  test('Make Set B records hasSetB and shows Set B with Folio’s note', () async {
     server.on('PUT /papers/1', (_) => {...detailJson(1), 'hasSetB': true});
     final c = cubit();
     await c.load();
@@ -160,7 +160,7 @@ void main() {
     expect(c.state.detail!.hasSetB, isTrue);
     expect(c.state.detail!.questionCount, 3, reason: 'sections stay as they were');
     expect(c.state.showSetB, isTrue);
-    expect(c.state.zuroNote, ZuroNote.setB);
+    expect(c.state.folioNote, FolioNote.setB);
   });
 
   test('Download makes the PDF of the set on show, then marks the paper ready', () async {
@@ -192,14 +192,14 @@ void main() {
     final c = cubit();
     await c.load();
     c.setFilter(PaperFilter.ready);
-    final p = await c.create(title: '  Monthly test  ', classLabel: ' ', durationMinutes: 45, targetMarks: 20, zuroDraft: true);
+    final p = await c.create(title: '  Monthly test  ', classLabel: ' ', durationMinutes: 45, targetMarks: 20, folioDraft: true);
     final body = server.sent('POST /papers').single.data as Map<String, dynamic>;
     expect(body, {'title': 'Monthly test', 'durationMinutes': 45, 'targetMarks': 20});
     expect(p!.id, 7);
     expect(c.state.papers.first.id, 7);
     expect(c.state.selectedId, 7);
     expect(c.state.filter, PaperFilter.all);
-    expect(c.state.zuroNote, ZuroNote.draft);
+    expect(c.state.folioNote, FolioNote.draft);
   });
 
   test('delete opens the next paper', () async {

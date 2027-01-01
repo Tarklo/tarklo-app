@@ -1,7 +1,7 @@
-// Zuro (the teacher's AI) and its marks: the four-point spark, the mascot with the shared
+// Folio (the teacher's AI) and its marks: the four-point spark, the mascot with the shared
 // five-state machine, and the honest "not connected yet" line for AI-only features.
 //
-// Marigold belongs to the AIs only. Zuro never appears on student screens.
+// Marigold belongs to the AIs only. Folio never appears on student screens.
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -13,7 +13,7 @@ import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_motion.dart';
 
-/// Tarklo's own four-point spark (not Lucide's `sparkles`). Reserved for Zuro and Pilo.
+/// Tarklo's own four-point spark (not Lucide's `sparkles`). Reserved for Folio and Doodle.
 class TkSpark extends StatelessWidget {
   const TkSpark({super.key, this.size = 16, this.color});
 
@@ -52,16 +52,16 @@ class _SparkPainter extends CustomPainter {
 }
 
 enum TkSparkStyle {
-  /// Marigold spark on an on-marigold disc — inside the marigold Zuro block.
+  /// Marigold spark on an on-marigold disc — inside the Folio block.
   onBlock,
 
-  /// On-marigold spark on a marigold disc — beside Zuro's lines elsewhere.
-  zuro,
+  /// On-marigold spark on a marigold disc — beside Folio's lines elsewhere.
+  folio,
 }
 
 /// The spark on a disc.
 class TkSparkDisc extends StatelessWidget {
-  const TkSparkDisc({super.key, this.size = 24, this.style = TkSparkStyle.zuro});
+  const TkSparkDisc({super.key, this.size = 24, this.style = TkSparkStyle.folio});
 
   final double size;
   final TkSparkStyle style;
@@ -98,28 +98,28 @@ enum MascotState {
   done,
 }
 
-/// Zuro, acting out a [MascotState] with the static SVGs: a 220ms squash-and-blink hand-off
+/// Folio, acting out a [MascotState] with the static SVGs: a 220ms squash-and-blink hand-off
 /// on every change, then a loop that starts from the neutral pose. Reduced motion: no loops
 /// and no squash, only a 200ms cross-fade.
-class ZuroMascot extends StatelessWidget {
-  const ZuroMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
+class FolioMascot extends StatelessWidget {
+  const FolioMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
 
   final MascotState state;
   final double size;
 
-  /// Sits on a marigold disc (drawer headers, chat avatars).
+  /// Sits on a folio-soft disc (avatars, and wherever it stands on a solid Folio block).
   final bool disc;
 
   @override
   Widget build(BuildContext context) => _Mascot(
     state: state,
     size: size,
-    label: 'Zuro', // i18n-ignore
-    disc: disc ? context.tk.marigold : null,
-    asset: (s, evening) => TkMascots.zuro(switch (s) {
-      MascotState.ready || MascotState.waiting => ZuroMood.ready,
-      MascotState.processing || MascotState.working => ZuroMood.working,
-      MascotState.done => ZuroMood.done,
+    label: 'Folio', // i18n-ignore
+    disc: disc ? context.tk.folioSoft : null,
+    asset: (s, evening) => TkMascots.folio(switch (s) {
+      MascotState.ready || MascotState.waiting => FolioMood.ready,
+      MascotState.processing || MascotState.working => FolioMood.working,
+      MascotState.done => FolioMood.done,
     }, evening: evening),
     loop: const {
       MascotState.ready: Duration(milliseconds: 2800),
@@ -130,11 +130,11 @@ class ZuroMascot extends StatelessWidget {
   );
 }
 
-/// Pilo, the student's AI, with the same five states: bobs and waves when ready, tilts while
+/// Doodle, the student's AI, with the same five states: bobs and waves when ready, tilts while
 /// waiting or thinking, bounces while working (at most 6s, then it slows to the thinking pace),
-/// hops once when done. Pilo stays on marigold-soft; never show `done` for a wrong answer.
-class PiloMascot extends StatelessWidget {
-  const PiloMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
+/// hops once when done. Doodle stays on marigold-soft; never show `done` for a wrong answer.
+class DoodleMascot extends StatelessWidget {
+  const DoodleMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
 
   final MascotState state;
   final double size;
@@ -146,13 +146,13 @@ class PiloMascot extends StatelessWidget {
   Widget build(BuildContext context) => _Mascot(
     state: state,
     size: size,
-    label: 'Pilo', // i18n-ignore
+    label: 'Doodle', // i18n-ignore
     disc: disc ? context.tk.marigoldSoft : null,
     workingLimit: const Duration(seconds: 6),
-    asset: (s, evening) => TkMascots.pilo(switch (s) {
-      MascotState.ready || MascotState.waiting => PiloMood.hello,
-      MascotState.processing || MascotState.working => PiloMood.thinking,
-      MascotState.done => PiloMood.proud,
+    asset: (s, evening) => TkMascots.doodle(switch (s) {
+      MascotState.ready || MascotState.waiting => DoodleMood.hello,
+      MascotState.processing || MascotState.working => DoodleMood.thinking,
+      MascotState.done => DoodleMood.proud,
     }, evening: evening),
     loop: const {
       MascotState.ready: Duration(milliseconds: 2600),
@@ -271,10 +271,10 @@ class _MascotState extends State<_Mascot> with TickerProviderStateMixin {
   }
 }
 
-/// The inline line every AI-only action shows until the Zuro service is connected.
-/// Never fake Zuro's output.
-class ZuroNotConnected extends StatelessWidget {
-  const ZuroNotConnected({super.key, this.message, this.compact = false});
+/// The inline line every AI-only action shows until the Folio service is connected.
+/// Never fake Folio's output.
+class FolioNotConnected extends StatelessWidget {
+  const FolioNotConnected({super.key, this.message, this.compact = false});
 
   /// Defaults to the "isn't connected yet" line in the language showing.
   final String? message;
@@ -285,14 +285,14 @@ class ZuroNotConnected extends StatelessWidget {
     final tk = context.tk;
     return Container(
       padding: EdgeInsets.all(compact ? 10 : 14),
-      decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(TkSize.radiusSm)),
+      decoration: BoxDecoration(color: tk.folioSoft, borderRadius: BorderRadius.circular(TkSize.radiusSm)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const TkSparkDisc(size: 22),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(message ?? context.t.common.ui.zuroNotConnected, style: TkType.sans(fontSize: 14, color: tk.ink)),
+            child: Text(message ?? context.t.common.ui.folioNotConnected, style: TkType.sans(fontSize: 14, color: tk.ink)),
           ),
         ],
       ),
@@ -300,10 +300,10 @@ class ZuroNotConnected extends StatelessWidget {
   }
 }
 
-/// The student-side counterpart: Pilo's features that need the AI service say so plainly, on
-/// marigold-soft with a marigold-ink spark. Never fake Pilo's hints.
-class PiloNotConnected extends StatelessWidget {
-  const PiloNotConnected({super.key, this.message, this.compact = false});
+/// The student-side counterpart: Doodle's features that need the AI service say so plainly, on
+/// marigold-soft with a marigold-ink spark. Never fake Doodle's hints.
+class DoodleNotConnected extends StatelessWidget {
+  const DoodleNotConnected({super.key, this.message, this.compact = false});
 
   /// Defaults to the "isn't connected yet" line in the language showing.
   final String? message;
@@ -327,7 +327,7 @@ class PiloNotConnected extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(message ?? context.t.common.ui.piloNotConnected, style: TkType.sans(fontSize: 14, color: tk.ink)),
+            child: Text(message ?? context.t.common.ui.doodleNotConnected, style: TkType.sans(fontSize: 14, color: tk.ink)),
           ),
         ],
       ),

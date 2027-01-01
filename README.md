@@ -5,8 +5,8 @@
 <h3 align="center">A multi-agent AI copilot for Indian classrooms</h3>
 
 <p align="center">
-  <b>Zuro</b> runs the teacher's paperwork by voice, in Hindi, Hinglish or English.<br/>
-  <b>Pilo</b> stays with each student and gives hints without giving away the answer.<br/>
+  <b>Folio</b> runs the teacher's paperwork by voice, in Hindi, Hinglish or English.<br/>
+  <b>Doodle</b> stays with each student and gives hints without giving away the answer.<br/>
   The teacher stays in charge: every change an agent wants to make is read back and confirmed first.
 </p>
 
@@ -38,16 +38,16 @@ Students have the opposite gap. When they're stuck at 10 pm there's nobody to as
 
 Tarklo is one platform for both sides of a class: question banks, classes, assignments, marking, doubts and reports. Two AI agents work on top of the class's real data.
 
-**Zuro, the teacher's agent.** The teacher speaks, the way they would to an assistant:
+**Folio, the teacher's agent.** The teacher speaks, the way they would to an assistant:
 
-> "Zuro, kal 9B ke liye quadratic ka 10 question ka medium test bana do. Nahi, 8 questions, due Friday."
-> _(Zuro, make a 10-question medium quadratic test for 9B tomorrow. No, 8 questions, due Friday.)_
+> "Folio, kal 9B ke liye quadratic ka 10 question ka medium test bana do. Nahi, 8 questions, due Friday."
+> _(Folio, make a 10-question medium quadratic test for 9B tomorrow. No, 8 questions, due Friday.)_
 
-Zuro searches the teacher's own question bank, builds the assignment, reads it back ("8 medium questions from Algebra, Class 9, due Friday. Release karun?"), and creates and releases it only after the teacher says yes. The teacher can interrupt at any point. Every step shows up in a live action log with its response time.
+Folio searches the teacher's own question bank, builds the assignment, reads it back ("8 medium questions from Algebra, Class 9, due Friday. Release karun?"), and creates and releases it only after the teacher says yes. The teacher can interrupt at any point. Every step shows up in a live action log with its response time.
 
-**Pilo, the student's study helper.** A student asks about a homework question, in text or with a photo of their working. Pilo gives one hint at a time. A second model checks each hint and rejects it if it gives the answer away. When a student is truly stuck, Pilo offers to send the doubt to the teacher's inbox, already summarised.
+**Doodle, the student's study helper.** A student asks about a homework question, in text or with a photo of their working. Doodle gives one hint at a time. A second model checks each hint and rejects it if it gives the answer away. When a student is truly stuck, Doodle offers to send the doubt to the teacher's inbox, already summarised.
 
-**Doubt grouping.** Open doubts are grouped into themes ("6 students stuck on forming the equation in Q3"). Zuro can read those groups out, and the teacher can act on them right away, for example by asking for a practice set on that step.
+**Doubt grouping.** Open doubts are grouped into themes ("6 students stuck on forming the equation in Q3"). Folio can read those groups out, and the teacher can act on them right away, for example by asking for a practice set on that step.
 
 ---
 
@@ -57,8 +57,8 @@ Zuro searches the teacher's own question bank, builds the assignment, reads it b
 
 | What the theme asks for | How Tarklo does it, and where it lives |
 |---|---|
-| **Autonomous multi-agent systems** | Three agent systems built on Google ADK, each with its own job, handing work to one another:<br/>• **Zuro supervisor**: one agent with 15 platform tools plus 10 specialist agents it calls as tools (variants, question splitter, marking, doubt reply, doubt grouping, report narrator, notes, mistakes, attendance) and a practice-set graph. AI service: `app/graphs/zuro.py`.<br/>• **Practice-set workflow**: planner → retrieve questions → generator → verifier, looping back to fix errors at most a few times, then reviewer → assemble. `app/graphs/practice.py`.<br/>• **Pilo tutor workflow**: intake → context → tutor → guard, looping back if a hint leaks the answer, then escalation → finish. `app/graphs/pilo.py`.<br/>**Hand-offs**: Pilo escalates a doubt to the teacher's inbox, the doubt-grouping agent summarises it, and Zuro reads it out and acts on the teacher's decision. |
-| **Vertical AI copilot** | Zuro is built for one job, running a classroom, and works on that classroom's own data. Its tools call the same authenticated REST API the app uses, as the logged-in teacher, so it can only see and change what that teacher can. It searches *this* teacher's bank, *this* class's roster and *this* student's report, rather than generating content from a blank page. |
+| **Autonomous multi-agent systems** | Three agent systems built on Google ADK, each with its own job, handing work to one another:<br/>• **Folio supervisor**: one agent with 15 platform tools plus 10 specialist agents it calls as tools (variants, question splitter, marking, doubt reply, doubt grouping, report narrator, notes, mistakes, attendance) and a practice-set graph. AI service: `app/graphs/folio.py`.<br/>• **Practice-set workflow**: planner → retrieve questions → generator → verifier, looping back to fix errors at most a few times, then reviewer → assemble. `app/graphs/practice.py`.<br/>• **Doodle tutor workflow**: intake → context → tutor → guard, looping back if a hint leaks the answer, then escalation → finish. `app/graphs/doodle.py`.<br/>**Hand-offs**: Doodle escalates a doubt to the teacher's inbox, the doubt-grouping agent summarises it, and Folio reads it out and acts on the teacher's decision. |
+| **Vertical AI copilot** | Folio is built for one job, running a classroom, and works on that classroom's own data. Its tools call the same authenticated REST API the app uses, as the logged-in teacher, so it can only see and change what that teacher can. It searches *this* teacher's bank, *this* class's roster and *this* student's report, rather than generating content from a blank page. |
 | **Reasoning engine** | The agents reason over class data instead of chatting: the marking agent scores written answers against the key, the mistakes agent explains where marks were lost, the report narrator turns a report into a spoken summary, and doubt grouping clusters open doubts by underlying misconception. In the practice-set workflow, every new numeric answer is recomputed in Python from its formula and values, and a question that still doesn't check out is dropped before the reviewer sees it. |
 | **Intelligent automation** | Tasks that take a dozen clicks become one sentence: create and release an assignment, remind everyone who hasn't submitted, take attendance from a spoken list of names, add a note to a student, generate fair question variants. |
 | **Transforming decision-making** | The teacher's next lesson comes from evidence instead of guesswork: which students are stuck, on which step, and why. Doubts and results that already exist in the class feed that picture, so the teacher doesn't do extra data entry. |
@@ -67,16 +67,16 @@ Zuro searches the teacher's own question bank, builds the assignment, reads it b
 ### Safety: agents propose, the teacher decides
 
 - **Every write is confirm-gated.** Creating or releasing an assignment, sending a reminder, saving attendance and writing a student note all return a spoken read-back first. The write runs only when a later call in the same chat repeats the *exact* same arguments with the teacher's confirmation. AI service: `app/tools/confirm.py`, `app/runtime/pending.py`.
-- **Pilo never hands over the answer.** A separate guard model checks every hint, and only the final step of the workflow can speak to the student, so a hint that leaks the answer can't reach them.
+- **Doodle never hands over the answer.** A separate guard model checks every hint, and only the final step of the workflow can speak to the student, so a hint that leaks the answer can't reach them.
 - **Least privilege.** The AI service is never exposed to the browser. The Go server relays every request with a shared internal token, and the agent acts with the user's own token, so it has exactly that user's permissions.
-- **Visible and auditable.** Each tool call appears in the action log with its latency (`lib/features/zuro_voice/widgets/side_panel.dart`).
+- **Visible and auditable.** Each tool call appears in the action log with its latency (`lib/features/folio_voice/widgets/side_panel.dart`).
 
 ---
 
 ## Built for Bharat
 
 - **Hindi, Hinglish and English**, spoken or typed. Agents answer in the user's language and script, and keep subject terms like "quadratic equation" in English, as Indian classrooms do.
-- **Hindi request, English bank.** Zuro keeps subject terms in English, so a request spoken in Hindi still searches the teacher's English question bank by its English keywords.
+- **Hindi request, English bank.** Folio keeps subject terms in English, so a request spoken in Hindi still searches the teacher's English question bank by its English keywords.
 - **Voice first**, for teachers who are faster speaking than navigating menus, with barge-in so they can interrupt and correct mid-sentence.
 - **Fair papers at coaching-centre scale.** Questions are stored as templates, and variants change the wording or the actual numbers, so the same syllabus gets a fresh, fair paper every batch and copying a neighbour stops working.
 - **The app itself speaks four languages.** The sign-in screen and the landing page are in English, हिन्दी, मराठी and தமிழ், switchable from the globe menu (slang, split by page: [lib/i18n](lib/i18n/README.md)). The translations are not yet reviewed by native speakers.
@@ -88,8 +88,8 @@ Zuro searches the teacher's own question bank, builds the assignment, reads it b
 ```mermaid
 flowchart TB
   subgraph Client["Flutter web app (this repo)"]
-    T["Teacher: Zuro chat + Zuro voice"]
-    S["Student: homework + Pilo"]
+    T["Teacher: Folio chat + Folio voice"]
+    S["Student: homework + Doodle"]
   end
 
   subgraph Server["tarklo-server (Go, Gin)"]
@@ -98,9 +98,9 @@ flowchart TB
   end
 
   subgraph AI["tarklo-ai-service (Python, FastAPI, Google ADK)"]
-    ZURO["Zuro supervisor<br/>+ 10 specialist agents"]
+    FOLIO["Folio supervisor<br/>+ 10 specialist agents"]
     PRACTICE["Practice-set workflow"]
-    PILO["Pilo workflow + answer-leak guard"]
+    DOODLE["Doodle workflow + answer-leak guard"]
     LIVE["Gemini Live session"]
   end
 
@@ -112,12 +112,12 @@ flowchart TB
   API --> DB
   RELAY -- "internal token + user token" --> AI
   LIVE <--> GEM
-  ZURO <--> GEM
-  ZURO -- "tool calls as the logged-in teacher" --> API
-  PILO -- "question context" --> API
+  FOLIO <--> GEM
+  FOLIO -- "tool calls as the logged-in teacher" --> API
+  DOODLE -- "question context" --> API
 ```
 
-**Streaming end to end.** Zuro and Pilo replies stream as Server-Sent Events from the AI service, through the Go server, to the app. The event types are `token`, `step`, `card`, `needs_confirmation`, `escalation`, `done` and `error`. Voice runs over a WebSocket carrying 16-bit PCM audio both ways plus JSON frames for transcripts, steps, cards, confirmations and interruptions. The contract is in the AI service's `docs/streaming.md`.
+**Streaming end to end.** Folio and Doodle replies stream as Server-Sent Events from the AI service, through the Go server, to the app. The event types are `token`, `step`, `card`, `needs_confirmation`, `escalation`, `done` and `error`. Voice runs over a WebSocket carrying 16-bit PCM audio both ways plus JSON frames for transcripts, steps, cards, confirmations and interruptions. The contract is in the AI service's `docs/streaming.md`.
 
 ### Tech stack
 
@@ -136,16 +136,16 @@ flowchart TB
 
 **Working now**
 - Teacher platform: home, question banks (multiple choice, multi-select, numerical, written, fill-in-the-blank, matching, ordering, question groups), classes, assignments with auto-marking for objective answers, papers with PDF export, reports, doubts inbox, notifications.
-- Student side: classes, today, homework, hand-ins, progress, doubts, Pilo.
-- **Zuro by text** (streamed) and **by voice** (Gemini Live), with read-back confirmation, live transcript, action log and latency display (last turn, median, p90).
-- Pilo with the answer-leak guard and escalation to the teacher.
+- Student side: classes, today, homework, hand-ins, progress, doubts, Doodle.
+- **Folio by text** (streamed) and **by voice** (Gemini Live), with read-back confirmation, live transcript, action log and latency display (last turn, median, p90).
+- Doodle with the answer-leak guard and escalation to the teacher.
 - Ten specialist agents and the practice-set workflow.
 
-**New for Build 2036.** Tarklo's question-bank and classroom platform existed before the hackathon. The agent layer was built during it: the multi-agent AI service, Zuro by text and by voice, the confirm gate, Pilo's workflow and guard, doubt grouping, and end-to-end streaming.
+**New for Build 2036.** Tarklo's question-bank and classroom platform existed before the hackathon. The agent layer was built during it: the multi-agent AI service, Folio by text and by voice, the confirm gate, Doodle's workflow and guard, doubt grouping, and end-to-end streaming.
 
 **Next**
 - More of the teacher's day by voice: recording marks, scheduling sessions.
-- Pilo by voice for students.
+- Doodle by voice for students.
 - Pilots with coaching centres.
 
 ### 2036 vision
@@ -158,7 +158,7 @@ flowchart TB
 
 ## Running it
 
-The app needs `tarklo-server` running at `http://localhost:8080`. For Zuro and Pilo, the server also needs `tarklo-ai-service` at `http://localhost:8090` (see that repo's README; `make dev-offline` runs it with scripted fake models and no API keys).
+The app needs `tarklo-server` running at `http://localhost:8080`. For Folio and Doodle, the server also needs `tarklo-ai-service` at `http://localhost:8090` (see that repo's README; `make dev-offline` runs it with scripted fake models and no API keys).
 
 ```bash
 flutter pub get
@@ -190,14 +190,14 @@ flutter test
 ```
 lib/
   features/        one folder per screen area
-    zuro/          Zuro text chat (streamed replies, result cards)
-    zuro_voice/    Zuro by voice: live session, PCM audio, read-back card, action log, latency
-    student/       student side, including pilo/
+    folio/          Folio text chat (streamed replies, result cards)
+    folio_voice/    Folio by voice: live session, PCM audio, read-back card, action log, latency
+    student/       student side, including doodle/
     banks/ classes/ assignments/ papers/ reports/ doubts/ home/ ...
   api/             typed clients for the server's REST API
   ui/              Tarklo design system components
   router/          go_router routes
-assets/brand/      logo and the Zuro and Pilo mascots
+assets/brand/      logo and the Folio and Doodle mascots
 ```
 
 `PRODUCT.md` describes the product in full.

@@ -3,7 +3,7 @@
   "yourTeacherCap": "तुमचे शिक्षक",
   "from": "{teacher} यांच्याकडून",
   "noteFrom": "{teacher} यांची नोंद",
-  "piloOn": "यात Pilo सूचना देऊन मदत करू शकतो. तो उत्तरे देत नाही.",
-  "piloOffTest": "या चाचणीत Pilo बंद आहे.",
-  "piloOff": "यात Pilo बंद आहे."
+  "doodleOn": "यात Doodle सूचना देऊन मदत करू शकतो. तो उत्तरे देत नाही.",
+  "doodleOffTest": "या चाचणीत Doodle बंद आहे.",
+  "doodleOff": "यात Doodle बंद आहे."
 }

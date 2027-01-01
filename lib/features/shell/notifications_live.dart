@@ -3,8 +3,8 @@ import 'dart:async';
 import '../../api/api.dart';
 
 /// One live connection to the server's notification stream, shared by everything on screen
-/// that wants to know when a notification arrives: the bell, and a Zuro chat waiting for a
-/// result Zuro is building in the background.
+/// that wants to know when a notification arrives: the bell, and a Folio chat waiting for a
+/// result Folio is building in the background.
 ///
 /// It connects when the first listener subscribes and disconnects when the last one leaves.
 /// When the stream ends (the server closes it every few minutes so a fresh token is used) or

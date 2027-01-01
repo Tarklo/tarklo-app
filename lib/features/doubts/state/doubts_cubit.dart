@@ -5,7 +5,7 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/models/json.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
-import '../../zuro/zuro_help.dart';
+import '../../folio/folio_help.dart';
 import 'doubts_logic.dart';
 import 'doubts_state.dart';
 
@@ -20,7 +20,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
 
   final TarkloApi _api;
   final DateTime Function() _now;
-  late final ZuroHelp _help = ZuroHelp(api: _api);
+  late final FolioHelp _help = FolioHelp(api: _api);
 
   /// How long answered rows take to slide out before they're removed.
   final Duration leaveDelay;
@@ -151,14 +151,14 @@ class DoubtsCubit extends Cubit<DoubtsState> {
     }
   }
 
-  // ---- Zuro ----
+  // ---- Folio ----
 
-  bool _zuroBusy(String key) => state.busy.contains(key);
+  bool _folioBusy(String key) => state.busy.contains(key);
 
-  void _zuroStart(String key) => emit(state.copyWith(busy: {...state.busy, key}, zuroFailed: {...state.zuroFailed}..remove(key)));
+  void _folioStart(String key) => emit(state.copyWith(busy: {...state.busy, key}, folioFailed: {...state.folioFailed}..remove(key)));
 
-  void _zuroEnd(String key, {ZuroFailure? failed}) =>
-      emit(state.copyWith(busy: {...state.busy}..remove(key), zuroFailed: failed == null ? null : {...state.zuroFailed, key: failed.unavailable}));
+  void _folioEnd(String key, {FolioFailure? failed}) =>
+      emit(state.copyWith(busy: {...state.busy}..remove(key), folioFailed: failed == null ? null : {...state.folioFailed, key: failed.unavailable}));
 
   /// The open doubts in a group, with the students' own words.
   List<Doubt> _groupDoubts(DoubtGroup g) => [
@@ -166,14 +166,14 @@ class DoubtsCubit extends Cubit<DoubtsState> {
       if (g.doubtIds.contains(d.id)) d,
   ];
 
-  /// Zuro's read on the biggest group: where they stop, and what to re-teach.
+  /// Folio's read on the biggest group: where they stop, and what to re-teach.
   Future<void> readTopGroup() async {
-    if (state.groups.isEmpty || _zuroBusy(DoubtKeys.read)) return;
+    if (state.groups.isEmpty || _folioBusy(DoubtKeys.read)) return;
     final g = state.groups.first;
-    if (state.zuroRead?.groupKey == g.key) return;
+    if (state.folioRead?.groupKey == g.key) return;
     final doubts = _groupDoubts(g);
     if (doubts.isEmpty) return;
-    _zuroStart(DoubtKeys.read);
+    _folioStart(DoubtKeys.read);
     try {
       final out = await _help.agent('doubt_groups', {
         'className': g.classInfo.name,
@@ -183,34 +183,34 @@ class DoubtsCubit extends Cubit<DoubtsState> {
           for (final d in doubts.take(100))
             {
               'studentName': d.student.name,
-              'text': [d.text, ...d.piloNote.map((n) => 'Pilo noted: $n')].join(' '), // i18n-ignore
+              'text': [d.text, ...d.doodleNote.map((n) => 'Doodle noted: $n')].join(' '), // i18n-ignore
             },
         ],
       });
       if (isClosed) return;
       final summary = readString(out['summary']).trim();
-      if (summary.isEmpty) throw const ZuroFailure(unavailable: false);
+      if (summary.isEmpty) throw const FolioFailure(unavailable: false);
       emit(
         state.copyWith(
-          zuroRead: () => DoubtsRead(groupKey: g.key, summary: summary, stuckStep: readString(out['stuckStep']).trim(), reteach: readString(out['reteach']).trim()),
+          folioRead: () => DoubtsRead(groupKey: g.key, summary: summary, stuckStep: readString(out['stuckStep']).trim(), reteach: readString(out['reteach']).trim()),
         ),
       );
-      _zuroEnd(DoubtKeys.read);
-    } on ZuroFailure catch (f) {
-      if (!isClosed) _zuroEnd(DoubtKeys.read, failed: f);
+      _folioEnd(DoubtKeys.read);
+    } on FolioFailure catch (f) {
+      if (!isClosed) _folioEnd(DoubtKeys.read, failed: f);
     }
   }
 
-  /// Zuro's draft of one reply to everyone in a group, or null when it couldn't write one.
+  /// Folio's draft of one reply to everyone in a group, or null when it couldn't write one.
   Future<String?> draftGroupReply(String groupKey) async {
     final g = state.groups.where((g) => g.key == groupKey).firstOrNull;
     final key = DoubtKeys.groupDraft(groupKey);
-    if (g == null || _zuroBusy(key)) return null;
+    if (g == null || _folioBusy(key)) return null;
     final doubts = _groupDoubts(g);
-    _zuroStart(key);
+    _folioStart(key);
     try {
       final names = [for (final u in g.students) firstName(u.name)];
-      final read = state.zuroRead?.groupKey == groupKey ? state.zuroRead : null;
+      final read = state.folioRead?.groupKey == groupKey ? state.folioRead : null;
       final out = await _help.agent('doubt_reply', {
         'studentName': names.join(', '),
         'doubtText': [
@@ -221,19 +221,19 @@ class DoubtsCubit extends Cubit<DoubtsState> {
         'questionText': g.where?.questionText ?? '',
       });
       return _draftFrom(out, key);
-    } on ZuroFailure catch (f) {
-      if (!isClosed) _zuroEnd(key, failed: f);
+    } on FolioFailure catch (f) {
+      if (!isClosed) _folioEnd(key, failed: f);
       return null;
     }
   }
 
-  /// Zuro's draft reply to one doubt, or null when it couldn't write one.
+  /// Folio's draft reply to one doubt, or null when it couldn't write one.
   Future<String?> draftReply(int doubtId) async {
     final key = DoubtKeys.draft(doubtId);
     final d = state.detail?.id == doubtId ? state.detail : null;
     final base = d ?? [...state.open, ...state.answered].where((x) => x.id == doubtId).firstOrNull;
-    if (base == null || _zuroBusy(key)) return null;
-    _zuroStart(key);
+    if (base == null || _folioBusy(key)) return null;
+    _folioStart(key);
     try {
       final out = await _help.agent('doubt_reply', {
         'studentName': base.student.name,
@@ -245,8 +245,8 @@ class DoubtsCubit extends Cubit<DoubtsState> {
           ],
       });
       return _draftFrom(out, key);
-    } on ZuroFailure catch (f) {
-      if (!isClosed) _zuroEnd(key, failed: f);
+    } on FolioFailure catch (f) {
+      if (!isClosed) _folioEnd(key, failed: f);
       return null;
     }
   }
@@ -255,21 +255,21 @@ class DoubtsCubit extends Cubit<DoubtsState> {
     final reply = readString(out['reply']).trim();
     if (isClosed) return null;
     if (reply.isEmpty) {
-      _zuroEnd(key, failed: const ZuroFailure(unavailable: false));
+      _folioEnd(key, failed: const FolioFailure(unavailable: false));
       return null;
     }
-    _zuroEnd(key);
+    _folioEnd(key);
     return reply;
   }
 
-  /// Asks Zuro, in a new chat with these students attached, for a practice set on the group's
-  /// question. Zuro answers at once and builds the set in the background.
+  /// Asks Folio, in a new chat with these students attached, for a practice set on the group's
+  /// question. Folio answers at once and builds the set in the background.
   Future<void> groupPractice(String groupKey) async {
     final g = state.groups.where((g) => g.key == groupKey).firstOrNull;
     final key = DoubtKeys.practice(groupKey);
-    if (g == null || _zuroBusy(key)) return;
-    _zuroStart(key);
-    final read = state.zuroRead?.groupKey == groupKey ? state.zuroRead : null;
+    if (g == null || _folioBusy(key)) return;
+    _folioStart(key);
+    final read = state.folioRead?.groupKey == groupKey ? state.folioRead : null;
     final names = [for (final u in g.students) u.name];
     final where = g.where;
     final on = where == null ? 'the topic of their doubts' : 'Q${where.position} of ${where.assignmentTitle}: "${where.questionText}"'; // i18n-ignore
@@ -287,10 +287,10 @@ class DoubtsCubit extends Cubit<DoubtsState> {
         ],
       );
       if (isClosed) return;
-      emit(state.copyWith(zuroAsks: {...state.zuroAsks, groupKey: ask}));
-      _zuroEnd(key);
-    } on ZuroFailure catch (f) {
-      if (!isClosed) _zuroEnd(key, failed: f);
+      emit(state.copyWith(folioAsks: {...state.folioAsks, groupKey: ask}));
+      _folioEnd(key);
+    } on FolioFailure catch (f) {
+      if (!isClosed) _folioEnd(key, failed: f);
     }
   }
 
@@ -427,7 +427,7 @@ class DoubtsCubit extends Cubit<DoubtsState> {
                 open: (s.open - removed).clamp(0, 1 << 30),
                 answeredThisWeek: s.answeredThisWeek + (status == DoubtStatus.answered ? removed : 0),
                 medianReplyMinutes: s.medianReplyMinutes,
-                settledByPilo: s.settledByPilo,
+                settledByDoodle: s.settledByDoodle,
               ),
         leaving: {...state.leaving}..removeAll(ids),
         openId: closesOpen ? () => null : null,

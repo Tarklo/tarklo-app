@@ -10,14 +10,15 @@ import '../../ui/ui.dart';
 /// One section in a dock. The labels are plain text: a shell builds its sections while it draws
 /// (see [TeacherSection.all]), from the translations in the language showing then.
 class ShellSection {
-  const ShellSection(this.path, this.label, this.icon, {this.dot = false, this.short, this.onPhone = true});
+  const ShellSection(this.path, this.label, this.icon, {this.dot = false, this.dotColor, this.short, this.onPhone = true});
 
   final String path;
   final String label;
   final IconData icon;
 
-  /// A marigold dot after the label (the AI's section).
+  /// A dot after the label (the AI's section), in [dotColor] when it isn't Folio's.
   final bool dot;
+  final Color Function(TarkloColors tk)? dotColor;
 
   /// A shorter label for the phone bottom bar.
   final String? short;
@@ -119,7 +120,7 @@ class _Dock extends StatelessWidget {
                           style: TkTabsStyle.cobalt,
                           selected: section,
                           onChanged: (p) => context.go(p),
-                          tabs: [for (final s in sections) TkTab(value: s.path, label: s.label, dot: s.dot)],
+                          tabs: [for (final s in sections) TkTab(value: s.path, label: s.label, dot: s.dot, dotColor: s.dotColor?.call(context.tk))],
                         ),
                       ),
                     ),

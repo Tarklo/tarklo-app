@@ -3,9 +3,9 @@
   "subjectAverage": "{subject} சராசரி",
   "onTime": "நேரத்தில் சமர்ப்பித்தது",
   "notTracked": "இன்னும் கணக்கிடப்படவில்லை",
-  "withPilo": "இந்த வாரம் Pilo உடன்",
-  "withPiloOn": "{subject}-ல் Pilo உடன்",
-  "connectedNote": "Pilo இணைந்ததும் தெரியும்",
+  "withDoodle": "இந்த வாரம் Doodle உடன்",
+  "withDoodleOn": "{subject}-ல் Doodle உடன்",
+  "connectedNote": "Doodle இணைந்ததும் தெரியும்",
   "inARow": "தொடர்ந்து",
   "changeSame": "முந்தைய 3 மாதங்களைப் போலவே",
   "changeUp": {

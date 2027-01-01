@@ -15,7 +15,7 @@ import 'common.dart';
 import 'marking_drawer.dart';
 
 /// Assignments grouped To mark / Coming up / Done / Drafts, each with its hand-in bar.
-/// [openId] is the one opened (it lives in the URL). [autoMarkId] opens Zuro's marking drawer
+/// [openId] is the one opened (it lives in the URL). [autoMarkId] opens Folio's marking drawer
 /// once for a deep link from Today ("Start marking").
 class AssignmentsTab extends StatefulWidget {
   const AssignmentsTab({super.key, required this.klass, required this.openId, required this.onOpen, this.autoMarkId, this.onAutoMarkHandled});
@@ -130,7 +130,7 @@ class _AssignmentsTabState extends State<AssignmentsTab> {
   }
 }
 
-/// One assignment: icon, title and meta, hand-in bar, status, Mark with Zuro and the chevron.
+/// One assignment: icon, title and meta, hand-in bar, status, Mark with Folio and the chevron.
 /// Opens into [AssignmentDetailPanel]. Flashes mint when [flashTick] changes (marks saved).
 class AssignmentRow extends StatefulWidget {
   const AssignmentRow({
@@ -305,7 +305,7 @@ class _AssignmentRowState extends State<AssignmentRow> with SingleTickerProvider
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         pill,
-        if (a.status == AssignmentStatus.toMark && a.toMark > 0) ZuroButton(label: l.markWithZuro, onPressed: widget.onMark),
+        if (a.status == AssignmentStatus.toMark && a.toMark > 0) FolioButton(label: l.markWithFolio, onPressed: widget.onMark),
       ],
     );
   }

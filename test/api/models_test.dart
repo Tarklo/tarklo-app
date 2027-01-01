@@ -156,7 +156,7 @@ void main() {
       'instructions': 'Show working.',
       'allowLate': false,
       'shuffle': true,
-      'piloHints': false,
+      'doodleHints': false,
       'showAnswers': true,
       'sourcePaperId': null,
       'questions': [
@@ -238,7 +238,7 @@ void main() {
   group('ChatMessage', () {
     final json = <String, dynamic>{
       'id': 5,
-      'role': 'zuro',
+      'role': 'folio',
       'text': 'Here are three questions.',
       'steps': ['Read the chapter', 'Picked weak spots'],
       'card': {
@@ -253,7 +253,7 @@ void main() {
 
     test('parses a card', () {
       final message = ChatMessage.fromJson(json);
-      expect(message.role, ChatRole.zuro);
+      expect(message.role, ChatRole.folio);
       expect(message.card!.kind, ChatCardKind.questions);
       expect(message.card!.items.single['points'], 2);
       expect(message.steps, hasLength(2));

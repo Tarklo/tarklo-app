@@ -132,14 +132,14 @@ void main() {
     final c = make();
     await c.start(classId: 3, paperId: 5);
     c.toggleClass(4);
-    c.setOptions(piloHints: true);
+    c.setOptions(doodleHints: true);
     expect(await c.assign(), isNull);
     expect(c.state.assignStatus, SubmitStatus.success);
     expect(c.state.result!.map((r) => r.id), [103, 104]);
     final body = server.lastRequest('POST', '/assignments').data as Map<String, dynamic>;
     expect(body['status'], 'assigned');
     expect(body['classIds'], [3, 4]);
-    expect(body['piloHints'], isTrue);
+    expect(body['doodleHints'], isTrue);
     expect(body['sourcePaperId'], 5);
     expect(body['dueAt'], DateTime(2026, 11, 27, 23, 59).toUtc().toIso8601String());
     await c.close();
@@ -274,17 +274,17 @@ void main() {
     await c.close();
   });
 
-  test('kind: a test turns Pilo hints off; the kind is sent', () async {
+  test('kind: a test turns Doodle hints off; the kind is sent', () async {
     final c = make();
     await c.start(classId: 3, paperId: 5);
     expect(c.state.draft.kind, AssignmentKind.worksheet);
-    c.setOptions(piloHints: true);
+    c.setOptions(doodleHints: true);
     c.setKind(AssignmentKind.test);
     expect(c.state.draft.kind, AssignmentKind.test);
-    expect(c.state.draft.piloHints, isFalse);
-    c.setOptions(piloHints: true);
+    expect(c.state.draft.doodleHints, isFalse);
+    c.setOptions(doodleHints: true);
     c.setKind(AssignmentKind.quiz);
-    expect(c.state.draft.piloHints, isTrue, reason: 'other kinds leave the switch as it is');
+    expect(c.state.draft.doodleHints, isTrue, reason: 'other kinds leave the switch as it is');
     await c.assign();
     final body = server.lastRequest('POST', '/assignments').data as Map<String, dynamic>;
     expect(body['kind'], 'quiz');

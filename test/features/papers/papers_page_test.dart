@@ -119,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Set B'), findsOneWidget);
     expect(find.text('(a) Ammeter'), findsOneWidget);
-    expect(find.textContaining('Changing the numbers in Set B needs Zuro'), findsOneWidget);
+    expect(find.textContaining('Changing the numbers in Set B needs Folio'), findsOneWidget);
     await tester.pump(const Duration(seconds: 7));
   });
 
@@ -272,7 +272,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(uri(router), '/papers?paper=9');
     expect(find.text('Monthly test created'), findsOneWidget);
-    expect(find.text('Draft with Zuro'), findsOneWidget);
+    expect(find.text('Draft with Folio'), findsOneWidget);
     await tester.pump(const Duration(seconds: 7));
   });
 }

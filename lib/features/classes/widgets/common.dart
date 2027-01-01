@@ -81,9 +81,9 @@ class RevealNotice extends StatelessWidget {
   }
 }
 
-/// An outline pill with Zuro's spark, for actions Zuro takes part in ("Mark with Zuro").
-class ZuroButton extends StatelessWidget {
-  const ZuroButton({super.key, required this.label, this.onPressed, this.small = true});
+/// An outline pill with Folio's spark, for actions Folio takes part in ("Mark with Folio").
+class FolioButton extends StatelessWidget {
+  const FolioButton({super.key, required this.label, this.onPressed, this.small = true});
 
   final String label;
   final VoidCallback? onPressed;
@@ -125,7 +125,7 @@ class ZuroButton extends StatelessWidget {
   }
 }
 
-/// A quiet text button for use on a marigold Zuro block (keeps on-marigold contrast in both themes).
+/// A quiet text button for use on a Folio block (keeps on-folio contrast in both themes).
 class BlockGhostButton extends StatelessWidget {
   const BlockGhostButton({super.key, required this.label, this.onPressed});
 
@@ -143,10 +143,10 @@ class BlockGhostButton extends StatelessWidget {
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: s.hovered ? tk.onMarigold.withValues(alpha: .08) : tk.onMarigold.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+        decoration: BoxDecoration(color: s.hovered ? tk.onFolio.withValues(alpha: .08) : tk.onFolio.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
         child: Text(
           label,
-          style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.onMarigold),
+          style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.onFolio),
         ),
       ),
     );

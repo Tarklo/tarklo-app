@@ -14,11 +14,11 @@ import 'type_tabs.dart';
 
 /// The page-level things the detail pane asks for.
 class DetailCallbacks {
-  const DetailCallbacks({required this.addQuestion, required this.editBank, required this.deleteBank, required this.clearSearch, required this.askZuro});
+  const DetailCallbacks({required this.addQuestion, required this.editBank, required this.deleteBank, required this.clearSearch, required this.askFolio});
 
   final ValueChanged<EditorKind> addQuestion;
   final void Function({bool tags}) editBank;
-  final VoidCallback deleteBank, clearSearch, askZuro;
+  final VoidCallback deleteBank, clearSearch, askFolio;
 }
 
 /// What the Soon note says when someone picks Label the image.
@@ -47,7 +47,7 @@ List<TkMenuItem> addQuestionItems(ValueChanged<EditorKind> onPick, {required Voi
   ];
 }
 
-/// The chosen bank: name and options, stats, Zuro's tip, the type tabs and sort, and its questions.
+/// The chosen bank: name and options, stats, Folio's tip, the type tabs and sort, and its questions.
 class BankDetail extends StatelessWidget {
   const BankDetail({super.key, required this.state, required this.bank, required this.actions, required this.callbacks, this.editForm});
 
@@ -97,7 +97,7 @@ class BankDetail extends StatelessWidget {
             const SizedBox(height: 20),
             BankStats(questions: state.selectedQuestions ?? const [], bank: bank),
             const SizedBox(height: 20),
-            const ZuroTip(),
+            const FolioTip(),
             InlineError(state.actionError, onDismiss: cubit.dismissError),
             if (state.actionError != null) const SizedBox(height: 14),
             _Toolbar(state: state, phone: phone),
@@ -348,7 +348,7 @@ class _Questions extends StatelessWidget {
         body: l.emptyBody,
         actions: [
           AddQuestionButton(onPick: callbacks.addQuestion, alignRight: false),
-          TkButton(label: l.askZuro, icon: LucideIcons.arrowUp, variant: TkButtonVariant.outline, onPressed: callbacks.askZuro),
+          TkButton(label: l.askFolio, icon: LucideIcons.arrowUp, variant: TkButtonVariant.outline, onPressed: callbacks.askFolio),
         ],
       );
     }

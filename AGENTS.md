@@ -29,12 +29,12 @@ make i18n-scan paths="lib/features/reports"   # finds text that is not translate
   can, then run `make i18n` and commit the generated `strings*.g.dart`. See `lib/i18n/README.md`.
   The translations have not been checked by native speakers, so don't describe them as reviewed.
 - **PDF exports stay in English** on purpose: the built-in PDF font can't draw Devanagari or Tamil.
-- **Never fake AI output.** If the AI service can't answer, show `ZuroNotConnected` or
-  `PiloNotConnected` from `lib/ui/tk_ai.dart`.
+- **Never fake AI output.** If the AI service can't answer, show `FolioNotConnected` or
+  `DoodleNotConnected` from `lib/ui/tk_ai.dart`.
 - **Design comes from `tarklo-design`.** Read its `AGENTS.md` before changing UI. Use
   `context.tk.<token>` for colours, never a hex value, so the Evening theme works.
-- **Two names for each AI.** The code says Zuro and Pilo; the design system now says Folio (teacher)
-  and Doodle (student). Don't rename them piecemeal: it is one change across the app, server and AI service.
+- **The AIs are Folio (teacher) and Doodle (student).** Folio's surfaces use the `folio` tokens, Doodle's
+  the marigold ones; the AI spark is marigold for both.
 - **The API contract belongs to `tarklo-server`** (`api/<domain>/`). Change it there first, then here.
 
 ## Project board

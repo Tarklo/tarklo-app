@@ -44,17 +44,17 @@ bool landingEvening(BuildContext context) => Theme.of(context).brightness == Bri
 
 /// A mascot SVG in the right variant for the theme.
 class LandingMascot extends StatelessWidget {
-  const LandingMascot.zuro(ZuroMood mood, {super.key, required this.size}) : _zuro = mood, _pilo = null;
-  const LandingMascot.pilo(PiloMood mood, {super.key, required this.size}) : _pilo = mood, _zuro = null;
+  const LandingMascot.folio(FolioMood mood, {super.key, required this.size}) : _folio = mood, _doodle = null;
+  const LandingMascot.doodle(DoodleMood mood, {super.key, required this.size}) : _doodle = mood, _folio = null;
 
-  final ZuroMood? _zuro;
-  final PiloMood? _pilo;
+  final FolioMood? _folio;
+  final DoodleMood? _doodle;
   final double size;
 
   @override
   Widget build(BuildContext context) {
     final evening = landingEvening(context);
-    final asset = _zuro != null ? TkMascots.zuro(_zuro, evening: evening) : TkMascots.pilo(_pilo!, evening: evening);
+    final asset = _folio != null ? TkMascots.folio(_folio, evening: evening) : TkMascots.doodle(_doodle!, evening: evening);
     return SvgPicture.asset(asset, width: size, height: size, excludeFromSemantics: true);
   }
 }

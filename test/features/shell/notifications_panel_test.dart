@@ -14,7 +14,7 @@ import 'package:tarklo/features/shell/notifications_live.dart';
 import 'package:tarklo/ui/ui.dart';
 
 import '../../ui/language_setup.dart';
-import '../zuro/zuro_fakes.dart';
+import '../folio/folio_fakes.dart';
 
 Map<String, Object?> _note(int id, String kind, String title, {String body = '', String link = '/classes', bool read = false, Duration ago = const Duration(minutes: 5)}) => {
   'id': id,
@@ -26,9 +26,9 @@ Map<String, Object?> _note(int id, String kind, String title, {String body = '',
   'createdAt': DateTime.now().subtract(ago).toUtc().toIso8601String(),
 };
 
-/// A teacher's bell: Zuro, a doubt, a hand-in, and a post from yesterday.
+/// A teacher's bell: Folio, a doubt, a hand-in, and a post from yesterday.
 List<Map<String, Object?>> _teacherItems() => [
-  _note(4, 'zuro', 'Practice set ready: lens formula', body: '5 questions, ready to review and assign.', link: '/zuro?chat=7'),
+  _note(4, 'folio', 'Practice set ready: lens formula', body: '5 questions, ready to review and assign.', link: '/folio?chat=7'),
   _note(3, 'doubt', 'Riya asked about Q5', body: 'Doesn’t that mean the image is virtual?', link: '/doubts/3'),
   _note(2, 'submission', 'Kabir handed in Lens practice', read: true),
   _note(1, 'post', 'Staff meeting moved to 15:30', read: true, ago: const Duration(days: 1, hours: 1)),
@@ -37,7 +37,7 @@ List<Map<String, Object?>> _teacherItems() => [
 class _Bell {
   _Bell(this.server, this.items);
 
-  final ZuroFakeServer server;
+  final FolioFakeServer server;
   List<Map<String, Object?>> items;
 }
 
@@ -45,7 +45,7 @@ Future<_Bell> _pump(WidgetTester tester, {bool student = false, List<Map<String,
   tester.view.physicalSize = const Size(1280, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final server = ZuroFakeServer();
+  final server = FolioFakeServer();
   final bell = _Bell(server, items ?? _teacherItems());
   server
     ..on('GET /notifications', (_) => {'unread': bell.items.where((n) => n['read'] != true).length, 'items': bell.items})
@@ -127,7 +127,7 @@ void main() {
     await _settle(tester);
     expect(find.text('Riya asked about Q5'), findsOneWidget);
     expect(find.text('Kabir handed in Lens practice'), findsNothing);
-    await tester.tap(find.text('From Zuro'));
+    await tester.tap(find.text('From Folio'));
     await _settle(tester);
     expect(find.text('Practice set ready: lens formula'), findsOneWidget);
     expect(find.text('Riya asked about Q5'), findsNothing);
@@ -184,14 +184,14 @@ void main() {
     await _leave(tester);
   });
 
-  testWidgets('a student sees To do and From Pilo, and an empty bell says all caught up', (tester) async {
+  testWidgets('a student sees To do and From Doodle, and an empty bell says all caught up', (tester) async {
     await _pump(tester, student: true, items: []);
     await tester.tap(find.byTooltip('Notifications'));
     await _settle(tester);
     expect(find.text('To do'), findsOneWidget);
-    expect(find.text('From Pilo'), findsOneWidget);
+    expect(find.text('From Doodle'), findsOneWidget);
     expect(find.text('All caught up'), findsOneWidget);
-    expect(find.text('Nothing new. Pilo will tell you when your teacher replies or marks come back.'), findsOneWidget);
+    expect(find.text('Nothing new. Doodle will tell you when your teacher replies or marks come back.'), findsOneWidget);
     await _leave(tester);
   });
 

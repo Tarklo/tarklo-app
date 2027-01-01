@@ -1,0 +1,22 @@
+{
+  "title": "Your documents",
+  "upload": "Upload",
+  "uploading": "Uploading…",
+  "sub": "Folio reads these and cites the page it used.",
+  "emptyTitle": "No documents yet.",
+  "emptyBody": "Upload a syllabus, a chapter or a worksheet for Folio to read.",
+  "deleteTitle": "Delete this document?",
+  "deleteBody": "{name} leaves your documents, and Folio stops using it. Chats that cited it keep their text.",
+  "deleteConfirm": "Delete document",
+  "delete": "Delete {name}",
+  "pages": {
+    "one": "{n} page",
+    "other": "{n} pages"
+  },
+  "status": {
+    "uploaded": "Uploaded · Folio reads it once connected",
+    "reading": "Folio is reading it",
+    "ready": "Ready",
+    "failed": "Couldn't read this file. Try uploading it again."
+  }
+}

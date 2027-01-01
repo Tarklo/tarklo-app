@@ -373,19 +373,19 @@ class NewAssignmentCubit extends Cubit<NewAssignmentState> {
     ),
   );
 
-  void setOptions({bool? allowLate, bool? shuffle, bool? piloHints, bool? showAnswers}) => emit(
+  void setOptions({bool? allowLate, bool? shuffle, bool? doodleHints, bool? showAnswers}) => emit(
     state.copyWith(
-      draft: state.draft.copyWith(allowLate: allowLate, shuffle: shuffle, piloHints: piloHints, showAnswers: showAnswers),
+      draft: state.draft.copyWith(allowLate: allowLate, shuffle: shuffle, doodleHints: doodleHints, showAnswers: showAnswers),
       errors: allowLate == false ? state.errors.copyWith(late: null) : null,
     ),
   );
 
-  /// Practice, worksheet, test…; a test starts with Pilo's hints off.
+  /// Practice, worksheet, test…; a test starts with Doodle's hints off.
   void setKind(AssignmentKind kind) {
     if (kind == state.draft.kind) return;
     emit(
       state.copyWith(
-        draft: state.draft.copyWith(kind: kind, piloHints: kind == AssignmentKind.test ? false : null),
+        draft: state.draft.copyWith(kind: kind, doodleHints: kind == AssignmentKind.test ? false : null),
       ),
     );
   }

@@ -1,0 +1,9 @@
+{
+  "title": "Folio से बात करें",
+  "back": "Folio चैट पर वापस जाएँ",
+  "typeInstead": "टाइप करें",
+  "languageToast": "आप {language} बोलेंगे तो Folio उसी में जवाब देगा। भाषाएँ मिला भी सकते हैं।",
+  "languageLabel": "Folio {language} में जवाब देता है। भाषा बदलें",
+  "chatTitle": "Folio से बातचीत",
+  "mixed": "मिश्रित"
+}

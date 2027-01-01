@@ -106,14 +106,14 @@ Future<GoRouter> pumpShell(WidgetTester tester, {required bool teacher, required
             '/doubts',
             '/banks',
             '/papers',
-            '/zuro',
+            '/folio',
             '/reports',
             '/profile',
             '/student',
             '/student/homework',
             '/student/classes',
             '/student/progress',
-            '/student/pilo',
+            '/student/doodle',
             '/student/doubts',
             '/student/profile',
           ])
@@ -160,7 +160,7 @@ void main() {
   group('the teacher shell in English', () {
     testWidgets('the dock names every section', (tester) async {
       await pumpShell(tester, teacher: true, size: desktop);
-      for (final name in ['Today', 'Classes', 'Doubts', 'Question banks', 'Papers', 'Zuro', 'Reports']) {
+      for (final name in ['Today', 'Classes', 'Doubts', 'Question banks', 'Papers', 'Folio', 'Reports']) {
         expect(find.text(name), findsOneWidget, reason: name);
       }
       expect(find.byTooltip('Search questions'), findsOneWidget);
@@ -170,7 +170,7 @@ void main() {
 
     testWidgets('the phone bar has five pills, and Papers and Reports move into the account menu', (tester) async {
       await pumpShell(tester, teacher: true, size: phone);
-      for (final name in ['Today', 'Classes', 'Doubts', 'Banks', 'Zuro']) {
+      for (final name in ['Today', 'Classes', 'Doubts', 'Banks', 'Folio']) {
         expect(find.text(name), findsOneWidget, reason: name);
       }
       expect(find.text('Papers'), findsNothing);
@@ -202,7 +202,7 @@ void main() {
       await tester.tap(find.byTooltip('Notifications'));
       await tester.pumpAndSettle();
       expect(find.text('All caught up'), findsOneWidget);
-      expect(find.text('Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.'), findsOneWidget);
+      expect(find.text('Nothing needs you right now. Folio will tap you when marks are drafted or students get stuck.'), findsOneWidget);
       await leave(tester);
 
       await pumpShell(tester, teacher: true, size: desktop, feed: null);
@@ -225,7 +225,7 @@ void main() {
   group('the student shell in English', () {
     testWidgets('the dock names every section', (tester) async {
       await pumpShell(tester, teacher: false, size: desktop);
-      for (final name in ['Today', 'Homework', 'Classes', 'Progress', 'Pilo', 'Doubts']) {
+      for (final name in ['Today', 'Homework', 'Classes', 'Progress', 'Doodle', 'Doubts']) {
         expect(find.text(name), findsOneWidget, reason: name);
       }
       await leave(tester);
@@ -310,7 +310,7 @@ void main() {
           for (final name in size == desktop ? dock : onPhone) {
             expect(find.text(name), findsOneWidget, reason: name);
           }
-          expect(find.text(teacher ? 'Zuro' : 'Pilo'), findsOneWidget, reason: 'the AI keeps its name');
+          expect(find.text(teacher ? 'Folio' : 'Doodle'), findsOneWidget, reason: 'the AI keeps its name');
 
           await openAccount(tester);
           expect(find.text(l.account.profile), findsOneWidget);
@@ -364,14 +364,14 @@ void main() {
 
   test('the section lists are read when asked, in the language showing then', () {
     speak(AppLocale.en);
-    expect([for (final s in TeacherSection.all) s.label], ['Today', 'Classes', 'Doubts', 'Question banks', 'Papers', 'Zuro', 'Reports']);
-    expect([for (final s in StudentSection.all) s.label], ['Today', 'Homework', 'Classes', 'Progress', 'Pilo', 'Doubts']);
+    expect([for (final s in TeacherSection.all) s.label], ['Today', 'Classes', 'Doubts', 'Question banks', 'Papers', 'Folio', 'Reports']);
+    expect([for (final s in StudentSection.all) s.label], ['Today', 'Homework', 'Classes', 'Progress', 'Doodle', 'Doubts']);
     expect(TeacherSection.all[3].short, 'Banks');
     speak(AppLocale.hi);
     expect(TeacherSection.all.first.label, 'आज');
     expect(StudentSection.all[1].label, 'होमवर्क');
     // The paths never change with the language.
-    expect([for (final s in TeacherSection.all) s.path], ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports']);
+    expect([for (final s in TeacherSection.all) s.path], ['/home', '/classes', '/doubts', '/banks', '/papers', '/folio', '/reports']);
     expect(TeacherSection.sectionFor('/assignments/new'), '/classes');
     expect(StudentSection.sectionFor('/student/assignments/4'), '/student/homework');
   });

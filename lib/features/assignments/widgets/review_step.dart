@@ -12,7 +12,7 @@ import '../state/new_assignment_cubit.dart';
 import '../state/new_assignment_state.dart';
 import 'parts.dart';
 
-/// Step 4: what goes out, with Edit links back to each step, Zuro's check, and a
+/// Step 4: what goes out, with Edit links back to each step, Folio's check, and a
 /// student's-eye preview.
 class ReviewStep extends StatelessWidget {
   const ReviewStep({super.key, required this.onEdit});
@@ -29,7 +29,7 @@ class ReviewStep extends StatelessWidget {
           children: [
             _Summary(state: s, onEdit: onEdit),
             const SizedBox(height: 14),
-            const _ZuroCheck(),
+            const _FolioCheck(),
           ],
         );
         final preview = _StudentPreview(state: s, now: now);
@@ -159,29 +159,29 @@ class _Summary extends StatelessWidget {
   }
 }
 
-/// Zuro reads the assignment through before it goes out. The Zuro service isn't connected
-/// yet, so asking shows Zuro waiting and the honest not-connected line; nothing is made up.
-class _ZuroCheck extends StatefulWidget {
-  const _ZuroCheck();
+/// Folio reads the assignment through before it goes out. The Folio service isn't connected
+/// yet, so asking shows Folio waiting and the honest not-connected line; nothing is made up.
+class _FolioCheck extends StatefulWidget {
+  const _FolioCheck();
 
   @override
-  State<_ZuroCheck> createState() => _ZuroCheckState();
+  State<_FolioCheck> createState() => _FolioCheckState();
 }
 
-class _ZuroCheckState extends State<_ZuroCheck> {
+class _FolioCheckState extends State<_FolioCheck> {
   bool _asked = false;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final l = context.t.assignments.zuro;
+    final l = context.t.assignments.folio;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: tk.folioSoft, borderRadius: BorderRadius.circular(16)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ZuroMascot(state: _asked ? MascotState.waiting : MascotState.ready, size: 36),
+          FolioMascot(state: _asked ? MascotState.waiting : MascotState.ready, size: 36),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -189,7 +189,7 @@ class _ZuroCheckState extends State<_ZuroCheck> {
               children: [
                 Text(
                   l.title,
-                  style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.marigoldInk),
+                  style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.folioInk),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -202,7 +202,7 @@ class _ZuroCheckState extends State<_ZuroCheck> {
                   curve: TkMotion.easeOut,
                   alignment: Alignment.topLeft,
                   child: _asked
-                      ? const ZuroNotConnected(compact: true)
+                      ? const FolioNotConnected(compact: true)
                       : TkButton(label: l.ask, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: () => setState(() => _asked = true)),
                 ),
               ],
@@ -214,7 +214,7 @@ class _ZuroCheckState extends State<_ZuroCheck> {
   }
 }
 
-/// The calm student side: soft tints, "Due Thursday", no Zuro.
+/// The calm student side: soft tints, "Due Thursday", no Folio.
 class _StudentPreview extends StatelessWidget {
   const _StudentPreview({required this.state, required this.now});
 
@@ -291,14 +291,14 @@ class _StudentPreview extends StatelessWidget {
                       style: TkType.sans(fontSize: 15, color: tk.inkMuted).copyWith(height: 22 / 15),
                     ),
                   ],
-                  if (d.piloHints) ...[
+                  if (d.doodleHints) ...[
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(14)),
                       child: Row(
                         children: [
-                          SvgPicture.asset(TkMascots.pilo(PiloMood.hello, evening: evening), width: 30, height: 30, excludeFromSemantics: true),
+                          SvgPicture.asset(TkMascots.doodle(DoodleMood.hello, evening: evening), width: 30, height: 30, excludeFromSemantics: true),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(l.hint, style: TkType.sans(fontSize: 13, color: tk.marigoldInk)),

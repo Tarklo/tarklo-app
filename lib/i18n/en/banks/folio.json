@@ -1,0 +1,10 @@
+{
+  "original": "Original",
+  "makingVariants": "Folio is making variants",
+  "splitting": "Folio is splitting the question",
+  "whenVariables": "When it is, Folio changes only the values in blue and works out each new answer. You pick which variants to keep.",
+  "whenOptions": "When it is, Folio reshuffles the options so the answer moves with them. You pick which variants to keep.",
+  "whenSplit": "When it is, Folio splits this into parts with marks for each, and saves the ones you keep under the original.",
+  "saveVariants": "Save variants",
+  "saveNew": "Save as new questions"
+}

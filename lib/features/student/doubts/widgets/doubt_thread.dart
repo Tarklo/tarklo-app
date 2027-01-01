@@ -14,7 +14,7 @@ import 'doubt_list.dart';
 /// What "Still confused" puts in the reply box for the student to finish.
 String get stillConfusedStart => t.student.doubts.actions.stillConfusedStart;
 
-/// The open doubt: what the student asked, what Pilo added, the teacher's replies and what to
+/// The open doubt: what the student asked, what Doodle added, the teacher's replies and what to
 /// do next.
 class DoubtThread extends StatefulWidget {
   const DoubtThread({super.key});
@@ -168,11 +168,11 @@ class _DoubtThreadState extends State<DoubtThread> {
               ),
             ),
           ),
-        if (d.piloNote.isNotEmpty)
+        if (d.doodleNote.isNotEmpty)
           _Message(
-            avatar: const PiloMascot(size: 28, disc: true),
-            who: 'Pilo', // i18n-ignore
-            whoSuffix: named == null ? f.thread.piloAddedYours : f.thread.piloAdded(teacher: named),
+            avatar: const DoodleMascot(size: 28, disc: true),
+            who: 'Doodle', // i18n-ignore
+            whoSuffix: named == null ? f.thread.doodleAddedYours : f.thread.doodleAdded(teacher: named),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -180,7 +180,7 @@ class _DoubtThreadState extends State<DoubtThread> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final n in d.piloNote)
+                  for (final n in d.doodleNote)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 2),
                       child: Text(
@@ -233,7 +233,7 @@ class _DoubtThreadState extends State<DoubtThread> {
             icon: LucideIcons.presentation,
             text: named == null ? f.notes.inClassYours : f.notes.inClass(teacher: named),
           ),
-        if (d.piloChatId != null)
+        if (d.doodleChatId != null)
           Padding(
             padding: const EdgeInsets.only(left: 48, bottom: 12),
             child: Align(
@@ -241,7 +241,7 @@ class _DoubtThreadState extends State<DoubtThread> {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: TkLink(label: f.thread.openChat, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => _go('/student/pilo?chat=${d.piloChatId}')),
+                child: TkLink(label: f.thread.openChat, icon: LucideIcons.arrowRight, fontSize: 13, onPressed: () => _go('/student/doodle?chat=${d.doodleChatId}')),
               ),
             ),
           ),
@@ -279,7 +279,7 @@ class _DoubtThreadState extends State<DoubtThread> {
                       icon: LucideIcons.arrowRight,
                       variant: TkButtonVariant.outline,
                       size: TkButtonSize.sm,
-                      onPressed: () => _go('/student/pilo/question?assignment=${where.assignmentId}&question=${where.questionId}'),
+                      onPressed: () => _go('/student/doodle/question?assignment=${where.assignmentId}&question=${where.questionId}'),
                     ),
                 ],
               ),
@@ -334,7 +334,7 @@ class _DoubtThreadState extends State<DoubtThread> {
               icon: LucideIcons.arrowRight,
               variant: TkButtonVariant.outline,
               size: TkButtonSize.sm,
-              onPressed: () => _go('/student/pilo/question?assignment=${where.assignmentId}&question=${where.questionId}'),
+              onPressed: () => _go('/student/doodle/question?assignment=${where.assignmentId}&question=${where.questionId}'),
             ),
           ),
         _ActionError(message: state.actionError),

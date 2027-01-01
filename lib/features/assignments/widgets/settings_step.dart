@@ -328,16 +328,16 @@ class _Options extends StatelessWidget {
         onChanged: (v) => cubit.setOptions(shuffle: v),
       ),
       _OptionRow(
-        label: l.piloTitle,
-        help: l.piloHelp,
-        value: d.piloHints,
-        onChanged: (v) => cubit.setOptions(piloHints: v),
+        label: l.doodleTitle,
+        help: l.doodleHelp,
+        value: d.doodleHints,
+        onChanged: (v) => cubit.setOptions(doodleHints: v),
         leading: Container(
           width: 28,
           height: 28,
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(color: tk.marigoldSoft, shape: BoxShape.circle),
-          child: SvgPicture.asset(TkMascots.pilo(PiloMood.hello, evening: evening), excludeFromSemantics: true),
+          child: SvgPicture.asset(TkMascots.doodle(DoodleMood.hello, evening: evening), excludeFromSemantics: true),
         ),
       ),
       _OptionRow(

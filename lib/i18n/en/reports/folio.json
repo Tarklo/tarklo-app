@@ -1,0 +1,26 @@
+{
+  "action": "Make a practice set",
+  "asking": "Asking Folio…",
+  "weakest": "Weakest chapter",
+  "focusOverline": "Folio · {name}",
+  "focusAll": {
+    "one": "{name} averages {pct} over {n} answer. Folio can make a short practice set on it, easiest questions first.",
+    "other": "{name} averages {pct} over {n} answers. Folio can make a short practice set on it, easiest questions first."
+  },
+  "focusIn": {
+    "one": "{name} averages {pct} over {n} answer in {className}. Folio can make a short practice set on it, easiest questions first.",
+    "other": "{name} averages {pct} over {n} answers in {className}. Folio can make a short practice set on it, easiest questions first."
+  },
+  "weakAll": "Across your classes, {name} is the weakest chapter at {pct}. Folio can make a short practice set on it before the next test.",
+  "weakAllIn": "Across your classes, {name} is the weakest chapter at {pct} ({className}). Folio can make a short practice set on it before the next test.",
+  "weakIn": "In {className}, {name} is the weakest chapter at {pct}. Folio can make a short practice set on it before the next test.",
+  "none": "No chapter stands out yet. Once more answers are marked, the one to revisit shows here.",
+  "studentRead": "Folio's read on {name}",
+  "studentBody": "Folio's read on {name} goes here: what's going well, the chapter to work on, and a practice set to match.",
+  "reading": "Folio is reading {name}'s report…",
+  "nextStep": "Next: {text}",
+  "openChat": "Open in Folio",
+  "unavailable": "Folio couldn't answer just now. Try again in a minute.",
+  "failed": "That didn't work. Try again.",
+  "retry": "Try again"
+}

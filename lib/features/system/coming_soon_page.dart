@@ -118,7 +118,7 @@ class ComingSoonPage extends StatelessWidget {
                 children: [
                   Expanded(child: headline),
                   const SizedBox(width: 24),
-                  const ZuroMascot(state: MascotState.working, size: 150),
+                  const FolioMascot(state: MascotState.working, size: 150),
                 ],
               ),
             const SizedBox(height: 28),

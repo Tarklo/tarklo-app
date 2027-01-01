@@ -130,13 +130,13 @@ void main() {
         expect(problems, isEmpty);
       });
 
-      testWidgets('shows Pilo off and the working photo help in ${lang.name} on $name', (tester) async {
+      testWidgets('shows Doodle off and the working photo help in ${lang.name} on $name', (tester) async {
         useLanguage(lang);
-        server.detail = detailJson(piloHints: false);
+        server.detail = detailJson(doodleHints: false);
         final l = lang.strings.student.work;
         final problems = await problemsIn(() async {
           await open(tester, '/student/assignments/$assignmentId?step=q3', tall);
-          expect(find.text(l.page.piloOff(kind: l.kinds.test.toLowerCase())), findsOneWidget);
+          expect(find.text(l.page.doodleOff(kind: l.kinds.test.toLowerCase())), findsOneWidget);
           expect(find.text(l.answers.working.add), findsOneWidget);
           expect(find.text(l.answers.working.optional(teacher: 'Ms Iyer')), findsNothing);
           expect(find.text(l.answers.working.method(teacher: 'Ms Iyer')), findsOneWidget);

@@ -6,7 +6,7 @@ import 'package:tarklo/features/student/doubts/state/doubts_logic.dart';
 import 'package:tarklo/features/student/doubts/widgets/doubt_thread.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
-import '../pilo_home/language_check.dart';
+import '../doodle_home/language_check.dart';
 import 'doubts_fakes.dart';
 import 'doubts_view_test.dart' show pumpDoubts;
 
@@ -27,7 +27,7 @@ void main() {
         whereLabel(Doubt.fromJson(doubtJson(1, kind: 'mark_query'))),
         whereLabel(Doubt.fromJson(doubtJson(1, kind: 'extension', where: whereJson()))),
         whereLabel(Doubt.fromJson(doubtJson(1, kind: 'extension'))),
-        whereLabel(Doubt.fromJson(doubtJson(1, piloChatId: 4))),
+        whereLabel(Doubt.fromJson(doubtJson(1, doodleChatId: 4))),
         whereLabel(Doubt.fromJson(doubtJson(1))),
         whenLabel(DateTime.now()),
         whenLabel(DateTime.now().subtract(const Duration(days: 1))),

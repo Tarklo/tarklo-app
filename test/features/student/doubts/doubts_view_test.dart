@@ -10,7 +10,7 @@ import 'package:tarklo/ui/ui.dart';
 
 import 'doubts_fakes.dart';
 
-Future<(GoRouter, DoubtsCubit)> pumpDoubts(WidgetTester tester, PiloFakeServer server, {Size size = const Size(1440, 1000), String location = '/student/doubts'}) async {
+Future<(GoRouter, DoubtsCubit)> pumpDoubts(WidgetTester tester, DoodleFakeServer server, {Size size = const Size(1440, 1000), String location = '/student/doubts'}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -28,11 +28,11 @@ Future<(GoRouter, DoubtsCubit)> pumpDoubts(WidgetTester tester, PiloFakeServer s
         ),
       ),
       GoRoute(
-        path: '/student/pilo',
-        builder: (_, state) => Scaffold(body: Text('pilo ${state.uri}')),
+        path: '/student/doodle',
+        builder: (_, state) => Scaffold(body: Text('doodle ${state.uri}')),
       ),
       GoRoute(
-        path: '/student/pilo/question',
+        path: '/student/doodle/question',
         builder: (_, state) => Scaffold(body: Text('question ${state.uri}')),
       ),
     ],
@@ -55,7 +55,7 @@ String where(GoRouter router) => router.routerDelegate.currentConfiguration.uri.
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  testWidgets('list with tabs and pills; the answered thread with Pilo note, reply and actions', (tester) async {
+  testWidgets('list with tabs and pills; the answered thread with Doodle note, reply and actions', (tester) async {
     await pumpDoubts(tester, standardDoubtsServer());
     expect(find.text('My doubts'), findsOneWidget);
     expect(find.text('Open · 3'), findsOneWidget);
@@ -67,8 +67,8 @@ void main() {
     expect(find.text('Divide both sides by R: I = V / R.'), findsOneWidget);
     expect(find.text('Thanks, got it'), findsOneWidget);
     expect(find.text('Still confused'), findsOneWidget);
-    expect(find.text('Try it again with Pilo'), findsOneWidget);
-    expect(find.text('Open your chat with Pilo'), findsOneWidget);
+    expect(find.text('Try it again with Doodle'), findsOneWidget);
+    expect(find.text('Open your chat with Doodle'), findsOneWidget);
     expect(find.textContaining('withdraw'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -88,16 +88,16 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('Try it again with Pilo goes to the question; Ask Pilo first to Pilo', (tester) async {
+  testWidgets('Try it again with Doodle goes to the question; Ask Doodle first to Doodle', (tester) async {
     final (router, _) = await pumpDoubts(tester, standardDoubtsServer());
-    await tester.tap(find.text('Try it again with Pilo'));
+    await tester.tap(find.text('Try it again with Doodle'));
     await tester.pumpAndSettle();
-    expect(where(router), '/student/pilo/question?assignment=11&question=31');
+    expect(where(router), '/student/doodle/question?assignment=11&question=31');
     router.go('/student/doubts');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ask Pilo first'));
+    await tester.tap(find.text('Ask Doodle first'));
     await tester.pumpAndSettle();
-    expect(where(router), '/student/pilo');
+    expect(where(router), '/student/doodle');
   });
 
   testWidgets('a waiting doubt says who it waits for, honestly, and can be withdrawn', (tester) async {
@@ -124,7 +124,7 @@ void main() {
   testWidgets('narrow: list over thread, no overflow', (tester) async {
     await pumpDoubts(tester, standardDoubtsServer(), size: const Size(390, 900));
     expect(find.text('Open · 3'), findsOneWidget);
-    expect(find.text('Ask Pilo first'), findsOneWidget);
+    expect(find.text('Ask Doodle first'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

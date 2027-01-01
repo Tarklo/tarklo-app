@@ -156,7 +156,7 @@ Map<String, Object?> studentJson(String id, int classId) => {
     {'type': 'nat', 'lost': 9, 'possible': 25},
     {'type': 'subjective', 'lost': 12.5, 'possible': 40},
   ],
-  'zuroRead': null,
+  'folioRead': null,
   'practice': null,
 };
 

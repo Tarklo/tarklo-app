@@ -175,10 +175,10 @@ void main() {
     expect(lastRequest(dio).queryParameters, {'date': '2026-11-25'});
   });
 
-  test('doubts and Pilo', () async {
+  test('doubts and Doodle', () async {
     final dio = fakeDio((options) async {
       if (options.path == '/doubts') return json([]);
-      if (options.path.startsWith('/pilo')) {
+      if (options.path.startsWith('/doodle')) {
         return json({
           'message': {'id': 1, 'role': 'student', 'text': 'Hi', 'hint': null, 'createdAt': '2026-11-26T10:00:00Z'},
           'reply': null,
@@ -198,9 +198,9 @@ void main() {
       'text': 'Covered in class',
     });
 
-    final sent = await api.pilo.sendMessage(4, 'Hi');
+    final sent = await api.doodle.sendMessage(4, 'Hi');
     expect(sent.reply, isNull);
-    expect(sent.message.role, PiloRole.student);
-    expect(lastRequest(dio).path, '/pilo/chats/4/messages');
+    expect(sent.message.role, DoodleRole.student);
+    expect(lastRequest(dio).path, '/doodle/chats/4/messages');
   });
 }

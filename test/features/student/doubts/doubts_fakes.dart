@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 
-import '../pilo_home/pilo_fakes.dart';
+import '../doodle_home/doodle_fakes.dart';
 
-export '../pilo_home/pilo_fakes.dart' show FakeFailure, PiloFakeServer, fakeApi, iso;
+export '../doodle_home/doodle_fakes.dart' show FakeFailure, DoodleFakeServer, fakeApi, iso;
 
 Map<String, Object?> doubtJson(
   int id, {
@@ -10,8 +10,8 @@ Map<String, Object?> doubtJson(
   String kind = 'doubt',
   String text = 'Why is it 2 A?',
   Map<String, Object?>? where,
-  List<String> piloNote = const [],
-  int? piloChatId,
+  List<String> doodleNote = const [],
+  int? doodleChatId,
   DateTime? at,
   DateTime? answeredAt,
   List<Map<String, Object?>>? thread,
@@ -26,9 +26,9 @@ Map<String, Object?> doubtJson(
   'text': text,
   'language': 'en',
   'textEnglish': null,
-  'piloNote': piloNote,
+  'doodleNote': doodleNote,
   'shareChat': false,
-  'piloChatId': piloChatId,
+  'doodleChatId': doodleChatId,
   'messages': thread?.length ?? 0,
   'createdAt': iso(at ?? DateTime.now()),
   'lastMessageAt': iso(at ?? DateTime.now()),
@@ -53,10 +53,10 @@ Map<String, Object?> messageJson(int id, String text, {String role = 'teacher', 
   'createdAt': iso(DateTime.now()),
 };
 
-/// Four doubts: answered (from a question, with Pilo's note), waiting (no reply), in class, and solved.
-PiloFakeServer standardDoubtsServer() {
+/// Four doubts: answered (from a question, with Doodle's note), waiting (no reply), in class, and solved.
+DoodleFakeServer standardDoubtsServer() {
   final now = DateTime.now();
-  final server = PiloFakeServer();
+  final server = DoodleFakeServer();
   final reply = messageJson(50, 'Divide both sides by R: I = V / R.');
   final detail = <int, Map<String, Object?>>{
     1: doubtJson(
@@ -64,8 +64,8 @@ PiloFakeServer standardDoubtsServer() {
       status: 'answered',
       text: 'I got 0.5 A but the key says 2 A.',
       where: whereJson(),
-      piloNote: ['Found the total resistance correctly', 'Divides R by V'],
-      piloChatId: 9,
+      doodleNote: ['Found the total resistance correctly', 'Divides R by V'],
+      doodleChatId: 9,
       at: now,
       answeredAt: now,
       thread: [reply],

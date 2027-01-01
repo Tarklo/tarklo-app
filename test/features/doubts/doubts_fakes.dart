@@ -107,9 +107,9 @@ Map<String, Object?> doubtJson(
   'text': text,
   'language': 'hi',
   'textEnglish': english,
-  'piloNote': notes,
+  'doodleNote': notes,
   'shareChat': shareChat,
-  'piloChatId': chatId,
+  'doodleChatId': chatId,
   'messages': 0,
   'createdAt': ts,
   'lastMessageAt': ts,
@@ -128,7 +128,7 @@ DoubtsFakeServer standardServer({List<Map<String, Object?>>? answered, Map<Strin
   ];
   return DoubtsFakeServer({
     'GET /classes': (_) => [classSummary(1, '10 B'), classSummary(2, '10 A')],
-    'GET /doubts/stats': (_) => {'open': 4, 'answeredThisWeek': 2, 'medianReplyMinutes': 42, 'settledByPilo': null},
+    'GET /doubts/stats': (_) => {'open': 4, 'answeredThisWeek': 2, 'medianReplyMinutes': 42, 'settledByDoodle': null},
     'GET /doubts/groups': (_) => [
       {
         'key': 'class-1-question-31',
@@ -153,7 +153,7 @@ DoubtsFakeServer standardServer({List<Map<String, Object?>>? answered, Map<Strin
       'thread': <Object>[],
       'chat': [
         {'id': 1, 'role': 'student', 'text': 'R total 6 ohm aaya', 'hint': null, 'createdAt': ts},
-        {'id': 2, 'role': 'pilo', 'text': 'Ab formula likho: I = ? / ?', 'hint': 1, 'createdAt': ts},
+        {'id': 2, 'role': 'doodle', 'text': 'Ab formula likho: I = ? / ?', 'hint': 1, 'createdAt': ts},
       ],
     },
     'GET /doubts/2': (_) => {...doubtJson(2, 's2', 'Sana Qureshi', where: whereJson()), 'thread': <Object>[], 'chat': <Object>[]},
@@ -161,16 +161,16 @@ DoubtsFakeServer standardServer({List<Map<String, Object?>>? answered, Map<Strin
     'POST /doubts/2/messages': (_) => null,
     'POST /doubts/in-class': (_) => null,
     'POST /doubts/reply-all': (_) => null,
-    // Zuro's agents and a chat for practice sets.
-    'POST /zuro/agents/doubt_groups': (_) => {
+    // Folio's agents and a chat for practice sets.
+    'POST /folio/agents/doubt_groups': (_) => {
       'summary': 'They divide R by V instead of V by R.',
       'stuckStep': 'Rearranging V = I R for I',
       'reteach': 'Rearrange V = I R before putting numbers in.',
     },
-    'POST /zuro/agents/doubt_reply': (_) => {'reply': 'Start from V = I R and divide both sides by R.', 'suggestsPractice': false},
-    'POST /zuro/chats': (_) => {'id': 70, 'title': 'Practice', 'context': <Object>[], 'preview': '', 'lastMessageAt': ts, 'createdAt': ts},
-    'POST /zuro/chats/70/messages/stream': (_) => ResponseBody.fromString(
-      'event: done\ndata: ${jsonEncode({'id': 2, 'role': 'zuro', 'text': 'Building it now. It will show up in this chat and your bell.', 'steps': <String>[], 'card': null, 'sources': <String>[], 'createdAt': ts})}\n\n',
+    'POST /folio/agents/doubt_reply': (_) => {'reply': 'Start from V = I R and divide both sides by R.', 'suggestsPractice': false},
+    'POST /folio/chats': (_) => {'id': 70, 'title': 'Practice', 'context': <Object>[], 'preview': '', 'lastMessageAt': ts, 'createdAt': ts},
+    'POST /folio/chats/70/messages/stream': (_) => ResponseBody.fromString(
+      'event: done\ndata: ${jsonEncode({'id': 2, 'role': 'folio', 'text': 'Building it now. It will show up in this chat and your bell.', 'steps': <String>[], 'card': null, 'sources': <String>[], 'createdAt': ts})}\n\n',
       200,
       headers: {
         Headers.contentTypeHeader: ['text/event-stream'],

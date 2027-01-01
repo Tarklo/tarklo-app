@@ -419,7 +419,7 @@ class AssignmentDetail extends AssignmentSummary {
     this.instructions = '',
     this.allowLate = true,
     this.shuffle = true,
-    this.piloHints = false,
+    this.doodleHints = false,
     this.showAnswers = true,
     this.sourcePaperId,
     this.questions = const [],
@@ -453,7 +453,7 @@ class AssignmentDetail extends AssignmentSummary {
       instructions: readString(json['instructions']),
       allowLate: readBool(json['allowLate'], fallback: true),
       shuffle: readBool(json['shuffle'], fallback: true),
-      piloHints: readBool(json['piloHints']),
+      doodleHints: readBool(json['doodleHints']),
       showAnswers: readBool(json['showAnswers'], fallback: true),
       sourcePaperId: readIntOrNull(json['sourcePaperId']),
       questions: readList(json['questions'], AssignmentQuestion.fromJson),
@@ -464,7 +464,7 @@ class AssignmentDetail extends AssignmentSummary {
   final String instructions;
   final bool allowLate;
   final bool shuffle;
-  final bool piloHints;
+  final bool doodleHints;
   final bool showAnswers;
   final int? sourcePaperId;
   final List<AssignmentQuestion> questions;
@@ -492,7 +492,7 @@ class AssignmentDetail extends AssignmentSummary {
     String? instructions,
     bool? allowLate,
     bool? shuffle,
-    bool? piloHints,
+    bool? doodleHints,
     bool? showAnswers,
     List<AssignmentQuestion>? questions,
     List<AssignmentStudent>? students,
@@ -521,7 +521,7 @@ class AssignmentDetail extends AssignmentSummary {
     instructions: instructions ?? this.instructions,
     allowLate: allowLate ?? this.allowLate,
     shuffle: shuffle ?? this.shuffle,
-    piloHints: piloHints ?? this.piloHints,
+    doodleHints: doodleHints ?? this.doodleHints,
     showAnswers: showAnswers ?? this.showAnswers,
     sourcePaperId: sourcePaperId,
     questions: questions ?? this.questions,
@@ -534,7 +534,7 @@ class AssignmentDetail extends AssignmentSummary {
     'instructions': instructions,
     'allowLate': allowLate,
     'shuffle': shuffle,
-    'piloHints': piloHints,
+    'doodleHints': doodleHints,
     'showAnswers': showAnswers,
     'sourcePaperId': sourcePaperId,
     'questions': [for (final q in questions) q.toJson()],
@@ -566,7 +566,7 @@ class NewAssignmentInput {
     this.dueAt,
     this.allowLate = true,
     this.shuffle = true,
-    this.piloHints = false,
+    this.doodleHints = false,
     this.showAnswers = true,
     this.sourcePaperId,
     this.assign = false,
@@ -584,7 +584,7 @@ class NewAssignmentInput {
   final DateTime? dueAt;
   final bool allowLate;
   final bool shuffle;
-  final bool piloHints;
+  final bool doodleHints;
   final bool showAnswers;
   final int? sourcePaperId;
 
@@ -608,7 +608,7 @@ class NewAssignmentInput {
     'dueAt': ?writeDateTimeOrNull(dueAt),
     'allowLate': allowLate,
     'shuffle': shuffle,
-    'piloHints': piloHints,
+    'doodleHints': doodleHints,
     'showAnswers': showAnswers,
     'sourcePaperId': ?sourcePaperId,
     'status': assign ? 'assigned' : 'draft',
@@ -627,7 +627,7 @@ class AssignmentPatch {
     this.dueAt,
     this.allowLate,
     this.shuffle,
-    this.piloHints,
+    this.doodleHints,
     this.showAnswers,
     this.assign = false,
     this.kind,
@@ -640,7 +640,7 @@ class AssignmentPatch {
   final DateTime? dueAt;
   final bool? allowLate;
   final bool? shuffle;
-  final bool? piloHints;
+  final bool? doodleHints;
   final bool? showAnswers;
 
   /// True moves a draft to assigned (creates the class post and notifies students).
@@ -655,7 +655,7 @@ class AssignmentPatch {
     'dueAt': ?writeDateTimeOrNull(dueAt),
     'allowLate': ?allowLate,
     'shuffle': ?shuffle,
-    'piloHints': ?piloHints,
+    'doodleHints': ?doodleHints,
     'showAnswers': ?showAnswers,
     if (assign) 'status': 'assigned',
     'kind': ?kind?.wire,
@@ -840,7 +840,7 @@ class MarkingAnswer {
   final bool autoMarked;
   final DateTime? markedAt;
 
-  /// Reserved for Zuro; always null for now.
+  /// Reserved for Folio; always null for now.
   final Object? suggestion;
 
   /// When the question keeps method marks: the automatic part of the score (points − methodMarks); the
@@ -1496,7 +1496,7 @@ class StudentAssignmentDetail extends StudentAssignment {
     super.fromDoubtId,
     super.note,
     this.instructions = '',
-    this.piloHints = false,
+    this.doodleHints = false,
     this.questions = const [],
     this.submission,
     this.answerKey = const [],
@@ -1525,7 +1525,7 @@ class StudentAssignmentDetail extends StudentAssignment {
       fromDoubtId: base.fromDoubtId,
       note: base.note,
       instructions: readString(json['instructions']),
-      piloHints: readBool(json['piloHints']),
+      doodleHints: readBool(json['doodleHints']),
       questions: readList(json['questions'], StudentQuestion.fromJson),
       submission: readObjectOrNull(json['submission'], StudentSubmission.fromJson),
       answerKey: readList(json['answerKey'], AnswerKeyEntry.fromJson),
@@ -1533,7 +1533,7 @@ class StudentAssignmentDetail extends StudentAssignment {
   }
 
   final String instructions;
-  final bool piloHints;
+  final bool doodleHints;
   final List<StudentQuestion> questions;
 
   /// Null until the student hands in.
@@ -1571,7 +1571,7 @@ class StudentAssignmentDetail extends StudentAssignment {
     fromDoubtId: fromDoubtId,
     note: note ?? this.note,
     instructions: instructions,
-    piloHints: piloHints,
+    doodleHints: doodleHints,
     questions: questions ?? this.questions,
     submission: submission ?? this.submission,
     answerKey: answerKey,
@@ -1581,7 +1581,7 @@ class StudentAssignmentDetail extends StudentAssignment {
   Json toJson() => {
     ...super.toJson(),
     'instructions': instructions,
-    'piloHints': piloHints,
+    'doodleHints': doodleHints,
     'questions': [for (final q in questions) q.toJson()],
     'submission': submission?.toJson(),
     'answerKey': [for (final a in answerKey) a.toJson()],

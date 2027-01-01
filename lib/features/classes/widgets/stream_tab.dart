@@ -12,9 +12,9 @@ import '../state/load_status.dart';
 import '../state/stream_cubit.dart';
 import 'common.dart';
 import 'post_card.dart';
-import 'zuro_nudge.dart';
+import 'folio_nudge.dart';
 
-/// Stream: Zuro's nudge, the composer and the posts; beside them what's coming up, the join
+/// Stream: Folio's nudge, the composer and the posts; beside them what's coming up, the join
 /// code and the class's teachers.
 class StreamTab extends StatefulWidget {
   const StreamTab({super.key, required this.klass, required this.onOpenAssignment});
@@ -53,7 +53,7 @@ class _StreamTabState extends State<StreamTab> {
     final main = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const ZuroNudge(),
+        const FolioNudge(),
         _Composer(klass: widget.klass, onPosted: (p) => setState(() => _freshId = p.id)),
         RevealNotice(message: state.notice, onDismiss: cubit.dismissNotice),
         posts,

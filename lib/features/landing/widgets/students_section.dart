@@ -7,7 +7,7 @@ import '../landing_content.dart';
 import 'landing_kit.dart';
 
 /// For students: a calm question screen beside the pitch. Tapping an answer marks it
-/// (mint for right, a quiet sunk ground for wrong, never red) and Pilo's scripted hint
+/// (mint for right, a quiet sunk ground for wrong, never red) and Doodle's scripted hint
 /// opens under it, starting from what went right.
 class StudentsSection extends StatelessWidget {
   const StudentsSection({super.key, required this.width});
@@ -74,7 +74,7 @@ class _Pitch extends StatelessWidget {
   }
 }
 
-/// The calm question card with Pilo's hint. Public for tests.
+/// The calm question card with Doodle's hint. Public for tests.
 class StudentQuestionDemo extends StatefulWidget {
   const StudentQuestionDemo({super.key});
 
@@ -134,7 +134,7 @@ class _StudentQuestionDemoState extends State<StudentQuestionDemo> {
             if (i > 0) const SizedBox(height: 10),
             _Option(option: o, state: picked == o ? (o.correct ? _Mark.right : _Mark.wrong) : _Mark.none, onTap: () => setState(() => _picked = o)),
           ],
-          _PiloHint(picked: picked),
+          _DoodleHint(picked: picked),
         ],
       ),
     );
@@ -203,10 +203,10 @@ class _Option extends StatelessWidget {
   }
 }
 
-/// Pilo's hint on marigold-soft. It opens (height, then fade) on the first tap; later taps
-/// change the words with the "changing text" motion and swap Pilo's mood.
-class _PiloHint extends StatelessWidget {
-  const _PiloHint({required this.picked});
+/// Doodle's hint on marigold-soft. It opens (height, then fade) on the first tap; later taps
+/// change the words with the "changing text" motion and swap Doodle's mood.
+class _DoodleHint extends StatelessWidget {
+  const _DoodleHint({required this.picked});
 
   final StudentOption? picked;
 
@@ -215,8 +215,8 @@ class _PiloHint extends StatelessWidget {
     final tk = context.tk;
     final p = picked;
     final open = p != null;
-    final reply = p == null ? '' : piloReplyFor(p);
-    final mood = p?.correct == true ? PiloMood.proud : PiloMood.thinking;
+    final reply = p == null ? '' : doodleReplyFor(p);
+    final mood = p?.correct == true ? DoodleMood.proud : DoodleMood.thinking;
     return AnimatedSize(
       duration: TkMotion.of(context, const Duration(milliseconds: 320)),
       curve: TkMotion.easeOut,
@@ -239,7 +239,7 @@ class _PiloHint extends StatelessWidget {
                     children: [
                       AnimatedSwitcher(
                         duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-                        child: LandingMascot.pilo(mood, key: ValueKey(mood), size: 40),
+                        child: LandingMascot.doodle(mood, key: ValueKey(mood), size: 40),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -247,7 +247,7 @@ class _PiloHint extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Pilo', // i18n-ignore
+                              'Doodle', // i18n-ignore
                               style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: tk.marigoldInk),
                             ),
                             AnimatedSwitcher(

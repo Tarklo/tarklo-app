@@ -3,9 +3,9 @@
   "subjectAverage": "{subject} average",
   "onTime": "Handed in on time",
   "notTracked": "Not tracked yet",
-  "withPilo": "With Pilo this week",
-  "withPiloOn": "With Pilo on {subject}",
-  "connectedNote": "Shows once Pilo is connected",
+  "withDoodle": "With Doodle this week",
+  "withDoodleOn": "With Doodle on {subject}",
+  "connectedNote": "Shows once Doodle is connected",
   "inARow": "In a row",
   "changeSame": "Same as the 3 months before",
   "changeUp": {

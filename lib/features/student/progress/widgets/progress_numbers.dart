@@ -1,5 +1,5 @@
 // The four numbers: average (with its change against the student's own past), handed in on
-// time, minutes with Pilo (not tracked until the Pilo service is live), and the streak.
+// time, minutes with Doodle (not tracked until the Doodle service is live), and the streak.
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,7 +41,7 @@ class ProgressNumbers extends StatelessWidget {
           f.notTracked,
           style: TkType.sans(fontSize: 17, fontWeight: FontWeight.w500, color: tk.inkMuted),
         ),
-        label: subject == null ? f.withPilo : f.withPiloOn(subject: subject!),
+        label: subject == null ? f.withDoodle : f.withDoodleOn(subject: subject!),
         note: f.connectedNote,
         leading: TkSpark(size: 14, color: tk.marigoldInk),
       ),

@@ -25,7 +25,7 @@ class NotificationsBell extends StatefulWidget {
   final NotificationsApi? api;
   final NotificationsLive? live;
 
-  /// The calm student side: a cobalt count, Pilo, To do.
+  /// The calm student side: a cobalt count, Doodle, To do.
   final bool student;
 
   @override
@@ -355,8 +355,8 @@ class _ArrivalCardState extends State<_ArrivalCard> with TickerProviderStateMixi
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: BoxDecoration(color: look.tone == NoteTone.ai ? tk.marigold : bg, borderRadius: BorderRadius.circular(14)),
-                      child: Icon(look.icon ?? LucideIcons.sparkles, size: 20, color: look.tone == NoteTone.ai ? tk.onMarigold : fg),
+                      decoration: BoxDecoration(color: look.tone == NoteTone.ai ? tk.folio : bg, borderRadius: BorderRadius.circular(14)),
+                      child: Icon(look.icon ?? LucideIcons.sparkles, size: 20, color: look.tone == NoteTone.ai ? tk.onFolio : fg),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

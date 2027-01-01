@@ -12,9 +12,9 @@ import 'package:tarklo/ui/ui.dart';
 
 import 'today_fixtures.dart';
 
-Future<ResponseBody> Function(RequestOptions) server({bool piloHints = true, bool detailFails = false, Map<String, dynamic>? today}) => (o) async {
+Future<ResponseBody> Function(RequestOptions) server({bool doodleHints = true, bool detailFails = false, Map<String, dynamic>? today}) => (o) async {
   if (o.path == '/me/today') return jsonBody(today ?? todayJson());
-  if (o.path == '/me/assignments/11') return detailFails ? jsonBody({'error': 'gone'}, 404) : jsonBody(detailJson(piloHints: piloHints));
+  if (o.path == '/me/assignments/11') return detailFails ? jsonBody({'error': 'gone'}, 404) : jsonBody(detailJson(doodleHints: doodleHints));
   return jsonBody({'error': 'not found'}, 404);
 };
 
@@ -36,7 +36,7 @@ Future<void> pumpToday(WidgetTester tester, Future<ResponseBody> Function(Reques
           ),
         ),
       ),
-      for (final p in ['/student/homework', '/student/assignments/:id', '/student/pilo', '/student/pilo/question', '/student/classes', '/student/doubts'])
+      for (final p in ['/student/homework', '/student/assignments/:id', '/student/doodle', '/student/doodle/question', '/student/classes', '/student/doubts'])
         GoRoute(path: p, builder: (_, _) => landing(p)),
     ],
   );
@@ -71,22 +71,22 @@ void main() {
 
     test('resume point is the first question without a saved answer', () {
       final detail = StudentAssignmentDetail.fromJson(detailJson());
-      expect(resumePointOf(detail), const ResumePoint(assignmentId: 11, piloHints: true, questionId: 103, position: 3));
+      expect(resumePointOf(detail), const ResumePoint(assignmentId: 11, doodleHints: true, questionId: 103, position: 3));
       final all = StudentAssignmentDetail.fromJson(detailJson(answered: 5));
       expect(resumePointOf(all).questionId, isNull);
     });
 
-    test('the first homework goes to Pilo only when in progress with hints on', () {
+    test('the first homework goes to Doodle only when in progress with hints on', () {
       final doing = StudentAssignment.fromJson(homeworkJson(id: 11, title: 'Ohm', status: 'in_progress', answered: 2));
       final todo = StudentAssignment.fromJson(homeworkJson(id: 12, title: 'Quad'));
-      const withPilo = ResumePoint(assignmentId: 11, piloHints: true, questionId: 103, position: 3);
-      expect(primaryActionFor(doing, withPilo), (label: 'Continue with Q3', location: '/student/pilo/question?assignment=11&question=103'));
-      expect(primaryActionFor(doing, const ResumePoint(assignmentId: 11, piloHints: false, questionId: 103, position: 3)), (
+      const withDoodle = ResumePoint(assignmentId: 11, doodleHints: true, questionId: 103, position: 3);
+      expect(primaryActionFor(doing, withDoodle), (label: 'Continue with Q3', location: '/student/doodle/question?assignment=11&question=103'));
+      expect(primaryActionFor(doing, const ResumePoint(assignmentId: 11, doodleHints: false, questionId: 103, position: 3)), (
         label: 'Continue',
         location: '/student/assignments/11',
       ));
       expect(primaryActionFor(doing, null), (label: 'Continue', location: '/student/assignments/11'));
-      expect(primaryActionFor(todo, withPilo), (label: 'Start', location: '/student/assignments/12'));
+      expect(primaryActionFor(todo, withDoodle), (label: 'Start', location: '/student/assignments/12'));
     });
   });
 
@@ -98,7 +98,7 @@ void main() {
       final state = cubit.state as TodayLoaded;
       expect(state.today.firstName, 'Aarav');
       expect(state.today.homework, hasLength(3));
-      expect(state.resume, const ResumePoint(assignmentId: 11, piloHints: true, questionId: 103, position: 3));
+      expect(state.resume, const ResumePoint(assignmentId: 11, doodleHints: true, questionId: 103, position: 3));
       expect(adapter.requests.map((r) => r.path), ['/me/today', '/me/assignments/11']);
       await cubit.close();
     });
@@ -137,7 +137,7 @@ void main() {
         expect(find.text('Continue with Q3'), findsOneWidget);
         expect(find.text('Lens formula practice'), findsOneWidget);
         expect(find.textContaining('Watch the sign of f'), findsOneWidget);
-        expect(find.text('Stuck? Ask Pilo.'), findsOneWidget);
+        expect(find.text('Stuck? Ask Doodle.'), findsOneWidget);
         expect(find.text('Now'), findsOneWidget);
         expect(find.text('Present'), findsOneWidget);
         expect(find.text('How do I get R from V and I?'), findsOneWidget);
@@ -146,15 +146,15 @@ void main() {
       });
     }
 
-    testWidgets('Continue with Q3 opens the question with Pilo', (tester) async {
+    testWidgets('Continue with Q3 opens the question with Doodle', (tester) async {
       await pumpToday(tester, server());
       await tester.tap(find.text('Continue with Q3'));
       await tester.pumpAndSettle();
-      expect(find.text('at /student/pilo/question?assignment=11&question=103'), findsOneWidget);
+      expect(find.text('at /student/doodle/question?assignment=11&question=103'), findsOneWidget);
     });
 
-    testWidgets('with Pilo off, Continue opens the work', (tester) async {
-      await pumpToday(tester, server(piloHints: false));
+    testWidgets('with Doodle off, Continue opens the work', (tester) async {
+      await pumpToday(tester, server(doodleHints: false));
       expect(find.text('Continue with Q3'), findsNothing);
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();

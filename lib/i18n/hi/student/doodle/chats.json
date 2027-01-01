@@ -1,0 +1,12 @@
+{
+  "empty": "अभी कोई चैट नहीं। आप Doodle से जो पूछेंगे, वह यहाँ दिखेगा।",
+  "newChat": "नई चैट",
+  "groups": {
+    "today": "आज",
+    "yesterday": "बीता कल",
+    "earlier": "इससे पहले"
+  },
+  "untitledVoice": "Doodle से बातचीत",
+  "untitledChat": "Doodle से चैट",
+  "talkWhen": "बातचीत · {when}"
+}

@@ -7,7 +7,7 @@ import '../../../ui/ui.dart';
 import '../state/doubts_cubit.dart';
 import '../state/doubts_logic.dart';
 import '../state/doubts_state.dart';
-import '../../zuro/widgets/zuro_answer.dart';
+import '../../folio/widgets/folio_answer.dart';
 import 'doubt_bits.dart';
 
 /// "Where they're stuck": the server's groups of open doubts, by class and assignment question.
@@ -123,8 +123,8 @@ class _GroupCardState extends State<GroupCard> {
         final busyReply = s.busy.contains(DoubtKeys.groupReply(key));
         final practiceKey = DoubtKeys.practice(key), draftKey = DoubtKeys.groupDraft(key);
         final practiceBusy = s.busy.contains(practiceKey);
-        final practiceFailed = s.zuroFailed[practiceKey];
-        final practiceAsk = s.zuroAsks[key];
+        final practiceFailed = s.folioFailed[practiceKey];
+        final practiceAsk = s.folioAsks[key];
         final one = n == 1 && g.students.isNotEmpty ? firstName(g.students.first.name) : null;
 
         return AnimatedContainer(
@@ -183,10 +183,10 @@ class _GroupCardState extends State<GroupCard> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    ZuroActionButton(
+                    FolioActionButton(
                       label: one == null ? l.groups.practiceMany(n: n) : l.groups.practiceOne(name: one),
                       busy: practiceBusy,
-                      busyLabel: l.zuro.asking,
+                      busyLabel: l.folio.asking,
                       onPressed: () => cubit.groupPractice(key),
                     ),
                     TkButton(
@@ -219,14 +219,14 @@ class _GroupCardState extends State<GroupCard> {
                 show: practiceAsk != null && !composing,
                 child: Padding(
                   padding: const EdgeInsets.only(top: 10),
-                  child: practiceAsk == null ? const SizedBox.shrink() : ZuroAnswer(ask: practiceAsk),
+                  child: practiceAsk == null ? const SizedBox.shrink() : FolioAnswer(ask: practiceAsk),
                 ),
               ),
               Reveal(
                 show: practiceFailed != null && !practiceBusy && !composing,
                 child: Padding(
                   padding: const EdgeInsets.only(top: 10),
-                  child: ZuroNotConnected(message: practiceFailed == true ? l.zuro.unavailable : l.zuro.failed, compact: true),
+                  child: FolioNotConnected(message: practiceFailed == true ? l.folio.unavailable : l.folio.failed, compact: true),
                 ),
               ),
               Reveal(
@@ -237,7 +237,7 @@ class _GroupCardState extends State<GroupCard> {
                   count: n,
                   busy: busyReply,
                   drafting: s.busy.contains(draftKey),
-                  draftFailed: s.zuroFailed[draftKey],
+                  draftFailed: s.folioFailed[draftKey],
                   onDraft: () async {
                     final draft = await cubit.draftGroupReply(key);
                     if (draft != null && mounted) {
@@ -285,10 +285,10 @@ class _ReplyAll extends StatelessWidget {
   final int count;
   final bool busy;
 
-  /// Zuro is writing the draft.
+  /// Folio is writing the draft.
   final bool drafting;
 
-  /// Zuro couldn't write it: true when Zuro itself is unavailable.
+  /// Folio couldn't write it: true when Folio itself is unavailable.
   final bool? draftFailed;
   final VoidCallback onDraft;
   final VoidCallback onCancel;
@@ -339,7 +339,7 @@ class _ReplyAll extends StatelessWidget {
                   onPressed: v.text.trim().isEmpty ? null : onSend,
                 ),
                 TkButton(label: l.common.cancel, variant: TkButtonVariant.outline, size: TkButtonSize.sm, onPressed: busy ? null : onCancel),
-                ZuroActionButton(label: l.common.draft, busy: drafting, busyLabel: l.zuro.drafting, onPressed: busy ? null : onDraft),
+                FolioActionButton(label: l.common.draft, busy: drafting, busyLabel: l.folio.drafting, onPressed: busy ? null : onDraft),
               ],
             ),
           ),
@@ -347,7 +347,7 @@ class _ReplyAll extends StatelessWidget {
             show: draftFailed != null && !drafting,
             child: Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: ZuroNotConnected(message: draftFailed == true ? l.zuro.unavailable : l.zuro.failed, compact: true),
+              child: FolioNotConnected(message: draftFailed == true ? l.folio.unavailable : l.folio.failed, compact: true),
             ),
           ),
         ],

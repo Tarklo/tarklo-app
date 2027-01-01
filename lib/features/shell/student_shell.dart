@@ -9,7 +9,9 @@ import '../../ui/ui.dart';
 import 'app_shell.dart';
 import 'notifications_bell.dart';
 
-/// The student's sections, in dock order. Pilo's tab carries the marigold dot. Read while a screen
+Color _doodleDot(TarkloColors tk) => tk.marigold;
+
+/// The student's sections, in dock order. Doodle's tab carries the marigold dot. Read while a screen
 /// draws: the names are in the language showing at that moment.
 abstract final class StudentSection {
   static List<ShellSection> get all {
@@ -19,7 +21,7 @@ abstract final class StudentSection {
       ShellSection('/student/homework', l.homework, LucideIcons.clipboardList),
       ShellSection('/student/classes', l.classes, LucideIcons.usersRound),
       ShellSection('/student/progress', l.progress, LucideIcons.chartLine, onPhone: false),
-      ShellSection('/student/pilo', 'Pilo', LucideIcons.messageCircle, dot: true), // i18n-ignore
+      ShellSection('/student/doodle', 'Doodle', LucideIcons.messageCircle, dot: true, dotColor: _doodleDot), // i18n-ignore
       ShellSection('/student/doubts', l.doubts, LucideIcons.messageCircleQuestion),
     ];
   }
@@ -33,7 +35,7 @@ abstract final class StudentSection {
 }
 
 /// The frame around every student screen. Calm side of the system: the same dock, a cobalt
-/// avatar (the student's pen), no Zuro anywhere.
+/// avatar (the student's pen), no Folio anywhere.
 class StudentShell extends StatelessWidget {
   const StudentShell({super.key, required this.location, required this.child});
 

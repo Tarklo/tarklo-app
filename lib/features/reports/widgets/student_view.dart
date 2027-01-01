@@ -1,4 +1,4 @@
-// The One student view: who they are, Zuro's read, a note to parents that Zuro drafts, headline
+// The One student view: who they are, Folio's read, a note to parents that Folio drafts, headline
 // numbers, every piece of work, chapters, lost marks and the assignment list.
 
 import 'package:flutter/services.dart';
@@ -13,11 +13,11 @@ import 'package:tarklo/ui/ui.dart';
 
 import '../report_format.dart';
 import '../state/export_cubit.dart';
-import '../state/report_zuro.dart';
+import '../state/report_folio.dart';
 import '../state/reports_cubit.dart';
 import 'report_parts.dart';
 import 'student_sections.dart';
-import 'zuro_block.dart';
+import 'folio_block.dart';
 
 class StudentView extends StatelessWidget {
   const StudentView({super.key});
@@ -80,16 +80,16 @@ class _StudentReportBody extends StatelessWidget {
         const SizedBox(height: 14),
         TkEntrance(
           index: 1,
-          child: ZuroBlock(
-            overline: l.zuro.studentRead(name: first),
-            text: l.zuro.studentBody(name: first),
-            readingText: l.zuro.reading(name: first),
+          child: FolioBlock(
+            overline: l.folio.studentRead(name: first),
+            text: l.folio.studentBody(name: first),
+            readingText: l.folio.reading(name: first),
             resetKey: '${r.student.id}|${r.classInfo.id}|$weeks',
-            read: noWork ? null : () => ReportZuro.instance.studentRead(r, weeks: weeks),
+            read: noWork ? null : () => ReportFolio.instance.studentRead(r, weeks: weeks),
             actionEnabled: weakest != null,
             onAction: weakest == null
                 ? null
-                : () => ReportZuro.instance.askPractice(
+                : () => ReportFolio.instance.askPractice(
                     title: 'Practice: ${weakest.name} for ${r.student.name}', // i18n-ignore
                     message: practiceMessage(chapter: weakest.name, student: r.student.name, average: weakest.percent),
                     context: [
@@ -196,7 +196,7 @@ class _Kpis extends StatelessWidget {
                 ),
         ),
         KpiTile(
-          label: l.student.pilo,
+          label: l.student.doodle,
           figure: Row(
             children: [
               Container(
@@ -204,7 +204,7 @@ class _Kpis extends StatelessWidget {
                 height: 40,
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(color: tk.marigoldSoft, shape: BoxShape.circle),
-                child: SvgPicture.asset(TkMascots.pilo(PiloMood.hello, evening: evening), semanticsLabel: 'Pilo'), // i18n-ignore
+                child: SvgPicture.asset(TkMascots.doodle(DoodleMood.hello, evening: evening), semanticsLabel: 'Doodle'), // i18n-ignore
               ),
               const SizedBox(width: 10),
               Flexible(
@@ -215,7 +215,7 @@ class _Kpis extends StatelessWidget {
               ),
             ],
           ),
-          footer: MutedLine(l.student.piloNote),
+          footer: MutedLine(l.student.doodleNote),
         ),
         KpiTile(
           label: l.student.standing,
@@ -245,7 +245,7 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
   bool _open = false;
   bool _drafting = false;
   String? _draft;
-  ZuroFailure? _failed;
+  FolioFailure? _failed;
   int _run = 0;
 
   void _toggleNote() {
@@ -262,9 +262,9 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
     final run = ++_run;
     setState(() => (_drafting = true, _failed = null, _draft = null));
     try {
-      final text = await ReportZuro.instance.parentNote(widget.report, weeks: widget.weeks);
+      final text = await ReportFolio.instance.parentNote(widget.report, weeks: widget.weeks);
       if (mounted && run == _run) setState(() => (_draft = text, _drafting = false));
-    } on ZuroFailure catch (e) {
+    } on FolioFailure catch (e) {
       if (mounted && run == _run) setState(() => (_failed = e, _drafting = false));
     }
   }
@@ -355,15 +355,15 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
                           ? Container(
                               key: const ValueKey('working'),
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                              decoration: BoxDecoration(color: tk.marigoldSoft, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
+                              decoration: BoxDecoration(color: tk.folioSoft, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
                               child: Row(
                                 children: [
-                                  const ZuroMascot(state: MascotState.working, size: 34),
+                                  const FolioMascot(state: MascotState.working, size: 34),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       l.student.drafting(name: first),
-                                      style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.marigoldInk),
+                                      style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w500, color: tk.folioInk),
                                     ),
                                   ),
                                 ],
@@ -390,7 +390,7 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
                                     ),
                                   )
                                 else
-                                  ZuroNotConnected(message: _failed?.unavailable ?? true ? l.zuro.unavailable : l.zuro.failed),
+                                  FolioNotConnected(message: _failed?.unavailable ?? true ? l.folio.unavailable : l.folio.failed),
                                 const SizedBox(height: 10),
                                 if (_draft != null)
                                   Text(
@@ -405,7 +405,7 @@ class _ParentNoteAndHeadState extends State<_ParentNoteAndHead> {
                                     if (_draft != null)
                                       TkButton(label: l.student.copy, icon: LucideIcons.copy, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: _copy),
                                     TkButton(
-                                      label: _draft != null ? l.student.again : l.zuro.retry,
+                                      label: _draft != null ? l.student.again : l.folio.retry,
                                       icon: LucideIcons.refreshCw,
                                       variant: TkButtonVariant.outline,
                                       size: TkButtonSize.sm,

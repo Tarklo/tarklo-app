@@ -1,0 +1,11 @@
+{
+  "reading": "Folio is reading their doubts…",
+  "reteach": "Re-teach: {text}",
+  "drafting": "Folio is drafting…",
+  "unavailable": "Folio couldn't answer just now. Try again in a minute.",
+  "failed": "That didn't work. Try again.",
+  "noVoice": "This browser can't read aloud.",
+  "stop": "Stop",
+  "asking": "Asking Folio…",
+  "retry": "Try again"
+}

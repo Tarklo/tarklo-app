@@ -96,8 +96,8 @@ class _AttendanceTabState extends State<AttendanceTab> {
           icon: LucideIcons.mic,
           variant: TkButtonVariant.outline,
           size: TkButtonSize.sm,
-          // Talk to Zuro with this class attached: "Sab present hain, bas Rohan aur Tara absent."
-          onPressed: () => context.go(Uri(path: '/zuro/voice', queryParameters: {'class': '${widget.klass.id}', 'label': widget.klass.name}).toString()), // i18n-ignore
+          // Talk to Folio with this class attached: "Sab present hain, bas Rohan aur Tara absent."
+          onPressed: () => context.go(Uri(path: '/folio/voice', queryParameters: {'class': '${widget.klass.id}', 'label': widget.klass.name}).toString()), // i18n-ignore
         ),
       ],
     );

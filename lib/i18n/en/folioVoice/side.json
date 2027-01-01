@@ -1,0 +1,12 @@
+{
+  "responseTitle": "Response time",
+  "responseSub": "From when you stop speaking to Folio’s first word.",
+  "lastTurn": "Last turn",
+  "median": "Median",
+  "bars": "A bar for each turn appears here.",
+  "didTitle": "What Folio did",
+  "didSub": "Every step Folio took, as it happened.",
+  "stepsEmptyTitle": "Steps appear here as Folio works.",
+  "stepsEmptyBody": "Each step shows its time. Changes wait for your yes.",
+  "foot": "Changes wait for your yes. Folio only sees your classes and banks."
+}

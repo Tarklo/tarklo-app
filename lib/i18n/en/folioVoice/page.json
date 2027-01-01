@@ -1,0 +1,9 @@
+{
+  "title": "Talk to Folio",
+  "back": "Back to the Folio chat",
+  "typeInstead": "Type instead",
+  "languageToast": "Folio will answer in {language} when you speak it. You can mix languages too.",
+  "languageLabel": "Folio answers in {language}. Change language",
+  "chatTitle": "Talking to Folio",
+  "mixed": "Mixed"
+}

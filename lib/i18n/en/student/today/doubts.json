@@ -3,7 +3,7 @@
   "all": "All",
   "answered": "{n} answered",
   "open": "{n} open",
-  "empty": "No doubts yet. When you’re stuck, ask Pilo or your teacher.",
+  "empty": "No doubts yet. When you’re stuck, ask Doodle or your teacher.",
   "openDoubt": "Open doubt: {text}",
   "moreTime": "More time · {name}",
   "status": {

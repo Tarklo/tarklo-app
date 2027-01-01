@@ -15,7 +15,7 @@ import 'package:tarklo/ui/ui.dart';
 
 import 'fixtures.dart';
 
-/// Lets the entrances, counters and charts finish. (pumpAndSettle never returns: the Zuro mascot idles forever.)
+/// Lets the entrances, counters and charts finish. (pumpAndSettle never returns: the Folio mascot idles forever.)
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -121,7 +121,7 @@ void main() {
           expect(find.text(l.spread.title), findsOneWidget);
           expect(find.text(l.watchlist.title), findsOneWidget);
           expect(find.text(l.kpi.onTime), findsOneWidget);
-          expect(find.text(l.zuro.weakest), findsOneWidget);
+          expect(find.text(l.folio.weakest), findsOneWidget);
           expect(find.text('Average over time'), findsNothing);
           expect(find.text('By chapter'), findsNothing);
           expect(find.text('Students who need a look'), findsNothing);

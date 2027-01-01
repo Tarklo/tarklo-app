@@ -48,8 +48,8 @@ void main() {
       expect(minutesLeftLine(80), hi.progress.left.hoursMinutes(h: 1, m: 20));
       expect(aboutMinutes(15), hi.format.about.minutes(n: 15));
       expect(durationShort(96), hi.format.duration.hoursMinutes(h: 1, m: 36));
-      expect(zuroQuestion(DayPart.morning), hi.zuro.questionToday);
-      expect(zuroSuggestions(homeFrom(quietDayJson())), hi.zuro.suggest.defaults);
+      expect(folioQuestion(DayPart.morning), hi.folio.questionToday);
+      expect(folioSuggestions(homeFrom(quietDayJson())), hi.folio.suggest.defaults);
       expect(weekBars(const HomeWeek(), DateTime(2026, 11, 25)).map((b) => b.label).toList(), [
         ...hi.givenBack.letters.take(2),
         hi.givenBack.today,

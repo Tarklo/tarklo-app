@@ -129,9 +129,9 @@ class SaveIndicator extends StatelessWidget {
   }
 }
 
-/// The calm Pilo line: on marigold-soft with a marigold-ink spark. [onTap] opens Pilo.
-class PiloChip extends StatelessWidget {
-  const PiloChip({super.key, required this.label, this.onTap});
+/// The calm Doodle line: on marigold-soft with a marigold-ink spark. [onTap] opens Doodle.
+class DoodleChip extends StatelessWidget {
+  const DoodleChip({super.key, required this.label, this.onTap});
 
   final String label;
   final VoidCallback? onTap;

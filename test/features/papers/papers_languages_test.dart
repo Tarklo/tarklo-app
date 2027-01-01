@@ -91,7 +91,7 @@ void main() {
         t.papers.page.saved(file: 'f.pdf'),
         t.papers.page.savedWithKey(file: 'f.pdf'),
         t.papers.page.deleteBody(title: 'T'),
-        t.papers.zuro.draftLine(marks: 40),
+        t.papers.folio.draftLine(marks: 40),
         t.papers.drawer.addN(questions: questionsText(2), marks: marksText(5)),
         t.papers.drawer.gotRight(pct: '64%'),
         t.papers.errors.markReady,
@@ -221,16 +221,16 @@ void main() {
           expect(find.text(l.page.title), findsOneWidget);
           expect(find.text('Question papers'), findsNothing);
           expect(find.text(l.page.newPaper), findsOneWidget);
-          expect(find.text(l.zuro.setBButton), findsOneWidget);
+          expect(find.text(l.folio.setBButton), findsOneWidget);
           expect(find.text(l.preview.label), findsOneWidget);
           expect(find.text(l.sections.add), findsNWidgets(3));
 
           // The answer key switch, then Set B.
           await tester.tap(find.text(l.preview.answerKey));
           await tester.pumpAndSettle();
-          await tester.tap(find.text(l.zuro.setBButton));
+          await tester.tap(find.text(l.folio.setBButton));
           await tester.pumpAndSettle();
-          expect(find.text(l.zuro.setBReady), findsOneWidget);
+          expect(find.text(l.folio.setBReady), findsOneWidget);
           await tester.pump(const Duration(seconds: 7));
 
           // The add-questions drawer, both tabs, and one pick.
@@ -270,7 +270,7 @@ void main() {
           await tester.tap(find.text(l.page.newPaper));
           await tester.pumpAndSettle();
           expect(find.text(l.form.title), findsNWidgets(2)); // the button and the form's heading
-          expect(find.text(l.form.zuroTitle), findsWidgets);
+          expect(find.text(l.form.folioTitle), findsWidgets);
           expect(find.text(l.form.create), findsOneWidget);
         });
         expect(problems, isEmpty, reason: problems.join('\n'));

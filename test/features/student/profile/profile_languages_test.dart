@@ -10,7 +10,7 @@ import 'package:tarklo/features/student/profile/widgets/family_section.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../pilo_home/language_check.dart';
+import '../doodle_home/language_check.dart';
 import 'profile_cubit_test.dart' show SaveFileFake;
 import 'profile_fakes.dart';
 
@@ -62,7 +62,7 @@ void main() {
       });
       final lines = <String>[
         for (final s in ProfileSection.values) s.label,
-        for (final s in PiloSpeed.values) speedLabel(s),
+        for (final s in DoodleSpeed.values) speedLabel(s),
         for (final b in boardChoices('MP Board')) boardLabel(b),
         for (final r in relations) relationLabel(r),
         relationLabel('Aunt'),
@@ -114,7 +114,7 @@ void main() {
           expect(find.text(l.account.thisDevice), findsOneWidget);
           expect(find.text(l.account.download), findsWidgets);
           expect(find.text('Profile and settings'), findsNothing);
-          expect(find.text('Teachers can read my Pilo chats'), findsNothing);
+          expect(find.text('Teachers can read my Doodle chats'), findsNothing);
         });
         expect(problems, isEmpty);
       });

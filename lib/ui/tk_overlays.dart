@@ -193,7 +193,7 @@ Future<T?> showTkDrawer<T>(BuildContext context, {required WidgetBuilder builder
   );
 }
 
-/// The drawer's layout: a header (optional [leading], e.g. Zuro on a marigold disc, a
+/// The drawer's layout: a header (optional [leading], e.g. Folio on a marigold disc, a
 /// title and a line under it, and Close), a scrolling body and an optional footer.
 class TkDrawerScaffold extends StatelessWidget {
   const TkDrawerScaffold({super.key, required this.title, required this.body, this.subtitle, this.leading, this.footer, this.scrollBody = true});

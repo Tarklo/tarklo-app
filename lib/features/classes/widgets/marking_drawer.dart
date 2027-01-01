@@ -16,7 +16,7 @@ import 'answer_parts.dart';
 import 'common.dart';
 import 'marking_answer_card.dart';
 
-/// Opens "Mark with Zuro" for [assignment]. When marks were saved, refreshes the class's counts,
+/// Opens "Mark with Folio" for [assignment]. When marks were saved, refreshes the class's counts,
 /// the assignment and the marks grid, and returns how many marks were saved.
 Future<int> openMarkingDrawer(BuildContext context, {required AssignmentSummary assignment, required int classId}) async {
   final assignments = context.read<AssignmentsCubit>();
@@ -72,7 +72,7 @@ class MarkingDrawer extends StatelessWidget {
     return TkDrawerScaffold(
       title: l.title,
       subtitle: subtitle,
-      leading: ZuroMascot(state: loaded ? MascotState.waiting : MascotState.processing, size: 38, disc: true),
+      leading: FolioMascot(state: loaded ? MascotState.waiting : MascotState.processing, size: 38, disc: true),
       body: body,
       footer: Row(
         children: [
@@ -162,7 +162,7 @@ class _Sheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                 ] else if (q.type == QuestionType.subjective) ...[
-                  const ZuroNotConnected(compact: true),
+                  const FolioNotConnected(compact: true),
                   const SizedBox(height: 12),
                   Text(q.criteria.isEmpty ? l.subjectiveNoPoints : l.subjectivePoints, style: TkType.sans(fontSize: 13, color: tk.inkMuted)),
                   const SizedBox(height: 12),

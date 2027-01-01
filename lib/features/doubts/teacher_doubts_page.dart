@@ -12,7 +12,7 @@ import 'state/doubts_cubit.dart';
 import 'state/doubts_state.dart';
 import 'widgets/group_card.dart';
 import 'widgets/inbox.dart';
-import 'widgets/zuro_summary.dart';
+import 'widgets/folio_summary.dart';
 
 /// Doubts: what students passed on to the teacher. The server's groups (by class and assignment
 /// question) on the left, the inbox on the right. The class filter and the opened doubt live in
@@ -197,7 +197,7 @@ class _Columns extends StatelessWidget {
     const main = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TkEntrance(index: 1, child: ZuroSummary()),
+        TkEntrance(index: 1, child: FolioSummary()),
         SizedBox(height: 14),
         TkEntrance(index: 2, child: DoubtStatsRow()),
         SizedBox(height: 14),

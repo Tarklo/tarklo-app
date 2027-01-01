@@ -65,7 +65,7 @@ class PapersCubit extends Cubit<PapersState> {
         showSetB: false,
         downloadError: null,
         downloaded: false,
-        zuroNote: ZuroNote.none,
+        folioNote: FolioNote.none,
       ),
     );
     try {
@@ -91,7 +91,7 @@ class PapersCubit extends Cubit<PapersState> {
 
   /// Creates a paper with the default sections A–C and opens it. Returns it, or null on failure
   /// (the reason is in [PapersState.createError]).
-  Future<PaperDetail?> create({required String title, String? classLabel, int? durationMinutes, int? targetMarks, bool zuroDraft = false}) async {
+  Future<PaperDetail?> create({required String title, String? classLabel, int? durationMinutes, int? targetMarks, bool folioDraft = false}) async {
     emit(state.copyWith(creating: true, createError: null));
     try {
       final label = classLabel?.trim();
@@ -114,7 +114,7 @@ class PapersCubit extends Cubit<PapersState> {
           flash: const {},
           showSetB: false,
           downloadError: null,
-          zuroNote: zuroDraft ? ZuroNote.draft : ZuroNote.none,
+          folioNote: folioDraft ? FolioNote.draft : FolioNote.none,
         ),
       );
       return paper;
@@ -229,7 +229,7 @@ class PapersCubit extends Cubit<PapersState> {
 
   void dismissSaveError() => emit(state.copyWith(saveError: null));
 
-  // ---- Preview, Set B and Zuro ----
+  // ---- Preview, Set B and Folio ----
 
   void toggleKey() => emit(state.copyWith(showKey: !state.showKey));
 
@@ -239,7 +239,7 @@ class PapersCubit extends Cubit<PapersState> {
   }
 
   /// Records that the paper has a Set B and shows it. The options are rotated here in the app;
-  /// changing the numbers needs Zuro, which says so.
+  /// changing the numbers needs Folio, which says so.
   Future<void> makeSetB() async {
     final d = state.detail;
     if (d == null || d.hasSetB || state.makingSetB) return;
@@ -249,16 +249,16 @@ class PapersCubit extends Cubit<PapersState> {
       if (isClosed || state.selectedId != d.id) return;
       _confirmed = _confirmed?.copyWith(hasSetB: true, updatedAt: saved.updatedAt) ?? saved;
       final now = (state.detail ?? d).copyWith(hasSetB: true, updatedAt: saved.updatedAt);
-      emit(state.copyWith(makingSetB: false, detail: now, papers: _withSummary(state.papers, now), showSetB: true, zuroNote: ZuroNote.setB));
+      emit(state.copyWith(makingSetB: false, detail: now, papers: _withSummary(state.papers, now), showSetB: true, folioNote: FolioNote.setB));
     } catch (e) {
       if (!isClosed) emit(state.copyWith(makingSetB: false, saveError: _message(e, t.papers.errors.makeSetB)));
     }
   }
 
-  /// Drafting a paper is Zuro's job; until it is connected the page says so.
-  void askZuroToDraft() => emit(state.copyWith(zuroNote: ZuroNote.draft));
+  /// Drafting a paper is Folio's job; until it is connected the page says so.
+  void askFolioToDraft() => emit(state.copyWith(folioNote: FolioNote.draft));
 
-  void dismissZuroNote() => emit(state.copyWith(zuroNote: ZuroNote.none));
+  void dismissFolioNote() => emit(state.copyWith(folioNote: FolioNote.none));
 
   // ---- Download ----
 

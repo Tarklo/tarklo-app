@@ -1,6 +1,6 @@
 // The bell's panel (tarklo-design wireframes/desktop/common/notifications.html): a title
 // with how many are new, Mark all read, help and settings; tabs for All, Needs you (To do) and
-// From Zuro (From Pilo); the list grouped by day; See older and Quiet until 7 am underneath. The ?
+// From Folio (From Doodle); the list grouped by day; See older and Quiet until 7 am underneath. The ?
 // button swaps the list for "What these mean".
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -20,7 +20,7 @@ class NotificationsPanel extends StatefulWidget {
 
   final NotificationsController controller;
 
-  /// The calm student side: Pilo, To do, no coral.
+  /// The calm student side: Doodle, To do, no coral.
   final bool student;
 
   /// Opens a notification's link (the panel closes).
@@ -178,7 +178,7 @@ class _NotificationsPanelState extends State<NotificationsPanel> {
           children: [
             _TabChip(label: l.tabs.all, on: _tab == _Tab.all, onTap: () => setState(() => _tab = _Tab.all)),
             _TabChip(label: student ? l.tabs.toDo : l.tabs.needsYou, count: needs, calm: student, on: _tab == _Tab.needsYou, onTap: () => setState(() => _tab = _Tab.needsYou)),
-            _TabChip(label: student ? l.tabs.fromPilo : l.tabs.fromZuro, on: _tab == _Tab.fromAi, onTap: () => setState(() => _tab = _Tab.fromAi)),
+            _TabChip(label: student ? l.tabs.fromDoodle : l.tabs.fromFolio, on: _tab == _Tab.fromAi, onTap: () => setState(() => _tab = _Tab.fromAi)),
           ],
         ),
       ),
@@ -199,8 +199,8 @@ class _NotificationsPanelState extends State<NotificationsPanel> {
       body = _Empty(
         art: SvgPicture.asset(
           student
-              ? TkMascots.pilo(PiloMood.proud, evening: Theme.of(context).brightness == Brightness.dark)
-              : TkMascots.zuro(ZuroMood.done, evening: Theme.of(context).brightness == Brightness.dark),
+              ? TkMascots.doodle(DoodleMood.proud, evening: Theme.of(context).brightness == Brightness.dark)
+              : TkMascots.folio(FolioMood.done, evening: Theme.of(context).brightness == Brightness.dark),
           width: 96,
           height: 96,
         ),
@@ -350,12 +350,12 @@ class _NotificationsPanelState extends State<NotificationsPanel> {
                 ),
                 const SizedBox(height: 10),
                 if (student) ...[
-                  rule(NotificationKind.zuro, h.pilo, h.piloBody),
+                  rule(NotificationKind.folio, h.doodle, h.doodleBody),
                   rule(NotificationKind.doubt, h.teachers, h.teachersBody),
                   rule(NotificationKind.release, h.goodNews, h.goodNewsBody),
                   rule(NotificationKind.post, h.posts, h.postsBody),
                 ] else ...[
-                  rule(NotificationKind.zuro, h.zuro, h.zuroBody),
+                  rule(NotificationKind.folio, h.folio, h.folioBody),
                   rule(NotificationKind.doubt, h.needsYou, h.needsYouBody),
                   rule(NotificationKind.submission, h.workIn, h.workInBody),
                   rule(NotificationKind.reminder, h.schedule, h.scheduleBody),
@@ -473,7 +473,7 @@ class _GroupHeading extends StatelessWidget {
   }
 }
 
-/// The coloured square for a kind; Zuro or Pilo show the mascot on marigold.
+/// The coloured square for a kind; Folio or Doodle show the mascot on their own tint.
 class _KindIcon extends StatelessWidget {
   const _KindIcon({required this.look, required this.student, this.size = 44});
 
@@ -489,11 +489,11 @@ class _KindIcon extends StatelessWidget {
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: student ? tk.marigoldSoft : tk.marigold, borderRadius: BorderRadius.circular(size * .32)),
+        decoration: BoxDecoration(color: student ? tk.marigoldSoft : tk.folioSoft, borderRadius: BorderRadius.circular(size * .32)),
         child: SvgPicture.asset(
           student
-              ? TkMascots.pilo(PiloMood.hello, evening: Theme.of(context).brightness == Brightness.dark)
-              : TkMascots.zuro(ZuroMood.ready, evening: Theme.of(context).brightness == Brightness.dark),
+              ? TkMascots.doodle(DoodleMood.hello, evening: Theme.of(context).brightness == Brightness.dark)
+              : TkMascots.folio(FolioMood.ready, evening: Theme.of(context).brightness == Brightness.dark),
           width: size * .86,
           height: size * .86,
         ),

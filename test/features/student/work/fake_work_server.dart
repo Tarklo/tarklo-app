@@ -94,7 +94,7 @@ List<Map<String, dynamic>> questions({Map<int, Map<String, dynamic>> drafts = co
 Map<String, dynamic> detailJson({
   Map<int, Map<String, dynamic>> drafts = const {},
   Map<String, dynamic>? submission,
-  bool piloHints = true,
+  bool doodleHints = true,
   String status = 'todo',
   double? score,
   double? percent,
@@ -112,7 +112,7 @@ Map<String, dynamic> detailJson({
   'kind': 'test',
   'teacherName': 'Ms Iyer',
   'classSubject': 'Physics',
-  'piloHints': piloHints,
+  'doodleHints': doodleHints,
   'questions': questions(drafts: drafts),
   'submission': submission,
   'answerKey': <dynamic>[],
@@ -148,7 +148,7 @@ Map<String, dynamic> releasedSubmission() => {
   ],
 };
 
-/// A fake Tarklo server for the student's work and the question with Pilo.
+/// A fake Tarklo server for the student's work and the question with Doodle.
 class FakeWorkServer {
   FakeWorkServer({Map<String, dynamic>? detail}) : detail = detail ?? detailJson();
 
@@ -187,9 +187,9 @@ class FakeWorkServer {
     'class': {'id': 3, 'name': '10 B'},
     'where': {'assignmentId': body['assignmentId'], 'assignmentTitle': 'Electricity · test 3', 'questionId': body['questionId'], 'position': 1, 'questionText': ''},
     'text': body['text'],
-    'piloNote': body['piloNote'] ?? <String>[],
+    'doodleNote': body['doodleNote'] ?? <String>[],
     'shareChat': body['shareChat'] ?? false,
-    'piloChatId': body['piloChatId'],
+    'doodleChatId': body['doodleChatId'],
     'createdAt': _now,
     'lastMessageAt': _now,
   };
@@ -232,18 +232,18 @@ class FakeWorkServer {
       final d = doubts.firstWhere((x) => '${x['id']}' == p.split('/').last);
       return jsonBody({...d, 'status': thread.any((t) => t['role'] == 'teacher') ? 'answered' : 'open', 'thread': thread, 'chat': chatMessages});
     }
-    if (m == 'GET' && p == '/pilo/chats') return jsonBody(chats);
-    if (m == 'POST' && p == '/pilo/chats') {
+    if (m == 'GET' && p == '/doodle/chats') return jsonBody(chats);
+    if (m == 'POST' && p == '/doodle/chats') {
       final body = Map<String, dynamic>.from(o.data as Map);
       final c = {'id': 40 + chats.length, ...body, 'outcome': '', 'preview': '', 'lastMessageAt': _now, 'createdAt': _now};
       chats.add(c);
       return jsonBody(c, 201);
     }
-    if (m == 'GET' && p.startsWith('/pilo/chats/')) {
+    if (m == 'GET' && p.startsWith('/doodle/chats/')) {
       final c = chats.firstWhere((x) => '${x['id']}' == p.split('/').last);
       return jsonBody({'chat': c, 'messages': chatMessages});
     }
-    if (m == 'POST' && p.endsWith('/messages') && p.startsWith('/pilo/chats/')) {
+    if (m == 'POST' && p.endsWith('/messages') && p.startsWith('/doodle/chats/')) {
       final msg = {'id': 500 + chatMessages.length, 'role': 'student', 'text': (o.data as Map)['text'], 'createdAt': _now};
       chatMessages.add(msg);
       return jsonBody({'message': msg, 'reply': null}, 201);

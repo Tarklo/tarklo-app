@@ -132,7 +132,7 @@ class _ActionsState extends State<_Actions> {
     final count = await context.read<AssignmentsCubit>().remind(widget.summary.id);
     if (!mounted) return;
     setState(() => _reminding = false);
-    if (count != null) TkToast.show(context, context.t.classes.zuro.reminded(n: count), icon: LucideIcons.bellRing);
+    if (count != null) TkToast.show(context, context.t.classes.folio.reminded(n: count), icon: LucideIcons.bellRing);
   }
 
   Future<void> _release() async {

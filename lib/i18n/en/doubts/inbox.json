@@ -6,7 +6,7 @@
   "emptyOpen": "Nothing open here.",
   "emptyAnswered": "No answered doubts yet. Your replies show up here.",
   "showAll": "Show all doubts",
-  "piloPrefix": "Pilo:",
+  "doodlePrefix": "Doodle:",
   "openDoubt": "Open the doubt from {name}",
   "closeDoubt": "Close the doubt from {name}"
 }

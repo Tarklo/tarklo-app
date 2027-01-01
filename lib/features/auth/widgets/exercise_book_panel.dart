@@ -20,7 +20,7 @@ class AuthLockup extends StatelessWidget {
 }
 
 /// The left half on desktop: an exercise-book page with the lockup, the tagline with its
-/// marigold highlighter stroke, and Zuro and Pilo side by side.
+/// marigold highlighter stroke, and Folio and Doodle side by side.
 class ExerciseBookPanel extends StatelessWidget {
   const ExerciseBookPanel({super.key, required this.lang, required this.play});
 
@@ -91,15 +91,15 @@ class ExerciseBookPanel extends StatelessWidget {
               ),
               LayoutBuilder(
                 builder: (context, c) {
-                  final zuro = _AiCard(name: 'Zuro', caption: t.auth.hero.zuroCap, zuro: true, lang: lang); // i18n-ignore
-                  final pilo = _AiCard(name: 'Pilo', caption: t.auth.hero.piloCap, zuro: false, lang: lang); // i18n-ignore
-                  if (c.maxWidth < 440) return Column(children: [zuro, const SizedBox(height: 12), pilo]);
+                  final folio = _AiCard(name: 'Folio', caption: t.auth.hero.folioCap, folio: true, lang: lang); // i18n-ignore
+                  final doodle = _AiCard(name: 'Doodle', caption: t.auth.hero.doodleCap, folio: false, lang: lang); // i18n-ignore
+                  if (c.maxWidth < 440) return Column(children: [folio, const SizedBox(height: 12), doodle]);
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(child: zuro),
+                      Expanded(child: folio),
                       const SizedBox(width: 16),
-                      Expanded(child: pilo),
+                      Expanded(child: doodle),
                     ],
                   );
                 },
@@ -177,13 +177,13 @@ class _HighlightPainter extends CustomPainter {
   bool shouldRepaint(covariant _HighlightPainter old) => old.progress != progress || old.color != color || old.boxes != boxes;
 }
 
-/// Zuro on its marigold block, Pilo on a cobalt-soft one. Lifts 3px on hover.
+/// Folio on its marigold block, Doodle on a cobalt-soft one. Lifts 3px on hover.
 class _AiCard extends StatefulWidget {
-  const _AiCard({required this.name, required this.caption, required this.zuro, required this.lang});
+  const _AiCard({required this.name, required this.caption, required this.folio, required this.lang});
 
   final String name;
   final String caption;
-  final bool zuro;
+  final bool folio;
   final AppLocale lang;
 
   @override
@@ -197,16 +197,16 @@ class _AiCardState extends State<_AiCard> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final evening = _evening(context);
-    final zuro = widget.zuro;
+    final folio = widget.folio;
     final lang = widget.lang;
-    final asset = zuro ? TkMascots.zuro(ZuroMood.ready, evening: evening) : TkMascots.pilo(PiloMood.hello, evening: evening);
-    Widget mascot = SvgPicture.asset(asset, width: zuro ? 68 : 76, height: zuro ? 68 : 76);
-    if (zuro) {
+    final asset = folio ? TkMascots.folio(FolioMood.ready, evening: evening) : TkMascots.doodle(DoodleMood.hello, evening: evening);
+    Widget mascot = SvgPicture.asset(asset, width: folio ? 68 : 76, height: folio ? 68 : 76);
+    if (folio) {
       mascot = Container(
         width: 76,
         height: 76,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: tk.folioSoft, shape: BoxShape.circle),
         child: mascot,
       );
     }
@@ -219,24 +219,24 @@ class _AiCardState extends State<_AiCard> {
         transform: Matrix4.translationValues(0, _hover ? -3 : 0, 0),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         decoration: BoxDecoration(
-          color: zuro ? tk.marigold : tk.cobaltSoft,
+          color: folio ? tk.folio : tk.marigoldSoft,
           borderRadius: BorderRadius.circular(22),
           boxShadow: _hover ? [BoxShadow(color: Tk.ink.withValues(alpha: .10), blurRadius: 24, offset: const Offset(0, 10))] : const [],
         ),
         child: Row(
           children: [
             ExcludeSemantics(
-              child: Bob(phase: zuro ? 0 : .5, child: mascot),
+              child: Bob(phase: folio ? 0 : .5, child: mascot),
             ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.name, style: TkType.display(fontSize: 22, color: zuro ? tk.onMarigold : tk.ink)),
+                  Text(widget.name, style: TkType.display(fontSize: 22, color: folio ? tk.onFolio : tk.ink)),
                   SwapText(
                     widget.caption,
-                    style: lang.script(TkType.sans(fontSize: lang == AppLocale.ta ? 13 : 14, color: zuro ? tk.onMarigoldMuted : tk.inkMuted).copyWith(height: 20 / 14)),
+                    style: lang.script(TkType.sans(fontSize: lang == AppLocale.ta ? 13 : 14, color: folio ? tk.onFolioMuted : tk.inkMuted).copyWith(height: 20 / 14)),
                   ),
                 ],
               ),

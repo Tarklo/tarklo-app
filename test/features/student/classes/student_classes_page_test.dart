@@ -94,10 +94,10 @@ void main() {
             expect(find.text('Missed'), findsOneWidget);
             expect(find.text('Waiting for marks'), findsOneWidget);
           case 'materials':
-            expect(find.text('Ask Pilo about it'), findsNWidgets(2));
+            expect(find.text('Ask Doodle about it'), findsNWidgets(2));
             expect(find.text('Open'), findsNWidgets(2));
           case 'people':
-            expect(find.text('Classmates see your first name only. Your marks and Pilo chats are private.'), findsOneWidget);
+            expect(find.text('Classmates see your first name only. Your marks and Doodle chats are private.'), findsOneWidget);
             expect(find.text('(you)'), findsOneWidget);
             expect(find.text('Meera Iyer'), findsWidgets);
         }
@@ -135,9 +135,9 @@ void main() {
     }
     await tester.tap(find.text('Materials'));
     await step();
-    await tester.tap(find.text('Ask Pilo about it').first);
+    await tester.tap(find.text('Ask Doodle about it').first);
     await step();
-    expect(find.byType(PiloNotConnected), findsOneWidget);
+    expect(find.byType(DoodleNotConnected), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
@@ -283,15 +283,15 @@ void main() {
     expect(_uri(router), '/student/assignments/12');
   });
 
-  testWidgets('Open opens a material; Ask Pilo says Pilo is not connected', (tester) async {
+  testWidgets('Open opens a material; Ask Doodle says Doodle is not connected', (tester) async {
     final (_, _, opened) = await pumpClasses(tester, location: '/student/classes?class=1&tab=materials');
     await tester.tap(find.text('Open').first);
     await tester.pumpAndSettle();
     expect(opened.single.title, 'Series and parallel notes.pdf');
-    await tester.tap(find.text('Ask Pilo about it').first);
+    await tester.tap(find.text('Ask Doodle about it').first);
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.byType(PiloNotConnected), findsOneWidget);
-    expect(find.byType(PiloMascot), findsOneWidget);
+    expect(find.byType(DoodleNotConnected), findsOneWidget);
+    expect(find.byType(DoodleMascot), findsOneWidget);
   });
 
   testWidgets('a material that will not open says so inline', (tester) async {

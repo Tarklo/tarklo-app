@@ -7,7 +7,7 @@ import '../landing_content.dart';
 import 'landing_kit.dart';
 
 /// The cobalt closing card: "Give your evenings back.", Get started and Sign in, with
-/// Zuro (done) and Pilo (proud) hovering beside it on ruled cobalt.
+/// Folio (done) and Doodle (proud) hovering beside it on ruled cobalt.
 class ClosingCard extends StatelessWidget {
   const ClosingCard({super.key, required this.width});
 
@@ -109,7 +109,7 @@ class _Duo extends StatelessWidget {
           Positioned(
             left: 0,
             top: 10,
-            child: LandingBob(child: disc(LandingMascot.zuro(ZuroMood.done, size: inner))),
+            child: LandingBob(child: disc(LandingMascot.folio(FolioMood.done, size: inner))),
           ),
           Positioned(
             right: 0,
@@ -117,7 +117,7 @@ class _Duo extends StatelessWidget {
             child: LandingBob(
               period: const Duration(milliseconds: 3600),
               phase: 1.4 / 3.6,
-              child: disc(LandingMascot.pilo(PiloMood.proud, size: inner)),
+              child: disc(LandingMascot.doodle(DoodleMood.proud, size: inner)),
             ),
           ),
         ],
@@ -157,8 +157,8 @@ class LandingFooter extends StatelessWidget {
       title: footer.productTitle,
       children: [
         for (final (label, section) in [
-          (footer.zuro, LandingSection.ais),
-          (footer.pilo, LandingSection.students),
+          (footer.folio, LandingSection.ais),
+          (footer.doodle, LandingSection.students),
           (footer.features, LandingSection.features),
           (footer.how, LandingSection.how),
         ])

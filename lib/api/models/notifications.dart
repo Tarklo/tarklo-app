@@ -6,7 +6,7 @@ enum NotificationKind {
   release('release'),
   post('post'),
   assignment('assignment'),
-  zuro('zuro'),
+  folio('folio'),
 
   /// A student's doubt (for a teacher) or a reply to one (for a student).
   doubt('doubt'),

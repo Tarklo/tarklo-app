@@ -117,9 +117,9 @@ void main() {
     expect(find.text('What a student sees'.toUpperCase()), findsOneWidget);
     expect(find.text('Due tomorrow, 11:59 pm'), findsOneWidget);
 
-    await tester.tap(find.text('Ask Zuro to check it'));
+    await tester.tap(find.text('Ask Folio to check it'));
     await tester.pumpAndSettle();
-    expect(find.textContaining("Zuro isn't connected yet"), findsOneWidget);
+    expect(find.textContaining("Folio isn't connected yet"), findsOneWidget);
 
     await tester.tap(find.text('Assign to 10 B'));
     await tester.pumpAndSettle();
@@ -198,23 +198,23 @@ void main() {
     });
   }
 
-  testWidgets('Settings: kind chips (Test turns Pilo hints off) and a late-work date; Review shows the kind', (tester) async {
+  testWidgets('Settings: kind chips (Test turns Doodle hints off) and a late-work date; Review shows the kind', (tester) async {
     final router = await open(tester, '/assignments/new/settings?class=3&paper=5');
     expect(where(router), '/assignments/new/settings?class=3&paper=5');
     for (final k in ['Practice', 'Worksheet', 'Test', 'Quiz', 'Practice set']) {
       expect(find.text(k), findsOneWidget);
     }
-    await tester.ensureVisible(find.text('Let Pilo give hints'));
-    await tester.tap(find.text('Let Pilo give hints'));
+    await tester.ensureVisible(find.text('Let Doodle give hints'));
+    await tester.tap(find.text('Let Doodle give hints'));
     await tester.pumpAndSettle();
-    var pilo = find.ancestor(of: find.text('Let Pilo give hints'), matching: find.byType(Semantics)).first;
-    expect(tester.getSemantics(pilo).flagsCollection.isToggled, Tristate.isTrue);
+    var doodle = find.ancestor(of: find.text('Let Doodle give hints'), matching: find.byType(Semantics)).first;
+    expect(tester.getSemantics(doodle).flagsCollection.isToggled, Tristate.isTrue);
     await tester.ensureVisible(find.text('Test'));
     await tester.tap(find.text('Test'));
     await tester.pumpAndSettle();
-    expect(find.text("Pilo's hints start off for a test."), findsOneWidget);
-    pilo = find.ancestor(of: find.text('Let Pilo give hints'), matching: find.byType(Semantics)).first;
-    expect(tester.getSemantics(pilo).flagsCollection.isToggled, Tristate.isFalse);
+    expect(find.text("Doodle's hints start off for a test."), findsOneWidget);
+    doodle = find.ancestor(of: find.text('Let Doodle give hints'), matching: find.byType(Semantics)).first;
+    expect(tester.getSemantics(doodle).flagsCollection.isToggled, Tristate.isFalse);
 
     expect(find.text('Accept late work until'), findsOneWidget);
     expect(find.text('Any time'), findsOneWidget);

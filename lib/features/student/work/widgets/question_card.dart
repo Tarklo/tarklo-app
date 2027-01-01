@@ -25,7 +25,7 @@ class AnswerActions {
 }
 
 /// One step of the attempt: the question (or a group's stimulus and parts), its answer boxes,
-/// working photos, Pilo's hint link when the teacher allows it, and Previous / Flag / Next.
+/// working photos, Doodle's hint link when the teacher allows it, and Previous / Flag / Next.
 class QuestionCard extends StatelessWidget {
   const QuestionCard({
     super.key,
@@ -47,7 +47,7 @@ class QuestionCard extends StatelessWidget {
   final VoidCallback onNext;
   final VoidCallback onFlag;
 
-  /// Opens the question with Pilo; null when Pilo is off for this work.
+  /// Opens the question with Doodle; null when Doodle is off for this work.
   final ValueChanged<int>? onHint;
 
   @override
@@ -87,7 +87,7 @@ class QuestionCard extends StatelessWidget {
             const SizedBox(height: 18),
             Align(
               alignment: Alignment.centerLeft,
-              child: PiloChip(label: context.t.student.work.question.hint, onTap: () => onHint!(item.first.id)),
+              child: DoodleChip(label: context.t.student.work.question.hint, onTap: () => onHint!(item.first.id)),
             ),
           ],
           const SizedBox(height: 20),

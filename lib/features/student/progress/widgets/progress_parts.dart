@@ -166,7 +166,7 @@ class ProgressColumns extends StatelessWidget {
   }
 }
 
-/// A small cobalt text action with an optional leading widget (the Pilo spark).
+/// A small cobalt text action with an optional leading widget (the Doodle spark).
 class ProgressLink extends StatelessWidget {
   const ProgressLink({super.key, required this.label, required this.onTap, this.leading, this.trailingIcon});
 

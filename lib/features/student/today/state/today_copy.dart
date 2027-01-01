@@ -11,17 +11,17 @@ import 'today_text.dart';
 
 /// Where an in-progress piece of work picks up.
 class ResumePoint extends Equatable {
-  const ResumePoint({required this.assignmentId, required this.piloHints, this.questionId, this.position});
+  const ResumePoint({required this.assignmentId, required this.doodleHints, this.questionId, this.position});
 
   final int assignmentId;
-  final bool piloHints;
+  final bool doodleHints;
 
   /// The first question without a saved answer; null when every question has one.
   final int? questionId;
   final int? position;
 
   @override
-  List<Object?> get props => [assignmentId, piloHints, questionId, position];
+  List<Object?> get props => [assignmentId, doodleHints, questionId, position];
 }
 
 /// The first question (by position) with no saved, non-empty answer.
@@ -30,23 +30,23 @@ ResumePoint resumePointOf(StudentAssignmentDetail detail) {
   for (final q in questions) {
     final draft = q.draft;
     if (draft == null || draft.response.isEmpty) {
-      return ResumePoint(assignmentId: detail.id, piloHints: detail.piloHints, questionId: q.id, position: q.position);
+      return ResumePoint(assignmentId: detail.id, doodleHints: detail.doodleHints, questionId: q.id, position: q.position);
     }
   }
-  return ResumePoint(assignmentId: detail.id, piloHints: detail.piloHints);
+  return ResumePoint(assignmentId: detail.id, doodleHints: detail.doodleHints);
 }
 
 /// A button's words and where it goes.
 typedef TodayAction = ({String label, String location});
 
-/// The first homework's one primary action. In-progress work with Pilo hints on goes straight to the
-/// next question with Pilo beside it; anything else opens the work.
+/// The first homework's one primary action. In-progress work with Doodle hints on goes straight to the
+/// next question with Doodle beside it; anything else opens the work.
 TodayAction primaryActionFor(StudentAssignment item, ResumePoint? resume) {
   final work = '/student/assignments/${item.id}';
   if (item.status != StudentAssignmentStatus.inProgress) return (label: t.student.today.homework.start, location: work);
   final r = resume;
-  if (r != null && r.assignmentId == item.id && r.piloHints && r.questionId != null) {
-    return (label: t.student.today.homework.continueQ(n: r.position ?? 0), location: '/student/pilo/question?assignment=${item.id}&question=${r.questionId}');
+  if (r != null && r.assignmentId == item.id && r.doodleHints && r.questionId != null) {
+    return (label: t.student.today.homework.continueQ(n: r.position ?? 0), location: '/student/doodle/question?assignment=${item.id}&question=${r.questionId}');
   }
   return (label: t.student.today.homework.continueWork, location: work);
 }

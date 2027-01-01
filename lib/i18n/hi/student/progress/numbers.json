@@ -3,9 +3,9 @@
   "subjectAverage": "{subject} में औसत",
   "onTime": "समय पर जमा किया",
   "notTracked": "अभी गिना नहीं जाता",
-  "withPilo": "इस हफ़्ते Pilo के साथ",
-  "withPiloOn": "{subject} पर Pilo के साथ",
-  "connectedNote": "Pilo के जुड़ते ही दिखेगा",
+  "withDoodle": "इस हफ़्ते Doodle के साथ",
+  "withDoodleOn": "{subject} पर Doodle के साथ",
+  "connectedNote": "Doodle के जुड़ते ही दिखेगा",
   "inARow": "लगातार",
   "changeSame": "पिछले 3 महीनों जैसा ही",
   "changeUp": {

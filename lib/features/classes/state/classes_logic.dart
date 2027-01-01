@@ -105,7 +105,7 @@ List<Post> sortPosts(Iterable<Post> posts) => posts.toList()
     return b.createdAt.compareTo(a.createdAt);
   });
 
-/// The assignment Zuro offers to nudge about: the soonest one coming up that some students
+/// The assignment Folio offers to nudge about: the soonest one coming up that some students
 /// haven't handed in.
 AssignmentSummary? nudgeTarget(List<AssignmentSummary> items) {
   final open = items.where((a) => a.status == AssignmentStatus.comingUp && a.dueAt != null && a.studentCount > 0 && notHandedIn(a) > 0).toList()

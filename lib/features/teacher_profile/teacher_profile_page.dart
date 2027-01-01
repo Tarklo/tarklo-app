@@ -14,14 +14,14 @@ import 'widgets/more_sections.dart';
 import 'widgets/notify_section.dart';
 import 'widgets/profile_section.dart';
 import 'widgets/teaching_section.dart';
-import 'widgets/zuro_section.dart';
+import 'widgets/folio_section.dart';
 
 /// The teacher's Profile and settings: one page with a section nav. The section lives in the
-/// route (`/profile?section=zuro`); every field saves on its own.
+/// route (`/profile?section=folio`); every field saves on its own.
 class TeacherProfilePage extends StatelessWidget {
   const TeacherProfilePage({super.key, this.section});
 
-  /// profile, teaching, zuro, notify, billing, school, account or data.
+  /// profile, teaching, folio, notify, billing, school, account or data.
   final String? section;
 
   @override
@@ -233,7 +233,7 @@ class _Sections extends StatelessWidget {
     final boxes = {
       TeacherSection.profile: TeacherProfileSection(settings: settings, subjects: subjects, email: email),
       TeacherSection.teaching: TeachingSection(settings: settings, subjects: subjects),
-      TeacherSection.zuro: TeacherZuroSection(settings: settings),
+      TeacherSection.folio: TeacherFolioSection(settings: settings),
       TeacherSection.notify: TeacherNotifySection(settings: settings),
       TeacherSection.billing: const TeacherBillingSection(),
       TeacherSection.school: const TeacherSchoolSection(),

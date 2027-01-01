@@ -142,7 +142,7 @@ List<int> blankIdsOf(StudentQuestion q) {
   ];
 }
 
-/// Question text with blanks shown as "____" (for lists and the Pilo hand-off).
+/// Question text with blanks shown as "____" (for lists and the Doodle hand-off).
 String plainQuestionText(String text) => text.replaceAll(_placeholder, '____');
 
 /// The ordering a student sees before moving anything: the items as served.
@@ -174,7 +174,7 @@ List<MatchPair> pickMatch(List<MatchPair> pairs, int left, int right, {required 
   return [...pairs.where((p) => p.left != left), MatchPair(left, right)]..sort((a, b) => a.left.compareTo(b.left));
 }
 
-/// A short, single-line description of a student's answer (review tables, the Pilo hand-off).
+/// A short, single-line description of a student's answer (review tables, the Doodle hand-off).
 String answerSummary(StudentQuestion q, Json? response) {
   if (response == null || !isAnswered(q, response)) {
     return attachmentsOf(response).isNotEmpty ? t.student.work.answers.working.photo : '';

@@ -14,8 +14,8 @@
     "all": "All",
     "needsYou": "Needs you",
     "toDo": "To do",
-    "fromZuro": "From Zuro",
-    "fromPilo": "From Pilo"
+    "fromFolio": "From Folio",
+    "fromDoodle": "From Doodle"
   },
   "groups": {
     "today": "Today",
@@ -23,8 +23,8 @@
     "earlier": "Earlier"
   },
   "retry": "Try again",
-  "emptyTeacher": "Nothing needs you right now. Zuro will tap you when marks are drafted or students get stuck.",
-  "emptyStudent": "Nothing new. Pilo will tell you when your teacher replies or marks come back.",
+  "emptyTeacher": "Nothing needs you right now. Folio will tap you when marks are drafted or students get stuck.",
+  "emptyStudent": "Nothing new. Doodle will tell you when your teacher replies or marks come back.",
   "emptyTab": "Nothing here",
   "emptyTabBody": "Nothing in this list right now.",
   "older": "See older",

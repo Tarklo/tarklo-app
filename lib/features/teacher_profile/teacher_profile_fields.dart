@@ -10,7 +10,7 @@ import 'package:tarklo/i18n/app_locale.dart';
 enum TeacherSection {
   profile('profile', LucideIcons.userRound),
   teaching('teaching', LucideIcons.graduationCap),
-  zuro('zuro', LucideIcons.sparkles),
+  folio('folio', LucideIcons.sparkles),
   notify('notify', LucideIcons.bell),
   billing('billing', LucideIcons.creditCard),
   school('school', LucideIcons.building2),
@@ -25,7 +25,7 @@ enum TeacherSection {
   String label(Translations t) => switch (this) {
     profile => t.teacherProfile.page.sections.profile,
     teaching => t.teacherProfile.page.sections.teaching,
-    zuro => t.teacherProfile.page.sections.zuro,
+    folio => t.teacherProfile.page.sections.folio,
     notify => t.teacherProfile.page.sections.notify,
     billing => t.teacherProfile.page.sections.billing,
     school => t.teacherProfile.page.sections.school,
@@ -68,40 +68,40 @@ class TeacherField {
   static final roundMarks = _teacher('roundMarks', (t) => {'roundMarks': t.roundMarks.wire}, (f, i) => i.copyWith(roundMarks: f.roundMarks));
   static final lateWork = _teacher('lateWork', (t) => {'lateWork': t.lateWork.wire}, (f, i) => i.copyWith(lateWork: f.lateWork));
 
-  static final zuroLanguage = _teacher(
-    'zuroLanguage',
+  static final folioLanguage = _teacher(
+    'folioLanguage',
     (t) => {
-      'zuro': {'language': t.zuro.language.wire},
+      'folio': {'language': t.folio.language.wire},
     },
-    (f, i) => i.copyWith(zuro: i.zuro.copyWith(language: f.zuro.language)),
+    (f, i) => i.copyWith(folio: i.folio.copyWith(language: f.folio.language)),
   );
-  static final zuroVoiceSpeed = _teacher(
-    'zuroVoiceSpeed',
+  static final folioVoiceSpeed = _teacher(
+    'folioVoiceSpeed',
     (t) => {
-      'zuro': {'voiceSpeed': t.zuro.voiceSpeed.wire},
+      'folio': {'voiceSpeed': t.folio.voiceSpeed.wire},
     },
-    (f, i) => i.copyWith(zuro: i.zuro.copyWith(voiceSpeed: f.zuro.voiceSpeed)),
+    (f, i) => i.copyWith(folio: i.folio.copyWith(voiceSpeed: f.folio.voiceSpeed)),
   );
-  static final zuroDraftMarks = _teacher(
-    'zuroDraftMarks',
+  static final folioDraftMarks = _teacher(
+    'folioDraftMarks',
     (t) => {
-      'zuro': {'draftMarks': t.zuro.draftMarks},
+      'folio': {'draftMarks': t.folio.draftMarks},
     },
-    (f, i) => i.copyWith(zuro: i.zuro.copyWith(draftMarks: f.zuro.draftMarks)),
+    (f, i) => i.copyWith(folio: i.folio.copyWith(draftMarks: f.folio.draftMarks)),
   );
-  static final zuroGroupDoubts = _teacher(
-    'zuroGroupDoubts',
+  static final folioGroupDoubts = _teacher(
+    'folioGroupDoubts',
     (t) => {
-      'zuro': {'groupDoubts': t.zuro.groupDoubts},
+      'folio': {'groupDoubts': t.folio.groupDoubts},
     },
-    (f, i) => i.copyWith(zuro: i.zuro.copyWith(groupDoubts: f.zuro.groupDoubts)),
+    (f, i) => i.copyWith(folio: i.folio.copyWith(groupDoubts: f.folio.groupDoubts)),
   );
-  static final zuroReadDocuments = _teacher(
-    'zuroReadDocuments',
+  static final folioReadDocuments = _teacher(
+    'folioReadDocuments',
     (t) => {
-      'zuro': {'readDocuments': t.zuro.readDocuments},
+      'folio': {'readDocuments': t.folio.readDocuments},
     },
-    (f, i) => i.copyWith(zuro: i.zuro.copyWith(readDocuments: f.zuro.readDocuments)),
+    (f, i) => i.copyWith(folio: i.folio.copyWith(readDocuments: f.folio.readDocuments)),
   );
 
   static final digestTime = _teacher(
@@ -156,7 +156,7 @@ class TeacherField {
 // ---- Choices ----
 
 /// The languages for Tarklo: the three the app is translated into, English, and Hinglish (the app
-/// stays in English; Zuro and Pilo speak it).
+/// stays in English; Folio and Doodle speak it).
 class TeacherLanguage {
   const TeacherLanguage(this.code, this.locale);
 

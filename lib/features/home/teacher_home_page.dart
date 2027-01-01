@@ -12,10 +12,10 @@ import 'widgets/home_parts.dart';
 import 'widgets/home_hero.dart';
 import 'widgets/next_up_block.dart';
 import 'widgets/tomorrow_block.dart';
-import 'widgets/zuro_block.dart';
+import 'widgets/folio_block.dart';
 
 /// The teacher's Today: an exercise-book hero with the greeting and the day's progress, then a
-/// bento of blocks — Next up (cobalt), Zuro (marigold), Tomorrow, Doubts from Pilo and Given back.
+/// bento of blocks — Next up (cobalt), Folio (marigold), Tomorrow, Doubts from Doodle and Given back.
 /// A fresh cubit loads every time the page opens, so returning here shows the latest day.
 class TeacherHomePage extends StatelessWidget {
   const TeacherHomePage({super.key});
@@ -108,7 +108,7 @@ class _Bento extends StatelessWidget {
     final showNext = !state.nextUpHidden;
     final wide = width >= 1000;
     NextUpBlock next(double w) => NextUpBlock(nextUp: today.nextUp, onLater: () => _later(context), width: w);
-    ZuroBlock zuro({required bool fill}) => ZuroBlock(question: zuroQuestion(part), suggestions: zuroSuggestions(today), fill: fill);
+    FolioBlock folio({required bool fill}) => FolioBlock(question: folioQuestion(part), suggestions: folioSuggestions(today), fill: fill);
     final tomorrow = TomorrowBlock(tomorrow: today.tomorrow);
     final needs = DoubtsBlock(doubts: today.doubts);
     final given = GivenBackBlock(week: today.week, today: today.date);
@@ -122,8 +122,8 @@ class _Bento extends StatelessWidget {
 
     if (wide) {
       final rowOne = showNext
-          ? row(minHeight: _rowOne, [SizedBox(width: _span(7), child: rise(next(_span(7)))), const SizedBox(width: gap), SizedBox(width: _span(5), child: rise(zuro(fill: true)))])
-          : rise(zuro(fill: false));
+          ? row(minHeight: _rowOne, [SizedBox(width: _span(7), child: rise(next(_span(7)))), const SizedBox(width: gap), SizedBox(width: _span(5), child: rise(folio(fill: true)))])
+          : rise(folio(fill: false));
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -136,7 +136,7 @@ class _Bento extends StatelessWidget {
 
     final blocks = <Widget>[
       if (showNext) rise(next(width)),
-      rise(zuro(fill: false)),
+      rise(folio(fill: false)),
       if (width >= 680) ...[
         row([Expanded(child: rise(tomorrow)), const SizedBox(width: gap), Expanded(child: rise(needs))]),
         rise(given),

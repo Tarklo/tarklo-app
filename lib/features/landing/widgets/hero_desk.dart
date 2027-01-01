@@ -8,13 +8,13 @@ import '../landing_content.dart';
 import 'landing_kit.dart';
 
 // The canvas is the wireframe's 600 × 600 desk plus room for what hangs over its edges
-// (the Zuro card on the left, the Pilo card on the right, Zuro flying in above), so the
+// (the Folio card on the left, the Doodle card on the right, Folio flying in above), so the
 // whole illustration can scale down as one piece on narrow screens.
 const _ox = 40.0, _oy = 88.0;
 const _canvas = Size(650, 688);
 
 /// The exercise-book desk beside the hero: a marked answer sheet whose numbers change like
-/// a fresh variant, Zuro flying in along a dotted path, Zuro's and Pilo's cards and the day's
+/// a fresh variant, Folio flying in along a dotted path, Folio's and Doodle's cards and the day's
 /// progress ring. It is an illustration, hidden from screen readers.
 class HeroDesk extends StatefulWidget {
   const HeroDesk({super.key});
@@ -24,7 +24,7 @@ class HeroDesk extends StatefulWidget {
 }
 
 class _HeroDeskState extends State<HeroDesk> with SingleTickerProviderStateMixin {
-  // One timeline for the entrance (2.4s): Zuro flies in, the cards rise, the mark is
+  // One timeline for the entrance (2.4s): Folio flies in, the cards rise, the mark is
   // stamped and ticked. The variant numbers then change every 3.2s.
   late final AnimationController _t = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
   Timer? _cycle, _answers;
@@ -137,13 +137,13 @@ class _HeroDeskState extends State<HeroDesk> with SingleTickerProviderStateMixin
                   left: 0,
                   top: _oy + 330,
                   width: 300,
-                  child: _rise(900, Transform.rotate(angle: -2 * math.pi / 180, child: const _ZuroCard())),
+                  child: _rise(900, Transform.rotate(angle: -2 * math.pi / 180, child: const _FolioCard())),
                 ),
                 Positioned(
                   right: 0,
                   bottom: 40,
                   width: 290,
-                  child: _rise(1100, Transform.rotate(angle: 2 * math.pi / 180, child: const _PiloCard())),
+                  child: _rise(1100, Transform.rotate(angle: 2 * math.pi / 180, child: const _DoodleCard())),
                 ),
               ],
             ),
@@ -154,7 +154,7 @@ class _HeroDeskState extends State<HeroDesk> with SingleTickerProviderStateMixin
   }
 
   /// The wireframe's flight: M -60 300 C 40 150, 120 -20, 210 -40 (in desk units, shifted
-  /// onto the canvas), ending a little lower so Zuro stays inside it.
+  /// onto the canvas), ending a little lower so Folio stays inside it.
   static Path _flightPath() => Path()
     ..moveTo(_ox - 40, _oy + 300)
     ..cubicTo(_ox + 60, _oy + 150, _ox + 140, _oy - 20, _ox + 230, _oy - 30);
@@ -333,7 +333,7 @@ Path _partial(Path path, double t) {
   return out;
 }
 
-/// Zuro's flight path: a dotted line in rule-strong.
+/// Folio's flight path: a dotted line in rule-strong.
 class _DashedPathPainter extends CustomPainter {
   _DashedPathPainter(this.path, this.color);
   final Path path;
@@ -357,7 +357,7 @@ class _DashedPathPainter extends CustomPainter {
   bool shouldRepaint(covariant _DashedPathPainter old) => old.color != color;
 }
 
-/// Zuro, carrying a page, flies in along the path and then hovers.
+/// Folio, carrying a page, flies in along the path and then hovers.
 class _Plane extends StatelessWidget {
   const _Plane({required this.path, required this.fly, required this.fade});
 
@@ -383,7 +383,7 @@ class _Plane extends StatelessWidget {
       },
       child: const LandingBob(
         delay: Duration(milliseconds: 2200),
-        child: LandingMascot.zuro(ZuroMood.working, size: size),
+        child: LandingMascot.folio(FolioMood.working, size: size),
       ),
     );
   }
@@ -431,16 +431,16 @@ class _ProgressPill extends StatelessWidget {
   }
 }
 
-/// Zuro's offer, on its solid marigold block.
-class _ZuroCard extends StatelessWidget {
-  const _ZuroCard();
+/// Folio's offer, on its solid marigold block.
+class _FolioCard extends StatelessWidget {
+  const _FolioCard();
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: tk.marigold, borderRadius: BorderRadius.circular(20), boxShadow: TkShadow.float(context)),
+      decoration: BoxDecoration(color: tk.folio, borderRadius: BorderRadius.circular(20), boxShadow: TkShadow.float(context)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -450,24 +450,24 @@ class _ZuroCard extends StatelessWidget {
                 width: 34,
                 height: 34,
                 padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
-                child: const LandingMascot.zuro(ZuroMood.ready, size: 30),
+                decoration: BoxDecoration(color: tk.folioSoft, shape: BoxShape.circle),
+                child: const LandingMascot.folio(FolioMood.ready, size: 30),
               ),
               const SizedBox(width: 8),
-              TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
+              TkOverline('Folio', color: tk.onFolioMuted), // i18n-ignore
             ],
           ),
           const SizedBox(height: 8),
           Text(
-            deskZuroLine,
-            style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: tk.onMarigold).copyWith(height: 22 / 15),
+            deskFolioLine,
+            style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: tk.onFolio).copyWith(height: 22 / 15),
           ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final c in deskZuroChips)
+              for (final c in deskFolioChips)
                 LandingHover(
                   builder: (context, hovered) => AnimatedContainer(
                     duration: TkMotion.of(context, const Duration(milliseconds: 140)),
@@ -493,9 +493,9 @@ class _ZuroCard extends StatelessWidget {
   }
 }
 
-/// Pilo sitting with a student, on calm paper with a cobalt-soft bubble.
-class _PiloCard extends StatelessWidget {
-  const _PiloCard();
+/// Doodle sitting with a student, on calm paper with a cobalt-soft bubble.
+class _DoodleCard extends StatelessWidget {
+  const _DoodleCard();
 
   @override
   Widget build(BuildContext context) {
@@ -513,13 +513,13 @@ class _PiloCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const LandingMascot.pilo(PiloMood.hello, size: 40),
+              const LandingMascot.doodle(DoodleMood.hello, size: 40),
               const SizedBox(width: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Pilo', style: TkType.display(fontSize: 18, color: tk.ink).copyWith(height: 1.1)), // i18n-ignore
-                  Text(deskPiloWith, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
+                  Text('Doodle', style: TkType.display(fontSize: 18, color: tk.ink).copyWith(height: 1.1)), // i18n-ignore
+                  Text(deskDoodleWith, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
                 ],
               ),
             ],
@@ -531,7 +531,7 @@ class _PiloCard extends StatelessWidget {
               color: tk.cobaltSoft,
               borderRadius: const BorderRadius.only(topLeft: Radius.circular(4), topRight: Radius.circular(16), bottomLeft: Radius.circular(16), bottomRight: Radius.circular(16)),
             ),
-            child: Text(deskPiloLine, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 1.5)),
+            child: Text(deskDoodleLine, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 1.5)),
           ),
         ],
       ),

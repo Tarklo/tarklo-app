@@ -41,7 +41,7 @@ class TodayLoaded extends TodayState {
 }
 
 /// Loads `/me/today`, then, when the first piece of homework is in progress, that assignment's
-/// detail so Continue can name the next question and say whether Pilo can help with it.
+/// detail so Continue can name the next question and say whether Doodle can help with it.
 /// The page creates a fresh cubit each time it opens.
 class TodayCubit extends Cubit<TodayState> {
   TodayCubit({TarkloApi? api}) : _api = api ?? TarkloApi.instance, super(const TodayLoading());

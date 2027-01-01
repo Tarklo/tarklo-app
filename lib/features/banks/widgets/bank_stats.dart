@@ -132,19 +132,19 @@ class _Stat extends StatelessWidget {
   }
 }
 
-/// Zuro's tip in its marigold block. Dismissed for the rest of the visit; it folds away.
-class ZuroTip extends StatefulWidget {
-  const ZuroTip({super.key});
+/// Folio's tip in its marigold block. Dismissed for the rest of the visit; it folds away.
+class FolioTip extends StatefulWidget {
+  const FolioTip({super.key});
 
   /// Remembered while the app is open.
   static bool dismissed = false;
 
   @override
-  State<ZuroTip> createState() => _ZuroTipState();
+  State<FolioTip> createState() => _FolioTipState();
 }
 
-class _ZuroTipState extends State<ZuroTip> {
-  bool _gone = ZuroTip.dismissed;
+class _FolioTipState extends State<FolioTip> {
+  bool _gone = FolioTip.dismissed;
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +162,7 @@ class _ZuroTipState extends State<ZuroTip> {
                 padding: const EdgeInsets.only(bottom: 20),
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
-                  decoration: BoxDecoration(color: tk.marigold, borderRadius: BorderRadius.circular(18)),
+                  decoration: BoxDecoration(color: tk.folio, borderRadius: BorderRadius.circular(18)),
                   child: Row(
                     children: [
                       Container(
@@ -170,17 +170,17 @@ class _ZuroTipState extends State<ZuroTip> {
                         height: 48,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
-                        child: const ZuroMascot(size: 40),
+                        child: const FolioMascot(size: 40, disc: true),
                       ),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TkOverline('Zuro', color: tk.onMarigoldMuted), // i18n-ignore
+                            TkOverline('Folio', color: tk.onFolioMuted), // i18n-ignore
                             Text(
                               context.t.banks.stats.tip,
-                              style: TkType.sans(fontSize: 14, color: tk.onMarigold).copyWith(height: 20 / 14),
+                              style: TkType.sans(fontSize: 14, color: tk.onFolio).copyWith(height: 20 / 14),
                             ),
                           ],
                         ),
@@ -189,9 +189,9 @@ class _ZuroTipState extends State<ZuroTip> {
                       TkIconButton(
                         icon: LucideIcons.x,
                         label: context.t.banks.common.dismiss,
-                        color: tk.onMarigold,
+                        color: tk.onFolio,
                         onPressed: () {
-                          ZuroTip.dismissed = true;
+                          FolioTip.dismissed = true;
                           setState(() => _gone = true);
                         },
                       ),

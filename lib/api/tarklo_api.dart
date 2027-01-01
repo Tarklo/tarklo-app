@@ -6,12 +6,12 @@ import 'package:tarklo/api/classes_api.dart';
 import 'package:tarklo/api/doubts_api.dart';
 import 'package:tarklo/api/notifications_api.dart';
 import 'package:tarklo/api/papers_api.dart';
-import 'package:tarklo/api/pilo_api.dart';
+import 'package:tarklo/api/doodle_api.dart';
 import 'package:tarklo/api/questions_api.dart';
 import 'package:tarklo/api/reports_api.dart';
 import 'package:tarklo/api/settings_api.dart';
 import 'package:tarklo/api/uploads_api.dart';
-import 'package:tarklo/api/zuro_api.dart';
+import 'package:tarklo/api/folio_api.dart';
 import 'package:tarklo/repositories/api_client.dart';
 
 /// Entry point for the typed API: `TarkloApi.instance.classes.listClasses()`. Tests pass their own [Dio].
@@ -29,8 +29,8 @@ class TarkloApi {
       notifications = NotificationsApi(dio: dio),
       doubts = DoubtsApi(dio: dio),
       settings = SettingsApi(dio: dio),
-      pilo = PiloApi(dio: dio),
-      zuro = ZuroApi(dio: dio),
+      doodle = DoodleApi(dio: dio),
+      folio = FolioApi(dio: dio),
       auth = AuthExtrasApi(dio: dio);
 
   static final TarkloApi instance = TarkloApi();
@@ -45,7 +45,7 @@ class TarkloApi {
   final NotificationsApi notifications;
   final DoubtsApi doubts;
   final SettingsApi settings;
-  final PiloApi pilo;
-  final ZuroApi zuro;
+  final DoodleApi doodle;
+  final FolioApi folio;
   final AuthExtrasApi auth;
 }

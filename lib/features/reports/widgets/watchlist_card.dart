@@ -1,5 +1,5 @@
 // "Students who need a look": the server's watchlist, worst first. A name opens the One
-// student view; Practice set asks Zuro for one, built in the background.
+// student view; Practice set asks Folio for one, built in the background.
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,10 +7,10 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../state/report_zuro.dart';
+import '../state/report_folio.dart';
 import 'chart_bits.dart';
 import 'report_parts.dart';
-import 'zuro_block.dart';
+import 'folio_block.dart';
 
 class WatchlistCard extends StatelessWidget {
   const WatchlistCard({super.key, required this.students, required this.onOpen});
@@ -94,15 +94,15 @@ class _WatchRow extends StatefulWidget {
 
 class _WatchRowState extends State<_WatchRow> {
   MascotState _state = MascotState.ready;
-  ZuroAsk? _ask;
-  ZuroFailure? _failed;
+  FolioAsk? _ask;
+  FolioFailure? _failed;
 
   Future<void> _practice() async {
     final s = widget.s;
     setState(() => (_state = MascotState.working, _ask = null, _failed = null));
     final chapter = s.weakestChapter.trim();
     try {
-      final ask = await ReportZuro.instance.askPractice(
+      final ask = await ReportFolio.instance.askPractice(
         title: 'Practice for ${s.student.name}', // i18n-ignore
         message: chapter.isEmpty
             ? 'Make a short practice set for ${s.student.name} on what they find hardest, easiest questions first.' // i18n-ignore
@@ -113,7 +113,7 @@ class _WatchRowState extends State<_WatchRow> {
         ],
       );
       if (mounted) setState(() => (_ask = ask, _state = MascotState.ready));
-    } on ZuroFailure catch (e) {
+    } on FolioFailure catch (e) {
       if (mounted) setState(() => (_failed = e, _state = MascotState.waiting));
     }
   }
@@ -248,12 +248,12 @@ class _WatchRowState extends State<_WatchRow> {
             child: _ask != null
                 ? Padding(
                     padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
-                    child: ZuroAnswer(ask: _ask!),
+                    child: FolioAnswer(ask: _ask!),
                   )
                 : _failed != null
                 ? Padding(
                     padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
-                    child: ZuroNotConnected(compact: true, message: _failed!.unavailable ? context.t.reports.zuro.unavailable : context.t.reports.zuro.failed),
+                    child: FolioNotConnected(compact: true, message: _failed!.unavailable ? context.t.reports.folio.unavailable : context.t.reports.folio.failed),
                   )
                 : const SizedBox(width: double.infinity),
           ),
@@ -263,7 +263,7 @@ class _WatchRowState extends State<_WatchRow> {
   }
 }
 
-/// The small Practice set pill: outline → marigold-soft "Zuro is on it" → waiting.
+/// The small Practice set pill: outline → marigold-soft "Folio is on it" → waiting.
 class _PracticeButton extends StatelessWidget {
   const _PracticeButton({required this.state, required this.onTap});
 
@@ -284,21 +284,21 @@ class _PracticeButton extends StatelessWidget {
         height: 34,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: busy || waiting ? tk.marigoldSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
+          color: busy || waiting ? tk.folioSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
           borderRadius: BorderRadius.circular(TkSize.radiusPill),
           border: Border.all(color: busy || waiting ? tk.ruleStrong.clear : tk.ruleStrong, width: 1.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (busy) SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2, color: tk.marigoldInk)) else const TkSparkDisc(size: 18),
+            if (busy) SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2, color: tk.folioInk)) else const TkSparkDisc(size: 18),
             const SizedBox(width: 6),
             Flexible(
               child: Text(
                 busy ? l.working : l.practice,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: busy || waiting ? tk.marigoldInk : tk.ink),
+                style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w600, color: busy || waiting ? tk.folioInk : tk.ink),
               ),
             ),
           ],

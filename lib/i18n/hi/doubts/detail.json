@@ -4,11 +4,11 @@
   "reply": "जवाब दें",
   "inClass": "कक्षा में",
   "inClassNote": "‘कक्षा में’ से {name} को पता चलता है कि आप इसे कक्षा में समझाएँगे।",
-  "piloChat": "Pilo चैट · {name} ने साझा की",
-  "notShared": "{name} ने Pilo चैट से सवाल पूछा, पर उसे साझा नहीं किया।",
+  "doodleChat": "Doodle चैट · {name} ने साझा की",
+  "notShared": "{name} ने Doodle चैट से सवाल पूछा, पर उसे साझा नहीं किया।",
   "thread": "बातचीत",
   "noReplies": "अभी कोई जवाब नहीं। पहला जवाब आपका होगा।",
-  "pilo": "PILO",
-  "piloHint": "PILO · संकेत {hint}",
+  "doodle": "DOODLE",
+  "doodleHint": "DOODLE · संकेत {hint}",
   "teacherTag": "{name} · शिक्षक"
 }

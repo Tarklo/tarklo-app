@@ -10,7 +10,7 @@ import 'state/doubts_logic.dart';
 import 'widgets/doubt_list.dart';
 import 'widgets/doubt_thread.dart';
 
-/// My doubts: questions Pilo passed to the student's teachers, and their replies. The list has
+/// My doubts: questions Doodle passed to the student's teachers, and their replies. The list has
 /// Open and Solved tabs; the chosen doubt and tab live in the URL (`?doubt=&tab=`).
 class StudentDoubtsPage extends StatelessWidget {
   const StudentDoubtsPage({super.key, this.doubtId, this.tab});
@@ -97,10 +97,10 @@ class _StudentDoubtsViewState extends State<StudentDoubtsView> {
                     trailing: c.maxWidth < 560
                         ? null
                         : TkButton(
-                            label: context.t.student.doubts.page.askPilo,
+                            label: context.t.student.doubts.page.askDoodle,
                             icon: LucideIcons.messageCircle,
                             variant: TkButtonVariant.outline,
-                            onPressed: () => GoRouter.maybeOf(context)?.go('/student/pilo'),
+                            onPressed: () => GoRouter.maybeOf(context)?.go('/student/doodle'),
                           ),
                   ),
                 ),
@@ -109,10 +109,10 @@ class _StudentDoubtsViewState extends State<StudentDoubtsView> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TkButton(
-                      label: context.t.student.doubts.page.askPilo,
+                      label: context.t.student.doubts.page.askDoodle,
                       icon: LucideIcons.messageCircle,
                       variant: TkButtonVariant.outline,
-                      onPressed: () => GoRouter.maybeOf(context)?.go('/student/pilo'),
+                      onPressed: () => GoRouter.maybeOf(context)?.go('/student/doodle'),
                     ),
                   ),
                 ],

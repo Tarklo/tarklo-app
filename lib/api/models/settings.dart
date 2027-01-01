@@ -1,16 +1,16 @@
 import 'package:tarklo/api/models/common.dart';
 import 'package:tarklo/api/models/json.dart';
 
-enum PiloSpeed {
+enum DoodleSpeed {
   slow('slow'),
   normal('normal'),
   fast('fast');
 
-  const PiloSpeed(this.wire);
+  const DoodleSpeed(this.wire);
 
   final String wire;
 
-  static PiloSpeed fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => normal);
+  static DoodleSpeed fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => normal);
 }
 
 class NotificationSettings {
@@ -47,18 +47,18 @@ class NotificationSettings {
 }
 
 class PrivacySettings {
-  const PrivacySettings({this.teachersSeePiloChats = false, this.classmatesSeeFullName = false});
+  const PrivacySettings({this.teachersSeeDoodleChats = false, this.classmatesSeeFullName = false});
 
   factory PrivacySettings.fromJson(Json json) =>
-      PrivacySettings(teachersSeePiloChats: readBool(json['teachersSeePiloChats']), classmatesSeeFullName: readBool(json['classmatesSeeFullName']));
+      PrivacySettings(teachersSeeDoodleChats: readBool(json['teachersSeeDoodleChats']), classmatesSeeFullName: readBool(json['classmatesSeeFullName']));
 
-  final bool teachersSeePiloChats;
+  final bool teachersSeeDoodleChats;
   final bool classmatesSeeFullName;
 
-  PrivacySettings copyWith({bool? teachersSeePiloChats, bool? classmatesSeeFullName}) =>
-      PrivacySettings(teachersSeePiloChats: teachersSeePiloChats ?? this.teachersSeePiloChats, classmatesSeeFullName: classmatesSeeFullName ?? this.classmatesSeeFullName);
+  PrivacySettings copyWith({bool? teachersSeeDoodleChats, bool? classmatesSeeFullName}) =>
+      PrivacySettings(teachersSeeDoodleChats: teachersSeeDoodleChats ?? this.teachersSeeDoodleChats, classmatesSeeFullName: classmatesSeeFullName ?? this.classmatesSeeFullName);
 
-  Json toJson() => {'teachersSeePiloChats': teachersSeePiloChats, 'classmatesSeeFullName': classmatesSeeFullName};
+  Json toJson() => {'teachersSeeDoodleChats': teachersSeeDoodleChats, 'classmatesSeeFullName': classmatesSeeFullName};
 }
 
 class FamilySettings {
@@ -107,29 +107,29 @@ enum LateWork {
   static LateWork fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => sevenDays);
 }
 
-/// The language Zuro replies in. The teacher can still speak any language.
-enum ZuroLanguage {
+/// The language Folio replies in. The teacher can still speak any language.
+enum FolioLanguage {
   en('en'),
   hinglish('hinglish'),
   hi('hi');
 
-  const ZuroLanguage(this.wire);
+  const FolioLanguage(this.wire);
 
   final String wire;
 
-  static ZuroLanguage fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => en);
+  static FolioLanguage fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => en);
 }
 
-enum ZuroVoiceSpeed {
+enum FolioVoiceSpeed {
   slower('slower'),
   normal('normal'),
   faster('faster');
 
-  const ZuroVoiceSpeed(this.wire);
+  const FolioVoiceSpeed(this.wire);
 
   final String wire;
 
-  static ZuroVoiceSpeed fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => normal);
+  static FolioVoiceSpeed fromWire(Object? wire) => values.firstWhere((v) => v.wire == wire, orElse: () => normal);
 }
 
 enum WeeklyDay {
@@ -150,7 +150,7 @@ enum TeacherEvent {
   homeworkHandedIn('homeworkHandedIn'),
   studentsJoined('studentsJoined'),
   classComments('classComments'),
-  zuroDraftedMarks('zuroDraftedMarks'),
+  folioDraftedMarks('folioDraftedMarks'),
   extensionRequests('extensionRequests'),
   markQuestions('markQuestions'),
   doubtsDigest('doubtsDigest'),
@@ -183,19 +183,19 @@ class NotificationRoute {
   int get hashCode => Object.hash(app, email);
 }
 
-class TeacherZuroSettings {
-  const TeacherZuroSettings({this.language = ZuroLanguage.en, this.voiceSpeed = ZuroVoiceSpeed.normal, this.draftMarks = true, this.groupDoubts = true, this.readDocuments = true});
+class TeacherFolioSettings {
+  const TeacherFolioSettings({this.language = FolioLanguage.en, this.voiceSpeed = FolioVoiceSpeed.normal, this.draftMarks = true, this.groupDoubts = true, this.readDocuments = true});
 
-  factory TeacherZuroSettings.fromJson(Json json) => TeacherZuroSettings(
-    language: ZuroLanguage.fromWire(json['language']),
-    voiceSpeed: ZuroVoiceSpeed.fromWire(json['voiceSpeed']),
+  factory TeacherFolioSettings.fromJson(Json json) => TeacherFolioSettings(
+    language: FolioLanguage.fromWire(json['language']),
+    voiceSpeed: FolioVoiceSpeed.fromWire(json['voiceSpeed']),
     draftMarks: readBool(json['draftMarks'], fallback: true),
     groupDoubts: readBool(json['groupDoubts'], fallback: true),
     readDocuments: readBool(json['readDocuments'], fallback: true),
   );
 
-  final ZuroLanguage language;
-  final ZuroVoiceSpeed voiceSpeed;
+  final FolioLanguage language;
+  final FolioVoiceSpeed voiceSpeed;
 
   /// Draft marks for written answers when they come in.
   final bool draftMarks;
@@ -203,10 +203,10 @@ class TeacherZuroSettings {
   /// Group student doubts into themes.
   final bool groupDoubts;
 
-  /// Let Zuro read the teacher's uploaded documents.
+  /// Let Folio read the teacher's uploaded documents.
   final bool readDocuments;
 
-  TeacherZuroSettings copyWith({ZuroLanguage? language, ZuroVoiceSpeed? voiceSpeed, bool? draftMarks, bool? groupDoubts, bool? readDocuments}) => TeacherZuroSettings(
+  TeacherFolioSettings copyWith({FolioLanguage? language, FolioVoiceSpeed? voiceSpeed, bool? draftMarks, bool? groupDoubts, bool? readDocuments}) => TeacherFolioSettings(
     language: language ?? this.language,
     voiceSpeed: voiceSpeed ?? this.voiceSpeed,
     draftMarks: draftMarks ?? this.draftMarks,
@@ -255,7 +255,7 @@ class TeacherSettings {
     this.paperFormat = PaperFormat.sections,
     this.roundMarks = RoundMarks.whole,
     this.lateWork = LateWork.sevenDays,
-    this.zuro = const TeacherZuroSettings(),
+    this.folio = const TeacherFolioSettings(),
     this.notifications = const TeacherNotifications(),
     this.gstin = '',
     this.billingName = '',
@@ -267,7 +267,7 @@ class TeacherSettings {
     paperFormat: PaperFormat.fromWire(json['paperFormat']),
     roundMarks: RoundMarks.fromWire(json['roundMarks']),
     lateWork: LateWork.fromWire(json['lateWork']),
-    zuro: TeacherZuroSettings.fromJson(asJson(json['zuro'])),
+    folio: TeacherFolioSettings.fromJson(asJson(json['folio'])),
     notifications: TeacherNotifications.fromJson(asJson(json['notifications'])),
     gstin: readString(json['gstin']),
     billingName: readString(json['billingName']),
@@ -281,7 +281,7 @@ class TeacherSettings {
   final PaperFormat paperFormat;
   final RoundMarks roundMarks;
   final LateWork lateWork;
-  final TeacherZuroSettings zuro;
+  final TeacherFolioSettings folio;
   final TeacherNotifications notifications;
   final String gstin;
   final String billingName;
@@ -292,7 +292,7 @@ class TeacherSettings {
     PaperFormat? paperFormat,
     RoundMarks? roundMarks,
     LateWork? lateWork,
-    TeacherZuroSettings? zuro,
+    TeacherFolioSettings? folio,
     TeacherNotifications? notifications,
     String? gstin,
     String? billingName,
@@ -302,7 +302,7 @@ class TeacherSettings {
     paperFormat: paperFormat ?? this.paperFormat,
     roundMarks: roundMarks ?? this.roundMarks,
     lateWork: lateWork ?? this.lateWork,
-    zuro: zuro ?? this.zuro,
+    folio: folio ?? this.folio,
     notifications: notifications ?? this.notifications,
     gstin: gstin ?? this.gstin,
     billingName: billingName ?? this.billingName,
@@ -318,7 +318,7 @@ class UserSettings {
     this.phone = '',
     this.board = '',
     this.language = '',
-    this.piloSpeed = PiloSpeed.normal,
+    this.doodleSpeed = DoodleSpeed.normal,
     this.englishLines = false,
     this.notifications = const NotificationSettings(),
     this.privacy = const PrivacySettings(),
@@ -334,7 +334,7 @@ class UserSettings {
     phone: readString(json['phone']),
     board: readString(json['board']),
     language: readString(json['language']),
-    piloSpeed: PiloSpeed.fromWire(json['piloSpeed']),
+    doodleSpeed: DoodleSpeed.fromWire(json['doodleSpeed']),
     englishLines: readBool(json['englishLines']),
     notifications: NotificationSettings.fromJson(asJson(json['notifications'])),
     privacy: PrivacySettings.fromJson(asJson(json['privacy'])),
@@ -351,7 +351,7 @@ class UserSettings {
   final String phone;
   final String board;
   final String language;
-  final PiloSpeed piloSpeed;
+  final DoodleSpeed doodleSpeed;
 
   /// Show English lines alongside the chosen language.
   final bool englishLines;
@@ -370,7 +370,7 @@ class UserSettings {
     String? phone,
     String? board,
     String? language,
-    PiloSpeed? piloSpeed,
+    DoodleSpeed? doodleSpeed,
     bool? englishLines,
     NotificationSettings? notifications,
     PrivacySettings? privacy,
@@ -385,7 +385,7 @@ class UserSettings {
     phone: phone ?? this.phone,
     board: board ?? this.board,
     language: language ?? this.language,
-    piloSpeed: piloSpeed ?? this.piloSpeed,
+    doodleSpeed: doodleSpeed ?? this.doodleSpeed,
     englishLines: englishLines ?? this.englishLines,
     notifications: notifications ?? this.notifications,
     privacy: privacy ?? this.privacy,
@@ -401,7 +401,7 @@ class UserSettings {
     'phone': phone,
     'board': board,
     'language': language,
-    'piloSpeed': piloSpeed.wire,
+    'doodleSpeed': doodleSpeed.wire,
     'englishLines': englishLines,
     'notifications': notifications.toJson(),
     'privacy': privacy.toJson(),
@@ -420,7 +420,7 @@ class UserSettingsPatch {
     this.phone,
     this.board,
     this.language,
-    this.piloSpeed,
+    this.doodleSpeed,
     this.englishLines,
     this.notifications,
     this.privacy,
@@ -436,7 +436,7 @@ class UserSettingsPatch {
   final String? phone;
   final String? board;
   final String? language;
-  final PiloSpeed? piloSpeed;
+  final DoodleSpeed? doodleSpeed;
   final bool? englishLines;
   final NotificationSettings? notifications;
   final PrivacySettings? privacy;
@@ -455,7 +455,7 @@ class UserSettingsPatch {
     'phone': ?phone,
     'board': ?board,
     'language': ?language,
-    'piloSpeed': ?piloSpeed?.wire,
+    'doodleSpeed': ?doodleSpeed?.wire,
     'englishLines': ?englishLines,
     'notifications': ?notifications?.toJson(),
     'privacy': ?privacy?.toJson(),

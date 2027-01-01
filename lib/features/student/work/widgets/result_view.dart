@@ -24,7 +24,7 @@ List<ResultRow> resultRows(WorkState s) {
 }
 
 /// Marked work: the score ring with the student's last three, the teacher's note with where the
-/// marks went, Pilo's offer, and question by question. No class ranking anywhere.
+/// marks went, Doodle's offer, and question by question. No class ranking anywhere.
 class ResultView extends StatefulWidget {
   const ResultView({super.key, required this.state, required this.onAsk});
 
@@ -53,7 +53,7 @@ class _ResultViewState extends State<ResultView> {
         final wide = c.maxWidth >= 1000;
         final score = _ScoreBox(state: s);
         final note = _NoteBox(state: s, lostRows: lostRows, totalLost: totalLost);
-        final pilo = totalLost > 0 ? _PiloBox(lost: totalLost, open: _practice, onPractise: () => setState(() => _practice = !_practice)) : null;
+        final doodle = totalLost > 0 ? _DoodleBox(lost: totalLost, open: _practice, onPractise: () => setState(() => _practice = !_practice)) : null;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -65,7 +65,7 @@ class _ResultViewState extends State<ResultView> {
                     SizedBox(width: 250, child: TkEntrance(index: 1, child: score)),
                     const SizedBox(width: 16),
                     Expanded(child: TkEntrance(index: 2, child: note)),
-                    if (pilo != null) ...[const SizedBox(width: 16), SizedBox(width: 300, child: TkEntrance(index: 3, child: pilo))],
+                    if (doodle != null) ...[const SizedBox(width: 16), SizedBox(width: 300, child: TkEntrance(index: 3, child: doodle))],
                   ],
                 ),
               )
@@ -73,7 +73,7 @@ class _ResultViewState extends State<ResultView> {
               TkEntrance(index: 1, child: score),
               const SizedBox(height: 12),
               TkEntrance(index: 2, child: note),
-              if (pilo != null) ...[const SizedBox(height: 12), TkEntrance(index: 3, child: pilo)],
+              if (doodle != null) ...[const SizedBox(height: 12), TkEntrance(index: 3, child: doodle)],
             ],
             const SizedBox(height: 24),
             Wrap(
@@ -278,8 +278,8 @@ class _NoteBox extends StatelessWidget {
   }
 }
 
-class _PiloBox extends StatelessWidget {
-  const _PiloBox({required this.lost, required this.open, required this.onPractise});
+class _DoodleBox extends StatelessWidget {
+  const _DoodleBox({required this.lost, required this.open, required this.onPractise});
 
   final double lost;
   final bool open;
@@ -296,7 +296,7 @@ class _PiloBox extends StatelessWidget {
         children: [
           Row(
             children: [
-              PiloMascot(state: open ? MascotState.waiting : MascotState.ready, size: 48),
+              DoodleMascot(state: open ? MascotState.waiting : MascotState.ready, size: 48),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -307,14 +307,14 @@ class _PiloBox extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Text(l.piloOffer, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 1.45)),
+          Text(l.doodleOffer, style: TkType.sans(fontSize: 14, color: tk.ink).copyWith(height: 1.45)),
           const SizedBox(height: 12),
           TkButton(label: l.practise, variant: TkButtonVariant.ink, size: TkButtonSize.sm, onPressed: onPractise),
           RevealSize(
             child: open
                 ? Padding(
                     padding: const EdgeInsets.only(top: 12),
-                    child: PiloNotConnected(compact: true, message: l.piloOff),
+                    child: DoodleNotConnected(compact: true, message: l.doodleOff),
                   )
                 : const SizedBox(width: double.infinity),
           ),

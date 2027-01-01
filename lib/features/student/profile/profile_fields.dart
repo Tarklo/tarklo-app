@@ -41,7 +41,7 @@ enum ProfileField {
   phone,
   board,
   language,
-  piloSpeed,
+  doodleSpeed,
   englishLines,
   newHomework,
   dueTomorrow,
@@ -49,7 +49,7 @@ enum ProfileField {
   doubtReplies,
   quietFrom,
   quietTo,
-  teachersSeePiloChats,
+  teachersSeeDoodleChats,
   classmatesSeeFullName,
   weeklySummary;
 
@@ -61,10 +61,10 @@ enum ProfileField {
     phone => UserSettingsPatch(phone: s.phone),
     board => UserSettingsPatch(board: s.board),
     language => UserSettingsPatch(language: s.language),
-    piloSpeed => UserSettingsPatch(piloSpeed: s.piloSpeed),
+    doodleSpeed => UserSettingsPatch(doodleSpeed: s.doodleSpeed),
     englishLines => UserSettingsPatch(englishLines: s.englishLines),
     newHomework || dueTomorrow || marks || doubtReplies || quietFrom || quietTo => UserSettingsPatch(notifications: s.notifications),
-    teachersSeePiloChats || classmatesSeeFullName => UserSettingsPatch(privacy: s.privacy),
+    teachersSeeDoodleChats || classmatesSeeFullName => UserSettingsPatch(privacy: s.privacy),
     weeklySummary => UserSettingsPatch(family: s.family),
   };
 
@@ -80,7 +80,7 @@ enum ProfileField {
       phone => into.copyWith(phone: from.phone),
       board => into.copyWith(board: from.board),
       language => into.copyWith(language: from.language),
-      piloSpeed => into.copyWith(piloSpeed: from.piloSpeed),
+      doodleSpeed => into.copyWith(doodleSpeed: from.doodleSpeed),
       englishLines => into.copyWith(englishLines: from.englishLines),
       newHomework => into.copyWith(notifications: n.copyWith(newHomework: fn.newHomework)),
       dueTomorrow => into.copyWith(notifications: n.copyWith(dueTomorrow: fn.dueTomorrow)),
@@ -88,7 +88,7 @@ enum ProfileField {
       doubtReplies => into.copyWith(notifications: n.copyWith(doubtReplies: fn.doubtReplies)),
       quietFrom => into.copyWith(notifications: n.copyWith(quietFrom: fn.quietFrom)),
       quietTo => into.copyWith(notifications: n.copyWith(quietTo: fn.quietTo)),
-      teachersSeePiloChats => into.copyWith(privacy: p.copyWith(teachersSeePiloChats: fp.teachersSeePiloChats)),
+      teachersSeeDoodleChats => into.copyWith(privacy: p.copyWith(teachersSeeDoodleChats: fp.teachersSeeDoodleChats)),
       classmatesSeeFullName => into.copyWith(privacy: p.copyWith(classmatesSeeFullName: fp.classmatesSeeFullName)),
       weeklySummary => into.copyWith(family: FamilySettings(weeklySummary: from.family.weeklySummary)),
     };
@@ -186,10 +186,10 @@ String relationLabel(String relation) {
 /// The board choices, keeping a stored value that isn't in the list.
 List<String> boardChoices(String current) => [...boards, if (current.trim().isNotEmpty && !boards.contains(current.trim())) current.trim()];
 
-String speedLabel(PiloSpeed s) => switch (s) {
-  PiloSpeed.slow => t.student.profile.language.speeds.slow,
-  PiloSpeed.normal => t.student.profile.language.speeds.normal,
-  PiloSpeed.fast => t.student.profile.language.speeds.fast,
+String speedLabel(DoodleSpeed s) => switch (s) {
+  DoodleSpeed.slow => t.student.profile.language.speeds.slow,
+  DoodleSpeed.normal => t.student.profile.language.speeds.normal,
+  DoodleSpeed.fast => t.student.profile.language.speeds.fast,
 };
 
 /// Half-hour steps from [from] to [to] (inclusive), as "HH:mm". [keep] is added if missing.

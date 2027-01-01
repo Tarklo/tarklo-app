@@ -5,10 +5,10 @@
   "theQuestion": "The question",
   "opening": "Opening the doubt…",
   "noneTitle": "No doubt open",
-  "noneBody": "Stuck on something? Ask Pilo first. If hints are not enough, Pilo can pass it to your teacher.",
+  "noneBody": "Stuck on something? Ask Doodle first. If hints are not enough, Doodle can pass it to your teacher.",
   "nonePick": "Pick one from the list to see the replies.",
-  "openChat": "Open your chat with Pilo",
+  "openChat": "Open your chat with Doodle",
   "sending": "Sending…",
-  "piloAdded": " added, for {teacher}",
-  "piloAddedYours": " added, for your teacher"
+  "doodleAdded": " added, for {teacher}",
+  "doodleAddedYours": " added, for your teacher"
 }

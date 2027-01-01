@@ -5,8 +5,8 @@
   "anyTime": "Any time",
   "shuffleTitle": "Shuffle questions and options for each student",
   "shuffleHelp": "Neighbours get different orders.",
-  "piloTitle": "Let Pilo give hints",
-  "piloHelp": "Pilo nudges without giving answers. Hints used show up in Reports.",
+  "doodleTitle": "Let Doodle give hints",
+  "doodleHelp": "Doodle nudges without giving answers. Hints used show up in Reports.",
   "answersTitle": "Show answers after the due date",
   "answersHelp": "Students see the right answers once it closes."
 }

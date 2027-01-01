@@ -7,7 +7,7 @@ import '../../../ui/ui.dart';
 import '../state/home_copy.dart';
 import 'home_parts.dart';
 
-/// Doubts students passed on from Pilo, on coral-soft: how many are open, the question most of them
+/// Doubts students passed on from Doodle, on coral-soft: how many are open, the question most of them
 /// are about, the faces of who asked, a meter for that question's share, and Open Doubts.
 class DoubtsBlock extends StatelessWidget {
   const DoubtsBlock({super.key, required this.doubts});

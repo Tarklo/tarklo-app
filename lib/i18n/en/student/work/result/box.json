@@ -4,7 +4,7 @@
   "fullMarks": "Full marks on every question.",
   "whereWent": "Where the {marks} went",
   "getBack": "Get those {marks} back",
-  "piloOffer": "Pilo can make a short practice on exactly what you lost.",
-  "practise": "Practise with Pilo",
-  "piloOff": "Pilo isn't connected yet, so it can't make this practice. You can still ask your teacher about a mark below."
+  "doodleOffer": "Doodle can make a short practice on exactly what you lost.",
+  "practise": "Practise with Doodle",
+  "doodleOff": "Doodle isn't connected yet, so it can't make this practice. You can still ask your teacher about a mark below."
 }

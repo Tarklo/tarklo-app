@@ -35,7 +35,7 @@ void main() {
       expect(whereLabel(doubt(doubtJson(1, where: whereJson()))), "Q3 · Ohm's law practice");
       expect(whereLabel(doubt(doubtJson(1, kind: 'mark_query', where: whereJson()))), "Q3 · Ohm's law practice · about a mark");
       expect(whereLabel(doubt(doubtJson(1, kind: 'extension', where: whereJson()))), "More time for Ohm's law practice");
-      expect(whereLabel(doubt(doubtJson(1, piloChatId: 4))), 'From a chat with Pilo');
+      expect(whereLabel(doubt(doubtJson(1, doodleChatId: 4))), 'From a chat with Doodle');
       expect(whereLabel(doubt(doubtJson(1))), 'Not from homework');
     });
 

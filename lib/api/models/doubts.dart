@@ -1,7 +1,7 @@
 import 'package:tarklo/api/models/classes.dart';
 import 'package:tarklo/api/models/common.dart';
 import 'package:tarklo/api/models/json.dart';
-import 'package:tarklo/api/models/pilo.dart';
+import 'package:tarklo/api/models/doodle.dart';
 import 'package:tarklo/i18n/strings.g.dart';
 
 enum DoubtKind {
@@ -76,9 +76,9 @@ class Doubt {
     this.text = '',
     this.language = '',
     this.textEnglish,
-    this.piloNote = const [],
+    this.doodleNote = const [],
     this.shareChat = false,
-    this.piloChatId,
+    this.doodleChatId,
     this.messages = 0,
     required this.createdAt,
     required this.lastMessageAt,
@@ -95,9 +95,9 @@ class Doubt {
     text: readString(json['text']),
     language: readString(json['language']),
     textEnglish: readStringOrNull(json['textEnglish']),
-    piloNote: readStringList(json['piloNote']),
+    doodleNote: readStringList(json['doodleNote']),
     shareChat: readBool(json['shareChat']),
-    piloChatId: readIntOrNull(json['piloChatId']),
+    doodleChatId: readIntOrNull(json['doodleChatId']),
     messages: readInt(json['messages']),
     createdAt: readDateTime(json['createdAt']),
     lastMessageAt: readDateTime(json['lastMessageAt']),
@@ -120,12 +120,12 @@ class Doubt {
   /// Reserved for translation; null for now.
   final String? textEnglish;
 
-  /// What Pilo tried (written by the Pilo service; empty until then).
-  final List<String> piloNote;
+  /// What Doodle tried (written by the Doodle service; empty until then).
+  final List<String> doodleNote;
 
-  /// The student shares their Pilo chat with the teachers.
+  /// The student shares their Doodle chat with the teachers.
   final bool shareChat;
-  final int? piloChatId;
+  final int? doodleChatId;
 
   /// Messages in the thread.
   final int messages;
@@ -143,9 +143,9 @@ class Doubt {
     'text': text,
     'language': language,
     'textEnglish': textEnglish,
-    'piloNote': piloNote,
+    'doodleNote': doodleNote,
     'shareChat': shareChat,
-    'piloChatId': piloChatId,
+    'doodleChatId': doodleChatId,
     'messages': messages,
     'createdAt': writeDateTime(createdAt),
     'lastMessageAt': writeDateTime(lastMessageAt),
@@ -173,7 +173,7 @@ class DoubtMessage {
   Json toJson() => {'id': id, 'author': author.toJson(), 'role': role.wire, 'text': text, 'createdAt': writeDateTime(createdAt)};
 }
 
-/// A doubt with its thread and, for the student or when shared, the Pilo chat.
+/// A doubt with its thread and, for the student or when shared, the Doodle chat.
 class DoubtDetail extends Doubt {
   const DoubtDetail({
     required super.id,
@@ -185,9 +185,9 @@ class DoubtDetail extends Doubt {
     super.text,
     super.language,
     super.textEnglish,
-    super.piloNote,
+    super.doodleNote,
     super.shareChat,
-    super.piloChatId,
+    super.doodleChatId,
     super.messages,
     required super.createdAt,
     required super.lastMessageAt,
@@ -208,23 +208,23 @@ class DoubtDetail extends Doubt {
       text: base.text,
       language: base.language,
       textEnglish: base.textEnglish,
-      piloNote: base.piloNote,
+      doodleNote: base.doodleNote,
       shareChat: base.shareChat,
-      piloChatId: base.piloChatId,
+      doodleChatId: base.doodleChatId,
       messages: base.messages,
       createdAt: base.createdAt,
       lastMessageAt: base.lastMessageAt,
       answeredAt: base.answeredAt,
       thread: readList(json['thread'], DoubtMessage.fromJson),
-      chat: readList(json['chat'], PiloMessage.fromJson),
+      chat: readList(json['chat'], DoodleMessage.fromJson),
     );
   }
 
   /// Oldest first.
   final List<DoubtMessage> thread;
 
-  /// The linked Pilo chat; empty unless shared (teachers) or for the student.
-  final List<PiloMessage> chat;
+  /// The linked Doodle chat; empty unless shared (teachers) or for the student.
+  final List<DoodleMessage> chat;
 
   @override
   Json toJson() => {
@@ -269,28 +269,28 @@ class DoubtGroup {
 }
 
 class DoubtStats {
-  const DoubtStats({this.open = 0, this.answeredThisWeek = 0, this.medianReplyMinutes, this.settledByPilo});
+  const DoubtStats({this.open = 0, this.answeredThisWeek = 0, this.medianReplyMinutes, this.settledByDoodle});
 
   factory DoubtStats.fromJson(Json json) => DoubtStats(
     open: readInt(json['open']),
     answeredThisWeek: readInt(json['answeredThisWeek']),
     medianReplyMinutes: readIntOrNull(json['medianReplyMinutes']),
-    settledByPilo: json['settledByPilo'],
+    settledByDoodle: json['settledByDoodle'],
   );
 
   final int open;
   final int answeredThisWeek;
   final int? medianReplyMinutes;
 
-  /// Reserved for the Pilo service; always null for now.
-  final Object? settledByPilo;
+  /// Reserved for the Doodle service; always null for now.
+  final Object? settledByDoodle;
 
-  Json toJson() => {'open': open, 'answeredThisWeek': answeredThisWeek, 'medianReplyMinutes': medianReplyMinutes, 'settledByPilo': settledByPilo};
+  Json toJson() => {'open': open, 'answeredThisWeek': answeredThisWeek, 'medianReplyMinutes': medianReplyMinutes, 'settledByDoodle': settledByDoodle};
 }
 
 /// Body of `POST /doubts` (student, member of [classId]). [questionId] is an assignment question id in [assignmentId].
 class NewDoubtInput {
-  const NewDoubtInput({required this.classId, required this.text, this.kind, this.assignmentId, this.questionId, this.language, this.piloNote, this.piloChatId, this.shareChat});
+  const NewDoubtInput({required this.classId, required this.text, this.kind, this.assignmentId, this.questionId, this.language, this.doodleNote, this.doodleChatId, this.shareChat});
 
   final int classId;
   final String text;
@@ -298,8 +298,8 @@ class NewDoubtInput {
   final int? assignmentId;
   final int? questionId;
   final String? language;
-  final List<String>? piloNote;
-  final int? piloChatId;
+  final List<String>? doodleNote;
+  final int? doodleChatId;
   final bool? shareChat;
 
   Json toJson() => {
@@ -309,8 +309,8 @@ class NewDoubtInput {
     'questionId': ?questionId,
     'text': text,
     'language': ?language,
-    'piloNote': ?piloNote,
-    'piloChatId': ?piloChatId,
+    'doodleNote': ?doodleNote,
+    'doodleChatId': ?doodleChatId,
     'shareChat': ?shareChat,
   };
 }

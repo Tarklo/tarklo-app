@@ -233,17 +233,17 @@ abstract final class TkAssets {
   static const wordmarkEvening = 'assets/brand/tarklo-wordmark-evening.svg';
 }
 
-/// Zuro (teacher's AI) and Pilo (student's AI). Use the Evening variant on dark grounds.
+/// Folio (teacher's AI) and Doodle (student's AI). Use the Evening variant on dark grounds.
 abstract final class TkMascots {
-  static String zuro(ZuroMood mood, {bool evening = false}) =>
-      'assets/brand/mascots/zuro-${mood.name}${evening ? '-evening' : ''}.svg';
-  static String pilo(PiloMood mood, {bool evening = false}) =>
-      'assets/brand/mascots/pilo-${mood.name}${evening ? '-evening' : ''}.svg';
+  static String folio(FolioMood mood, {bool evening = false}) =>
+      'assets/brand/mascots/folio-${mood.name}${evening ? '-evening' : ''}.svg';
+  static String doodle(DoodleMood mood, {bool evening = false}) =>
+      'assets/brand/mascots/doodle-${mood.name}${evening ? '-evening' : ''}.svg';
 }
 
-enum ZuroMood { ready, working, done }
+enum FolioMood { ready, working, done }
 
-enum PiloMood { hello, thinking, proud }
+enum DoodleMood { hello, thinking, proud }
 
 /// The three type families.
 abstract final class TkType {

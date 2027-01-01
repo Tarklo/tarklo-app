@@ -52,8 +52,8 @@ String whereLabel(Doubt d) {
     DoubtKind.doubt =>
       base != null && base.isNotEmpty
           ? base
-          : d.piloChatId != null
-          ? f.fromPilo
+          : d.doodleChatId != null
+          ? f.fromDoodle
           : f.notHomework,
   };
 }
@@ -108,9 +108,9 @@ Doubt doubtWith(Doubt d, {DoubtStatus? status, DateTime? lastMessageAt, int? mes
   text: d.text,
   language: d.language,
   textEnglish: d.textEnglish,
-  piloNote: d.piloNote,
+  doodleNote: d.doodleNote,
   shareChat: d.shareChat,
-  piloChatId: d.piloChatId,
+  doodleChatId: d.doodleChatId,
   messages: messages ?? d.messages,
   createdAt: d.createdAt,
   lastMessageAt: lastMessageAt ?? d.lastMessageAt,
@@ -128,9 +128,9 @@ DoubtDetail detailWith(DoubtDetail d, {DoubtStatus? status, List<DoubtMessage>? 
   text: d.text,
   language: d.language,
   textEnglish: d.textEnglish,
-  piloNote: d.piloNote,
+  doodleNote: d.doodleNote,
   shareChat: d.shareChat,
-  piloChatId: d.piloChatId,
+  doodleChatId: d.doodleChatId,
   messages: thread?.length ?? d.messages,
   createdAt: d.createdAt,
   lastMessageAt: thread != null && thread.isNotEmpty ? thread.last.createdAt : d.lastMessageAt,

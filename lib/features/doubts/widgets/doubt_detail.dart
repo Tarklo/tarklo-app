@@ -10,8 +10,8 @@ import '../state/doubts_logic.dart';
 import '../state/doubts_state.dart';
 import 'doubt_bits.dart';
 
-/// An opened doubt: the Pilo chat when the student shared it, the thread so far, and the reply
-/// box with Reply, In class and Draft with Zuro.
+/// An opened doubt: the Doodle chat when the student shared it, the thread so far, and the reply
+/// box with Reply, In class and Draft with Folio.
 class DoubtDetailPanel extends StatefulWidget {
   const DoubtDetailPanel({super.key, required this.doubt});
 
@@ -38,7 +38,7 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
     final who = firstName(d.student.name);
     return BlocBuilder<DoubtsCubit, DoubtsState>(
       buildWhen: (a, b) =>
-          a.detail != b.detail || a.detailStatus != b.detailStatus || a.detailError != b.detailError || a.busy != b.busy || a.errors != b.errors || a.zuroFailed != b.zuroFailed,
+          a.detail != b.detail || a.detailStatus != b.detailStatus || a.detailError != b.detailError || a.busy != b.busy || a.errors != b.errors || a.folioFailed != b.folioFailed,
       builder: (context, s) {
         final cubit = context.read<DoubtsCubit>();
         final detail = s.detail?.id == d.id ? s.detail : null;
@@ -99,10 +99,10 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
                       busyLabel: l.common.marking,
                       onPressed: sending ? null : () => cubit.inClass(d.id),
                     ),
-                  ZuroActionButton(
+                  FolioActionButton(
                     label: l.common.draft,
                     busy: s.busy.contains(draftKey),
-                    busyLabel: l.zuro.drafting,
+                    busyLabel: l.folio.drafting,
                     onPressed: sending
                         ? null
                         : () async {
@@ -117,10 +117,10 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
               ),
             ),
             Reveal(
-              show: s.zuroFailed[draftKey] != null && !s.busy.contains(draftKey),
+              show: s.folioFailed[draftKey] != null && !s.busy.contains(draftKey),
               child: Padding(
                 padding: const EdgeInsets.only(top: 10),
-                child: ZuroNotConnected(message: s.zuroFailed[draftKey] == true ? l.zuro.unavailable : l.zuro.failed, compact: true),
+                child: FolioNotConnected(message: s.folioFailed[draftKey] == true ? l.folio.unavailable : l.folio.failed, compact: true),
               ),
             ),
             InlineError(message: s.errors[replyKey], onDismiss: () => cubit.clearError(replyKey)),
@@ -140,7 +140,7 @@ class _DoubtDetailPanelState extends State<DoubtDetailPanel> {
   }
 }
 
-/// The shared Pilo chat (if any) and the thread of replies.
+/// The shared Doodle chat (if any) and the thread of replies.
 class _History extends StatelessWidget {
   const _History({required this.detail});
 
@@ -154,13 +154,13 @@ class _History extends StatelessWidget {
     final children = <Widget>[];
     if (detail.chat.isNotEmpty) {
       children
-        ..add(TkOverline(l.piloChat(name: who)))
+        ..add(TkOverline(l.doodleChat(name: who)))
         ..add(const SizedBox(height: 6));
       for (final m in detail.chat) {
         children.add(_ChatBubble(message: m));
       }
       children.add(const SizedBox(height: 8));
-    } else if (detail.piloChatId != null && !detail.shareChat) {
+    } else if (detail.doodleChatId != null && !detail.shareChat) {
       children.add(
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -189,13 +189,13 @@ class _History extends StatelessWidget {
 class _ChatBubble extends StatelessWidget {
   const _ChatBubble({required this.message});
 
-  final PiloMessage message;
+  final DoodleMessage message;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     final l = context.t.doubts.detail;
-    final student = message.role == PiloRole.student;
+    final student = message.role == DoodleRole.student;
     final style = TkType.sans(fontSize: 13, color: tk.ink).copyWith(height: 19 / 13);
     return Align(
       alignment: student ? Alignment.centerRight : Alignment.centerLeft,
@@ -219,7 +219,7 @@ class _ChatBubble extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        message.hint == null ? l.pilo : l.piloHint(hint: message.hint!),
+                        message.hint == null ? l.doodle : l.doodleHint(hint: message.hint!),
                         style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w600, color: tk.marigoldInk).copyWith(letterSpacing: .66),
                       ),
                       Text(message.text, style: style),

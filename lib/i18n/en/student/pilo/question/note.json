@@ -1,8 +1,0 @@
-{
-  "answerSoFar": "Answer so far: {summary}",
-  "photo": "With a photo of the working",
-  "hints": {
-    "one": "Had {n} hint from Pilo",
-    "other": "Had {n} hints from Pilo"
-  }
-}

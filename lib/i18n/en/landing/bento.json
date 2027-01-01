@@ -2,7 +2,7 @@
   "banks": {
     "overline": "Question banks",
     "title": "Every question you've ever set, ready to reuse",
-    "body": "Sorted by class, chapter and difficulty. Search it, filter it, or let Zuro pick a balanced set.",
+    "body": "Sorted by class, chapter and difficulty. Search it, filter it, or let Folio pick a balanced set.",
     "tags": [
       "Ohm's law",
       "Refraction",
@@ -22,7 +22,7 @@
   },
   "marking": {
     "overline": "Marking",
-    "title": "Zuro drafts. You decide.",
+    "title": "Folio drafts. You decide.",
     "body": "Feedback that starts with what went right."
   },
   "reports": {

@@ -60,7 +60,7 @@ class ScriptedChat extends StatelessWidget {
   final String name;
   final String subtitle;
 
-  /// The AI's bubble ground: marigold-soft for Zuro, cobalt-soft for Pilo.
+  /// The AI's bubble ground: marigold-soft for Folio, cobalt-soft for Doodle.
   final Color aiBubble;
 
   @override

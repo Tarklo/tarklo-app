@@ -30,7 +30,7 @@ class TeacherNotifySection extends StatelessWidget {
       'homeworkHandedIn' => tn.events.homeworkHandedIn.title,
       'studentsJoined' => tn.events.studentsJoined.title,
       'classComments' => tn.events.classComments.title,
-      'zuroDraftedMarks' => tn.events.zuroDraftedMarks.title,
+      'folioDraftedMarks' => tn.events.folioDraftedMarks.title,
       'extensionRequests' => tn.events.extensionRequests.title,
       'markQuestions' => tn.events.markQuestions.title,
       'doubtsDigest' => tn.events.doubtsDigest.title,
@@ -44,7 +44,7 @@ class TeacherNotifySection extends StatelessWidget {
       'homeworkHandedIn' => tn.events.homeworkHandedIn.detail,
       'studentsJoined' => tn.events.studentsJoined.detail,
       'classComments' => tn.events.classComments.detail,
-      'zuroDraftedMarks' => tn.events.zuroDraftedMarks.detail,
+      'folioDraftedMarks' => tn.events.folioDraftedMarks.detail,
       'extensionRequests' => tn.events.extensionRequests.detail,
       'markQuestions' => tn.events.markQuestions.detail,
       'doubtsDigest' => tn.events.doubtsDigest.detail,
@@ -57,7 +57,7 @@ class TeacherNotifySection extends StatelessWidget {
 
     final groups = <(String, List<TeacherEvent>)>[
       (tn.groups.classes, [TeacherEvent.homeworkHandedIn, TeacherEvent.studentsJoined, TeacherEvent.classComments]),
-      (tn.groups.marking, [TeacherEvent.zuroDraftedMarks, TeacherEvent.extensionRequests, TeacherEvent.markQuestions]),
+      (tn.groups.marking, [TeacherEvent.folioDraftedMarks, TeacherEvent.extensionRequests, TeacherEvent.markQuestions]),
       (tn.groups.doubts, [TeacherEvent.doubtsDigest, TeacherEvent.urgentDoubts]),
       (tn.groups.summaries, [TeacherEvent.weeklySummary, TeacherEvent.productNews]),
     ];

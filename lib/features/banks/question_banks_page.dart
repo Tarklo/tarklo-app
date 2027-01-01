@@ -18,7 +18,7 @@ import 'widgets/bulk_bar.dart';
 import 'widgets/question_card.dart';
 import 'widgets/editor/group_editor.dart';
 import 'widgets/editor/question_editor.dart';
-import 'widgets/zuro_drawer.dart';
+import 'widgets/folio_drawer.dart';
 
 /// Question banks: the teacher's banks on the left, the chosen bank and its questions on the
 /// right. The chosen bank lives in the URL as `/banks?bank=<id>`; `/banks?search=1` (the dock's
@@ -194,14 +194,14 @@ class _BanksViewState extends State<_BanksView> {
     TkToast.undo(context, saved == null ? made : t.banks.toasts.then(first: saved, second: made), () => _cubit.removeMade(ref, q.bankId));
   }
 
-  Future<void> _openZuro(ZuroJob job, QuestionSummary q) async {
+  Future<void> _openFolio(FolioJob job, QuestionSummary q) async {
     final bank = _cubit.state.selectedBank;
     if (bank == null) return;
     final details = _cubit.state.details[q.ref];
     _drawerOpen = true;
     await showTkDrawer<void>(
       context,
-      builder: (_) => ZuroJobDrawer(
+      builder: (_) => FolioJobDrawer(
         job: job,
         question: q,
         bankName: bank.name,
@@ -242,8 +242,8 @@ class _BanksViewState extends State<_BanksView> {
   QuestionActions get _actions => QuestionActions(
     toggleSelect: (q) => _cubit.toggleSelect(q.ref),
     toggleOpen: _cubit.toggleOpen,
-    variants: (q) => _openZuro(ZuroJob.variants, q),
-    split: (q) => _openZuro(ZuroJob.split, q),
+    variants: (q) => _openFolio(FolioJob.variants, q),
+    split: (q) => _openFolio(FolioJob.split, q),
     edit: (q) => _openEditor(EditorKind.of(q), existing: q),
     duplicate: _duplicate,
     delete: (q) => _delete([q.ref]),
@@ -433,7 +433,7 @@ class _BanksViewState extends State<_BanksView> {
                   editBank: ({bool tags = false}) => setState(() => _editBank = (tags: tags)),
                   deleteBank: () => _deleteBank(bank),
                   clearSearch: _clearSearch,
-                  askZuro: () => context.go('/zuro'),
+                  askFolio: () => context.go('/folio'),
                 ),
               ),
       ),

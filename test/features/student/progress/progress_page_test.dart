@@ -72,7 +72,7 @@ void main() {
       expect(find.text('4 days'), findsOneWidget);
       expect(find.text('Best: 11 days'), findsOneWidget);
       expect(find.text('Ray diagrams · Physics', findRichText: true), findsOneWidget);
-      expect(find.text('Practise with Pilo'), findsNWidgets(2));
+      expect(find.text('Practise with Doodle'), findsNWidgets(2));
       expect(find.text('Written'), findsOneWidget);
       expect(find.text('States the unit'), findsOneWidget);
       expect(find.text('80%'), findsOneWidget, reason: 'the goal');
@@ -124,12 +124,12 @@ void main() {
     expect(find.text('70%'), findsOneWidget);
   });
 
-  testWidgets('Practise with Pilo waits and says Pilo is not connected', (tester) async {
+  testWidgets('Practise with Doodle waits and says Doodle is not connected', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Practise with Pilo').first);
+    await tester.tap(find.text('Practise with Doodle').first);
     await tester.pumpAndSettle();
-    expect(find.byType(PiloNotConnected), findsOneWidget);
-    expect(find.byType(PiloMascot), findsOneWidget);
+    expect(find.byType(DoodleNotConnected), findsOneWidget);
+    expect(find.byType(DoodleMascot), findsOneWidget);
   });
 
   testWidgets('the goal stepper saves and shows Saved', (tester) async {

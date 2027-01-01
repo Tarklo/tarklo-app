@@ -7,8 +7,8 @@ import '../landing_content.dart';
 import 'landing_kit.dart';
 import 'scripted_chat.dart';
 
-/// Zuro and Pilo: a teacher / student switch with a sliding pill, then the chosen AI's
-/// panel beside its scripted chat. Zuro shows only on the teacher side, Pilo only on the
+/// Folio and Doodle: a teacher / student switch with a sliding pill, then the chosen AI's
+/// panel beside its scripted chat. Folio shows only on the teacher side, Doodle only on the
 /// student side. Each chat plays once, when it is 40% in view.
 class AisSection extends StatefulWidget {
   const AisSection({super.key, required this.width});
@@ -24,8 +24,8 @@ class _AisSectionState extends State<AisSection> with TickerProviderStateMixin {
   // Out: 160ms ease-in, fading up 8px. In: 320ms ease-out, rising from 12px below.
   late final AnimationController _out = AnimationController(vsync: this, duration: const Duration(milliseconds: 160));
   late final AnimationController _in = AnimationController(vsync: this, duration: const Duration(milliseconds: 320), value: 1);
-  final _zuro = ChatPlayback(() => zuroChat);
-  final _pilo = ChatPlayback(() => piloChat);
+  final _folio = ChatPlayback(() => folioChat);
+  final _doodle = ChatPlayback(() => doodleChat);
   Audience _selected = Audience.teacher;
   Audience _shown = Audience.teacher;
 
@@ -48,8 +48,8 @@ class _AisSectionState extends State<AisSection> with TickerProviderStateMixin {
   void dispose() {
     _out.dispose();
     _in.dispose();
-    _zuro.dispose();
-    _pilo.dispose();
+    _folio.dispose();
+    _doodle.dispose();
     super.dispose();
   }
 
@@ -57,7 +57,7 @@ class _AisSectionState extends State<AisSection> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final w = widget.width;
     final teacher = _shown == Audience.teacher;
-    final panel = _Panel(key: ValueKey(_shown), audience: _shown, playback: teacher ? _zuro : _pilo, width: w);
+    final panel = _Panel(key: ValueKey(_shown), audience: _shown, playback: teacher ? _folio : _doodle, width: w);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -187,19 +187,19 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final zuro = audience == Audience.teacher;
+    final folio = audience == Audience.teacher;
     final wide = width >= 900;
-    final block = _AiBlock(zuro: zuro, stacked: !wide, narrow: width < 600);
+    final block = _AiBlock(folio: folio, stacked: !wide, narrow: width < 600);
     final chat = LandingReveal(
       animate: false,
       threshold: .4,
       onReveal: () => playback.play(reduced: TkMotion.reduced(context)),
       child: ScriptedChat(
         playback: playback,
-        avatar: zuro ? const LandingMascot.zuro(ZuroMood.ready, size: 36) : const LandingMascot.pilo(PiloMood.thinking, size: 36),
-        name: zuro ? 'Zuro' : 'Pilo', // i18n-ignore
-        subtitle: zuro ? zuroChatContext : piloChatContext,
-        aiBubble: zuro ? tk.marigoldSoft : tk.cobaltSoft,
+        avatar: folio ? const LandingMascot.folio(FolioMood.ready, size: 36) : const LandingMascot.doodle(DoodleMood.thinking, size: 36),
+        name: folio ? 'Folio' : 'Doodle', // i18n-ignore
+        subtitle: folio ? folioChatContext : doodleChatContext,
+        aiBubble: folio ? tk.folioSoft : tk.marigoldSoft,
       ),
     );
     if (!wide) {
@@ -211,12 +211,12 @@ class _Panel extends StatelessWidget {
   }
 }
 
-/// Zuro's solid marigold block, or Pilo's calm cobalt-soft one, with what each does and the
+/// Folio's solid marigold block, or Doodle's calm cobalt-soft one, with what each does and the
 /// mascot hovering in the corner.
 class _AiBlock extends StatelessWidget {
-  const _AiBlock({required this.zuro, required this.stacked, required this.narrow});
+  const _AiBlock({required this.folio, required this.stacked, required this.narrow});
 
-  final bool zuro;
+  final bool folio;
 
   /// Stacked above the chat: leave room under the list for the mascot.
   final bool stacked;
@@ -225,27 +225,27 @@ class _AiBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final fg = zuro ? tk.onMarigold : tk.ink;
-    final muted = zuro ? tk.onMarigoldMuted : tk.inkMuted;
+    final fg = folio ? tk.onFolio : tk.ink;
+    final muted = folio ? tk.onFolioMuted : tk.inkMuted;
     final ais = context.t.landing.ais;
-    final points = zuro ? ais.zuroPoints : ais.piloPoints;
-    final icons = zuro ? zuroPointIcons : piloPointIcons;
-    final mascotBox = zuro ? 150.0 : 170.0;
+    final points = folio ? ais.folioPoints : ais.doodlePoints;
+    final icons = folio ? folioPointIcons : doodlePointIcons;
+    final mascotBox = folio ? 150.0 : 170.0;
     final mascotSize = narrow ? mascotBox * .7 : mascotBox;
-    final mascot = zuro
+    final mascot = folio
         ? Container(
             width: mascotSize,
             height: mascotSize,
             padding: EdgeInsets.all(mascotSize * 14 / 150),
-            decoration: BoxDecoration(color: tk.paperRaised, shape: BoxShape.circle),
-            child: LandingMascot.zuro(ZuroMood.ready, size: mascotSize * (1 - 28 / 150)),
+            decoration: BoxDecoration(color: tk.folioSoft, shape: BoxShape.circle),
+            child: LandingMascot.folio(FolioMood.ready, size: mascotSize * (1 - 28 / 150)),
           )
-        : LandingMascot.pilo(PiloMood.hello, size: mascotSize);
+        : LandingMascot.doodle(DoodleMood.hello, size: mascotSize);
     final pad = narrow ? 28.0 : 44.0;
     return Container(
       constraints: const BoxConstraints(minHeight: 460),
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: zuro ? tk.marigold : tk.cobaltSoft, borderRadius: BorderRadius.circular(28)),
+      decoration: BoxDecoration(color: folio ? tk.folio : tk.marigoldSoft, borderRadius: BorderRadius.circular(28)),
       child: Stack(
         children: [
           Padding(
@@ -254,12 +254,12 @@ class _AiBlock extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  zuro ? 'Zuro' : 'Pilo', // i18n-ignore
+                  folio ? 'Folio' : 'Doodle', // i18n-ignore
                   style: TkType.display(fontSize: narrow ? 36 : 44, color: fg).copyWith(height: 1.05),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  zuro ? ais.zuroTag : ais.piloTag,
+                  folio ? ais.folioTag : ais.doodleTag,
                   style: TkType.sans(fontSize: 16, fontWeight: FontWeight.w500, color: muted),
                 ),
                 const SizedBox(height: 26),

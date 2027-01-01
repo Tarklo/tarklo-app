@@ -34,16 +34,16 @@ void main() {
         'teacher': {'displayName': 'Ms Iyer'},
       });
       expect(
-        TeacherField.zuroVoiceSpeed
+        TeacherField.folioVoiceSpeed
             .patchFrom(
               s.copyWith(
-                teacher: const TeacherSettings(zuro: TeacherZuroSettings(voiceSpeed: ZuroVoiceSpeed.faster)),
+                teacher: const TeacherSettings(folio: TeacherFolioSettings(voiceSpeed: FolioVoiceSpeed.faster)),
               ),
             )
             .toJson(),
         {
           'teacher': {
-            'zuro': {'voiceSpeed': 'faster'},
+            'folio': {'voiceSpeed': 'faster'},
           },
         },
       );
@@ -124,7 +124,7 @@ void main() {
       await c.start();
       expect(c.state.load, TeacherProfileLoad.ready);
       expect(c.state.settings.teacher.bio, 'Physics, Classes 9 and 10.');
-      expect(c.state.settings.teacher.zuro.draftMarks, isTrue);
+      expect(c.state.settings.teacher.folio.draftMarks, isTrue);
       expect(c.state.settings.teacher.notifications.routeOf(TeacherEvent.weeklySummary), const NotificationRoute(app: false, email: true));
       expect(c.state.settings.teacher.notifications.digestTime, '17:00');
       await c.close();

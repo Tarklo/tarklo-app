@@ -22,7 +22,7 @@ void main() {
       expect(ProfileField.weeklySummary.patchFrom(s).toJson(), {
         'family': {'weeklySummary': false},
       });
-      expect(ProfileField.piloSpeed.patchFrom(s.copyWith(piloSpeed: PiloSpeed.fast)).toJson(), {'piloSpeed': 'fast'});
+      expect(ProfileField.doodleSpeed.patchFrom(s.copyWith(doodleSpeed: DoodleSpeed.fast)).toJson(), {'doodleSpeed': 'fast'});
     });
 
     test('a rollback copies just one field', () {

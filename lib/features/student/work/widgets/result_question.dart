@@ -13,7 +13,7 @@ import '../state/work_text.dart';
 import 'work_header.dart';
 
 /// One marked question for the result: what the student wrote, the marking points met (mint)
-/// and missed (coral), the teacher's comment, and for lost marks Practise with Pilo and Ask about
+/// and missed (coral), the teacher's comment, and for lost marks Practise with Doodle and Ask about
 /// this mark.
 class ResultRow {
   const ResultRow({required this.label, required this.question, this.answer});
@@ -183,7 +183,7 @@ class _ResultQuestionState extends State<ResultQuestion> {
                         label: l.practiseThis,
                         variant: TkButtonVariant.outline,
                         size: TkButtonSize.sm,
-                        onPressed: () => context.go('/student/pilo/question?assignment=${d.id}&question=${q.id}&mode=chat'),
+                        onPressed: () => context.go('/student/doodle/question?assignment=${d.id}&question=${q.id}&mode=chat'),
                       ),
                       if (query?.sent != true)
                         TkButton(

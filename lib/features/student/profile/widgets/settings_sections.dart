@@ -131,11 +131,11 @@ class PrivacySection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SavingSwitch(
-            field: ProfileField.teachersSeePiloChats,
+            field: ProfileField.teachersSeeDoodleChats,
             label: f.teacherChats,
-            help: p.teachersSeePiloChats ? f.teacherChatsOn : f.teacherChatsOff,
-            value: p.teachersSeePiloChats,
-            apply: (s, v) => s.copyWith(privacy: s.privacy.copyWith(teachersSeePiloChats: v)),
+            help: p.teachersSeeDoodleChats ? f.teacherChatsOn : f.teacherChatsOff,
+            value: p.teachersSeeDoodleChats,
+            apply: (s, v) => s.copyWith(privacy: s.privacy.copyWith(teachersSeeDoodleChats: v)),
           ),
           const RowRule(),
           SavingSwitch(
@@ -148,10 +148,10 @@ class PrivacySection extends StatelessWidget {
           const SizedBox(height: 12),
           LayoutBuilder(
             builder: (context, c) {
-              final teachers = _Sees(title: l.teachers, lines: [l.answers, l.doubts, p.teachersSeePiloChats ? l.chats : l.time, l.attendance]);
+              final teachers = _Sees(title: l.teachers, lines: [l.answers, l.doubts, p.teachersSeeDoodleChats ? l.chats : l.time, l.attendance]);
               final you = _Sees(
                 title: l.you,
-                lines: [if (!p.teachersSeePiloChats) l.yourChats, l.yourData],
+                lines: [if (!p.teachersSeeDoodleChats) l.yourChats, l.yourData],
                 then: _Sees(title: l.classmates, lines: [p.classmatesSeeFullName ? l.fullName : l.chosenName]),
               );
               if (c.maxWidth < 520) {

@@ -8,7 +8,7 @@ topic, so a screen's words are in a few short files instead of one long one.
 lib/i18n/
   en/                     English is the base language
     auth/                 the sign-in screen
-      hero.json           the tagline and the Zuro / Pilo captions
+      hero.json           the tagline and the Folio / Doodle captions
       form.json           headings, tabs, field labels, buttons
       errors.json         every error line
       legal.json          "By continuing you agree to…"
@@ -69,7 +69,7 @@ A language that lacks a line shows the English one, so a page can be translated 
 placeholders, tooltips, `semanticLabel`s (screen readers), toasts and snackbars, dialogs, empty and
 error states, the text on an enum (`QuestionType.label`), counts ("3 questions"), and phrases built
 in code ("Due Thursday"). **What is not:** things that come from the server or the teacher (names,
-class and bank titles, question text), the brand names Tarklo, Zuro and Pilo, wire values, route
+class and bank titles, question text), the brand names Tarklo, Folio and Doodle, wire values, route
 paths, keys, units and symbols (Ω, V, %), and log or error text no one sees.
 
 **Where it goes.** One folder per page under each language, small files per topic:
@@ -113,7 +113,7 @@ OTP, email) in Latin letters. Keep every `{placeholder}` exactly. Every language
 
 - No exclamation marks, in any language (a test checks).
 - Keep subject words (quadratic equation, refraction) in English, as classrooms do.
-- Keep the product names Tarklo, Zuro and Pilo in Latin letters.
+- Keep the product names Tarklo, Folio and Doodle in Latin letters.
 
 ## Status
 
@@ -124,6 +124,6 @@ the sign-in and profile pages. What is deliberately left in English:
 - The PDF exports (papers, reports): the PDF library's built-in fonts cannot draw Devanagari or
   Tamil. Spreadsheet exports are translated.
 - What the server and people provide: names, class and bank titles, question text, what a student
-  types, and what Zuro and Pilo answer (they answer in the language of the person asking).
-- Brand names (Tarklo, Zuro, Pilo) and units and symbols.
+  types, and what Folio and Doodle answer (they answer in the language of the person asking).
+- Brand names (Tarklo, Folio, Doodle) and units and symbols.
 - Text the app saves to the server as data (for example a paper's default section name).

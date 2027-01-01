@@ -9,7 +9,7 @@ import 'package:tarklo/features/student/progress/student_progress_page.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../pilo_home/language_check.dart';
+import '../doodle_home/language_check.dart';
 import 'progress_fakes.dart';
 
 Future<void> _pump(WidgetTester tester, Size size, {Map<String, Handler>? routes}) async {
@@ -108,7 +108,7 @@ void main() {
           expect(find.text(l.family.title), findsOneWidget);
           expect(find.text(l.family.weekly), findsOneWidget);
           expect(find.text('My progress'), findsNothing);
-          expect(find.text('Practise with Pilo'), findsNothing);
+          expect(find.text('Practise with Doodle'), findsNothing);
         });
         expect(problems, isEmpty);
       });

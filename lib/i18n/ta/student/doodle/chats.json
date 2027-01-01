@@ -1,0 +1,12 @@
+{
+  "empty": "இன்னும் உரையாடல்கள் இல்லை. நீங்கள் Doodle-இடம் கேட்பது இங்கே தெரியும்.",
+  "newChat": "புதிய உரையாடல்",
+  "groups": {
+    "today": "இன்று",
+    "yesterday": "நேற்று",
+    "earlier": "முன்பு"
+  },
+  "untitledVoice": "Doodle உடன் பேச்சு",
+  "untitledChat": "Doodle உடன் உரையாடல்",
+  "talkWhen": "பேச்சு · {when}"
+}

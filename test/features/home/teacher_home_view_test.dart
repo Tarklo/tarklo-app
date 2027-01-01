@@ -31,7 +31,7 @@ Future<GoRouter> pumpHome(WidgetTester tester, Future<ResponseBody> Function(Req
         ),
       ),
       GoRoute(path: '/classes', builder: (_, _) => landing('classes')),
-      GoRoute(path: '/zuro', builder: (_, _) => landing('zuro')),
+      GoRoute(path: '/folio', builder: (_, _) => landing('folio')),
       GoRoute(path: '/reports', builder: (_, _) => landing('reports')),
       GoRoute(path: '/doubts', builder: (_, _) => landing('doubts')),
       GoRoute(path: '/assignments/new', builder: (_, _) => landing('new work')),
@@ -85,13 +85,13 @@ void main() {
       await tester.pump(const Duration(seconds: 7));
     });
 
-    testWidgets('a suggestion, or a typed question, opens a new Zuro chat with it', (tester) async {
+    testWidgets('a suggestion, or a typed question, opens a new Folio chat with it', (tester) async {
       final router = await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
-      expect(find.byType(ZuroNotConnected), findsNothing);
+      expect(find.byType(FolioNotConnected), findsNothing);
       await tester.tap(find.text('A 10-minute recap on the lens formula for 9 A'));
       await tester.pumpAndSettle();
       final uri = router.routerDelegate.currentConfiguration.uri;
-      expect(uri.path, '/zuro');
+      expect(uri.path, '/folio');
       expect(uri.queryParameters['ask'], 'A 10-minute recap on the lens formula for 9 A');
 
       router.go('/home');
@@ -102,14 +102,14 @@ void main() {
       expect(router.routerDelegate.currentConfiguration.uri.queryParameters['ask'], 'A worksheet on refraction');
     });
 
-    testWidgets('Open Zuro goes to Zuro', (tester) async {
+    testWidgets('Open Folio goes to Folio', (tester) async {
       final router = await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
-      await tester.tap(find.text('Open Zuro'));
+      await tester.tap(find.text('Open Folio'));
       await tester.pumpAndSettle();
-      expect(router.routerDelegate.currentConfiguration.uri.toString(), '/zuro');
+      expect(router.routerDelegate.currentConfiguration.uri.toString(), '/folio');
     });
 
-    testWidgets('Doubts from Pilo names the question and opens Doubts', (tester) async {
+    testWidgets('Doubts from Doodle names the question and opens Doubts', (tester) async {
       final router = await pumpHome(tester, (_) async => jsonBody(busyDayJson()));
       expect(find.text('6 students in 10 B asked about Q3'), findsOneWidget);
       expect(find.text('Aarav, Sana, Dev, Ishaan'), findsOneWidget);
@@ -148,7 +148,7 @@ void main() {
     final router = await pumpHome(tester, (_) async => jsonBody(newTeacherJson()));
     expect(find.text('Start with your first class.'), findsOneWidget);
     expect(find.text('Mark 9 written answers'), findsNothing);
-    expect(find.byType(ZuroNotConnected), findsNothing);
+    expect(find.byType(FolioNotConnected), findsNothing);
     await tester.tap(find.text('Create a class'));
     await tester.pumpAndSettle();
     expect(router.routerDelegate.currentConfiguration.uri.toString(), '/classes');

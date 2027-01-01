@@ -53,7 +53,7 @@ class _PapersPageState extends State<PapersPage> implements PaperActions {
   void _closeNew() => setState(() => _newOpen = false);
 
   Future<void> _create(NewPaperValues v) async {
-    final paper = await _cubit.create(title: v.title, classLabel: v.classLabel, durationMinutes: v.durationMinutes, targetMarks: v.targetMarks, zuroDraft: v.zuroDraft);
+    final paper = await _cubit.create(title: v.title, classLabel: v.classLabel, durationMinutes: v.durationMinutes, targetMarks: v.targetMarks, folioDraft: v.folioDraft);
     if (paper == null || !mounted) return;
     setState(() => _newOpen = false);
     context.go('/papers?paper=${paper.id}');

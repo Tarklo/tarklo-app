@@ -36,7 +36,7 @@ void main() {
         for (final s in DoubtStatus.values) doubtStatus(s).label,
         primaryActionFor(
           StudentAssignment.fromJson(homeworkJson(id: 11, title: 'Ohm', status: 'in_progress', answered: 2)),
-          const ResumePoint(assignmentId: 11, piloHints: true, questionId: 103, position: 3),
+          const ResumePoint(assignmentId: 11, doodleHints: true, questionId: 103, position: 3),
         ).label,
         homeworkMeta(
           StudentAssignment.fromJson(homeworkJson(id: 11, title: 'Ohm', status: 'in_progress', answered: 2)),
@@ -57,7 +57,7 @@ void main() {
           expect(find.text(l.homework.continueQ(n: 3)), findsOneWidget);
           expect(find.text(l.marked.seeFeedback), findsOneWidget);
           expect(find.text(l.posts.title), findsOneWidget);
-          expect(find.text(l.pilo.title), findsOneWidget);
+          expect(find.text(l.doodle.title), findsOneWidget);
           expect(find.text(l.timetable.title), findsOneWidget);
           expect(find.text(l.doubts.title), findsOneWidget);
           expect(find.text(l.week.title), findsOneWidget);

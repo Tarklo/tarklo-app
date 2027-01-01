@@ -81,7 +81,7 @@ void main() {
       const d = AssignmentDraft();
       expect(optionsLine(d), 'Late work accepted · shuffled for each student · answers shown after it closes');
       expect(optionsLine(d.copyWith(allowLate: false, shuffle: false, showAnswers: false)), 'None');
-      expect(optionsLine(d.copyWith(allowLate: false, shuffle: false, piloHints: true, showAnswers: false)), 'Pilo hints on');
+      expect(optionsLine(d.copyWith(allowLate: false, shuffle: false, doodleHints: true, showAnswers: false)), 'Doodle hints on');
     });
 
     test('dates in teacher and student voice', () {
@@ -100,14 +100,14 @@ void main() {
       title: ' Lens practice ',
       instructions: '  ',
       sourcePaperId: 5,
-      piloHints: true,
+      doodleHints: true,
     );
     final json = d.toInput(assign: true).toJson();
     expect(json['classIds'], [3, 4]);
     expect(json['title'], 'Lens practice');
     expect(json.containsKey('instructions'), isFalse);
     expect(json['status'], 'assigned');
-    expect(json['piloHints'], isTrue);
+    expect(json['doodleHints'], isTrue);
     expect(json['sourcePaperId'], 5);
     expect(json['dueAt'], DateTime(2026, 11, 27, 23, 59).toUtc().toIso8601String());
     expect(json['questions'], [
@@ -149,6 +149,6 @@ void main() {
     expect(lateError(ok), isNull);
     expect(ok.lateUntil, DateTime(2026, 11, 28, 23, 59));
     expect(ok.copyWith(allowLate: false).lateUntil, isNull);
-    expect(kindHelp(AssignmentKind.test), "Pilo's hints start off for a test.");
+    expect(kindHelp(AssignmentKind.test), "Doodle's hints start off for a test.");
   });
 }

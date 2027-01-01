@@ -67,7 +67,7 @@ Future<ResponseBody> Function(RequestOptions) server({bool classesFail = false, 
     return jsonBody({
       ...row,
       'instructions': id == 13 ? 'One sitting, about 30 minutes.' : 'Show every step.',
-      'piloHints': id != 13,
+      'doodleHints': id != 13,
       'questions': [],
       'submission': null,
       'answerKey': [],
@@ -237,7 +237,7 @@ void main() {
       await cubit.load();
       await Future.wait([cubit.loadDetail(13), cubit.loadDetail(13)]);
       await cubit.loadDetail(13);
-      expect(cubit.state.details[13]!.piloHints, isFalse);
+      expect(cubit.state.details[13]!.doodleHints, isFalse);
       expect(adapter.requests.where((r) => r.path == '/me/assignments/13'), hasLength(1));
       await cubit.close();
     });
@@ -277,7 +277,7 @@ void main() {
         expect(find.text('LATER'), findsOneWidget);
         expect(find.text('2 of 5 done'), findsWidgets);
         expect(find.text('Continue'), findsOneWidget);
-        expect(find.text('Pilo can help with hints on this. It won’t give answers.'), findsOneWidget);
+        expect(find.text('Doodle can help with hints on this. It won’t give answers.'), findsOneWidget);
         expect(find.textContaining('overdue', findRichText: true), findsNothing);
       });
     }
@@ -290,7 +290,7 @@ void main() {
       await settle(tester);
       expect(adapter.requests.map((r) => r.path), contains('/me/assignments/13'));
       expect(find.text('Start test'), findsOneWidget);
-      expect(find.text('Pilo is off for this test.'), findsOneWidget);
+      expect(find.text('Doodle is off for this test.'), findsOneWidget);
       expect(find.text('One sitting, about 30 minutes.'), findsOneWidget);
       await tester.tap(find.text('Start test'));
       await tester.pumpAndSettle();

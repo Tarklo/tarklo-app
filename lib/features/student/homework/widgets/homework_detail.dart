@@ -11,7 +11,7 @@ import '../state/homework_logic.dart';
 import '../state/homework_text.dart';
 import 'homework_parts.dart';
 
-/// The chosen piece of homework: what it is, the teacher's words, whether Pilo can help, and what
+/// The chosen piece of homework: what it is, the teacher's words, whether Doodle can help, and what
 /// the student can do next. Missed work offers "Do it now" while late work is accepted, and
 /// "Ask for more time" as a short message to the teacher, written in a step inside the panel.
 class HomeworkDetail extends StatefulWidget {
@@ -130,7 +130,7 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
               const SizedBox(height: 14),
               _Facts(item: item, now: widget.now),
               ..._notes(context, detail),
-              ?_pilo(context, detail),
+              ?_doodle(context, detail),
               if (state.detailFailed.contains(item.id)) _detailFailed(context),
               const SizedBox(height: 16),
               _actions(context, asked),
@@ -181,12 +181,12 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
   }
 
   /// Only for work still to do, once the detail says whether hints are on.
-  Widget? _pilo(BuildContext context, StudentAssignmentDetail? detail) {
+  Widget? _doodle(BuildContext context, StudentAssignmentDetail? detail) {
     if (tabOf(widget.item) != HomeworkTab.todo || detail == null) return null;
     final tk = context.tk;
-    final on = detail.piloHints;
+    final on = detail.doodleHints;
     final l = context.t.student.homework.detail.notes;
-    final text = on ? l.piloOn : (widget.item.kind == AssignmentKind.test ? l.piloOffTest : l.piloOff);
+    final text = on ? l.doodleOn : (widget.item.kind == AssignmentKind.test ? l.doodleOffTest : l.doodleOff);
     return Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Container(
@@ -194,7 +194,7 @@ class _HomeworkDetailState extends State<HomeworkDetail> {
         decoration: BoxDecoration(color: on ? tk.marigoldSoft : tk.paperSunk, borderRadius: BorderRadius.circular(12)),
         child: Row(
           children: [
-            if (on) const PiloMascot(size: 22) else Icon(LucideIcons.lock, size: 16, color: tk.inkMuted),
+            if (on) const DoodleMascot(size: 22) else Icon(LucideIcons.lock, size: 16, color: tk.inkMuted),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

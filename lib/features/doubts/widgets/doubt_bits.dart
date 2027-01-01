@@ -4,14 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../i18n/app_locale.dart';
 import '../../../ui/ui.dart';
 
-/// An outline pill with Zuro's spark, for actions only Zuro can take ("Draft with Zuro").
-class ZuroActionButton extends StatelessWidget {
-  const ZuroActionButton({super.key, required this.label, this.onPressed, this.busy = false, this.busyLabel});
+/// An outline pill with Folio's spark, for actions only Folio can take ("Draft with Folio").
+class FolioActionButton extends StatelessWidget {
+  const FolioActionButton({super.key, required this.label, this.onPressed, this.busy = false, this.busyLabel});
 
   final String label;
   final VoidCallback? onPressed;
 
-  /// Zuro is working: a spinner and [busyLabel], and no second press.
+  /// Folio is working: a spinner and [busyLabel], and no second press.
   final bool busy;
   final String? busyLabel;
 
@@ -41,7 +41,7 @@ class ZuroActionButton extends StatelessWidget {
                 height: 22,
                 child: Padding(
                   padding: const EdgeInsets.all(3),
-                  child: CircularProgressIndicator(strokeWidth: 2, color: tk.marigoldInk),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: tk.folioInk),
                 ),
               )
             else
@@ -62,7 +62,7 @@ class ZuroActionButton extends StatelessWidget {
   }
 }
 
-/// A quiet pill on the marigold Zuro block ("Hear it"): a dark tint that deepens on hover.
+/// A quiet pill on the Folio block ("Hear it"): a dark tint that deepens on hover.
 class BlockButton extends StatelessWidget {
   const BlockButton({super.key, required this.label, required this.icon, this.onPressed});
 
@@ -81,17 +81,17 @@ class BlockButton extends StatelessWidget {
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
-          color: tk.onMarigold.withValues(alpha: s.hovered ? .18 : .1),
+          color: tk.onFolio.withValues(alpha: s.hovered ? .18 : .1),
           borderRadius: BorderRadius.circular(TkSize.radiusPill),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18, color: tk.onMarigold),
+            Icon(icon, size: 18, color: tk.onFolio),
             const SizedBox(width: 8),
             Text(
               label,
-              style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.onMarigold),
+              style: TkType.sans(fontSize: 14, fontWeight: FontWeight.w600, color: tk.onFolio),
             ),
           ],
         ),

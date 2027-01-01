@@ -3,8 +3,8 @@ import 'paper_logic.dart';
 
 enum LoadStatus { loading, error, loaded }
 
-/// Which honest Zuro line the detail is showing after an AI-only action was used.
-enum ZuroNote { none, draft, setB }
+/// Which honest Folio line the detail is showing after an AI-only action was used.
+enum FolioNote { none, draft, setB }
 
 /// A question taken out of a section, kept so Undo can put it back where it was.
 class RemovedQuestion {
@@ -36,7 +36,7 @@ class PapersState {
     this.downloaded = false,
     this.downloadError,
     this.makingSetB = false,
-    this.zuroNote = ZuroNote.none,
+    this.folioNote = FolioNote.none,
     this.creating = false,
     this.createError,
     this.deleting = false,
@@ -68,7 +68,7 @@ class PapersState {
   final bool downloaded;
   final String? downloadError;
   final bool makingSetB;
-  final ZuroNote zuroNote;
+  final FolioNote folioNote;
 
   /// The New paper step.
   final bool creating;
@@ -95,7 +95,7 @@ class PapersState {
     bool? downloaded,
     Object? downloadError = _keep,
     bool? makingSetB,
-    ZuroNote? zuroNote,
+    FolioNote? folioNote,
     bool? creating,
     Object? createError = _keep,
     bool? deleting,
@@ -116,7 +116,7 @@ class PapersState {
     downloaded: downloaded ?? this.downloaded,
     downloadError: identical(downloadError, _keep) ? this.downloadError : downloadError as String?,
     makingSetB: makingSetB ?? this.makingSetB,
-    zuroNote: zuroNote ?? this.zuroNote,
+    folioNote: folioNote ?? this.folioNote,
     creating: creating ?? this.creating,
     createError: identical(createError, _keep) ? this.createError : createError as String?,
     deleting: deleting ?? this.deleting,

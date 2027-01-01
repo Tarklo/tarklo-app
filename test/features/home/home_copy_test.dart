@@ -80,14 +80,14 @@ void main() {
     });
   });
 
-  group('Zuro', () {
+  group('Folio', () {
     test('question by time of day', () {
-      expect(zuroQuestion(DayPart.evening), 'What should we make tonight?');
-      expect(zuroQuestion(DayPart.morning), 'What should we make today?');
+      expect(folioQuestion(DayPart.evening), 'What should we make tonight?');
+      expect(folioQuestion(DayPart.morning), 'What should we make today?');
     });
 
     test('suggestions come from the day first', () {
-      expect(zuroSuggestions(homeFrom(busyDayJson())), [
+      expect(folioSuggestions(homeFrom(busyDayJson())), [
         'A 10-minute recap on the lens formula for 9 A',
         "Feedback drafts for Ohm's law practice set",
         'A warm-up quiz for Refraction, part 2',
@@ -95,7 +95,7 @@ void main() {
     });
 
     test('a quiet day still offers three', () {
-      expect(zuroSuggestions(homeFrom(quietDayJson())), ['A 10-question practice set', 'A unit test from my banks', 'Report cards for a class']);
+      expect(folioSuggestions(homeFrom(quietDayJson())), ['A 10-question practice set', 'A unit test from my banks', 'Report cards for a class']);
     });
   });
 
@@ -115,7 +115,7 @@ void main() {
     });
   });
 
-  group('doubts from Pilo', () {
+  group('doubts from Doodle', () {
     final d = homeFrom(busyDayJson()).doubts;
 
     test('headline, names and meter label from the top question', () {

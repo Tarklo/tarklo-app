@@ -112,8 +112,8 @@ class MarkingState {
   );
 }
 
-/// The "Mark with Zuro" drawer: pick a question, mark each written answer against its points.
-/// Zuro's suggestions are not connected yet, so every mark is the teacher's.
+/// The "Mark with Folio" drawer: pick a question, mark each written answer against its points.
+/// Folio's suggestions are not connected yet, so every mark is the teacher's.
 class MarkingCubit extends Cubit<MarkingState> {
   MarkingCubit({required this.assignmentId, TarkloApi? api, this.successHold = const Duration(milliseconds: 1600)}) : _api = api ?? TarkloApi.instance, super(const MarkingState());
 

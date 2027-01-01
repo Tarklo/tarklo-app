@@ -55,15 +55,15 @@ void main() {
                 const TkDifficulty('Hard'),
                 const TkDifficulty('extreme'),
                 TkRemovableChip(label: 'Optics', onRemove: () {}),
-                const ZuroNotConnected(),
-                const PiloNotConnected(),
+                const FolioNotConnected(),
+                const DoodleNotConnected(),
               ],
             ),
           );
           expect(find.text(l.common.ui.tryAgain), findsOneWidget);
           expect(find.text(l.common.ui.soon), findsOneWidget);
-          expect(find.text(l.common.ui.zuroNotConnected), findsOneWidget);
-          expect(find.text(l.common.ui.piloNotConnected), findsOneWidget);
+          expect(find.text(l.common.ui.folioNotConnected), findsOneWidget);
+          expect(find.text(l.common.ui.doodleNotConnected), findsOneWidget);
           expect(find.text(l.common.enums.difficulty.easy), findsOneWidget);
           expect(find.text(l.common.enums.difficulty.hard), findsOneWidget);
           expect(find.text('Extreme'), findsOneWidget, reason: 'a word the kit does not know is shown as it came');
@@ -85,7 +85,7 @@ void main() {
               children: [
                 TkSoonPill(label: 'Later'),
                 TkSearchField(hint: 'Find a bank'),
-                ZuroNotConnected(message: 'Not today'),
+                FolioNotConnected(message: 'Not today'),
               ],
             ),
           );
@@ -166,15 +166,15 @@ void main() {
           TkErrorState(message: 'm'),
           TkSoonPill(),
           TkSearchField(),
-          ZuroNotConnected(),
-          PiloNotConnected(),
+          FolioNotConnected(),
+          DoodleNotConnected(),
         ],
       ),
     );
     expect(find.text('Soon'), findsOneWidget);
     expect(find.text('Search'), findsOneWidget);
-    expect(find.text("Zuro isn't connected yet. This will work once the Zuro service is live."), findsOneWidget);
-    expect(find.text("Pilo isn't connected yet. Your teacher can still help: ask them from Doubts."), findsOneWidget);
+    expect(find.text("Folio isn't connected yet. This will work once the Folio service is live."), findsOneWidget);
+    expect(find.text("Doodle isn't connected yet. Your teacher can still help: ask them from Doubts."), findsOneWidget);
   });
 
   testWidgets('the icon-only menu button keeps its label while the language changes', (tester) async {

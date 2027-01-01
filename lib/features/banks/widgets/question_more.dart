@@ -7,7 +7,7 @@ import '../state/bank_logic.dart';
 import '../state/question_inputs.dart';
 import 'bits.dart';
 
-/// The opened part of a card: variables, marking points or the answer, and a word on what Zuro
+/// The opened part of a card: variables, marking points or the answer, and a word on what Folio
 /// can do with it. Two columns when there is room.
 class QuestionMore extends StatelessWidget {
   const QuestionMore({super.key, required this.q, this.details, this.loading = false, this.failed = false, required this.onRetry});

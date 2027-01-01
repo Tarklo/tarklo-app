@@ -7,7 +7,7 @@ import 'package:tarklo/api/api.dart';
 import 'package:tarklo/api/stream/sse.dart';
 import 'package:tarklo/api/stream/sse_transport.dart';
 
-import '../features/zuro/zuro_fakes.dart';
+import '../features/folio/folio_fakes.dart';
 
 List<SseEvent> parseAll(Iterable<String> chunks) {
   final p = SseParser();
@@ -65,10 +65,10 @@ void main() {
   });
 
   group('streaming through Dio', () {
-    Dio dioWith(ZuroFakeServer server) => Dio(BaseOptions(baseUrl: 'http://test/api/v1', validateStatus: (s) => s != null && s < 500))..httpClientAdapter = server;
+    Dio dioWith(FolioFakeServer server) => Dio(BaseOptions(baseUrl: 'http://test/api/v1', validateStatus: (s) => s != null && s < 500))..httpClientAdapter = server;
 
     test('events arrive one by one, as the server writes them', () async {
-      final server = ZuroFakeServer()
+      final server = FolioFakeServer()
         ..on(
           'POST /x',
           (_) => sseBody([sse('token', {'text': 'a'}), sse('token', {'text': 'b'}), ': ping\n\n', sse('done', {})], gap: const Duration(milliseconds: 20)),
@@ -87,12 +87,12 @@ void main() {
     });
 
     test('an error status before any event throws with the status', () async {
-      final server = ZuroFakeServer()..on('POST /x', (_) => const FakeFailure(403));
+      final server = FolioFakeServer()..on('POST /x', (_) => const FakeFailure(403));
       expect(DioSseTransport(dioWith(server)).post('/x', null).toList(), throwsA(isA<SseHttpException>().having((e) => e.statusCode, 'status', 403)));
     });
 
     test('no connection is the usual offline ApiException', () async {
-      final server = ZuroFakeServer()..on('POST /x', (_) => const FakeFailure(0));
+      final server = FolioFakeServer()..on('POST /x', (_) => const FakeFailure(0));
       expect(DioSseTransport(dioWith(server)).post('/x', null).toList(), throwsA(isA<ApiException>()));
     });
 
@@ -106,7 +106,7 @@ void main() {
         }
       }
 
-      final server = ZuroFakeServer()..on('POST /x', (_) => ResponseBody(body(), 200));
+      final server = FolioFakeServer()..on('POST /x', (_) => ResponseBody(body(), 200));
       final first = await DioSseTransport(dioWith(server)).post('/x', null).first;
       expect(first.json['text'], '0');
       await Future<void>.delayed(const Duration(milliseconds: 60));
@@ -124,7 +124,7 @@ void main() {
         SseEvent('needs_confirmation', jsonEncode({'actionId': 'a1', 'readBack': 'Release the test?'})),
         SseEvent('escalation', jsonEncode({'summary': 'Ask Ms Iyer'})),
         SseEvent('something_new', '{}'),
-        SseEvent('done', jsonEncode({'id': 2, 'role': 'zuro', 'text': 'Hello', 'createdAt': '2026-11-29T10:00:01Z'})),
+        SseEvent('done', jsonEncode({'id': 2, 'role': 'folio', 'text': 'Hello', 'createdAt': '2026-11-29T10:00:01Z'})),
         SseEvent('error', jsonEncode({'code': 'ai_unavailable'})),
       ]);
       final events = await typedChatStream(raw, ChatMessage.fromJson).toList();

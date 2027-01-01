@@ -17,8 +17,11 @@ enum TkButtonVariant {
   /// Danger text on paper, for destructive confirmations.
   danger,
 
-  /// Ink fill on a coloured block (e.g. inside the marigold Zuro block).
+  /// Ink fill on a coloured block.
   ink,
+
+  /// `on-folio` fill, for buttons inside a solid Folio block, where cobalt would vanish.
+  onFolio,
 }
 
 enum TkButtonSize { md, sm }
@@ -85,6 +88,10 @@ class TkButton extends StatelessWidget {
             bg = s.hovered ? tk.dangerSoft : tk.paperRaised;
             fg = tk.danger;
             border = tk.danger.withValues(alpha: .5);
+          case TkButtonVariant.onFolio:
+            bg = s.hovered ? tk.onFolio.withValues(alpha: .88) : tk.onFolio;
+            fg = tk.folio;
+            border = Colors.transparent;
           case TkButtonVariant.ink:
             bg = s.hovered ? tk.ink.withValues(alpha: .88) : tk.ink;
             fg = tk.paper;

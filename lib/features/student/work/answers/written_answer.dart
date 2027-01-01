@@ -16,7 +16,7 @@ class WrittenAnswer extends StatefulWidget {
   final ValueChanged<Json> onChanged;
   final bool readOnly;
 
-  /// A shorter box (group parts, the Pilo page).
+  /// A shorter box (group parts, the Doodle page).
   final bool compact;
 
   @override

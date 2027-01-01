@@ -9,7 +9,7 @@ import 'package:tarklo/features/landing/widgets/scripted_chat.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 import 'package:tarklo/ui/ui.dart';
 
-import '../zuro/language_helpers.dart' show problemsIn;
+import '../folio/language_helpers.dart' show problemsIn;
 
 Widget _app({bool reduced = false, bool evening = false}) {
   final router = GoRouter(
@@ -170,35 +170,35 @@ void main() {
     expect(LocaleSettings.currentLocale, AppLocale.en);
   });
 
-  _landingTest('the switch shows Zuro to teachers and Pilo to students, never both', (tester) async {
+  _landingTest('the switch shows Folio to teachers and Doodle to students, never both', (tester) async {
     await _open(tester, const Size(1440, 900));
     await _bringToMiddle(tester, find.text(_en.audience.student));
-    expect(find.text(_en.ais.zuroTag), findsOneWidget);
-    expect(find.text(_en.ais.piloTag), findsNothing);
+    expect(find.text(_en.ais.folioTag), findsOneWidget);
+    expect(find.text(_en.ais.doodleTag), findsNothing);
 
     await tester.tap(find.text(_en.audience.student));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(_en.ais.piloTag), findsOneWidget);
-    expect(find.text(_en.ais.zuroTag), findsNothing);
-    expect(find.text(piloChat.first.text), findsOneWidget);
-    expect(find.text(zuroChat.first.text), findsNothing);
+    expect(find.text(_en.ais.doodleTag), findsOneWidget);
+    expect(find.text(_en.ais.folioTag), findsNothing);
+    expect(find.text(doodleChat.first.text), findsOneWidget);
+    expect(find.text(folioChat.first.text), findsNothing);
   });
 
-  _landingTest('tapping an answer opens Pilo\'s reply', (tester) async {
+  _landingTest('tapping an answer opens Doodle\'s reply', (tester) async {
     await _open(tester, const Size(1280, 800));
     final right = studentOptions.firstWhere((o) => o.correct);
     final wrong = studentOptions.firstWhere((o) => o.answer == '24 V');
     await _bringToMiddle(tester, find.text(right.answer));
-    expect(find.text(piloReplyFor(right)), findsNothing);
+    expect(find.text(doodleReplyFor(right)), findsNothing);
 
     await tester.tap(find.text(wrong.answer));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text(piloReplyFor(wrong)), findsOneWidget);
+    expect(find.text(doodleReplyFor(wrong)), findsOneWidget);
 
     await tester.tap(find.text(right.answer));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text(piloReplyFor(right)), findsOneWidget);
+    expect(find.text(doodleReplyFor(right)), findsOneWidget);
   });
 
   _landingTest('builds with reduced motion and in the Evening theme', (tester) async {
@@ -208,7 +208,7 @@ void main() {
   });
 
   _landingTest('a scripted chat plays once on the wireframe schedule', (tester) async {
-    final playback = ChatPlayback(() => zuroChat);
+    final playback = ChatPlayback(() => folioChat);
     addTearDown(playback.dispose);
     playback.play(reduced: false);
     await tester.pump(const Duration(milliseconds: 200));
@@ -218,10 +218,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 900));
     expect((playback.visible, playback.typingAt), (2, null));
     await tester.pump(const Duration(seconds: 3));
-    expect(playback.visible, zuroChat.length);
+    expect(playback.visible, folioChat.length);
     playback.play(reduced: false); // a second play does nothing
     await tester.pump(const Duration(seconds: 1));
-    expect(playback.visible, zuroChat.length);
+    expect(playback.visible, folioChat.length);
   });
 
   for (final lang in const [AppLocale.hi, AppLocale.mr, AppLocale.ta]) {
@@ -234,24 +234,24 @@ void main() {
         final problems = await problemsIn(() async {
           await _open(tester, size);
           expect(find.textContaining(l.hero.headlineMark), findsWidgets);
-          // The hero desk: its progress pill and Zuro's offer, with the sheet's question around the values.
+          // The hero desk: its progress pill and Folio's offer, with the sheet's question around the values.
           expect(find.text(l.desk.progress.title), findsOneWidget);
-          expect(find.text(l.desk.zuro.line), findsOneWidget);
-          expect(find.text(l.desk.zuro.chips.first), findsOneWidget);
-          expect(find.text(l.desk.pilo.line), findsOneWidget);
+          expect(find.text(l.desk.folio.line), findsOneWidget);
+          expect(find.text(l.desk.folio.chips.first), findsOneWidget);
+          expect(find.text(l.desk.doodle.line), findsOneWidget);
           expect(find.text('Keep all'), findsNothing);
 
-          // Zuro's chat (teachers), then Pilo's (students).
+          // Folio's chat (teachers), then Doodle's (students).
           await _bringToMiddle(tester, find.text(l.audience.student));
           expect(find.text(l.audience.teacher), findsOneWidget);
-          expect(find.text(l.chats.zuro.ask), findsOneWidget);
-          expect(find.text(l.chats.zuro.context), findsOneWidget);
+          expect(find.text(l.chats.folio.ask), findsOneWidget);
+          expect(find.text(l.chats.folio.context), findsOneWidget);
           await tester.tap(find.text(l.audience.student));
           await tester.pump();
           await tester.pump(const Duration(seconds: 1));
-          expect(find.text(l.chats.pilo.stuck), findsOneWidget);
-          expect(find.text(l.chats.pilo.values), findsOneWidget);
-          expect(find.text(l.chats.zuro.ask), findsNothing);
+          expect(find.text(l.chats.doodle.stuck), findsOneWidget);
+          expect(find.text(l.chats.doodle.values), findsOneWidget);
+          expect(find.text(l.chats.folio.ask), findsNothing);
 
           // The feature blocks.
           await _bringToMiddle(tester, find.text(l.bento.banks.title));
@@ -263,7 +263,7 @@ void main() {
           expect(find.text(l.bento.reports.title), findsOneWidget);
           expect(find.textContaining(l.bento.plans.topics.first, findRichText: true), findsWidgets);
 
-          // The student question and Pilo's reply to a tapped answer.
+          // The student question and Doodle's reply to a tapped answer.
           await _bringToMiddle(tester, find.text(studentOptions.first.answer));
           expect(find.text(l.studentDemo.place), findsOneWidget);
           await tester.tap(find.text(studentOptions.first.answer));

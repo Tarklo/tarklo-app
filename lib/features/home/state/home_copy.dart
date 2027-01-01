@@ -97,19 +97,19 @@ String nextUpWaiting(NextUp n) => n.toMark <= 0 ? '' : t.home.nextUp.waiting(n: 
 /// The marking screen for this batch.
 String markingRoute(NextUp n) => '/classes?class=${n.classId}&tab=assignments&assignment=${n.assignmentId}';
 
-// ---- Zuro ----
+// ---- Folio ----
 
-String zuroQuestion(DayPart part) => part == DayPart.evening ? t.home.zuro.questionTonight : t.home.zuro.questionToday;
+String folioQuestion(DayPart part) => part == DayPart.evening ? t.home.folio.questionTonight : t.home.folio.questionToday;
 
-/// Up to three things to ask Zuro, drawn from the teacher's own day, then sensible defaults.
-List<String> zuroSuggestions(HomeToday today) {
+/// Up to three things to ask Folio, drawn from the teacher's own day, then sensible defaults.
+List<String> folioSuggestions(HomeToday today) {
   final out = <String>[];
   void add(String s) {
     final line = s.trim();
     if (line.isNotEmpty && !out.contains(line)) out.add(line);
   }
 
-  final z = t.home.zuro.suggest;
+  final z = t.home.folio.suggest;
   final needs = today.needsYou;
   if (needs != null && needs.chapter.trim().isNotEmpty) {
     add(needs.className.trim().isEmpty ? z.recap(chapter: needs.chapter.trim()) : z.recapFor(chapter: needs.chapter.trim(), className: needs.className.trim()));
@@ -146,7 +146,7 @@ String tomorrowHeadline(List<Session> sessions) {
 /// "10 B · Physics".
 String sessionLabel(Session s) => [s.className.trim(), s.subject.trim()].where((x) => x.isNotEmpty).join(' · ');
 
-// ---- Doubts from Pilo ----
+// ---- Doubts from Doodle ----
 
 /// "6 students in 10 B asked about Q3", "Diya in 9 A asked about Q2", "4 open doubts from your
 /// students", or "No open doubts". Phrased from the class and question only.

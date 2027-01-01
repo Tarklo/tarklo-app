@@ -4,15 +4,15 @@
   "steps": [
     {
       "title": "Make",
-      "body": "Pick questions from your bank or ask Zuro. Variants keep every student honest without extra work."
+      "body": "Pick questions from your bank or ask Folio. Variants keep every student honest without extra work."
     },
     {
       "title": "Mark",
-      "body": "Students submit on paper or on screen. Zuro drafts marks and feedback; you check and release."
+      "body": "Students submit on paper or on screen. Folio drafts marks and feedback; you check and release."
     },
     {
       "title": "Grow",
-      "body": "Pilo picks up where each student got stuck, and you see who needs you before the next class."
+      "body": "Doodle picks up where each student got stuck, and you see who needs you before the next class."
     }
   ]
 }

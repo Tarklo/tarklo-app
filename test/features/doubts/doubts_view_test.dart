@@ -10,7 +10,7 @@ import 'package:tarklo/ui/ui.dart';
 
 import 'doubts_fakes.dart';
 
-const notConnectedStart = "Zuro isn't connected yet";
+const notConnectedStart = "Folio isn't connected yet";
 
 Future<(GoRouter, DoubtsCubit)> pumpDoubts(WidgetTester tester, DoubtsFakeServer server, {Size size = const Size(1440, 1400), String location = '/doubts'}) async {
   tester.view.physicalSize = size;
@@ -56,13 +56,13 @@ void main() {
     expect(find.text('A 12 V battery drives current through 6 Ω. Find I.'), findsOneWidget);
     expect(find.text('Reply to all 2'), findsOneWidget);
     expect(find.text('Asks for more time'), findsOneWidget);
-    // English line only where the server sent one; Pilo's note when present.
+    // English line only where the server sent one; Doodle's note when present.
     expect(find.text('I got 0.5 A.'), findsOneWidget);
     expect(find.text('Gave 2 hints on I = V / R.'), findsNothing); // inside a Text.rich
     expect(find.textContaining('Gave 2 hints', findRichText: true), findsOneWidget);
   });
 
-  testWidgets("Zuro's read shows in the block, and a practice set comes back with a link to its chat", (tester) async {
+  testWidgets("Folio's read shows in the block, and a practice set comes back with a link to its chat", (tester) async {
     await pumpDoubts(tester, standardServer());
     expect(find.text('They divide R by V instead of V by R.'), findsOneWidget);
     expect(find.text('Re-teach: Rearrange V = I R before putting numbers in.'), findsOneWidget);
@@ -78,17 +78,17 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('Building it now. It will show up in this chat and your bell.'), findsOneWidget);
-    expect(find.text('Open in Zuro'), findsOneWidget);
+    expect(find.text('Open in Folio'), findsOneWidget);
     await tester.pump(const Duration(seconds: 7)); // the toast leaves
   });
 
-  testWidgets('opening a doubt shows the Pilo chat, puts it in the URL, and Reply answers it', (tester) async {
+  testWidgets('opening a doubt shows the Doodle chat, puts it in the URL, and Reply answers it', (tester) async {
     final server = standardServer();
     final (router, _) = await pumpDoubts(tester, server);
     await tester.tap(find.text('Why is it 2 A?').first);
     await tester.pumpAndSettle();
     expect(where(router), '/doubts?doubt=1');
-    expect(find.text('PILO · HINT 1'), findsOneWidget);
+    expect(find.text('DOODLE · HINT 1'), findsOneWidget);
     expect(find.text('Ab formula likho: I = ? / ?'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'V goes on top.');
@@ -145,10 +145,10 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.text(l.detail.reply), findsOneWidget);
         expect(find.text(l.common.draft), findsOneWidget);
-        expect(find.text(l.detail.piloHint(hint: 1)), findsOneWidget);
+        expect(find.text(l.detail.doodleHint(hint: 1)), findsOneWidget);
         await tester.tap(find.text(l.common.draft));
         await tester.pumpAndSettle();
-        expect(find.text('Start from V = I R and divide both sides by R.'), findsOneWidget, reason: "Zuro's draft fills the reply box");
+        expect(find.text('Start from V = I R and divide both sides by R.'), findsOneWidget, reason: "Folio's draft fills the reply box");
         await tester.tap(find.text(l.groups.replyMany(n: 2)));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

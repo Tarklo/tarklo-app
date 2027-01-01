@@ -9,7 +9,7 @@ import 'numerical_answer.dart';
 import 'ordering_answer.dart';
 import 'written_answer.dart';
 
-/// The answer box for any question type. Used by the attempt and by the question with Pilo.
+/// The answer box for any question type. Used by the attempt and by the question with Doodle.
 ///
 /// [onChanged] gets the response without working photos (the caller keeps those). Fill in the
 /// blanks draws the question text itself, so callers skip the text for that type
@@ -25,7 +25,7 @@ class AnswerInputView extends StatelessWidget {
   /// Group parts: options in a row, a shorter written box.
   final bool compact;
 
-  /// Enter in a one-line answer (the Pilo page's Check).
+  /// Enter in a one-line answer (the Doodle page's Check).
   final VoidCallback? onSubmitted;
 
   /// True for types whose answer box carries the question text (fill in the blanks).

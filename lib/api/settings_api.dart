@@ -25,7 +25,7 @@ class SettingsApi {
 
   Future<void> removeGuardian(int guardianId) => deleteJson(_dio, '/me/guardians/$guardianId');
 
-  /// JSON of the caller's profile, settings, classes, assignments and answers, doubts and Pilo chats.
+  /// JSON of the caller's profile, settings, classes, assignments and answers, doubts and Doodle chats.
   Future<Uint8List> exportData() => getBytes(_dio, '/me/export');
 
   /// The teacher's subjects, which live on the teacher profile (only the teacher can change them).

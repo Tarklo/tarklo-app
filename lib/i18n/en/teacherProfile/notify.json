@@ -27,8 +27,8 @@
       "title": "Comments on class posts",
       "detail": ""
     },
-    "zuroDraftedMarks": {
-      "title": "Zuro drafted marks",
+    "folioDraftedMarks": {
+      "title": "Folio drafted marks",
       "detail": "Written answers ready for you to review"
     },
     "extensionRequests": {
@@ -41,7 +41,7 @@
     },
     "doubtsDigest": {
       "title": "Doubts digest",
-      "detail": "Open doubts grouped by Zuro, once a day"
+      "detail": "Open doubts grouped by Folio, once a day"
     },
     "urgentDoubts": {
       "title": "Urgent doubts",

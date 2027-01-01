@@ -157,10 +157,10 @@ Map<String, dynamic> todayJson({DateTime? now, List<Map<String, dynamic>>? homew
 }
 
 /// Ohm's law practice with Q1 and Q2 answered: Q3 is next.
-Map<String, dynamic> detailJson({int id = 11, bool piloHints = true, int answered = 2}) => {
+Map<String, dynamic> detailJson({int id = 11, bool doodleHints = true, int answered = 2}) => {
   ...homeworkJson(id: id, title: 'Ohm’s law practice', status: 'in_progress', answered: answered),
   'instructions': 'Five short questions on series circuits.',
-  'piloHints': piloHints,
+  'doodleHints': doodleHints,
   'questions': [
     for (var i = 1; i <= 5; i++)
       {

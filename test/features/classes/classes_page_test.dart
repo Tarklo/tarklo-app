@@ -431,7 +431,7 @@ Future<(GoRouter, _Server)> _pump(
       ),
       GoRoute(path: '/assignments/new', builder: (_, _) => landing('new work')),
       GoRoute(path: '/reports', builder: (_, _) => landing('reports')),
-      GoRoute(path: '/zuro/voice', builder: (_, _) => landing('voice')),
+      GoRoute(path: '/folio/voice', builder: (_, _) => landing('voice')),
     ],
   );
   await tester.pumpWidget(
@@ -445,7 +445,7 @@ Future<(GoRouter, _Server)> _pump(
     ),
   );
   if (motion) {
-    // Zuro's loops never settle; step through the entrances instead.
+    // Folio's loops never settle; step through the entrances instead.
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -481,7 +481,7 @@ void main() {
             expect(find.text('TO MARK'), findsOneWidget);
             expect(find.text('COMING UP'), findsWidgets);
             expect(find.text('DRAFTS'), findsOneWidget);
-            expect(find.text('Mark with Zuro'), findsOneWidget);
+            expect(find.text('Mark with Folio'), findsOneWidget);
           case 'students':
             expect(find.text('Missing work'), findsOneWidget);
             expect(find.text('No marks yet'), findsOneWidget);
@@ -567,7 +567,7 @@ void main() {
 
     await tester.tap(find.text('Assignments'));
     await step();
-    await tester.tap(find.text('Mark with Zuro'));
+    await tester.tap(find.text('Mark with Folio'));
     await step();
     await tester.tap(find.text('Light bends at the water–air surface').first);
     await step();
@@ -602,9 +602,9 @@ void main() {
 
   testWidgets('Start marking from Today opens the marking drawer on the written question', (tester) async {
     await _pump(tester, location: '/classes?class=1&tab=assignments&assignment=1');
-    expect(find.text('Mark with Zuro'), findsWidgets);
+    expect(find.text('Mark with Folio'), findsWidgets);
     expect(find.text('Why does a pencil look bent when you dip it in water?'), findsOneWidget);
-    expect(find.text("Zuro isn't connected yet. This will work once the Zuro service is live."), findsOneWidget);
+    expect(find.text("Folio isn't connected yet. This will work once the Folio service is live."), findsOneWidget);
     expect(find.text('Rohan Patil'), findsOneWidget);
     expect(find.text('No answer written.'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -614,12 +614,12 @@ void main() {
     expect(find.text('Save mark'), findsWidgets);
   });
 
-  testWidgets('the Zuro nudge waits and says it is not connected', (tester) async {
+  testWidgets('the Folio nudge waits and says it is not connected', (tester) async {
     await _pump(tester, location: '/classes?class=1');
     expect(find.textContaining("students haven't handed in Lens formula practice"), findsOneWidget);
     await tester.tap(find.text('Send nudge'));
     await tester.pumpAndSettle();
-    expect(find.text("Zuro isn't connected yet. This will work once the Zuro service is live."), findsOneWidget);
+    expect(find.text("Folio isn't connected yet. This will work once the Folio service is live."), findsOneWidget);
     expect(find.text('Send a reminder instead'), findsOneWidget);
   });
 
@@ -654,7 +654,7 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
   });
 
-  testWidgets('attendance marks a student at once, fills the rest with All present, and Take by voice opens Zuro on this class', (tester) async {
+  testWidgets('attendance marks a student at once, fills the rest with All present, and Take by voice opens Folio on this class', (tester) async {
     final (router, server) = await _pump(tester, location: '/classes?class=1&tab=attendance');
     expect(find.textContaining('not marked'), findsOneWidget);
     await tester.tap(find.text('Late').at(1));
@@ -669,7 +669,7 @@ void main() {
 
     await tester.tap(find.text('Take by voice'));
     await tester.pumpAndSettle();
-    expect(_uri(router), startsWith('/zuro/voice?class=1&label='));
+    expect(_uri(router), startsWith('/folio/voice?class=1&label='));
     await _drain(tester);
   });
 

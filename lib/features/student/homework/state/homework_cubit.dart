@@ -24,7 +24,7 @@ class HomeworkState extends Equatable {
   final List<StudentAssignment> items;
   final List<HomeworkClass> classes;
 
-  /// Loaded details by assignment id (instructions, Pilo hints, questions).
+  /// Loaded details by assignment id (instructions, Doodle hints, questions).
   final Map<int, StudentAssignmentDetail> details;
   final Set<int> detailFailed;
 

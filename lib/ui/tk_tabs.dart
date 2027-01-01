@@ -13,15 +13,16 @@ enum TkTabsStyle {
 
 /// One tab. [count] shows a small mono badge (coral for things waiting on the teacher).
 class TkTab<T> {
-  const TkTab({required this.value, required this.label, this.icon, this.count, this.dot = false, this.calmCount = false});
+  const TkTab({required this.value, required this.label, this.icon, this.count, this.dot = false, this.dotColor, this.calmCount = false});
 
   final T value;
   final String label;
   final IconData? icon;
   final int? count;
 
-  /// A marigold dot after the label (Zuro has something new).
+  /// A dot after the label in the AI's colour: Folio's unless [dotColor] says otherwise.
   final bool dot;
+  final Color? dotColor;
 
   /// Shows [count] in a neutral tone instead of coral. Use it for plain totals, and always on
   /// student screens (no coral counts there).
@@ -182,7 +183,7 @@ class _TabButton<T> extends StatelessWidget {
                   Container(
                     width: 7,
                     height: 7,
-                    decoration: BoxDecoration(color: tk.marigold, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: tab.dotColor ?? (selected && cobalt ? tk.onCobalt : tk.folio), shape: BoxShape.circle),
                   ),
                 ],
                 if (tab.count != null && tab.count! > 0) ...[

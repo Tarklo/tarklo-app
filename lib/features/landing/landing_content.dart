@@ -2,7 +2,7 @@
 //
 // The page uses no API. Everything here is marketing copy from the wireframe
 // (tarklo-design/wireframes/desktop/common/landing.html). The chats and the
-// Pilo demo are marketing illustrations played from these scripts; they are not live AI.
+// Doodle demo are marketing illustrations played from these scripts; they are not live AI.
 //
 // Before shipping, confirm [heroClaims] and fill the footer's [pendingFooterColumns]
 // (wireframes/README.md, WireframeDesktopCommonLanding).
@@ -26,9 +26,9 @@ enum LandingSection {
   };
 }
 
-/// The icon in front of each Zuro and Pilo point. The words are in the `landing/ais.json` files.
-const zuroPointIcons = [LucideIcons.fileText, LucideIcons.copy, LucideIcons.penLine, LucideIcons.chartColumn];
-const piloPointIcons = [LucideIcons.lightbulb, LucideIcons.messageCircle, LucideIcons.footprints, LucideIcons.languages];
+/// The icon in front of each Folio and Doodle point. The words are in the `landing/ais.json` files.
+const folioPointIcons = [LucideIcons.fileText, LucideIcons.copy, LucideIcons.penLine, LucideIcons.chartColumn];
+const doodlePointIcons = [LucideIcons.lightbulb, LucideIcons.messageCircle, LucideIcons.footprints, LucideIcons.languages];
 
 // ---------------------------------------------------------------------------
 // Language picker
@@ -89,10 +89,10 @@ String get deskProgressTitle => t.landing.desk.progress.title;
 String get deskProgressLine => t.landing.desk.progress.line;
 const deskProgress = 2 / 5;
 
-String get deskZuroLine => t.landing.desk.zuro.line;
-List<String> get deskZuroChips => t.landing.desk.zuro.chips;
-String get deskPiloWith => t.landing.desk.pilo.withStudent;
-String get deskPiloLine => t.landing.desk.pilo.line;
+String get deskFolioLine => t.landing.desk.folio.line;
+List<String> get deskFolioChips => t.landing.desk.folio.chips;
+String get deskDoodleWith => t.landing.desk.doodle.withStudent;
+String get deskDoodleLine => t.landing.desk.doodle.line;
 
 /// Splits a sentence that has a resistance and a current in it into runs, the two values marked
 /// `true`. The sentence says where they go ("… resistance {resistance} and carries {current}"),
@@ -121,7 +121,7 @@ enum MarqueePen { cobalt, coral, mint }
 MarqueePen marqueePen(int index) => MarqueePen.values[index % MarqueePen.values.length];
 
 // ---------------------------------------------------------------------------
-// Zuro and Pilo
+// Folio and Doodle
 // ---------------------------------------------------------------------------
 
 enum Audience { teacher, student }
@@ -136,9 +136,9 @@ class ChatLine {
   final List<String> chips;
 }
 
-String get zuroChatContext => t.landing.chats.zuro.context;
-List<ChatLine> get zuroChat {
-  final c = t.landing.chats.zuro;
+String get folioChatContext => t.landing.chats.folio.context;
+List<ChatLine> get folioChat {
+  final c = t.landing.chats.folio;
   return [
     ChatLine.me(c.ask),
     ChatLine.ai(c.reply, chips: const ['R = 18 Ω', 'R = 24 Ω', 'R = 30 Ω']),
@@ -147,9 +147,9 @@ List<ChatLine> get zuroChat {
   ];
 }
 
-String get piloChatContext => t.landing.chats.pilo.context;
-List<ChatLine> get piloChat {
-  final c = t.landing.chats.pilo;
+String get doodleChatContext => t.landing.chats.doodle.context;
+List<ChatLine> get doodleChat {
+  final c = t.landing.chats.doodle;
   return [ChatLine.me(c.stuck), ChatLine.ai(c.slow), ChatLine.me(c.values), ChatLine.ai(c.formula)];
 }
 
@@ -256,9 +256,9 @@ class StudentOption {
 
 const studentOptions = [StudentOption('A', '24 V'), StudentOption('B', '6 V', correct: true), StudentOption('C', '12.5 V')];
 
-/// Pilo's scripted reply to a tapped option: it starts from what went right and hints
+/// Doodle's scripted reply to a tapped option: it starts from what went right and hints
 /// before it answers.
-String piloReplyFor(StudentOption option) {
+String doodleReplyFor(StudentOption option) {
   final r = t.landing.studentDemo.reply;
   if (option.correct) return r.right;
   if (option.answer.contains('24')) return r.close;

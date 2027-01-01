@@ -7,5 +7,5 @@
   "noQuestionsBody": "Your teacher hasn’t added any questions to this one.",
   "missedUntil": "Missed · {teacher} accepts it until {date}",
   "missedStill": "Missed · you can still hand it in",
-  "piloOff": "Pilo is off for this {kind}"
+  "doodleOff": "Doodle is off for this {kind}"
 }

@@ -12,7 +12,7 @@ import 'doubt_bits.dart';
 import 'doubt_detail.dart';
 
 /// The inbox: Open and Answered tabs, the group filter chip, and the doubts. Opening one shows
-/// the shared Pilo chat, the thread and the reply box in place.
+/// the shared Doodle chat, the thread and the reply box in place.
 class DoubtInbox extends StatelessWidget {
   const DoubtInbox({super.key});
 
@@ -210,7 +210,7 @@ class _EmptyInbox extends StatelessWidget {
   }
 }
 
-/// One doubt: the student's words (and an English line when there is one), the kind, Pilo's
+/// One doubt: the student's words (and an English line when there is one), the kind, Doodle's
 /// notes, where it came from and when. Tapping opens it in place.
 class DoubtRow extends StatelessWidget {
   const DoubtRow({super.key, required this.doubt, required this.open, required this.leaving});
@@ -281,8 +281,8 @@ class DoubtRow extends StatelessWidget {
                     style: TkType.sans(fontSize: 12.5, color: tk.inkMuted).copyWith(height: 18 / 12.5),
                   ),
                 ),
-              for (final note in d.piloNote)
-                if (note.trim().isNotEmpty) _PiloNote(note.trim()),
+              for (final note in d.doodleNote)
+                if (note.trim().isNotEmpty) _DoodleNote(note.trim()),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -351,15 +351,15 @@ class DoubtRow extends StatelessWidget {
   }
 }
 
-class _PiloNote extends StatelessWidget {
-  const _PiloNote(this.note);
+class _DoodleNote extends StatelessWidget {
+  const _DoodleNote(this.note);
 
   final String note;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final prefix = context.t.doubts.inbox.piloPrefix;
+    final prefix = context.t.doubts.inbox.doodlePrefix;
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(

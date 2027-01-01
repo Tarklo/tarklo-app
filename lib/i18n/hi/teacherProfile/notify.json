@@ -27,8 +27,8 @@
       "title": "कक्षा की पोस्ट पर टिप्पणियाँ",
       "detail": ""
     },
-    "zuroDraftedMarks": {
-      "title": "Zuro ने अंकों का ड्राफ़्ट बनाया",
+    "folioDraftedMarks": {
+      "title": "Folio ने अंकों का ड्राफ़्ट बनाया",
       "detail": "लिखित उत्तर आपकी समीक्षा के लिए तैयार"
     },
     "extensionRequests": {
@@ -41,7 +41,7 @@
     },
     "doubtsDigest": {
       "title": "सवालों का सारांश",
-      "detail": "Zuro के बाँटे हुए खुले सवाल, दिन में एक बार"
+      "detail": "Folio के बाँटे हुए खुले सवाल, दिन में एक बार"
     },
     "urgentDoubts": {
       "title": "ज़रूरी सवाल",

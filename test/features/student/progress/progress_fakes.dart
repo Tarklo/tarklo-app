@@ -83,7 +83,7 @@ Map<String, Object?> progressJson({int? classId}) => {
     for (var d = 0; d < 56; d++) {'date': _date(today.subtract(Duration(days: 55 - d))), 'count': d % 3},
   ],
   'goal': null,
-  'piloMinutes': null,
+  'doodleMinutes': null,
 };
 
 String _date(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -95,10 +95,10 @@ Map<String, Object?> settingsJson({int? goal = 80, bool weekly = true}) => {
   'phone': '+91 98765 43210',
   'board': 'CBSE',
   'language': 'hi',
-  'piloSpeed': 'normal',
+  'doodleSpeed': 'normal',
   'englishLines': true,
   'notifications': {'newHomework': true, 'dueTomorrow': true, 'marks': true, 'doubtReplies': true, 'quietFrom': '21:30', 'quietTo': '07:00'},
-  'privacy': {'teachersSeePiloChats': false, 'classmatesSeeFullName': false},
+  'privacy': {'teachersSeeDoodleChats': false, 'classmatesSeeFullName': false},
   'goal': goal == null ? null : {'targetPercent': goal},
   'family': {'weeklySummary': weekly},
 };

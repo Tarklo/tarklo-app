@@ -1,9 +1,9 @@
 import 'package:tarklo/api/models/json.dart';
-import 'package:tarklo/api/models/zuro.dart';
+import 'package:tarklo/api/models/folio.dart';
 import 'package:tarklo/api/stream/sse.dart';
 
-/// One event of a streamed Zuro or Pilo reply (docs/streaming.md in tarklo-ai-service).
-/// [M] is the saved message type: [ChatMessage] for Zuro, `PiloMessage` for Pilo.
+/// One event of a streamed Folio or Doodle reply (docs/streaming.md in tarklo-ai-service).
+/// [M] is the saved message type: [ChatMessage] for Folio, `DoodleMessage` for Doodle.
 sealed class ChatStreamEvent<M> {
   const ChatStreamEvent();
 }
@@ -44,7 +44,7 @@ class StreamNeedsConfirmation<M> extends ChatStreamEvent<M> {
   final String readBack;
 }
 
-/// Pilo suggests the student sends this to their teacher.
+/// Doodle suggests the student sends this to their teacher.
 class StreamEscalation<M> extends ChatStreamEvent<M> {
   const StreamEscalation(this.summary);
 

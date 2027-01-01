@@ -1,7 +1,7 @@
 // How each kind of notification looks in the bell, for a teacher or a student
 // (tarklo-design wireframes/desktop/common/notifications.html).
 //
-// Colours carry the kind: Zuro or Pilo (the mascot on marigold), needs you (coral, teachers
+// Colours carry the kind: Folio or Doodle (the mascot on marigold), needs you (coral, teachers
 // only), work in (cobalt), schedule or good news (mint), class activity (sunk). The student side
 // is calm: no coral, and nothing that reads like a telling-off.
 
@@ -19,20 +19,20 @@ class NoteLook {
 
   final NoteTone tone;
 
-  /// Null for Zuro and Pilo, who show the mascot instead.
+  /// Null for Folio and Doodle, who show the mascot instead.
   final IconData? icon;
 
   /// Listed under Needs you (teachers) or To do (students).
   final bool needsYou;
 
-  /// Listed under From Zuro or From Pilo.
+  /// Listed under From Folio or From Doodle.
   final bool fromAi;
 
   /// The body is something a person wrote (a doubt, a reply): show it as a quote.
   final bool quote;
 
   (Color, Color) colours(TarkloColors tk) => switch (tone) {
-    NoteTone.ai => (tk.marigold, tk.onMarigold),
+    NoteTone.ai => (tk.folio, tk.onFolio),
     NoteTone.needsYou => (tk.coralSoft, tk.coralInk),
     NoteTone.workIn => (tk.cobaltSoft, tk.cobalt),
     NoteTone.good => (tk.mintSoft, tk.mintInk),
@@ -43,7 +43,7 @@ class NoteLook {
 NoteLook noteLook(NotificationKind kind, {required bool student}) {
   if (student) {
     return switch (kind) {
-      NotificationKind.zuro => const NoteLook(tone: NoteTone.ai, needsYou: true, fromAi: true),
+      NotificationKind.folio => const NoteLook(tone: NoteTone.ai, needsYou: true, fromAi: true),
       NotificationKind.doubt => const NoteLook(tone: NoteTone.workIn, icon: LucideIcons.messageCircleReply, needsYou: true, quote: true),
       NotificationKind.assignment => const NoteLook(tone: NoteTone.workIn, icon: LucideIcons.clipboardList, needsYou: true),
       NotificationKind.reminder => const NoteLook(tone: NoteTone.workIn, icon: LucideIcons.alarmClock, needsYou: true),
@@ -53,7 +53,7 @@ NoteLook noteLook(NotificationKind kind, {required bool student}) {
     };
   }
   return switch (kind) {
-    NotificationKind.zuro => const NoteLook(tone: NoteTone.ai, needsYou: true, fromAi: true),
+    NotificationKind.folio => const NoteLook(tone: NoteTone.ai, needsYou: true, fromAi: true),
     NotificationKind.doubt => const NoteLook(tone: NoteTone.needsYou, icon: LucideIcons.circleAlert, needsYou: true, quote: true),
     NotificationKind.submission => const NoteLook(tone: NoteTone.workIn, icon: LucideIcons.clipboardCheck),
     NotificationKind.assignment => const NoteLook(tone: NoteTone.workIn, icon: LucideIcons.clipboardList),
@@ -67,7 +67,7 @@ String? noteAction(AppNotification n, {required bool student}) {
   if (!n.link.trim().startsWith('/')) return null;
   final a = t.shell.notifications.actions;
   return switch (n.kind) {
-    NotificationKind.zuro => a.review,
+    NotificationKind.folio => a.review,
     NotificationKind.doubt => a.reply,
     NotificationKind.assignment when student => a.start,
     NotificationKind.release when student => a.seeMarks,

@@ -18,8 +18,8 @@ import '../features/shell/teacher_shell.dart';
 import '../features/student/classes/student_classes_page.dart';
 import '../features/student/doubts/student_doubts_page.dart';
 import '../features/student/homework/student_homework_page.dart';
-import '../features/student/pilo/pilo_home_page.dart';
-import '../features/student/pilo/pilo_question_page.dart';
+import '../features/student/doodle/doodle_home_page.dart';
+import '../features/student/doodle/doodle_question_page.dart';
 import '../features/student/profile/student_profile_page.dart';
 import '../features/teacher_profile/teacher_profile_page.dart';
 import '../features/student/progress/student_progress_page.dart';
@@ -27,8 +27,8 @@ import '../features/student/today/student_today_page.dart';
 import '../features/student/work/student_work_page.dart';
 import '../features/system/coming_soon_page.dart';
 import '../features/system/status_page.dart';
-import '../features/zuro/zuro_page.dart';
-import '../features/zuro_voice/zuro_voice_page.dart';
+import '../features/folio/folio_page.dart';
+import '../features/folio_voice/folio_voice_page.dart';
 import '../pages/loading_page/loading.dart';
 import '../services/auth_session.dart';
 
@@ -48,7 +48,7 @@ Page<void> _fade(GoRouterState state, Widget child, {LocalKey? key}) => CustomTr
 
 const _signInPageKey = ValueKey<String>('sign-in-page');
 
-const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/zuro', '/reports', '/assignments', '/profile', '/student'];
+const _signedInPrefixes = ['/home', '/classes', '/doubts', '/banks', '/papers', '/folio', '/reports', '/assignments', '/profile', '/student'];
 
 final GoRouter router = GoRouter(
   // An address nothing matches: the not-found page, not a blank screen.
@@ -136,17 +136,17 @@ final GoRouter router = GoRouter(
           },
         ),
         GoRoute(
-          path: '/zuro',
-          pageBuilder: (context, state) => _fade(state, ZuroPage(chatId: _int(state.uri.queryParameters['chat']), ask: state.uri.queryParameters['ask'])),
+          path: '/folio',
+          pageBuilder: (context, state) => _fade(state, FolioPage(chatId: _int(state.uri.queryParameters['chat']), ask: state.uri.queryParameters['ask'])),
         ),
         GoRoute(
-          path: '/zuro/voice',
+          path: '/folio/voice',
           pageBuilder: (context, state) {
             // ?class=<id>&label=<name> attaches the class (Take by voice, on its Attendance tab).
             final q = state.uri.queryParameters;
             final classId = q['class'], label = q['label'];
             final attach = classId == null || label == null ? const <ContextChip>[] : [ContextChip(kind: ContextChipKind.classroom, id: classId, label: label)];
-            return _fade(state, ZuroVoicePage(key: ValueKey('voice-$classId'), attach: attach)); // i18n-ignore
+            return _fade(state, FolioVoicePage(key: ValueKey('voice-$classId'), attach: attach)); // i18n-ignore
           },
         ),
         GoRoute(
@@ -215,14 +215,14 @@ final GoRouter router = GoRouter(
           pageBuilder: (context, state) => _fade(state, StudentProgressPage(classId: _int(state.uri.queryParameters['class']))),
         ),
         GoRoute(
-          path: '/student/pilo',
-          pageBuilder: (context, state) => _fade(state, PiloHomePage(chatId: _int(state.uri.queryParameters['chat']))),
+          path: '/student/doodle',
+          pageBuilder: (context, state) => _fade(state, DoodleHomePage(chatId: _int(state.uri.queryParameters['chat']))),
         ),
         GoRoute(
-          path: '/student/pilo/question',
+          path: '/student/doodle/question',
           pageBuilder: (context, state) {
             final q = state.uri.queryParameters;
-            return _fade(state, PiloQuestionPage(assignmentId: _int(q['assignment']) ?? 0, questionId: _int(q['question']) ?? 0, mode: q['mode'] ?? 'chat'));
+            return _fade(state, DoodleQuestionPage(assignmentId: _int(q['assignment']) ?? 0, questionId: _int(q['question']) ?? 0, mode: q['mode'] ?? 'chat'));
           },
         ),
         GoRoute(

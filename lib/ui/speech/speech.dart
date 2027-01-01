@@ -1,7 +1,7 @@
 import 'speech_stub.dart' if (dart.library.js_interop) 'speech_web.dart' as platform;
 
 /// Reads text aloud with the device's own voice (the browser's speech synthesis on the web).
-/// Used for "Hear it" on Zuro's reads; nothing leaves the device.
+/// Used for "Hear it" on Folio's reads; nothing leaves the device.
 abstract final class Speech {
   /// Whether this device can read aloud.
   static bool get available => platform.available;

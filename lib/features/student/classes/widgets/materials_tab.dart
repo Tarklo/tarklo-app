@@ -11,7 +11,7 @@ import '../state/student_classes_cubit.dart' show LoadStatus;
 import 'common.dart';
 
 /// Materials: files, videos and links from the teacher. Open fetches a file with the student's
-/// sign-in; Ask Pilo about it waits on the Pilo service.
+/// sign-in; Ask Doodle about it waits on the Doodle service.
 class MaterialsTab extends StatelessWidget {
   const MaterialsTab({super.key, required this.materials, required this.onRetry, required this.opener});
 
@@ -61,7 +61,7 @@ class MaterialRow extends StatefulWidget {
 
 class _MaterialRowState extends State<MaterialRow> {
   bool _opening = false;
-  bool _pilo = false;
+  bool _doodle = false;
   String? _error;
   int _errors = 0;
 
@@ -93,7 +93,7 @@ class _MaterialRowState extends State<MaterialRow> {
       spacing: 6,
       runSpacing: 6,
       children: [
-        _AskPiloButton(active: _pilo, onPressed: () => setState(() => _pilo = !_pilo)),
+        _AskDoodleButton(active: _doodle, onPressed: () => setState(() => _doodle = !_doodle)),
         TkButton(
           label: l.open,
           icon: m.kind == MaterialKind.file ? LucideIcons.download : LucideIcons.externalLink,
@@ -159,18 +159,18 @@ class _MaterialRowState extends State<MaterialRow> {
                   ),
           ),
           Reveal(
-            child: !_pilo
+            child: !_doodle
                 ? null
                 : Padding(
-                    key: const ValueKey('pilo'),
+                    key: const ValueKey('doodle'),
                     padding: const EdgeInsets.only(top: 10),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        PiloMascot(state: MascotState.waiting, size: 34, disc: true),
+                        DoodleMascot(state: MascotState.waiting, size: 34, disc: true),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: PiloNotConnected(compact: true, message: l.piloOff(title: m.title)),
+                          child: DoodleNotConnected(compact: true, message: l.doodleOff(title: m.title)),
                         ),
                       ],
                     ),
@@ -182,9 +182,9 @@ class _MaterialRowState extends State<MaterialRow> {
   }
 }
 
-/// Outline pill with Pilo's spark (marigold-ink on paper), never Lucide's sparkles.
-class _AskPiloButton extends StatelessWidget {
-  const _AskPiloButton({required this.active, required this.onPressed});
+/// Outline pill with Doodle's spark (marigold-ink on paper), never Lucide's sparkles.
+class _AskDoodleButton extends StatelessWidget {
+  const _AskDoodleButton({required this.active, required this.onPressed});
 
   final bool active;
   final VoidCallback onPressed;
@@ -192,7 +192,7 @@ class _AskPiloButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final label = context.t.student.classes.materials.askPilo;
+    final label = context.t.student.classes.materials.askDoodle;
     return TkPressable(
       onTap: onPressed,
       semanticLabel: label,

@@ -343,7 +343,7 @@ class StudentReport {
     this.work = const [],
     this.chapters = const [],
     this.lostMarks = const [],
-    this.zuroRead,
+    this.folioRead,
     this.practice,
   });
 
@@ -360,7 +360,7 @@ class StudentReport {
     work: readList(json['work'], StudentWork.fromJson),
     chapters: readList(json['chapters'], StudentChapter.fromJson),
     lostMarks: readList(json['lostMarks'], LostMarks.fromJson),
-    zuroRead: json['zuroRead'],
+    folioRead: json['folioRead'],
     practice: json['practice'],
   );
 
@@ -381,10 +381,10 @@ class StudentReport {
   final List<StudentChapter> chapters;
   final List<LostMarks> lostMarks;
 
-  /// Reserved for the Zuro service; always null for now.
-  final Object? zuroRead;
+  /// Reserved for the Folio service; always null for now.
+  final Object? folioRead;
 
-  /// Reserved for the Zuro service; always null for now.
+  /// Reserved for the Folio service; always null for now.
   final Object? practice;
 
   Json toJson() => {
@@ -400,7 +400,7 @@ class StudentReport {
     'work': [for (final w in work) w.toJson()],
     'chapters': [for (final c in chapters) c.toJson()],
     'lostMarks': [for (final l in lostMarks) l.toJson()],
-    'zuroRead': zuroRead,
+    'folioRead': folioRead,
     'practice': practice,
   };
 }
@@ -893,7 +893,7 @@ class StudentProgress {
     this.missedPoints = const [],
     this.activity = const [],
     this.goal,
-    this.piloMinutes,
+    this.doodleMinutes,
   });
 
   factory StudentProgress.fromJson(Json json) => StudentProgress(
@@ -909,7 +909,7 @@ class StudentProgress {
     missedPoints: readList(json['missedPoints'], MissedPoint.fromJson),
     activity: readList(json['activity'], ActivityDay.fromJson),
     goal: readObjectOrNull(json['goal'], StudyGoal.fromJson),
-    piloMinutes: json['piloMinutes'],
+    doodleMinutes: json['doodleMinutes'],
   );
 
   final List<ClassRef> classes;
@@ -935,8 +935,8 @@ class StudentProgress {
   final List<ActivityDay> activity;
   final StudyGoal? goal;
 
-  /// Reserved for the Pilo service; always null for now.
-  final Object? piloMinutes;
+  /// Reserved for the Doodle service; always null for now.
+  final Object? doodleMinutes;
 
   Json toJson() => {
     'classes': [for (final c in classes) c.toJson()],
@@ -951,6 +951,6 @@ class StudentProgress {
     'missedPoints': [for (final m in missedPoints) m.toJson()],
     'activity': [for (final a in activity) a.toJson()],
     'goal': goal?.toJson(),
-    'piloMinutes': piloMinutes,
+    'doodleMinutes': doodleMinutes,
   };
 }

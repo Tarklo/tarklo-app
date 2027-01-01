@@ -1,0 +1,10 @@
+{
+  "addContext": "Add context",
+  "hint": "Ask Folio, or attach a class, student or file",
+  "disclaimer": "Folio drafts; you decide. Nothing goes to students until you send it.",
+  "stop": "Stop",
+  "send": "Send",
+  "stopTip": "Stop waiting for Folio",
+  "sendTip": "Send (Enter)",
+  "talk": "Talk to Folio"
+}

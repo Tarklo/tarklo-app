@@ -56,7 +56,7 @@ class SubjectLook {
 }
 
 /// Physics is cobalt, maths mint, chemistry coral (the wireframe's pens); other subjects get a
-/// fitting icon and a pen that stays the same for the same subject. Marigold stays with Pilo.
+/// fitting icon and a pen that stays the same for the same subject. Marigold stays with Doodle.
 SubjectLook subjectLook(String subject) {
   final s = subject.trim().toLowerCase();
   bool has(List<String> words) => words.any(s.contains);

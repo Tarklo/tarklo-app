@@ -41,17 +41,17 @@ void main() {
 
   group('chatSchedule', () {
     test('plays the wireframe timing: 700ms apart, typing for 900ms before AI lines', () {
-      expect(chatSchedule(zuroChat, reduced: false), const [ChatBeat(200, 1), ChatBeat(900, 1, 1), ChatBeat(1800, 2), ChatBeat(2500, 3), ChatBeat(3200, 3, 3), ChatBeat(4100, 4)]);
+      expect(chatSchedule(folioChat, reduced: false), const [ChatBeat(200, 1), ChatBeat(900, 1, 1), ChatBeat(1800, 2), ChatBeat(2500, 3), ChatBeat(3200, 3, 3), ChatBeat(4100, 4)]);
     });
 
     test('with reduced motion shows every line at once and never types', () {
-      final beats = chatSchedule(piloChat, reduced: true);
+      final beats = chatSchedule(doodleChat, reduced: true);
       expect(beats.every((b) => b.atMs == 200 && b.typingAt == null), isTrue);
-      expect(beats.last.visible, piloChat.length);
+      expect(beats.last.visible, doodleChat.length);
     });
   });
 
-  group("Pilo's replies", () {
+  group("Doodle's replies", () {
     StudentOption option(String key) => studentOptions.firstWhere((o) => o.key == key);
 
     test('exactly one option is right', () {
@@ -60,9 +60,9 @@ void main() {
 
     test('praise the right answer, hint on the wrong ones', () {
       final en = AppLocale.en.strings.landing.studentDemo.reply;
-      expect(piloReplyFor(option('B')), en.right);
-      expect(piloReplyFor(option('A')), en.close);
-      expect(piloReplyFor(option('C')), en.miss);
+      expect(doodleReplyFor(option('B')), en.right);
+      expect(doodleReplyFor(option('A')), en.close);
+      expect(doodleReplyFor(option('C')), en.miss);
       expect(en.right, 'Yes. 0.5 × 12 = 6, so the voltage is 6 V. Nicely done.');
       expect(en.close, 'Close. You divided 12 by 0.5. Try multiplying instead: V = I × R.');
       expect(en.miss, 'Not quite. Which formula links V, I and R?');
@@ -81,18 +81,18 @@ void main() {
           sheetQuestionLabel,
           deskProgressTitle,
           deskProgressLine,
-          deskZuroLine,
-          ...deskZuroChips,
-          deskPiloWith,
-          deskPiloLine,
-          zuroChatContext,
-          piloChatContext,
-          for (final l in [...zuroChat, ...piloChat]) l.text,
+          deskFolioLine,
+          ...deskFolioChips,
+          deskDoodleWith,
+          deskDoodleLine,
+          folioChatContext,
+          doodleChatContext,
+          for (final l in [...folioChat, ...doodleChat]) l.text,
           for (final (name, _) in bankTags) name,
           for (final slot in tomorrowPlan) slot.topic,
           studentQuestionPlace,
           studentQuestionTime,
-          for (final o in studentOptions) piloReplyFor(o),
+          for (final o in studentOptions) doodleReplyFor(o),
         ];
         for (final line in lines) {
           expect(line, isNotEmpty);
@@ -101,14 +101,14 @@ void main() {
           expect(line, isNot(contains('!')), reason: line);
         }
         // The numbers and symbols are the same everywhere.
-        expect(piloChat[2].text, contains('R = 12 Ω'));
-        expect(piloChat[2].text, contains('I = 0.5 A'));
-        expect(piloReplyFor(studentOptions.firstWhere((o) => o.correct)), allOf(contains('0.5 × 12 = 6'), contains('6 V')));
-        expect(piloReplyFor(studentOptions.firstWhere((o) => o.answer == '24 V')), contains('V = I × R'));
-        expect(zuroChat[1].chips, ['R = 18 Ω', 'R = 24 Ω', 'R = 30 Ω']);
+        expect(doodleChat[2].text, contains('R = 12 Ω'));
+        expect(doodleChat[2].text, contains('I = 0.5 A'));
+        expect(doodleReplyFor(studentOptions.firstWhere((o) => o.correct)), allOf(contains('0.5 × 12 = 6'), contains('6 V')));
+        expect(doodleReplyFor(studentOptions.firstWhere((o) => o.answer == '24 V')), contains('V = I × R'));
+        expect(folioChat[1].chips, ['R = 18 Ω', 'R = 24 Ω', 'R = 30 Ω']);
         expect(bankTags.map((t) => t.$2), [42, 36, 28, 19, 31, 210, 264]);
         expect(tomorrowPlan.map((s) => s.className), ['10 B', '9 A', '10 A']);
-        expect(deskZuroChips, hasLength(3));
+        expect(deskFolioChips, hasLength(3));
         expect(d.bento.banks.tags, hasLength(7));
         expect(d.bento.plans.topics, hasLength(3));
 
@@ -127,10 +127,10 @@ void main() {
       final en = AppLocale.en.strings.landing;
       expect(sheetStudent, 'Diya S. · Class 10 B');
       expect(sheetTest, "Unit test · Ohm's law");
-      expect(deskZuroChips, ['Keep all', 'Edit', 'Discard']);
-      expect(zuroChat.map((l) => l.text), [en.chats.zuro.ask, en.chats.zuro.reply, en.chats.zuro.keep, en.chats.zuro.added]);
-      expect(zuroChat.first.text, 'Make 3 variants of Q4 for tomorrow.');
-      expect(piloChat.first.text, "I don't get Q4.");
+      expect(deskFolioChips, ['Keep all', 'Edit', 'Discard']);
+      expect(folioChat.map((l) => l.text), [en.chats.folio.ask, en.chats.folio.reply, en.chats.folio.keep, en.chats.folio.added]);
+      expect(folioChat.first.text, 'Make 3 variants of Q4 for tomorrow.');
+      expect(doodleChat.first.text, "I don't get Q4.");
       expect(bankTags.first, ("Ohm's law", 42));
       expect(tomorrowPlan.first.topic, 'Refraction, part 2');
       expect([for (final (text, isVar) in studentQuestion) isVar ? '[$text]' : text].join(), 'A wire has resistance [12 Ω] and carries [0.5 A]. What is the voltage across it?');
@@ -154,7 +154,7 @@ void main() {
   });
 
   test('the copy keeps the brand voice: no exclamation marks', () {
-    final copy = [...zuroChat.map((l) => l.text), ...piloChat.map((l) => l.text), deskZuroLine, deskPiloLine, for (final o in studentOptions) piloReplyFor(o)];
+    final copy = [...folioChat.map((l) => l.text), ...doodleChat.map((l) => l.text), deskFolioLine, deskDoodleLine, for (final o in studentOptions) doodleReplyFor(o)];
     expect(copy.where((c) => c.contains('!')), isEmpty);
   });
 

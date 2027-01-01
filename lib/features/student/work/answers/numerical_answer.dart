@@ -18,7 +18,7 @@ class NumericalAnswer extends StatefulWidget {
   final ValueChanged<Json> onChanged;
   final bool readOnly;
 
-  /// Enter in the number box (the Pilo page's Check).
+  /// Enter in the number box (the Doodle page's Check).
   final VoidCallback? onSubmitted;
 
   @override

@@ -10,7 +10,7 @@ import 'widgets/today_homework.dart';
 import 'widgets/today_side.dart';
 
 /// The student's Today: a greeting with the week's load and streak, the next three pieces of
-/// homework (the first with the one cobalt button), just-marked work, posts from classes, Pilo,
+/// homework (the first with the one cobalt button), just-marked work, posts from classes, Doodle,
 /// today's timetable with attendance, doubts and this week's numbers. Calm side of the system.
 class StudentTodayPage extends StatelessWidget {
   const StudentTodayPage({super.key});
@@ -101,16 +101,16 @@ class _Grid extends StatelessWidget {
     final homework = HomeworkSection(homework: today.homework, resume: state.resume);
     final marked = today.justMarked == null ? null : JustMarkedSection(item: today.justMarked!);
     final posts = PostsSection(posts: today.posts);
-    const pilo = PiloSection();
+    const doodle = DoodleSection();
     final timetable = TimetableSection(entries: today.timetable);
     final doubts = DoubtsSection(doubts: today.doubts);
     final week = WeekSection(week: today.week);
 
     if (width < 900) {
-      return _column([homework, ?marked, timetable, pilo, posts, doubts, week], start: 1);
+      return _column([homework, ?marked, timetable, doodle, posts, doubts, week], start: 1);
     }
     final left = [homework, ?marked, posts];
-    final right = [pilo, timetable, doubts, week];
+    final right = [doodle, timetable, doubts, week];
     final unit = (width - gap) / 12;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

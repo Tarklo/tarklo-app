@@ -8,7 +8,7 @@ import 'package:tarklo/features/auth/state/sign_in_flow.dart';
 import 'package:tarklo/i18n/app_language.dart';
 import 'package:tarklo/i18n/app_locale.dart';
 
-import '../zuro/language_helpers.dart' show problemsIn;
+import '../folio/language_helpers.dart' show problemsIn;
 import 'fakes.dart';
 import 'sign_in_page_test.dart' show pinJudgeBanner, pumpApp, settle;
 

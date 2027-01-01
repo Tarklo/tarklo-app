@@ -1,0 +1,18 @@
+{
+  "askAbout": "या प्रश्नाबद्दल Doodle ला विचारा.",
+  "hintsNot": "Doodle सूचना देतो, उत्तरे नाही.",
+  "thinking": "Doodle विचार करत आहे",
+  "canHelp": "{teacher} यात मदत करू शकतात",
+  "canHelpYours": "तुमचे शिक्षक यात मदत करू शकतात",
+  "ask": "{teacher} यांना विचारा",
+  "askYours": "तुमच्या शिक्षकांना विचारा",
+  "notNow": "आत्ता नाही",
+  "hint": "सूचना {hint}",
+  "input": "Doodle ला विचारा…",
+  "sendToDoodle": "Doodle ला पाठवा",
+  "quick": {
+    "hint": "आणखी एक सूचना",
+    "why": "असे का?",
+    "ask": "शिक्षकांना विचारायचे आहे"
+  }
+}

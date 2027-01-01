@@ -1,5 +1,5 @@
 // Profile (names, phone, board) and Language and voice (8 languages in their own script,
-// Pilo's speaking speed, English lines).
+// Doodle's speaking speed, English lines).
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -164,12 +164,12 @@ class LanguageSection extends StatelessWidget {
     final s = settings;
     final chosen = languageFor(s.language).code;
     final langSave = context.select<ProfileCubit, FieldSave>((c) => c.state.saveOf(ProfileField.language));
-    final speedSave = context.select<ProfileCubit, FieldSave>((c) => c.state.saveOf(ProfileField.piloSpeed));
+    final speedSave = context.select<ProfileCubit, FieldSave>((c) => c.state.saveOf(ProfileField.doodleSpeed));
     void pick(String code) {
       if (code == s.language) return;
       final cubit = context.read<ProfileCubit>();
       cubit.save(ProfileField.language, cubit.state.settings.copyWith(language: code));
-      // The server's one language setting is for buttons and Pilo's replies, so the app follows
+      // The server's one language setting is for buttons and Doodle's replies, so the app follows
       // it when it is a language the app has been translated into (the others stay as they are).
       final locale = AppLocale.values.where((l) => l.languageCode == code).firstOrNull;
       if (locale != null) AppLanguage.choose(locale);
@@ -209,14 +209,14 @@ class LanguageSection extends StatelessWidget {
                 f.speed,
                 style: TkType.sans(fontSize: 15, fontWeight: FontWeight.w500, color: tk.ink),
               ),
-              TkTabs<PiloSpeed>(
+              TkTabs<DoodleSpeed>(
                 dense: true,
-                tabs: [for (final v in PiloSpeed.values) TkTab(value: v, label: speedLabel(v))],
-                selected: s.piloSpeed,
+                tabs: [for (final v in DoodleSpeed.values) TkTab(value: v, label: speedLabel(v))],
+                selected: s.doodleSpeed,
                 onChanged: (v) {
-                  if (v == s.piloSpeed) return;
+                  if (v == s.doodleSpeed) return;
                   final cubit = context.read<ProfileCubit>();
-                  cubit.save(ProfileField.piloSpeed, cubit.state.settings.copyWith(piloSpeed: v));
+                  cubit.save(ProfileField.doodleSpeed, cubit.state.settings.copyWith(doodleSpeed: v));
                 },
               ),
             ],

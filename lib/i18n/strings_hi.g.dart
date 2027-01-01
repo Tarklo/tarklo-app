@@ -46,6 +46,8 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$hi common = _Translations$common$hi._(_root);
 	@override late final _Translations$doubts$hi doubts = _Translations$doubts$hi._(_root);
 	@override late final _Translations$errors$hi errors = _Translations$errors$hi._(_root);
+	@override late final _Translations$folio$hi folio = _Translations$folio$hi._(_root);
+	@override late final _Translations$folioVoice$hi folioVoice = _Translations$folioVoice$hi._(_root);
 	@override late final _Translations$home$hi home = _Translations$home$hi._(_root);
 	@override late final _Translations$landing$hi landing = _Translations$landing$hi._(_root);
 	@override late final _Translations$papers$hi papers = _Translations$papers$hi._(_root);
@@ -54,8 +56,6 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$student$hi student = _Translations$student$hi._(_root);
 	@override late final _Translations$system$hi system = _Translations$system$hi._(_root);
 	@override late final _Translations$teacherProfile$hi teacherProfile = _Translations$teacherProfile$hi._(_root);
-	@override late final _Translations$zuro$hi zuro = _Translations$zuro$hi._(_root);
-	@override late final _Translations$zuroVoice$hi zuroVoice = _Translations$zuroVoice$hi._(_root);
 }
 
 // Path: assignments
@@ -71,6 +71,7 @@ class _Translations$assignments$hi extends Translations$assignments$en {
 	@override late final _Translations$assignments$counts$hi counts = _Translations$assignments$counts$hi._(_root);
 	@override late final _Translations$assignments$due$hi due = _Translations$assignments$due$hi._(_root);
 	@override late final _Translations$assignments$errors$hi errors = _Translations$assignments$errors$hi._(_root);
+	@override late final _Translations$assignments$folio$hi folio = _Translations$assignments$folio$hi._(_root);
 	@override late final _Translations$assignments$footer$hi footer = _Translations$assignments$footer$hi._(_root);
 	@override late final _Translations$assignments$kinds$hi kinds = _Translations$assignments$kinds$hi._(_root);
 	@override late final _Translations$assignments$labels$hi labels = _Translations$assignments$labels$hi._(_root);
@@ -84,7 +85,6 @@ class _Translations$assignments$hi extends Translations$assignments$en {
 	@override late final _Translations$assignments$sources$hi sources = _Translations$assignments$sources$hi._(_root);
 	@override late final _Translations$assignments$steps$hi steps = _Translations$assignments$steps$hi._(_root);
 	@override late final _Translations$assignments$summary$hi summary = _Translations$assignments$summary$hi._(_root);
-	@override late final _Translations$assignments$zuro$hi zuro = _Translations$assignments$zuro$hi._(_root);
 }
 
 // Path: auth
@@ -121,6 +121,7 @@ class _Translations$banks$hi extends Translations$banks$en {
 	@override late final _Translations$banks$detail$hi detail = _Translations$banks$detail$hi._(_root);
 	@override late final _Translations$banks$editor$hi editor = _Translations$banks$editor$hi._(_root);
 	@override late final _Translations$banks$errors$hi errors = _Translations$banks$errors$hi._(_root);
+	@override late final _Translations$banks$folio$hi folio = _Translations$banks$folio$hi._(_root);
 	@override late final _Translations$banks$labels$hi labels = _Translations$banks$labels$hi._(_root);
 	@override late final _Translations$banks$list$hi list = _Translations$banks$list$hi._(_root);
 	@override late final _Translations$banks$more$hi more = _Translations$banks$more$hi._(_root);
@@ -131,7 +132,6 @@ class _Translations$banks$hi extends Translations$banks$en {
 	@override late final _Translations$banks$tags$hi tags = _Translations$banks$tags$hi._(_root);
 	@override late final _Translations$banks$toasts$hi toasts = _Translations$banks$toasts$hi._(_root);
 	@override late final _Translations$banks$types$hi types = _Translations$banks$types$hi._(_root);
-	@override late final _Translations$banks$zuro$hi zuro = _Translations$banks$zuro$hi._(_root);
 }
 
 // Path: classes
@@ -149,6 +149,7 @@ class _Translations$classes$hi extends Translations$classes$en {
 	@override late final _Translations$classes$counts$hi counts = _Translations$classes$counts$hi._(_root);
 	@override late final _Translations$classes$csv$hi csv = _Translations$classes$csv$hi._(_root);
 	@override late final _Translations$classes$errors$hi errors = _Translations$classes$errors$hi._(_root);
+	@override late final _Translations$classes$folio$hi folio = _Translations$classes$folio$hi._(_root);
 	@override late final _Translations$classes$form$hi form = _Translations$classes$form$hi._(_root);
 	@override late final _Translations$classes$format$hi format = _Translations$classes$format$hi._(_root);
 	@override late final _Translations$classes$header$hi header = _Translations$classes$header$hi._(_root);
@@ -162,7 +163,6 @@ class _Translations$classes$hi extends Translations$classes$en {
 	@override late final _Translations$classes$stream$hi stream = _Translations$classes$stream$hi._(_root);
 	@override late final _Translations$classes$students$hi students = _Translations$classes$students$hi._(_root);
 	@override late final _Translations$classes$typeMix$hi typeMix = _Translations$classes$typeMix$hi._(_root);
-	@override late final _Translations$classes$zuro$hi zuro = _Translations$classes$zuro$hi._(_root);
 }
 
 // Path: common
@@ -187,6 +187,7 @@ class _Translations$doubts$hi extends Translations$doubts$en {
 	@override late final _Translations$doubts$common$hi common = _Translations$doubts$common$hi._(_root);
 	@override late final _Translations$doubts$detail$hi detail = _Translations$doubts$detail$hi._(_root);
 	@override late final _Translations$doubts$errors$hi errors = _Translations$doubts$errors$hi._(_root);
+	@override late final _Translations$doubts$folio$hi folio = _Translations$doubts$folio$hi._(_root);
 	@override late final _Translations$doubts$format$hi format = _Translations$doubts$format$hi._(_root);
 	@override late final _Translations$doubts$groups$hi groups = _Translations$doubts$groups$hi._(_root);
 	@override late final _Translations$doubts$inbox$hi inbox = _Translations$doubts$inbox$hi._(_root);
@@ -196,7 +197,6 @@ class _Translations$doubts$hi extends Translations$doubts$en {
 	@override late final _Translations$doubts$stats$hi stats = _Translations$doubts$stats$hi._(_root);
 	@override late final _Translations$doubts$summary$hi summary = _Translations$doubts$summary$hi._(_root);
 	@override late final _Translations$doubts$toasts$hi toasts = _Translations$doubts$toasts$hi._(_root);
-	@override late final _Translations$doubts$zuro$hi zuro = _Translations$doubts$zuro$hi._(_root);
 }
 
 // Path: errors
@@ -210,6 +210,44 @@ class _Translations$errors$hi extends Translations$errors$en {
 	@override late final _Translations$errors$auth$hi auth = _Translations$errors$auth$hi._(_root);
 }
 
+// Path: folio
+class _Translations$folio$hi extends Translations$folio$en {
+	_Translations$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$folio$approval$hi approval = _Translations$folio$approval$hi._(_root);
+	@override late final _Translations$folio$card$hi card = _Translations$folio$card$hi._(_root);
+	@override late final _Translations$folio$chats$hi chats = _Translations$folio$chats$hi._(_root);
+	@override late final _Translations$folio$composer$hi composer = _Translations$folio$composer$hi._(_root);
+	@override late final _Translations$folio$context$hi context = _Translations$folio$context$hi._(_root);
+	@override late final _Translations$folio$docs$hi docs = _Translations$folio$docs$hi._(_root);
+	@override late final _Translations$folio$errors$hi errors = _Translations$folio$errors$hi._(_root);
+	@override late final _Translations$folio$format$hi format = _Translations$folio$format$hi._(_root);
+	@override late final _Translations$folio$greeting$hi greeting = _Translations$folio$greeting$hi._(_root);
+	@override late final _Translations$folio$page$hi page = _Translations$folio$page$hi._(_root);
+	@override late final _Translations$folio$picker$hi picker = _Translations$folio$picker$hi._(_root);
+	@override late final _Translations$folio$status$hi status = _Translations$folio$status$hi._(_root);
+	@override late final _Translations$folio$thread$hi thread = _Translations$folio$thread$hi._(_root);
+}
+
+// Path: folioVoice
+class _Translations$folioVoice$hi extends Translations$folioVoice$en {
+	_Translations$folioVoice$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$folioVoice$examples$hi examples = _Translations$folioVoice$examples$hi._(_root);
+	@override late final _Translations$folioVoice$intro$hi intro = _Translations$folioVoice$intro$hi._(_root);
+	@override late final _Translations$folioVoice$mic$hi mic = _Translations$folioVoice$mic$hi._(_root);
+	@override late final _Translations$folioVoice$page$hi page = _Translations$folioVoice$page$hi._(_root);
+	@override late final _Translations$folioVoice$readback$hi readback = _Translations$folioVoice$readback$hi._(_root);
+	@override late final _Translations$folioVoice$side$hi side = _Translations$folioVoice$side$hi._(_root);
+	@override late final _Translations$folioVoice$stage$hi stage = _Translations$folioVoice$stage$hi._(_root);
+}
+
 // Path: home
 class _Translations$home$hi extends Translations$home$en {
 	_Translations$home$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -219,6 +257,7 @@ class _Translations$home$hi extends Translations$home$en {
 	// Translations
 	@override late final _Translations$home$doubts$hi doubts = _Translations$home$doubts$hi._(_root);
 	@override late final _Translations$home$firstClass$hi firstClass = _Translations$home$firstClass$hi._(_root);
+	@override late final _Translations$home$folio$hi folio = _Translations$home$folio$hi._(_root);
 	@override late final _Translations$home$format$hi format = _Translations$home$format$hi._(_root);
 	@override late final _Translations$home$givenBack$hi givenBack = _Translations$home$givenBack$hi._(_root);
 	@override late final _Translations$home$greeting$hi greeting = _Translations$home$greeting$hi._(_root);
@@ -226,7 +265,6 @@ class _Translations$home$hi extends Translations$home$en {
 	@override late final _Translations$home$page$hi page = _Translations$home$page$hi._(_root);
 	@override late final _Translations$home$progress$hi progress = _Translations$home$progress$hi._(_root);
 	@override late final _Translations$home$tomorrow$hi tomorrow = _Translations$home$tomorrow$hi._(_root);
-	@override late final _Translations$home$zuro$hi zuro = _Translations$home$zuro$hi._(_root);
 }
 
 // Path: landing
@@ -264,6 +302,7 @@ class _Translations$papers$hi extends Translations$papers$en {
 	@override late final _Translations$papers$detail$hi detail = _Translations$papers$detail$hi._(_root);
 	@override late final _Translations$papers$drawer$hi drawer = _Translations$papers$drawer$hi._(_root);
 	@override late final _Translations$papers$errors$hi errors = _Translations$papers$errors$hi._(_root);
+	@override late final _Translations$papers$folio$hi folio = _Translations$papers$folio$hi._(_root);
 	@override late final _Translations$papers$form$hi form = _Translations$papers$form$hi._(_root);
 	@override late final _Translations$papers$labels$hi labels = _Translations$papers$labels$hi._(_root);
 	@override late final _Translations$papers$list$hi list = _Translations$papers$list$hi._(_root);
@@ -272,7 +311,6 @@ class _Translations$papers$hi extends Translations$papers$en {
 	@override late final _Translations$papers$preview$hi preview = _Translations$papers$preview$hi._(_root);
 	@override late final _Translations$papers$sections$hi sections = _Translations$papers$sections$hi._(_root);
 	@override late final _Translations$papers$time$hi time = _Translations$papers$time$hi._(_root);
-	@override late final _Translations$papers$zuro$hi zuro = _Translations$papers$zuro$hi._(_root);
 }
 
 // Path: reports
@@ -289,6 +327,7 @@ class _Translations$reports$hi extends Translations$reports$en {
 	@override late final _Translations$reports$errors$hi errors = _Translations$reports$errors$hi._(_root);
 	@override late final _Translations$reports$export$hi export = _Translations$reports$export$hi._(_root);
 	@override late final _Translations$reports$filters$hi filters = _Translations$reports$filters$hi._(_root);
+	@override late final _Translations$reports$folio$hi folio = _Translations$reports$folio$hi._(_root);
 	@override late final _Translations$reports$format$hi format = _Translations$reports$format$hi._(_root);
 	@override late final _Translations$reports$header$hi header = _Translations$reports$header$hi._(_root);
 	@override late final _Translations$reports$kpi$hi kpi = _Translations$reports$kpi$hi._(_root);
@@ -302,7 +341,6 @@ class _Translations$reports$hi extends Translations$reports$en {
 	@override late final _Translations$reports$watchlist$hi watchlist = _Translations$reports$watchlist$hi._(_root);
 	@override late final _Translations$reports$weekly$hi weekly = _Translations$reports$weekly$hi._(_root);
 	@override late final _Translations$reports$work$hi work = _Translations$reports$work$hi._(_root);
-	@override late final _Translations$reports$zuro$hi zuro = _Translations$reports$zuro$hi._(_root);
 }
 
 // Path: shell
@@ -327,9 +365,9 @@ class _Translations$student$hi extends Translations$student$en {
 
 	// Translations
 	@override late final _Translations$student$classes$hi classes = _Translations$student$classes$hi._(_root);
+	@override late final _Translations$student$doodle$hi doodle = _Translations$student$doodle$hi._(_root);
 	@override late final _Translations$student$doubts$hi doubts = _Translations$student$doubts$hi._(_root);
 	@override late final _Translations$student$homework$hi homework = _Translations$student$homework$hi._(_root);
-	@override late final _Translations$student$pilo$hi pilo = _Translations$student$pilo$hi._(_root);
 	@override late final _Translations$student$profile$hi profile = _Translations$student$profile$hi._(_root);
 	@override late final _Translations$student$progress$hi progress = _Translations$student$progress$hi._(_root);
 	@override late final _Translations$student$today$hi today = _Translations$student$today$hi._(_root);
@@ -358,50 +396,12 @@ class _Translations$teacherProfile$hi extends Translations$teacherProfile$en {
 	@override late final _Translations$teacherProfile$account$hi account = _Translations$teacherProfile$account$hi._(_root);
 	@override late final _Translations$teacherProfile$billing$hi billing = _Translations$teacherProfile$billing$hi._(_root);
 	@override late final _Translations$teacherProfile$data$hi data = _Translations$teacherProfile$data$hi._(_root);
+	@override late final _Translations$teacherProfile$folio$hi folio = _Translations$teacherProfile$folio$hi._(_root);
 	@override late final _Translations$teacherProfile$notify$hi notify = _Translations$teacherProfile$notify$hi._(_root);
 	@override late final _Translations$teacherProfile$page$hi page = _Translations$teacherProfile$page$hi._(_root);
 	@override late final _Translations$teacherProfile$profile$hi profile = _Translations$teacherProfile$profile$hi._(_root);
 	@override late final _Translations$teacherProfile$school$hi school = _Translations$teacherProfile$school$hi._(_root);
 	@override late final _Translations$teacherProfile$teaching$hi teaching = _Translations$teacherProfile$teaching$hi._(_root);
-	@override late final _Translations$teacherProfile$zuro$hi zuro = _Translations$teacherProfile$zuro$hi._(_root);
-}
-
-// Path: zuro
-class _Translations$zuro$hi extends Translations$zuro$en {
-	_Translations$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$zuro$approval$hi approval = _Translations$zuro$approval$hi._(_root);
-	@override late final _Translations$zuro$card$hi card = _Translations$zuro$card$hi._(_root);
-	@override late final _Translations$zuro$chats$hi chats = _Translations$zuro$chats$hi._(_root);
-	@override late final _Translations$zuro$composer$hi composer = _Translations$zuro$composer$hi._(_root);
-	@override late final _Translations$zuro$context$hi context = _Translations$zuro$context$hi._(_root);
-	@override late final _Translations$zuro$docs$hi docs = _Translations$zuro$docs$hi._(_root);
-	@override late final _Translations$zuro$errors$hi errors = _Translations$zuro$errors$hi._(_root);
-	@override late final _Translations$zuro$format$hi format = _Translations$zuro$format$hi._(_root);
-	@override late final _Translations$zuro$greeting$hi greeting = _Translations$zuro$greeting$hi._(_root);
-	@override late final _Translations$zuro$page$hi page = _Translations$zuro$page$hi._(_root);
-	@override late final _Translations$zuro$picker$hi picker = _Translations$zuro$picker$hi._(_root);
-	@override late final _Translations$zuro$status$hi status = _Translations$zuro$status$hi._(_root);
-	@override late final _Translations$zuro$thread$hi thread = _Translations$zuro$thread$hi._(_root);
-}
-
-// Path: zuroVoice
-class _Translations$zuroVoice$hi extends Translations$zuroVoice$en {
-	_Translations$zuroVoice$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$zuroVoice$examples$hi examples = _Translations$zuroVoice$examples$hi._(_root);
-	@override late final _Translations$zuroVoice$intro$hi intro = _Translations$zuroVoice$intro$hi._(_root);
-	@override late final _Translations$zuroVoice$mic$hi mic = _Translations$zuroVoice$mic$hi._(_root);
-	@override late final _Translations$zuroVoice$page$hi page = _Translations$zuroVoice$page$hi._(_root);
-	@override late final _Translations$zuroVoice$readback$hi readback = _Translations$zuroVoice$readback$hi._(_root);
-	@override late final _Translations$zuroVoice$side$hi side = _Translations$zuroVoice$side$hi._(_root);
-	@override late final _Translations$zuroVoice$stage$hi stage = _Translations$zuroVoice$stage$hi._(_root);
 }
 
 // Path: assignments.assigned
@@ -529,6 +529,18 @@ class _Translations$assignments$errors$hi extends Translations$assignments$error
 	@override String get paperSave => 'इसे प्रश्नपत्र में सहेज नहीं सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 }
 
+// Path: assignments.folio
+class _Translations$assignments$folio$hi extends Translations$assignments$folio$en {
+	_Translations$assignments$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Folio की जाँच';
+	@override String get body => 'भेजने से पहले Folio इसे पूरा पढ़ सकता है: इसमें कितना समय लगेगा, क्या हाथ से जाँचना होगा, और आसान-कठिन प्रश्नों का मेल ठीक है या नहीं।';
+	@override String get ask => 'Folio से जँचवाएँ';
+}
+
 // Path: assignments.footer
 class _Translations$assignments$footer$hi extends Translations$assignments$footer$en {
 	_Translations$assignments$footer$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -589,8 +601,8 @@ class _Translations$assignments$options$hi extends Translations$assignments$opti
 	@override String get anyTime => 'कभी भी';
 	@override String get shuffleTitle => 'हर छात्र के लिए प्रश्न और विकल्प फेंटें';
 	@override String get shuffleHelp => 'पास बैठे छात्रों को अलग क्रम मिलता है।';
-	@override String get piloTitle => 'Pilo को संकेत देने दें';
-	@override String get piloHelp => 'Pilo उत्तर बताए बिना इशारा देता है। इस्तेमाल हुए संकेत रिपोर्ट में दिखते हैं।';
+	@override String get doodleTitle => 'Doodle को संकेत देने दें';
+	@override String get doodleHelp => 'Doodle उत्तर बताए बिना इशारा देता है। इस्तेमाल हुए संकेत रिपोर्ट में दिखते हैं।';
 	@override String get answersTitle => 'अंतिम तारीख के बाद उत्तर दिखाएँ';
 	@override String get answersHelp => 'बंद होने के बाद छात्र सही उत्तर देख सकते हैं।';
 }
@@ -632,7 +644,7 @@ class _Translations$assignments$preview$hi extends Translations$assignments$prev
 	// Translations
 	@override String get title => 'छात्र को क्या दिखेगा';
 	@override String get notStarted => 'शुरू नहीं हुआ';
-	@override String get hint => 'अटक गए? Pilo आपको संकेत दे सकता है।';
+	@override String get hint => 'अटक गए? Doodle आपको संकेत दे सकता है।';
 	@override String questionOf({required Object count}) => '${count} में से प्रश्न 1';
 	@override String get partA => 'भाग (a)';
 	@override String get typeAnswer => 'अपना उत्तर लिखें';
@@ -728,18 +740,6 @@ class _Translations$assignments$summary$hi extends Translations$assignments$summ
 	@override late final _Translations$assignments$summary$mix$hi mix = _Translations$assignments$summary$mix$hi._(_root);
 	@override late final _Translations$assignments$summary$options$hi options = _Translations$assignments$summary$options$hi._(_root);
 	@override late final _Translations$assignments$summary$due$hi due = _Translations$assignments$summary$due$hi._(_root);
-}
-
-// Path: assignments.zuro
-class _Translations$assignments$zuro$hi extends Translations$assignments$zuro$en {
-	_Translations$assignments$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Zuro की जाँच';
-	@override String get body => 'भेजने से पहले Zuro इसे पूरा पढ़ सकता है: इसमें कितना समय लगेगा, क्या हाथ से जाँचना होगा, और आसान-कठिन प्रश्नों का मेल ठीक है या नहीं।';
-	@override String get ask => 'Zuro से जँचवाएँ';
 }
 
 // Path: auth.a11y
@@ -838,8 +838,8 @@ class _Translations$auth$hero$hi extends Translations$auth$hero$en {
 	@override String get mark => 'कागज़ी काम';
 	@override String get post => ' से कहीं बढ़कर है।';
 	@override String get sub => 'शिक्षकों और छात्रों की एक ही कक्षा। कागज़ी काम Tarklo संभाले, आप पढ़ाने पर ध्यान दें।';
-	@override String get zuroCap => 'शिक्षकों के लिए। जाँच, ड्राफ़्ट और योजना में साथ।';
-	@override String get piloCap => 'छात्रों के लिए। धैर्यवान ट्यूटर, एक-एक कदम।';
+	@override String get folioCap => 'शिक्षकों के लिए। जाँच, ड्राफ़्ट और योजना में साथ।';
+	@override String get doodleCap => 'छात्रों के लिए। धैर्यवान ट्यूटर, एक-एक कदम।';
 }
 
 // Path: auth.judges
@@ -1079,8 +1079,8 @@ class _Translations$banks$detail$hi extends Translations$banks$detail$en {
 	@override String get passageParts => 'गद्यांश + भाग';
 	@override String get labelImageSoon => 'चित्र पर नाम लिखें जल्द आ रहा है: विद्यार्थी चित्र के भागों पर नाम लिखेंगे या मानचित्र पर पिन लगाएँगे।';
 	@override String get emptyTitle => 'अभी कोई प्रश्न नहीं';
-	@override String get emptyBody => 'अपना पहला प्रश्न जोड़ें, या Zuro से विषय के कुछ प्रश्नों का ड्राफ़्ट बनवाएँ।';
-	@override String get askZuro => 'Zuro से पूछें';
+	@override String get emptyBody => 'अपना पहला प्रश्न जोड़ें, या Folio से विषय के कुछ प्रश्नों का ड्राफ़्ट बनवाएँ।';
+	@override String get askFolio => 'Folio से पूछें';
 	@override String noMatchTitle({required Object query}) => '“${query}” से कुछ मेल नहीं खाता';
 	@override String get noMatchBody => 'कोई दूसरा शब्द आज़माएँ, या खोज हटा दें।';
 	@override String get clearSearch => 'खोज हटाएँ';
@@ -1145,6 +1145,23 @@ class _Translations$banks$errors$hi extends Translations$banks$errors$en {
 	@override String get takePartOut => 'भाग बाहर नहीं निकाला जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
 }
 
+// Path: banks.folio
+class _Translations$banks$folio$hi extends Translations$banks$folio$en {
+	_Translations$banks$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get original => 'मूल';
+	@override String get makingVariants => 'Folio वेरिएंट बना रहा है';
+	@override String get splitting => 'Folio प्रश्न को भागों में बाँट रहा है';
+	@override String get whenVariables => 'जब यह जुड़ जाएगा, Folio केवल नीले मान बदलेगा और हर नया उत्तर निकालेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।';
+	@override String get whenOptions => 'जब यह जुड़ जाएगा, Folio विकल्पों का क्रम बदलेगा और उत्तर उनके साथ खिसकेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।';
+	@override String get whenSplit => 'जब यह जुड़ जाएगा, Folio इसे भागों में बाँटेगा, हर भाग के अंकों के साथ, और जो आप रखेंगे उन्हें मूल प्रश्न के नीचे सहेजेगा।';
+	@override String get saveVariants => 'वेरिएंट सहेजें';
+	@override String get saveNew => 'नए प्रश्न के रूप में सहेजें';
+}
+
 // Path: banks.labels
 class _Translations$banks$labels$hi extends Translations$banks$labels$en {
 	_Translations$banks$labels$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -1186,7 +1203,7 @@ class _Translations$banks$more$hi extends Translations$banks$more$en {
 	@override String marksSum({required Object sum, required Object total}) => '${sum} = ${total}, भागों के अंकों का योग।';
 	@override String get variables => 'चर';
 	@override String get howVariants => 'वेरिएंट कैसे काम करते हैं';
-	@override String get howVariantsBody => 'Zuro केवल नीले मान बदलता है और नया उत्तर निकालता है, इसलिए विधि वही रहती है।';
+	@override String get howVariantsBody => 'Folio केवल नीले मान बदलता है और नया उत्तर निकालता है, इसलिए विधि वही रहती है।';
 	@override String get markingPoints => 'अंकन बिंदु';
 	@override String get noMarkingPoints => 'अभी कोई अंकन बिंदु नहीं। संपादित करें से जोड़ें।';
 	@override String get idealAnswer => 'आदर्श उत्तर';
@@ -1194,7 +1211,7 @@ class _Translations$banks$more$hi extends Translations$banks$more$en {
 	@override String get answer => 'उत्तर';
 	@override String get noAnswer => 'कोई उत्तर तय नहीं है।';
 	@override String get variants => 'वेरिएंट';
-	@override String get reshuffle => 'Zuro विकल्पों का क्रम बदल देता है, ताकि पास-पास बैठे विद्यार्थियों के उत्तर एक जैसे न हों।';
+	@override String get reshuffle => 'Folio विकल्पों का क्रम बदल देता है, ताकि पास-पास बैठे विद्यार्थियों के उत्तर एक जैसे न हों।';
 	@override String get noTags => 'अभी कोई टैग नहीं।';
 	@override String get blanks => 'रिक्त स्थान';
 	@override String get kindNumber => 'संख्या';
@@ -1289,8 +1306,8 @@ class _Translations$banks$tags$hi extends Translations$banks$tags$en {
 	@override String get typeOne => 'टैग लिखें और Enter दबाएँ';
 	@override String get another => 'एक और जोड़ें';
 	@override String upTo({required Object max}) => 'अधिकतम ${max} टैग।';
-	@override String get bankHelp => 'अधिकतम 5 टैग। इनसे आपको और Zuro को बाद में प्रश्न ढूँढने में मदद मिलती है।';
-	@override String get editorHelp => 'टैग से आपको और Zuro को बाद में प्रश्न ढूँढने में मदद मिलती है।';
+	@override String get bankHelp => 'अधिकतम 5 टैग। इनसे आपको और Folio को बाद में प्रश्न ढूँढने में मदद मिलती है।';
+	@override String get editorHelp => 'टैग से आपको और Folio को बाद में प्रश्न ढूँढने में मदद मिलती है।';
 	@override String fewer({required Object what}) => '${what} कम करें';
 	@override String more({required Object what}) => '${what} बढ़ाएँ';
 	@override String get marksNoun => 'अंक';
@@ -1350,23 +1367,6 @@ class _Translations$banks$types$hi extends Translations$banks$types$en {
 	@override late final _Translations$banks$types$kind$hi kind = _Translations$banks$types$kind$hi._(_root);
 }
 
-// Path: banks.zuro
-class _Translations$banks$zuro$hi extends Translations$banks$zuro$en {
-	_Translations$banks$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get original => 'मूल';
-	@override String get makingVariants => 'Zuro वेरिएंट बना रहा है';
-	@override String get splitting => 'Zuro प्रश्न को भागों में बाँट रहा है';
-	@override String get whenVariables => 'जब यह जुड़ जाएगा, Zuro केवल नीले मान बदलेगा और हर नया उत्तर निकालेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।';
-	@override String get whenOptions => 'जब यह जुड़ जाएगा, Zuro विकल्पों का क्रम बदलेगा और उत्तर उनके साथ खिसकेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।';
-	@override String get whenSplit => 'जब यह जुड़ जाएगा, Zuro इसे भागों में बाँटेगा, हर भाग के अंकों के साथ, और जो आप रखेंगे उन्हें मूल प्रश्न के नीचे सहेजेगा।';
-	@override String get saveVariants => 'वेरिएंट सहेजें';
-	@override String get saveNew => 'नए प्रश्न के रूप में सहेजें';
-}
-
 // Path: classes.assignment
 class _Translations$classes$assignment$hi extends Translations$classes$assignment$en {
 	_Translations$classes$assignment$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -1399,7 +1399,7 @@ class _Translations$classes$assignments$hi extends Translations$classes$assignme
 	@override String get draft => 'ड्राफ़्ट';
 	@override String get nothingIn => 'कुछ जमा नहीं हुआ';
 	@override String get released => 'जारी किया गया';
-	@override String get markWithZuro => 'Zuro से जाँचें';
+	@override String get markWithFolio => 'Folio से जाँचें';
 	@override String get notAssigned => 'अभी असाइन नहीं किया';
 	@override String handedIn({required Object total, required Object count}) => '${total} में से ${count} ने जमा किया';
 	@override String late({required Object n}) => '${n} देर से';
@@ -1543,6 +1543,31 @@ class _Translations$classes$errors$hi extends Translations$classes$errors$en {
 	@override String get deleteComment => 'टिप्पणी हटाई नहीं जा सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 	@override String get loadStudents => 'छात्रों की सूची लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 	@override String get removeStudent => 'छात्र को हटाया नहीं जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
+}
+
+// Path: classes.folio
+class _Translations$classes$folio$hi extends Translations$classes$folio$en {
+	_Translations$classes$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String ready({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} छात्र ने ${title} जमा नहीं किया (${due})। क्या मैं उसे याद दिलाने के लिए संदेश भेज दूँ?',
+		other: '${n} छात्रों ने ${title} जमा नहीं किया (${due})। क्या मैं उन्हें याद दिलाने के लिए संदेश भेज दूँ?',
+	);
+	@override String working({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} छात्र के लिए संदेश तैयार कर रहा हूँ…',
+		other: '${n} छात्रों के लिए संदेश तैयार कर रहा हूँ…',
+	);
+	@override String reminded({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} छात्र को याद दिलाया गया',
+		other: '${n} छात्रों को याद दिलाया गया',
+	);
+	@override String get sendNudge => 'याद दिलाएँ';
+	@override String get notNow => 'अभी नहीं';
+	@override String get sendReminder => 'इसके बजाय रिमाइंडर भेजें';
+	@override String get sending => 'भेज रहे हैं…';
 }
 
 // Path: classes.form
@@ -1859,31 +1884,6 @@ class _Translations$classes$typeMix$hi extends Translations$classes$typeMix$en {
 	);
 }
 
-// Path: classes.zuro
-class _Translations$classes$zuro$hi extends Translations$classes$zuro$en {
-	_Translations$classes$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String ready({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} छात्र ने ${title} जमा नहीं किया (${due})। क्या मैं उसे याद दिलाने के लिए संदेश भेज दूँ?',
-		other: '${n} छात्रों ने ${title} जमा नहीं किया (${due})। क्या मैं उन्हें याद दिलाने के लिए संदेश भेज दूँ?',
-	);
-	@override String working({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} छात्र के लिए संदेश तैयार कर रहा हूँ…',
-		other: '${n} छात्रों के लिए संदेश तैयार कर रहा हूँ…',
-	);
-	@override String reminded({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} छात्र को याद दिलाया गया',
-		other: '${n} छात्रों को याद दिलाया गया',
-	);
-	@override String get sendNudge => 'याद दिलाएँ';
-	@override String get notNow => 'अभी नहीं';
-	@override String get sendReminder => 'इसके बजाय रिमाइंडर भेजें';
-	@override String get sending => 'भेज रहे हैं…';
-}
-
 // Path: common.enums
 class _Translations$common$enums$hi extends Translations$common$enums$en {
 	_Translations$common$enums$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -1934,8 +1934,8 @@ class _Translations$common$ui$hi extends Translations$common$ui$en {
 	@override String get stepLess => 'एक कदम कम';
 	@override String get stepMore => 'एक कदम ज़्यादा';
 	@override String remove({required Object label}) => '${label} हटाएँ';
-	@override String get zuroNotConnected => 'Zuro अभी जुड़ा नहीं है। Zuro सेवा चालू होते ही यह काम करेगा।';
-	@override String get piloNotConnected => 'Pilo अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।';
+	@override String get folioNotConnected => 'Folio अभी जुड़ा नहीं है। Folio सेवा चालू होते ही यह काम करेगा।';
+	@override String get doodleNotConnected => 'Doodle अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।';
 	@override String people({required Object n}) => '${n} लोग';
 	@override String morePeople({required Object n}) => '${n} और दिखाएँ';
 	@override String get peopleFailed => 'सूची लोड नहीं हो सकी।';
@@ -1948,7 +1948,7 @@ class _Translations$doubts$common$hi extends Translations$doubts$common$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get draft => 'Zuro से ड्राफ़्ट बनवाएँ';
+	@override String get draft => 'Folio से ड्राफ़्ट बनवाएँ';
 	@override String get sending => 'भेजा जा रहा है…';
 	@override String get marking => 'चिह्नित हो रहा है…';
 	@override String get cancel => 'रद्द करें';
@@ -1967,12 +1967,12 @@ class _Translations$doubts$detail$hi extends Translations$doubts$detail$en {
 	@override String get reply => 'जवाब दें';
 	@override String get inClass => 'कक्षा में';
 	@override String inClassNote({required Object name}) => '‘कक्षा में’ से ${name} को पता चलता है कि आप इसे कक्षा में समझाएँगे।';
-	@override String piloChat({required Object name}) => 'Pilo चैट · ${name} ने साझा की';
-	@override String notShared({required Object name}) => '${name} ने Pilo चैट से सवाल पूछा, पर उसे साझा नहीं किया।';
+	@override String doodleChat({required Object name}) => 'Doodle चैट · ${name} ने साझा की';
+	@override String notShared({required Object name}) => '${name} ने Doodle चैट से सवाल पूछा, पर उसे साझा नहीं किया।';
 	@override String get thread => 'बातचीत';
 	@override String get noReplies => 'अभी कोई जवाब नहीं। पहला जवाब आपका होगा।';
-	@override String get pilo => 'PILO';
-	@override String piloHint({required Object hint}) => 'PILO · संकेत ${hint}';
+	@override String get doodle => 'DOODLE';
+	@override String doodleHint({required Object hint}) => 'DOODLE · संकेत ${hint}';
 	@override String teacherTag({required Object name}) => '${name} · शिक्षक';
 }
 
@@ -1987,6 +1987,24 @@ class _Translations$doubts$errors$hi extends Translations$doubts$errors$en {
 	@override String get detail => 'यह सवाल खुल नहीं सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 	@override String get send => 'आपका जवाब भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 	@override String get inClass => 'इसे कक्षा के लिए चिह्नित नहीं किया जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
+}
+
+// Path: doubts.folio
+class _Translations$doubts$folio$hi extends Translations$doubts$folio$en {
+	_Translations$doubts$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get reading => 'Folio उनके डाउट पढ़ रहा है…';
+	@override String reteach({required Object text}) => 'फिर से पढ़ाएँ: ${text}';
+	@override String get drafting => 'Folio ड्राफ़्ट लिख रहा है…';
+	@override String get unavailable => 'Folio अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।';
+	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+	@override String get noVoice => 'यह ब्राउज़र पढ़कर नहीं सुना सकता।';
+	@override String get stop => 'रोकें';
+	@override String get asking => 'Folio से पूछ रहे हैं…';
+	@override String get retry => 'फिर कोशिश करें';
 }
 
 // Path: doubts.format
@@ -2043,7 +2061,7 @@ class _Translations$doubts$inbox$hi extends Translations$doubts$inbox$en {
 	@override String get emptyOpen => 'यहाँ कुछ खुला नहीं है।';
 	@override String get emptyAnswered => 'अभी कोई जवाब दिया हुआ सवाल नहीं। आपके जवाब यहाँ दिखेंगे।';
 	@override String get showAll => 'सभी सवाल दिखाएँ';
-	@override String get piloPrefix => 'Pilo:';
+	@override String get doodlePrefix => 'Doodle:';
 	@override String openDoubt({required Object name}) => '${name} का सवाल खोलें';
 	@override String closeDoubt({required Object name}) => '${name} का सवाल बंद करें';
 }
@@ -2101,7 +2119,7 @@ class _Translations$doubts$stats$hi extends Translations$doubts$stats$en {
 
 	// Translations
 	@override String get notTracked => 'अभी ट्रैक नहीं होता';
-	@override String get settled => 'इस हफ़्ते Pilo ने खुद सुलझाए सवाल';
+	@override String get settled => 'इस हफ़्ते Doodle ने खुद सुलझाए सवाल';
 	@override String get passedOn => 'आपके पास आए, अभी खुले';
 	@override String get noReplies => 'अभी कोई जवाब नहीं';
 	@override String get median => 'आपके जवाब देने का सामान्य समय';
@@ -2154,24 +2172,6 @@ class _Translations$doubts$toasts$hi extends Translations$doubts$toasts$en {
 	);
 }
 
-// Path: doubts.zuro
-class _Translations$doubts$zuro$hi extends Translations$doubts$zuro$en {
-	_Translations$doubts$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get reading => 'Zuro उनके डाउट पढ़ रहा है…';
-	@override String reteach({required Object text}) => 'फिर से पढ़ाएँ: ${text}';
-	@override String get drafting => 'Zuro ड्राफ़्ट लिख रहा है…';
-	@override String get unavailable => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।';
-	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
-	@override String get noVoice => 'यह ब्राउज़र पढ़कर नहीं सुना सकता।';
-	@override String get stop => 'रोकें';
-	@override String get asking => 'Zuro से पूछ रहे हैं…';
-	@override String get retry => 'फिर कोशिश करें';
-}
-
 // Path: errors.api
 class _Translations$errors$api$hi extends Translations$errors$api$en {
 	_Translations$errors$api$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2221,6 +2221,390 @@ class _Translations$errors$auth$hi extends Translations$errors$auth$en {
 	@override String get signOutFailed => 'साइन आउट करते समय कोई त्रुटि हुई';
 }
 
+// Path: folio.approval
+class _Translations$folio$approval$hi extends Translations$folio$approval$en {
+	_Translations$folio$approval$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get waiting => 'आपकी मंज़ूरी का इंतज़ार';
+	@override String get afterCall => 'Folio ने अभी कुछ नहीं बदला है। कॉल के बाद यहाँ मंज़ूरी दें।';
+	@override String get approved => 'मंज़ूर';
+	@override String get rejected => 'नामंज़ूर';
+	@override String get approve => 'मंज़ूर करें';
+	@override String get reject => 'नामंज़ूर करें';
+	@override String get approving => 'कर रहे हैं…';
+	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+	@override String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'मंज़ूरी के लिए ${n} बदलाव',
+		other: 'मंज़ूरी के लिए ${n} बदलाव',
+	);
+}
+
+// Path: folio.card
+class _Translations$folio$card$hi extends Translations$folio$card$en {
+	_Translations$folio$card$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get saveToBank => 'बैंक में सहेजें';
+	@override String get addToPaper => 'प्रश्नपत्र में जोड़ें';
+	@override String get edit => 'संपादित करें';
+	@override String get report => 'रिपोर्ट';
+	@override String get practiceBoth => 'दोनों के लिए अभ्यास सेट बनाएँ';
+	@override String get practice => 'अभ्यास सेट बनाएँ';
+	@override String marks({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${value} अंक',
+		other: '${value} अंक',
+	);
+	@override late final _Translations$folio$card$types$hi types = _Translations$folio$card$types$hi._(_root);
+	@override late final _Translations$folio$card$difficulty$hi difficulty = _Translations$folio$card$difficulty$hi._(_root);
+}
+
+// Path: folio.chats
+class _Translations$folio$chats$hi extends Translations$folio$chats$en {
+	_Translations$folio$chats$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get newChat => 'नई चैट';
+	@override String get search => 'चैट खोजें';
+	@override String get loading => 'आपकी चैट लोड हो रही हैं…';
+	@override String noMatchTitle({required Object q}) => '“${q}” से कोई चैट मेल नहीं खाती।';
+	@override String get noMatchBody => 'शीर्षक या संदेशों के दूसरे शब्द आज़माएँ।';
+	@override String get clearSearch => 'खोज साफ़ करें';
+	@override String get emptyTitle => 'अभी कोई चैट नहीं।';
+	@override String get emptyBody => 'Folio से कुछ पूछिए, चैट यहीं दिखेगी।';
+	@override String get deleted => 'चैट हटा दी गई';
+	@override String get noMessages => 'अभी कोई संदेश नहीं';
+	@override String get rename => 'नाम बदलें';
+	@override String get delete => 'हटाएँ';
+	@override String moreFor({required Object title}) => '${title} के और विकल्प';
+	@override String rowOpen({required Object title}) => '${title}, खुली है';
+	@override String get titleHint => 'चैट का शीर्षक';
+	@override late final _Translations$folio$chats$groups$hi groups = _Translations$folio$chats$groups$hi._(_root);
+}
+
+// Path: folio.composer
+class _Translations$folio$composer$hi extends Translations$folio$composer$en {
+	_Translations$folio$composer$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get addContext => 'संदर्भ जोड़ें';
+	@override String get hint => 'Folio से पूछें, या कक्षा, छात्र या फ़ाइल जोड़ें';
+	@override String get disclaimer => 'Folio ड्राफ़्ट बनाता है; फ़ैसला आप करते हैं। आप भेजें, तब तक छात्रों को कुछ नहीं जाता।';
+	@override String get stop => 'रोकें';
+	@override String get send => 'भेजें';
+	@override String get stopTip => 'Folio का इंतज़ार रोकें';
+	@override String get sendTip => 'भेजें (Enter)';
+	@override String get talk => 'Folio से बात करें';
+}
+
+// Path: folio.context
+class _Translations$folio$context$hi extends Translations$folio$context$en {
+	_Translations$folio$context$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Folio क्या इस्तेमाल कर रहा है';
+	@override String get sub => 'इस चैट का संदर्भ। जो ठीक न लगे, उसे हटा दें।';
+	@override String get empty => 'अभी कुछ नहीं। कक्षा, छात्र, असाइनमेंट या फ़ाइल जोड़ने के लिए संदेश बॉक्स में + दबाएँ।';
+	@override String remove({required Object label}) => '${label} हटाएँ';
+	@override String removed({required Object label}) => '${label} इस चैट से हटा दिया गया';
+	@override String get onlySees => 'Folio केवल आपकी कक्षाएँ, बैंक और यहाँ के दस्तावेज़ देख सकता है।';
+	@override String added({required Object label}) => '${label}, जोड़ा जा चुका है';
+	@override String get dismiss => 'बंद करें';
+}
+
+// Path: folio.docs
+class _Translations$folio$docs$hi extends Translations$folio$docs$en {
+	_Translations$folio$docs$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'आपके दस्तावेज़';
+	@override String get upload => 'अपलोड करें';
+	@override String get uploading => 'अपलोड हो रहा है…';
+	@override String get sub => 'Folio इन्हें पढ़ता है और जिस पेज का इस्तेमाल करता है, उसका हवाला देता है।';
+	@override String get emptyTitle => 'अभी कोई दस्तावेज़ नहीं।';
+	@override String get emptyBody => 'Folio के पढ़ने के लिए पाठ्यक्रम, कोई अध्याय या वर्कशीट अपलोड करें।';
+	@override String get deleteTitle => 'यह दस्तावेज़ हटाएँ?';
+	@override String deleteBody({required Object name}) => '${name} आपके दस्तावेज़ों से हट जाएगा और Folio इसका इस्तेमाल बंद कर देगा। जिन चैट में इसका हवाला था, उनका पाठ वैसा ही रहेगा।';
+	@override String get deleteConfirm => 'दस्तावेज़ हटाएँ';
+	@override String delete({required Object name}) => '${name} हटाएँ';
+	@override String pages({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} पेज',
+		other: '${n} पेज',
+	);
+	@override late final _Translations$folio$docs$status$hi status = _Translations$folio$docs$status$hi._(_root);
+}
+
+// Path: folio.errors
+class _Translations$folio$errors$hi extends Translations$folio$errors$en {
+	_Translations$folio$errors$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get chatsLoad => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get threadLoad => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get chatMissing => 'यह चैट अब यहाँ नहीं है। हो सकता है इसे हटा दिया गया हो।';
+	@override String get send => 'आपका संदेश भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get contextSave => 'Folio जो इस्तेमाल कर रहा है, उसे अपडेट नहीं कर सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get rename => 'चैट का नाम बदला नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get delete => 'चैट हटाई नहीं जा सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get docsLoad => 'आपके दस्तावेज़ लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get classesLoad => 'आपकी कक्षाएँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get studentsLoad => 'छात्र लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get assignmentsLoad => 'असाइनमेंट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String upload({required Object name}) => '${name} अपलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String deleteDoc({required Object name}) => '${name} हटाया नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+}
+
+// Path: folio.format
+class _Translations$folio$format$hi extends Translations$folio$format$en {
+	_Translations$folio$format$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$folio$format$due$hi due = _Translations$folio$format$due$hi._(_root);
+}
+
+// Path: folio.greeting
+class _Translations$folio$greeting$hi extends Translations$folio$greeting$en {
+	_Translations$folio$greeting$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'हम किस पर काम करें?';
+	@override String titleNamed({required Object name}) => '${name}, हम किस पर काम करें?';
+	@override String get sub => 'अपनी कक्षाओं के बारे में कुछ भी पूछें, या इनमें से किसी से शुरू करें।';
+	@override late final _Translations$folio$greeting$suggest$hi suggest = _Translations$folio$greeting$suggest$hi._(_root);
+}
+
+// Path: folio.page
+class _Translations$folio$page$hi extends Translations$folio$page$en {
+	_Translations$folio$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get uploadDialog => 'Folio के लिए दस्तावेज़ अपलोड करें';
+	@override String get openFailed => 'वह फ़ाइल खुल नहीं सकी। कोई दूसरी फ़ाइल आज़माएँ।';
+	@override String uploaded({required Object name}) => '${name} अपलोड हो गया';
+	@override String uploadedToChat({required Object name}) => '${name} अपलोड हो गया और इस चैट में जोड़ दिया गया';
+	@override String get contextTitle => 'संदर्भ और दस्तावेज़';
+	@override String get contextSub => 'इस चैट के लिए Folio क्या इस्तेमाल करता है';
+	@override String get contextLabel => 'संदर्भ और दस्तावेज़';
+	@override String contextLabelUsed({required Object n}) => 'संदर्भ और दस्तावेज़, ${n} उपयोग में';
+	@override String get contextButton => 'संदर्भ';
+	@override String contextButtonUsed({required Object n}) => 'संदर्भ · ${n}';
+	@override String get chats => 'चैट';
+	@override String get closeChats => 'चैट बंद करें';
+	@override String chatsTitle({required Object title}) => 'चैट: ${title}';
+}
+
+// Path: folio.picker
+class _Translations$folio$picker$hi extends Translations$folio$picker$en {
+	_Translations$folio$picker$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get aClass => 'एक कक्षा';
+	@override String get aStudent => 'एक छात्र';
+	@override String get anAssignment => 'एक असाइनमेंट';
+	@override String get aDocument => 'एक दस्तावेज़';
+	@override String get pickClassForStudent => 'एक छात्र · उसकी कक्षा चुनें';
+	@override String get pickClassForAssignment => 'एक असाइनमेंट · कक्षा चुनें';
+	@override String get pickClass => 'कक्षा चुनें';
+	@override String get noClasses => 'अभी कोई कक्षा नहीं। कक्षाएँ में एक बनाएँ।';
+	@override String studentsIn({required Object name}) => '${name} के छात्र';
+	@override String noStudents({required Object name}) => '${name} में अभी कोई छात्र नहीं।';
+	@override String rollNo({required Object rollNo}) => 'रोल नं. ${rollNo}';
+	@override String assignmentsIn({required Object name}) => '${name} के असाइनमेंट';
+	@override String noAssignments({required Object name}) => '${name} में अभी कोई असाइनमेंट नहीं।';
+	@override String get draft => 'ड्राफ़्ट';
+	@override String get documents => 'आपके दस्तावेज़';
+	@override String get noDocuments => 'अभी कोई दस्तावेज़ नहीं।';
+	@override String get uploadFile => 'फ़ाइल अपलोड करें';
+	@override String get back => 'वापस';
+	@override String get tryAgain => 'फिर से कोशिश करें';
+	@override String students({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} छात्र',
+		other: '${n} छात्र',
+	);
+}
+
+// Path: folio.status
+class _Translations$folio$status$hi extends Translations$folio$status$en {
+	_Translations$folio$status$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get ready => 'तैयार';
+	@override String get reading => 'आपका संदेश पढ़ रहा है';
+	@override String get writing => 'लिख रहा है';
+	@override String get done => 'हो गया';
+	@override String get notConnected => 'अभी जुड़ा नहीं है';
+}
+
+// Path: folio.thread
+class _Translations$folio$thread$hi extends Translations$folio$thread$en {
+	_Translations$folio$thread$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'चैट खोल रहे हैं…';
+	@override String get missingTitle => 'यह चैट अब यहाँ नहीं है।';
+	@override String get missingBody => 'हो सकता है इसे हटा दिया गया हो।';
+	@override String get startNew => 'नई चैट शुरू करें';
+	@override String get emptyTitle => 'यहाँ अभी कुछ नहीं है।';
+	@override String get emptyBody => 'नीचे Folio से कुछ पूछें। कक्षा, छात्र या फ़ाइल + से जोड़ें, ताकि वह समझ सके कि आप क्या कह रहे हैं।';
+	@override String get sending => 'भेज रहे हैं…';
+	@override String get stoppedMine => 'रोक दिया गया। Folio इसका जवाब नहीं देगा।';
+	@override String get tryAgain => 'फिर से कोशिश करें';
+	@override String get copy => 'कॉपी करें';
+	@override String get copied => 'कॉपी हो गया';
+	@override String source({required Object label}) => 'स्रोत: ${label}';
+	@override String sourceOpen({required Object label}) => 'स्रोत: ${label}। दस्तावेज़ दिखाएँ';
+	@override String get hideSteps => 'Folio ने कैसे किया, यह छिपाएँ';
+	@override String get showSteps => 'Folio ने कैसे किया, यह देखें';
+	@override String stepsHeader({required Object steps}) => 'Folio ने कैसे किया · ${steps}';
+	@override String steps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} चरण',
+		other: '${n} चरण',
+	);
+	@override String get readingNote => 'Folio आपका संदेश पढ़ रहा है';
+	@override String get stoppedNote => 'रोक दिया गया। हो सकता है Folio इसे पीछे चलते हुए पूरा कर ले; देखने के लिए चैट फिर से खोलें।';
+	@override String get cutOffNote => 'Folio के पूरा करने से पहले कनेक्शन टूट गया। पूरा जवाब देखने के लिए थोड़ी देर में चैट फिर से खोलें।';
+	@override String get failed => 'Folio यह जवाब पूरा नहीं कर सका। कृपया फिर से पूछें।';
+}
+
+// Path: folioVoice.examples
+class _Translations$folioVoice$examples$hi extends Translations$folioVoice$examples$en {
+	_Translations$folioVoice$examples$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$folioVoice$examples$test$hi test = _Translations$folioVoice$examples$test$hi._(_root);
+	@override late final _Translations$folioVoice$examples$attendance$hi attendance = _Translations$folioVoice$examples$attendance$hi._(_root);
+	@override late final _Translations$folioVoice$examples$remind$hi remind = _Translations$folioVoice$examples$remind$hi._(_root);
+	@override late final _Translations$folioVoice$examples$report$hi report = _Translations$folioVoice$examples$report$hi._(_root);
+	@override late final _Translations$folioVoice$examples$doubts$hi doubts = _Translations$folioVoice$examples$doubts$hi._(_root);
+}
+
+// Path: folioVoice.intro
+class _Translations$folioVoice$intro$hi extends Translations$folioVoice$intro$en {
+	_Translations$folioVoice$intro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Folio से हिंदी, हिंग्लिश या अंग्रेज़ी में बात करें';
+	@override String get body => 'जो चाहिए बोलें: टेस्ट बनवाएँ, हाज़िरी लें, जिन छात्रों ने जमा नहीं किया उन्हें याद दिलाएँ, या पूछें कि कक्षा कैसी चल रही है। आपके शब्द यहाँ वैसे ही दिखते हैं जैसे Folio उन्हें सुनता है, और उनके नीचे Folio के जवाब।';
+	@override String get ifYouSay => 'अगर आप कहें';
+	@override String get changes => 'कुछ बदलता है';
+	@override String get readOnly => 'सिर्फ़ पढ़ने के लिए';
+	@override String get explains => 'यह बताता है कि Folio क्या करेगा। माइक पर टैप करके इसे बोलें; अभी कुछ नहीं हुआ है।';
+	@override String get trySaying => 'यह बोलकर देखें';
+}
+
+// Path: folioVoice.mic
+class _Translations$folioVoice$mic$hi extends Translations$folioVoice$mic$en {
+	_Translations$folioVoice$mic$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get tipEnd => 'खत्म करें';
+	@override String get tipTalk => 'बोलें';
+	@override String get labelEnd => 'Folio से बातचीत खत्म करें';
+	@override String get labelTalk => 'Folio से बात करें';
+}
+
+// Path: folioVoice.page
+class _Translations$folioVoice$page$hi extends Translations$folioVoice$page$en {
+	_Translations$folioVoice$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Folio से बात करें';
+	@override String get back => 'Folio चैट पर वापस जाएँ';
+	@override String get typeInstead => 'टाइप करें';
+	@override String languageToast({required Object language}) => 'आप ${language} बोलेंगे तो Folio उसी में जवाब देगा। भाषाएँ मिला भी सकते हैं।';
+	@override String languageLabel({required Object language}) => 'Folio ${language} में जवाब देता है। भाषा बदलें';
+	@override String get chatTitle => 'Folio से बातचीत';
+	@override String get mixed => 'मिश्रित';
+}
+
+// Path: folioVoice.readback
+class _Translations$folioVoice$readback$hi extends Translations$folioVoice$readback$en {
+	_Translations$folioVoice$readback$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$folioVoice$readback$rows$hi rows = _Translations$folioVoice$readback$rows$hi._(_root);
+	@override late final _Translations$folioVoice$readback$pill$hi pill = _Translations$folioVoice$readback$pill$hi._(_root);
+	@override String get titleLive => 'आपके “हाँ” कहने पर Folio यह करेगा';
+	@override String get titleIdle => 'कोई भी बदलाव करने से पहले Folio उसे पढ़कर सुनाता है';
+	@override String get yes => 'हाँ, आगे बढ़ें';
+	@override String get cancel => 'रद्द करें';
+	@override String get orSay => 'या बोलें “हाँ” या “नहीं”';
+	@override String get note => 'आपके “हाँ” कहने तक कुछ नहीं बदलता। जो सवाल सिर्फ़ पढ़ते हैं, जैसे कक्षा कैसी चल रही है, उनका जवाब मिलता है, कार्ड नहीं।';
+	@override String get view => 'Folio ने क्या बनाया, देखें';
+	@override String get viewTitle => 'Folio ने क्या बनाया';
+	@override String get viewSub => 'ध्यान से देख लें। आपकी हाँ के बिना कुछ भी सेव नहीं होगा।';
+}
+
+// Path: folioVoice.side
+class _Translations$folioVoice$side$hi extends Translations$folioVoice$side$en {
+	_Translations$folioVoice$side$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get responseTitle => 'जवाब का समय';
+	@override String get responseSub => 'आपके बोलना बंद करने से Folio के पहले शब्द तक।';
+	@override String get lastTurn => 'पिछली बारी';
+	@override String get median => 'मध्यमान';
+	@override String get bars => 'हर बारी के लिए एक पट्टी यहाँ दिखेगी।';
+	@override String get didTitle => 'Folio ने क्या किया';
+	@override String get didSub => 'Folio ने जो भी कदम उठाया, जैसे-जैसे हुआ।';
+	@override String get stepsEmptyTitle => 'Folio के काम करते ही चरण यहाँ दिखेंगे।';
+	@override String get stepsEmptyBody => 'हर चरण के साथ उसका समय दिखता है। बदलाव आपके “हाँ” का इंतज़ार करते हैं।';
+	@override String get foot => 'बदलाव आपके “हाँ” का इंतज़ार करते हैं। Folio केवल आपकी कक्षाएँ और बैंक देखता है।';
+}
+
+// Path: folioVoice.stage
+class _Translations$folioVoice$stage$hi extends Translations$folioVoice$stage$en {
+	_Translations$folioVoice$stage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get unavailable => 'Folio अभी सुन नहीं सकता: Folio सेवा ने जवाब नहीं दिया। थोड़ी देर में फिर कोशिश करें, या चैट में Folio को टाइप करके बताएँ।';
+	@override String get noMic => 'Folio को आपका माइक्रोफ़ोन चाहिए। ब्राउज़र के एड्रेस बार में उसे अनुमति दें, फिर माइक पर दोबारा टैप करें।';
+	@override String get unsupported => 'Folio से बात करना फ़िलहाल कंप्यूटर पर Chrome में चलता है। इस डिवाइस पर चैट में Folio को टाइप करें।';
+	@override late final _Translations$folioVoice$stage$hint$hi hint = _Translations$folioVoice$stage$hint$hi._(_root);
+	@override late final _Translations$folioVoice$stage$head$hi head = _Translations$folioVoice$stage$head$hi._(_root);
+	@override String get you => 'आप';
+}
+
 // Path: home.doubts
 class _Translations$home$doubts$hi extends Translations$home$doubts$en {
 	_Translations$home$doubts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2228,8 +2612,8 @@ class _Translations$home$doubts$hi extends Translations$home$doubts$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get overline => 'Pilo से आए सवाल';
-	@override String get empty => 'जब Pilo किसी छात्र का सवाल संकेतों से नहीं सुलझा पाता, तो वह सवाल यहाँ आपके पास आता है।';
+	@override String get overline => 'Doodle से आए सवाल';
+	@override String get empty => 'जब Doodle किसी छात्र का सवाल संकेतों से नहीं सुलझा पाता, तो वह सवाल यहाँ आपके पास आता है।';
 	@override String get open => 'सवाल खोलें';
 	@override String faceLabel({required Object name}) => '${name} के सवाल खोलें';
 	@override late final _Translations$home$doubts$headline$hi headline = _Translations$home$doubts$headline$hi._(_root);
@@ -2247,6 +2631,22 @@ class _Translations$home$firstClass$hi extends Translations$home$firstClass$en {
 	@override String get title => 'अपनी पहली कक्षा से शुरू करें।';
 	@override String get body => 'एक कक्षा बनाएँ और उसका जॉइन कोड साझा करें। जब आपके छात्र काम जमा करेंगे, तब आज की जाँच, कल का टाइमटेबल और किसे मदद चाहिए, सब यहाँ दिखेगा।';
 	@override String get button => 'कक्षा बनाएँ';
+}
+
+// Path: home.folio
+class _Translations$home$folio$hi extends Translations$home$folio$en {
+	_Translations$home$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get questionTonight => 'आज रात हम क्या बनाएँ?';
+	@override String get questionToday => 'आज हम क्या बनाएँ?';
+	@override String get open => 'Folio खोलें';
+	@override String ask({required Object label}) => 'Folio से पूछें: ${label}';
+	@override String get hint => 'पूछें, या कोई छात्र, पेपर या फ़ाइल जोड़ें';
+	@override String get send => 'Folio को भेजें';
+	@override late final _Translations$home$folio$suggest$hi suggest = _Translations$home$folio$suggest$hi._(_root);
 }
 
 // Path: home.format
@@ -2383,22 +2783,6 @@ class _Translations$home$tomorrow$hi extends Translations$home$tomorrow$en {
 	@override late final _Translations$home$tomorrow$headline$hi headline = _Translations$home$tomorrow$headline$hi._(_root);
 }
 
-// Path: home.zuro
-class _Translations$home$zuro$hi extends Translations$home$zuro$en {
-	_Translations$home$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get questionTonight => 'आज रात हम क्या बनाएँ?';
-	@override String get questionToday => 'आज हम क्या बनाएँ?';
-	@override String get open => 'Zuro खोलें';
-	@override String ask({required Object label}) => 'Zuro से पूछें: ${label}';
-	@override String get hint => 'पूछें, या कोई छात्र, पेपर या फ़ाइल जोड़ें';
-	@override String get send => 'Zuro को भेजें';
-	@override late final _Translations$home$zuro$suggest$hi suggest = _Translations$home$zuro$suggest$hi._(_root);
-}
-
 // Path: landing.ais
 class _Translations$landing$ais$hi extends Translations$landing$ais$en {
 	_Translations$landing$ais$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2407,17 +2791,17 @@ class _Translations$landing$ais$hi extends Translations$landing$ais$en {
 
 	// Translations
 	@override String get overline => 'दो AI, एक कक्षा';
-	@override String get title => 'Zuro शिक्षक के साथ काम करता है। Pilo छात्र के साथ बैठता है।';
-	@override String get lede => 'वे कभी एक-दूसरे की जगह नहीं लेते। Zuro ड्राफ़्ट बनाता है और फ़ैसला शिक्षक का होता है। Pilo संकेत देता है और छात्र खुद हल निकालता है।';
-	@override String get zuroTag => 'स्टाफ़ रूम में आपका तेज़ सहकर्मी';
-	@override List<String> get zuroPoints => [
+	@override String get title => 'Folio शिक्षक के साथ काम करता है। Doodle छात्र के साथ बैठता है।';
+	@override String get lede => 'वे कभी एक-दूसरे की जगह नहीं लेते। Folio ड्राफ़्ट बनाता है और फ़ैसला शिक्षक का होता है। Doodle संकेत देता है और छात्र खुद हल निकालता है।';
+	@override String get folioTag => 'स्टाफ़ रूम में आपका तेज़ सहकर्मी';
+	@override List<String> get folioPoints => [
 		'आपके प्रश्न बैंक से मिनटों में प्रश्न-पत्र बनाता है',
 		'किसी भी प्रश्न के नए वेरिएंट बनाता है, बदलाव चिह्नित करके',
 		'अंक और फ़ीडबैक का ड्राफ़्ट लिखता है। आप जाँचें, सुधारें और जारी करें',
 		'सत्र के असली काम से रिपोर्ट कार्ड लिखता है',
 	];
-	@override String get piloTag => 'एक धैर्यवान बड़ा साथी, कभी भी';
-	@override List<String> get piloPoints => [
+	@override String get doodleTag => 'एक धैर्यवान बड़ा साथी, कभी भी';
+	@override List<String> get doodlePoints => [
 		'उत्तर देने से पहले संकेत देता है',
 		'पूछता है कि आपने क्या कोशिश की, और जो सही था वहीं से शुरू करता है',
 		'एक-एक कदम, आपकी गति से',
@@ -2457,8 +2841,8 @@ class _Translations$landing$chats$hi extends Translations$landing$chats$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$landing$chats$zuro$hi zuro = _Translations$landing$chats$zuro$hi._(_root);
-	@override late final _Translations$landing$chats$pilo$hi pilo = _Translations$landing$chats$pilo$hi._(_root);
+	@override late final _Translations$landing$chats$folio$hi folio = _Translations$landing$chats$folio$hi._(_root);
+	@override late final _Translations$landing$chats$doodle$hi doodle = _Translations$landing$chats$doodle$hi._(_root);
 }
 
 // Path: landing.closing
@@ -2469,7 +2853,7 @@ class _Translations$landing$closing$hi extends Translations$landing$closing$en {
 
 	// Translations
 	@override String get title => 'अपनी शामें वापस पाएँ।';
-	@override String get lede => 'कुछ ही मिनटों में अपनी पहली कक्षा बनाएँ। अपने प्रश्न लाएँ, या Zuro से शुरू करें।';
+	@override String get lede => 'कुछ ही मिनटों में अपनी पहली कक्षा बनाएँ। अपने प्रश्न लाएँ, या Folio से शुरू करें।';
 	@override String get getStarted => 'शुरू करें';
 	@override String get signIn => 'साइन इन';
 }
@@ -2483,8 +2867,8 @@ class _Translations$landing$desk$hi extends Translations$landing$desk$en {
 	// Translations
 	@override late final _Translations$landing$desk$sheet$hi sheet = _Translations$landing$desk$sheet$hi._(_root);
 	@override late final _Translations$landing$desk$progress$hi progress = _Translations$landing$desk$progress$hi._(_root);
-	@override late final _Translations$landing$desk$zuro$hi zuro = _Translations$landing$desk$zuro$hi._(_root);
-	@override late final _Translations$landing$desk$pilo$hi pilo = _Translations$landing$desk$pilo$hi._(_root);
+	@override late final _Translations$landing$desk$folio$hi folio = _Translations$landing$desk$folio$hi._(_root);
+	@override late final _Translations$landing$desk$doodle$hi doodle = _Translations$landing$desk$doodle$hi._(_root);
 }
 
 // Path: landing.features
@@ -2508,8 +2892,8 @@ class _Translations$landing$footer$hi extends Translations$landing$footer$en {
 	@override String get line => 'पढ़ाना कागज़ी काम से कहीं बढ़कर है। Tarklo, यानी तर्क लो: सोचकर हल निकालो।';
 	@override String get madeFor => 'शिक्षकों और छात्रों के लिए बना';
 	@override String get productTitle => 'उत्पाद';
-	@override String get zuro => 'शिक्षकों के लिए Zuro';
-	@override String get pilo => 'छात्रों के लिए Pilo';
+	@override String get folio => 'शिक्षकों के लिए Folio';
+	@override String get doodle => 'छात्रों के लिए Doodle';
 	@override String get features => 'यह क्या करता है';
 	@override String get how => 'कैसे काम करता है';
 	@override String get comingSoon => 'जल्द आ रहा है';
@@ -2524,7 +2908,7 @@ class _Translations$landing$hero$hi extends Translations$landing$hero$en {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get badge => 'Zuro और Pilo से मिलिए';
+	@override String get badge => 'Folio और Doodle से मिलिए';
 	@override String get eyebrow => 'शिक्षकों और छात्रों की एक ही कक्षा';
 	@override String get headlineLead => 'पढ़ाना ';
 	@override String get headlineMark => 'कागज़ी काम';
@@ -2612,7 +2996,7 @@ class _Translations$landing$students$hi extends Translations$landing$students$en
 	// Translations
 	@override String get overline => 'छात्रों के लिए';
 	@override String get title => 'एक बार में एक सवाल। कोई लाल बैज नहीं।';
-	@override String get lede => 'छात्रों की स्क्रीन जानबूझकर शांत रखी गई हैं। कोई उत्तर चुनें और देखें कि Pilo कैसे जवाब देता है।';
+	@override String get lede => 'छात्रों की स्क्रीन जानबूझकर शांत रखी गई हैं। कोई उत्तर चुनें और देखें कि Doodle कैसे जवाब देता है।';
 	@override List<String> get points => [
 		'हर स्क्रीन पर एक काम, और उसमें कितना समय लगेगा',
 		'फ़ीडबैक की शुरुआत इससे कि क्या सही था',
@@ -2729,6 +3113,23 @@ class _Translations$papers$errors$hi extends Translations$papers$errors$en {
 	@override String get loadPast => 'पिछले असाइनमेंट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 }
 
+// Path: papers.folio
+class _Translations$papers$folio$hi extends Translations$papers$folio$en {
+	_Translations$papers$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String draftLine({required Object marks}) => 'क्या मैं यह प्रश्नपत्र तैयार कर दूँ? मैं आपके प्रश्न बैंक से ${marks} अंक के हिसाब से प्रश्न चुनूँगा, आसान, मध्यम और कठिन के मेल के साथ।';
+	@override String get draftNotConnected => 'Folio अभी जुड़ा नहीं है। Folio सेवा चालू होने पर यह काम करेगा।';
+	@override String get setBReady => 'Set B तैयार है: वही प्रश्न और अंक, हर विकल्प सूची नए क्रम में। उत्तर कुंजी भी साथ बदलती है।';
+	@override String get setBNotConnected => 'Set B में संख्याएँ बदलने के लिए Folio चाहिए, जो अभी जुड़ा नहीं है। Folio सेवा चालू होने पर यह काम करेगा।';
+	@override String get setBOffer => 'क्या एक दूसरा सेट चाहिए ताकि पास बैठे छात्रों को अलग प्रश्नपत्र मिले? मैं विकल्प फेंट दूँगा और संख्याएँ बदल दूँगा।';
+	@override String get draftButton => 'Folio से तैयार कराएँ';
+	@override String get setBButton => 'Set B बनाएँ';
+	@override String get makingSetB => 'Set B बन रहा है…';
+}
+
 // Path: papers.form
 class _Translations$papers$form$hi extends Translations$papers$form$en {
 	_Translations$papers$form$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2743,8 +3144,8 @@ class _Translations$papers$form$hi extends Translations$papers$form$en {
 	@override String get classLabel => 'कक्षा';
 	@override String get time => 'समय (मिनट)';
 	@override String get marks => 'कुल अंक';
-	@override String get zuroTitle => 'Zuro से तैयार करवाएँ';
-	@override String get zuroBody => 'Zuro अंकों के हिसाब से आपके प्रश्न बैंक से प्रश्न चुनता है, आसान, मध्यम और कठिन के मेल के साथ।';
+	@override String get folioTitle => 'Folio से तैयार करवाएँ';
+	@override String get folioBody => 'Folio अंकों के हिसाब से आपके प्रश्न बैंक से प्रश्न चुनता है, आसान, मध्यम और कठिन के मेल के साथ।';
 	@override String get create => 'प्रश्नपत्र बनाएँ';
 	@override String get creating => 'बना रहे हैं…';
 	@override String get titleMissing => 'प्रश्नपत्र को एक शीर्षक दें।';
@@ -2881,23 +3282,6 @@ class _Translations$papers$time$hi extends Translations$papers$time$en {
 	@override late final _Translations$papers$time$edited$hi edited = _Translations$papers$time$edited$hi._(_root);
 }
 
-// Path: papers.zuro
-class _Translations$papers$zuro$hi extends Translations$papers$zuro$en {
-	_Translations$papers$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String draftLine({required Object marks}) => 'क्या मैं यह प्रश्नपत्र तैयार कर दूँ? मैं आपके प्रश्न बैंक से ${marks} अंक के हिसाब से प्रश्न चुनूँगा, आसान, मध्यम और कठिन के मेल के साथ।';
-	@override String get draftNotConnected => 'Zuro अभी जुड़ा नहीं है। Zuro सेवा चालू होने पर यह काम करेगा।';
-	@override String get setBReady => 'Set B तैयार है: वही प्रश्न और अंक, हर विकल्प सूची नए क्रम में। उत्तर कुंजी भी साथ बदलती है।';
-	@override String get setBNotConnected => 'Set B में संख्याएँ बदलने के लिए Zuro चाहिए, जो अभी जुड़ा नहीं है। Zuro सेवा चालू होने पर यह काम करेगा।';
-	@override String get setBOffer => 'क्या एक दूसरा सेट चाहिए ताकि पास बैठे छात्रों को अलग प्रश्नपत्र मिले? मैं विकल्प फेंट दूँगा और संख्याएँ बदल दूँगा।';
-	@override String get draftButton => 'Zuro से तैयार कराएँ';
-	@override String get setBButton => 'Set B बनाएँ';
-	@override String get makingSetB => 'Set B बन रहा है…';
-}
-
 // Path: reports.assignments
 class _Translations$reports$assignments$hi extends Translations$reports$assignments$en {
 	_Translations$reports$assignments$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2925,16 +3309,16 @@ class _Translations$reports$chapters$hi extends Translations$reports$chapters$en
 
 	// Translations
 	@override String get title => 'अध्याय के अनुसार';
-	@override String get sub => 'औसत अंक। किसी पर क्लिक करके Zuro से उसके बारे में पूछें।';
+	@override String get sub => 'औसत अंक। किसी पर क्लिक करके Folio से उसके बारे में पूछें।';
 	@override String get emptyTitle => 'अभी कोई अध्याय नहीं';
 	@override String get emptyBody => 'उत्तर जाँचे जाने के साथ अध्याय भरते जाते हैं।';
-	@override String ask({required Object name}) => 'Zuro से ${name} के बारे में पूछें';
+	@override String ask({required Object name}) => 'Folio से ${name} के बारे में पूछें';
 	@override String get paler => 'हल्के रंग की पट्टियाँ 60% से नीचे हैं।';
 	@override String tip({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${name}: ${n} उत्तर पर ${pct}',
 		other: '${name}: ${n} उत्तरों पर ${pct}',
 	);
-	@override String rowLabel({required Object name, required Object pct}) => '${name}, ${pct}। Zuro से इसके बारे में पूछें';
+	@override String rowLabel({required Object name, required Object pct}) => '${name}, ${pct}। Folio से इसके बारे में पूछें';
 	@override String studentSub({required Object name}) => 'पट्टी: ${name}। रेखा: कक्षा।';
 	@override String studentTip({required Object name, required Object pct, required Object classPct}) => '${name}: ${pct} (कक्षा ${classPct})';
 }
@@ -3056,6 +3440,39 @@ class _Translations$reports$filters$hi extends Translations$reports$filters$en {
 	@override String get classes => 'कक्षाएँ';
 	@override String get oneStudent => 'एक छात्र';
 	@override String get allClasses => 'सभी कक्षाएँ';
+}
+
+// Path: reports.folio
+class _Translations$reports$folio$hi extends Translations$reports$folio$en {
+	_Translations$reports$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get action => 'अभ्यास सेट बनवाएँ';
+	@override String get asking => 'Folio से पूछ रहे हैं…';
+	@override String get weakest => 'सबसे कमज़ोर अध्याय';
+	@override String focusOverline({required Object name}) => 'Folio · ${name}';
+	@override String focusAll({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${name} का औसत ${n} उत्तर पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
+		other: '${name} का औसत ${n} उत्तरों पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
+	);
+	@override String focusIn({required num n, required Object className, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${className} में ${name} का औसत ${n} उत्तर पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
+		other: '${className} में ${name} का औसत ${n} उत्तरों पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
+	);
+	@override String weakAll({required Object name, required Object pct}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Folio इस पर एक छोटा अभ्यास सेट बना सकता है।';
+	@override String weakAllIn({required Object name, required Object pct, required Object className}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर (${className})। अगले टेस्ट से पहले Folio इस पर एक छोटा अभ्यास सेट बना सकता है।';
+	@override String weakIn({required Object className, required Object name, required Object pct}) => '${className} में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Folio इस पर एक छोटा अभ्यास सेट बना सकता है।';
+	@override String get none => 'अभी कोई अध्याय अलग से नहीं दिखता। जब और उत्तर जाँचे जाएँगे, तब दोबारा देखने लायक अध्याय यहाँ दिखेगा।';
+	@override String studentRead({required Object name}) => '${name} पर Folio की राय';
+	@override String studentBody({required Object name}) => '${name} पर Folio की राय यहाँ आएगी: क्या अच्छा चल रहा है, किस अध्याय पर काम करना है, और उसके हिसाब से एक अभ्यास सेट।';
+	@override String reading({required Object name}) => 'Folio ${name} की रिपोर्ट पढ़ रहा है…';
+	@override String nextStep({required Object text}) => 'आगे: ${text}';
+	@override String get openChat => 'Folio में खोलें';
+	@override String get unavailable => 'Folio अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।';
+	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+	@override String get retry => 'फिर कोशिश करें';
 }
 
 // Path: reports.format
@@ -3241,22 +3658,22 @@ class _Translations$reports$student$hi extends Translations$reports$student$en {
 	@override String get draftNote => 'अभिभावकों के लिए नोट का ड्राफ़्ट';
 	@override String get card => 'रिपोर्ट कार्ड';
 	@override String get making => 'बन रहा है…';
-	@override String drafting({required Object name}) => 'Zuro ${name} के बारे में नोट का ड्राफ़्ट बना रहा है';
+	@override String drafting({required Object name}) => 'Folio ${name} के बारे में नोट का ड्राफ़्ट बना रहा है';
 	@override String get noteTitle => 'अभिभावकों के लिए नोट';
-	@override String noteBody({required Object name}) => 'Zuro ${name} की रिपोर्ट से नोट का ड्राफ़्ट बनाता है; आप उसे बदल सकते हैं, फिर वह ${name} की प्रोफ़ाइल में दिए अभिभावक के संपर्क पर जाता है।';
+	@override String noteBody({required Object name}) => 'Folio ${name} की रिपोर्ट से नोट का ड्राफ़्ट बनाता है; आप उसे बदल सकते हैं, फिर वह ${name} की प्रोफ़ाइल में दिए अभिभावक के संपर्क पर जाता है।';
 	@override String onTimeOf({required Object total, required Object done}) => '${total} में से ${done}';
 	@override String get nothingDue => 'अभी कुछ जमा करना बाकी नहीं';
 	@override String get neverLate => 'कभी देर नहीं हुई';
 	@override String late({required Object n}) => '${n} देर से';
 	@override String missing({required Object n}) => '${n} जमा नहीं हुए';
 	@override String classAverage({required Object pct}) => 'कक्षा का औसत ${pct}';
-	@override String get pilo => 'Pilo के साथ अभ्यास';
+	@override String get doodle => 'Doodle के साथ अभ्यास';
 	@override String get notTracked => 'अभी ट्रैक नहीं होता';
-	@override String get piloNote => 'अभ्यास ट्रैक होने पर Pilo के साथ बिताए मिनट यहाँ दिखेंगे';
+	@override String get doodleNote => 'अभ्यास ट्रैक होने पर Doodle के साथ बिताए मिनट यहाँ दिखेंगे';
 	@override String get standing => 'कक्षा में स्थान';
 	@override String get standingNone => 'अभी पर्याप्त अंक नहीं';
 	@override String standingLine({required Object className, required Object total, required Object rank}) => '${className} में औसत के आधार पर ${total} में से रैंक ${rank}';
-	@override String noteHint({required Object name}) => 'Zuro ने यह ${name} की रिपोर्ट से लिखा है। इसे जाँचें, फिर माता-पिता को भेजे जाने वाले संदेश में कॉपी करें।';
+	@override String noteHint({required Object name}) => 'Folio ने यह ${name} की रिपोर्ट से लिखा है। इसे जाँचें, फिर माता-पिता को भेजे जाने वाले संदेश में कॉपी करें।';
 	@override String get copy => 'कॉपी करें';
 	@override String get copied => 'नोट कॉपी हो गया';
 	@override String get again => 'फिर से लिखें';
@@ -3283,7 +3700,7 @@ class _Translations$reports$watchlist$hi extends Translations$reports$watchlist$
 	);
 	@override String trendLabel({required Object values}) => 'रुझान ${values}';
 	@override String get practice => 'अभ्यास सेट';
-	@override String get working => 'Zuro कर रहा है';
+	@override String get working => 'Folio कर रहा है';
 	@override String get makePractice => 'अभ्यास सेट बनवाएँ';
 }
 
@@ -3333,39 +3750,6 @@ class _Translations$reports$work$hi extends Translations$reports$work$en {
 		one: '${n} काम पर ${name} के स्कोर, कक्षा के औसत के मुकाबले। हर एक को पढ़ने के लिए तीर वाली कुंजियाँ दबाएँ।',
 		other: '${n} कामों पर ${name} के स्कोर, कक्षा के औसत के मुकाबले। हर एक को पढ़ने के लिए तीर वाली कुंजियाँ दबाएँ।',
 	);
-}
-
-// Path: reports.zuro
-class _Translations$reports$zuro$hi extends Translations$reports$zuro$en {
-	_Translations$reports$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get action => 'अभ्यास सेट बनवाएँ';
-	@override String get asking => 'Zuro से पूछ रहे हैं…';
-	@override String get weakest => 'सबसे कमज़ोर अध्याय';
-	@override String focusOverline({required Object name}) => 'Zuro · ${name}';
-	@override String focusAll({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${name} का औसत ${n} उत्तर पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
-		other: '${name} का औसत ${n} उत्तरों पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
-	);
-	@override String focusIn({required num n, required Object className, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${className} में ${name} का औसत ${n} उत्तर पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
-		other: '${className} में ${name} का औसत ${n} उत्तरों पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।',
-	);
-	@override String weakAll({required Object name, required Object pct}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Zuro इस पर एक छोटा अभ्यास सेट बना सकता है।';
-	@override String weakAllIn({required Object name, required Object pct, required Object className}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर (${className})। अगले टेस्ट से पहले Zuro इस पर एक छोटा अभ्यास सेट बना सकता है।';
-	@override String weakIn({required Object className, required Object name, required Object pct}) => '${className} में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Zuro इस पर एक छोटा अभ्यास सेट बना सकता है।';
-	@override String get none => 'अभी कोई अध्याय अलग से नहीं दिखता। जब और उत्तर जाँचे जाएँगे, तब दोबारा देखने लायक अध्याय यहाँ दिखेगा।';
-	@override String studentRead({required Object name}) => '${name} पर Zuro की राय';
-	@override String studentBody({required Object name}) => '${name} पर Zuro की राय यहाँ आएगी: क्या अच्छा चल रहा है, किस अध्याय पर काम करना है, और उसके हिसाब से एक अभ्यास सेट।';
-	@override String reading({required Object name}) => 'Zuro ${name} की रिपोर्ट पढ़ रहा है…';
-	@override String nextStep({required Object text}) => 'आगे: ${text}';
-	@override String get openChat => 'Zuro में खोलें';
-	@override String get unavailable => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।';
-	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
-	@override String get retry => 'फिर कोशिश करें';
 }
 
 // Path: shell.account
@@ -3426,8 +3810,8 @@ class _Translations$shell$notifications$hi extends Translations$shell$notificati
 	@override late final _Translations$shell$notifications$tabs$hi tabs = _Translations$shell$notifications$tabs$hi._(_root);
 	@override late final _Translations$shell$notifications$groups$hi groups = _Translations$shell$notifications$groups$hi._(_root);
 	@override String get retry => 'फिर कोशिश करें';
-	@override String get emptyTeacher => 'अभी आपकी ज़रूरत नहीं है। जब अंक तैयार होंगे या छात्र अटकेंगे, Zuro आपको बताएगा।';
-	@override String get emptyStudent => 'कुछ नया नहीं। जब टीचर जवाब दें या अंक आएँ, Pilo आपको बताएगा।';
+	@override String get emptyTeacher => 'अभी आपकी ज़रूरत नहीं है। जब अंक तैयार होंगे या छात्र अटकेंगे, Folio आपको बताएगा।';
+	@override String get emptyStudent => 'कुछ नया नहीं। जब टीचर जवाब दें या अंक आएँ, Doodle आपको बताएगा।';
 	@override String get emptyTab => 'यहाँ कुछ नहीं';
 	@override String get emptyTabBody => 'इस सूची में अभी कुछ नहीं है।';
 	@override String get older => 'पुरानी देखें';
@@ -3457,8 +3841,8 @@ class _Translations$shell$notificationsHelp$hi extends Translations$shell$notifi
 	@override String get back => 'सूचनाओं पर वापस';
 	@override String get teacherIntro => 'हर तरह की सूचना का अपना रंग है, ताकि पढ़ने से पहले ही आप एक नज़र में समझ जाएँ कि वह क्या है।';
 	@override String get studentIntro => 'हर तरह की सूचना का अपना रंग है, ताकि आप एक नज़र में समझ जाएँ।';
-	@override String get zuro => 'Zuro';
-	@override String get zuroBody => 'Zuro के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।';
+	@override String get folio => 'Folio';
+	@override String get folioBody => 'Folio के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।';
 	@override String get needsYou => 'आपकी ज़रूरत';
 	@override String get needsYouBody => 'छात्रों के डाउट और उनके फ़ॉलो-अप। ये \'आपकी ज़रूरत\' में रहते हैं।';
 	@override String get workIn => 'जमा हुआ काम';
@@ -3467,8 +3851,8 @@ class _Translations$shell$notificationsHelp$hi extends Translations$shell$notifi
 	@override String get scheduleBody => 'रिमाइंडर, आख़िरी तारीख़ें और भेजे गए अंक।';
 	@override String get activity => 'कक्षा की गतिविधि';
 	@override String get activityBody => 'पोस्ट, नए सदस्य और बाकी सब।';
-	@override String get pilo => 'Pilo';
-	@override String get piloBody => 'Pilo से अभ्यास और मदद। कभी टोका-टाकी नहीं।';
+	@override String get doodle => 'Doodle';
+	@override String get doodleBody => 'Doodle से अभ्यास और मदद। कभी टोका-टाकी नहीं।';
 	@override String get teachers => 'टीचर';
 	@override String get teachersBody => 'आपके डाउट के जवाब और नया होमवर्क।';
 	@override String get goodNews => 'अच्छी ख़बर';
@@ -3521,6 +3905,26 @@ class _Translations$student$classes$hi extends Translations$student$classes$en {
 	@override late final _Translations$student$classes$waiting$hi waiting = _Translations$student$classes$waiting$hi._(_root);
 }
 
+// Path: student.doodle
+class _Translations$student$doodle$hi extends Translations$student$doodle$en {
+	_Translations$student$doodle$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$student$doodle$chats$hi chats = _Translations$student$doodle$chats$hi._(_root);
+	@override late final _Translations$student$doodle$composer$hi composer = _Translations$student$doodle$composer$hi._(_root);
+	@override late final _Translations$student$doodle$connection$hi connection = _Translations$student$doodle$connection$hi._(_root);
+	@override late final _Translations$student$doodle$conversation$hi conversation = _Translations$student$doodle$conversation$hi._(_root);
+	@override late final _Translations$student$doodle$errors$hi errors = _Translations$student$doodle$errors$hi._(_root);
+	@override late final _Translations$student$doodle$escalation$hi escalation = _Translations$student$doodle$escalation$hi._(_root);
+	@override late final _Translations$student$doodle$format$hi format = _Translations$student$doodle$format$hi._(_root);
+	@override late final _Translations$student$doodle$page$hi page = _Translations$student$doodle$page$hi._(_root);
+	@override late final _Translations$student$doodle$question$hi question = _Translations$student$doodle$question$hi._(_root);
+	@override late final _Translations$student$doodle$side$hi side = _Translations$student$doodle$side$hi._(_root);
+	@override late final _Translations$student$doodle$suggestions$hi suggestions = _Translations$student$doodle$suggestions$hi._(_root);
+}
+
 // Path: student.doubts
 class _Translations$student$doubts$hi extends Translations$student$doubts$en {
 	_Translations$student$doubts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -3557,26 +3961,6 @@ class _Translations$student$homework$hi extends Translations$student$homework$en
 	@override late final _Translations$student$homework$status$hi status = _Translations$student$homework$status$hi._(_root);
 	@override late final _Translations$student$homework$tabs$hi tabs = _Translations$student$homework$tabs$hi._(_root);
 	@override late final _Translations$student$homework$week$hi week = _Translations$student$homework$week$hi._(_root);
-}
-
-// Path: student.pilo
-class _Translations$student$pilo$hi extends Translations$student$pilo$en {
-	_Translations$student$pilo$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$student$pilo$chats$hi chats = _Translations$student$pilo$chats$hi._(_root);
-	@override late final _Translations$student$pilo$composer$hi composer = _Translations$student$pilo$composer$hi._(_root);
-	@override late final _Translations$student$pilo$connection$hi connection = _Translations$student$pilo$connection$hi._(_root);
-	@override late final _Translations$student$pilo$conversation$hi conversation = _Translations$student$pilo$conversation$hi._(_root);
-	@override late final _Translations$student$pilo$errors$hi errors = _Translations$student$pilo$errors$hi._(_root);
-	@override late final _Translations$student$pilo$escalation$hi escalation = _Translations$student$pilo$escalation$hi._(_root);
-	@override late final _Translations$student$pilo$format$hi format = _Translations$student$pilo$format$hi._(_root);
-	@override late final _Translations$student$pilo$page$hi page = _Translations$student$pilo$page$hi._(_root);
-	@override late final _Translations$student$pilo$question$hi question = _Translations$student$pilo$question$hi._(_root);
-	@override late final _Translations$student$pilo$side$hi side = _Translations$student$pilo$side$hi._(_root);
-	@override late final _Translations$student$pilo$suggestions$hi suggestions = _Translations$student$pilo$suggestions$hi._(_root);
 }
 
 // Path: student.profile
@@ -3627,6 +4011,7 @@ class _Translations$student$today$hi extends Translations$student$today$en {
 
 	// Translations
 	@override late final _Translations$student$today$counts$hi counts = _Translations$student$today$counts$hi._(_root);
+	@override late final _Translations$student$today$doodle$hi doodle = _Translations$student$today$doodle$hi._(_root);
 	@override late final _Translations$student$today$doubts$hi doubts = _Translations$student$today$doubts$hi._(_root);
 	@override late final _Translations$student$today$errors$hi errors = _Translations$student$today$errors$hi._(_root);
 	@override late final _Translations$student$today$format$hi format = _Translations$student$today$format$hi._(_root);
@@ -3634,7 +4019,6 @@ class _Translations$student$today$hi extends Translations$student$today$en {
 	@override late final _Translations$student$today$line$hi line = _Translations$student$today$line$hi._(_root);
 	@override late final _Translations$student$today$marked$hi marked = _Translations$student$today$marked$hi._(_root);
 	@override late final _Translations$student$today$page$hi page = _Translations$student$today$page$hi._(_root);
-	@override late final _Translations$student$today$pilo$hi pilo = _Translations$student$today$pilo$hi._(_root);
 	@override late final _Translations$student$today$posts$hi posts = _Translations$student$today$posts$hi._(_root);
 	@override late final _Translations$student$today$timetable$hi timetable = _Translations$student$today$timetable$hi._(_root);
 	@override late final _Translations$student$today$week$hi week = _Translations$student$today$week$hi._(_root);
@@ -3753,7 +4137,7 @@ class _Translations$teacherProfile$billing$hi extends Translations$teacherProfil
 	@override String get soonBody => 'अभी कोई शुल्क नहीं लिया जा रहा। जब प्लान शुरू होंगे, यहीं आपका प्लान, नवीनीकरण, इनवॉइस और भुगतान का तरीका दिखेगा।';
 	@override List<String> get points => [
 		'आपका प्लान और उसका नवीनीकरण कब है',
-		'इस महीने Zuro की कितनी कार्रवाइयाँ हुईं',
+		'इस महीने Folio की कितनी कार्रवाइयाँ हुईं',
 		'GST डाउनलोड वाले इनवॉइस',
 		'भुगतान का तरीका',
 	];
@@ -3775,6 +4159,36 @@ class _Translations$teacherProfile$data$hi extends Translations$teacherProfile$d
 	@override String get downloadError => 'आपका डेटा डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
 	@override String get delete => 'मेरा खाता हटाएँ';
 	@override String get deleteHelp => 'खाता हटाना अभी ऐप में उपलब्ध नहीं है।';
+}
+
+// Path: teacherProfile.folio
+class _Translations$teacherProfile$folio$hi extends Translations$teacherProfile$folio$en {
+	_Translations$teacherProfile$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Folio';
+	@override String get introTitle => 'Folio ड्राफ़्ट बनाता है; फ़ैसला आपका।';
+	@override String get introBody => 'जब तक आप न भेजें, कुछ भी छात्रों तक नहीं पहुँचता। ये सेटिंग्स तय करती हैं कि Folio कैसे बोलता है और आपके लिए क्या तैयार रखता है।';
+	@override String get language => 'Folio की भाषा';
+	@override String get languageHelp => 'जवाब और आवाज़ के लिए। आप फिर भी किसी भी भाषा में बोल सकते हैं।';
+	@override String get langEn => 'अंग्रेज़ी';
+	@override String get langHinglish => 'Hinglish';
+	@override String get langHi => 'हिन्दी';
+	@override String get readBack => 'हर बदलाव से पहले दोहराकर बताना';
+	@override String get readBackHelp => 'Folio बताता है कि वह क्या बनाएगा, भेजेगा या जाँचेगा, और आपकी हाँ का इंतज़ार करता है। हमेशा चालू।';
+	@override String get draftMarks => 'लिखित उत्तर आते ही अंकों का ड्राफ़्ट बनाना';
+	@override String get draftMarksHelp => 'कक्षाओं में आपकी समीक्षा के लिए तैयार। आपके जारी करने तक छात्र कुछ नहीं देखते।';
+	@override String get groupDoubts => 'छात्रों के सवालों को विषयों में बाँटना';
+	@override String get groupDoubtsHelp => 'सवाल में दिखता है कि छात्र कहाँ अटकते हैं, और दोबारा पढ़ाने का सुझाव।';
+	@override String get readDocs => 'Folio को मेरे अपलोड किए दस्तावेज़ पढ़ने दें';
+	@override String get readDocsHelp => 'आपका पाठ्यक्रम, नोट्स और NCERT के अध्याय, ताकि जवाब में पृष्ठ का हवाला हो।';
+	@override String get voiceSpeed => 'Folio की आवाज़ की गति';
+	@override String get voiceSpeedHelp => 'Folio से बात करने के लिए';
+	@override String get slower => 'धीमी';
+	@override String get normal => 'सामान्य';
+	@override String get faster => 'तेज़';
 }
 
 // Path: teacherProfile.notify
@@ -3811,7 +4225,7 @@ class _Translations$teacherProfile$page$hi extends Translations$teacherProfile$p
 
 	// Translations
 	@override String get title => 'प्रोफ़ाइल और सेटिंग्स';
-	@override String get sub => 'आपके विवरण, Zuro आपके लिए कैसे काम करता है, हम आपको क्या ईमेल करते हैं, और आपका प्लान।';
+	@override String get sub => 'आपके विवरण, Folio आपके लिए कैसे काम करता है, हम आपको क्या ईमेल करते हैं, और आपका प्लान।';
 	@override String get loading => 'आपकी सेटिंग्स लोड हो रही हैं…';
 	@override String get loadError => 'सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
 	@override String get saveError => 'यह सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
@@ -3839,10 +4253,10 @@ class _Translations$teacherProfile$profile$hi extends Translations$teacherProfil
 	@override String get email => 'ईमेल';
 	@override String get emailHelp => 'इसे बदलने के लिए साइन इन और डिवाइस देखें।';
 	@override String get language => 'Tarklo की भाषा';
-	@override String get languageHelp => 'बटन, मेनू और Pilo जो कहता है। Hinglish चुनने पर ऐप अंग्रेज़ी में रहता है।';
+	@override String get languageHelp => 'बटन, मेनू और Doodle जो कहता है। Hinglish चुनने पर ऐप अंग्रेज़ी में रहता है।';
 	@override String get languageHinglish => 'Hinglish';
 	@override String get bio => 'छात्रों और अभिभावकों के लिए एक पंक्ति';
-	@override String get bioHint => 'भौतिकी, कक्षा 9 और 10। अपने सवाल Pilo से पूछें; मैं अगली सुबह तक जवाब देता/देती हूँ।';
+	@override String get bioHint => 'भौतिकी, कक्षा 9 और 10। अपने सवाल Doodle से पूछें; मैं अगली सुबह तक जवाब देता/देती हूँ।';
 	@override String get firstNameRequired => 'अपना पहला नाम डालें।';
 	@override String tooLong({required Object max}) => '${max} अक्षरों से कम रखें।';
 	@override String get phoneChars => 'सिर्फ़ अंक डालें; चाहें तो + और देश कोड भी।';
@@ -3871,13 +4285,13 @@ class _Translations$teacherProfile$teaching$hi extends Translations$teacherProfi
 
 	// Translations
 	@override String get title => 'पढ़ाना';
-	@override String get sub => 'Zuro इसका इस्तेमाल प्रश्न चुनने, प्रश्न-पत्र बनाने और आपकी जाँच से मेल बिठाने में करता है।';
+	@override String get sub => 'Folio इसका इस्तेमाल प्रश्न चुनने, प्रश्न-पत्र बनाने और आपकी जाँच से मेल बिठाने में करता है।';
 	@override String get subjects => 'विषय';
 	@override String get noSubjects => 'अभी कोई विषय नहीं';
 	@override String get addSubject => 'विषय जोड़ें';
 	@override String removeSubject({required Object subject}) => '${subject} हटाएँ';
 	@override String get addTitle => 'एक विषय जोड़ें';
-	@override String get addBody => 'Zuro इसका इस्तेमाल बैंक और प्रश्न-पत्र सुझाने में करता है।';
+	@override String get addBody => 'Folio इसका इस्तेमाल बैंक और प्रश्न-पत्र सुझाने में करता है।';
 	@override String get addHint => 'जैसे: रसायन (कक्षा 10)';
 	@override String get add => 'जोड़ें';
 	@override String get cancel => 'रद्द करें';
@@ -3893,420 +4307,6 @@ class _Translations$teacherProfile$teaching$hi extends Translations$teacherProfi
 	@override String get lateSeven => '7 दिन तक लें, देर से जमा चिह्नित करके';
 	@override String get lateUntil => 'मेरे बंद करने तक लें';
 	@override String get lateNone => 'न लें';
-}
-
-// Path: teacherProfile.zuro
-class _Translations$teacherProfile$zuro$hi extends Translations$teacherProfile$zuro$en {
-	_Translations$teacherProfile$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Zuro';
-	@override String get introTitle => 'Zuro ड्राफ़्ट बनाता है; फ़ैसला आपका।';
-	@override String get introBody => 'जब तक आप न भेजें, कुछ भी छात्रों तक नहीं पहुँचता। ये सेटिंग्स तय करती हैं कि Zuro कैसे बोलता है और आपके लिए क्या तैयार रखता है।';
-	@override String get language => 'Zuro की भाषा';
-	@override String get languageHelp => 'जवाब और आवाज़ के लिए। आप फिर भी किसी भी भाषा में बोल सकते हैं।';
-	@override String get langEn => 'अंग्रेज़ी';
-	@override String get langHinglish => 'Hinglish';
-	@override String get langHi => 'हिन्दी';
-	@override String get readBack => 'हर बदलाव से पहले दोहराकर बताना';
-	@override String get readBackHelp => 'Zuro बताता है कि वह क्या बनाएगा, भेजेगा या जाँचेगा, और आपकी हाँ का इंतज़ार करता है। हमेशा चालू।';
-	@override String get draftMarks => 'लिखित उत्तर आते ही अंकों का ड्राफ़्ट बनाना';
-	@override String get draftMarksHelp => 'कक्षाओं में आपकी समीक्षा के लिए तैयार। आपके जारी करने तक छात्र कुछ नहीं देखते।';
-	@override String get groupDoubts => 'छात्रों के सवालों को विषयों में बाँटना';
-	@override String get groupDoubtsHelp => 'सवाल में दिखता है कि छात्र कहाँ अटकते हैं, और दोबारा पढ़ाने का सुझाव।';
-	@override String get readDocs => 'Zuro को मेरे अपलोड किए दस्तावेज़ पढ़ने दें';
-	@override String get readDocsHelp => 'आपका पाठ्यक्रम, नोट्स और NCERT के अध्याय, ताकि जवाब में पृष्ठ का हवाला हो।';
-	@override String get voiceSpeed => 'Zuro की आवाज़ की गति';
-	@override String get voiceSpeedHelp => 'Zuro से बात करने के लिए';
-	@override String get slower => 'धीमी';
-	@override String get normal => 'सामान्य';
-	@override String get faster => 'तेज़';
-}
-
-// Path: zuro.approval
-class _Translations$zuro$approval$hi extends Translations$zuro$approval$en {
-	_Translations$zuro$approval$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get waiting => 'आपकी मंज़ूरी का इंतज़ार';
-	@override String get afterCall => 'Zuro ने अभी कुछ नहीं बदला है। कॉल के बाद यहाँ मंज़ूरी दें।';
-	@override String get approved => 'मंज़ूर';
-	@override String get rejected => 'नामंज़ूर';
-	@override String get approve => 'मंज़ूर करें';
-	@override String get reject => 'नामंज़ूर करें';
-	@override String get approving => 'कर रहे हैं…';
-	@override String get failed => 'यह नहीं हो पाया। फिर कोशिश करें।';
-	@override String pendingTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: 'मंज़ूरी के लिए ${n} बदलाव',
-		other: 'मंज़ूरी के लिए ${n} बदलाव',
-	);
-}
-
-// Path: zuro.card
-class _Translations$zuro$card$hi extends Translations$zuro$card$en {
-	_Translations$zuro$card$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get saveToBank => 'बैंक में सहेजें';
-	@override String get addToPaper => 'प्रश्नपत्र में जोड़ें';
-	@override String get edit => 'संपादित करें';
-	@override String get report => 'रिपोर्ट';
-	@override String get practiceBoth => 'दोनों के लिए अभ्यास सेट बनाएँ';
-	@override String get practice => 'अभ्यास सेट बनाएँ';
-	@override String marks({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${value} अंक',
-		other: '${value} अंक',
-	);
-	@override late final _Translations$zuro$card$types$hi types = _Translations$zuro$card$types$hi._(_root);
-	@override late final _Translations$zuro$card$difficulty$hi difficulty = _Translations$zuro$card$difficulty$hi._(_root);
-}
-
-// Path: zuro.chats
-class _Translations$zuro$chats$hi extends Translations$zuro$chats$en {
-	_Translations$zuro$chats$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get newChat => 'नई चैट';
-	@override String get search => 'चैट खोजें';
-	@override String get loading => 'आपकी चैट लोड हो रही हैं…';
-	@override String noMatchTitle({required Object q}) => '“${q}” से कोई चैट मेल नहीं खाती।';
-	@override String get noMatchBody => 'शीर्षक या संदेशों के दूसरे शब्द आज़माएँ।';
-	@override String get clearSearch => 'खोज साफ़ करें';
-	@override String get emptyTitle => 'अभी कोई चैट नहीं।';
-	@override String get emptyBody => 'Zuro से कुछ पूछिए, चैट यहीं दिखेगी।';
-	@override String get deleted => 'चैट हटा दी गई';
-	@override String get noMessages => 'अभी कोई संदेश नहीं';
-	@override String get rename => 'नाम बदलें';
-	@override String get delete => 'हटाएँ';
-	@override String moreFor({required Object title}) => '${title} के और विकल्प';
-	@override String rowOpen({required Object title}) => '${title}, खुली है';
-	@override String get titleHint => 'चैट का शीर्षक';
-	@override late final _Translations$zuro$chats$groups$hi groups = _Translations$zuro$chats$groups$hi._(_root);
-}
-
-// Path: zuro.composer
-class _Translations$zuro$composer$hi extends Translations$zuro$composer$en {
-	_Translations$zuro$composer$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get addContext => 'संदर्भ जोड़ें';
-	@override String get hint => 'Zuro से पूछें, या कक्षा, छात्र या फ़ाइल जोड़ें';
-	@override String get disclaimer => 'Zuro ड्राफ़्ट बनाता है; फ़ैसला आप करते हैं। आप भेजें, तब तक छात्रों को कुछ नहीं जाता।';
-	@override String get stop => 'रोकें';
-	@override String get send => 'भेजें';
-	@override String get stopTip => 'Zuro का इंतज़ार रोकें';
-	@override String get sendTip => 'भेजें (Enter)';
-	@override String get talk => 'Zuro से बात करें';
-}
-
-// Path: zuro.context
-class _Translations$zuro$context$hi extends Translations$zuro$context$en {
-	_Translations$zuro$context$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Zuro क्या इस्तेमाल कर रहा है';
-	@override String get sub => 'इस चैट का संदर्भ। जो ठीक न लगे, उसे हटा दें।';
-	@override String get empty => 'अभी कुछ नहीं। कक्षा, छात्र, असाइनमेंट या फ़ाइल जोड़ने के लिए संदेश बॉक्स में + दबाएँ।';
-	@override String remove({required Object label}) => '${label} हटाएँ';
-	@override String removed({required Object label}) => '${label} इस चैट से हटा दिया गया';
-	@override String get onlySees => 'Zuro केवल आपकी कक्षाएँ, बैंक और यहाँ के दस्तावेज़ देख सकता है।';
-	@override String added({required Object label}) => '${label}, जोड़ा जा चुका है';
-	@override String get dismiss => 'बंद करें';
-}
-
-// Path: zuro.docs
-class _Translations$zuro$docs$hi extends Translations$zuro$docs$en {
-	_Translations$zuro$docs$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'आपके दस्तावेज़';
-	@override String get upload => 'अपलोड करें';
-	@override String get uploading => 'अपलोड हो रहा है…';
-	@override String get sub => 'Zuro इन्हें पढ़ता है और जिस पेज का इस्तेमाल करता है, उसका हवाला देता है।';
-	@override String get emptyTitle => 'अभी कोई दस्तावेज़ नहीं।';
-	@override String get emptyBody => 'Zuro के पढ़ने के लिए पाठ्यक्रम, कोई अध्याय या वर्कशीट अपलोड करें।';
-	@override String get deleteTitle => 'यह दस्तावेज़ हटाएँ?';
-	@override String deleteBody({required Object name}) => '${name} आपके दस्तावेज़ों से हट जाएगा और Zuro इसका इस्तेमाल बंद कर देगा। जिन चैट में इसका हवाला था, उनका पाठ वैसा ही रहेगा।';
-	@override String get deleteConfirm => 'दस्तावेज़ हटाएँ';
-	@override String delete({required Object name}) => '${name} हटाएँ';
-	@override String pages({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} पेज',
-		other: '${n} पेज',
-	);
-	@override late final _Translations$zuro$docs$status$hi status = _Translations$zuro$docs$status$hi._(_root);
-}
-
-// Path: zuro.errors
-class _Translations$zuro$errors$hi extends Translations$zuro$errors$en {
-	_Translations$zuro$errors$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get chatsLoad => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get threadLoad => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get chatMissing => 'यह चैट अब यहाँ नहीं है। हो सकता है इसे हटा दिया गया हो।';
-	@override String get send => 'आपका संदेश भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get contextSave => 'Zuro जो इस्तेमाल कर रहा है, उसे अपडेट नहीं कर सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get rename => 'चैट का नाम बदला नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get delete => 'चैट हटाई नहीं जा सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get docsLoad => 'आपके दस्तावेज़ लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get classesLoad => 'आपकी कक्षाएँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get studentsLoad => 'छात्र लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get assignmentsLoad => 'असाइनमेंट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String upload({required Object name}) => '${name} अपलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String deleteDoc({required Object name}) => '${name} हटाया नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-}
-
-// Path: zuro.format
-class _Translations$zuro$format$hi extends Translations$zuro$format$en {
-	_Translations$zuro$format$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$zuro$format$due$hi due = _Translations$zuro$format$due$hi._(_root);
-}
-
-// Path: zuro.greeting
-class _Translations$zuro$greeting$hi extends Translations$zuro$greeting$en {
-	_Translations$zuro$greeting$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'हम किस पर काम करें?';
-	@override String titleNamed({required Object name}) => '${name}, हम किस पर काम करें?';
-	@override String get sub => 'अपनी कक्षाओं के बारे में कुछ भी पूछें, या इनमें से किसी से शुरू करें।';
-	@override late final _Translations$zuro$greeting$suggest$hi suggest = _Translations$zuro$greeting$suggest$hi._(_root);
-}
-
-// Path: zuro.page
-class _Translations$zuro$page$hi extends Translations$zuro$page$en {
-	_Translations$zuro$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get uploadDialog => 'Zuro के लिए दस्तावेज़ अपलोड करें';
-	@override String get openFailed => 'वह फ़ाइल खुल नहीं सकी। कोई दूसरी फ़ाइल आज़माएँ।';
-	@override String uploaded({required Object name}) => '${name} अपलोड हो गया';
-	@override String uploadedToChat({required Object name}) => '${name} अपलोड हो गया और इस चैट में जोड़ दिया गया';
-	@override String get contextTitle => 'संदर्भ और दस्तावेज़';
-	@override String get contextSub => 'इस चैट के लिए Zuro क्या इस्तेमाल करता है';
-	@override String get contextLabel => 'संदर्भ और दस्तावेज़';
-	@override String contextLabelUsed({required Object n}) => 'संदर्भ और दस्तावेज़, ${n} उपयोग में';
-	@override String get contextButton => 'संदर्भ';
-	@override String contextButtonUsed({required Object n}) => 'संदर्भ · ${n}';
-	@override String get chats => 'चैट';
-	@override String get closeChats => 'चैट बंद करें';
-	@override String chatsTitle({required Object title}) => 'चैट: ${title}';
-}
-
-// Path: zuro.picker
-class _Translations$zuro$picker$hi extends Translations$zuro$picker$en {
-	_Translations$zuro$picker$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get aClass => 'एक कक्षा';
-	@override String get aStudent => 'एक छात्र';
-	@override String get anAssignment => 'एक असाइनमेंट';
-	@override String get aDocument => 'एक दस्तावेज़';
-	@override String get pickClassForStudent => 'एक छात्र · उसकी कक्षा चुनें';
-	@override String get pickClassForAssignment => 'एक असाइनमेंट · कक्षा चुनें';
-	@override String get pickClass => 'कक्षा चुनें';
-	@override String get noClasses => 'अभी कोई कक्षा नहीं। कक्षाएँ में एक बनाएँ।';
-	@override String studentsIn({required Object name}) => '${name} के छात्र';
-	@override String noStudents({required Object name}) => '${name} में अभी कोई छात्र नहीं।';
-	@override String rollNo({required Object rollNo}) => 'रोल नं. ${rollNo}';
-	@override String assignmentsIn({required Object name}) => '${name} के असाइनमेंट';
-	@override String noAssignments({required Object name}) => '${name} में अभी कोई असाइनमेंट नहीं।';
-	@override String get draft => 'ड्राफ़्ट';
-	@override String get documents => 'आपके दस्तावेज़';
-	@override String get noDocuments => 'अभी कोई दस्तावेज़ नहीं।';
-	@override String get uploadFile => 'फ़ाइल अपलोड करें';
-	@override String get back => 'वापस';
-	@override String get tryAgain => 'फिर से कोशिश करें';
-	@override String students({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} छात्र',
-		other: '${n} छात्र',
-	);
-}
-
-// Path: zuro.status
-class _Translations$zuro$status$hi extends Translations$zuro$status$en {
-	_Translations$zuro$status$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get ready => 'तैयार';
-	@override String get reading => 'आपका संदेश पढ़ रहा है';
-	@override String get writing => 'लिख रहा है';
-	@override String get done => 'हो गया';
-	@override String get notConnected => 'अभी जुड़ा नहीं है';
-}
-
-// Path: zuro.thread
-class _Translations$zuro$thread$hi extends Translations$zuro$thread$en {
-	_Translations$zuro$thread$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get opening => 'चैट खोल रहे हैं…';
-	@override String get missingTitle => 'यह चैट अब यहाँ नहीं है।';
-	@override String get missingBody => 'हो सकता है इसे हटा दिया गया हो।';
-	@override String get startNew => 'नई चैट शुरू करें';
-	@override String get emptyTitle => 'यहाँ अभी कुछ नहीं है।';
-	@override String get emptyBody => 'नीचे Zuro से कुछ पूछें। कक्षा, छात्र या फ़ाइल + से जोड़ें, ताकि वह समझ सके कि आप क्या कह रहे हैं।';
-	@override String get sending => 'भेज रहे हैं…';
-	@override String get stoppedMine => 'रोक दिया गया। Zuro इसका जवाब नहीं देगा।';
-	@override String get tryAgain => 'फिर से कोशिश करें';
-	@override String get copy => 'कॉपी करें';
-	@override String get copied => 'कॉपी हो गया';
-	@override String source({required Object label}) => 'स्रोत: ${label}';
-	@override String sourceOpen({required Object label}) => 'स्रोत: ${label}। दस्तावेज़ दिखाएँ';
-	@override String get hideSteps => 'Zuro ने कैसे किया, यह छिपाएँ';
-	@override String get showSteps => 'Zuro ने कैसे किया, यह देखें';
-	@override String stepsHeader({required Object steps}) => 'Zuro ने कैसे किया · ${steps}';
-	@override String steps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} चरण',
-		other: '${n} चरण',
-	);
-	@override String get readingNote => 'Zuro आपका संदेश पढ़ रहा है';
-	@override String get stoppedNote => 'रोक दिया गया। हो सकता है Zuro इसे पीछे चलते हुए पूरा कर ले; देखने के लिए चैट फिर से खोलें।';
-	@override String get cutOffNote => 'Zuro के पूरा करने से पहले कनेक्शन टूट गया। पूरा जवाब देखने के लिए थोड़ी देर में चैट फिर से खोलें।';
-	@override String get failed => 'Zuro यह जवाब पूरा नहीं कर सका। कृपया फिर से पूछें।';
-}
-
-// Path: zuroVoice.examples
-class _Translations$zuroVoice$examples$hi extends Translations$zuroVoice$examples$en {
-	_Translations$zuroVoice$examples$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$zuroVoice$examples$test$hi test = _Translations$zuroVoice$examples$test$hi._(_root);
-	@override late final _Translations$zuroVoice$examples$attendance$hi attendance = _Translations$zuroVoice$examples$attendance$hi._(_root);
-	@override late final _Translations$zuroVoice$examples$remind$hi remind = _Translations$zuroVoice$examples$remind$hi._(_root);
-	@override late final _Translations$zuroVoice$examples$report$hi report = _Translations$zuroVoice$examples$report$hi._(_root);
-	@override late final _Translations$zuroVoice$examples$doubts$hi doubts = _Translations$zuroVoice$examples$doubts$hi._(_root);
-}
-
-// Path: zuroVoice.intro
-class _Translations$zuroVoice$intro$hi extends Translations$zuroVoice$intro$en {
-	_Translations$zuroVoice$intro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Zuro से हिंदी, हिंग्लिश या अंग्रेज़ी में बात करें';
-	@override String get body => 'जो चाहिए बोलें: टेस्ट बनवाएँ, हाज़िरी लें, जिन छात्रों ने जमा नहीं किया उन्हें याद दिलाएँ, या पूछें कि कक्षा कैसी चल रही है। आपके शब्द यहाँ वैसे ही दिखते हैं जैसे Zuro उन्हें सुनता है, और उनके नीचे Zuro के जवाब।';
-	@override String get ifYouSay => 'अगर आप कहें';
-	@override String get changes => 'कुछ बदलता है';
-	@override String get readOnly => 'सिर्फ़ पढ़ने के लिए';
-	@override String get explains => 'यह बताता है कि Zuro क्या करेगा। माइक पर टैप करके इसे बोलें; अभी कुछ नहीं हुआ है।';
-	@override String get trySaying => 'यह बोलकर देखें';
-}
-
-// Path: zuroVoice.mic
-class _Translations$zuroVoice$mic$hi extends Translations$zuroVoice$mic$en {
-	_Translations$zuroVoice$mic$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get tipEnd => 'खत्म करें';
-	@override String get tipTalk => 'बोलें';
-	@override String get labelEnd => 'Zuro से बातचीत खत्म करें';
-	@override String get labelTalk => 'Zuro से बात करें';
-}
-
-// Path: zuroVoice.page
-class _Translations$zuroVoice$page$hi extends Translations$zuroVoice$page$en {
-	_Translations$zuroVoice$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Zuro से बात करें';
-	@override String get back => 'Zuro चैट पर वापस जाएँ';
-	@override String get typeInstead => 'टाइप करें';
-	@override String languageToast({required Object language}) => 'आप ${language} बोलेंगे तो Zuro उसी में जवाब देगा। भाषाएँ मिला भी सकते हैं।';
-	@override String languageLabel({required Object language}) => 'Zuro ${language} में जवाब देता है। भाषा बदलें';
-	@override String get chatTitle => 'Zuro से बातचीत';
-	@override String get mixed => 'मिश्रित';
-}
-
-// Path: zuroVoice.readback
-class _Translations$zuroVoice$readback$hi extends Translations$zuroVoice$readback$en {
-	_Translations$zuroVoice$readback$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$zuroVoice$readback$rows$hi rows = _Translations$zuroVoice$readback$rows$hi._(_root);
-	@override late final _Translations$zuroVoice$readback$pill$hi pill = _Translations$zuroVoice$readback$pill$hi._(_root);
-	@override String get titleLive => 'आपके “हाँ” कहने पर Zuro यह करेगा';
-	@override String get titleIdle => 'कोई भी बदलाव करने से पहले Zuro उसे पढ़कर सुनाता है';
-	@override String get yes => 'हाँ, आगे बढ़ें';
-	@override String get cancel => 'रद्द करें';
-	@override String get orSay => 'या बोलें “हाँ” या “नहीं”';
-	@override String get note => 'आपके “हाँ” कहने तक कुछ नहीं बदलता। जो सवाल सिर्फ़ पढ़ते हैं, जैसे कक्षा कैसी चल रही है, उनका जवाब मिलता है, कार्ड नहीं।';
-	@override String get view => 'Zuro ने क्या बनाया, देखें';
-	@override String get viewTitle => 'Zuro ने क्या बनाया';
-	@override String get viewSub => 'ध्यान से देख लें। आपकी हाँ के बिना कुछ भी सेव नहीं होगा।';
-}
-
-// Path: zuroVoice.side
-class _Translations$zuroVoice$side$hi extends Translations$zuroVoice$side$en {
-	_Translations$zuroVoice$side$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get responseTitle => 'जवाब का समय';
-	@override String get responseSub => 'आपके बोलना बंद करने से Zuro के पहले शब्द तक।';
-	@override String get lastTurn => 'पिछली बारी';
-	@override String get median => 'मध्यमान';
-	@override String get bars => 'हर बारी के लिए एक पट्टी यहाँ दिखेगी।';
-	@override String get didTitle => 'Zuro ने क्या किया';
-	@override String get didSub => 'Zuro ने जो भी कदम उठाया, जैसे-जैसे हुआ।';
-	@override String get stepsEmptyTitle => 'Zuro के काम करते ही चरण यहाँ दिखेंगे।';
-	@override String get stepsEmptyBody => 'हर चरण के साथ उसका समय दिखता है। बदलाव आपके “हाँ” का इंतज़ार करते हैं।';
-	@override String get foot => 'बदलाव आपके “हाँ” का इंतज़ार करते हैं। Zuro केवल आपकी कक्षाएँ और बैंक देखता है।';
-}
-
-// Path: zuroVoice.stage
-class _Translations$zuroVoice$stage$hi extends Translations$zuroVoice$stage$en {
-	_Translations$zuroVoice$stage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get unavailable => 'Zuro अभी सुन नहीं सकता: Zuro सेवा ने जवाब नहीं दिया। थोड़ी देर में फिर कोशिश करें, या चैट में Zuro को टाइप करके बताएँ।';
-	@override String get noMic => 'Zuro को आपका माइक्रोफ़ोन चाहिए। ब्राउज़र के एड्रेस बार में उसे अनुमति दें, फिर माइक पर दोबारा टैप करें।';
-	@override String get unsupported => 'Zuro से बात करना फ़िलहाल कंप्यूटर पर Chrome में चलता है। इस डिवाइस पर चैट में Zuro को टाइप करें।';
-	@override late final _Translations$zuroVoice$stage$hint$hi hint = _Translations$zuroVoice$stage$hint$hi._(_root);
-	@override late final _Translations$zuroVoice$stage$head$hi head = _Translations$zuroVoice$stage$head$hi._(_root);
-	@override String get you => 'आप';
 }
 
 // Path: assignments.due.presets
@@ -4380,7 +4380,7 @@ class _Translations$assignments$kinds$help$hi extends Translations$assignments$k
 	// Translations
 	@override String get practice => 'कम दबाव वाला, घर पर अभ्यास के लिए।';
 	@override String get worksheet => 'कक्षा का काम या गृहकार्य।';
-	@override String get test => 'टेस्ट में Pilo के संकेत शुरू में बंद रहते हैं।';
+	@override String get test => 'टेस्ट में Doodle के संकेत शुरू में बंद रहते हैं।';
 	@override String get quiz => 'एक विषय पर छोटी जाँच।';
 	@override String get practiceSet => 'किसी छात्र के पूछे विषय पर अतिरिक्त अभ्यास।';
 }
@@ -4553,7 +4553,7 @@ class _Translations$assignments$summary$options$hi extends Translations$assignme
 	@override String get late => 'देर से जमा किया काम स्वीकार';
 	@override String lateUntil({required Object date}) => '${date} तक देर से जमा किया काम स्वीकार';
 	@override String get shuffle => 'हर छात्र के लिए फेंटा गया';
-	@override String get pilo => 'Pilo के संकेत चालू';
+	@override String get doodle => 'Doodle के संकेत चालू';
 	@override String get answers => 'बंद होने के बाद उत्तर दिखते हैं';
 	@override String get none => 'कुछ नहीं';
 }
@@ -4796,7 +4796,7 @@ class _Translations$banks$editor$shell$hi extends Translations$banks$editor$shel
 	@override String get loading => 'प्रश्न लोड हो रहा है…';
 	@override String get save => 'प्रश्न सहेजें';
 	@override String get variables => 'चर';
-	@override String get variablesNote => 'Zuro वेरिएंट बनाते समय इन्हें बदलता है। इनके नाम घुमावदार कोष्ठक में जैसे हैं वैसे ही रखें।';
+	@override String get variablesNote => 'Folio वेरिएंट बनाते समय इन्हें बदलता है। इनके नाम घुमावदार कोष्ठक में जैसे हैं वैसे ही रखें।';
 	@override String get marks => 'अंक';
 	@override String get difficulty => 'कठिनाई स्तर';
 }
@@ -5244,7 +5244,7 @@ class _Translations$classes$marking$drawer$hi extends Translations$classes$marki
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Zuro से जाँचें';
+	@override String get title => 'Folio से जाँचें';
 	@override String get loading => 'उत्तर लोड हो रहे हैं…';
 	@override String get noneTitle => 'अभी कुछ जमा नहीं हुआ';
 	@override String get noneBody => 'छात्रों के जमा करते ही उत्तर यहाँ दिखेंगे।';
@@ -5550,6 +5550,221 @@ class _Translations$doubts$labels$status$hi extends Translations$doubts$labels$s
 	@override String get open => 'खुला';
 }
 
+// Path: folio.card.types
+class _Translations$folio$card$types$hi extends Translations$folio$card$types$en {
+	_Translations$folio$card$types$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get mcq => 'MCQ';
+	@override String get msq => 'MSQ';
+	@override String get nat => 'संख्यात्मक';
+	@override String get subjective => 'लिखित';
+	@override String get fillBlank => 'रिक्त स्थान';
+	@override String get match => 'मिलान';
+	@override String get ordering => 'क्रम';
+	@override String get group => 'समूह';
+}
+
+// Path: folio.card.difficulty
+class _Translations$folio$card$difficulty$hi extends Translations$folio$card$difficulty$en {
+	_Translations$folio$card$difficulty$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get easy => 'आसान';
+	@override String get medium => 'मध्यम';
+	@override String get hard => 'कठिन';
+}
+
+// Path: folio.chats.groups
+class _Translations$folio$chats$groups$hi extends Translations$folio$chats$groups$en {
+	_Translations$folio$chats$groups$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'आज';
+	@override String get yesterday => 'बीता कल';
+	@override String get thisWeek => 'इस हफ़्ते';
+	@override String get earlier => 'पहले';
+}
+
+// Path: folio.docs.status
+class _Translations$folio$docs$status$hi extends Translations$folio$docs$status$en {
+	_Translations$folio$docs$status$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get uploaded => 'अपलोड हो गया · जुड़ते ही Folio इसे पढ़ेगा';
+	@override String get reading => 'Folio इसे पढ़ रहा है';
+	@override String get ready => 'तैयार';
+	@override String get failed => 'यह फ़ाइल पढ़ी नहीं जा सकी। फिर से अपलोड करके देखें।';
+}
+
+// Path: folio.format.due
+class _Translations$folio$format$due$hi extends Translations$folio$format$due$en {
+	_Translations$folio$format$due$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get none => 'कोई अंतिम तारीख नहीं';
+	@override String todayAt({required Object time}) => 'आज ${time} तक जमा करना है';
+	@override String tomorrowAt({required Object time}) => 'कल ${time} तक जमा करना है';
+	@override String get closedYesterday => 'कल बंद हुआ';
+	@override String closed({required Object date}) => '${date} को बंद हुआ';
+	@override String on({required Object date}) => '${date} तक जमा करना है';
+}
+
+// Path: folio.greeting.suggest
+class _Translations$folio$greeting$suggest$hi extends Translations$folio$greeting$suggest$en {
+	_Translations$folio$greeting$suggest$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String testChapter({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 20 अंकों का टेस्ट बनाएँ';
+	@override String testClass({required Object name}) => '${name} के लिए 20 अंकों का टेस्ट बनाएँ';
+	@override String get testAny => 'मेरे बैंक से 20 अंकों का टेस्ट बनाएँ';
+	@override String get testSub => 'आपके बैंक से प्रश्न चुनता है';
+	@override String mark({required Object title}) => '${title} जाँचने में मेरी मदद करें';
+	@override String markWritten({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} लिखित उत्तर बाकी',
+		other: '${n} लिखित उत्तर बाकी',
+	);
+	@override String markCount({required Object className, required Object n}) => '${className} में ${n} जाँचने बाकी';
+	@override String get markScheme => 'अंकन योजना लिखने में मेरी मदद करें';
+	@override String get markSchemeSub => 'लिखित प्रश्न के लिए';
+	@override String plan({required Object title}) => 'कल का पाठ तैयार करें: ${title}';
+	@override String planMinutes({required Object minutes}) => '${minutes} मिनट, एग्ज़िट टिकट के साथ';
+	@override String get planAny => '40 मिनट का पाठ तैयार करें';
+	@override String get planAnySub => 'एग्ज़िट टिकट के साथ';
+	@override String student({required Object name, required Object chapter}) => '${name} को ${chapter} में दिक्कत क्यों आ रही है?';
+	@override String get studentSub => 'उनका हाल का काम देखता है';
+	@override String get studentAny => 'इस हफ़्ते किसे मदद चाहिए?';
+	@override String get studentAnySub => 'आपकी सभी कक्षाओं के हाल के अंक देखता है';
+}
+
+// Path: folioVoice.examples.test
+class _Translations$folioVoice$examples$test$hi extends Translations$folioVoice$examples$test$en {
+	_Translations$folioVoice$examples$test$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get gloss => 'कल के लिए बिजली का टेस्ट बनाओ';
+	@override String get what => 'Folio आपके बैंक से प्रश्न चुनता है, जमा करने की तारीख तय करता है और टेस्ट पढ़कर सुनाता है: कक्षा, प्रश्न, अंक, तारीख और किसे बताया जाएगा। यह तभी जारी होता है जब आप “हाँ” कहते हैं।';
+}
+
+// Path: folioVoice.examples.attendance
+class _Translations$folioVoice$examples$attendance$hi extends Translations$folioVoice$examples$attendance$en {
+	_Translations$folioVoice$examples$attendance$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get gloss => 'हाज़िरी ले लो, सब मौजूद हैं';
+	@override String get what => 'Folio नामों को आपकी कक्षा की सूची से मिलाता है, कौन उपस्थित है और कौन अनुपस्थित, यह पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही सहेजता है।';
+}
+
+// Path: folioVoice.examples.remind
+class _Translations$folioVoice$examples$remind$hi extends Translations$folioVoice$examples$remind$en {
+	_Translations$folioVoice$examples$remind$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get gloss => 'जिन्होंने जमा नहीं किया, सबको याद दिलाओ';
+	@override String get what => 'Folio पता लगाता है कि ताज़ा असाइनमेंट किसने जमा नहीं किया, नाम और संदेश पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही भेजता है।';
+}
+
+// Path: folioVoice.examples.report
+class _Translations$folioVoice$examples$report$hi extends Translations$folioVoice$examples$report$en {
+	_Translations$folioVoice$examples$report$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get gloss => 'मेरी कक्षा कैसी चल रही है?';
+	@override String get what => 'सिर्फ़ पढ़ने के लिए। Folio रिपोर्ट से औसत, सबसे कमज़ोर अध्याय और छूटा हुआ काम बोलकर बताता है। कुछ नहीं बदलता, इसलिए पुष्टि के लिए कुछ नहीं है।';
+}
+
+// Path: folioVoice.examples.doubts
+class _Translations$folioVoice$examples$doubts$hi extends Translations$folioVoice$examples$doubts$en {
+	_Translations$folioVoice$examples$doubts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get gloss => 'छात्र कहाँ अटक रहे हैं?';
+	@override String get what => 'सिर्फ़ पढ़ने के लिए। Folio सवाल वाले हिस्से से बोलकर बताता है कि छात्र कहाँ अटके हैं, और उन्हें खोलने के लिए एक बटन देता है।';
+}
+
+// Path: folioVoice.readback.rows
+class _Translations$folioVoice$readback$rows$hi extends Translations$folioVoice$readback$rows$en {
+	_Translations$folioVoice$readback$rows$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get change => 'क्या';
+	@override String get changeHint => 'बदलाव, एक पंक्ति में: टेस्ट, हाज़िरी, याद दिलाना';
+	@override String get classroom => 'कक्षा';
+	@override String get classroomHint => 'कौन-सी कक्षा, और कितने छात्र';
+	@override String get due => 'कब';
+	@override String get dueHint => 'जमा करने की तारीख या समय';
+	@override String get told => 'किसे बताया जाएगा';
+	@override String get toldHint => 'किन छात्रों को सूचना मिलेगी, अगर किसी को मिलेगी';
+}
+
+// Path: folioVoice.readback.pill
+class _Translations$folioVoice$readback$pill$hi extends Translations$folioVoice$readback$pill$en {
+	_Translations$folioVoice$readback$pill$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get none => 'पुष्टि के लिए अभी कुछ नहीं';
+	@override String get waiting => 'आपके “हाँ” का इंतज़ार';
+	@override String get confirmed => 'पुष्टि हो गई';
+	@override String get cancelled => 'रद्द किया गया';
+}
+
+// Path: folioVoice.stage.hint
+class _Translations$folioVoice$stage$hint$hi extends Translations$folioVoice$stage$hint$en {
+	_Translations$folioVoice$stage$hint$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get interrupted => 'रुक गया। Folio सुन रहा है।';
+	@override String get idle => 'बोलने के लिए टैप करें। Folio को रोकने के लिए कभी भी बीच में बोल दें।';
+	@override String get connecting => 'Folio से जुड़ रहे हैं…';
+	@override String get listening => 'सुन रहा है। खत्म करने के लिए माइक पर टैप करें।';
+	@override String get speaking => 'Folio जवाब दे रहा है। बीच में रोकने के लिए बोलें।';
+	@override String get workingPractice => 'Folio आपका प्रैक्टिस सेट बना रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।';
+	@override String get working => 'Folio इस पर काम कर रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।';
+}
+
+// Path: folioVoice.stage.head
+class _Translations$folioVoice$stage$head$hi extends Translations$folioVoice$stage$head$en {
+	_Translations$folioVoice$stage$head$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get waiting => 'Folio सेवा का इंतज़ार';
+	@override String get idle => 'बोलने के लिए माइक पर टैप करें';
+	@override String get connecting => 'जुड़ रहे हैं…';
+	@override String get listening => 'सुन रहा है';
+	@override String get speaking => 'बोल रहा है';
+	@override String get working => 'काम चल रहा है…';
+}
+
 // Path: home.doubts.headline
 class _Translations$home$doubts$headline$hi extends Translations$home$doubts$headline$en {
 	_Translations$home$doubts$headline$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -5589,6 +5804,25 @@ class _Translations$home$doubts$meter$hi extends Translations$home$doubts$meter$
 	@override String onTitle({required Object total, required Object title}) => '${total}, ${title} पर';
 	@override String fromClass({required Object total, required Object n, required Object className}) => '${total} में से ${n} ${className} से हैं';
 	@override String onPlace({required Object total, required Object n, required Object place}) => '${total} में से ${n} ${place} पर हैं';
+}
+
+// Path: home.folio.suggest
+class _Translations$home$folio$suggest$hi extends Translations$home$folio$suggest$en {
+	_Translations$home$folio$suggest$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String recap({required Object chapter}) => '${chapter} पर 10 मिनट का दोहराव';
+	@override String recapFor({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 10 मिनट का दोहराव';
+	@override String feedback({required Object title}) => '${title} के लिए फ़ीडबैक के ड्राफ़्ट';
+	@override String warmUp({required Object title}) => '${title} के लिए वार्म-अप क्विज़';
+	@override String reportCard({required Object name}) => '${name} का रिपोर्ट कार्ड';
+	@override List<String> get defaults => [
+		'10 सवालों का अभ्यास सेट',
+		'मेरे बैंक से एक यूनिट टेस्ट',
+		'एक कक्षा के रिपोर्ट कार्ड',
+	];
 }
 
 // Path: home.format.about
@@ -5689,25 +5923,6 @@ class _Translations$home$tomorrow$headline$hi extends Translations$home$tomorrow
 	);
 }
 
-// Path: home.zuro.suggest
-class _Translations$home$zuro$suggest$hi extends Translations$home$zuro$suggest$en {
-	_Translations$home$zuro$suggest$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String recap({required Object chapter}) => '${chapter} पर 10 मिनट का दोहराव';
-	@override String recapFor({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 10 मिनट का दोहराव';
-	@override String feedback({required Object title}) => '${title} के लिए फ़ीडबैक के ड्राफ़्ट';
-	@override String warmUp({required Object title}) => '${title} के लिए वार्म-अप क्विज़';
-	@override String reportCard({required Object name}) => '${name} का रिपोर्ट कार्ड';
-	@override List<String> get defaults => [
-		'10 सवालों का अभ्यास सेट',
-		'मेरे बैंक से एक यूनिट टेस्ट',
-		'एक कक्षा के रिपोर्ट कार्ड',
-	];
-}
-
 // Path: landing.bento.banks
 class _Translations$landing$bento$banks$hi extends Translations$landing$bento$banks$en {
 	_Translations$landing$bento$banks$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -5717,7 +5932,7 @@ class _Translations$landing$bento$banks$hi extends Translations$landing$bento$ba
 	// Translations
 	@override String get overline => 'प्रश्न बैंक';
 	@override String get title => 'आपके बनाए हर प्रश्न, दोबारा इस्तेमाल के लिए तैयार';
-	@override String get body => 'कक्षा, अध्याय और कठिनाई के हिसाब से क्रमबद्ध। इसमें खोजें, छाँटें, या Zuro से संतुलित सेट चुनवाएँ।';
+	@override String get body => 'कक्षा, अध्याय और कठिनाई के हिसाब से क्रमबद्ध। इसमें खोजें, छाँटें, या Folio से संतुलित सेट चुनवाएँ।';
 	@override List<String> get tags => [
 		'ओम का नियम',
 		'अपवर्तन',
@@ -5751,7 +5966,7 @@ class _Translations$landing$bento$marking$hi extends Translations$landing$bento$
 
 	// Translations
 	@override String get overline => 'जाँच';
-	@override String get title => 'Zuro ड्राफ़्ट बनाता है। फ़ैसला आपका।';
+	@override String get title => 'Folio ड्राफ़्ट बनाता है। फ़ैसला आपका।';
 	@override String get body => 'फ़ीडबैक जो इस बात से शुरू होता है कि क्या सही रहा।';
 }
 
@@ -5783,9 +5998,9 @@ class _Translations$landing$bento$plans$hi extends Translations$landing$bento$pl
 	];
 }
 
-// Path: landing.chats.zuro
-class _Translations$landing$chats$zuro$hi extends Translations$landing$chats$zuro$en {
-	_Translations$landing$chats$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: landing.chats.folio
+class _Translations$landing$chats$folio$hi extends Translations$landing$chats$folio$en {
+	_Translations$landing$chats$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
@@ -5797,9 +6012,9 @@ class _Translations$landing$chats$zuro$hi extends Translations$landing$chats$zur
 	@override String get added => 'कल के प्रश्न-पत्र में जोड़ दिए। 5 में से 3 पूरे हुए।';
 }
 
-// Path: landing.chats.pilo
-class _Translations$landing$chats$pilo$hi extends Translations$landing$chats$pilo$en {
-	_Translations$landing$chats$pilo$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: landing.chats.doodle
+class _Translations$landing$chats$doodle$hi extends Translations$landing$chats$doodle$en {
+	_Translations$landing$chats$doodle$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
@@ -5835,9 +6050,9 @@ class _Translations$landing$desk$progress$hi extends Translations$landing$desk$p
 	@override String get line => 'फिर शाम आपकी है';
 }
 
-// Path: landing.desk.zuro
-class _Translations$landing$desk$zuro$hi extends Translations$landing$desk$zuro$en {
-	_Translations$landing$desk$zuro$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: landing.desk.folio
+class _Translations$landing$desk$folio$hi extends Translations$landing$desk$folio$en {
+	_Translations$landing$desk$folio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
@@ -5850,9 +6065,9 @@ class _Translations$landing$desk$zuro$hi extends Translations$landing$desk$zuro$
 	];
 }
 
-// Path: landing.desk.pilo
-class _Translations$landing$desk$pilo$hi extends Translations$landing$desk$pilo$en {
-	_Translations$landing$desk$pilo$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: landing.desk.doodle
+class _Translations$landing$desk$doodle$hi extends Translations$landing$desk$doodle$en {
+	_Translations$landing$desk$doodle$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
@@ -5895,7 +6110,7 @@ class _Translations$landing$how$steps$0$hi extends Translations$landing$how$step
 
 	// Translations
 	@override String get title => 'बनाएँ';
-	@override String get body => 'अपने बैंक से प्रश्न चुनें या Zuro से कहें। वेरिएंट हर छात्र को ईमानदार रखते हैं, बिना अतिरिक्त मेहनत के।';
+	@override String get body => 'अपने बैंक से प्रश्न चुनें या Folio से कहें। वेरिएंट हर छात्र को ईमानदार रखते हैं, बिना अतिरिक्त मेहनत के।';
 }
 
 // Path: landing.how.steps.1
@@ -5906,7 +6121,7 @@ class _Translations$landing$how$steps$1$hi extends Translations$landing$how$step
 
 	// Translations
 	@override String get title => 'जाँचें';
-	@override String get body => 'छात्र कागज़ पर या स्क्रीन पर जमा करते हैं। Zuro अंक और फ़ीडबैक का ड्राफ़्ट बनाता है; आप जाँचकर जारी करते हैं।';
+	@override String get body => 'छात्र कागज़ पर या स्क्रीन पर जमा करते हैं। Folio अंक और फ़ीडबैक का ड्राफ़्ट बनाता है; आप जाँचकर जारी करते हैं।';
 }
 
 // Path: landing.how.steps.2
@@ -5917,7 +6132,7 @@ class _Translations$landing$how$steps$2$hi extends Translations$landing$how$step
 
 	// Translations
 	@override String get title => 'बढ़ें';
-	@override String get body => 'जहाँ हर छात्र अटका, Pilo वहीं से आगे बढ़ाता है, और अगली कक्षा से पहले आप देख लेते हैं कि किसे आपकी ज़रूरत है।';
+	@override String get body => 'जहाँ हर छात्र अटका, Doodle वहीं से आगे बढ़ाता है, और अगली कक्षा से पहले आप देख लेते हैं कि किसे आपकी ज़रूरत है।';
 }
 
 // Path: landing.nav.sections
@@ -5927,7 +6142,7 @@ class _Translations$landing$nav$sections$hi extends Translations$landing$nav$sec
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get ais => 'Zuro और Pilo';
+	@override String get ais => 'Folio और Doodle';
 	@override String get how => 'कैसे काम करता है';
 	@override String get features => 'यह क्या करता है';
 	@override String get students => 'छात्रों के लिए';
@@ -6080,8 +6295,8 @@ class _Translations$shell$notifications$tabs$hi extends Translations$shell$notif
 	@override String get all => 'सब';
 	@override String get needsYou => 'आपकी ज़रूरत';
 	@override String get toDo => 'करना है';
-	@override String get fromZuro => 'Zuro से';
-	@override String get fromPilo => 'Pilo से';
+	@override String get fromFolio => 'Folio से';
+	@override String get fromDoodle => 'Doodle से';
 }
 
 // Path: shell.notifications.groups
@@ -6266,8 +6481,8 @@ class _Translations$student$classes$materials$hi extends Translations$student$cl
 	@override String get emptyBody => 'आपके शिक्षक के नोट्स, वीडियो और लिंक यहाँ दिखेंगे।';
 	@override String get open => 'खोलें';
 	@override String get opening => 'खुल रहा है…';
-	@override String get askPilo => 'इसके बारे में Pilo से पूछें';
-	@override String piloOff({required Object title}) => 'Pilo अभी जुड़ा नहीं है, इसलिए वह ${title} समझा नहीं सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: उनसे सवाल में पूछें।';
+	@override String get askDoodle => 'इसके बारे में Doodle से पूछें';
+	@override String doodleOff({required Object title}) => 'Doodle अभी जुड़ा नहीं है, इसलिए वह ${title} समझा नहीं सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: उनसे सवाल में पूछें।';
 	@override String get kindFile => 'फ़ाइल';
 	@override String get kindPdf => 'PDF';
 	@override String get kindImage => 'इमेज';
@@ -6305,7 +6520,7 @@ class _Translations$student$classes$people$hi extends Translations$student$class
 	@override String get classmates => 'सहपाठी';
 	@override String get noClassmates => 'अभी कोई सहपाठी नहीं है।';
 	@override String get you => '(आप)';
-	@override String get privacy => 'सहपाठी आपका सिर्फ़ पहला नाम देखते हैं। आपके अंक और Pilo चैट निजी हैं।';
+	@override String get privacy => 'सहपाठी आपका सिर्फ़ पहला नाम देखते हैं। आपके अंक और Doodle चैट निजी हैं।';
 }
 
 // Path: student.classes.status
@@ -6389,6 +6604,199 @@ class _Translations$student$classes$waiting$hi extends Translations$student$clas
 	@override String more({required Object n}) => 'इसके बाद ${n} और हैं।';
 }
 
+// Path: student.doodle.chats
+class _Translations$student$doodle$chats$hi extends Translations$student$doodle$chats$en {
+	_Translations$student$doodle$chats$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get empty => 'अभी कोई चैट नहीं। आप Doodle से जो पूछेंगे, वह यहाँ दिखेगा।';
+	@override String get newChat => 'नई चैट';
+	@override late final _Translations$student$doodle$chats$groups$hi groups = _Translations$student$doodle$chats$groups$hi._(_root);
+	@override String get untitledVoice => 'Doodle से बातचीत';
+	@override String get untitledChat => 'Doodle से चैट';
+	@override String talkWhen({required Object when}) => 'बातचीत · ${when}';
+}
+
+// Path: student.doodle.composer
+class _Translations$student$doodle$composer$hi extends Translations$student$doodle$composer$en {
+	_Translations$student$doodle$composer$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get close => 'बंद करें';
+	@override String get addPhoto => 'फ़ोटो जोड़ें';
+	@override String get hint => 'Doodle से पूछें, किसी भी भाषा में';
+	@override String get talk => 'बोलें';
+	@override String get footer => 'Doodle संकेत देता है, जवाब नहीं। आपके शिक्षक को कुछ भी भेजने से पहले वह आपसे पूछता है।';
+	@override String get sendTip => 'भेजें (Enter)';
+	@override String get send => 'भेजें';
+}
+
+// Path: student.doodle.connection
+class _Translations$student$doodle$connection$hi extends Translations$student$doodle$connection$en {
+	_Translations$student$doodle$connection$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get reply => 'Doodle अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश यहाँ सेव है। अगर अभी अटक गए हैं, तो सवाल वाले हिस्से से अपने शिक्षक से पूछें।';
+	@override String get photo => 'Doodle जुड़ने के बाद आपके हल का फ़ोटो पढ़ेगा। अभी बस लिख दें कि आप कहाँ अटके, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।';
+	@override String get voice => 'Doodle से बात करना तब काम करेगा जब Doodle जुड़ जाएगा। अभी अपना सवाल लिख दें, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।';
+	@override String get sets => 'Doodle जुड़ने पर आपके कटे अंकों से अभ्यास सेट बना सकेगा।';
+	@override String get question => 'Doodle अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश सेव है। आप चाहें तो अपने शिक्षक से पूछ सकते हैं।';
+	@override String get voicePane => 'Doodle की आवाज़ अभी जुड़ी नहीं है, इसलिए वह सुन या बोल नहीं सकता। अपने सवाल सेव करने के लिए चैट इस्तेमाल करें, या अपने शिक्षक से पूछें।';
+}
+
+// Path: student.doodle.conversation
+class _Translations$student$doodle$conversation$hi extends Translations$student$doodle$conversation$en {
+	_Translations$student$doodle$conversation$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'आपकी चैट खुल रही है…';
+	@override String get hints => 'संकेत, जवाब नहीं';
+	@override String get goToQuestion => 'प्रश्न पर जाएँ';
+	@override String get talkInstead => 'बोलकर पूछें';
+	@override String get helloTitle => 'आज हम क्या सीख रहे हैं?';
+	@override String helloTitleName({required Object name}) => '${name}, आज हम क्या सीख रहे हैं?';
+	@override String get helloSub => 'अपने होमवर्क, किसी अध्याय या जो गलत हो गया, उसके बारे में पूछें।';
+	@override String get empty => 'इस चैट में अभी कुछ नहीं है। नीचे Doodle से पूछें।';
+	@override String hint({required Object hint}) => 'संकेत ${hint}';
+	@override String get thinking => 'Doodle सोच रहा है';
+}
+
+// Path: student.doodle.errors
+class _Translations$student$doodle$errors$hi extends Translations$student$doodle$errors$en {
+	_Translations$student$doodle$errors$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get chats => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get thread => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get chatMissing => 'यह चैट अब यहाँ नहीं है।';
+	@override String get send => 'आपका संदेश भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get context => 'आपके अभ्यास सेट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get question => 'यह प्रश्न लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get questionMissing => 'यह प्रश्न अब यहाँ नहीं है।';
+	@override String get sendFailed => 'यह भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get doubt => 'इसे आपके शिक्षक को भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get photo => 'फ़ोटो जोड़ नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get writeQuestion => 'लिखें कि आप क्या पूछना चाहते हैं।';
+}
+
+// Path: student.doodle.escalation
+class _Translations$student$doodle$escalation$hi extends Translations$student$doodle$escalation$en {
+	_Translations$student$doodle$escalation$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get sent => 'आपके शिक्षक को भेज दिया';
+	@override String get canHelp => 'आपके शिक्षक इसमें मदद कर सकते हैं';
+	@override String get sending => 'भेज रहे हैं…';
+	@override String get sendMine => 'मेरे शिक्षक को भेजें';
+	@override String get askDoubts => 'सवाल में पूछें';
+	@override String get notNow => 'अभी नहीं';
+	@override String get failed => 'भेज नहीं सके। फिर से कोशिश करें।';
+	@override String get openDoubts => 'मेरे सवाल खोलें';
+}
+
+// Path: student.doodle.format
+class _Translations$student$doodle$format$hi extends Translations$student$doodle$format$en {
+	_Translations$student$doodle$format$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} प्रश्न',
+		other: '${n} प्रश्न',
+	);
+	@override String get afterDoubt => 'आपके सवाल के बाद';
+	@override String get handedIn => 'जमा किया';
+}
+
+// Path: student.doodle.page
+class _Translations$student$doodle$page$hi extends Translations$student$doodle$page$en {
+	_Translations$student$doodle$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get chatsTitle => 'आपकी चैट';
+	@override String get chatsSub => 'लिखकर और बोलकर की गईं, और हर एक का नतीजा';
+	@override String get sideTitle => 'अभ्यास और Doodle';
+	@override String get sideSub => 'अभ्यास सेट, आज का आपका समय और Doodle कैसे काम करता है';
+	@override String get sideButton => 'अभ्यास सेट और Doodle कैसे काम करता है';
+}
+
+// Path: student.doodle.question
+class _Translations$student$doodle$question$hi extends Translations$student$doodle$question$en {
+	_Translations$student$doodle$question$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$student$doodle$question$chat$hi chat = _Translations$student$doodle$question$chat$hi._(_root);
+	@override late final _Translations$student$doodle$question$handoff$hi handoff = _Translations$student$doodle$question$handoff$hi._(_root);
+	@override late final _Translations$student$doodle$question$note$hi note = _Translations$student$doodle$question$note$hi._(_root);
+	@override late final _Translations$student$doodle$question$page$hi page = _Translations$student$doodle$question$page$hi._(_root);
+	@override late final _Translations$student$doodle$question$side$hi side = _Translations$student$doodle$question$side$hi._(_root);
+	@override late final _Translations$student$doodle$question$voice$hi voice = _Translations$student$doodle$question$voice$hi._(_root);
+}
+
+// Path: student.doodle.side
+class _Translations$student$doodle$side$hi extends Translations$student$doodle$side$en {
+	_Translations$student$doodle$side$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get setsTitle => 'अभ्यास सेट';
+	@override String get setsSub => 'आपके शिक्षकों की ओर से, आपके लिए भेजे गए।';
+	@override String get setsEmpty => 'अभी आपके शिक्षकों की ओर से कोई अभ्यास सेट नहीं है।';
+	@override String get today => 'आज';
+	@override String get notTracked => 'अभी गिना नहीं जाता';
+	@override String get todayHelp => 'Doodle के जुड़ते ही यहाँ आपके स्कूल की रोज़ की सीमा के मुकाबले Doodle के साथ आपके मिनट दिखेंगे।';
+	@override String get how => 'Doodle कैसे काम करता है';
+	@override List<String> get rules => [
+		'होमवर्क में Doodle संकेत देता है और सवाल पूछता है। वह जवाब नहीं देता।',
+		'टेस्ट में अगर आपके शिक्षक कहें, तो Doodle बंद रहता है।',
+		'जब संकेत काफ़ी नहीं होते, तो Doodle आपका सवाल आपके शिक्षक तक पहुँचाने की पेशकश करता है। आपकी हाँ के बिना कुछ नहीं जाता।',
+		'आपकी चैट निजी हैं। कोई शिक्षक उन्हें तभी देखते हैं जब आप किसी सवाल के साथ उन्हें साझा करें।',
+	];
+	@override String from({required Object teacher}) => '${teacher} की ओर से';
+	@override String get fromYours => 'आपके शिक्षक की ओर से';
+	@override String get resume => 'जारी रखें';
+	@override String get start => 'शुरू करें';
+}
+
+// Path: student.doodle.suggestions
+class _Translations$student$doodle$suggestions$hi extends Translations$student$doodle$suggestions$en {
+	_Translations$student$doodle$suggestions$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String lostTitle({required Object title}) => '${title} में जो अंक कटे, उन्हें देखें';
+	@override String lostDetail({required Object total, required Object score}) => 'आपको ${total} में से ${score} मिले';
+	@override String lostPrompt({required Object title}) => '${title} में जो अंक कटे, उन्हें समझने में मेरी मदद कीजिए।';
+	@override String reviseTitle({required Object title}) => '${title} की दोहराई करें';
+	@override String revisePrompt({required Object title}) => '${title} की दोहराई में मेरी मदद कीजिए।';
+	@override String finishTitle({required Object title}) => '${title} पूरा करने में मदद करें';
+	@override String startTitle({required Object title}) => '${title} शुरू करने में मदद करें';
+	@override String finishPrompt({required Object title}) => '${title} पूरा करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।';
+	@override String startPrompt({required Object title}) => '${title} शुरू करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।';
+	@override String get explainTitle => 'कक्षा की कोई बात समझाएँ';
+	@override String get explainDetail => 'कोई भी अध्याय, आपकी भाषा में';
+	@override String get explainPrompt => 'क्या आप कक्षा की यह बात आसान शब्दों में समझा सकते हैं: ';
+}
+
 // Path: student.doubts.actions
 class _Translations$student$doubts$actions$hi extends Translations$student$doubts$actions$en {
 	_Translations$student$doubts$actions$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -6399,7 +6807,7 @@ class _Translations$student$doubts$actions$hi extends Translations$student$doubt
 	@override String get thanks => 'धन्यवाद, समझ आ गया';
 	@override String get saving => 'सेव हो रहा है…';
 	@override String get stillConfused => 'अब भी उलझन है';
-	@override String get tryAgain => 'Pilo के साथ फिर से करके देखें';
+	@override String get tryAgain => 'Doodle के साथ फिर से करके देखें';
 	@override String addDetail({required Object teacher}) => '${teacher} के लिए और जानकारी जोड़ें';
 	@override String get addDetailYours => 'आपके शिक्षक के लिए और जानकारी जोड़ें';
 	@override String reply({required Object teacher}) => '${teacher} को जवाब दें';
@@ -6437,10 +6845,10 @@ class _Translations$student$doubts$list$hi extends Translations$student$doubts$l
 	@override String get solvedTab => 'सुलझे';
 	@override String get loading => 'आपके सवाल लोड हो रहे हैं…';
 	@override String get openTitle => 'कुछ भी खुला नहीं';
-	@override String get openBody => 'जब Pilo कोई सवाल आपके शिक्षक को भेजता है, तो वह उनके जवाब के साथ यहाँ दिखता है।';
+	@override String get openBody => 'जब Doodle कोई सवाल आपके शिक्षक को भेजता है, तो वह उनके जवाब के साथ यहाँ दिखता है।';
 	@override String get solvedTitle => 'अभी कुछ सुलझा नहीं';
 	@override String get solvedBody => 'जिन सवालों को आप सुलझा हुआ चिह्नित करेंगे, वे यहाँ आ जाएँगे।';
-	@override String get foot => 'पहले Pilo से पूछें। अगर संकेत काफ़ी न हों, तो Pilo आपका सवाल आगे भेजने की पेशकश करता है, इस जानकारी के साथ कि आप कहाँ अटके। इसे सिर्फ़ वही शिक्षक देखते हैं।';
+	@override String get foot => 'पहले Doodle से पूछें। अगर संकेत काफ़ी न हों, तो Doodle आपका सवाल आगे भेजने की पेशकश करता है, इस जानकारी के साथ कि आप कहाँ अटके। इसे सिर्फ़ वही शिक्षक देखते हैं।';
 }
 
 // Path: student.doubts.notes
@@ -6466,8 +6874,8 @@ class _Translations$student$doubts$page$hi extends Translations$student$doubts$p
 
 	// Translations
 	@override String get title => 'मेरे सवाल';
-	@override String get subtitle => 'Pilo ने आपके शिक्षकों को जो सवाल भेजे, और उनके जवाब।';
-	@override String get askPilo => 'पहले Pilo से पूछें';
+	@override String get subtitle => 'Doodle ने आपके शिक्षकों को जो सवाल भेजे, और उनके जवाब।';
+	@override String get askDoodle => 'पहले Doodle से पूछें';
 }
 
 // Path: student.doubts.status
@@ -6497,12 +6905,12 @@ class _Translations$student$doubts$thread$hi extends Translations$student$doubts
 	@override String get theQuestion => 'प्रश्न';
 	@override String get opening => 'सवाल खुल रहा है…';
 	@override String get noneTitle => 'कोई सवाल खुला नहीं';
-	@override String get noneBody => 'कहीं अटक गए? पहले Pilo से पूछें। अगर संकेत काफ़ी न हों, तो Pilo उसे आपके शिक्षक तक पहुँचा सकता है।';
+	@override String get noneBody => 'कहीं अटक गए? पहले Doodle से पूछें। अगर संकेत काफ़ी न हों, तो Doodle उसे आपके शिक्षक तक पहुँचा सकता है।';
 	@override String get nonePick => 'जवाब देखने के लिए सूची में से एक चुनें।';
-	@override String get openChat => 'Pilo के साथ अपनी चैट खोलें';
+	@override String get openChat => 'Doodle के साथ अपनी चैट खोलें';
 	@override String get sending => 'भेज रहे हैं…';
-	@override String piloAdded({required Object teacher}) => ' ने ${teacher} के लिए जोड़ा';
-	@override String get piloAddedYours => ' ने आपके शिक्षक के लिए जोड़ा';
+	@override String doodleAdded({required Object teacher}) => ' ने ${teacher} के लिए जोड़ा';
+	@override String get doodleAddedYours => ' ने आपके शिक्षक के लिए जोड़ा';
 }
 
 // Path: student.doubts.toasts
@@ -6529,7 +6937,7 @@ class _Translations$student$doubts$where$hi extends Translations$student$doubts$
 	@override String aboutMarkOf({required Object base}) => '${base} · अंक के बारे में';
 	@override String get moreTime => 'ज़्यादा समय माँगा';
 	@override String moreTimeFor({required Object title}) => '${title} के लिए ज़्यादा समय';
-	@override String get fromPilo => 'Pilo के साथ चैट से';
+	@override String get fromDoodle => 'Doodle के साथ चैट से';
 	@override String get notHomework => 'होमवर्क से नहीं';
 	@override String todayAt({required Object time}) => 'आज, ${time}';
 	@override String get yesterday => 'बीता कल';
@@ -6690,199 +7098,6 @@ class _Translations$student$homework$week$hi extends Translations$student$homewo
 	@override late final _Translations$student$homework$week$label$hi label = _Translations$student$homework$week$label$hi._(_root);
 }
 
-// Path: student.pilo.chats
-class _Translations$student$pilo$chats$hi extends Translations$student$pilo$chats$en {
-	_Translations$student$pilo$chats$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get empty => 'अभी कोई चैट नहीं। आप Pilo से जो पूछेंगे, वह यहाँ दिखेगा।';
-	@override String get newChat => 'नई चैट';
-	@override late final _Translations$student$pilo$chats$groups$hi groups = _Translations$student$pilo$chats$groups$hi._(_root);
-	@override String get untitledVoice => 'Pilo से बातचीत';
-	@override String get untitledChat => 'Pilo से चैट';
-	@override String talkWhen({required Object when}) => 'बातचीत · ${when}';
-}
-
-// Path: student.pilo.composer
-class _Translations$student$pilo$composer$hi extends Translations$student$pilo$composer$en {
-	_Translations$student$pilo$composer$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get close => 'बंद करें';
-	@override String get addPhoto => 'फ़ोटो जोड़ें';
-	@override String get hint => 'Pilo से पूछें, किसी भी भाषा में';
-	@override String get talk => 'बोलें';
-	@override String get footer => 'Pilo संकेत देता है, जवाब नहीं। आपके शिक्षक को कुछ भी भेजने से पहले वह आपसे पूछता है।';
-	@override String get sendTip => 'भेजें (Enter)';
-	@override String get send => 'भेजें';
-}
-
-// Path: student.pilo.connection
-class _Translations$student$pilo$connection$hi extends Translations$student$pilo$connection$en {
-	_Translations$student$pilo$connection$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get reply => 'Pilo अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश यहाँ सेव है। अगर अभी अटक गए हैं, तो सवाल वाले हिस्से से अपने शिक्षक से पूछें।';
-	@override String get photo => 'Pilo जुड़ने के बाद आपके हल का फ़ोटो पढ़ेगा। अभी बस लिख दें कि आप कहाँ अटके, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।';
-	@override String get voice => 'Pilo से बात करना तब काम करेगा जब Pilo जुड़ जाएगा। अभी अपना सवाल लिख दें, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।';
-	@override String get sets => 'Pilo जुड़ने पर आपके कटे अंकों से अभ्यास सेट बना सकेगा।';
-	@override String get question => 'Pilo अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश सेव है। आप चाहें तो अपने शिक्षक से पूछ सकते हैं।';
-	@override String get voicePane => 'Pilo की आवाज़ अभी जुड़ी नहीं है, इसलिए वह सुन या बोल नहीं सकता। अपने सवाल सेव करने के लिए चैट इस्तेमाल करें, या अपने शिक्षक से पूछें।';
-}
-
-// Path: student.pilo.conversation
-class _Translations$student$pilo$conversation$hi extends Translations$student$pilo$conversation$en {
-	_Translations$student$pilo$conversation$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get opening => 'आपकी चैट खुल रही है…';
-	@override String get hints => 'संकेत, जवाब नहीं';
-	@override String get goToQuestion => 'प्रश्न पर जाएँ';
-	@override String get talkInstead => 'बोलकर पूछें';
-	@override String get helloTitle => 'आज हम क्या सीख रहे हैं?';
-	@override String helloTitleName({required Object name}) => '${name}, आज हम क्या सीख रहे हैं?';
-	@override String get helloSub => 'अपने होमवर्क, किसी अध्याय या जो गलत हो गया, उसके बारे में पूछें।';
-	@override String get empty => 'इस चैट में अभी कुछ नहीं है। नीचे Pilo से पूछें।';
-	@override String hint({required Object hint}) => 'संकेत ${hint}';
-	@override String get thinking => 'Pilo सोच रहा है';
-}
-
-// Path: student.pilo.errors
-class _Translations$student$pilo$errors$hi extends Translations$student$pilo$errors$en {
-	_Translations$student$pilo$errors$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get chats => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get thread => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get chatMissing => 'यह चैट अब यहाँ नहीं है।';
-	@override String get send => 'आपका संदेश भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get context => 'आपके अभ्यास सेट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get question => 'यह प्रश्न लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get questionMissing => 'यह प्रश्न अब यहाँ नहीं है।';
-	@override String get sendFailed => 'यह भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get doubt => 'इसे आपके शिक्षक को भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get photo => 'फ़ोटो जोड़ नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get writeQuestion => 'लिखें कि आप क्या पूछना चाहते हैं।';
-}
-
-// Path: student.pilo.escalation
-class _Translations$student$pilo$escalation$hi extends Translations$student$pilo$escalation$en {
-	_Translations$student$pilo$escalation$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get sent => 'आपके शिक्षक को भेज दिया';
-	@override String get canHelp => 'आपके शिक्षक इसमें मदद कर सकते हैं';
-	@override String get sending => 'भेज रहे हैं…';
-	@override String get sendMine => 'मेरे शिक्षक को भेजें';
-	@override String get askDoubts => 'सवाल में पूछें';
-	@override String get notNow => 'अभी नहीं';
-	@override String get failed => 'भेज नहीं सके। फिर से कोशिश करें।';
-	@override String get openDoubts => 'मेरे सवाल खोलें';
-}
-
-// Path: student.pilo.format
-class _Translations$student$pilo$format$hi extends Translations$student$pilo$format$en {
-	_Translations$student$pilo$format$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String questions({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} प्रश्न',
-		other: '${n} प्रश्न',
-	);
-	@override String get afterDoubt => 'आपके सवाल के बाद';
-	@override String get handedIn => 'जमा किया';
-}
-
-// Path: student.pilo.page
-class _Translations$student$pilo$page$hi extends Translations$student$pilo$page$en {
-	_Translations$student$pilo$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get chatsTitle => 'आपकी चैट';
-	@override String get chatsSub => 'लिखकर और बोलकर की गईं, और हर एक का नतीजा';
-	@override String get sideTitle => 'अभ्यास और Pilo';
-	@override String get sideSub => 'अभ्यास सेट, आज का आपका समय और Pilo कैसे काम करता है';
-	@override String get sideButton => 'अभ्यास सेट और Pilo कैसे काम करता है';
-}
-
-// Path: student.pilo.question
-class _Translations$student$pilo$question$hi extends Translations$student$pilo$question$en {
-	_Translations$student$pilo$question$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$student$pilo$question$chat$hi chat = _Translations$student$pilo$question$chat$hi._(_root);
-	@override late final _Translations$student$pilo$question$handoff$hi handoff = _Translations$student$pilo$question$handoff$hi._(_root);
-	@override late final _Translations$student$pilo$question$note$hi note = _Translations$student$pilo$question$note$hi._(_root);
-	@override late final _Translations$student$pilo$question$page$hi page = _Translations$student$pilo$question$page$hi._(_root);
-	@override late final _Translations$student$pilo$question$side$hi side = _Translations$student$pilo$question$side$hi._(_root);
-	@override late final _Translations$student$pilo$question$voice$hi voice = _Translations$student$pilo$question$voice$hi._(_root);
-}
-
-// Path: student.pilo.side
-class _Translations$student$pilo$side$hi extends Translations$student$pilo$side$en {
-	_Translations$student$pilo$side$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get setsTitle => 'अभ्यास सेट';
-	@override String get setsSub => 'आपके शिक्षकों की ओर से, आपके लिए भेजे गए।';
-	@override String get setsEmpty => 'अभी आपके शिक्षकों की ओर से कोई अभ्यास सेट नहीं है।';
-	@override String get today => 'आज';
-	@override String get notTracked => 'अभी गिना नहीं जाता';
-	@override String get todayHelp => 'Pilo के जुड़ते ही यहाँ आपके स्कूल की रोज़ की सीमा के मुकाबले Pilo के साथ आपके मिनट दिखेंगे।';
-	@override String get how => 'Pilo कैसे काम करता है';
-	@override List<String> get rules => [
-		'होमवर्क में Pilo संकेत देता है और सवाल पूछता है। वह जवाब नहीं देता।',
-		'टेस्ट में अगर आपके शिक्षक कहें, तो Pilo बंद रहता है।',
-		'जब संकेत काफ़ी नहीं होते, तो Pilo आपका सवाल आपके शिक्षक तक पहुँचाने की पेशकश करता है। आपकी हाँ के बिना कुछ नहीं जाता।',
-		'आपकी चैट निजी हैं। कोई शिक्षक उन्हें तभी देखते हैं जब आप किसी सवाल के साथ उन्हें साझा करें।',
-	];
-	@override String from({required Object teacher}) => '${teacher} की ओर से';
-	@override String get fromYours => 'आपके शिक्षक की ओर से';
-	@override String get resume => 'जारी रखें';
-	@override String get start => 'शुरू करें';
-}
-
-// Path: student.pilo.suggestions
-class _Translations$student$pilo$suggestions$hi extends Translations$student$pilo$suggestions$en {
-	_Translations$student$pilo$suggestions$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String lostTitle({required Object title}) => '${title} में जो अंक कटे, उन्हें देखें';
-	@override String lostDetail({required Object total, required Object score}) => 'आपको ${total} में से ${score} मिले';
-	@override String lostPrompt({required Object title}) => '${title} में जो अंक कटे, उन्हें समझने में मेरी मदद कीजिए।';
-	@override String reviseTitle({required Object title}) => '${title} की दोहराई करें';
-	@override String revisePrompt({required Object title}) => '${title} की दोहराई में मेरी मदद कीजिए।';
-	@override String finishTitle({required Object title}) => '${title} पूरा करने में मदद करें';
-	@override String startTitle({required Object title}) => '${title} शुरू करने में मदद करें';
-	@override String finishPrompt({required Object title}) => '${title} पूरा करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।';
-	@override String startPrompt({required Object title}) => '${title} शुरू करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।';
-	@override String get explainTitle => 'कक्षा की कोई बात समझाएँ';
-	@override String get explainDetail => 'कोई भी अध्याय, आपकी भाषा में';
-	@override String get explainPrompt => 'क्या आप कक्षा की यह बात आसान शब्दों में समझा सकते हैं: ';
-}
-
 // Path: student.profile.account
 class _Translations$student$profile$account$hi extends Translations$student$profile$account$en {
 	_Translations$student$profile$account$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -6896,7 +7111,7 @@ class _Translations$student$profile$account$hi extends Translations$student$prof
 	@override String deviceHelpEmail({required Object email}) => '${email}। साइन इन किए हुए डिवाइस की सूची अभी उपलब्ध नहीं है।';
 	@override String get signOut => 'साइन आउट';
 	@override String get download => 'मेरा डेटा डाउनलोड करें';
-	@override String get downloadHelp => 'आपकी प्रोफ़ाइल, सेटिंग्स, कक्षाएँ, उत्तर, सवाल और Pilo चैट, एक JSON फ़ाइल में।';
+	@override String get downloadHelp => 'आपकी प्रोफ़ाइल, सेटिंग्स, कक्षाएँ, उत्तर, सवाल और Doodle चैट, एक JSON फ़ाइल में।';
 	@override String savedTo({required Object where}) => '${where} में सेव किया गया।';
 	@override String get preparing => 'तैयार हो रहा है…';
 	@override String get downloaded => 'डाउनलोड हो गया';
@@ -6957,9 +7172,9 @@ class _Translations$student$profile$language$hi extends Translations$student$pro
 
 	// Translations
 	@override String get title => 'भाषा और आवाज़';
-	@override String get sub => 'वह भाषा जिसमें Pilo जवाब देता है। आप जो भी भाषा बोलें, Pilo फिर भी समझता है।';
-	@override String get speed => 'Pilo के बोलने की गति';
-	@override String get englishLines => 'Pilo के जवाबों के नीचे अंग्रेज़ी दिखाएँ';
+	@override String get sub => 'वह भाषा जिसमें Doodle जवाब देता है। आप जो भी भाषा बोलें, Doodle फिर भी समझता है।';
+	@override String get speed => 'Doodle के बोलने की गति';
+	@override String get englishLines => 'Doodle के जवाबों के नीचे अंग्रेज़ी दिखाएँ';
 	@override String get englishHelp => 'जब विषय के शब्द अंग्रेज़ी में हों तब मदद करता है';
 	@override late final _Translations$student$profile$language$speeds$hi speeds = _Translations$student$profile$language$speeds$hi._(_root);
 }
@@ -7009,9 +7224,9 @@ class _Translations$student$profile$privacy$hi extends Translations$student$prof
 
 	// Translations
 	@override String get title => 'कौन क्या देखता है';
-	@override String get teacherChats => 'शिक्षक मेरी Pilo चैट पढ़ सकते हैं';
-	@override String get teacherChatsOn => 'आपके शिक्षक Pilo के साथ आपकी चैट खोल सकते हैं।';
-	@override String get teacherChatsOff => 'बंद: वे Pilo के साथ बिताया समय देखते हैं, चैट नहीं।';
+	@override String get teacherChats => 'शिक्षक मेरी Doodle चैट पढ़ सकते हैं';
+	@override String get teacherChatsOn => 'आपके शिक्षक Doodle के साथ आपकी चैट खोल सकते हैं।';
+	@override String get teacherChatsOff => 'बंद: वे Doodle के साथ बिताया समय देखते हैं, चैट नहीं।';
 	@override String get classmateFull => 'सहपाठी मेरा पूरा नाम देखते हैं';
 	@override String seeName({required Object name}) => 'वे ${name} देखते हैं।';
 	@override String get seeFull => 'वे आपका पूरा नाम देखते हैं।';
@@ -7044,11 +7259,11 @@ class _Translations$student$profile$sees$hi extends Translations$student$profile
 	@override String get teachers => 'आपके शिक्षक देखते हैं';
 	@override String get answers => 'आपके उत्तर, अंक और हल करने का तरीका';
 	@override String get doubts => 'जो सवाल आप उन्हें भेजते हैं';
-	@override String get chats => 'आपकी Pilo चैट';
-	@override String get time => 'Pilo के साथ बिताया समय, चैट नहीं';
+	@override String get chats => 'आपकी Doodle चैट';
+	@override String get time => 'Doodle के साथ बिताया समय, चैट नहीं';
 	@override String get attendance => 'उपस्थिति';
 	@override String get you => 'सिर्फ़ आप देखते हैं';
-	@override String get yourChats => 'आपकी Pilo चैट, जब तक आप किसी सवाल के साथ उन्हें साझा न करें';
+	@override String get yourChats => 'आपकी Doodle चैट, जब तक आप किसी सवाल के साथ उन्हें साझा न करें';
 	@override String get yourData => 'आपकी सेटिंग्स और आपका डाउनलोड किया डेटा';
 	@override String get classmates => 'सहपाठी देखते हैं';
 	@override String get fullName => 'कक्षा की सूचियों और टिप्पणियों में आपका पूरा नाम';
@@ -7124,8 +7339,8 @@ class _Translations$student$progress$chapters$hi extends Translations$student$pr
 	@override String get title => 'अध्याय';
 	@override String get sub => 'पहले वे, जिनमें अभी अभ्यास चाहिए';
 	@override String get empty => 'आपका कुछ काम जाँचे जाने पर अध्याय यहाँ दिखेंगे।';
-	@override String get practise => 'Pilo के साथ अभ्यास करें';
-	@override String notConnected({required Object chapter}) => 'Pilo अभी जुड़ा नहीं है, इसलिए वह ${chapter} पर अभ्यास सेट नहीं बना सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल वाले हिस्से से उनसे पूछें।';
+	@override String get practise => 'Doodle के साथ अभ्यास करें';
+	@override String notConnected({required Object chapter}) => 'Doodle अभी जुड़ा नहीं है, इसलिए वह ${chapter} पर अभ्यास सेट नहीं बना सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल वाले हिस्से से उनसे पूछें।';
 }
 
 // Path: student.progress.errors
@@ -7150,8 +7365,8 @@ class _Translations$student$progress$family$hi extends Translations$student$prog
 	@override String get title => 'परिवार के साथ साझा करें';
 	@override String get loadError => 'आपकी साझा करने की सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
 	@override String get weekly => 'साप्ताहिक सारांश';
-	@override String get help => 'आपके अंक और जमा किया काम, हफ़्ते में एक बार। आपकी Pilo चैट कभी नहीं।';
-	@override String helpWho({required Object who}) => '${who} आपकी Pilo चैट कभी नहीं।';
+	@override String get help => 'आपके अंक और जमा किया काम, हफ़्ते में एक बार। आपकी Doodle चैट कभी नहीं।';
+	@override String helpWho({required Object who}) => '${who} आपकी Doodle चैट कभी नहीं।';
 	@override String get none => 'अभी किसी को नहीं जोड़ा गया।';
 	@override String waiting({required Object names}) => '${names} के अपना कोड डालने का इंतज़ार है।';
 	@override String goesTo({required Object names}) => '${names} को जाता है।';
@@ -7240,9 +7455,9 @@ class _Translations$student$progress$numbers$hi extends Translations$student$pro
 	@override String subjectAverage({required Object subject}) => '${subject} में औसत';
 	@override String get onTime => 'समय पर जमा किया';
 	@override String get notTracked => 'अभी गिना नहीं जाता';
-	@override String get withPilo => 'इस हफ़्ते Pilo के साथ';
-	@override String withPiloOn({required Object subject}) => '${subject} पर Pilo के साथ';
-	@override String get connectedNote => 'Pilo के जुड़ते ही दिखेगा';
+	@override String get withDoodle => 'इस हफ़्ते Doodle के साथ';
+	@override String withDoodleOn({required Object subject}) => '${subject} पर Doodle के साथ';
+	@override String get connectedNote => 'Doodle के जुड़ते ही दिखेगा';
 	@override String get inARow => 'लगातार';
 	@override String get changeSame => 'पिछले 3 महीनों जैसा ही';
 	@override String changeUp({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -7310,6 +7525,19 @@ class _Translations$student$today$counts$hi extends Translations$student$today$c
 	@override String done({required Object total, required Object done}) => '${total} में से ${done} पूरे';
 }
 
+// Path: student.today.doodle
+class _Translations$student$today$doodle$hi extends Translations$student$today$doodle$en {
+	_Translations$student$today$doodle$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'अटक गए? Doodle से पूछें।';
+	@override String get body => 'हिंदी, हिंग्लिश, तमिल या अंग्रेज़ी में लिखें या बोलें। Doodle संकेत देता है, उत्तर नहीं।';
+	@override String get talk => 'Doodle से बात करें';
+	@override String get type => 'इसके बजाय लिखें';
+}
+
 // Path: student.today.doubts
 class _Translations$student$today$doubts$hi extends Translations$student$today$doubts$en {
 	_Translations$student$today$doubts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -7321,7 +7549,7 @@ class _Translations$student$today$doubts$hi extends Translations$student$today$d
 	@override String get all => 'सभी';
 	@override String answered({required Object n}) => '${n} के जवाब मिले';
 	@override String open({required Object n}) => '${n} खुले';
-	@override String get empty => 'अभी कोई सवाल नहीं है। जब आप अटक जाएँ, तो Pilo या अपने शिक्षक से पूछें।';
+	@override String get empty => 'अभी कोई सवाल नहीं है। जब आप अटक जाएँ, तो Doodle या अपने शिक्षक से पूछें।';
 	@override String openDoubt({required Object text}) => 'सवाल खोलें: ${text}';
 	@override String moreTime({required Object name}) => 'ज़्यादा समय · ${name}';
 	@override late final _Translations$student$today$doubts$status$hi status = _Translations$student$today$doubts$status$hi._(_root);
@@ -7409,19 +7637,6 @@ class _Translations$student$today$page$hi extends Translations$student$today$pag
 	@override String namasteName({required Object name}) => 'नमस्ते, ${name}';
 }
 
-// Path: student.today.pilo
-class _Translations$student$today$pilo$hi extends Translations$student$today$pilo$en {
-	_Translations$student$today$pilo$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'अटक गए? Pilo से पूछें।';
-	@override String get body => 'हिंदी, हिंग्लिश, तमिल या अंग्रेज़ी में लिखें या बोलें। Pilo संकेत देता है, उत्तर नहीं।';
-	@override String get talk => 'Pilo से बात करें';
-	@override String get type => 'इसके बजाय लिखें';
-}
-
 // Path: student.today.posts
 class _Translations$student$today$posts$hi extends Translations$student$today$posts$en {
 	_Translations$student$today$posts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -7463,7 +7678,7 @@ class _Translations$student$today$week$hi extends Translations$student$today$wee
 	@override String get due => 'इस हफ़्ते जमा करने हैं';
 	@override String get average => 'औसत';
 	@override String get averageOnceMarked => 'औसत, जाँच के बाद';
-	@override String get withPilo => 'Pilo के साथ';
+	@override String get withDoodle => 'Doodle के साथ';
 	@override String get notTracked => 'अभी गिना नहीं जाता';
 }
 
@@ -7569,8 +7784,8 @@ class _Translations$student$work$handedIn$hi extends Translations$student$work$h
 	@override String submittedTo({required Object teacher}) => '${teacher} को जमा किया';
 	@override String summary({required Object title, required Object total, required Object answered}) => '${title} · ${total} में से ${answered} के उत्तर दिए';
 	@override String at({required Object date, required Object time}) => ' · ${date}, ${time}';
-	@override String releasesWritten({required Object teacher}) => '${teacher} लिखित उत्तर जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Pilo उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।';
-	@override String releases({required Object teacher}) => '${teacher} जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Pilo उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।';
+	@override String releasesWritten({required Object teacher}) => '${teacher} लिखित उत्तर जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Doodle उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।';
+	@override String releases({required Object teacher}) => '${teacher} जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Doodle उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।';
 	@override String marksLater({required Object teacher}) => '${teacher} के जाँचने के बाद अंक आएँगे। अंक आते ही आपको सूचना मिलेगी।';
 	@override String get back => 'होमवर्क पर वापस';
 	@override String get show => 'मेरे उत्तर देखें';
@@ -7607,7 +7822,7 @@ class _Translations$student$work$page$hi extends Translations$student$work$page$
 	@override String get noQuestionsBody => 'आपके शिक्षक ने इसमें अभी कोई प्रश्न नहीं जोड़ा है।';
 	@override String missedUntil({required Object teacher, required Object date}) => 'छूट गया · ${teacher} के पास ${date} तक जमा कर सकते हैं';
 	@override String get missedStill => 'छूट गया · आप इसे अब भी जमा कर सकते हैं';
-	@override String piloOff({required Object kind}) => 'इस ${kind} में Pilo बंद है';
+	@override String doodleOff({required Object kind}) => 'इस ${kind} में Doodle बंद है';
 }
 
 // Path: student.work.question
@@ -7617,7 +7832,7 @@ class _Translations$student$work$question$hi extends Translations$student$work$q
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Pilo से संकेत लें';
+	@override String get hint => 'Doodle से संकेत लें';
 	@override String get previous => 'पिछला';
 	@override String get next => 'अगला';
 	@override String get flag => 'बाद में जाँचें';
@@ -7724,7 +7939,7 @@ class _Translations$system$soon$liveClasses$hi extends Translations$system$soon$
 	@override String get attendanceTitle => 'उपस्थिति अपने आप';
 	@override String get attendanceBody => 'जो जुड़ता है, उसकी उपस्थिति लग जाती है। बाकी आप ठीक करते हैं।';
 	@override String get doubtsTitle => 'कक्षा के बाद के सवाल';
-	@override String get doubtsBody => 'चैट के सवाल Zuro के समूह बनाकर सवाल में पहुँचते हैं।';
+	@override String get doubtsBody => 'चैट के सवाल Folio के समूह बनाकर सवाल में पहुँचते हैं।';
 }
 
 // Path: system.status.notFound
@@ -7821,7 +8036,7 @@ class _Translations$teacherProfile$notify$events$hi extends Translations$teacher
 	@override late final _Translations$teacherProfile$notify$events$homeworkHandedIn$hi homeworkHandedIn = _Translations$teacherProfile$notify$events$homeworkHandedIn$hi._(_root);
 	@override late final _Translations$teacherProfile$notify$events$studentsJoined$hi studentsJoined = _Translations$teacherProfile$notify$events$studentsJoined$hi._(_root);
 	@override late final _Translations$teacherProfile$notify$events$classComments$hi classComments = _Translations$teacherProfile$notify$events$classComments$hi._(_root);
-	@override late final _Translations$teacherProfile$notify$events$zuroDraftedMarks$hi zuroDraftedMarks = _Translations$teacherProfile$notify$events$zuroDraftedMarks$hi._(_root);
+	@override late final _Translations$teacherProfile$notify$events$folioDraftedMarks$hi folioDraftedMarks = _Translations$teacherProfile$notify$events$folioDraftedMarks$hi._(_root);
 	@override late final _Translations$teacherProfile$notify$events$extensionRequests$hi extensionRequests = _Translations$teacherProfile$notify$events$extensionRequests$hi._(_root);
 	@override late final _Translations$teacherProfile$notify$events$markQuestions$hi markQuestions = _Translations$teacherProfile$notify$events$markQuestions$hi._(_root);
 	@override late final _Translations$teacherProfile$notify$events$doubtsDigest$hi doubtsDigest = _Translations$teacherProfile$notify$events$doubtsDigest$hi._(_root);
@@ -7853,7 +8068,7 @@ class _Translations$teacherProfile$page$sections$hi extends Translations$teacher
 	// Translations
 	@override String get profile => 'प्रोफ़ाइल';
 	@override String get teaching => 'पढ़ाना';
-	@override String get zuro => 'Zuro';
+	@override String get folio => 'Folio';
 	@override String get notify => 'सूचनाएँ';
 	@override String get billing => 'प्लान और बिलिंग';
 	@override String get school => 'स्कूल';
@@ -7874,221 +8089,6 @@ class _Translations$teacherProfile$profile$suggest$hi extends Translations$teach
 	@override String mr({required Object last}) => '${last} सर';
 	@override String maam({required Object first}) => '${first} मैम';
 	@override String sir({required Object first}) => '${first} सर';
-}
-
-// Path: zuro.card.types
-class _Translations$zuro$card$types$hi extends Translations$zuro$card$types$en {
-	_Translations$zuro$card$types$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get mcq => 'MCQ';
-	@override String get msq => 'MSQ';
-	@override String get nat => 'संख्यात्मक';
-	@override String get subjective => 'लिखित';
-	@override String get fillBlank => 'रिक्त स्थान';
-	@override String get match => 'मिलान';
-	@override String get ordering => 'क्रम';
-	@override String get group => 'समूह';
-}
-
-// Path: zuro.card.difficulty
-class _Translations$zuro$card$difficulty$hi extends Translations$zuro$card$difficulty$en {
-	_Translations$zuro$card$difficulty$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get easy => 'आसान';
-	@override String get medium => 'मध्यम';
-	@override String get hard => 'कठिन';
-}
-
-// Path: zuro.chats.groups
-class _Translations$zuro$chats$groups$hi extends Translations$zuro$chats$groups$en {
-	_Translations$zuro$chats$groups$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get today => 'आज';
-	@override String get yesterday => 'बीता कल';
-	@override String get thisWeek => 'इस हफ़्ते';
-	@override String get earlier => 'पहले';
-}
-
-// Path: zuro.docs.status
-class _Translations$zuro$docs$status$hi extends Translations$zuro$docs$status$en {
-	_Translations$zuro$docs$status$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get uploaded => 'अपलोड हो गया · जुड़ते ही Zuro इसे पढ़ेगा';
-	@override String get reading => 'Zuro इसे पढ़ रहा है';
-	@override String get ready => 'तैयार';
-	@override String get failed => 'यह फ़ाइल पढ़ी नहीं जा सकी। फिर से अपलोड करके देखें।';
-}
-
-// Path: zuro.format.due
-class _Translations$zuro$format$due$hi extends Translations$zuro$format$due$en {
-	_Translations$zuro$format$due$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get none => 'कोई अंतिम तारीख नहीं';
-	@override String todayAt({required Object time}) => 'आज ${time} तक जमा करना है';
-	@override String tomorrowAt({required Object time}) => 'कल ${time} तक जमा करना है';
-	@override String get closedYesterday => 'कल बंद हुआ';
-	@override String closed({required Object date}) => '${date} को बंद हुआ';
-	@override String on({required Object date}) => '${date} तक जमा करना है';
-}
-
-// Path: zuro.greeting.suggest
-class _Translations$zuro$greeting$suggest$hi extends Translations$zuro$greeting$suggest$en {
-	_Translations$zuro$greeting$suggest$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String testChapter({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 20 अंकों का टेस्ट बनाएँ';
-	@override String testClass({required Object name}) => '${name} के लिए 20 अंकों का टेस्ट बनाएँ';
-	@override String get testAny => 'मेरे बैंक से 20 अंकों का टेस्ट बनाएँ';
-	@override String get testSub => 'आपके बैंक से प्रश्न चुनता है';
-	@override String mark({required Object title}) => '${title} जाँचने में मेरी मदद करें';
-	@override String markWritten({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} लिखित उत्तर बाकी',
-		other: '${n} लिखित उत्तर बाकी',
-	);
-	@override String markCount({required Object className, required Object n}) => '${className} में ${n} जाँचने बाकी';
-	@override String get markScheme => 'अंकन योजना लिखने में मेरी मदद करें';
-	@override String get markSchemeSub => 'लिखित प्रश्न के लिए';
-	@override String plan({required Object title}) => 'कल का पाठ तैयार करें: ${title}';
-	@override String planMinutes({required Object minutes}) => '${minutes} मिनट, एग्ज़िट टिकट के साथ';
-	@override String get planAny => '40 मिनट का पाठ तैयार करें';
-	@override String get planAnySub => 'एग्ज़िट टिकट के साथ';
-	@override String student({required Object name, required Object chapter}) => '${name} को ${chapter} में दिक्कत क्यों आ रही है?';
-	@override String get studentSub => 'उनका हाल का काम देखता है';
-	@override String get studentAny => 'इस हफ़्ते किसे मदद चाहिए?';
-	@override String get studentAnySub => 'आपकी सभी कक्षाओं के हाल के अंक देखता है';
-}
-
-// Path: zuroVoice.examples.test
-class _Translations$zuroVoice$examples$test$hi extends Translations$zuroVoice$examples$test$en {
-	_Translations$zuroVoice$examples$test$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get gloss => 'कल के लिए बिजली का टेस्ट बनाओ';
-	@override String get what => 'Zuro आपके बैंक से प्रश्न चुनता है, जमा करने की तारीख तय करता है और टेस्ट पढ़कर सुनाता है: कक्षा, प्रश्न, अंक, तारीख और किसे बताया जाएगा। यह तभी जारी होता है जब आप “हाँ” कहते हैं।';
-}
-
-// Path: zuroVoice.examples.attendance
-class _Translations$zuroVoice$examples$attendance$hi extends Translations$zuroVoice$examples$attendance$en {
-	_Translations$zuroVoice$examples$attendance$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get gloss => 'हाज़िरी ले लो, सब मौजूद हैं';
-	@override String get what => 'Zuro नामों को आपकी कक्षा की सूची से मिलाता है, कौन उपस्थित है और कौन अनुपस्थित, यह पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही सहेजता है।';
-}
-
-// Path: zuroVoice.examples.remind
-class _Translations$zuroVoice$examples$remind$hi extends Translations$zuroVoice$examples$remind$en {
-	_Translations$zuroVoice$examples$remind$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get gloss => 'जिन्होंने जमा नहीं किया, सबको याद दिलाओ';
-	@override String get what => 'Zuro पता लगाता है कि ताज़ा असाइनमेंट किसने जमा नहीं किया, नाम और संदेश पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही भेजता है।';
-}
-
-// Path: zuroVoice.examples.report
-class _Translations$zuroVoice$examples$report$hi extends Translations$zuroVoice$examples$report$en {
-	_Translations$zuroVoice$examples$report$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get gloss => 'मेरी कक्षा कैसी चल रही है?';
-	@override String get what => 'सिर्फ़ पढ़ने के लिए। Zuro रिपोर्ट से औसत, सबसे कमज़ोर अध्याय और छूटा हुआ काम बोलकर बताता है। कुछ नहीं बदलता, इसलिए पुष्टि के लिए कुछ नहीं है।';
-}
-
-// Path: zuroVoice.examples.doubts
-class _Translations$zuroVoice$examples$doubts$hi extends Translations$zuroVoice$examples$doubts$en {
-	_Translations$zuroVoice$examples$doubts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get gloss => 'छात्र कहाँ अटक रहे हैं?';
-	@override String get what => 'सिर्फ़ पढ़ने के लिए। Zuro सवाल वाले हिस्से से बोलकर बताता है कि छात्र कहाँ अटके हैं, और उन्हें खोलने के लिए एक बटन देता है।';
-}
-
-// Path: zuroVoice.readback.rows
-class _Translations$zuroVoice$readback$rows$hi extends Translations$zuroVoice$readback$rows$en {
-	_Translations$zuroVoice$readback$rows$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get change => 'क्या';
-	@override String get changeHint => 'बदलाव, एक पंक्ति में: टेस्ट, हाज़िरी, याद दिलाना';
-	@override String get classroom => 'कक्षा';
-	@override String get classroomHint => 'कौन-सी कक्षा, और कितने छात्र';
-	@override String get due => 'कब';
-	@override String get dueHint => 'जमा करने की तारीख या समय';
-	@override String get told => 'किसे बताया जाएगा';
-	@override String get toldHint => 'किन छात्रों को सूचना मिलेगी, अगर किसी को मिलेगी';
-}
-
-// Path: zuroVoice.readback.pill
-class _Translations$zuroVoice$readback$pill$hi extends Translations$zuroVoice$readback$pill$en {
-	_Translations$zuroVoice$readback$pill$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get none => 'पुष्टि के लिए अभी कुछ नहीं';
-	@override String get waiting => 'आपके “हाँ” का इंतज़ार';
-	@override String get confirmed => 'पुष्टि हो गई';
-	@override String get cancelled => 'रद्द किया गया';
-}
-
-// Path: zuroVoice.stage.hint
-class _Translations$zuroVoice$stage$hint$hi extends Translations$zuroVoice$stage$hint$en {
-	_Translations$zuroVoice$stage$hint$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get interrupted => 'रुक गया। Zuro सुन रहा है।';
-	@override String get idle => 'बोलने के लिए टैप करें। Zuro को रोकने के लिए कभी भी बीच में बोल दें।';
-	@override String get connecting => 'Zuro से जुड़ रहे हैं…';
-	@override String get listening => 'सुन रहा है। खत्म करने के लिए माइक पर टैप करें।';
-	@override String get speaking => 'Zuro जवाब दे रहा है। बीच में रोकने के लिए बोलें।';
-	@override String get workingPractice => 'Zuro आपका प्रैक्टिस सेट बना रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।';
-	@override String get working => 'Zuro इस पर काम कर रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।';
-}
-
-// Path: zuroVoice.stage.head
-class _Translations$zuroVoice$stage$head$hi extends Translations$zuroVoice$stage$head$en {
-	_Translations$zuroVoice$stage$head$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get waiting => 'Zuro सेवा का इंतज़ार';
-	@override String get idle => 'बोलने के लिए माइक पर टैप करें';
-	@override String get connecting => 'जुड़ रहे हैं…';
-	@override String get listening => 'सुन रहा है';
-	@override String get speaking => 'बोल रहा है';
-	@override String get working => 'काम चल रहा है…';
 }
 
 // Path: student.classes.format.relDay
@@ -8116,6 +8116,132 @@ class _Translations$student$classes$format$due$hi extends Translations$student$c
 	@override String on({required Object date}) => '${date} तक जमा करना है';
 	@override String get closedYesterday => 'कल बंद हुआ';
 	@override String closed({required Object date}) => '${date} को बंद हुआ';
+}
+
+// Path: student.doodle.chats.groups
+class _Translations$student$doodle$chats$groups$hi extends Translations$student$doodle$chats$groups$en {
+	_Translations$student$doodle$chats$groups$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'आज';
+	@override String get yesterday => 'बीता कल';
+	@override String get earlier => 'इससे पहले';
+}
+
+// Path: student.doodle.question.chat
+class _Translations$student$doodle$question$chat$hi extends Translations$student$doodle$question$chat$en {
+	_Translations$student$doodle$question$chat$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get askAbout => 'इस प्रश्न के बारे में Doodle से पूछें।';
+	@override String get hintsNot => 'Doodle संकेत देता है, जवाब नहीं।';
+	@override String get thinking => 'Doodle सोच रहा है';
+	@override String canHelp({required Object teacher}) => '${teacher} इसमें मदद कर सकते हैं';
+	@override String get canHelpYours => 'आपके शिक्षक इसमें मदद कर सकते हैं';
+	@override String ask({required Object teacher}) => '${teacher} से पूछें';
+	@override String get askYours => 'अपने शिक्षक से पूछें';
+	@override String get notNow => 'अभी नहीं';
+	@override String hint({required Object hint}) => 'संकेत ${hint}';
+	@override String get input => 'Doodle से पूछें…';
+	@override String get sendToDoodle => 'Doodle को भेजें';
+	@override late final _Translations$student$doodle$question$chat$quick$hi quick = _Translations$student$doodle$question$chat$quick$hi._(_root);
+}
+
+// Path: student.doodle.question.handoff
+class _Translations$student$doodle$question$handoff$hi extends Translations$student$doodle$question$handoff$en {
+	_Translations$student$doodle$question$handoff$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get yourQuestion => 'आपका प्रश्न';
+	@override String ask({required Object teacher}) => 'आप ${teacher} से क्या पूछना चाहते हैं?';
+	@override String get askYours => 'आप अपने शिक्षक से क्या पूछना चाहते हैं?';
+	@override String get doodleAdds => 'Doodle जोड़ता है';
+	@override String get share => 'इस प्रश्न के लिए Doodle के साथ मेरी चैट साझा करें';
+	@override String get nothingToShare => 'अभी साझा करने को कुछ नहीं।';
+	@override String sendTo({required Object teacher}) => '${teacher} को भेजें';
+	@override String get sendToYours => 'अपने शिक्षक को भेजें';
+	@override String get sending => 'भेज रहे हैं…';
+	@override String get notNow => 'अभी नहीं';
+	@override String replied({required Object teacher}) => '${teacher} ने जवाब दिया है। नीचे पढ़ें।';
+	@override String get repliedYours => 'आपके शिक्षक ने जवाब दिया है। नीचे पढ़ें।';
+	@override String sent({required Object teacher}) => '${teacher} को भेज दिया गया। उनका जवाब यहाँ दिखेगा।';
+	@override String get sentYours => 'आपके शिक्षक को भेज दिया गया। उनका जवाब यहाँ दिखेगा।';
+	@override String get tryNext => 'तब तक अगला प्रश्न आज़माएँ';
+}
+
+// Path: student.doodle.question.note
+class _Translations$student$doodle$question$note$hi extends Translations$student$doodle$question$note$en {
+	_Translations$student$doodle$question$note$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String answerSoFar({required Object summary}) => 'अब तक का उत्तर: ${summary}';
+	@override String get photo => 'हल के फ़ोटो के साथ';
+	@override String hints({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'Doodle से ${n} संकेत मिला',
+		other: 'Doodle से ${n} संकेत मिले',
+	);
+}
+
+// Path: student.doodle.question.page
+class _Translations$student$doodle$question$page$hi extends Translations$student$doodle$question$page$en {
+	_Translations$student$doodle$question$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'प्रश्न खुल रहा है…';
+	@override String get hints => 'संकेत, जवाब नहीं';
+	@override String get tapTalk => 'माइक टैप करें और बोलें';
+	@override String get chatTab => 'चैट';
+	@override String get voiceTab => 'आवाज़';
+}
+
+// Path: student.doodle.question.side
+class _Translations$student$doodle$question$side$hi extends Translations$student$doodle$question$side$en {
+	_Translations$student$doodle$question$side$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get back => 'काम पर वापस';
+	@override String readOnly({required Object teacher}) => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Doodle और ${teacher} फिर भी इसे समझने में आपकी मदद कर सकते हैं।';
+	@override String get readOnlyYours => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Doodle और आपके शिक्षक फिर भी इसे समझने में आपकी मदद कर सकते हैं।';
+	@override String get check => 'जाँचें';
+	@override String get saved => 'सेव हो गया। Doodle के जुड़ने पर वह इसे जाँचेगा।';
+	@override String get saveFailed => 'आपका उत्तर सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+	@override String get working => 'आपका हल';
+	@override String workingAsked({required Object teacher}) => '${teacher} ने इसमें आपका हल माँगा है। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।';
+	@override String get workingAskedYours => 'आपके शिक्षक ने इसमें आपका हल माँगा है। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।';
+	@override String workingOptional({required Object teacher}) => 'वैकल्पिक। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो ${teacher} भी उसे देख सकते हैं।';
+	@override String get workingOptionalYours => 'वैकल्पिक। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो आपके शिक्षक भी उसे देख सकते हैं।';
+	@override String get noPhoto => 'आपके हल का कोई फ़ोटो नहीं।';
+	@override String step({required Object number}) => 'प्रश्न ${number}';
+	@override String get stepDone => ', पूरा हुआ';
+	@override String get stepCurrent => ', अभी यही';
+	@override String get yourTeacher => 'आपके शिक्षक';
+}
+
+// Path: student.doodle.question.voice
+class _Translations$student$doodle$question$voice$hi extends Translations$student$doodle$question$voice$en {
+	_Translations$student$doodle$question$voice$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Doodle के साथ बोलकर समझें';
+	@override String get body => 'किसी भी भाषा में। Doodle आपका हल पढ़ता है, एक बार में एक संकेत देता है, और कुछ भी जमा होने से पहले आपका उत्तर आपको पढ़कर सुनाता है।';
+	@override String get useChat => 'इसके बजाय चैट इस्तेमाल करें';
+	@override String get tried => 'Doodle अभी सुन नहीं सकता। कुछ भी रिकॉर्ड या भेजा नहीं गया।';
+	@override String get prompt => 'बोलने के लिए टैप करें, किसी भी भाषा में। आपकी हाँ के बिना कुछ जमा नहीं होता।';
+	@override String get mic => 'Doodle से बात करें';
 }
 
 // Path: student.homework.detail.actions
@@ -8183,9 +8309,9 @@ class _Translations$student$homework$detail$notes$hi extends Translations$studen
 	@override String get yourTeacherCap => 'आपके शिक्षक';
 	@override String from({required Object teacher}) => '${teacher} की ओर से';
 	@override String noteFrom({required Object teacher}) => '${teacher} का नोट';
-	@override String get piloOn => 'इसमें Pilo संकेत देकर मदद कर सकता है। वह उत्तर नहीं देता।';
-	@override String get piloOffTest => 'इस टेस्ट में Pilo बंद है।';
-	@override String get piloOff => 'इसमें Pilo बंद है।';
+	@override String get doodleOn => 'इसमें Doodle संकेत देकर मदद कर सकता है। वह उत्तर नहीं देता।';
+	@override String get doodleOffTest => 'इस टेस्ट में Doodle बंद है।';
+	@override String get doodleOff => 'इसमें Doodle बंद है।';
 }
 
 // Path: student.homework.week.label
@@ -8199,132 +8325,6 @@ class _Translations$student$homework$week$label$hi extends Translations$student$
 	@override String dayToday({required Object date, required Object what}) => '${date}, आज: ${what}';
 	@override String get nothing => 'कुछ जमा नहीं करना';
 	@override String some({required Object count, required Object names}) => '${count} जमा करने हैं: ${names}';
-}
-
-// Path: student.pilo.chats.groups
-class _Translations$student$pilo$chats$groups$hi extends Translations$student$pilo$chats$groups$en {
-	_Translations$student$pilo$chats$groups$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get today => 'आज';
-	@override String get yesterday => 'बीता कल';
-	@override String get earlier => 'इससे पहले';
-}
-
-// Path: student.pilo.question.chat
-class _Translations$student$pilo$question$chat$hi extends Translations$student$pilo$question$chat$en {
-	_Translations$student$pilo$question$chat$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get askAbout => 'इस प्रश्न के बारे में Pilo से पूछें।';
-	@override String get hintsNot => 'Pilo संकेत देता है, जवाब नहीं।';
-	@override String get thinking => 'Pilo सोच रहा है';
-	@override String canHelp({required Object teacher}) => '${teacher} इसमें मदद कर सकते हैं';
-	@override String get canHelpYours => 'आपके शिक्षक इसमें मदद कर सकते हैं';
-	@override String ask({required Object teacher}) => '${teacher} से पूछें';
-	@override String get askYours => 'अपने शिक्षक से पूछें';
-	@override String get notNow => 'अभी नहीं';
-	@override String hint({required Object hint}) => 'संकेत ${hint}';
-	@override String get input => 'Pilo से पूछें…';
-	@override String get sendToPilo => 'Pilo को भेजें';
-	@override late final _Translations$student$pilo$question$chat$quick$hi quick = _Translations$student$pilo$question$chat$quick$hi._(_root);
-}
-
-// Path: student.pilo.question.handoff
-class _Translations$student$pilo$question$handoff$hi extends Translations$student$pilo$question$handoff$en {
-	_Translations$student$pilo$question$handoff$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get yourQuestion => 'आपका प्रश्न';
-	@override String ask({required Object teacher}) => 'आप ${teacher} से क्या पूछना चाहते हैं?';
-	@override String get askYours => 'आप अपने शिक्षक से क्या पूछना चाहते हैं?';
-	@override String get piloAdds => 'Pilo जोड़ता है';
-	@override String get share => 'इस प्रश्न के लिए Pilo के साथ मेरी चैट साझा करें';
-	@override String get nothingToShare => 'अभी साझा करने को कुछ नहीं।';
-	@override String sendTo({required Object teacher}) => '${teacher} को भेजें';
-	@override String get sendToYours => 'अपने शिक्षक को भेजें';
-	@override String get sending => 'भेज रहे हैं…';
-	@override String get notNow => 'अभी नहीं';
-	@override String replied({required Object teacher}) => '${teacher} ने जवाब दिया है। नीचे पढ़ें।';
-	@override String get repliedYours => 'आपके शिक्षक ने जवाब दिया है। नीचे पढ़ें।';
-	@override String sent({required Object teacher}) => '${teacher} को भेज दिया गया। उनका जवाब यहाँ दिखेगा।';
-	@override String get sentYours => 'आपके शिक्षक को भेज दिया गया। उनका जवाब यहाँ दिखेगा।';
-	@override String get tryNext => 'तब तक अगला प्रश्न आज़माएँ';
-}
-
-// Path: student.pilo.question.note
-class _Translations$student$pilo$question$note$hi extends Translations$student$pilo$question$note$en {
-	_Translations$student$pilo$question$note$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String answerSoFar({required Object summary}) => 'अब तक का उत्तर: ${summary}';
-	@override String get photo => 'हल के फ़ोटो के साथ';
-	@override String hints({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: 'Pilo से ${n} संकेत मिला',
-		other: 'Pilo से ${n} संकेत मिले',
-	);
-}
-
-// Path: student.pilo.question.page
-class _Translations$student$pilo$question$page$hi extends Translations$student$pilo$question$page$en {
-	_Translations$student$pilo$question$page$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get opening => 'प्रश्न खुल रहा है…';
-	@override String get hints => 'संकेत, जवाब नहीं';
-	@override String get tapTalk => 'माइक टैप करें और बोलें';
-	@override String get chatTab => 'चैट';
-	@override String get voiceTab => 'आवाज़';
-}
-
-// Path: student.pilo.question.side
-class _Translations$student$pilo$question$side$hi extends Translations$student$pilo$question$side$en {
-	_Translations$student$pilo$question$side$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get back => 'काम पर वापस';
-	@override String readOnly({required Object teacher}) => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Pilo और ${teacher} फिर भी इसे समझने में आपकी मदद कर सकते हैं।';
-	@override String get readOnlyYours => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Pilo और आपके शिक्षक फिर भी इसे समझने में आपकी मदद कर सकते हैं।';
-	@override String get check => 'जाँचें';
-	@override String get saved => 'सेव हो गया। Pilo के जुड़ने पर वह इसे जाँचेगा।';
-	@override String get saveFailed => 'आपका उत्तर सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
-	@override String get working => 'आपका हल';
-	@override String workingAsked({required Object teacher}) => '${teacher} ने इसमें आपका हल माँगा है। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।';
-	@override String get workingAskedYours => 'आपके शिक्षक ने इसमें आपका हल माँगा है। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।';
-	@override String workingOptional({required Object teacher}) => 'वैकल्पिक। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो ${teacher} भी उसे देख सकते हैं।';
-	@override String get workingOptionalYours => 'वैकल्पिक। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो आपके शिक्षक भी उसे देख सकते हैं।';
-	@override String get noPhoto => 'आपके हल का कोई फ़ोटो नहीं।';
-	@override String step({required Object number}) => 'प्रश्न ${number}';
-	@override String get stepDone => ', पूरा हुआ';
-	@override String get stepCurrent => ', अभी यही';
-	@override String get yourTeacher => 'आपके शिक्षक';
-}
-
-// Path: student.pilo.question.voice
-class _Translations$student$pilo$question$voice$hi extends Translations$student$pilo$question$voice$en {
-	_Translations$student$pilo$question$voice$hi._(TranslationsHi root) : this._root = root, super.internal(root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Pilo के साथ बोलकर समझें';
-	@override String get body => 'किसी भी भाषा में। Pilo आपका हल पढ़ता है, एक बार में एक संकेत देता है, और कुछ भी जमा होने से पहले आपका उत्तर आपको पढ़कर सुनाता है।';
-	@override String get useChat => 'इसके बजाय चैट इस्तेमाल करें';
-	@override String get tried => 'Pilo अभी सुन नहीं सकता। कुछ भी रिकॉर्ड या भेजा नहीं गया।';
-	@override String get prompt => 'बोलने के लिए टैप करें, किसी भी भाषा में। आपकी हाँ के बिना कुछ जमा नहीं होता।';
-	@override String get mic => 'Pilo से बात करें';
 }
 
 // Path: student.profile.family.code
@@ -8370,7 +8370,7 @@ class _Translations$student$profile$family$list$hi extends Translations$student$
 
 	// Translations
 	@override String get title => 'परिवार';
-	@override String get sub => 'जिन्हें आपका साप्ताहिक सारांश मिलता है। वे आपकी Pilo चैट कभी नहीं देखते।';
+	@override String get sub => 'जिन्हें आपका साप्ताहिक सारांश मिलता है। वे आपकी Doodle चैट कभी नहीं देखते।';
 	@override String get weekly => 'साप्ताहिक सारांश';
 	@override String get weeklyHelp => 'आपके अंक और जमा किया काम, हफ़्ते में एक बार, यहाँ जुड़े हर व्यक्ति को।';
 	@override String get noOne => 'अभी किसी को नहीं जोड़ा गया।';
@@ -8613,9 +8613,9 @@ class _Translations$student$work$result$box$hi extends Translations$student$work
 	@override String get fullMarks => 'हर प्रश्न में पूरे अंक।';
 	@override String whereWent({required Object marks}) => '${marks} कहाँ गए';
 	@override String getBack({required Object marks}) => 'वे ${marks} वापस पाएँ';
-	@override String get piloOffer => 'जिसमें अंक कटे, उसी पर Pilo एक छोटा अभ्यास बना सकता है।';
-	@override String get practise => 'Pilo के साथ अभ्यास करें';
-	@override String get piloOff => 'Pilo अभी जुड़ा नहीं है, इसलिए यह अभ्यास नहीं बना सकता। आप नीचे किसी अंक के बारे में अपने शिक्षक से फिर भी पूछ सकते हैं।';
+	@override String get doodleOffer => 'जिसमें अंक कटे, उसी पर Doodle एक छोटा अभ्यास बना सकता है।';
+	@override String get practise => 'Doodle के साथ अभ्यास करें';
+	@override String get doodleOff => 'Doodle अभी जुड़ा नहीं है, इसलिए यह अभ्यास नहीं बना सकता। आप नीचे किसी अंक के बारे में अपने शिक्षक से फिर भी पूछ सकते हैं।';
 }
 
 // Path: student.work.result.list
@@ -8648,7 +8648,7 @@ class _Translations$student$work$result$question$hi extends Translations$student
 	@override String get partNotAll => 'पूरा उत्तर से मेल नहीं खाया';
 	@override String get noMatch => 'इस बार उत्तर से मेल नहीं खाया';
 	@override String answerKey({required Object answer}) => 'उत्तर: ${answer}';
-	@override String get practiseThis => 'इसका अभ्यास Pilo के साथ करें';
+	@override String get practiseThis => 'इसका अभ्यास Doodle के साथ करें';
 	@override String get askAbout => 'इस अंक के बारे में पूछें';
 	@override String askTitle({required Object label, required Object teacher}) => '${label} के बारे में ${teacher} से पूछें';
 	@override String askBody({required Object teacher}) => '${teacher} को आपके प्रश्न के साथ आपका उत्तर और अंक देने के बिंदु दिखेंगे। अंक तभी बदलता है जब आपके शिक्षक तय करें।';
@@ -8694,14 +8694,14 @@ class _Translations$teacherProfile$notify$events$classComments$hi extends Transl
 	@override String get detail => '';
 }
 
-// Path: teacherProfile.notify.events.zuroDraftedMarks
-class _Translations$teacherProfile$notify$events$zuroDraftedMarks$hi extends Translations$teacherProfile$notify$events$zuroDraftedMarks$en {
-	_Translations$teacherProfile$notify$events$zuroDraftedMarks$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: teacherProfile.notify.events.folioDraftedMarks
+class _Translations$teacherProfile$notify$events$folioDraftedMarks$hi extends Translations$teacherProfile$notify$events$folioDraftedMarks$en {
+	_Translations$teacherProfile$notify$events$folioDraftedMarks$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Zuro ने अंकों का ड्राफ़्ट बनाया';
+	@override String get title => 'Folio ने अंकों का ड्राफ़्ट बनाया';
 	@override String get detail => 'लिखित उत्तर आपकी समीक्षा के लिए तैयार';
 }
 
@@ -8735,7 +8735,7 @@ class _Translations$teacherProfile$notify$events$doubtsDigest$hi extends Transla
 
 	// Translations
 	@override String get title => 'सवालों का सारांश';
-	@override String get detail => 'Zuro के बाँटे हुए खुले सवाल, दिन में एक बार';
+	@override String get detail => 'Folio के बाँटे हुए खुले सवाल, दिन में एक बार';
 }
 
 // Path: teacherProfile.notify.events.urgentDoubts
@@ -8793,9 +8793,9 @@ class _Translations$teacherProfile$notify$events$billing$hi extends Translations
 	@override String get detail => 'रसीदें, असफल भुगतान, ट्रायल का अंत';
 }
 
-// Path: student.pilo.question.chat.quick
-class _Translations$student$pilo$question$chat$quick$hi extends Translations$student$pilo$question$chat$quick$en {
-	_Translations$student$pilo$question$chat$quick$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: student.doodle.question.chat.quick
+class _Translations$student$doodle$question$chat$quick$hi extends Translations$student$doodle$question$chat$quick$en {
+	_Translations$student$doodle$question$chat$quick$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
@@ -8891,6 +8891,9 @@ extension on TranslationsHi {
 			'assignments.errors.assign' => 'इसे असाइन नहीं कर सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'assignments.errors.draft' => 'ड्राफ़्ट सहेज नहीं सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'assignments.errors.paperSave' => 'इसे प्रश्नपत्र में सहेज नहीं सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+			'assignments.folio.title' => 'Folio की जाँच',
+			'assignments.folio.body' => 'भेजने से पहले Folio इसे पूरा पढ़ सकता है: इसमें कितना समय लगेगा, क्या हाथ से जाँचना होगा, और आसान-कठिन प्रश्नों का मेल ठीक है या नहीं।',
+			'assignments.folio.ask' => 'Folio से जँचवाएँ',
 			'assignments.footer.next' => 'आगे बढ़ें',
 			'assignments.footer.back' => 'वापस',
 			'assignments.footer.assign' => 'असाइन करें',
@@ -8910,7 +8913,7 @@ extension on TranslationsHi {
 			'assignments.kinds.practiceSet' => 'अभ्यास सेट',
 			'assignments.kinds.help.practice' => 'कम दबाव वाला, घर पर अभ्यास के लिए।',
 			'assignments.kinds.help.worksheet' => 'कक्षा का काम या गृहकार्य।',
-			'assignments.kinds.help.test' => 'टेस्ट में Pilo के संकेत शुरू में बंद रहते हैं।',
+			'assignments.kinds.help.test' => 'टेस्ट में Doodle के संकेत शुरू में बंद रहते हैं।',
 			'assignments.kinds.help.quiz' => 'एक विषय पर छोटी जाँच।',
 			'assignments.kinds.help.practiceSet' => 'किसी छात्र के पूछे विषय पर अतिरिक्त अभ्यास।',
 			'assignments.labels.type.mcq' => 'MCQ',
@@ -8930,8 +8933,8 @@ extension on TranslationsHi {
 			'assignments.options.anyTime' => 'कभी भी',
 			'assignments.options.shuffleTitle' => 'हर छात्र के लिए प्रश्न और विकल्प फेंटें',
 			'assignments.options.shuffleHelp' => 'पास बैठे छात्रों को अलग क्रम मिलता है।',
-			'assignments.options.piloTitle' => 'Pilo को संकेत देने दें',
-			'assignments.options.piloHelp' => 'Pilo उत्तर बताए बिना इशारा देता है। इस्तेमाल हुए संकेत रिपोर्ट में दिखते हैं।',
+			'assignments.options.doodleTitle' => 'Doodle को संकेत देने दें',
+			'assignments.options.doodleHelp' => 'Doodle उत्तर बताए बिना इशारा देता है। इस्तेमाल हुए संकेत रिपोर्ट में दिखते हैं।',
 			'assignments.options.answersTitle' => 'अंतिम तारीख के बाद उत्तर दिखाएँ',
 			'assignments.options.answersHelp' => 'बंद होने के बाद छात्र सही उत्तर देख सकते हैं।',
 			'assignments.page.title' => 'नया असाइनमेंट',
@@ -8946,7 +8949,7 @@ extension on TranslationsHi {
 			'assignments.pick.groupLine' => ({required Object parts, required Object marks}) => 'समूह · ${parts} · ${marks}',
 			'assignments.preview.title' => 'छात्र को क्या दिखेगा',
 			'assignments.preview.notStarted' => 'शुरू नहीं हुआ',
-			'assignments.preview.hint' => 'अटक गए? Pilo आपको संकेत दे सकता है।',
+			'assignments.preview.hint' => 'अटक गए? Doodle आपको संकेत दे सकता है।',
 			'assignments.preview.questionOf' => ({required Object count}) => '${count} में से प्रश्न 1',
 			'assignments.preview.partA' => 'भाग (a)',
 			'assignments.preview.typeAnswer' => 'अपना उत्तर लिखें',
@@ -9045,16 +9048,13 @@ extension on TranslationsHi {
 			'assignments.summary.options.late' => 'देर से जमा किया काम स्वीकार',
 			'assignments.summary.options.lateUntil' => ({required Object date}) => '${date} तक देर से जमा किया काम स्वीकार',
 			'assignments.summary.options.shuffle' => 'हर छात्र के लिए फेंटा गया',
-			'assignments.summary.options.pilo' => 'Pilo के संकेत चालू',
+			'assignments.summary.options.doodle' => 'Doodle के संकेत चालू',
 			'assignments.summary.options.answers' => 'बंद होने के बाद उत्तर दिखते हैं',
 			'assignments.summary.options.none' => 'कुछ नहीं',
 			'assignments.summary.due.today' => 'आज जमा करना है',
 			'assignments.summary.due.tomorrow' => 'कल जमा करना है',
 			'assignments.summary.due.day' => ({required Object day}) => '${day} तक जमा करना है',
 			'assignments.summary.due.on' => ({required Object date}) => '${date} तक जमा करना है',
-			'assignments.zuro.title' => 'Zuro की जाँच',
-			'assignments.zuro.body' => 'भेजने से पहले Zuro इसे पूरा पढ़ सकता है: इसमें कितना समय लगेगा, क्या हाथ से जाँचना होगा, और आसान-कठिन प्रश्नों का मेल ठीक है या नहीं।',
-			'assignments.zuro.ask' => 'Zuro से जँचवाएँ',
 			'auth.a11y.language' => 'भाषा',
 			'auth.a11y.showPassword' => 'पासवर्ड दिखाएँ',
 			'auth.a11y.hidePassword' => 'पासवर्ड छिपाएँ',
@@ -9111,8 +9111,8 @@ extension on TranslationsHi {
 			'auth.hero.mark' => 'कागज़ी काम',
 			'auth.hero.post' => ' से कहीं बढ़कर है।',
 			'auth.hero.sub' => 'शिक्षकों और छात्रों की एक ही कक्षा। कागज़ी काम Tarklo संभाले, आप पढ़ाने पर ध्यान दें।',
-			'auth.hero.zuroCap' => 'शिक्षकों के लिए। जाँच, ड्राफ़्ट और योजना में साथ।',
-			'auth.hero.piloCap' => 'छात्रों के लिए। धैर्यवान ट्यूटर, एक-एक कदम।',
+			'auth.hero.folioCap' => 'शिक्षकों के लिए। जाँच, ड्राफ़्ट और योजना में साथ।',
+			'auth.hero.doodleCap' => 'छात्रों के लिए। धैर्यवान ट्यूटर, एक-एक कदम।',
 			'auth.judges.welcome' => 'जजों का स्वागत है',
 			'auth.judges.body' => 'आपकी राह आसान करने के लिए हमने तैयार खाते बनाए हैं, जिनमें पहले से एक कक्षा है। शुरू से शुरू करना चाहते हैं? नीचे खाता बनाएँ या साइन इन करें। आपके पास दोनों विकल्प हैं।',
 			'auth.judges.signingIn' => 'साइन इन हो रहा है…',
@@ -9241,8 +9241,8 @@ extension on TranslationsHi {
 			'banks.detail.passageParts' => 'गद्यांश + भाग',
 			'banks.detail.labelImageSoon' => 'चित्र पर नाम लिखें जल्द आ रहा है: विद्यार्थी चित्र के भागों पर नाम लिखेंगे या मानचित्र पर पिन लगाएँगे।',
 			'banks.detail.emptyTitle' => 'अभी कोई प्रश्न नहीं',
-			'banks.detail.emptyBody' => 'अपना पहला प्रश्न जोड़ें, या Zuro से विषय के कुछ प्रश्नों का ड्राफ़्ट बनवाएँ।',
-			'banks.detail.askZuro' => 'Zuro से पूछें',
+			'banks.detail.emptyBody' => 'अपना पहला प्रश्न जोड़ें, या Folio से विषय के कुछ प्रश्नों का ड्राफ़्ट बनवाएँ।',
+			'banks.detail.askFolio' => 'Folio से पूछें',
 			'banks.detail.noMatchTitle' => ({required Object query}) => '“${query}” से कुछ मेल नहीं खाता',
 			'banks.detail.noMatchBody' => 'कोई दूसरा शब्द आज़माएँ, या खोज हटा दें।',
 			'banks.detail.clearSearch' => 'खोज हटाएँ',
@@ -9373,7 +9373,7 @@ extension on TranslationsHi {
 			'banks.editor.shell.loading' => 'प्रश्न लोड हो रहा है…',
 			'banks.editor.shell.save' => 'प्रश्न सहेजें',
 			'banks.editor.shell.variables' => 'चर',
-			'banks.editor.shell.variablesNote' => 'Zuro वेरिएंट बनाते समय इन्हें बदलता है। इनके नाम घुमावदार कोष्ठक में जैसे हैं वैसे ही रखें।',
+			'banks.editor.shell.variablesNote' => 'Folio वेरिएंट बनाते समय इन्हें बदलता है। इनके नाम घुमावदार कोष्ठक में जैसे हैं वैसे ही रखें।',
 			'banks.editor.shell.marks' => 'अंक',
 			'banks.editor.shell.difficulty' => 'कठिनाई स्तर',
 			'banks.editor.trueFalse.statement' => 'कथन',
@@ -9420,6 +9420,14 @@ extension on TranslationsHi {
 			'banks.errors.saveGroup' => 'समूह सहेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'banks.errors.reorderParts' => 'भागों का क्रम नहीं बदला जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'banks.errors.takePartOut' => 'भाग बाहर नहीं निकाला जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'banks.folio.original' => 'मूल',
+			'banks.folio.makingVariants' => 'Folio वेरिएंट बना रहा है',
+			'banks.folio.splitting' => 'Folio प्रश्न को भागों में बाँट रहा है',
+			'banks.folio.whenVariables' => 'जब यह जुड़ जाएगा, Folio केवल नीले मान बदलेगा और हर नया उत्तर निकालेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।',
+			'banks.folio.whenOptions' => 'जब यह जुड़ जाएगा, Folio विकल्पों का क्रम बदलेगा और उत्तर उनके साथ खिसकेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।',
+			'banks.folio.whenSplit' => 'जब यह जुड़ जाएगा, Folio इसे भागों में बाँटेगा, हर भाग के अंकों के साथ, और जो आप रखेंगे उन्हें मूल प्रश्न के नीचे सहेजेगा।',
+			'banks.folio.saveVariants' => 'वेरिएंट सहेजें',
+			'banks.folio.saveNew' => 'नए प्रश्न के रूप में सहेजें',
 			'banks.labels.sort.newest' => 'सबसे नए पहले',
 			'banks.labels.sort.hardest' => 'सबसे कठिन पहले',
 			'banks.labels.sort.mostMarks' => 'सबसे ज़्यादा अंक पहले',
@@ -9441,7 +9449,7 @@ extension on TranslationsHi {
 			'banks.more.marksSum' => ({required Object sum, required Object total}) => '${sum} = ${total}, भागों के अंकों का योग।',
 			'banks.more.variables' => 'चर',
 			'banks.more.howVariants' => 'वेरिएंट कैसे काम करते हैं',
-			'banks.more.howVariantsBody' => 'Zuro केवल नीले मान बदलता है और नया उत्तर निकालता है, इसलिए विधि वही रहती है।',
+			'banks.more.howVariantsBody' => 'Folio केवल नीले मान बदलता है और नया उत्तर निकालता है, इसलिए विधि वही रहती है।',
 			'banks.more.markingPoints' => 'अंकन बिंदु',
 			'banks.more.noMarkingPoints' => 'अभी कोई अंकन बिंदु नहीं। संपादित करें से जोड़ें।',
 			'banks.more.idealAnswer' => 'आदर्श उत्तर',
@@ -9449,7 +9457,7 @@ extension on TranslationsHi {
 			'banks.more.answer' => 'उत्तर',
 			'banks.more.noAnswer' => 'कोई उत्तर तय नहीं है।',
 			'banks.more.variants' => 'वेरिएंट',
-			'banks.more.reshuffle' => 'Zuro विकल्पों का क्रम बदल देता है, ताकि पास-पास बैठे विद्यार्थियों के उत्तर एक जैसे न हों।',
+			'banks.more.reshuffle' => 'Folio विकल्पों का क्रम बदल देता है, ताकि पास-पास बैठे विद्यार्थियों के उत्तर एक जैसे न हों।',
 			'banks.more.noTags' => 'अभी कोई टैग नहीं।',
 			'banks.more.blanks' => 'रिक्त स्थान',
 			'banks.more.kindNumber' => 'संख्या',
@@ -9499,8 +9507,8 @@ extension on TranslationsHi {
 			'banks.tags.typeOne' => 'टैग लिखें और Enter दबाएँ',
 			'banks.tags.another' => 'एक और जोड़ें',
 			'banks.tags.upTo' => ({required Object max}) => 'अधिकतम ${max} टैग।',
-			'banks.tags.bankHelp' => 'अधिकतम 5 टैग। इनसे आपको और Zuro को बाद में प्रश्न ढूँढने में मदद मिलती है।',
-			'banks.tags.editorHelp' => 'टैग से आपको और Zuro को बाद में प्रश्न ढूँढने में मदद मिलती है।',
+			'banks.tags.bankHelp' => 'अधिकतम 5 टैग। इनसे आपको और Folio को बाद में प्रश्न ढूँढने में मदद मिलती है।',
+			'banks.tags.editorHelp' => 'टैग से आपको और Folio को बाद में प्रश्न ढूँढने में मदद मिलती है।',
 			'banks.tags.fewer' => ({required Object what}) => '${what} कम करें',
 			'banks.tags.more' => ({required Object what}) => '${what} बढ़ाएँ',
 			'banks.tags.marksNoun' => 'अंक',
@@ -9544,14 +9552,6 @@ extension on TranslationsHi {
 			'banks.types.kind.trueFalse' => 'सही या गलत',
 			'banks.types.kind.assertionReason' => 'अभिकथन और कारण',
 			'banks.types.kind.essay' => 'निबंध या दीर्घ उत्तर',
-			'banks.zuro.original' => 'मूल',
-			'banks.zuro.makingVariants' => 'Zuro वेरिएंट बना रहा है',
-			'banks.zuro.splitting' => 'Zuro प्रश्न को भागों में बाँट रहा है',
-			'banks.zuro.whenVariables' => 'जब यह जुड़ जाएगा, Zuro केवल नीले मान बदलेगा और हर नया उत्तर निकालेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।',
-			'banks.zuro.whenOptions' => 'जब यह जुड़ जाएगा, Zuro विकल्पों का क्रम बदलेगा और उत्तर उनके साथ खिसकेगा। कौन-से वेरिएंट रखने हैं, यह आप चुनते हैं।',
-			'banks.zuro.whenSplit' => 'जब यह जुड़ जाएगा, Zuro इसे भागों में बाँटेगा, हर भाग के अंकों के साथ, और जो आप रखेंगे उन्हें मूल प्रश्न के नीचे सहेजेगा।',
-			'banks.zuro.saveVariants' => 'वेरिएंट सहेजें',
-			'banks.zuro.saveNew' => 'नए प्रश्न के रूप में सहेजें',
 			'classes.assignment.chip.missing' => 'छूटा',
 			'classes.assignment.chip.notIn' => 'जमा नहीं',
 			'classes.assignment.chip.toMark' => 'जाँचना है',
@@ -9594,7 +9594,7 @@ extension on TranslationsHi {
 			'classes.assignments.draft' => 'ड्राफ़्ट',
 			'classes.assignments.nothingIn' => 'कुछ जमा नहीं हुआ',
 			'classes.assignments.released' => 'जारी किया गया',
-			'classes.assignments.markWithZuro' => 'Zuro से जाँचें',
+			'classes.assignments.markWithFolio' => 'Folio से जाँचें',
 			'classes.assignments.notAssigned' => 'अभी असाइन नहीं किया',
 			'classes.assignments.handedIn' => ({required Object total, required Object count}) => '${total} में से ${count} ने जमा किया',
 			'classes.assignments.late' => ({required Object n}) => '${n} देर से',
@@ -9669,6 +9669,13 @@ extension on TranslationsHi {
 			'classes.errors.deleteComment' => 'टिप्पणी हटाई नहीं जा सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'classes.errors.loadStudents' => 'छात्रों की सूची लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'classes.errors.removeStudent' => 'छात्र को हटाया नहीं जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+			'classes.folio.ready' => ({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र ने ${title} जमा नहीं किया (${due})। क्या मैं उसे याद दिलाने के लिए संदेश भेज दूँ?', other: '${n} छात्रों ने ${title} जमा नहीं किया (${due})। क्या मैं उन्हें याद दिलाने के लिए संदेश भेज दूँ?', ), 
+			'classes.folio.working' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र के लिए संदेश तैयार कर रहा हूँ…', other: '${n} छात्रों के लिए संदेश तैयार कर रहा हूँ…', ), 
+			'classes.folio.reminded' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र को याद दिलाया गया', other: '${n} छात्रों को याद दिलाया गया', ), 
+			'classes.folio.sendNudge' => 'याद दिलाएँ',
+			'classes.folio.notNow' => 'अभी नहीं',
+			'classes.folio.sendReminder' => 'इसके बजाय रिमाइंडर भेजें',
+			'classes.folio.sending' => 'भेज रहे हैं…',
 			'classes.form.newTitle' => 'नई कक्षा',
 			'classes.form.editTitle' => 'कक्षा बदलें',
 			'classes.form.readyBody' => ({required Object name}) => '${name} तैयार है। छात्र इस कोड से जुड़ेंगे।',
@@ -9796,7 +9803,7 @@ extension on TranslationsHi {
 			'classes.marking.card.notCorrect' => 'सही नहीं',
 			'classes.marking.card.autoMarked' => 'स्वतः जाँचा गया',
 			'classes.marking.card.autoScore' => ({required num n, required Object total, required Object auto}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${total} में से ${auto} अपने आप जाँचे गए — विधि का अंक आपका है', other: '${total} में से ${auto} अपने आप जाँचे गए — विधि के ${n} अंक आपके हैं', ), 
-			'classes.marking.drawer.title' => 'Zuro से जाँचें',
+			'classes.marking.drawer.title' => 'Folio से जाँचें',
 			'classes.marking.drawer.loading' => 'उत्तर लोड हो रहे हैं…',
 			'classes.marking.drawer.noneTitle' => 'अभी कुछ जमा नहीं हुआ',
 			'classes.marking.drawer.noneBody' => 'छात्रों के जमा करते ही उत्तर यहाँ दिखेंगे।',
@@ -9845,6 +9852,8 @@ extension on TranslationsHi {
 			'classes.marks.high' => 'ज़्यादा',
 			'classes.marks.average' => 'औसत',
 			'classes.marks.classAverage' => 'कक्षा का औसत',
+			_ => null,
+		} ?? switch (path) {
 			'classes.marks.cell.toMark' => 'जाँचना है',
 			'classes.marks.cell.missing' => 'छूटा हुआ',
 			'classes.marks.cell.notIn' => 'जमा नहीं',
@@ -9852,8 +9861,6 @@ extension on TranslationsHi {
 			'classes.marks.detail.scoreLate' => ({required Object score, required Object points, required Object percent}) => '${score}/${points} (${percent}%), देर से',
 			'classes.marks.detail.toMark' => 'जमा किया, जाँचना बाकी',
 			'classes.marks.detail.missing' => 'छूटा हुआ',
-			_ => null,
-		} ?? switch (path) {
 			'classes.marks.detail.notIn' => 'अभी जमा नहीं किया',
 			'classes.materials.deleteTitle' => ({required Object title}) => '${title} हटाएँ?',
 			'classes.materials.deleteBody' => ({required Object name}) => '${name} के छात्र इसे सामग्री में नहीं देख पाएँगे।',
@@ -9972,13 +9979,6 @@ extension on TranslationsHi {
 			'classes.typeMix.match' => ({required Object n}) => '${n} मिलान',
 			'classes.typeMix.ordering' => ({required Object n}) => '${n} क्रम',
 			'classes.typeMix.group' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} समूह', other: '${n} समूह', ), 
-			'classes.zuro.ready' => ({required num n, required Object title, required Object due}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र ने ${title} जमा नहीं किया (${due})। क्या मैं उसे याद दिलाने के लिए संदेश भेज दूँ?', other: '${n} छात्रों ने ${title} जमा नहीं किया (${due})। क्या मैं उन्हें याद दिलाने के लिए संदेश भेज दूँ?', ), 
-			'classes.zuro.working' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र के लिए संदेश तैयार कर रहा हूँ…', other: '${n} छात्रों के लिए संदेश तैयार कर रहा हूँ…', ), 
-			'classes.zuro.reminded' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र को याद दिलाया गया', other: '${n} छात्रों को याद दिलाया गया', ), 
-			'classes.zuro.sendNudge' => 'याद दिलाएँ',
-			'classes.zuro.notNow' => 'अभी नहीं',
-			'classes.zuro.sendReminder' => 'इसके बजाय रिमाइंडर भेजें',
-			'classes.zuro.sending' => 'भेज रहे हैं…',
 			'common.enums.questionType.mcq' => 'MCQ',
 			'common.enums.questionType.msq' => 'MSQ',
 			'common.enums.questionType.nat' => 'संख्यात्मक',
@@ -10040,12 +10040,12 @@ extension on TranslationsHi {
 			'common.ui.stepLess' => 'एक कदम कम',
 			'common.ui.stepMore' => 'एक कदम ज़्यादा',
 			'common.ui.remove' => ({required Object label}) => '${label} हटाएँ',
-			'common.ui.zuroNotConnected' => 'Zuro अभी जुड़ा नहीं है। Zuro सेवा चालू होते ही यह काम करेगा।',
-			'common.ui.piloNotConnected' => 'Pilo अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।',
+			'common.ui.folioNotConnected' => 'Folio अभी जुड़ा नहीं है। Folio सेवा चालू होते ही यह काम करेगा।',
+			'common.ui.doodleNotConnected' => 'Doodle अभी जुड़ा नहीं है। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल में उनसे पूछें।',
 			'common.ui.people' => ({required Object n}) => '${n} लोग',
 			'common.ui.morePeople' => ({required Object n}) => '${n} और दिखाएँ',
 			'common.ui.peopleFailed' => 'सूची लोड नहीं हो सकी।',
-			'doubts.common.draft' => 'Zuro से ड्राफ़्ट बनवाएँ',
+			'doubts.common.draft' => 'Folio से ड्राफ़्ट बनवाएँ',
 			'doubts.common.sending' => 'भेजा जा रहा है…',
 			'doubts.common.marking' => 'चिह्नित हो रहा है…',
 			'doubts.common.cancel' => 'रद्द करें',
@@ -10055,17 +10055,26 @@ extension on TranslationsHi {
 			'doubts.detail.reply' => 'जवाब दें',
 			'doubts.detail.inClass' => 'कक्षा में',
 			'doubts.detail.inClassNote' => ({required Object name}) => '‘कक्षा में’ से ${name} को पता चलता है कि आप इसे कक्षा में समझाएँगे।',
-			'doubts.detail.piloChat' => ({required Object name}) => 'Pilo चैट · ${name} ने साझा की',
-			'doubts.detail.notShared' => ({required Object name}) => '${name} ने Pilo चैट से सवाल पूछा, पर उसे साझा नहीं किया।',
+			'doubts.detail.doodleChat' => ({required Object name}) => 'Doodle चैट · ${name} ने साझा की',
+			'doubts.detail.notShared' => ({required Object name}) => '${name} ने Doodle चैट से सवाल पूछा, पर उसे साझा नहीं किया।',
 			'doubts.detail.thread' => 'बातचीत',
 			'doubts.detail.noReplies' => 'अभी कोई जवाब नहीं। पहला जवाब आपका होगा।',
-			'doubts.detail.pilo' => 'PILO',
-			'doubts.detail.piloHint' => ({required Object hint}) => 'PILO · संकेत ${hint}',
+			'doubts.detail.doodle' => 'DOODLE',
+			'doubts.detail.doodleHint' => ({required Object hint}) => 'DOODLE · संकेत ${hint}',
 			'doubts.detail.teacherTag' => ({required Object name}) => '${name} · शिक्षक',
 			'doubts.errors.load' => 'आपके सवाल लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'doubts.errors.detail' => 'यह सवाल खुल नहीं सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'doubts.errors.send' => 'आपका जवाब भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'doubts.errors.inClass' => 'इसे कक्षा के लिए चिह्नित नहीं किया जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+			'doubts.folio.reading' => 'Folio उनके डाउट पढ़ रहा है…',
+			'doubts.folio.reteach' => ({required Object text}) => 'फिर से पढ़ाएँ: ${text}',
+			'doubts.folio.drafting' => 'Folio ड्राफ़्ट लिख रहा है…',
+			'doubts.folio.unavailable' => 'Folio अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।',
+			'doubts.folio.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
+			'doubts.folio.noVoice' => 'यह ब्राउज़र पढ़कर नहीं सुना सकता।',
+			'doubts.folio.stop' => 'रोकें',
+			'doubts.folio.asking' => 'Folio से पूछ रहे हैं…',
+			'doubts.folio.retry' => 'फिर कोशिश करें',
 			'doubts.format.about.minutes' => ({required Object n}) => 'लगभग ${n} मिनट',
 			'doubts.format.about.hours' => ({required Object h}) => 'लगभग ${h} घंटे',
 			'doubts.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'लगभग ${h} घंटे ${m} मिनट',
@@ -10096,7 +10105,7 @@ extension on TranslationsHi {
 			'doubts.inbox.emptyOpen' => 'यहाँ कुछ खुला नहीं है।',
 			'doubts.inbox.emptyAnswered' => 'अभी कोई जवाब दिया हुआ सवाल नहीं। आपके जवाब यहाँ दिखेंगे।',
 			'doubts.inbox.showAll' => 'सभी सवाल दिखाएँ',
-			'doubts.inbox.piloPrefix' => 'Pilo:',
+			'doubts.inbox.doodlePrefix' => 'Doodle:',
 			'doubts.inbox.openDoubt' => ({required Object name}) => '${name} का सवाल खोलें',
 			'doubts.inbox.closeDoubt' => ({required Object name}) => '${name} का सवाल बंद करें',
 			'doubts.labels.theStudent' => 'छात्र',
@@ -10123,7 +10132,7 @@ extension on TranslationsHi {
 			'doubts.replyAll.sendOne' => 'भेजें',
 			'doubts.replyAll.sendMany' => ({required Object n}) => '${n} को भेजें',
 			'doubts.stats.notTracked' => 'अभी ट्रैक नहीं होता',
-			'doubts.stats.settled' => 'इस हफ़्ते Pilo ने खुद सुलझाए सवाल',
+			'doubts.stats.settled' => 'इस हफ़्ते Doodle ने खुद सुलझाए सवाल',
 			'doubts.stats.passedOn' => 'आपके पास आए, अभी खुले',
 			'doubts.stats.noReplies' => 'अभी कोई जवाब नहीं',
 			'doubts.stats.median' => 'आपके जवाब देने का सामान्य समय',
@@ -10141,15 +10150,6 @@ extension on TranslationsHi {
 			'doubts.toasts.markedMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'कक्षा के लिए चिह्नित किया। ${n} छात्र को नोट मिलेगा कि आप इसे समझाएँगे', other: 'कक्षा के लिए चिह्नित किया। ${n} छात्रों को नोट मिलेगा कि आप इसे समझाएँगे', ), 
 			'doubts.toasts.groupSentOne' => ({required Object name}) => 'भेज दिया। ${name} को आपका जवाब उनके सवालों में दिखेगा',
 			'doubts.toasts.groupSentMany' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'भेज दिया। ${n} छात्र को आपका जवाब उनके सवालों में दिखेगा', other: 'भेज दिया। ${n} छात्रों को आपका जवाब उनके सवालों में दिखेगा', ), 
-			'doubts.zuro.reading' => 'Zuro उनके डाउट पढ़ रहा है…',
-			'doubts.zuro.reteach' => ({required Object text}) => 'फिर से पढ़ाएँ: ${text}',
-			'doubts.zuro.drafting' => 'Zuro ड्राफ़्ट लिख रहा है…',
-			'doubts.zuro.unavailable' => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।',
-			'doubts.zuro.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
-			'doubts.zuro.noVoice' => 'यह ब्राउज़र पढ़कर नहीं सुना सकता।',
-			'doubts.zuro.stop' => 'रोकें',
-			'doubts.zuro.asking' => 'Zuro से पूछ रहे हैं…',
-			'doubts.zuro.retry' => 'फिर कोशिश करें',
 			'errors.api.offline' => 'Tarklo तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'errors.api.server' => 'Tarklo में कोई समस्या आ गई। कृपया थोड़ी देर में फिर कोशिश करें।',
 			'errors.api.failed' => 'कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।',
@@ -10181,8 +10181,261 @@ extension on TranslationsHi {
 			'errors.auth.signInUnexpected' => 'साइन इन के दौरान कोई अनपेक्षित त्रुटि हुई',
 			'errors.auth.resetUnexpected' => 'पासवर्ड रीसेट ईमेल भेजते समय कोई अनपेक्षित त्रुटि हुई',
 			'errors.auth.signOutFailed' => 'साइन आउट करते समय कोई त्रुटि हुई',
-			'home.doubts.overline' => 'Pilo से आए सवाल',
-			'home.doubts.empty' => 'जब Pilo किसी छात्र का सवाल संकेतों से नहीं सुलझा पाता, तो वह सवाल यहाँ आपके पास आता है।',
+			'folio.approval.waiting' => 'आपकी मंज़ूरी का इंतज़ार',
+			'folio.approval.afterCall' => 'Folio ने अभी कुछ नहीं बदला है। कॉल के बाद यहाँ मंज़ूरी दें।',
+			'folio.approval.approved' => 'मंज़ूर',
+			'folio.approval.rejected' => 'नामंज़ूर',
+			'folio.approval.approve' => 'मंज़ूर करें',
+			'folio.approval.reject' => 'नामंज़ूर करें',
+			'folio.approval.approving' => 'कर रहे हैं…',
+			'folio.approval.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
+			'folio.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'मंज़ूरी के लिए ${n} बदलाव', other: 'मंज़ूरी के लिए ${n} बदलाव', ), 
+			'folio.card.saveToBank' => 'बैंक में सहेजें',
+			'folio.card.addToPaper' => 'प्रश्नपत्र में जोड़ें',
+			'folio.card.edit' => 'संपादित करें',
+			'folio.card.report' => 'रिपोर्ट',
+			'folio.card.practiceBoth' => 'दोनों के लिए अभ्यास सेट बनाएँ',
+			'folio.card.practice' => 'अभ्यास सेट बनाएँ',
+			'folio.card.marks' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${value} अंक', other: '${value} अंक', ), 
+			'folio.card.types.mcq' => 'MCQ',
+			'folio.card.types.msq' => 'MSQ',
+			'folio.card.types.nat' => 'संख्यात्मक',
+			'folio.card.types.subjective' => 'लिखित',
+			'folio.card.types.fillBlank' => 'रिक्त स्थान',
+			'folio.card.types.match' => 'मिलान',
+			'folio.card.types.ordering' => 'क्रम',
+			'folio.card.types.group' => 'समूह',
+			'folio.card.difficulty.easy' => 'आसान',
+			'folio.card.difficulty.medium' => 'मध्यम',
+			'folio.card.difficulty.hard' => 'कठिन',
+			'folio.chats.newChat' => 'नई चैट',
+			'folio.chats.search' => 'चैट खोजें',
+			'folio.chats.loading' => 'आपकी चैट लोड हो रही हैं…',
+			'folio.chats.noMatchTitle' => ({required Object q}) => '“${q}” से कोई चैट मेल नहीं खाती।',
+			'folio.chats.noMatchBody' => 'शीर्षक या संदेशों के दूसरे शब्द आज़माएँ।',
+			'folio.chats.clearSearch' => 'खोज साफ़ करें',
+			'folio.chats.emptyTitle' => 'अभी कोई चैट नहीं।',
+			'folio.chats.emptyBody' => 'Folio से कुछ पूछिए, चैट यहीं दिखेगी।',
+			'folio.chats.deleted' => 'चैट हटा दी गई',
+			'folio.chats.noMessages' => 'अभी कोई संदेश नहीं',
+			'folio.chats.rename' => 'नाम बदलें',
+			'folio.chats.delete' => 'हटाएँ',
+			'folio.chats.moreFor' => ({required Object title}) => '${title} के और विकल्प',
+			'folio.chats.rowOpen' => ({required Object title}) => '${title}, खुली है',
+			'folio.chats.titleHint' => 'चैट का शीर्षक',
+			'folio.chats.groups.today' => 'आज',
+			'folio.chats.groups.yesterday' => 'बीता कल',
+			'folio.chats.groups.thisWeek' => 'इस हफ़्ते',
+			'folio.chats.groups.earlier' => 'पहले',
+			'folio.composer.addContext' => 'संदर्भ जोड़ें',
+			'folio.composer.hint' => 'Folio से पूछें, या कक्षा, छात्र या फ़ाइल जोड़ें',
+			'folio.composer.disclaimer' => 'Folio ड्राफ़्ट बनाता है; फ़ैसला आप करते हैं। आप भेजें, तब तक छात्रों को कुछ नहीं जाता।',
+			'folio.composer.stop' => 'रोकें',
+			'folio.composer.send' => 'भेजें',
+			'folio.composer.stopTip' => 'Folio का इंतज़ार रोकें',
+			'folio.composer.sendTip' => 'भेजें (Enter)',
+			'folio.composer.talk' => 'Folio से बात करें',
+			'folio.context.title' => 'Folio क्या इस्तेमाल कर रहा है',
+			'folio.context.sub' => 'इस चैट का संदर्भ। जो ठीक न लगे, उसे हटा दें।',
+			'folio.context.empty' => 'अभी कुछ नहीं। कक्षा, छात्र, असाइनमेंट या फ़ाइल जोड़ने के लिए संदेश बॉक्स में + दबाएँ।',
+			'folio.context.remove' => ({required Object label}) => '${label} हटाएँ',
+			'folio.context.removed' => ({required Object label}) => '${label} इस चैट से हटा दिया गया',
+			'folio.context.onlySees' => 'Folio केवल आपकी कक्षाएँ, बैंक और यहाँ के दस्तावेज़ देख सकता है।',
+			'folio.context.added' => ({required Object label}) => '${label}, जोड़ा जा चुका है',
+			'folio.context.dismiss' => 'बंद करें',
+			'folio.docs.title' => 'आपके दस्तावेज़',
+			'folio.docs.upload' => 'अपलोड करें',
+			'folio.docs.uploading' => 'अपलोड हो रहा है…',
+			'folio.docs.sub' => 'Folio इन्हें पढ़ता है और जिस पेज का इस्तेमाल करता है, उसका हवाला देता है।',
+			'folio.docs.emptyTitle' => 'अभी कोई दस्तावेज़ नहीं।',
+			'folio.docs.emptyBody' => 'Folio के पढ़ने के लिए पाठ्यक्रम, कोई अध्याय या वर्कशीट अपलोड करें।',
+			'folio.docs.deleteTitle' => 'यह दस्तावेज़ हटाएँ?',
+			'folio.docs.deleteBody' => ({required Object name}) => '${name} आपके दस्तावेज़ों से हट जाएगा और Folio इसका इस्तेमाल बंद कर देगा। जिन चैट में इसका हवाला था, उनका पाठ वैसा ही रहेगा।',
+			'folio.docs.deleteConfirm' => 'दस्तावेज़ हटाएँ',
+			'folio.docs.delete' => ({required Object name}) => '${name} हटाएँ',
+			'folio.docs.pages' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पेज', other: '${n} पेज', ), 
+			'folio.docs.status.uploaded' => 'अपलोड हो गया · जुड़ते ही Folio इसे पढ़ेगा',
+			'folio.docs.status.reading' => 'Folio इसे पढ़ रहा है',
+			'folio.docs.status.ready' => 'तैयार',
+			'folio.docs.status.failed' => 'यह फ़ाइल पढ़ी नहीं जा सकी। फिर से अपलोड करके देखें।',
+			'folio.errors.chatsLoad' => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.threadLoad' => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.chatMissing' => 'यह चैट अब यहाँ नहीं है। हो सकता है इसे हटा दिया गया हो।',
+			'folio.errors.send' => 'आपका संदेश भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.contextSave' => 'Folio जो इस्तेमाल कर रहा है, उसे अपडेट नहीं कर सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.rename' => 'चैट का नाम बदला नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.delete' => 'चैट हटाई नहीं जा सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.docsLoad' => 'आपके दस्तावेज़ लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.classesLoad' => 'आपकी कक्षाएँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.studentsLoad' => 'छात्र लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.assignmentsLoad' => 'असाइनमेंट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.upload' => ({required Object name}) => '${name} अपलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.errors.deleteDoc' => ({required Object name}) => '${name} हटाया नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'folio.format.due.none' => 'कोई अंतिम तारीख नहीं',
+			'folio.format.due.todayAt' => ({required Object time}) => 'आज ${time} तक जमा करना है',
+			'folio.format.due.tomorrowAt' => ({required Object time}) => 'कल ${time} तक जमा करना है',
+			'folio.format.due.closedYesterday' => 'कल बंद हुआ',
+			'folio.format.due.closed' => ({required Object date}) => '${date} को बंद हुआ',
+			'folio.format.due.on' => ({required Object date}) => '${date} तक जमा करना है',
+			'folio.greeting.title' => 'हम किस पर काम करें?',
+			'folio.greeting.titleNamed' => ({required Object name}) => '${name}, हम किस पर काम करें?',
+			'folio.greeting.sub' => 'अपनी कक्षाओं के बारे में कुछ भी पूछें, या इनमें से किसी से शुरू करें।',
+			'folio.greeting.suggest.testChapter' => ({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 20 अंकों का टेस्ट बनाएँ',
+			'folio.greeting.suggest.testClass' => ({required Object name}) => '${name} के लिए 20 अंकों का टेस्ट बनाएँ',
+			'folio.greeting.suggest.testAny' => 'मेरे बैंक से 20 अंकों का टेस्ट बनाएँ',
+			'folio.greeting.suggest.testSub' => 'आपके बैंक से प्रश्न चुनता है',
+			'folio.greeting.suggest.mark' => ({required Object title}) => '${title} जाँचने में मेरी मदद करें',
+			'folio.greeting.suggest.markWritten' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} लिखित उत्तर बाकी', other: '${n} लिखित उत्तर बाकी', ), 
+			'folio.greeting.suggest.markCount' => ({required Object className, required Object n}) => '${className} में ${n} जाँचने बाकी',
+			'folio.greeting.suggest.markScheme' => 'अंकन योजना लिखने में मेरी मदद करें',
+			'folio.greeting.suggest.markSchemeSub' => 'लिखित प्रश्न के लिए',
+			'folio.greeting.suggest.plan' => ({required Object title}) => 'कल का पाठ तैयार करें: ${title}',
+			'folio.greeting.suggest.planMinutes' => ({required Object minutes}) => '${minutes} मिनट, एग्ज़िट टिकट के साथ',
+			'folio.greeting.suggest.planAny' => '40 मिनट का पाठ तैयार करें',
+			'folio.greeting.suggest.planAnySub' => 'एग्ज़िट टिकट के साथ',
+			'folio.greeting.suggest.student' => ({required Object name, required Object chapter}) => '${name} को ${chapter} में दिक्कत क्यों आ रही है?',
+			'folio.greeting.suggest.studentSub' => 'उनका हाल का काम देखता है',
+			'folio.greeting.suggest.studentAny' => 'इस हफ़्ते किसे मदद चाहिए?',
+			'folio.greeting.suggest.studentAnySub' => 'आपकी सभी कक्षाओं के हाल के अंक देखता है',
+			'folio.page.uploadDialog' => 'Folio के लिए दस्तावेज़ अपलोड करें',
+			'folio.page.openFailed' => 'वह फ़ाइल खुल नहीं सकी। कोई दूसरी फ़ाइल आज़माएँ।',
+			'folio.page.uploaded' => ({required Object name}) => '${name} अपलोड हो गया',
+			'folio.page.uploadedToChat' => ({required Object name}) => '${name} अपलोड हो गया और इस चैट में जोड़ दिया गया',
+			'folio.page.contextTitle' => 'संदर्भ और दस्तावेज़',
+			'folio.page.contextSub' => 'इस चैट के लिए Folio क्या इस्तेमाल करता है',
+			'folio.page.contextLabel' => 'संदर्भ और दस्तावेज़',
+			'folio.page.contextLabelUsed' => ({required Object n}) => 'संदर्भ और दस्तावेज़, ${n} उपयोग में',
+			'folio.page.contextButton' => 'संदर्भ',
+			'folio.page.contextButtonUsed' => ({required Object n}) => 'संदर्भ · ${n}',
+			'folio.page.chats' => 'चैट',
+			'folio.page.closeChats' => 'चैट बंद करें',
+			'folio.page.chatsTitle' => ({required Object title}) => 'चैट: ${title}',
+			'folio.picker.aClass' => 'एक कक्षा',
+			'folio.picker.aStudent' => 'एक छात्र',
+			'folio.picker.anAssignment' => 'एक असाइनमेंट',
+			'folio.picker.aDocument' => 'एक दस्तावेज़',
+			'folio.picker.pickClassForStudent' => 'एक छात्र · उसकी कक्षा चुनें',
+			'folio.picker.pickClassForAssignment' => 'एक असाइनमेंट · कक्षा चुनें',
+			'folio.picker.pickClass' => 'कक्षा चुनें',
+			'folio.picker.noClasses' => 'अभी कोई कक्षा नहीं। कक्षाएँ में एक बनाएँ।',
+			'folio.picker.studentsIn' => ({required Object name}) => '${name} के छात्र',
+			'folio.picker.noStudents' => ({required Object name}) => '${name} में अभी कोई छात्र नहीं।',
+			'folio.picker.rollNo' => ({required Object rollNo}) => 'रोल नं. ${rollNo}',
+			'folio.picker.assignmentsIn' => ({required Object name}) => '${name} के असाइनमेंट',
+			'folio.picker.noAssignments' => ({required Object name}) => '${name} में अभी कोई असाइनमेंट नहीं।',
+			'folio.picker.draft' => 'ड्राफ़्ट',
+			'folio.picker.documents' => 'आपके दस्तावेज़',
+			'folio.picker.noDocuments' => 'अभी कोई दस्तावेज़ नहीं।',
+			'folio.picker.uploadFile' => 'फ़ाइल अपलोड करें',
+			'folio.picker.back' => 'वापस',
+			'folio.picker.tryAgain' => 'फिर से कोशिश करें',
+			'folio.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र', other: '${n} छात्र', ), 
+			'folio.status.ready' => 'तैयार',
+			'folio.status.reading' => 'आपका संदेश पढ़ रहा है',
+			'folio.status.writing' => 'लिख रहा है',
+			'folio.status.done' => 'हो गया',
+			'folio.status.notConnected' => 'अभी जुड़ा नहीं है',
+			'folio.thread.opening' => 'चैट खोल रहे हैं…',
+			'folio.thread.missingTitle' => 'यह चैट अब यहाँ नहीं है।',
+			'folio.thread.missingBody' => 'हो सकता है इसे हटा दिया गया हो।',
+			'folio.thread.startNew' => 'नई चैट शुरू करें',
+			'folio.thread.emptyTitle' => 'यहाँ अभी कुछ नहीं है।',
+			'folio.thread.emptyBody' => 'नीचे Folio से कुछ पूछें। कक्षा, छात्र या फ़ाइल + से जोड़ें, ताकि वह समझ सके कि आप क्या कह रहे हैं।',
+			'folio.thread.sending' => 'भेज रहे हैं…',
+			'folio.thread.stoppedMine' => 'रोक दिया गया। Folio इसका जवाब नहीं देगा।',
+			'folio.thread.tryAgain' => 'फिर से कोशिश करें',
+			'folio.thread.copy' => 'कॉपी करें',
+			'folio.thread.copied' => 'कॉपी हो गया',
+			'folio.thread.source' => ({required Object label}) => 'स्रोत: ${label}',
+			'folio.thread.sourceOpen' => ({required Object label}) => 'स्रोत: ${label}। दस्तावेज़ दिखाएँ',
+			'folio.thread.hideSteps' => 'Folio ने कैसे किया, यह छिपाएँ',
+			'folio.thread.showSteps' => 'Folio ने कैसे किया, यह देखें',
+			'folio.thread.stepsHeader' => ({required Object steps}) => 'Folio ने कैसे किया · ${steps}',
+			'folio.thread.steps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} चरण', other: '${n} चरण', ), 
+			'folio.thread.readingNote' => 'Folio आपका संदेश पढ़ रहा है',
+			'folio.thread.stoppedNote' => 'रोक दिया गया। हो सकता है Folio इसे पीछे चलते हुए पूरा कर ले; देखने के लिए चैट फिर से खोलें।',
+			'folio.thread.cutOffNote' => 'Folio के पूरा करने से पहले कनेक्शन टूट गया। पूरा जवाब देखने के लिए थोड़ी देर में चैट फिर से खोलें।',
+			'folio.thread.failed' => 'Folio यह जवाब पूरा नहीं कर सका। कृपया फिर से पूछें।',
+			'folioVoice.examples.test.gloss' => 'कल के लिए बिजली का टेस्ट बनाओ',
+			'folioVoice.examples.test.what' => 'Folio आपके बैंक से प्रश्न चुनता है, जमा करने की तारीख तय करता है और टेस्ट पढ़कर सुनाता है: कक्षा, प्रश्न, अंक, तारीख और किसे बताया जाएगा। यह तभी जारी होता है जब आप “हाँ” कहते हैं।',
+			'folioVoice.examples.attendance.gloss' => 'हाज़िरी ले लो, सब मौजूद हैं',
+			'folioVoice.examples.attendance.what' => 'Folio नामों को आपकी कक्षा की सूची से मिलाता है, कौन उपस्थित है और कौन अनुपस्थित, यह पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही सहेजता है।',
+			'folioVoice.examples.remind.gloss' => 'जिन्होंने जमा नहीं किया, सबको याद दिलाओ',
+			'folioVoice.examples.remind.what' => 'Folio पता लगाता है कि ताज़ा असाइनमेंट किसने जमा नहीं किया, नाम और संदेश पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही भेजता है।',
+			'folioVoice.examples.report.gloss' => 'मेरी कक्षा कैसी चल रही है?',
+			'folioVoice.examples.report.what' => 'सिर्फ़ पढ़ने के लिए। Folio रिपोर्ट से औसत, सबसे कमज़ोर अध्याय और छूटा हुआ काम बोलकर बताता है। कुछ नहीं बदलता, इसलिए पुष्टि के लिए कुछ नहीं है।',
+			'folioVoice.examples.doubts.gloss' => 'छात्र कहाँ अटक रहे हैं?',
+			'folioVoice.examples.doubts.what' => 'सिर्फ़ पढ़ने के लिए। Folio सवाल वाले हिस्से से बोलकर बताता है कि छात्र कहाँ अटके हैं, और उन्हें खोलने के लिए एक बटन देता है।',
+			_ => null,
+		} ?? switch (path) {
+			'folioVoice.intro.title' => 'Folio से हिंदी, हिंग्लिश या अंग्रेज़ी में बात करें',
+			'folioVoice.intro.body' => 'जो चाहिए बोलें: टेस्ट बनवाएँ, हाज़िरी लें, जिन छात्रों ने जमा नहीं किया उन्हें याद दिलाएँ, या पूछें कि कक्षा कैसी चल रही है। आपके शब्द यहाँ वैसे ही दिखते हैं जैसे Folio उन्हें सुनता है, और उनके नीचे Folio के जवाब।',
+			'folioVoice.intro.ifYouSay' => 'अगर आप कहें',
+			'folioVoice.intro.changes' => 'कुछ बदलता है',
+			'folioVoice.intro.readOnly' => 'सिर्फ़ पढ़ने के लिए',
+			'folioVoice.intro.explains' => 'यह बताता है कि Folio क्या करेगा। माइक पर टैप करके इसे बोलें; अभी कुछ नहीं हुआ है।',
+			'folioVoice.intro.trySaying' => 'यह बोलकर देखें',
+			'folioVoice.mic.tipEnd' => 'खत्म करें',
+			'folioVoice.mic.tipTalk' => 'बोलें',
+			'folioVoice.mic.labelEnd' => 'Folio से बातचीत खत्म करें',
+			'folioVoice.mic.labelTalk' => 'Folio से बात करें',
+			'folioVoice.page.title' => 'Folio से बात करें',
+			'folioVoice.page.back' => 'Folio चैट पर वापस जाएँ',
+			'folioVoice.page.typeInstead' => 'टाइप करें',
+			'folioVoice.page.languageToast' => ({required Object language}) => 'आप ${language} बोलेंगे तो Folio उसी में जवाब देगा। भाषाएँ मिला भी सकते हैं।',
+			'folioVoice.page.languageLabel' => ({required Object language}) => 'Folio ${language} में जवाब देता है। भाषा बदलें',
+			'folioVoice.page.chatTitle' => 'Folio से बातचीत',
+			'folioVoice.page.mixed' => 'मिश्रित',
+			'folioVoice.readback.rows.change' => 'क्या',
+			'folioVoice.readback.rows.changeHint' => 'बदलाव, एक पंक्ति में: टेस्ट, हाज़िरी, याद दिलाना',
+			'folioVoice.readback.rows.classroom' => 'कक्षा',
+			'folioVoice.readback.rows.classroomHint' => 'कौन-सी कक्षा, और कितने छात्र',
+			'folioVoice.readback.rows.due' => 'कब',
+			'folioVoice.readback.rows.dueHint' => 'जमा करने की तारीख या समय',
+			'folioVoice.readback.rows.told' => 'किसे बताया जाएगा',
+			'folioVoice.readback.rows.toldHint' => 'किन छात्रों को सूचना मिलेगी, अगर किसी को मिलेगी',
+			'folioVoice.readback.pill.none' => 'पुष्टि के लिए अभी कुछ नहीं',
+			'folioVoice.readback.pill.waiting' => 'आपके “हाँ” का इंतज़ार',
+			'folioVoice.readback.pill.confirmed' => 'पुष्टि हो गई',
+			'folioVoice.readback.pill.cancelled' => 'रद्द किया गया',
+			'folioVoice.readback.titleLive' => 'आपके “हाँ” कहने पर Folio यह करेगा',
+			'folioVoice.readback.titleIdle' => 'कोई भी बदलाव करने से पहले Folio उसे पढ़कर सुनाता है',
+			'folioVoice.readback.yes' => 'हाँ, आगे बढ़ें',
+			'folioVoice.readback.cancel' => 'रद्द करें',
+			'folioVoice.readback.orSay' => 'या बोलें “हाँ” या “नहीं”',
+			'folioVoice.readback.note' => 'आपके “हाँ” कहने तक कुछ नहीं बदलता। जो सवाल सिर्फ़ पढ़ते हैं, जैसे कक्षा कैसी चल रही है, उनका जवाब मिलता है, कार्ड नहीं।',
+			'folioVoice.readback.view' => 'Folio ने क्या बनाया, देखें',
+			'folioVoice.readback.viewTitle' => 'Folio ने क्या बनाया',
+			'folioVoice.readback.viewSub' => 'ध्यान से देख लें। आपकी हाँ के बिना कुछ भी सेव नहीं होगा।',
+			'folioVoice.side.responseTitle' => 'जवाब का समय',
+			'folioVoice.side.responseSub' => 'आपके बोलना बंद करने से Folio के पहले शब्द तक।',
+			'folioVoice.side.lastTurn' => 'पिछली बारी',
+			'folioVoice.side.median' => 'मध्यमान',
+			'folioVoice.side.bars' => 'हर बारी के लिए एक पट्टी यहाँ दिखेगी।',
+			'folioVoice.side.didTitle' => 'Folio ने क्या किया',
+			'folioVoice.side.didSub' => 'Folio ने जो भी कदम उठाया, जैसे-जैसे हुआ।',
+			'folioVoice.side.stepsEmptyTitle' => 'Folio के काम करते ही चरण यहाँ दिखेंगे।',
+			'folioVoice.side.stepsEmptyBody' => 'हर चरण के साथ उसका समय दिखता है। बदलाव आपके “हाँ” का इंतज़ार करते हैं।',
+			'folioVoice.side.foot' => 'बदलाव आपके “हाँ” का इंतज़ार करते हैं। Folio केवल आपकी कक्षाएँ और बैंक देखता है।',
+			'folioVoice.stage.unavailable' => 'Folio अभी सुन नहीं सकता: Folio सेवा ने जवाब नहीं दिया। थोड़ी देर में फिर कोशिश करें, या चैट में Folio को टाइप करके बताएँ।',
+			'folioVoice.stage.noMic' => 'Folio को आपका माइक्रोफ़ोन चाहिए। ब्राउज़र के एड्रेस बार में उसे अनुमति दें, फिर माइक पर दोबारा टैप करें।',
+			'folioVoice.stage.unsupported' => 'Folio से बात करना फ़िलहाल कंप्यूटर पर Chrome में चलता है। इस डिवाइस पर चैट में Folio को टाइप करें।',
+			'folioVoice.stage.hint.interrupted' => 'रुक गया। Folio सुन रहा है।',
+			'folioVoice.stage.hint.idle' => 'बोलने के लिए टैप करें। Folio को रोकने के लिए कभी भी बीच में बोल दें।',
+			'folioVoice.stage.hint.connecting' => 'Folio से जुड़ रहे हैं…',
+			'folioVoice.stage.hint.listening' => 'सुन रहा है। खत्म करने के लिए माइक पर टैप करें।',
+			'folioVoice.stage.hint.speaking' => 'Folio जवाब दे रहा है। बीच में रोकने के लिए बोलें।',
+			'folioVoice.stage.hint.workingPractice' => 'Folio आपका प्रैक्टिस सेट बना रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।',
+			'folioVoice.stage.hint.working' => 'Folio इस पर काम कर रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।',
+			'folioVoice.stage.head.waiting' => 'Folio सेवा का इंतज़ार',
+			'folioVoice.stage.head.idle' => 'बोलने के लिए माइक पर टैप करें',
+			'folioVoice.stage.head.connecting' => 'जुड़ रहे हैं…',
+			'folioVoice.stage.head.listening' => 'सुन रहा है',
+			'folioVoice.stage.head.speaking' => 'बोल रहा है',
+			'folioVoice.stage.head.working' => 'काम चल रहा है…',
+			'folioVoice.stage.you' => 'आप',
+			'home.doubts.overline' => 'Doodle से आए सवाल',
+			'home.doubts.empty' => 'जब Doodle किसी छात्र का सवाल संकेतों से नहीं सुलझा पाता, तो वह सवाल यहाँ आपके पास आता है।',
 			'home.doubts.open' => 'सवाल खोलें',
 			'home.doubts.faceLabel' => ({required Object name}) => '${name} के सवाल खोलें',
 			'home.doubts.headline.none' => 'कोई खुला सवाल नहीं',
@@ -10203,6 +10456,20 @@ extension on TranslationsHi {
 			'home.firstClass.title' => 'अपनी पहली कक्षा से शुरू करें।',
 			'home.firstClass.body' => 'एक कक्षा बनाएँ और उसका जॉइन कोड साझा करें। जब आपके छात्र काम जमा करेंगे, तब आज की जाँच, कल का टाइमटेबल और किसे मदद चाहिए, सब यहाँ दिखेगा।',
 			'home.firstClass.button' => 'कक्षा बनाएँ',
+			'home.folio.questionTonight' => 'आज रात हम क्या बनाएँ?',
+			'home.folio.questionToday' => 'आज हम क्या बनाएँ?',
+			'home.folio.open' => 'Folio खोलें',
+			'home.folio.ask' => ({required Object label}) => 'Folio से पूछें: ${label}',
+			'home.folio.hint' => 'पूछें, या कोई छात्र, पेपर या फ़ाइल जोड़ें',
+			'home.folio.send' => 'Folio को भेजें',
+			'home.folio.suggest.recap' => ({required Object chapter}) => '${chapter} पर 10 मिनट का दोहराव',
+			'home.folio.suggest.recapFor' => ({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 10 मिनट का दोहराव',
+			'home.folio.suggest.feedback' => ({required Object title}) => '${title} के लिए फ़ीडबैक के ड्राफ़्ट',
+			'home.folio.suggest.warmUp' => ({required Object title}) => '${title} के लिए वार्म-अप क्विज़',
+			'home.folio.suggest.reportCard' => ({required Object name}) => '${name} का रिपोर्ट कार्ड',
+			'home.folio.suggest.defaults.0' => '10 सवालों का अभ्यास सेट',
+			'home.folio.suggest.defaults.1' => 'मेरे बैंक से एक यूनिट टेस्ट',
+			'home.folio.suggest.defaults.2' => 'एक कक्षा के रिपोर्ट कार्ड',
 			'home.format.about.minutes' => ({required Object n}) => 'लगभग ${n} मिनट',
 			'home.format.about.hours' => ({required Object h}) => 'लगभग ${h} घंटे',
 			'home.format.about.hoursMinutes' => ({required Object h, required Object m}) => 'लगभग ${h} घंटे ${m} मिनट',
@@ -10267,38 +10534,24 @@ extension on TranslationsHi {
 			'home.tomorrow.headline.allReady' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} कक्षा, तैयार', other: '${n} कक्षाएँ, सब तैयार', ), 
 			'home.tomorrow.headline.toPrepare' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} कक्षा की तैयारी बाकी', other: '${n} कक्षाओं की तैयारी बाकी', ), 
 			'home.tomorrow.headline.someReady' => ({required num n, required Object ready}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} कक्षा, ${ready} तैयार', other: '${n} कक्षाएँ, ${ready} तैयार', ), 
-			'home.zuro.questionTonight' => 'आज रात हम क्या बनाएँ?',
-			'home.zuro.questionToday' => 'आज हम क्या बनाएँ?',
-			'home.zuro.open' => 'Zuro खोलें',
-			'home.zuro.ask' => ({required Object label}) => 'Zuro से पूछें: ${label}',
-			'home.zuro.hint' => 'पूछें, या कोई छात्र, पेपर या फ़ाइल जोड़ें',
-			'home.zuro.send' => 'Zuro को भेजें',
-			'home.zuro.suggest.recap' => ({required Object chapter}) => '${chapter} पर 10 मिनट का दोहराव',
-			'home.zuro.suggest.recapFor' => ({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 10 मिनट का दोहराव',
-			'home.zuro.suggest.feedback' => ({required Object title}) => '${title} के लिए फ़ीडबैक के ड्राफ़्ट',
-			'home.zuro.suggest.warmUp' => ({required Object title}) => '${title} के लिए वार्म-अप क्विज़',
-			'home.zuro.suggest.reportCard' => ({required Object name}) => '${name} का रिपोर्ट कार्ड',
-			'home.zuro.suggest.defaults.0' => '10 सवालों का अभ्यास सेट',
-			'home.zuro.suggest.defaults.1' => 'मेरे बैंक से एक यूनिट टेस्ट',
-			'home.zuro.suggest.defaults.2' => 'एक कक्षा के रिपोर्ट कार्ड',
 			'landing.ais.overline' => 'दो AI, एक कक्षा',
-			'landing.ais.title' => 'Zuro शिक्षक के साथ काम करता है। Pilo छात्र के साथ बैठता है।',
-			'landing.ais.lede' => 'वे कभी एक-दूसरे की जगह नहीं लेते। Zuro ड्राफ़्ट बनाता है और फ़ैसला शिक्षक का होता है। Pilo संकेत देता है और छात्र खुद हल निकालता है।',
-			'landing.ais.zuroTag' => 'स्टाफ़ रूम में आपका तेज़ सहकर्मी',
-			'landing.ais.zuroPoints.0' => 'आपके प्रश्न बैंक से मिनटों में प्रश्न-पत्र बनाता है',
-			'landing.ais.zuroPoints.1' => 'किसी भी प्रश्न के नए वेरिएंट बनाता है, बदलाव चिह्नित करके',
-			'landing.ais.zuroPoints.2' => 'अंक और फ़ीडबैक का ड्राफ़्ट लिखता है। आप जाँचें, सुधारें और जारी करें',
-			'landing.ais.zuroPoints.3' => 'सत्र के असली काम से रिपोर्ट कार्ड लिखता है',
-			'landing.ais.piloTag' => 'एक धैर्यवान बड़ा साथी, कभी भी',
-			'landing.ais.piloPoints.0' => 'उत्तर देने से पहले संकेत देता है',
-			'landing.ais.piloPoints.1' => 'पूछता है कि आपने क्या कोशिश की, और जो सही था वहीं से शुरू करता है',
-			'landing.ais.piloPoints.2' => 'एक-एक कदम, आपकी गति से',
-			'landing.ais.piloPoints.3' => 'उसी भाषा में समझाता है जिसमें आप सोचते हैं',
+			'landing.ais.title' => 'Folio शिक्षक के साथ काम करता है। Doodle छात्र के साथ बैठता है।',
+			'landing.ais.lede' => 'वे कभी एक-दूसरे की जगह नहीं लेते। Folio ड्राफ़्ट बनाता है और फ़ैसला शिक्षक का होता है। Doodle संकेत देता है और छात्र खुद हल निकालता है।',
+			'landing.ais.folioTag' => 'स्टाफ़ रूम में आपका तेज़ सहकर्मी',
+			'landing.ais.folioPoints.0' => 'आपके प्रश्न बैंक से मिनटों में प्रश्न-पत्र बनाता है',
+			'landing.ais.folioPoints.1' => 'किसी भी प्रश्न के नए वेरिएंट बनाता है, बदलाव चिह्नित करके',
+			'landing.ais.folioPoints.2' => 'अंक और फ़ीडबैक का ड्राफ़्ट लिखता है। आप जाँचें, सुधारें और जारी करें',
+			'landing.ais.folioPoints.3' => 'सत्र के असली काम से रिपोर्ट कार्ड लिखता है',
+			'landing.ais.doodleTag' => 'एक धैर्यवान बड़ा साथी, कभी भी',
+			'landing.ais.doodlePoints.0' => 'उत्तर देने से पहले संकेत देता है',
+			'landing.ais.doodlePoints.1' => 'पूछता है कि आपने क्या कोशिश की, और जो सही था वहीं से शुरू करता है',
+			'landing.ais.doodlePoints.2' => 'एक-एक कदम, आपकी गति से',
+			'landing.ais.doodlePoints.3' => 'उसी भाषा में समझाता है जिसमें आप सोचते हैं',
 			'landing.audience.teacher' => 'मैं शिक्षक हूँ',
 			'landing.audience.student' => 'मैं छात्र हूँ',
 			'landing.bento.banks.overline' => 'प्रश्न बैंक',
 			'landing.bento.banks.title' => 'आपके बनाए हर प्रश्न, दोबारा इस्तेमाल के लिए तैयार',
-			'landing.bento.banks.body' => 'कक्षा, अध्याय और कठिनाई के हिसाब से क्रमबद्ध। इसमें खोजें, छाँटें, या Zuro से संतुलित सेट चुनवाएँ।',
+			'landing.bento.banks.body' => 'कक्षा, अध्याय और कठिनाई के हिसाब से क्रमबद्ध। इसमें खोजें, छाँटें, या Folio से संतुलित सेट चुनवाएँ।',
 			'landing.bento.banks.tags.0' => 'ओम का नियम',
 			'landing.bento.banks.tags.1' => 'अपवर्तन',
 			'landing.bento.banks.tags.2' => 'लेंस सूत्र',
@@ -10312,7 +10565,7 @@ extension on TranslationsHi {
 			'landing.bento.variants.resistance' => 'प्रतिरोध',
 			'landing.bento.variants.current' => 'धारा',
 			'landing.bento.marking.overline' => 'जाँच',
-			'landing.bento.marking.title' => 'Zuro ड्राफ़्ट बनाता है। फ़ैसला आपका।',
+			'landing.bento.marking.title' => 'Folio ड्राफ़्ट बनाता है। फ़ैसला आपका।',
 			'landing.bento.marking.body' => 'फ़ीडबैक जो इस बात से शुरू होता है कि क्या सही रहा।',
 			'landing.bento.reports.overline' => 'रिपोर्ट',
 			'landing.bento.reports.title' => 'असली काम से रिपोर्ट कार्ड',
@@ -10322,18 +10575,18 @@ extension on TranslationsHi {
 			'landing.bento.plans.topics.0' => 'अपवर्तन, भाग 2',
 			'landing.bento.plans.topics.1' => 'लेंस सूत्र',
 			'landing.bento.plans.topics.2' => 'इकाई टेस्ट की समीक्षा',
-			'landing.chats.zuro.context' => 'कक्षा 10 B · भौतिकी',
-			'landing.chats.zuro.ask' => 'कल के लिए Q4 के 3 वेरिएंट बनाओ।',
-			'landing.chats.zuro.reply' => 'हो गया। मैंने सिर्फ़ संख्याएँ बदली हैं, इसलिए तरीका वही रहता है।',
-			'landing.chats.zuro.keep' => 'तीनों रख लो।',
-			'landing.chats.zuro.added' => 'कल के प्रश्न-पत्र में जोड़ दिए। 5 में से 3 पूरे हुए।',
-			'landing.chats.pilo.context' => 'भौतिकी · ओम का नियम',
-			'landing.chats.pilo.stuck' => 'मुझे Q4 समझ नहीं आ रहा।',
-			'landing.chats.pilo.slow' => 'आराम से चलते हैं। प्रश्न में कौन-से दो मान दिए गए हैं?',
-			'landing.chats.pilo.values' => 'R = 12 Ω और I = 0.5 A',
-			'landing.chats.pilo.formula' => 'सही, दोनों। अब बताओ, कौन-सा सूत्र V, I और R को जोड़ता है?',
+			'landing.chats.folio.context' => 'कक्षा 10 B · भौतिकी',
+			'landing.chats.folio.ask' => 'कल के लिए Q4 के 3 वेरिएंट बनाओ।',
+			'landing.chats.folio.reply' => 'हो गया। मैंने सिर्फ़ संख्याएँ बदली हैं, इसलिए तरीका वही रहता है।',
+			'landing.chats.folio.keep' => 'तीनों रख लो।',
+			'landing.chats.folio.added' => 'कल के प्रश्न-पत्र में जोड़ दिए। 5 में से 3 पूरे हुए।',
+			'landing.chats.doodle.context' => 'भौतिकी · ओम का नियम',
+			'landing.chats.doodle.stuck' => 'मुझे Q4 समझ नहीं आ रहा।',
+			'landing.chats.doodle.slow' => 'आराम से चलते हैं। प्रश्न में कौन-से दो मान दिए गए हैं?',
+			'landing.chats.doodle.values' => 'R = 12 Ω और I = 0.5 A',
+			'landing.chats.doodle.formula' => 'सही, दोनों। अब बताओ, कौन-सा सूत्र V, I और R को जोड़ता है?',
 			'landing.closing.title' => 'अपनी शामें वापस पाएँ।',
-			'landing.closing.lede' => 'कुछ ही मिनटों में अपनी पहली कक्षा बनाएँ। अपने प्रश्न लाएँ, या Zuro से शुरू करें।',
+			'landing.closing.lede' => 'कुछ ही मिनटों में अपनी पहली कक्षा बनाएँ। अपने प्रश्न लाएँ, या Folio से शुरू करें।',
 			'landing.closing.getStarted' => 'शुरू करें',
 			'landing.closing.signIn' => 'साइन इन',
 			'landing.desk.sheet.student' => 'दिया एस. · कक्षा 10 B',
@@ -10342,19 +10595,19 @@ extension on TranslationsHi {
 			'landing.desk.sheet.question' => ({required Object resistance, required Object current}) => 'एक तार का प्रतिरोध ${resistance} है और उसमें ${current} धारा बहती है। वोल्टेज ज्ञात कीजिए।',
 			'landing.desk.progress.title' => 'आज 5 में से 2 पूरे',
 			'landing.desk.progress.line' => 'फिर शाम आपकी है',
-			'landing.desk.zuro.line' => 'मैंने 10 B के लिए Q4 के 3 वेरिएंट बनाए हैं। रखें, बदलें या हटाएँ?',
-			'landing.desk.zuro.chips.0' => 'सब रखें',
-			'landing.desk.zuro.chips.1' => 'संपादित करें',
-			'landing.desk.zuro.chips.2' => 'हटाएँ',
-			'landing.desk.pilo.withStudent' => 'कबीर के साथ · Q4',
-			'landing.desk.pilo.line' => 'धारा के लिए तुम्हें क्या मिला? I = V / R आज़माओ।',
+			'landing.desk.folio.line' => 'मैंने 10 B के लिए Q4 के 3 वेरिएंट बनाए हैं। रखें, बदलें या हटाएँ?',
+			'landing.desk.folio.chips.0' => 'सब रखें',
+			'landing.desk.folio.chips.1' => 'संपादित करें',
+			'landing.desk.folio.chips.2' => 'हटाएँ',
+			'landing.desk.doodle.withStudent' => 'कबीर के साथ · Q4',
+			'landing.desk.doodle.line' => 'धारा के लिए तुम्हें क्या मिला? I = V / R आज़माओ।',
 			'landing.features.overline' => 'यह क्या करता है',
 			'landing.features.title' => 'पाठ से रिपोर्ट कार्ड तक, बीच का सब कुछ।',
 			'landing.footer.line' => 'पढ़ाना कागज़ी काम से कहीं बढ़कर है। Tarklo, यानी तर्क लो: सोचकर हल निकालो।',
 			'landing.footer.madeFor' => 'शिक्षकों और छात्रों के लिए बना',
 			'landing.footer.productTitle' => 'उत्पाद',
-			'landing.footer.zuro' => 'शिक्षकों के लिए Zuro',
-			'landing.footer.pilo' => 'छात्रों के लिए Pilo',
+			'landing.footer.folio' => 'शिक्षकों के लिए Folio',
+			'landing.footer.doodle' => 'छात्रों के लिए Doodle',
 			'landing.footer.features' => 'यह क्या करता है',
 			'landing.footer.how' => 'कैसे काम करता है',
 			'landing.footer.comingSoon' => 'जल्द आ रहा है',
@@ -10366,9 +10619,7 @@ extension on TranslationsHi {
 			'landing.footer.help.helpCentre' => 'सहायता केंद्र',
 			'landing.footer.help.privacy' => 'गोपनीयता नीति',
 			'landing.footer.help.terms' => 'शर्तें',
-			_ => null,
-		} ?? switch (path) {
-			'landing.hero.badge' => 'Zuro और Pilo से मिलिए',
+			'landing.hero.badge' => 'Folio और Doodle से मिलिए',
 			'landing.hero.eyebrow' => 'शिक्षकों और छात्रों की एक ही कक्षा',
 			'landing.hero.headlineLead' => 'पढ़ाना ',
 			'landing.hero.headlineMark' => 'कागज़ी काम',
@@ -10382,11 +10633,11 @@ extension on TranslationsHi {
 			'landing.how.overline' => 'कैसे काम करता है',
 			'landing.how.title' => 'बनाएँ। जाँचें। उन्हें आगे बढ़ते देखें।',
 			'landing.how.steps.0.title' => 'बनाएँ',
-			'landing.how.steps.0.body' => 'अपने बैंक से प्रश्न चुनें या Zuro से कहें। वेरिएंट हर छात्र को ईमानदार रखते हैं, बिना अतिरिक्त मेहनत के।',
+			'landing.how.steps.0.body' => 'अपने बैंक से प्रश्न चुनें या Folio से कहें। वेरिएंट हर छात्र को ईमानदार रखते हैं, बिना अतिरिक्त मेहनत के।',
 			'landing.how.steps.1.title' => 'जाँचें',
-			'landing.how.steps.1.body' => 'छात्र कागज़ पर या स्क्रीन पर जमा करते हैं। Zuro अंक और फ़ीडबैक का ड्राफ़्ट बनाता है; आप जाँचकर जारी करते हैं।',
+			'landing.how.steps.1.body' => 'छात्र कागज़ पर या स्क्रीन पर जमा करते हैं। Folio अंक और फ़ीडबैक का ड्राफ़्ट बनाता है; आप जाँचकर जारी करते हैं।',
 			'landing.how.steps.2.title' => 'बढ़ें',
-			'landing.how.steps.2.body' => 'जहाँ हर छात्र अटका, Pilo वहीं से आगे बढ़ाता है, और अगली कक्षा से पहले आप देख लेते हैं कि किसे आपकी ज़रूरत है।',
+			'landing.how.steps.2.body' => 'जहाँ हर छात्र अटका, Doodle वहीं से आगे बढ़ाता है, और अगली कक्षा से पहले आप देख लेते हैं कि किसे आपकी ज़रूरत है।',
 			'landing.marquee.jobs.0' => 'प्रश्न-पत्र',
 			'landing.marquee.jobs.1' => 'नए वेरिएंट',
 			'landing.marquee.jobs.2' => 'जाँच और फ़ीडबैक',
@@ -10395,7 +10646,7 @@ extension on TranslationsHi {
 			'landing.marquee.jobs.5' => 'पाठ योजनाएँ',
 			'landing.marquee.jobs.6' => 'प्रश्न बैंक',
 			'landing.marquee.jobs.7' => 'व्यक्तिगत ट्यूशन',
-			'landing.nav.sections.ais' => 'Zuro और Pilo',
+			'landing.nav.sections.ais' => 'Folio और Doodle',
 			'landing.nav.sections.how' => 'कैसे काम करता है',
 			'landing.nav.sections.features' => 'यह क्या करता है',
 			'landing.nav.sections.students' => 'छात्रों के लिए',
@@ -10413,7 +10664,7 @@ extension on TranslationsHi {
 			'landing.studentDemo.reply.miss' => 'पूरी तरह सही नहीं। कौन-सा सूत्र V, I और R को जोड़ता है?',
 			'landing.students.overline' => 'छात्रों के लिए',
 			'landing.students.title' => 'एक बार में एक सवाल। कोई लाल बैज नहीं।',
-			'landing.students.lede' => 'छात्रों की स्क्रीन जानबूझकर शांत रखी गई हैं। कोई उत्तर चुनें और देखें कि Pilo कैसे जवाब देता है।',
+			'landing.students.lede' => 'छात्रों की स्क्रीन जानबूझकर शांत रखी गई हैं। कोई उत्तर चुनें और देखें कि Doodle कैसे जवाब देता है।',
 			'landing.students.points.0' => 'हर स्क्रीन पर एक काम, और उसमें कितना समय लगेगा',
 			'landing.students.points.1' => 'फ़ीडबैक की शुरुआत इससे कि क्या सही था',
 			'landing.students.points.2' => '“गुरुवार तक”, कभी “देर हो गई” नहीं',
@@ -10466,6 +10717,14 @@ extension on TranslationsHi {
 			'papers.errors.markReady' => 'PDF सहेज ली गई है, लेकिन प्रश्नपत्र को तैयार के रूप में चिह्नित नहीं किया जा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'papers.errors.loadBanks' => 'आपके प्रश्न बैंक लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'papers.errors.loadPast' => 'पिछले असाइनमेंट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+			'papers.folio.draftLine' => ({required Object marks}) => 'क्या मैं यह प्रश्नपत्र तैयार कर दूँ? मैं आपके प्रश्न बैंक से ${marks} अंक के हिसाब से प्रश्न चुनूँगा, आसान, मध्यम और कठिन के मेल के साथ।',
+			'papers.folio.draftNotConnected' => 'Folio अभी जुड़ा नहीं है। Folio सेवा चालू होने पर यह काम करेगा।',
+			'papers.folio.setBReady' => 'Set B तैयार है: वही प्रश्न और अंक, हर विकल्प सूची नए क्रम में। उत्तर कुंजी भी साथ बदलती है।',
+			'papers.folio.setBNotConnected' => 'Set B में संख्याएँ बदलने के लिए Folio चाहिए, जो अभी जुड़ा नहीं है। Folio सेवा चालू होने पर यह काम करेगा।',
+			'papers.folio.setBOffer' => 'क्या एक दूसरा सेट चाहिए ताकि पास बैठे छात्रों को अलग प्रश्नपत्र मिले? मैं विकल्प फेंट दूँगा और संख्याएँ बदल दूँगा।',
+			'papers.folio.draftButton' => 'Folio से तैयार कराएँ',
+			'papers.folio.setBButton' => 'Set B बनाएँ',
+			'papers.folio.makingSetB' => 'Set B बन रहा है…',
 			'papers.form.title' => 'नया प्रश्नपत्र',
 			'papers.form.lead' => 'मूल बातें तय करें। बाद में कुछ भी बदला जा सकता है।',
 			'papers.form.titleLabel' => 'शीर्षक',
@@ -10473,8 +10732,8 @@ extension on TranslationsHi {
 			'papers.form.classLabel' => 'कक्षा',
 			'papers.form.time' => 'समय (मिनट)',
 			'papers.form.marks' => 'कुल अंक',
-			'papers.form.zuroTitle' => 'Zuro से तैयार करवाएँ',
-			'papers.form.zuroBody' => 'Zuro अंकों के हिसाब से आपके प्रश्न बैंक से प्रश्न चुनता है, आसान, मध्यम और कठिन के मेल के साथ।',
+			'papers.form.folioTitle' => 'Folio से तैयार करवाएँ',
+			'papers.form.folioBody' => 'Folio अंकों के हिसाब से आपके प्रश्न बैंक से प्रश्न चुनता है, आसान, मध्यम और कठिन के मेल के साथ।',
 			'papers.form.create' => 'प्रश्नपत्र बनाएँ',
 			'papers.form.creating' => 'बना रहे हैं…',
 			'papers.form.titleMissing' => 'प्रश्नपत्र को एक शीर्षक दें।',
@@ -10553,14 +10812,6 @@ extension on TranslationsHi {
 			'papers.time.edited.now' => 'अभी-अभी बदला गया',
 			'papers.time.edited.yesterday' => 'बीते कल बदला गया',
 			'papers.time.edited.when' => ({required Object when}) => '${when} बदला गया',
-			'papers.zuro.draftLine' => ({required Object marks}) => 'क्या मैं यह प्रश्नपत्र तैयार कर दूँ? मैं आपके प्रश्न बैंक से ${marks} अंक के हिसाब से प्रश्न चुनूँगा, आसान, मध्यम और कठिन के मेल के साथ।',
-			'papers.zuro.draftNotConnected' => 'Zuro अभी जुड़ा नहीं है। Zuro सेवा चालू होने पर यह काम करेगा।',
-			'papers.zuro.setBReady' => 'Set B तैयार है: वही प्रश्न और अंक, हर विकल्प सूची नए क्रम में। उत्तर कुंजी भी साथ बदलती है।',
-			'papers.zuro.setBNotConnected' => 'Set B में संख्याएँ बदलने के लिए Zuro चाहिए, जो अभी जुड़ा नहीं है। Zuro सेवा चालू होने पर यह काम करेगा।',
-			'papers.zuro.setBOffer' => 'क्या एक दूसरा सेट चाहिए ताकि पास बैठे छात्रों को अलग प्रश्नपत्र मिले? मैं विकल्प फेंट दूँगा और संख्याएँ बदल दूँगा।',
-			'papers.zuro.draftButton' => 'Zuro से तैयार कराएँ',
-			'papers.zuro.setBButton' => 'Set B बनाएँ',
-			'papers.zuro.makingSetB' => 'Set B बन रहा है…',
 			'reports.assignments.title' => 'असाइनमेंट',
 			'reports.assignments.sub' => 'सबसे नए पहले',
 			'reports.assignments.empty' => 'अभी कोई असाइनमेंट नहीं',
@@ -10572,13 +10823,13 @@ extension on TranslationsHi {
 			'reports.assignments.noScore' => 'स्कोर नहीं',
 			'reports.assignments.classPct' => ({required Object pct}) => 'कक्षा ${pct}',
 			'reports.chapters.title' => 'अध्याय के अनुसार',
-			'reports.chapters.sub' => 'औसत अंक। किसी पर क्लिक करके Zuro से उसके बारे में पूछें।',
+			'reports.chapters.sub' => 'औसत अंक। किसी पर क्लिक करके Folio से उसके बारे में पूछें।',
 			'reports.chapters.emptyTitle' => 'अभी कोई अध्याय नहीं',
 			'reports.chapters.emptyBody' => 'उत्तर जाँचे जाने के साथ अध्याय भरते जाते हैं।',
-			'reports.chapters.ask' => ({required Object name}) => 'Zuro से ${name} के बारे में पूछें',
+			'reports.chapters.ask' => ({required Object name}) => 'Folio से ${name} के बारे में पूछें',
 			'reports.chapters.paler' => 'हल्के रंग की पट्टियाँ 60% से नीचे हैं।',
 			'reports.chapters.tip' => ({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name}: ${n} उत्तर पर ${pct}', other: '${name}: ${n} उत्तरों पर ${pct}', ), 
-			'reports.chapters.rowLabel' => ({required Object name, required Object pct}) => '${name}, ${pct}। Zuro से इसके बारे में पूछें',
+			'reports.chapters.rowLabel' => ({required Object name, required Object pct}) => '${name}, ${pct}। Folio से इसके बारे में पूछें',
 			'reports.chapters.studentSub' => ({required Object name}) => 'पट्टी: ${name}। रेखा: कक्षा।',
 			'reports.chapters.studentTip' => ({required Object name, required Object pct, required Object classPct}) => '${name}: ${pct} (कक्षा ${classPct})',
 			'reports.csv.title' => 'Tarklo रिपोर्ट',
@@ -10629,6 +10880,8 @@ extension on TranslationsHi {
 			'reports.empty.showSixMonths' => 'पिछले 6 महीने दिखाएँ',
 			'reports.errors.classes' => 'आपकी कक्षाएँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'reports.errors.overview' => 'रिपोर्ट लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+			_ => null,
+		} ?? switch (path) {
 			'reports.errors.student' => 'इस छात्र की रिपोर्ट लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'reports.errors.rosters' => 'आपके छात्र लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
 			'reports.errors.studentNotFound' => 'आपकी कक्षाओं में यह छात्र नहीं मिला।',
@@ -10655,6 +10908,24 @@ extension on TranslationsHi {
 			'reports.filters.classes' => 'कक्षाएँ',
 			'reports.filters.oneStudent' => 'एक छात्र',
 			'reports.filters.allClasses' => 'सभी कक्षाएँ',
+			'reports.folio.action' => 'अभ्यास सेट बनवाएँ',
+			'reports.folio.asking' => 'Folio से पूछ रहे हैं…',
+			'reports.folio.weakest' => 'सबसे कमज़ोर अध्याय',
+			'reports.folio.focusOverline' => ({required Object name}) => 'Folio · ${name}',
+			'reports.folio.focusAll' => ({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का औसत ${n} उत्तर पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', other: '${name} का औसत ${n} उत्तरों पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', ), 
+			'reports.folio.focusIn' => ({required num n, required Object className, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${className} में ${name} का औसत ${n} उत्तर पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', other: '${className} में ${name} का औसत ${n} उत्तरों पर ${pct} है। Folio इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', ), 
+			'reports.folio.weakAll' => ({required Object name, required Object pct}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Folio इस पर एक छोटा अभ्यास सेट बना सकता है।',
+			'reports.folio.weakAllIn' => ({required Object name, required Object pct, required Object className}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर (${className})। अगले टेस्ट से पहले Folio इस पर एक छोटा अभ्यास सेट बना सकता है।',
+			'reports.folio.weakIn' => ({required Object className, required Object name, required Object pct}) => '${className} में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Folio इस पर एक छोटा अभ्यास सेट बना सकता है।',
+			'reports.folio.none' => 'अभी कोई अध्याय अलग से नहीं दिखता। जब और उत्तर जाँचे जाएँगे, तब दोबारा देखने लायक अध्याय यहाँ दिखेगा।',
+			'reports.folio.studentRead' => ({required Object name}) => '${name} पर Folio की राय',
+			'reports.folio.studentBody' => ({required Object name}) => '${name} पर Folio की राय यहाँ आएगी: क्या अच्छा चल रहा है, किस अध्याय पर काम करना है, और उसके हिसाब से एक अभ्यास सेट।',
+			'reports.folio.reading' => ({required Object name}) => 'Folio ${name} की रिपोर्ट पढ़ रहा है…',
+			'reports.folio.nextStep' => ({required Object text}) => 'आगे: ${text}',
+			'reports.folio.openChat' => 'Folio में खोलें',
+			'reports.folio.unavailable' => 'Folio अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।',
+			'reports.folio.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
+			'reports.folio.retry' => 'फिर कोशिश करें',
 			'reports.format.due.todayAt' => ({required Object time}) => 'आज ${time} तक जमा करना है',
 			'reports.format.due.tomorrowAt' => ({required Object time}) => 'कल ${time} तक जमा करना है',
 			'reports.format.due.closedYesterday' => 'कल बंद हुआ',
@@ -10743,22 +11014,22 @@ extension on TranslationsHi {
 			'reports.student.draftNote' => 'अभिभावकों के लिए नोट का ड्राफ़्ट',
 			'reports.student.card' => 'रिपोर्ट कार्ड',
 			'reports.student.making' => 'बन रहा है…',
-			'reports.student.drafting' => ({required Object name}) => 'Zuro ${name} के बारे में नोट का ड्राफ़्ट बना रहा है',
+			'reports.student.drafting' => ({required Object name}) => 'Folio ${name} के बारे में नोट का ड्राफ़्ट बना रहा है',
 			'reports.student.noteTitle' => 'अभिभावकों के लिए नोट',
-			'reports.student.noteBody' => ({required Object name}) => 'Zuro ${name} की रिपोर्ट से नोट का ड्राफ़्ट बनाता है; आप उसे बदल सकते हैं, फिर वह ${name} की प्रोफ़ाइल में दिए अभिभावक के संपर्क पर जाता है।',
+			'reports.student.noteBody' => ({required Object name}) => 'Folio ${name} की रिपोर्ट से नोट का ड्राफ़्ट बनाता है; आप उसे बदल सकते हैं, फिर वह ${name} की प्रोफ़ाइल में दिए अभिभावक के संपर्क पर जाता है।',
 			'reports.student.onTimeOf' => ({required Object total, required Object done}) => '${total} में से ${done}',
 			'reports.student.nothingDue' => 'अभी कुछ जमा करना बाकी नहीं',
 			'reports.student.neverLate' => 'कभी देर नहीं हुई',
 			'reports.student.late' => ({required Object n}) => '${n} देर से',
 			'reports.student.missing' => ({required Object n}) => '${n} जमा नहीं हुए',
 			'reports.student.classAverage' => ({required Object pct}) => 'कक्षा का औसत ${pct}',
-			'reports.student.pilo' => 'Pilo के साथ अभ्यास',
+			'reports.student.doodle' => 'Doodle के साथ अभ्यास',
 			'reports.student.notTracked' => 'अभी ट्रैक नहीं होता',
-			'reports.student.piloNote' => 'अभ्यास ट्रैक होने पर Pilo के साथ बिताए मिनट यहाँ दिखेंगे',
+			'reports.student.doodleNote' => 'अभ्यास ट्रैक होने पर Doodle के साथ बिताए मिनट यहाँ दिखेंगे',
 			'reports.student.standing' => 'कक्षा में स्थान',
 			'reports.student.standingNone' => 'अभी पर्याप्त अंक नहीं',
 			'reports.student.standingLine' => ({required Object className, required Object total, required Object rank}) => '${className} में औसत के आधार पर ${total} में से रैंक ${rank}',
-			'reports.student.noteHint' => ({required Object name}) => 'Zuro ने यह ${name} की रिपोर्ट से लिखा है। इसे जाँचें, फिर माता-पिता को भेजे जाने वाले संदेश में कॉपी करें।',
+			'reports.student.noteHint' => ({required Object name}) => 'Folio ने यह ${name} की रिपोर्ट से लिखा है। इसे जाँचें, फिर माता-पिता को भेजे जाने वाले संदेश में कॉपी करें।',
 			'reports.student.copy' => 'कॉपी करें',
 			'reports.student.copied' => 'नोट कॉपी हो गया',
 			'reports.student.again' => 'फिर से लिखें',
@@ -10773,7 +11044,7 @@ extension on TranslationsHi {
 			'reports.watchlist.avgLabel' => ({required num n, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'औसत ${pct}, ${n} अंक नीचे', other: 'औसत ${pct}, ${n} अंक नीचे', ), 
 			'reports.watchlist.trendLabel' => ({required Object values}) => 'रुझान ${values}',
 			'reports.watchlist.practice' => 'अभ्यास सेट',
-			'reports.watchlist.working' => 'Zuro कर रहा है',
+			'reports.watchlist.working' => 'Folio कर रहा है',
 			'reports.watchlist.makePractice' => 'अभ्यास सेट बनवाएँ',
 			'reports.weekly.title' => 'समय के साथ औसत',
 			'reports.weekly.sub' => 'जाँचे गए काम का साप्ताहिक औसत',
@@ -10799,24 +11070,6 @@ extension on TranslationsHi {
 			'reports.work.classShort' => 'कक्षा',
 			'reports.work.handedLate' => 'देर से जमा किया',
 			'reports.work.chart' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} काम पर ${name} के स्कोर, कक्षा के औसत के मुकाबले। हर एक को पढ़ने के लिए तीर वाली कुंजियाँ दबाएँ।', other: '${n} कामों पर ${name} के स्कोर, कक्षा के औसत के मुकाबले। हर एक को पढ़ने के लिए तीर वाली कुंजियाँ दबाएँ।', ), 
-			'reports.zuro.action' => 'अभ्यास सेट बनवाएँ',
-			'reports.zuro.asking' => 'Zuro से पूछ रहे हैं…',
-			'reports.zuro.weakest' => 'सबसे कमज़ोर अध्याय',
-			'reports.zuro.focusOverline' => ({required Object name}) => 'Zuro · ${name}',
-			'reports.zuro.focusAll' => ({required num n, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का औसत ${n} उत्तर पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', other: '${name} का औसत ${n} उत्तरों पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', ), 
-			'reports.zuro.focusIn' => ({required num n, required Object className, required Object name, required Object pct}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${className} में ${name} का औसत ${n} उत्तर पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', other: '${className} में ${name} का औसत ${n} उत्तरों पर ${pct} है। Zuro इस पर एक छोटा अभ्यास सेट बना सकता है, आसान सवाल पहले।', ), 
-			'reports.zuro.weakAll' => ({required Object name, required Object pct}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Zuro इस पर एक छोटा अभ्यास सेट बना सकता है।',
-			'reports.zuro.weakAllIn' => ({required Object name, required Object pct, required Object className}) => 'आपकी सभी कक्षाओं में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर (${className})। अगले टेस्ट से पहले Zuro इस पर एक छोटा अभ्यास सेट बना सकता है।',
-			'reports.zuro.weakIn' => ({required Object className, required Object name, required Object pct}) => '${className} में ${name} सबसे कमज़ोर अध्याय है, ${pct} पर। अगले टेस्ट से पहले Zuro इस पर एक छोटा अभ्यास सेट बना सकता है।',
-			'reports.zuro.none' => 'अभी कोई अध्याय अलग से नहीं दिखता। जब और उत्तर जाँचे जाएँगे, तब दोबारा देखने लायक अध्याय यहाँ दिखेगा।',
-			'reports.zuro.studentRead' => ({required Object name}) => '${name} पर Zuro की राय',
-			'reports.zuro.studentBody' => ({required Object name}) => '${name} पर Zuro की राय यहाँ आएगी: क्या अच्छा चल रहा है, किस अध्याय पर काम करना है, और उसके हिसाब से एक अभ्यास सेट।',
-			'reports.zuro.reading' => ({required Object name}) => 'Zuro ${name} की रिपोर्ट पढ़ रहा है…',
-			'reports.zuro.nextStep' => ({required Object text}) => 'आगे: ${text}',
-			'reports.zuro.openChat' => 'Zuro में खोलें',
-			'reports.zuro.unavailable' => 'Zuro अभी जवाब नहीं दे पाया। एक मिनट बाद फिर कोशिश करें।',
-			'reports.zuro.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
-			'reports.zuro.retry' => 'फिर कोशिश करें',
 			'shell.account.account' => 'खाता',
 			'shell.account.profile' => 'प्रोफ़ाइल और सेटिंग्स',
 			'shell.account.myProgress' => 'मेरी प्रगति',
@@ -10850,14 +11103,14 @@ extension on TranslationsHi {
 			'shell.notifications.tabs.all' => 'सब',
 			'shell.notifications.tabs.needsYou' => 'आपकी ज़रूरत',
 			'shell.notifications.tabs.toDo' => 'करना है',
-			'shell.notifications.tabs.fromZuro' => 'Zuro से',
-			'shell.notifications.tabs.fromPilo' => 'Pilo से',
+			'shell.notifications.tabs.fromFolio' => 'Folio से',
+			'shell.notifications.tabs.fromDoodle' => 'Doodle से',
 			'shell.notifications.groups.today' => 'आज',
 			'shell.notifications.groups.yesterday' => 'कल',
 			'shell.notifications.groups.earlier' => 'पहले',
 			'shell.notifications.retry' => 'फिर कोशिश करें',
-			'shell.notifications.emptyTeacher' => 'अभी आपकी ज़रूरत नहीं है। जब अंक तैयार होंगे या छात्र अटकेंगे, Zuro आपको बताएगा।',
-			'shell.notifications.emptyStudent' => 'कुछ नया नहीं। जब टीचर जवाब दें या अंक आएँ, Pilo आपको बताएगा।',
+			'shell.notifications.emptyTeacher' => 'अभी आपकी ज़रूरत नहीं है। जब अंक तैयार होंगे या छात्र अटकेंगे, Folio आपको बताएगा।',
+			'shell.notifications.emptyStudent' => 'कुछ नया नहीं। जब टीचर जवाब दें या अंक आएँ, Doodle आपको बताएगा।',
 			'shell.notifications.emptyTab' => 'यहाँ कुछ नहीं',
 			'shell.notifications.emptyTabBody' => 'इस सूची में अभी कुछ नहीं है।',
 			'shell.notifications.older' => 'पुरानी देखें',
@@ -10880,12 +11133,10 @@ extension on TranslationsHi {
 			'shell.notifications.actions.seeMarks' => 'अंक देखें',
 			'shell.notifications.actions.openWork' => 'खोलें',
 			'shell.notificationsHelp.back' => 'सूचनाओं पर वापस',
-			_ => null,
-		} ?? switch (path) {
 			'shell.notificationsHelp.teacherIntro' => 'हर तरह की सूचना का अपना रंग है, ताकि पढ़ने से पहले ही आप एक नज़र में समझ जाएँ कि वह क्या है।',
 			'shell.notificationsHelp.studentIntro' => 'हर तरह की सूचना का अपना रंग है, ताकि आप एक नज़र में समझ जाएँ।',
-			'shell.notificationsHelp.zuro' => 'Zuro',
-			'shell.notificationsHelp.zuroBody' => 'Zuro के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।',
+			'shell.notificationsHelp.folio' => 'Folio',
+			'shell.notificationsHelp.folioBody' => 'Folio के बनाए practice set और ड्राफ़्ट। देखने के लिए खोलें; कुछ भी अपने आप लागू नहीं होता।',
 			'shell.notificationsHelp.needsYou' => 'आपकी ज़रूरत',
 			'shell.notificationsHelp.needsYouBody' => 'छात्रों के डाउट और उनके फ़ॉलो-अप। ये \'आपकी ज़रूरत\' में रहते हैं।',
 			'shell.notificationsHelp.workIn' => 'जमा हुआ काम',
@@ -10894,8 +11145,8 @@ extension on TranslationsHi {
 			'shell.notificationsHelp.scheduleBody' => 'रिमाइंडर, आख़िरी तारीख़ें और भेजे गए अंक।',
 			'shell.notificationsHelp.activity' => 'कक्षा की गतिविधि',
 			'shell.notificationsHelp.activityBody' => 'पोस्ट, नए सदस्य और बाकी सब।',
-			'shell.notificationsHelp.pilo' => 'Pilo',
-			'shell.notificationsHelp.piloBody' => 'Pilo से अभ्यास और मदद। कभी टोका-टाकी नहीं।',
+			'shell.notificationsHelp.doodle' => 'Doodle',
+			'shell.notificationsHelp.doodleBody' => 'Doodle से अभ्यास और मदद। कभी टोका-टाकी नहीं।',
 			'shell.notificationsHelp.teachers' => 'टीचर',
 			'shell.notificationsHelp.teachersBody' => 'आपके डाउट के जवाब और नया होमवर्क।',
 			'shell.notificationsHelp.goodNews' => 'अच्छी ख़बर',
@@ -10977,8 +11228,8 @@ extension on TranslationsHi {
 			'student.classes.materials.emptyBody' => 'आपके शिक्षक के नोट्स, वीडियो और लिंक यहाँ दिखेंगे।',
 			'student.classes.materials.open' => 'खोलें',
 			'student.classes.materials.opening' => 'खुल रहा है…',
-			'student.classes.materials.askPilo' => 'इसके बारे में Pilo से पूछें',
-			'student.classes.materials.piloOff' => ({required Object title}) => 'Pilo अभी जुड़ा नहीं है, इसलिए वह ${title} समझा नहीं सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: उनसे सवाल में पूछें।',
+			'student.classes.materials.askDoodle' => 'इसके बारे में Doodle से पूछें',
+			'student.classes.materials.doodleOff' => ({required Object title}) => 'Doodle अभी जुड़ा नहीं है, इसलिए वह ${title} समझा नहीं सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: उनसे सवाल में पूछें।',
 			'student.classes.materials.kindFile' => 'फ़ाइल',
 			'student.classes.materials.kindPdf' => 'PDF',
 			'student.classes.materials.kindImage' => 'इमेज',
@@ -10998,7 +11249,7 @@ extension on TranslationsHi {
 			'student.classes.people.classmates' => 'सहपाठी',
 			'student.classes.people.noClassmates' => 'अभी कोई सहपाठी नहीं है।',
 			'student.classes.people.you' => '(आप)',
-			'student.classes.people.privacy' => 'सहपाठी आपका सिर्फ़ पहला नाम देखते हैं। आपके अंक और Pilo चैट निजी हैं।',
+			'student.classes.people.privacy' => 'सहपाठी आपका सिर्फ़ पहला नाम देखते हैं। आपके अंक और Doodle चैट निजी हैं।',
 			'student.classes.status.todo' => 'करना है',
 			'student.classes.status.started' => 'शुरू किया',
 			'student.classes.status.startedOf' => ({required Object total, required Object done}) => 'शुरू किया · ${total} में से ${done}',
@@ -11035,10 +11286,156 @@ extension on TranslationsHi {
 			'student.classes.waiting.one' => ({required Object title}) => '${title} आपका इंतज़ार कर रहा है।',
 			'student.classes.waiting.oneDue' => ({required Object title, required Object due}) => '${title} आपका इंतज़ार कर रहा है, ${due}।',
 			'student.classes.waiting.more' => ({required Object n}) => 'इसके बाद ${n} और हैं।',
+			'student.doodle.chats.empty' => 'अभी कोई चैट नहीं। आप Doodle से जो पूछेंगे, वह यहाँ दिखेगा।',
+			'student.doodle.chats.newChat' => 'नई चैट',
+			'student.doodle.chats.groups.today' => 'आज',
+			'student.doodle.chats.groups.yesterday' => 'बीता कल',
+			'student.doodle.chats.groups.earlier' => 'इससे पहले',
+			'student.doodle.chats.untitledVoice' => 'Doodle से बातचीत',
+			'student.doodle.chats.untitledChat' => 'Doodle से चैट',
+			'student.doodle.chats.talkWhen' => ({required Object when}) => 'बातचीत · ${when}',
+			'student.doodle.composer.close' => 'बंद करें',
+			'student.doodle.composer.addPhoto' => 'फ़ोटो जोड़ें',
+			'student.doodle.composer.hint' => 'Doodle से पूछें, किसी भी भाषा में',
+			'student.doodle.composer.talk' => 'बोलें',
+			'student.doodle.composer.footer' => 'Doodle संकेत देता है, जवाब नहीं। आपके शिक्षक को कुछ भी भेजने से पहले वह आपसे पूछता है।',
+			'student.doodle.composer.sendTip' => 'भेजें (Enter)',
+			'student.doodle.composer.send' => 'भेजें',
+			'student.doodle.connection.reply' => 'Doodle अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश यहाँ सेव है। अगर अभी अटक गए हैं, तो सवाल वाले हिस्से से अपने शिक्षक से पूछें।',
+			'student.doodle.connection.photo' => 'Doodle जुड़ने के बाद आपके हल का फ़ोटो पढ़ेगा। अभी बस लिख दें कि आप कहाँ अटके, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।',
+			'student.doodle.connection.voice' => 'Doodle से बात करना तब काम करेगा जब Doodle जुड़ जाएगा। अभी अपना सवाल लिख दें, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।',
+			'student.doodle.connection.sets' => 'Doodle जुड़ने पर आपके कटे अंकों से अभ्यास सेट बना सकेगा।',
+			'student.doodle.connection.question' => 'Doodle अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश सेव है। आप चाहें तो अपने शिक्षक से पूछ सकते हैं।',
+			'student.doodle.connection.voicePane' => 'Doodle की आवाज़ अभी जुड़ी नहीं है, इसलिए वह सुन या बोल नहीं सकता। अपने सवाल सेव करने के लिए चैट इस्तेमाल करें, या अपने शिक्षक से पूछें।',
+			'student.doodle.conversation.opening' => 'आपकी चैट खुल रही है…',
+			'student.doodle.conversation.hints' => 'संकेत, जवाब नहीं',
+			'student.doodle.conversation.goToQuestion' => 'प्रश्न पर जाएँ',
+			'student.doodle.conversation.talkInstead' => 'बोलकर पूछें',
+			'student.doodle.conversation.helloTitle' => 'आज हम क्या सीख रहे हैं?',
+			'student.doodle.conversation.helloTitleName' => ({required Object name}) => '${name}, आज हम क्या सीख रहे हैं?',
+			'student.doodle.conversation.helloSub' => 'अपने होमवर्क, किसी अध्याय या जो गलत हो गया, उसके बारे में पूछें।',
+			'student.doodle.conversation.empty' => 'इस चैट में अभी कुछ नहीं है। नीचे Doodle से पूछें।',
+			'student.doodle.conversation.hint' => ({required Object hint}) => 'संकेत ${hint}',
+			'student.doodle.conversation.thinking' => 'Doodle सोच रहा है',
+			'student.doodle.errors.chats' => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.thread' => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.chatMissing' => 'यह चैट अब यहाँ नहीं है।',
+			'student.doodle.errors.send' => 'आपका संदेश भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.context' => 'आपके अभ्यास सेट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.question' => 'यह प्रश्न लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.questionMissing' => 'यह प्रश्न अब यहाँ नहीं है।',
+			'student.doodle.errors.sendFailed' => 'यह भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.doubt' => 'इसे आपके शिक्षक को भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.photo' => 'फ़ोटो जोड़ नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.errors.writeQuestion' => 'लिखें कि आप क्या पूछना चाहते हैं।',
+			'student.doodle.escalation.sent' => 'आपके शिक्षक को भेज दिया',
+			'student.doodle.escalation.canHelp' => 'आपके शिक्षक इसमें मदद कर सकते हैं',
+			'student.doodle.escalation.sending' => 'भेज रहे हैं…',
+			'student.doodle.escalation.sendMine' => 'मेरे शिक्षक को भेजें',
+			'student.doodle.escalation.askDoubts' => 'सवाल में पूछें',
+			'student.doodle.escalation.notNow' => 'अभी नहीं',
+			'student.doodle.escalation.failed' => 'भेज नहीं सके। फिर से कोशिश करें।',
+			'student.doodle.escalation.openDoubts' => 'मेरे सवाल खोलें',
+			'student.doodle.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रश्न', other: '${n} प्रश्न', ), 
+			'student.doodle.format.afterDoubt' => 'आपके सवाल के बाद',
+			'student.doodle.format.handedIn' => 'जमा किया',
+			'student.doodle.page.chatsTitle' => 'आपकी चैट',
+			'student.doodle.page.chatsSub' => 'लिखकर और बोलकर की गईं, और हर एक का नतीजा',
+			'student.doodle.page.sideTitle' => 'अभ्यास और Doodle',
+			'student.doodle.page.sideSub' => 'अभ्यास सेट, आज का आपका समय और Doodle कैसे काम करता है',
+			'student.doodle.page.sideButton' => 'अभ्यास सेट और Doodle कैसे काम करता है',
+			'student.doodle.question.chat.askAbout' => 'इस प्रश्न के बारे में Doodle से पूछें।',
+			'student.doodle.question.chat.hintsNot' => 'Doodle संकेत देता है, जवाब नहीं।',
+			'student.doodle.question.chat.thinking' => 'Doodle सोच रहा है',
+			'student.doodle.question.chat.canHelp' => ({required Object teacher}) => '${teacher} इसमें मदद कर सकते हैं',
+			'student.doodle.question.chat.canHelpYours' => 'आपके शिक्षक इसमें मदद कर सकते हैं',
+			'student.doodle.question.chat.ask' => ({required Object teacher}) => '${teacher} से पूछें',
+			'student.doodle.question.chat.askYours' => 'अपने शिक्षक से पूछें',
+			'student.doodle.question.chat.notNow' => 'अभी नहीं',
+			'student.doodle.question.chat.hint' => ({required Object hint}) => 'संकेत ${hint}',
+			'student.doodle.question.chat.input' => 'Doodle से पूछें…',
+			'student.doodle.question.chat.sendToDoodle' => 'Doodle को भेजें',
+			'student.doodle.question.chat.quick.hint' => 'एक और संकेत',
+			'student.doodle.question.chat.quick.why' => 'ऐसा क्यों?',
+			'student.doodle.question.chat.quick.ask' => 'शिक्षक से पूछना है',
+			'student.doodle.question.handoff.yourQuestion' => 'आपका प्रश्न',
+			'student.doodle.question.handoff.ask' => ({required Object teacher}) => 'आप ${teacher} से क्या पूछना चाहते हैं?',
+			'student.doodle.question.handoff.askYours' => 'आप अपने शिक्षक से क्या पूछना चाहते हैं?',
+			'student.doodle.question.handoff.doodleAdds' => 'Doodle जोड़ता है',
+			'student.doodle.question.handoff.share' => 'इस प्रश्न के लिए Doodle के साथ मेरी चैट साझा करें',
+			'student.doodle.question.handoff.nothingToShare' => 'अभी साझा करने को कुछ नहीं।',
+			'student.doodle.question.handoff.sendTo' => ({required Object teacher}) => '${teacher} को भेजें',
+			'student.doodle.question.handoff.sendToYours' => 'अपने शिक्षक को भेजें',
+			'student.doodle.question.handoff.sending' => 'भेज रहे हैं…',
+			'student.doodle.question.handoff.notNow' => 'अभी नहीं',
+			'student.doodle.question.handoff.replied' => ({required Object teacher}) => '${teacher} ने जवाब दिया है। नीचे पढ़ें।',
+			'student.doodle.question.handoff.repliedYours' => 'आपके शिक्षक ने जवाब दिया है। नीचे पढ़ें।',
+			'student.doodle.question.handoff.sent' => ({required Object teacher}) => '${teacher} को भेज दिया गया। उनका जवाब यहाँ दिखेगा।',
+			'student.doodle.question.handoff.sentYours' => 'आपके शिक्षक को भेज दिया गया। उनका जवाब यहाँ दिखेगा।',
+			'student.doodle.question.handoff.tryNext' => 'तब तक अगला प्रश्न आज़माएँ',
+			'student.doodle.question.note.answerSoFar' => ({required Object summary}) => 'अब तक का उत्तर: ${summary}',
+			'student.doodle.question.note.photo' => 'हल के फ़ोटो के साथ',
+			'student.doodle.question.note.hints' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'Doodle से ${n} संकेत मिला', other: 'Doodle से ${n} संकेत मिले', ), 
+			'student.doodle.question.page.opening' => 'प्रश्न खुल रहा है…',
+			'student.doodle.question.page.hints' => 'संकेत, जवाब नहीं',
+			'student.doodle.question.page.tapTalk' => 'माइक टैप करें और बोलें',
+			'student.doodle.question.page.chatTab' => 'चैट',
+			'student.doodle.question.page.voiceTab' => 'आवाज़',
+			'student.doodle.question.side.back' => 'काम पर वापस',
+			'student.doodle.question.side.readOnly' => ({required Object teacher}) => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Doodle और ${teacher} फिर भी इसे समझने में आपकी मदद कर सकते हैं।',
+			'student.doodle.question.side.readOnlyYours' => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Doodle और आपके शिक्षक फिर भी इसे समझने में आपकी मदद कर सकते हैं।',
+			'student.doodle.question.side.check' => 'जाँचें',
+			'student.doodle.question.side.saved' => 'सेव हो गया। Doodle के जुड़ने पर वह इसे जाँचेगा।',
+			'student.doodle.question.side.saveFailed' => 'आपका उत्तर सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+			'student.doodle.question.side.working' => 'आपका हल',
+			'student.doodle.question.side.workingAsked' => ({required Object teacher}) => '${teacher} ने इसमें आपका हल माँगा है। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।',
+			'student.doodle.question.side.workingAskedYours' => 'आपके शिक्षक ने इसमें आपका हल माँगा है। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।',
+			'student.doodle.question.side.workingOptional' => ({required Object teacher}) => 'वैकल्पिक। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो ${teacher} भी उसे देख सकते हैं।',
+			'student.doodle.question.side.workingOptionalYours' => 'वैकल्पिक। Doodle उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो आपके शिक्षक भी उसे देख सकते हैं।',
+			'student.doodle.question.side.noPhoto' => 'आपके हल का कोई फ़ोटो नहीं।',
+			'student.doodle.question.side.step' => ({required Object number}) => 'प्रश्न ${number}',
+			_ => null,
+		} ?? switch (path) {
+			'student.doodle.question.side.stepDone' => ', पूरा हुआ',
+			'student.doodle.question.side.stepCurrent' => ', अभी यही',
+			'student.doodle.question.side.yourTeacher' => 'आपके शिक्षक',
+			'student.doodle.question.voice.title' => 'Doodle के साथ बोलकर समझें',
+			'student.doodle.question.voice.body' => 'किसी भी भाषा में। Doodle आपका हल पढ़ता है, एक बार में एक संकेत देता है, और कुछ भी जमा होने से पहले आपका उत्तर आपको पढ़कर सुनाता है।',
+			'student.doodle.question.voice.useChat' => 'इसके बजाय चैट इस्तेमाल करें',
+			'student.doodle.question.voice.tried' => 'Doodle अभी सुन नहीं सकता। कुछ भी रिकॉर्ड या भेजा नहीं गया।',
+			'student.doodle.question.voice.prompt' => 'बोलने के लिए टैप करें, किसी भी भाषा में। आपकी हाँ के बिना कुछ जमा नहीं होता।',
+			'student.doodle.question.voice.mic' => 'Doodle से बात करें',
+			'student.doodle.side.setsTitle' => 'अभ्यास सेट',
+			'student.doodle.side.setsSub' => 'आपके शिक्षकों की ओर से, आपके लिए भेजे गए।',
+			'student.doodle.side.setsEmpty' => 'अभी आपके शिक्षकों की ओर से कोई अभ्यास सेट नहीं है।',
+			'student.doodle.side.today' => 'आज',
+			'student.doodle.side.notTracked' => 'अभी गिना नहीं जाता',
+			'student.doodle.side.todayHelp' => 'Doodle के जुड़ते ही यहाँ आपके स्कूल की रोज़ की सीमा के मुकाबले Doodle के साथ आपके मिनट दिखेंगे।',
+			'student.doodle.side.how' => 'Doodle कैसे काम करता है',
+			'student.doodle.side.rules.0' => 'होमवर्क में Doodle संकेत देता है और सवाल पूछता है। वह जवाब नहीं देता।',
+			'student.doodle.side.rules.1' => 'टेस्ट में अगर आपके शिक्षक कहें, तो Doodle बंद रहता है।',
+			'student.doodle.side.rules.2' => 'जब संकेत काफ़ी नहीं होते, तो Doodle आपका सवाल आपके शिक्षक तक पहुँचाने की पेशकश करता है। आपकी हाँ के बिना कुछ नहीं जाता।',
+			'student.doodle.side.rules.3' => 'आपकी चैट निजी हैं। कोई शिक्षक उन्हें तभी देखते हैं जब आप किसी सवाल के साथ उन्हें साझा करें।',
+			'student.doodle.side.from' => ({required Object teacher}) => '${teacher} की ओर से',
+			'student.doodle.side.fromYours' => 'आपके शिक्षक की ओर से',
+			'student.doodle.side.resume' => 'जारी रखें',
+			'student.doodle.side.start' => 'शुरू करें',
+			'student.doodle.suggestions.lostTitle' => ({required Object title}) => '${title} में जो अंक कटे, उन्हें देखें',
+			'student.doodle.suggestions.lostDetail' => ({required Object total, required Object score}) => 'आपको ${total} में से ${score} मिले',
+			'student.doodle.suggestions.lostPrompt' => ({required Object title}) => '${title} में जो अंक कटे, उन्हें समझने में मेरी मदद कीजिए।',
+			'student.doodle.suggestions.reviseTitle' => ({required Object title}) => '${title} की दोहराई करें',
+			'student.doodle.suggestions.revisePrompt' => ({required Object title}) => '${title} की दोहराई में मेरी मदद कीजिए।',
+			'student.doodle.suggestions.finishTitle' => ({required Object title}) => '${title} पूरा करने में मदद करें',
+			'student.doodle.suggestions.startTitle' => ({required Object title}) => '${title} शुरू करने में मदद करें',
+			'student.doodle.suggestions.finishPrompt' => ({required Object title}) => '${title} पूरा करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।',
+			'student.doodle.suggestions.startPrompt' => ({required Object title}) => '${title} शुरू करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।',
+			'student.doodle.suggestions.explainTitle' => 'कक्षा की कोई बात समझाएँ',
+			'student.doodle.suggestions.explainDetail' => 'कोई भी अध्याय, आपकी भाषा में',
+			'student.doodle.suggestions.explainPrompt' => 'क्या आप कक्षा की यह बात आसान शब्दों में समझा सकते हैं: ',
 			'student.doubts.actions.thanks' => 'धन्यवाद, समझ आ गया',
 			'student.doubts.actions.saving' => 'सेव हो रहा है…',
 			'student.doubts.actions.stillConfused' => 'अब भी उलझन है',
-			'student.doubts.actions.tryAgain' => 'Pilo के साथ फिर से करके देखें',
+			'student.doubts.actions.tryAgain' => 'Doodle के साथ फिर से करके देखें',
 			'student.doubts.actions.addDetail' => ({required Object teacher}) => '${teacher} के लिए और जानकारी जोड़ें',
 			'student.doubts.actions.addDetailYours' => 'आपके शिक्षक के लिए और जानकारी जोड़ें',
 			'student.doubts.actions.reply' => ({required Object teacher}) => '${teacher} को जवाब दें',
@@ -11058,10 +11455,10 @@ extension on TranslationsHi {
 			'student.doubts.list.solvedTab' => 'सुलझे',
 			'student.doubts.list.loading' => 'आपके सवाल लोड हो रहे हैं…',
 			'student.doubts.list.openTitle' => 'कुछ भी खुला नहीं',
-			'student.doubts.list.openBody' => 'जब Pilo कोई सवाल आपके शिक्षक को भेजता है, तो वह उनके जवाब के साथ यहाँ दिखता है।',
+			'student.doubts.list.openBody' => 'जब Doodle कोई सवाल आपके शिक्षक को भेजता है, तो वह उनके जवाब के साथ यहाँ दिखता है।',
 			'student.doubts.list.solvedTitle' => 'अभी कुछ सुलझा नहीं',
 			'student.doubts.list.solvedBody' => 'जिन सवालों को आप सुलझा हुआ चिह्नित करेंगे, वे यहाँ आ जाएँगे।',
-			'student.doubts.list.foot' => 'पहले Pilo से पूछें। अगर संकेत काफ़ी न हों, तो Pilo आपका सवाल आगे भेजने की पेशकश करता है, इस जानकारी के साथ कि आप कहाँ अटके। इसे सिर्फ़ वही शिक्षक देखते हैं।',
+			'student.doubts.list.foot' => 'पहले Doodle से पूछें। अगर संकेत काफ़ी न हों, तो Doodle आपका सवाल आगे भेजने की पेशकश करता है, इस जानकारी के साथ कि आप कहाँ अटके। इसे सिर्फ़ वही शिक्षक देखते हैं।',
 			'student.doubts.notes.waiting' => ({required Object teacher}) => '${teacher} के जवाब का इंतज़ार है। जवाब आते ही आपको सूचना मिलेगी।',
 			'student.doubts.notes.waitingYours' => 'आपके शिक्षक के जवाब का इंतज़ार है। जवाब आते ही आपको सूचना मिलेगी।',
 			'student.doubts.notes.sent' => ({required Object teacher}) => '${teacher} को भेज दिया गया। जवाब आते ही आपको सूचना मिलेगी।',
@@ -11069,8 +11466,8 @@ extension on TranslationsHi {
 			'student.doubts.notes.inClass' => ({required Object teacher}) => '${teacher} इसे कक्षा में समझाएँगे।',
 			'student.doubts.notes.inClassYours' => 'आपके शिक्षक इसे कक्षा में समझाएँगे।',
 			'student.doubts.page.title' => 'मेरे सवाल',
-			'student.doubts.page.subtitle' => 'Pilo ने आपके शिक्षकों को जो सवाल भेजे, और उनके जवाब।',
-			'student.doubts.page.askPilo' => 'पहले Pilo से पूछें',
+			'student.doubts.page.subtitle' => 'Doodle ने आपके शिक्षकों को जो सवाल भेजे, और उनके जवाब।',
+			'student.doubts.page.askDoodle' => 'पहले Doodle से पूछें',
 			'student.doubts.status.waiting' => 'इंतज़ार में',
 			'student.doubts.status.answered' => 'जवाब मिला',
 			'student.doubts.status.inClass' => 'कक्षा में',
@@ -11082,12 +11479,12 @@ extension on TranslationsHi {
 			'student.doubts.thread.theQuestion' => 'प्रश्न',
 			'student.doubts.thread.opening' => 'सवाल खुल रहा है…',
 			'student.doubts.thread.noneTitle' => 'कोई सवाल खुला नहीं',
-			'student.doubts.thread.noneBody' => 'कहीं अटक गए? पहले Pilo से पूछें। अगर संकेत काफ़ी न हों, तो Pilo उसे आपके शिक्षक तक पहुँचा सकता है।',
+			'student.doubts.thread.noneBody' => 'कहीं अटक गए? पहले Doodle से पूछें। अगर संकेत काफ़ी न हों, तो Doodle उसे आपके शिक्षक तक पहुँचा सकता है।',
 			'student.doubts.thread.nonePick' => 'जवाब देखने के लिए सूची में से एक चुनें।',
-			'student.doubts.thread.openChat' => 'Pilo के साथ अपनी चैट खोलें',
+			'student.doubts.thread.openChat' => 'Doodle के साथ अपनी चैट खोलें',
 			'student.doubts.thread.sending' => 'भेज रहे हैं…',
-			'student.doubts.thread.piloAdded' => ({required Object teacher}) => ' ने ${teacher} के लिए जोड़ा',
-			'student.doubts.thread.piloAddedYours' => ' ने आपके शिक्षक के लिए जोड़ा',
+			'student.doubts.thread.doodleAdded' => ({required Object teacher}) => ' ने ${teacher} के लिए जोड़ा',
+			'student.doubts.thread.doodleAddedYours' => ' ने आपके शिक्षक के लिए जोड़ा',
 			'student.doubts.toasts.sent' => ({required Object teacher}) => '${teacher} को भेज दिया',
 			'student.doubts.toasts.sentYours' => 'आपके शिक्षक को भेज दिया',
 			'student.doubts.toasts.solved' => 'सुलझा हुआ चिह्नित किया',
@@ -11096,7 +11493,7 @@ extension on TranslationsHi {
 			'student.doubts.where.aboutMarkOf' => ({required Object base}) => '${base} · अंक के बारे में',
 			'student.doubts.where.moreTime' => 'ज़्यादा समय माँगा',
 			'student.doubts.where.moreTimeFor' => ({required Object title}) => '${title} के लिए ज़्यादा समय',
-			'student.doubts.where.fromPilo' => 'Pilo के साथ चैट से',
+			'student.doubts.where.fromDoodle' => 'Doodle के साथ चैट से',
 			'student.doubts.where.notHomework' => 'होमवर्क से नहीं',
 			'student.doubts.where.todayAt' => ({required Object time}) => 'आज, ${time}',
 			'student.doubts.where.yesterday' => 'बीता कल',
@@ -11137,9 +11534,9 @@ extension on TranslationsHi {
 			'student.homework.detail.notes.yourTeacherCap' => 'आपके शिक्षक',
 			'student.homework.detail.notes.from' => ({required Object teacher}) => '${teacher} की ओर से',
 			'student.homework.detail.notes.noteFrom' => ({required Object teacher}) => '${teacher} का नोट',
-			'student.homework.detail.notes.piloOn' => 'इसमें Pilo संकेत देकर मदद कर सकता है। वह उत्तर नहीं देता।',
-			'student.homework.detail.notes.piloOffTest' => 'इस टेस्ट में Pilo बंद है।',
-			'student.homework.detail.notes.piloOff' => 'इसमें Pilo बंद है।',
+			'student.homework.detail.notes.doodleOn' => 'इसमें Doodle संकेत देकर मदद कर सकता है। वह उत्तर नहीं देता।',
+			'student.homework.detail.notes.doodleOffTest' => 'इस टेस्ट में Doodle बंद है।',
+			'student.homework.detail.notes.doodleOff' => 'इसमें Doodle बंद है।',
 			'student.homework.empty.todoTitle' => 'अभी करने के लिए कुछ नहीं है।',
 			'student.homework.empty.todoBody' => 'आपके शिक्षकों का नया होमवर्क यहीं दिखेगा।',
 			'student.homework.empty.doneTitle' => 'अभी तक कुछ जमा नहीं हुआ है।',
@@ -11180,157 +11577,13 @@ extension on TranslationsHi {
 			'student.homework.week.label.dayToday' => ({required Object date, required Object what}) => '${date}, आज: ${what}',
 			'student.homework.week.label.nothing' => 'कुछ जमा नहीं करना',
 			'student.homework.week.label.some' => ({required Object count, required Object names}) => '${count} जमा करने हैं: ${names}',
-			'student.pilo.chats.empty' => 'अभी कोई चैट नहीं। आप Pilo से जो पूछेंगे, वह यहाँ दिखेगा।',
-			'student.pilo.chats.newChat' => 'नई चैट',
-			'student.pilo.chats.groups.today' => 'आज',
-			'student.pilo.chats.groups.yesterday' => 'बीता कल',
-			'student.pilo.chats.groups.earlier' => 'इससे पहले',
-			'student.pilo.chats.untitledVoice' => 'Pilo से बातचीत',
-			'student.pilo.chats.untitledChat' => 'Pilo से चैट',
-			'student.pilo.chats.talkWhen' => ({required Object when}) => 'बातचीत · ${when}',
-			'student.pilo.composer.close' => 'बंद करें',
-			'student.pilo.composer.addPhoto' => 'फ़ोटो जोड़ें',
-			'student.pilo.composer.hint' => 'Pilo से पूछें, किसी भी भाषा में',
-			'student.pilo.composer.talk' => 'बोलें',
-			'student.pilo.composer.footer' => 'Pilo संकेत देता है, जवाब नहीं। आपके शिक्षक को कुछ भी भेजने से पहले वह आपसे पूछता है।',
-			'student.pilo.composer.sendTip' => 'भेजें (Enter)',
-			'student.pilo.composer.send' => 'भेजें',
-			'student.pilo.connection.reply' => 'Pilo अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश यहाँ सेव है। अगर अभी अटक गए हैं, तो सवाल वाले हिस्से से अपने शिक्षक से पूछें।',
-			'student.pilo.connection.photo' => 'Pilo जुड़ने के बाद आपके हल का फ़ोटो पढ़ेगा। अभी बस लिख दें कि आप कहाँ अटके, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।',
-			'student.pilo.connection.voice' => 'Pilo से बात करना तब काम करेगा जब Pilo जुड़ जाएगा। अभी अपना सवाल लिख दें, या सवाल वाले हिस्से से अपने शिक्षक से पूछें।',
-			'student.pilo.connection.sets' => 'Pilo जुड़ने पर आपके कटे अंकों से अभ्यास सेट बना सकेगा।',
-			'student.pilo.connection.question' => 'Pilo अभी जुड़ा नहीं है, इसलिए वह जवाब नहीं दे सकता। आपका संदेश सेव है। आप चाहें तो अपने शिक्षक से पूछ सकते हैं।',
-			'student.pilo.connection.voicePane' => 'Pilo की आवाज़ अभी जुड़ी नहीं है, इसलिए वह सुन या बोल नहीं सकता। अपने सवाल सेव करने के लिए चैट इस्तेमाल करें, या अपने शिक्षक से पूछें।',
-			'student.pilo.conversation.opening' => 'आपकी चैट खुल रही है…',
-			'student.pilo.conversation.hints' => 'संकेत, जवाब नहीं',
-			'student.pilo.conversation.goToQuestion' => 'प्रश्न पर जाएँ',
-			'student.pilo.conversation.talkInstead' => 'बोलकर पूछें',
-			'student.pilo.conversation.helloTitle' => 'आज हम क्या सीख रहे हैं?',
-			'student.pilo.conversation.helloTitleName' => ({required Object name}) => '${name}, आज हम क्या सीख रहे हैं?',
-			'student.pilo.conversation.helloSub' => 'अपने होमवर्क, किसी अध्याय या जो गलत हो गया, उसके बारे में पूछें।',
-			'student.pilo.conversation.empty' => 'इस चैट में अभी कुछ नहीं है। नीचे Pilo से पूछें।',
-			'student.pilo.conversation.hint' => ({required Object hint}) => 'संकेत ${hint}',
-			'student.pilo.conversation.thinking' => 'Pilo सोच रहा है',
-			'student.pilo.errors.chats' => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.thread' => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.chatMissing' => 'यह चैट अब यहाँ नहीं है।',
-			'student.pilo.errors.send' => 'आपका संदेश भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.context' => 'आपके अभ्यास सेट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.question' => 'यह प्रश्न लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.questionMissing' => 'यह प्रश्न अब यहाँ नहीं है।',
-			'student.pilo.errors.sendFailed' => 'यह भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.doubt' => 'इसे आपके शिक्षक को भेज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.photo' => 'फ़ोटो जोड़ नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.errors.writeQuestion' => 'लिखें कि आप क्या पूछना चाहते हैं।',
-			'student.pilo.escalation.sent' => 'आपके शिक्षक को भेज दिया',
-			'student.pilo.escalation.canHelp' => 'आपके शिक्षक इसमें मदद कर सकते हैं',
-			'student.pilo.escalation.sending' => 'भेज रहे हैं…',
-			'student.pilo.escalation.sendMine' => 'मेरे शिक्षक को भेजें',
-			'student.pilo.escalation.askDoubts' => 'सवाल में पूछें',
-			'student.pilo.escalation.notNow' => 'अभी नहीं',
-			'student.pilo.escalation.failed' => 'भेज नहीं सके। फिर से कोशिश करें।',
-			'student.pilo.escalation.openDoubts' => 'मेरे सवाल खोलें',
-			'student.pilo.format.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रश्न', other: '${n} प्रश्न', ), 
-			'student.pilo.format.afterDoubt' => 'आपके सवाल के बाद',
-			'student.pilo.format.handedIn' => 'जमा किया',
-			'student.pilo.page.chatsTitle' => 'आपकी चैट',
-			'student.pilo.page.chatsSub' => 'लिखकर और बोलकर की गईं, और हर एक का नतीजा',
-			'student.pilo.page.sideTitle' => 'अभ्यास और Pilo',
-			'student.pilo.page.sideSub' => 'अभ्यास सेट, आज का आपका समय और Pilo कैसे काम करता है',
-			'student.pilo.page.sideButton' => 'अभ्यास सेट और Pilo कैसे काम करता है',
-			'student.pilo.question.chat.askAbout' => 'इस प्रश्न के बारे में Pilo से पूछें।',
-			'student.pilo.question.chat.hintsNot' => 'Pilo संकेत देता है, जवाब नहीं।',
-			'student.pilo.question.chat.thinking' => 'Pilo सोच रहा है',
-			'student.pilo.question.chat.canHelp' => ({required Object teacher}) => '${teacher} इसमें मदद कर सकते हैं',
-			'student.pilo.question.chat.canHelpYours' => 'आपके शिक्षक इसमें मदद कर सकते हैं',
-			'student.pilo.question.chat.ask' => ({required Object teacher}) => '${teacher} से पूछें',
-			'student.pilo.question.chat.askYours' => 'अपने शिक्षक से पूछें',
-			'student.pilo.question.chat.notNow' => 'अभी नहीं',
-			'student.pilo.question.chat.hint' => ({required Object hint}) => 'संकेत ${hint}',
-			'student.pilo.question.chat.input' => 'Pilo से पूछें…',
-			'student.pilo.question.chat.sendToPilo' => 'Pilo को भेजें',
-			'student.pilo.question.chat.quick.hint' => 'एक और संकेत',
-			'student.pilo.question.chat.quick.why' => 'ऐसा क्यों?',
-			'student.pilo.question.chat.quick.ask' => 'शिक्षक से पूछना है',
-			'student.pilo.question.handoff.yourQuestion' => 'आपका प्रश्न',
-			'student.pilo.question.handoff.ask' => ({required Object teacher}) => 'आप ${teacher} से क्या पूछना चाहते हैं?',
-			'student.pilo.question.handoff.askYours' => 'आप अपने शिक्षक से क्या पूछना चाहते हैं?',
-			'student.pilo.question.handoff.piloAdds' => 'Pilo जोड़ता है',
-			'student.pilo.question.handoff.share' => 'इस प्रश्न के लिए Pilo के साथ मेरी चैट साझा करें',
-			'student.pilo.question.handoff.nothingToShare' => 'अभी साझा करने को कुछ नहीं।',
-			'student.pilo.question.handoff.sendTo' => ({required Object teacher}) => '${teacher} को भेजें',
-			'student.pilo.question.handoff.sendToYours' => 'अपने शिक्षक को भेजें',
-			'student.pilo.question.handoff.sending' => 'भेज रहे हैं…',
-			'student.pilo.question.handoff.notNow' => 'अभी नहीं',
-			'student.pilo.question.handoff.replied' => ({required Object teacher}) => '${teacher} ने जवाब दिया है। नीचे पढ़ें।',
-			'student.pilo.question.handoff.repliedYours' => 'आपके शिक्षक ने जवाब दिया है। नीचे पढ़ें।',
-			'student.pilo.question.handoff.sent' => ({required Object teacher}) => '${teacher} को भेज दिया गया। उनका जवाब यहाँ दिखेगा।',
-			'student.pilo.question.handoff.sentYours' => 'आपके शिक्षक को भेज दिया गया। उनका जवाब यहाँ दिखेगा।',
-			'student.pilo.question.handoff.tryNext' => 'तब तक अगला प्रश्न आज़माएँ',
-			'student.pilo.question.note.answerSoFar' => ({required Object summary}) => 'अब तक का उत्तर: ${summary}',
-			'student.pilo.question.note.photo' => 'हल के फ़ोटो के साथ',
-			'student.pilo.question.note.hints' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'Pilo से ${n} संकेत मिला', other: 'Pilo से ${n} संकेत मिले', ), 
-			'student.pilo.question.page.opening' => 'प्रश्न खुल रहा है…',
-			'student.pilo.question.page.hints' => 'संकेत, जवाब नहीं',
-			'student.pilo.question.page.tapTalk' => 'माइक टैप करें और बोलें',
-			'student.pilo.question.page.chatTab' => 'चैट',
-			'student.pilo.question.page.voiceTab' => 'आवाज़',
-			'student.pilo.question.side.back' => 'काम पर वापस',
-			'student.pilo.question.side.readOnly' => ({required Object teacher}) => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Pilo और ${teacher} फिर भी इसे समझने में आपकी मदद कर सकते हैं।',
-			'student.pilo.question.side.readOnlyYours' => 'जमा हो चुका है, इसलिए यह उत्तर वैसा ही रहेगा। Pilo और आपके शिक्षक फिर भी इसे समझने में आपकी मदद कर सकते हैं।',
-			'student.pilo.question.side.check' => 'जाँचें',
-			'student.pilo.question.side.saved' => 'सेव हो गया। Pilo के जुड़ने पर वह इसे जाँचेगा।',
-			'student.pilo.question.side.saveFailed' => 'आपका उत्तर सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'student.pilo.question.side.working' => 'आपका हल',
-			'student.pilo.question.side.workingAsked' => ({required Object teacher}) => '${teacher} ने इसमें आपका हल माँगा है। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।',
-			'student.pilo.question.side.workingAskedYours' => 'आपके शिक्षक ने इसमें आपका हल माँगा है। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं।',
-			'student.pilo.question.side.workingOptional' => ({required Object teacher}) => 'वैकल्पिक। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो ${teacher} भी उसे देख सकते हैं।',
-			'student.pilo.question.side.workingOptionalYours' => 'वैकल्पिक। Pilo उसे पढ़कर देखता है कि आप कहाँ तक पहुँचे हैं, और आप चाहें तो आपके शिक्षक भी उसे देख सकते हैं।',
-			'student.pilo.question.side.noPhoto' => 'आपके हल का कोई फ़ोटो नहीं।',
-			'student.pilo.question.side.step' => ({required Object number}) => 'प्रश्न ${number}',
-			'student.pilo.question.side.stepDone' => ', पूरा हुआ',
-			'student.pilo.question.side.stepCurrent' => ', अभी यही',
-			'student.pilo.question.side.yourTeacher' => 'आपके शिक्षक',
-			'student.pilo.question.voice.title' => 'Pilo के साथ बोलकर समझें',
-			'student.pilo.question.voice.body' => 'किसी भी भाषा में। Pilo आपका हल पढ़ता है, एक बार में एक संकेत देता है, और कुछ भी जमा होने से पहले आपका उत्तर आपको पढ़कर सुनाता है।',
-			'student.pilo.question.voice.useChat' => 'इसके बजाय चैट इस्तेमाल करें',
-			'student.pilo.question.voice.tried' => 'Pilo अभी सुन नहीं सकता। कुछ भी रिकॉर्ड या भेजा नहीं गया।',
-			'student.pilo.question.voice.prompt' => 'बोलने के लिए टैप करें, किसी भी भाषा में। आपकी हाँ के बिना कुछ जमा नहीं होता।',
-			'student.pilo.question.voice.mic' => 'Pilo से बात करें',
-			'student.pilo.side.setsTitle' => 'अभ्यास सेट',
-			'student.pilo.side.setsSub' => 'आपके शिक्षकों की ओर से, आपके लिए भेजे गए।',
-			'student.pilo.side.setsEmpty' => 'अभी आपके शिक्षकों की ओर से कोई अभ्यास सेट नहीं है।',
-			'student.pilo.side.today' => 'आज',
-			'student.pilo.side.notTracked' => 'अभी गिना नहीं जाता',
-			'student.pilo.side.todayHelp' => 'Pilo के जुड़ते ही यहाँ आपके स्कूल की रोज़ की सीमा के मुकाबले Pilo के साथ आपके मिनट दिखेंगे।',
-			'student.pilo.side.how' => 'Pilo कैसे काम करता है',
-			'student.pilo.side.rules.0' => 'होमवर्क में Pilo संकेत देता है और सवाल पूछता है। वह जवाब नहीं देता।',
-			'student.pilo.side.rules.1' => 'टेस्ट में अगर आपके शिक्षक कहें, तो Pilo बंद रहता है।',
-			'student.pilo.side.rules.2' => 'जब संकेत काफ़ी नहीं होते, तो Pilo आपका सवाल आपके शिक्षक तक पहुँचाने की पेशकश करता है। आपकी हाँ के बिना कुछ नहीं जाता।',
-			'student.pilo.side.rules.3' => 'आपकी चैट निजी हैं। कोई शिक्षक उन्हें तभी देखते हैं जब आप किसी सवाल के साथ उन्हें साझा करें।',
-			'student.pilo.side.from' => ({required Object teacher}) => '${teacher} की ओर से',
-			'student.pilo.side.fromYours' => 'आपके शिक्षक की ओर से',
-			'student.pilo.side.resume' => 'जारी रखें',
-			'student.pilo.side.start' => 'शुरू करें',
-			'student.pilo.suggestions.lostTitle' => ({required Object title}) => '${title} में जो अंक कटे, उन्हें देखें',
-			'student.pilo.suggestions.lostDetail' => ({required Object total, required Object score}) => 'आपको ${total} में से ${score} मिले',
-			'student.pilo.suggestions.lostPrompt' => ({required Object title}) => '${title} में जो अंक कटे, उन्हें समझने में मेरी मदद कीजिए।',
-			'student.pilo.suggestions.reviseTitle' => ({required Object title}) => '${title} की दोहराई करें',
-			'student.pilo.suggestions.revisePrompt' => ({required Object title}) => '${title} की दोहराई में मेरी मदद कीजिए।',
-			'student.pilo.suggestions.finishTitle' => ({required Object title}) => '${title} पूरा करने में मदद करें',
-			'student.pilo.suggestions.startTitle' => ({required Object title}) => '${title} शुरू करने में मदद करें',
-			'student.pilo.suggestions.finishPrompt' => ({required Object title}) => '${title} पूरा करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।',
-			'student.pilo.suggestions.startPrompt' => ({required Object title}) => '${title} शुरू करने में मेरी मदद कीजिए। मुझे संकेत दीजिए, जवाब नहीं।',
-			'student.pilo.suggestions.explainTitle' => 'कक्षा की कोई बात समझाएँ',
-			'student.pilo.suggestions.explainDetail' => 'कोई भी अध्याय, आपकी भाषा में',
-			'student.pilo.suggestions.explainPrompt' => 'क्या आप कक्षा की यह बात आसान शब्दों में समझा सकते हैं: ',
 			'student.profile.account.title' => 'खाता',
 			'student.profile.account.thisDevice' => 'इस डिवाइस पर साइन इन',
 			'student.profile.account.deviceHelp' => 'साइन इन किए हुए डिवाइस की सूची अभी उपलब्ध नहीं है।',
 			'student.profile.account.deviceHelpEmail' => ({required Object email}) => '${email}। साइन इन किए हुए डिवाइस की सूची अभी उपलब्ध नहीं है।',
 			'student.profile.account.signOut' => 'साइन आउट',
 			'student.profile.account.download' => 'मेरा डेटा डाउनलोड करें',
-			'student.profile.account.downloadHelp' => 'आपकी प्रोफ़ाइल, सेटिंग्स, कक्षाएँ, उत्तर, सवाल और Pilo चैट, एक JSON फ़ाइल में।',
+			'student.profile.account.downloadHelp' => 'आपकी प्रोफ़ाइल, सेटिंग्स, कक्षाएँ, उत्तर, सवाल और Doodle चैट, एक JSON फ़ाइल में।',
 			'student.profile.account.savedTo' => ({required Object where}) => '${where} में सेव किया गया।',
 			'student.profile.account.preparing' => 'तैयार हो रहा है…',
 			'student.profile.account.downloaded' => 'डाउनलोड हो गया',
@@ -11368,7 +11621,7 @@ extension on TranslationsHi {
 			'student.profile.family.form.contactRequired' => 'उनका फ़ोन नंबर या ईमेल डालें।',
 			'student.profile.family.form.contactCheck' => 'नंबर या ईमेल जाँचकर फिर से कोशिश करें।',
 			'student.profile.family.list.title' => 'परिवार',
-			'student.profile.family.list.sub' => 'जिन्हें आपका साप्ताहिक सारांश मिलता है। वे आपकी Pilo चैट कभी नहीं देखते।',
+			'student.profile.family.list.sub' => 'जिन्हें आपका साप्ताहिक सारांश मिलता है। वे आपकी Doodle चैट कभी नहीं देखते।',
 			'student.profile.family.list.weekly' => 'साप्ताहिक सारांश',
 			'student.profile.family.list.weeklyHelp' => 'आपके अंक और जमा किया काम, हफ़्ते में एक बार, यहाँ जुड़े हर व्यक्ति को।',
 			'student.profile.family.list.noOne' => 'अभी किसी को नहीं जोड़ा गया।',
@@ -11390,12 +11643,10 @@ extension on TranslationsHi {
 			'student.profile.family.removal.toast' => ({required Object name}) => '${name} को अब आपका सारांश नहीं मिलेगा',
 			'student.profile.family.removal.toastThey' => 'उन्हें अब आपका सारांश नहीं मिलेगा',
 			'student.profile.language.title' => 'भाषा और आवाज़',
-			'student.profile.language.sub' => 'वह भाषा जिसमें Pilo जवाब देता है। आप जो भी भाषा बोलें, Pilo फिर भी समझता है।',
-			'student.profile.language.speed' => 'Pilo के बोलने की गति',
-			'student.profile.language.englishLines' => 'Pilo के जवाबों के नीचे अंग्रेज़ी दिखाएँ',
+			'student.profile.language.sub' => 'वह भाषा जिसमें Doodle जवाब देता है। आप जो भी भाषा बोलें, Doodle फिर भी समझता है।',
+			'student.profile.language.speed' => 'Doodle के बोलने की गति',
+			'student.profile.language.englishLines' => 'Doodle के जवाबों के नीचे अंग्रेज़ी दिखाएँ',
 			'student.profile.language.englishHelp' => 'जब विषय के शब्द अंग्रेज़ी में हों तब मदद करता है',
-			_ => null,
-		} ?? switch (path) {
 			'student.profile.language.speeds.slow' => 'धीमी',
 			'student.profile.language.speeds.normal' => 'सामान्य',
 			'student.profile.language.speeds.fast' => 'तेज़',
@@ -11419,9 +11670,9 @@ extension on TranslationsHi {
 			'student.profile.page.loading' => 'आपकी सेटिंग्स लोड हो रही हैं…',
 			'student.profile.page.navLabel' => 'सेटिंग्स के हिस्से',
 			'student.profile.privacy.title' => 'कौन क्या देखता है',
-			'student.profile.privacy.teacherChats' => 'शिक्षक मेरी Pilo चैट पढ़ सकते हैं',
-			'student.profile.privacy.teacherChatsOn' => 'आपके शिक्षक Pilo के साथ आपकी चैट खोल सकते हैं।',
-			'student.profile.privacy.teacherChatsOff' => 'बंद: वे Pilo के साथ बिताया समय देखते हैं, चैट नहीं।',
+			'student.profile.privacy.teacherChats' => 'शिक्षक मेरी Doodle चैट पढ़ सकते हैं',
+			'student.profile.privacy.teacherChatsOn' => 'आपके शिक्षक Doodle के साथ आपकी चैट खोल सकते हैं।',
+			'student.profile.privacy.teacherChatsOff' => 'बंद: वे Doodle के साथ बिताया समय देखते हैं, चैट नहीं।',
 			'student.profile.privacy.classmateFull' => 'सहपाठी मेरा पूरा नाम देखते हैं',
 			'student.profile.privacy.seeName' => ({required Object name}) => 'वे ${name} देखते हैं।',
 			'student.profile.privacy.seeFull' => 'वे आपका पूरा नाम देखते हैं।',
@@ -11436,11 +11687,11 @@ extension on TranslationsHi {
 			'student.profile.sees.teachers' => 'आपके शिक्षक देखते हैं',
 			'student.profile.sees.answers' => 'आपके उत्तर, अंक और हल करने का तरीका',
 			'student.profile.sees.doubts' => 'जो सवाल आप उन्हें भेजते हैं',
-			'student.profile.sees.chats' => 'आपकी Pilo चैट',
-			'student.profile.sees.time' => 'Pilo के साथ बिताया समय, चैट नहीं',
+			'student.profile.sees.chats' => 'आपकी Doodle चैट',
+			'student.profile.sees.time' => 'Doodle के साथ बिताया समय, चैट नहीं',
 			'student.profile.sees.attendance' => 'उपस्थिति',
 			'student.profile.sees.you' => 'सिर्फ़ आप देखते हैं',
-			'student.profile.sees.yourChats' => 'आपकी Pilo चैट, जब तक आप किसी सवाल के साथ उन्हें साझा न करें',
+			'student.profile.sees.yourChats' => 'आपकी Doodle चैट, जब तक आप किसी सवाल के साथ उन्हें साझा न करें',
 			'student.profile.sees.yourData' => 'आपकी सेटिंग्स और आपका डाउनलोड किया डेटा',
 			'student.profile.sees.classmates' => 'सहपाठी देखते हैं',
 			'student.profile.sees.fullName' => 'कक्षा की सूचियों और टिप्पणियों में आपका पूरा नाम',
@@ -11475,16 +11726,16 @@ extension on TranslationsHi {
 			'student.progress.chapters.title' => 'अध्याय',
 			'student.progress.chapters.sub' => 'पहले वे, जिनमें अभी अभ्यास चाहिए',
 			'student.progress.chapters.empty' => 'आपका कुछ काम जाँचे जाने पर अध्याय यहाँ दिखेंगे।',
-			'student.progress.chapters.practise' => 'Pilo के साथ अभ्यास करें',
-			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Pilo अभी जुड़ा नहीं है, इसलिए वह ${chapter} पर अभ्यास सेट नहीं बना सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल वाले हिस्से से उनसे पूछें।',
+			'student.progress.chapters.practise' => 'Doodle के साथ अभ्यास करें',
+			'student.progress.chapters.notConnected' => ({required Object chapter}) => 'Doodle अभी जुड़ा नहीं है, इसलिए वह ${chapter} पर अभ्यास सेट नहीं बना सकता। आपके शिक्षक फिर भी मदद कर सकते हैं: सवाल वाले हिस्से से उनसे पूछें।',
 			'student.progress.errors.load' => 'आपकी प्रगति लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.errors.goal' => 'आपका लक्ष्य सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.errors.family' => 'यह सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.family.title' => 'परिवार के साथ साझा करें',
 			'student.progress.family.loadError' => 'आपकी साझा करने की सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'student.progress.family.weekly' => 'साप्ताहिक सारांश',
-			'student.progress.family.help' => 'आपके अंक और जमा किया काम, हफ़्ते में एक बार। आपकी Pilo चैट कभी नहीं।',
-			'student.progress.family.helpWho' => ({required Object who}) => '${who} आपकी Pilo चैट कभी नहीं।',
+			'student.progress.family.help' => 'आपके अंक और जमा किया काम, हफ़्ते में एक बार। आपकी Doodle चैट कभी नहीं।',
+			'student.progress.family.helpWho' => ({required Object who}) => '${who} आपकी Doodle चैट कभी नहीं।',
 			'student.progress.family.none' => 'अभी किसी को नहीं जोड़ा गया।',
 			'student.progress.family.waiting' => ({required Object names}) => '${names} के अपना कोड डालने का इंतज़ार है।',
 			'student.progress.family.goesTo' => ({required Object names}) => '${names} को जाता है।',
@@ -11528,9 +11779,9 @@ extension on TranslationsHi {
 			'student.progress.numbers.subjectAverage' => ({required Object subject}) => '${subject} में औसत',
 			'student.progress.numbers.onTime' => 'समय पर जमा किया',
 			'student.progress.numbers.notTracked' => 'अभी गिना नहीं जाता',
-			'student.progress.numbers.withPilo' => 'इस हफ़्ते Pilo के साथ',
-			'student.progress.numbers.withPiloOn' => ({required Object subject}) => '${subject} पर Pilo के साथ',
-			'student.progress.numbers.connectedNote' => 'Pilo के जुड़ते ही दिखेगा',
+			'student.progress.numbers.withDoodle' => 'इस हफ़्ते Doodle के साथ',
+			'student.progress.numbers.withDoodleOn' => ({required Object subject}) => '${subject} पर Doodle के साथ',
+			'student.progress.numbers.connectedNote' => 'Doodle के जुड़ते ही दिखेगा',
 			'student.progress.numbers.inARow' => 'लगातार',
 			'student.progress.numbers.changeSame' => 'पिछले 3 महीनों जैसा ही',
 			'student.progress.numbers.changeUp' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'पिछले 3 महीनों से ${n} अंक ऊपर', other: 'पिछले 3 महीनों से ${n} अंक ऊपर', ), 
@@ -11557,11 +11808,15 @@ extension on TranslationsHi {
 			'student.progress.save.failed' => 'यह सेव नहीं हो सका। फिर से कोशिश करें।',
 			'student.today.counts.questions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रश्न', other: '${n} प्रश्न', ), 
 			'student.today.counts.done' => ({required Object total, required Object done}) => '${total} में से ${done} पूरे',
+			'student.today.doodle.title' => 'अटक गए? Doodle से पूछें।',
+			'student.today.doodle.body' => 'हिंदी, हिंग्लिश, तमिल या अंग्रेज़ी में लिखें या बोलें। Doodle संकेत देता है, उत्तर नहीं।',
+			'student.today.doodle.talk' => 'Doodle से बात करें',
+			'student.today.doodle.type' => 'इसके बजाय लिखें',
 			'student.today.doubts.title' => 'मेरे सवाल',
 			'student.today.doubts.all' => 'सभी',
 			'student.today.doubts.answered' => ({required Object n}) => '${n} के जवाब मिले',
 			'student.today.doubts.open' => ({required Object n}) => '${n} खुले',
-			'student.today.doubts.empty' => 'अभी कोई सवाल नहीं है। जब आप अटक जाएँ, तो Pilo या अपने शिक्षक से पूछें।',
+			'student.today.doubts.empty' => 'अभी कोई सवाल नहीं है। जब आप अटक जाएँ, तो Doodle या अपने शिक्षक से पूछें।',
 			'student.today.doubts.openDoubt' => ({required Object text}) => 'सवाल खोलें: ${text}',
 			'student.today.doubts.moreTime' => ({required Object name}) => 'ज़्यादा समय · ${name}',
 			'student.today.doubts.status.answered' => 'जवाब मिला',
@@ -11603,10 +11858,6 @@ extension on TranslationsHi {
 			'student.today.page.loading' => 'आपका दिन तैयार हो रहा है…',
 			'student.today.page.namaste' => 'नमस्ते',
 			'student.today.page.namasteName' => ({required Object name}) => 'नमस्ते, ${name}',
-			'student.today.pilo.title' => 'अटक गए? Pilo से पूछें।',
-			'student.today.pilo.body' => 'हिंदी, हिंग्लिश, तमिल या अंग्रेज़ी में लिखें या बोलें। Pilo संकेत देता है, उत्तर नहीं।',
-			'student.today.pilo.talk' => 'Pilo से बात करें',
-			'student.today.pilo.type' => 'इसके बजाय लिखें',
 			'student.today.posts.title' => 'आपकी कक्षाओं से',
 			'student.today.posts.all' => 'सभी कक्षाएँ',
 			'student.today.posts.empty' => 'आपकी कक्षाओं से कोई नई पोस्ट नहीं है।',
@@ -11623,7 +11874,7 @@ extension on TranslationsHi {
 			'student.today.week.due' => 'इस हफ़्ते जमा करने हैं',
 			'student.today.week.average' => 'औसत',
 			'student.today.week.averageOnceMarked' => 'औसत, जाँच के बाद',
-			'student.today.week.withPilo' => 'Pilo के साथ',
+			'student.today.week.withDoodle' => 'Doodle के साथ',
 			'student.today.week.notTracked' => 'अभी गिना नहीं जाता',
 			'student.work.answers.choice.pickEvery' => 'हर सही विकल्प चुनें।',
 			'student.work.answers.choice.option' => ({required Object letter, required Object text}) => 'विकल्प ${letter}: ${text}',
@@ -11657,6 +11908,8 @@ extension on TranslationsHi {
 			'student.work.answers.working.optional' => ({required Object teacher}) => 'आपके रफ़ काम का फ़ोटो ${teacher} को आपका तरीक़ा समझने में मदद करता है।',
 			'student.work.answers.working.pickerTitle' => 'अपने हल का फ़ोटो जोड़ें',
 			'student.work.answers.written.label' => 'आपका उत्तर',
+			_ => null,
+		} ?? switch (path) {
 			'student.work.answers.written.hint' => 'अपना उत्तर लिखें',
 			'student.work.answers.written.hintCompact' => 'हल और उत्तर',
 			'student.work.attempt.questions' => 'प्रश्न',
@@ -11697,8 +11950,8 @@ extension on TranslationsHi {
 			'student.work.handedIn.submittedTo' => ({required Object teacher}) => '${teacher} को जमा किया',
 			'student.work.handedIn.summary' => ({required Object title, required Object total, required Object answered}) => '${title} · ${total} में से ${answered} के उत्तर दिए',
 			'student.work.handedIn.at' => ({required Object date, required Object time}) => ' · ${date}, ${time}',
-			'student.work.handedIn.releasesWritten' => ({required Object teacher}) => '${teacher} लिखित उत्तर जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Pilo उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।',
-			'student.work.handedIn.releases' => ({required Object teacher}) => '${teacher} जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Pilo उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।',
+			'student.work.handedIn.releasesWritten' => ({required Object teacher}) => '${teacher} लिखित उत्तर जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Doodle उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।',
+			'student.work.handedIn.releases' => ({required Object teacher}) => '${teacher} जाँचने के बाद अंक जारी करेंगे। आपको सूचना मिलेगी, और फिर Doodle उन प्रश्नों में आपकी मदद कर सकता है जिनमें अंक कटे।',
 			'student.work.handedIn.marksLater' => ({required Object teacher}) => '${teacher} के जाँचने के बाद अंक आएँगे। अंक आते ही आपको सूचना मिलेगी।',
 			'student.work.handedIn.back' => 'होमवर्क पर वापस',
 			'student.work.handedIn.show' => 'मेरे उत्तर देखें',
@@ -11717,8 +11970,8 @@ extension on TranslationsHi {
 			'student.work.page.noQuestionsBody' => 'आपके शिक्षक ने इसमें अभी कोई प्रश्न नहीं जोड़ा है।',
 			'student.work.page.missedUntil' => ({required Object teacher, required Object date}) => 'छूट गया · ${teacher} के पास ${date} तक जमा कर सकते हैं',
 			'student.work.page.missedStill' => 'छूट गया · आप इसे अब भी जमा कर सकते हैं',
-			'student.work.page.piloOff' => ({required Object kind}) => 'इस ${kind} में Pilo बंद है',
-			'student.work.question.hint' => 'Pilo से संकेत लें',
+			'student.work.page.doodleOff' => ({required Object kind}) => 'इस ${kind} में Doodle बंद है',
+			'student.work.question.hint' => 'Doodle से संकेत लें',
 			'student.work.question.previous' => 'पिछला',
 			'student.work.question.next' => 'अगला',
 			'student.work.question.flag' => 'बाद में जाँचें',
@@ -11729,9 +11982,9 @@ extension on TranslationsHi {
 			'student.work.result.box.fullMarks' => 'हर प्रश्न में पूरे अंक।',
 			'student.work.result.box.whereWent' => ({required Object marks}) => '${marks} कहाँ गए',
 			'student.work.result.box.getBack' => ({required Object marks}) => 'वे ${marks} वापस पाएँ',
-			'student.work.result.box.piloOffer' => 'जिसमें अंक कटे, उसी पर Pilo एक छोटा अभ्यास बना सकता है।',
-			'student.work.result.box.practise' => 'Pilo के साथ अभ्यास करें',
-			'student.work.result.box.piloOff' => 'Pilo अभी जुड़ा नहीं है, इसलिए यह अभ्यास नहीं बना सकता। आप नीचे किसी अंक के बारे में अपने शिक्षक से फिर भी पूछ सकते हैं।',
+			'student.work.result.box.doodleOffer' => 'जिसमें अंक कटे, उसी पर Doodle एक छोटा अभ्यास बना सकता है।',
+			'student.work.result.box.practise' => 'Doodle के साथ अभ्यास करें',
+			'student.work.result.box.doodleOff' => 'Doodle अभी जुड़ा नहीं है, इसलिए यह अभ्यास नहीं बना सकता। आप नीचे किसी अंक के बारे में अपने शिक्षक से फिर भी पूछ सकते हैं।',
 			'student.work.result.list.title' => 'प्रश्न-दर-प्रश्न',
 			'student.work.result.list.all' => ({required Object n}) => 'सभी ${n}',
 			'student.work.result.list.lostOnly' => 'जहाँ अंक कटे',
@@ -11746,7 +11999,7 @@ extension on TranslationsHi {
 			'student.work.result.question.partNotAll' => 'पूरा उत्तर से मेल नहीं खाया',
 			'student.work.result.question.noMatch' => 'इस बार उत्तर से मेल नहीं खाया',
 			'student.work.result.question.answerKey' => ({required Object answer}) => 'उत्तर: ${answer}',
-			'student.work.result.question.practiseThis' => 'इसका अभ्यास Pilo के साथ करें',
+			'student.work.result.question.practiseThis' => 'इसका अभ्यास Doodle के साथ करें',
 			'student.work.result.question.askAbout' => 'इस अंक के बारे में पूछें',
 			'student.work.result.question.askTitle' => ({required Object label, required Object teacher}) => '${label} के बारे में ${teacher} से पूछें',
 			'student.work.result.question.askBody' => ({required Object teacher}) => '${teacher} को आपके प्रश्न के साथ आपका उत्तर और अंक देने के बिंदु दिखेंगे। अंक तभी बदलता है जब आपके शिक्षक तय करें।',
@@ -11808,7 +12061,7 @@ extension on TranslationsHi {
 			'system.soon.liveClasses.attendanceTitle' => 'उपस्थिति अपने आप',
 			'system.soon.liveClasses.attendanceBody' => 'जो जुड़ता है, उसकी उपस्थिति लग जाती है। बाकी आप ठीक करते हैं।',
 			'system.soon.liveClasses.doubtsTitle' => 'कक्षा के बाद के सवाल',
-			'system.soon.liveClasses.doubtsBody' => 'चैट के सवाल Zuro के समूह बनाकर सवाल में पहुँचते हैं।',
+			'system.soon.liveClasses.doubtsBody' => 'चैट के सवाल Folio के समूह बनाकर सवाल में पहुँचते हैं।',
 			'system.status.goToToday' => 'आज पर जाएँ',
 			'system.status.tryAgain' => 'फिर से कोशिश करें',
 			'system.status.trying' => 'कोशिश जारी है',
@@ -11857,7 +12110,7 @@ extension on TranslationsHi {
 			'teacherProfile.billing.soonTitle' => 'बिलिंग अभी शुरू नहीं हुई है',
 			'teacherProfile.billing.soonBody' => 'अभी कोई शुल्क नहीं लिया जा रहा। जब प्लान शुरू होंगे, यहीं आपका प्लान, नवीनीकरण, इनवॉइस और भुगतान का तरीका दिखेगा।',
 			'teacherProfile.billing.points.0' => 'आपका प्लान और उसका नवीनीकरण कब है',
-			'teacherProfile.billing.points.1' => 'इस महीने Zuro की कितनी कार्रवाइयाँ हुईं',
+			'teacherProfile.billing.points.1' => 'इस महीने Folio की कितनी कार्रवाइयाँ हुईं',
 			'teacherProfile.billing.points.2' => 'GST डाउनलोड वाले इनवॉइस',
 			'teacherProfile.billing.points.3' => 'भुगतान का तरीका',
 			'teacherProfile.data.title' => 'आपका डेटा',
@@ -11869,6 +12122,27 @@ extension on TranslationsHi {
 			'teacherProfile.data.downloadError' => 'आपका डेटा डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'teacherProfile.data.delete' => 'मेरा खाता हटाएँ',
 			'teacherProfile.data.deleteHelp' => 'खाता हटाना अभी ऐप में उपलब्ध नहीं है।',
+			'teacherProfile.folio.title' => 'Folio',
+			'teacherProfile.folio.introTitle' => 'Folio ड्राफ़्ट बनाता है; फ़ैसला आपका।',
+			'teacherProfile.folio.introBody' => 'जब तक आप न भेजें, कुछ भी छात्रों तक नहीं पहुँचता। ये सेटिंग्स तय करती हैं कि Folio कैसे बोलता है और आपके लिए क्या तैयार रखता है।',
+			'teacherProfile.folio.language' => 'Folio की भाषा',
+			'teacherProfile.folio.languageHelp' => 'जवाब और आवाज़ के लिए। आप फिर भी किसी भी भाषा में बोल सकते हैं।',
+			'teacherProfile.folio.langEn' => 'अंग्रेज़ी',
+			'teacherProfile.folio.langHinglish' => 'Hinglish',
+			'teacherProfile.folio.langHi' => 'हिन्दी',
+			'teacherProfile.folio.readBack' => 'हर बदलाव से पहले दोहराकर बताना',
+			'teacherProfile.folio.readBackHelp' => 'Folio बताता है कि वह क्या बनाएगा, भेजेगा या जाँचेगा, और आपकी हाँ का इंतज़ार करता है। हमेशा चालू।',
+			'teacherProfile.folio.draftMarks' => 'लिखित उत्तर आते ही अंकों का ड्राफ़्ट बनाना',
+			'teacherProfile.folio.draftMarksHelp' => 'कक्षाओं में आपकी समीक्षा के लिए तैयार। आपके जारी करने तक छात्र कुछ नहीं देखते।',
+			'teacherProfile.folio.groupDoubts' => 'छात्रों के सवालों को विषयों में बाँटना',
+			'teacherProfile.folio.groupDoubtsHelp' => 'सवाल में दिखता है कि छात्र कहाँ अटकते हैं, और दोबारा पढ़ाने का सुझाव।',
+			'teacherProfile.folio.readDocs' => 'Folio को मेरे अपलोड किए दस्तावेज़ पढ़ने दें',
+			'teacherProfile.folio.readDocsHelp' => 'आपका पाठ्यक्रम, नोट्स और NCERT के अध्याय, ताकि जवाब में पृष्ठ का हवाला हो।',
+			'teacherProfile.folio.voiceSpeed' => 'Folio की आवाज़ की गति',
+			'teacherProfile.folio.voiceSpeedHelp' => 'Folio से बात करने के लिए',
+			'teacherProfile.folio.slower' => 'धीमी',
+			'teacherProfile.folio.normal' => 'सामान्य',
+			'teacherProfile.folio.faster' => 'तेज़',
 			'teacherProfile.notify.title' => 'सूचनाएँ',
 			'teacherProfile.notify.sub' => 'चुनें कि हर सूचना आप तक कहाँ पहुँचे। खाते और सुरक्षा के ईमेल हमेशा आते हैं, ताकि साइन इन अलर्ट या रसीद न छूटे।',
 			'teacherProfile.notify.colWhat' => 'क्या',
@@ -11888,14 +12162,14 @@ extension on TranslationsHi {
 			'teacherProfile.notify.events.studentsJoined.detail' => 'दिन में एक बार, अगर कोई कोड से जुड़ा हो',
 			'teacherProfile.notify.events.classComments.title' => 'कक्षा की पोस्ट पर टिप्पणियाँ',
 			'teacherProfile.notify.events.classComments.detail' => '',
-			'teacherProfile.notify.events.zuroDraftedMarks.title' => 'Zuro ने अंकों का ड्राफ़्ट बनाया',
-			'teacherProfile.notify.events.zuroDraftedMarks.detail' => 'लिखित उत्तर आपकी समीक्षा के लिए तैयार',
+			'teacherProfile.notify.events.folioDraftedMarks.title' => 'Folio ने अंकों का ड्राफ़्ट बनाया',
+			'teacherProfile.notify.events.folioDraftedMarks.detail' => 'लिखित उत्तर आपकी समीक्षा के लिए तैयार',
 			'teacherProfile.notify.events.extensionRequests.title' => 'और समय माँगा',
 			'teacherProfile.notify.events.extensionRequests.detail' => 'किसी छात्र ने समय बढ़ाने को कहा',
 			'teacherProfile.notify.events.markQuestions.title' => 'अंक के बारे में पूछा',
 			'teacherProfile.notify.events.markQuestions.detail' => 'किसी छात्र ने किसी अंक पर सवाल उठाया',
 			'teacherProfile.notify.events.doubtsDigest.title' => 'सवालों का सारांश',
-			'teacherProfile.notify.events.doubtsDigest.detail' => 'Zuro के बाँटे हुए खुले सवाल, दिन में एक बार',
+			'teacherProfile.notify.events.doubtsDigest.detail' => 'Folio के बाँटे हुए खुले सवाल, दिन में एक बार',
 			'teacherProfile.notify.events.urgentDoubts.title' => 'ज़रूरी सवाल',
 			'teacherProfile.notify.events.urgentDoubts.detail' => 'टेस्ट से पहले कई छात्र अटके हैं',
 			'teacherProfile.notify.events.weeklySummary.title' => 'साप्ताहिक सारांश',
@@ -11908,8 +12182,6 @@ extension on TranslationsHi {
 			'teacherProfile.notify.events.billing.detail' => 'रसीदें, असफल भुगतान, ट्रायल का अंत',
 			'teacherProfile.notify.digestBefore' => 'सवालों का सारांश भेजें',
 			'teacherProfile.notify.digestLabel' => 'सारांश का समय',
-			_ => null,
-		} ?? switch (path) {
 			'teacherProfile.notify.weeklyBefore' => 'साप्ताहिक सारांश',
 			'teacherProfile.notify.weeklyLabel' => 'साप्ताहिक सारांश का दिन',
 			'teacherProfile.notify.weekly.sunday' => 'रविवार, शाम 6 बजे',
@@ -11918,7 +12190,7 @@ extension on TranslationsHi {
 			'teacherProfile.notify.quiet' => 'शांत घंटे',
 			'teacherProfile.notify.quietHelp' => ({required Object from, required Object to}) => '${from} से ${to} के बीच कोई सूचना या ईमेल नहीं।',
 			'teacherProfile.page.title' => 'प्रोफ़ाइल और सेटिंग्स',
-			'teacherProfile.page.sub' => 'आपके विवरण, Zuro आपके लिए कैसे काम करता है, हम आपको क्या ईमेल करते हैं, और आपका प्लान।',
+			'teacherProfile.page.sub' => 'आपके विवरण, Folio आपके लिए कैसे काम करता है, हम आपको क्या ईमेल करते हैं, और आपका प्लान।',
 			'teacherProfile.page.loading' => 'आपकी सेटिंग्स लोड हो रही हैं…',
 			'teacherProfile.page.loadError' => 'सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 			'teacherProfile.page.saveError' => 'यह सेव नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
@@ -11926,7 +12198,7 @@ extension on TranslationsHi {
 			'teacherProfile.page.soon' => 'जल्द',
 			'teacherProfile.page.sections.profile' => 'प्रोफ़ाइल',
 			'teacherProfile.page.sections.teaching' => 'पढ़ाना',
-			'teacherProfile.page.sections.zuro' => 'Zuro',
+			'teacherProfile.page.sections.folio' => 'Folio',
 			'teacherProfile.page.sections.notify' => 'सूचनाएँ',
 			'teacherProfile.page.sections.billing' => 'प्लान और बिलिंग',
 			'teacherProfile.page.sections.school' => 'स्कूल',
@@ -11944,10 +12216,10 @@ extension on TranslationsHi {
 			'teacherProfile.profile.email' => 'ईमेल',
 			'teacherProfile.profile.emailHelp' => 'इसे बदलने के लिए साइन इन और डिवाइस देखें।',
 			'teacherProfile.profile.language' => 'Tarklo की भाषा',
-			'teacherProfile.profile.languageHelp' => 'बटन, मेनू और Pilo जो कहता है। Hinglish चुनने पर ऐप अंग्रेज़ी में रहता है।',
+			'teacherProfile.profile.languageHelp' => 'बटन, मेनू और Doodle जो कहता है। Hinglish चुनने पर ऐप अंग्रेज़ी में रहता है।',
 			'teacherProfile.profile.languageHinglish' => 'Hinglish',
 			'teacherProfile.profile.bio' => 'छात्रों और अभिभावकों के लिए एक पंक्ति',
-			'teacherProfile.profile.bioHint' => 'भौतिकी, कक्षा 9 और 10। अपने सवाल Pilo से पूछें; मैं अगली सुबह तक जवाब देता/देती हूँ।',
+			'teacherProfile.profile.bioHint' => 'भौतिकी, कक्षा 9 और 10। अपने सवाल Doodle से पूछें; मैं अगली सुबह तक जवाब देता/देती हूँ।',
 			'teacherProfile.profile.firstNameRequired' => 'अपना पहला नाम डालें।',
 			'teacherProfile.profile.tooLong' => ({required Object max}) => '${max} अक्षरों से कम रखें।',
 			'teacherProfile.profile.phoneChars' => 'सिर्फ़ अंक डालें; चाहें तो + और देश कोड भी।',
@@ -11963,13 +12235,13 @@ extension on TranslationsHi {
 			'teacherProfile.school.soonTitle' => 'स्कूल अभी जुड़े नहीं हैं',
 			'teacherProfile.school.soonBody' => 'जब आपका स्कूल Tarklo से जुड़ेगा, वह यहाँ दिखेगा, साथ में वे बैंक और समय-सारणी जो वह आपसे साझा करता है। आपकी अपनी कक्षाएँ और बैंक हमेशा आपके ही रहते हैं।',
 			'teacherProfile.teaching.title' => 'पढ़ाना',
-			'teacherProfile.teaching.sub' => 'Zuro इसका इस्तेमाल प्रश्न चुनने, प्रश्न-पत्र बनाने और आपकी जाँच से मेल बिठाने में करता है।',
+			'teacherProfile.teaching.sub' => 'Folio इसका इस्तेमाल प्रश्न चुनने, प्रश्न-पत्र बनाने और आपकी जाँच से मेल बिठाने में करता है।',
 			'teacherProfile.teaching.subjects' => 'विषय',
 			'teacherProfile.teaching.noSubjects' => 'अभी कोई विषय नहीं',
 			'teacherProfile.teaching.addSubject' => 'विषय जोड़ें',
 			'teacherProfile.teaching.removeSubject' => ({required Object subject}) => '${subject} हटाएँ',
 			'teacherProfile.teaching.addTitle' => 'एक विषय जोड़ें',
-			'teacherProfile.teaching.addBody' => 'Zuro इसका इस्तेमाल बैंक और प्रश्न-पत्र सुझाने में करता है।',
+			'teacherProfile.teaching.addBody' => 'Folio इसका इस्तेमाल बैंक और प्रश्न-पत्र सुझाने में करता है।',
 			'teacherProfile.teaching.addHint' => 'जैसे: रसायन (कक्षा 10)',
 			'teacherProfile.teaching.add' => 'जोड़ें',
 			'teacherProfile.teaching.cancel' => 'रद्द करें',
@@ -11985,278 +12257,6 @@ extension on TranslationsHi {
 			'teacherProfile.teaching.lateSeven' => '7 दिन तक लें, देर से जमा चिह्नित करके',
 			'teacherProfile.teaching.lateUntil' => 'मेरे बंद करने तक लें',
 			'teacherProfile.teaching.lateNone' => 'न लें',
-			'teacherProfile.zuro.title' => 'Zuro',
-			'teacherProfile.zuro.introTitle' => 'Zuro ड्राफ़्ट बनाता है; फ़ैसला आपका।',
-			'teacherProfile.zuro.introBody' => 'जब तक आप न भेजें, कुछ भी छात्रों तक नहीं पहुँचता। ये सेटिंग्स तय करती हैं कि Zuro कैसे बोलता है और आपके लिए क्या तैयार रखता है।',
-			'teacherProfile.zuro.language' => 'Zuro की भाषा',
-			'teacherProfile.zuro.languageHelp' => 'जवाब और आवाज़ के लिए। आप फिर भी किसी भी भाषा में बोल सकते हैं।',
-			'teacherProfile.zuro.langEn' => 'अंग्रेज़ी',
-			'teacherProfile.zuro.langHinglish' => 'Hinglish',
-			'teacherProfile.zuro.langHi' => 'हिन्दी',
-			'teacherProfile.zuro.readBack' => 'हर बदलाव से पहले दोहराकर बताना',
-			'teacherProfile.zuro.readBackHelp' => 'Zuro बताता है कि वह क्या बनाएगा, भेजेगा या जाँचेगा, और आपकी हाँ का इंतज़ार करता है। हमेशा चालू।',
-			'teacherProfile.zuro.draftMarks' => 'लिखित उत्तर आते ही अंकों का ड्राफ़्ट बनाना',
-			'teacherProfile.zuro.draftMarksHelp' => 'कक्षाओं में आपकी समीक्षा के लिए तैयार। आपके जारी करने तक छात्र कुछ नहीं देखते।',
-			'teacherProfile.zuro.groupDoubts' => 'छात्रों के सवालों को विषयों में बाँटना',
-			'teacherProfile.zuro.groupDoubtsHelp' => 'सवाल में दिखता है कि छात्र कहाँ अटकते हैं, और दोबारा पढ़ाने का सुझाव।',
-			'teacherProfile.zuro.readDocs' => 'Zuro को मेरे अपलोड किए दस्तावेज़ पढ़ने दें',
-			'teacherProfile.zuro.readDocsHelp' => 'आपका पाठ्यक्रम, नोट्स और NCERT के अध्याय, ताकि जवाब में पृष्ठ का हवाला हो।',
-			'teacherProfile.zuro.voiceSpeed' => 'Zuro की आवाज़ की गति',
-			'teacherProfile.zuro.voiceSpeedHelp' => 'Zuro से बात करने के लिए',
-			'teacherProfile.zuro.slower' => 'धीमी',
-			'teacherProfile.zuro.normal' => 'सामान्य',
-			'teacherProfile.zuro.faster' => 'तेज़',
-			'zuro.approval.waiting' => 'आपकी मंज़ूरी का इंतज़ार',
-			'zuro.approval.afterCall' => 'Zuro ने अभी कुछ नहीं बदला है। कॉल के बाद यहाँ मंज़ूरी दें।',
-			'zuro.approval.approved' => 'मंज़ूर',
-			'zuro.approval.rejected' => 'नामंज़ूर',
-			'zuro.approval.approve' => 'मंज़ूर करें',
-			'zuro.approval.reject' => 'नामंज़ूर करें',
-			'zuro.approval.approving' => 'कर रहे हैं…',
-			'zuro.approval.failed' => 'यह नहीं हो पाया। फिर कोशिश करें।',
-			'zuro.approval.pendingTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'मंज़ूरी के लिए ${n} बदलाव', other: 'मंज़ूरी के लिए ${n} बदलाव', ), 
-			'zuro.card.saveToBank' => 'बैंक में सहेजें',
-			'zuro.card.addToPaper' => 'प्रश्नपत्र में जोड़ें',
-			'zuro.card.edit' => 'संपादित करें',
-			'zuro.card.report' => 'रिपोर्ट',
-			'zuro.card.practiceBoth' => 'दोनों के लिए अभ्यास सेट बनाएँ',
-			'zuro.card.practice' => 'अभ्यास सेट बनाएँ',
-			'zuro.card.marks' => ({required num n, required Object value}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${value} अंक', other: '${value} अंक', ), 
-			'zuro.card.types.mcq' => 'MCQ',
-			'zuro.card.types.msq' => 'MSQ',
-			'zuro.card.types.nat' => 'संख्यात्मक',
-			'zuro.card.types.subjective' => 'लिखित',
-			'zuro.card.types.fillBlank' => 'रिक्त स्थान',
-			'zuro.card.types.match' => 'मिलान',
-			'zuro.card.types.ordering' => 'क्रम',
-			'zuro.card.types.group' => 'समूह',
-			'zuro.card.difficulty.easy' => 'आसान',
-			'zuro.card.difficulty.medium' => 'मध्यम',
-			'zuro.card.difficulty.hard' => 'कठिन',
-			'zuro.chats.newChat' => 'नई चैट',
-			'zuro.chats.search' => 'चैट खोजें',
-			'zuro.chats.loading' => 'आपकी चैट लोड हो रही हैं…',
-			'zuro.chats.noMatchTitle' => ({required Object q}) => '“${q}” से कोई चैट मेल नहीं खाती।',
-			'zuro.chats.noMatchBody' => 'शीर्षक या संदेशों के दूसरे शब्द आज़माएँ।',
-			'zuro.chats.clearSearch' => 'खोज साफ़ करें',
-			'zuro.chats.emptyTitle' => 'अभी कोई चैट नहीं।',
-			'zuro.chats.emptyBody' => 'Zuro से कुछ पूछिए, चैट यहीं दिखेगी।',
-			'zuro.chats.deleted' => 'चैट हटा दी गई',
-			'zuro.chats.noMessages' => 'अभी कोई संदेश नहीं',
-			'zuro.chats.rename' => 'नाम बदलें',
-			'zuro.chats.delete' => 'हटाएँ',
-			'zuro.chats.moreFor' => ({required Object title}) => '${title} के और विकल्प',
-			'zuro.chats.rowOpen' => ({required Object title}) => '${title}, खुली है',
-			'zuro.chats.titleHint' => 'चैट का शीर्षक',
-			'zuro.chats.groups.today' => 'आज',
-			'zuro.chats.groups.yesterday' => 'बीता कल',
-			'zuro.chats.groups.thisWeek' => 'इस हफ़्ते',
-			'zuro.chats.groups.earlier' => 'पहले',
-			'zuro.composer.addContext' => 'संदर्भ जोड़ें',
-			'zuro.composer.hint' => 'Zuro से पूछें, या कक्षा, छात्र या फ़ाइल जोड़ें',
-			'zuro.composer.disclaimer' => 'Zuro ड्राफ़्ट बनाता है; फ़ैसला आप करते हैं। आप भेजें, तब तक छात्रों को कुछ नहीं जाता।',
-			'zuro.composer.stop' => 'रोकें',
-			'zuro.composer.send' => 'भेजें',
-			'zuro.composer.stopTip' => 'Zuro का इंतज़ार रोकें',
-			'zuro.composer.sendTip' => 'भेजें (Enter)',
-			'zuro.composer.talk' => 'Zuro से बात करें',
-			'zuro.context.title' => 'Zuro क्या इस्तेमाल कर रहा है',
-			'zuro.context.sub' => 'इस चैट का संदर्भ। जो ठीक न लगे, उसे हटा दें।',
-			'zuro.context.empty' => 'अभी कुछ नहीं। कक्षा, छात्र, असाइनमेंट या फ़ाइल जोड़ने के लिए संदेश बॉक्स में + दबाएँ।',
-			'zuro.context.remove' => ({required Object label}) => '${label} हटाएँ',
-			'zuro.context.removed' => ({required Object label}) => '${label} इस चैट से हटा दिया गया',
-			'zuro.context.onlySees' => 'Zuro केवल आपकी कक्षाएँ, बैंक और यहाँ के दस्तावेज़ देख सकता है।',
-			'zuro.context.added' => ({required Object label}) => '${label}, जोड़ा जा चुका है',
-			'zuro.context.dismiss' => 'बंद करें',
-			'zuro.docs.title' => 'आपके दस्तावेज़',
-			'zuro.docs.upload' => 'अपलोड करें',
-			'zuro.docs.uploading' => 'अपलोड हो रहा है…',
-			'zuro.docs.sub' => 'Zuro इन्हें पढ़ता है और जिस पेज का इस्तेमाल करता है, उसका हवाला देता है।',
-			'zuro.docs.emptyTitle' => 'अभी कोई दस्तावेज़ नहीं।',
-			'zuro.docs.emptyBody' => 'Zuro के पढ़ने के लिए पाठ्यक्रम, कोई अध्याय या वर्कशीट अपलोड करें।',
-			'zuro.docs.deleteTitle' => 'यह दस्तावेज़ हटाएँ?',
-			'zuro.docs.deleteBody' => ({required Object name}) => '${name} आपके दस्तावेज़ों से हट जाएगा और Zuro इसका इस्तेमाल बंद कर देगा। जिन चैट में इसका हवाला था, उनका पाठ वैसा ही रहेगा।',
-			'zuro.docs.deleteConfirm' => 'दस्तावेज़ हटाएँ',
-			'zuro.docs.delete' => ({required Object name}) => '${name} हटाएँ',
-			'zuro.docs.pages' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पेज', other: '${n} पेज', ), 
-			'zuro.docs.status.uploaded' => 'अपलोड हो गया · जुड़ते ही Zuro इसे पढ़ेगा',
-			'zuro.docs.status.reading' => 'Zuro इसे पढ़ रहा है',
-			'zuro.docs.status.ready' => 'तैयार',
-			'zuro.docs.status.failed' => 'यह फ़ाइल पढ़ी नहीं जा सकी। फिर से अपलोड करके देखें।',
-			'zuro.errors.chatsLoad' => 'आपकी चैट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.threadLoad' => 'यह चैट खुल नहीं सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.chatMissing' => 'यह चैट अब यहाँ नहीं है। हो सकता है इसे हटा दिया गया हो।',
-			'zuro.errors.send' => 'आपका संदेश भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.contextSave' => 'Zuro जो इस्तेमाल कर रहा है, उसे अपडेट नहीं कर सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.rename' => 'चैट का नाम बदला नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.delete' => 'चैट हटाई नहीं जा सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.docsLoad' => 'आपके दस्तावेज़ लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.classesLoad' => 'आपकी कक्षाएँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.studentsLoad' => 'छात्र लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.assignmentsLoad' => 'असाइनमेंट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.upload' => ({required Object name}) => '${name} अपलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.errors.deleteDoc' => ({required Object name}) => '${name} हटाया नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
-			'zuro.format.due.none' => 'कोई अंतिम तारीख नहीं',
-			'zuro.format.due.todayAt' => ({required Object time}) => 'आज ${time} तक जमा करना है',
-			'zuro.format.due.tomorrowAt' => ({required Object time}) => 'कल ${time} तक जमा करना है',
-			'zuro.format.due.closedYesterday' => 'कल बंद हुआ',
-			'zuro.format.due.closed' => ({required Object date}) => '${date} को बंद हुआ',
-			'zuro.format.due.on' => ({required Object date}) => '${date} तक जमा करना है',
-			'zuro.greeting.title' => 'हम किस पर काम करें?',
-			'zuro.greeting.titleNamed' => ({required Object name}) => '${name}, हम किस पर काम करें?',
-			'zuro.greeting.sub' => 'अपनी कक्षाओं के बारे में कुछ भी पूछें, या इनमें से किसी से शुरू करें।',
-			'zuro.greeting.suggest.testChapter' => ({required Object className, required Object chapter}) => '${className} के लिए ${chapter} पर 20 अंकों का टेस्ट बनाएँ',
-			'zuro.greeting.suggest.testClass' => ({required Object name}) => '${name} के लिए 20 अंकों का टेस्ट बनाएँ',
-			'zuro.greeting.suggest.testAny' => 'मेरे बैंक से 20 अंकों का टेस्ट बनाएँ',
-			'zuro.greeting.suggest.testSub' => 'आपके बैंक से प्रश्न चुनता है',
-			'zuro.greeting.suggest.mark' => ({required Object title}) => '${title} जाँचने में मेरी मदद करें',
-			'zuro.greeting.suggest.markWritten' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} लिखित उत्तर बाकी', other: '${n} लिखित उत्तर बाकी', ), 
-			'zuro.greeting.suggest.markCount' => ({required Object className, required Object n}) => '${className} में ${n} जाँचने बाकी',
-			'zuro.greeting.suggest.markScheme' => 'अंकन योजना लिखने में मेरी मदद करें',
-			'zuro.greeting.suggest.markSchemeSub' => 'लिखित प्रश्न के लिए',
-			'zuro.greeting.suggest.plan' => ({required Object title}) => 'कल का पाठ तैयार करें: ${title}',
-			'zuro.greeting.suggest.planMinutes' => ({required Object minutes}) => '${minutes} मिनट, एग्ज़िट टिकट के साथ',
-			'zuro.greeting.suggest.planAny' => '40 मिनट का पाठ तैयार करें',
-			'zuro.greeting.suggest.planAnySub' => 'एग्ज़िट टिकट के साथ',
-			'zuro.greeting.suggest.student' => ({required Object name, required Object chapter}) => '${name} को ${chapter} में दिक्कत क्यों आ रही है?',
-			'zuro.greeting.suggest.studentSub' => 'उनका हाल का काम देखता है',
-			'zuro.greeting.suggest.studentAny' => 'इस हफ़्ते किसे मदद चाहिए?',
-			'zuro.greeting.suggest.studentAnySub' => 'आपकी सभी कक्षाओं के हाल के अंक देखता है',
-			'zuro.page.uploadDialog' => 'Zuro के लिए दस्तावेज़ अपलोड करें',
-			'zuro.page.openFailed' => 'वह फ़ाइल खुल नहीं सकी। कोई दूसरी फ़ाइल आज़माएँ।',
-			'zuro.page.uploaded' => ({required Object name}) => '${name} अपलोड हो गया',
-			'zuro.page.uploadedToChat' => ({required Object name}) => '${name} अपलोड हो गया और इस चैट में जोड़ दिया गया',
-			'zuro.page.contextTitle' => 'संदर्भ और दस्तावेज़',
-			'zuro.page.contextSub' => 'इस चैट के लिए Zuro क्या इस्तेमाल करता है',
-			'zuro.page.contextLabel' => 'संदर्भ और दस्तावेज़',
-			'zuro.page.contextLabelUsed' => ({required Object n}) => 'संदर्भ और दस्तावेज़, ${n} उपयोग में',
-			'zuro.page.contextButton' => 'संदर्भ',
-			'zuro.page.contextButtonUsed' => ({required Object n}) => 'संदर्भ · ${n}',
-			'zuro.page.chats' => 'चैट',
-			'zuro.page.closeChats' => 'चैट बंद करें',
-			'zuro.page.chatsTitle' => ({required Object title}) => 'चैट: ${title}',
-			'zuro.picker.aClass' => 'एक कक्षा',
-			'zuro.picker.aStudent' => 'एक छात्र',
-			'zuro.picker.anAssignment' => 'एक असाइनमेंट',
-			'zuro.picker.aDocument' => 'एक दस्तावेज़',
-			'zuro.picker.pickClassForStudent' => 'एक छात्र · उसकी कक्षा चुनें',
-			'zuro.picker.pickClassForAssignment' => 'एक असाइनमेंट · कक्षा चुनें',
-			'zuro.picker.pickClass' => 'कक्षा चुनें',
-			'zuro.picker.noClasses' => 'अभी कोई कक्षा नहीं। कक्षाएँ में एक बनाएँ।',
-			'zuro.picker.studentsIn' => ({required Object name}) => '${name} के छात्र',
-			'zuro.picker.noStudents' => ({required Object name}) => '${name} में अभी कोई छात्र नहीं।',
-			'zuro.picker.rollNo' => ({required Object rollNo}) => 'रोल नं. ${rollNo}',
-			'zuro.picker.assignmentsIn' => ({required Object name}) => '${name} के असाइनमेंट',
-			'zuro.picker.noAssignments' => ({required Object name}) => '${name} में अभी कोई असाइनमेंट नहीं।',
-			'zuro.picker.draft' => 'ड्राफ़्ट',
-			'zuro.picker.documents' => 'आपके दस्तावेज़',
-			'zuro.picker.noDocuments' => 'अभी कोई दस्तावेज़ नहीं।',
-			'zuro.picker.uploadFile' => 'फ़ाइल अपलोड करें',
-			'zuro.picker.back' => 'वापस',
-			'zuro.picker.tryAgain' => 'फिर से कोशिश करें',
-			'zuro.picker.students' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} छात्र', other: '${n} छात्र', ), 
-			'zuro.status.ready' => 'तैयार',
-			'zuro.status.reading' => 'आपका संदेश पढ़ रहा है',
-			'zuro.status.writing' => 'लिख रहा है',
-			'zuro.status.done' => 'हो गया',
-			'zuro.status.notConnected' => 'अभी जुड़ा नहीं है',
-			'zuro.thread.opening' => 'चैट खोल रहे हैं…',
-			'zuro.thread.missingTitle' => 'यह चैट अब यहाँ नहीं है।',
-			'zuro.thread.missingBody' => 'हो सकता है इसे हटा दिया गया हो।',
-			'zuro.thread.startNew' => 'नई चैट शुरू करें',
-			'zuro.thread.emptyTitle' => 'यहाँ अभी कुछ नहीं है।',
-			'zuro.thread.emptyBody' => 'नीचे Zuro से कुछ पूछें। कक्षा, छात्र या फ़ाइल + से जोड़ें, ताकि वह समझ सके कि आप क्या कह रहे हैं।',
-			'zuro.thread.sending' => 'भेज रहे हैं…',
-			'zuro.thread.stoppedMine' => 'रोक दिया गया। Zuro इसका जवाब नहीं देगा।',
-			'zuro.thread.tryAgain' => 'फिर से कोशिश करें',
-			'zuro.thread.copy' => 'कॉपी करें',
-			'zuro.thread.copied' => 'कॉपी हो गया',
-			'zuro.thread.source' => ({required Object label}) => 'स्रोत: ${label}',
-			'zuro.thread.sourceOpen' => ({required Object label}) => 'स्रोत: ${label}। दस्तावेज़ दिखाएँ',
-			'zuro.thread.hideSteps' => 'Zuro ने कैसे किया, यह छिपाएँ',
-			'zuro.thread.showSteps' => 'Zuro ने कैसे किया, यह देखें',
-			'zuro.thread.stepsHeader' => ({required Object steps}) => 'Zuro ने कैसे किया · ${steps}',
-			'zuro.thread.steps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} चरण', other: '${n} चरण', ), 
-			'zuro.thread.readingNote' => 'Zuro आपका संदेश पढ़ रहा है',
-			'zuro.thread.stoppedNote' => 'रोक दिया गया। हो सकता है Zuro इसे पीछे चलते हुए पूरा कर ले; देखने के लिए चैट फिर से खोलें।',
-			'zuro.thread.cutOffNote' => 'Zuro के पूरा करने से पहले कनेक्शन टूट गया। पूरा जवाब देखने के लिए थोड़ी देर में चैट फिर से खोलें।',
-			'zuro.thread.failed' => 'Zuro यह जवाब पूरा नहीं कर सका। कृपया फिर से पूछें।',
-			'zuroVoice.examples.test.gloss' => 'कल के लिए बिजली का टेस्ट बनाओ',
-			'zuroVoice.examples.test.what' => 'Zuro आपके बैंक से प्रश्न चुनता है, जमा करने की तारीख तय करता है और टेस्ट पढ़कर सुनाता है: कक्षा, प्रश्न, अंक, तारीख और किसे बताया जाएगा। यह तभी जारी होता है जब आप “हाँ” कहते हैं।',
-			'zuroVoice.examples.attendance.gloss' => 'हाज़िरी ले लो, सब मौजूद हैं',
-			'zuroVoice.examples.attendance.what' => 'Zuro नामों को आपकी कक्षा की सूची से मिलाता है, कौन उपस्थित है और कौन अनुपस्थित, यह पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही सहेजता है।',
-			'zuroVoice.examples.remind.gloss' => 'जिन्होंने जमा नहीं किया, सबको याद दिलाओ',
-			'zuroVoice.examples.remind.what' => 'Zuro पता लगाता है कि ताज़ा असाइनमेंट किसने जमा नहीं किया, नाम और संदेश पढ़कर सुनाता है, और आपके “हाँ” कहने पर ही भेजता है।',
-			'zuroVoice.examples.report.gloss' => 'मेरी कक्षा कैसी चल रही है?',
-			'zuroVoice.examples.report.what' => 'सिर्फ़ पढ़ने के लिए। Zuro रिपोर्ट से औसत, सबसे कमज़ोर अध्याय और छूटा हुआ काम बोलकर बताता है। कुछ नहीं बदलता, इसलिए पुष्टि के लिए कुछ नहीं है।',
-			'zuroVoice.examples.doubts.gloss' => 'छात्र कहाँ अटक रहे हैं?',
-			'zuroVoice.examples.doubts.what' => 'सिर्फ़ पढ़ने के लिए। Zuro सवाल वाले हिस्से से बोलकर बताता है कि छात्र कहाँ अटके हैं, और उन्हें खोलने के लिए एक बटन देता है।',
-			'zuroVoice.intro.title' => 'Zuro से हिंदी, हिंग्लिश या अंग्रेज़ी में बात करें',
-			'zuroVoice.intro.body' => 'जो चाहिए बोलें: टेस्ट बनवाएँ, हाज़िरी लें, जिन छात्रों ने जमा नहीं किया उन्हें याद दिलाएँ, या पूछें कि कक्षा कैसी चल रही है। आपके शब्द यहाँ वैसे ही दिखते हैं जैसे Zuro उन्हें सुनता है, और उनके नीचे Zuro के जवाब।',
-			'zuroVoice.intro.ifYouSay' => 'अगर आप कहें',
-			'zuroVoice.intro.changes' => 'कुछ बदलता है',
-			'zuroVoice.intro.readOnly' => 'सिर्फ़ पढ़ने के लिए',
-			'zuroVoice.intro.explains' => 'यह बताता है कि Zuro क्या करेगा। माइक पर टैप करके इसे बोलें; अभी कुछ नहीं हुआ है।',
-			'zuroVoice.intro.trySaying' => 'यह बोलकर देखें',
-			'zuroVoice.mic.tipEnd' => 'खत्म करें',
-			'zuroVoice.mic.tipTalk' => 'बोलें',
-			'zuroVoice.mic.labelEnd' => 'Zuro से बातचीत खत्म करें',
-			'zuroVoice.mic.labelTalk' => 'Zuro से बात करें',
-			'zuroVoice.page.title' => 'Zuro से बात करें',
-			'zuroVoice.page.back' => 'Zuro चैट पर वापस जाएँ',
-			'zuroVoice.page.typeInstead' => 'टाइप करें',
-			'zuroVoice.page.languageToast' => ({required Object language}) => 'आप ${language} बोलेंगे तो Zuro उसी में जवाब देगा। भाषाएँ मिला भी सकते हैं।',
-			'zuroVoice.page.languageLabel' => ({required Object language}) => 'Zuro ${language} में जवाब देता है। भाषा बदलें',
-			'zuroVoice.page.chatTitle' => 'Zuro से बातचीत',
-			'zuroVoice.page.mixed' => 'मिश्रित',
-			'zuroVoice.readback.rows.change' => 'क्या',
-			'zuroVoice.readback.rows.changeHint' => 'बदलाव, एक पंक्ति में: टेस्ट, हाज़िरी, याद दिलाना',
-			'zuroVoice.readback.rows.classroom' => 'कक्षा',
-			'zuroVoice.readback.rows.classroomHint' => 'कौन-सी कक्षा, और कितने छात्र',
-			'zuroVoice.readback.rows.due' => 'कब',
-			'zuroVoice.readback.rows.dueHint' => 'जमा करने की तारीख या समय',
-			'zuroVoice.readback.rows.told' => 'किसे बताया जाएगा',
-			'zuroVoice.readback.rows.toldHint' => 'किन छात्रों को सूचना मिलेगी, अगर किसी को मिलेगी',
-			'zuroVoice.readback.pill.none' => 'पुष्टि के लिए अभी कुछ नहीं',
-			'zuroVoice.readback.pill.waiting' => 'आपके “हाँ” का इंतज़ार',
-			'zuroVoice.readback.pill.confirmed' => 'पुष्टि हो गई',
-			'zuroVoice.readback.pill.cancelled' => 'रद्द किया गया',
-			'zuroVoice.readback.titleLive' => 'आपके “हाँ” कहने पर Zuro यह करेगा',
-			'zuroVoice.readback.titleIdle' => 'कोई भी बदलाव करने से पहले Zuro उसे पढ़कर सुनाता है',
-			'zuroVoice.readback.yes' => 'हाँ, आगे बढ़ें',
-			'zuroVoice.readback.cancel' => 'रद्द करें',
-			'zuroVoice.readback.orSay' => 'या बोलें “हाँ” या “नहीं”',
-			'zuroVoice.readback.note' => 'आपके “हाँ” कहने तक कुछ नहीं बदलता। जो सवाल सिर्फ़ पढ़ते हैं, जैसे कक्षा कैसी चल रही है, उनका जवाब मिलता है, कार्ड नहीं।',
-			'zuroVoice.readback.view' => 'Zuro ने क्या बनाया, देखें',
-			'zuroVoice.readback.viewTitle' => 'Zuro ने क्या बनाया',
-			'zuroVoice.readback.viewSub' => 'ध्यान से देख लें। आपकी हाँ के बिना कुछ भी सेव नहीं होगा।',
-			'zuroVoice.side.responseTitle' => 'जवाब का समय',
-			'zuroVoice.side.responseSub' => 'आपके बोलना बंद करने से Zuro के पहले शब्द तक।',
-			'zuroVoice.side.lastTurn' => 'पिछली बारी',
-			'zuroVoice.side.median' => 'मध्यमान',
-			'zuroVoice.side.bars' => 'हर बारी के लिए एक पट्टी यहाँ दिखेगी।',
-			'zuroVoice.side.didTitle' => 'Zuro ने क्या किया',
-			'zuroVoice.side.didSub' => 'Zuro ने जो भी कदम उठाया, जैसे-जैसे हुआ।',
-			'zuroVoice.side.stepsEmptyTitle' => 'Zuro के काम करते ही चरण यहाँ दिखेंगे।',
-			'zuroVoice.side.stepsEmptyBody' => 'हर चरण के साथ उसका समय दिखता है। बदलाव आपके “हाँ” का इंतज़ार करते हैं।',
-			'zuroVoice.side.foot' => 'बदलाव आपके “हाँ” का इंतज़ार करते हैं। Zuro केवल आपकी कक्षाएँ और बैंक देखता है।',
-			'zuroVoice.stage.unavailable' => 'Zuro अभी सुन नहीं सकता: Zuro सेवा ने जवाब नहीं दिया। थोड़ी देर में फिर कोशिश करें, या चैट में Zuro को टाइप करके बताएँ।',
-			'zuroVoice.stage.noMic' => 'Zuro को आपका माइक्रोफ़ोन चाहिए। ब्राउज़र के एड्रेस बार में उसे अनुमति दें, फिर माइक पर दोबारा टैप करें।',
-			'zuroVoice.stage.unsupported' => 'Zuro से बात करना फ़िलहाल कंप्यूटर पर Chrome में चलता है। इस डिवाइस पर चैट में Zuro को टाइप करें।',
-			'zuroVoice.stage.hint.interrupted' => 'रुक गया। Zuro सुन रहा है।',
-			'zuroVoice.stage.hint.idle' => 'बोलने के लिए टैप करें। Zuro को रोकने के लिए कभी भी बीच में बोल दें।',
-			'zuroVoice.stage.hint.connecting' => 'Zuro से जुड़ रहे हैं…',
-			'zuroVoice.stage.hint.listening' => 'सुन रहा है। खत्म करने के लिए माइक पर टैप करें।',
-			'zuroVoice.stage.hint.speaking' => 'Zuro जवाब दे रहा है। बीच में रोकने के लिए बोलें।',
-			'zuroVoice.stage.hint.workingPractice' => 'Zuro आपका प्रैक्टिस सेट बना रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।',
-			'zuroVoice.stage.hint.working' => 'Zuro इस पर काम कर रहा है। करीब आधा मिनट लगता है; कॉल चालू रखें।',
-			'zuroVoice.stage.head.waiting' => 'Zuro सेवा का इंतज़ार',
-			'zuroVoice.stage.head.idle' => 'बोलने के लिए माइक पर टैप करें',
-			'zuroVoice.stage.head.connecting' => 'जुड़ रहे हैं…',
-			'zuroVoice.stage.head.listening' => 'सुन रहा है',
-			'zuroVoice.stage.head.speaking' => 'बोल रहा है',
-			'zuroVoice.stage.head.working' => 'काम चल रहा है…',
-			'zuroVoice.stage.you' => 'आप',
 			_ => null,
 		};
 	}

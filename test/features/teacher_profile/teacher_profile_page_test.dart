@@ -90,12 +90,12 @@ void main() {
     await _pump(tester);
     final tp = AppLocale.en.strings.teacherProfile;
     expect(find.text('Profile and settings'), findsOneWidget);
-    for (final label in ['Profile', 'Teaching', 'Zuro', 'Notifications', 'Plan and billing', 'School', 'Sign-in and devices', 'Your data']) {
+    for (final label in ['Profile', 'Teaching', 'Folio', 'Notifications', 'Plan and billing', 'School', 'Sign-in and devices', 'Your data']) {
       expect(find.text(label), findsWidgets, reason: label);
     }
     expect(find.text('Meera Iyer'), findsWidgets);
     expect(find.text('Physics'), findsWidgets);
-    expect(find.text(tp.zuro.introTitle), findsOneWidget);
+    expect(find.text(tp.folio.introTitle), findsOneWidget);
     expect(tester.widget<EditableText>(_field('First name')).controller.text, 'Meera');
     expect(tester.widget<EditableText>(_field('A line for students and parents')).controller.text, 'Physics, Classes 9 and 10.');
     await _drain(tester);
@@ -135,7 +135,7 @@ void main() {
     await _drain(tester);
   });
 
-  testWidgets('choosing a Zuro language, a voice speed and a switch each save on their own', (tester) async {
+  testWidgets('choosing a Folio language, a voice speed and a switch each save on their own', (tester) async {
     final h = await _pump(tester);
     await _tap(tester, find.text('Hinglish'));
     await _tap(tester, find.text('Faster'));
@@ -144,17 +144,17 @@ void main() {
     expect(h.server.settingsPuts, [
       {
         'teacher': {
-          'zuro': {'language': 'hinglish'},
+          'folio': {'language': 'hinglish'},
         },
       },
       {
         'teacher': {
-          'zuro': {'voiceSpeed': 'faster'},
+          'folio': {'voiceSpeed': 'faster'},
         },
       },
       {
         'teacher': {
-          'zuro': {'groupDoubts': false},
+          'folio': {'groupDoubts': false},
         },
       },
     ]);
@@ -247,7 +247,7 @@ void main() {
     final h = await _pump(tester);
     await _tap(tester, find.widgetWithText(SelectField, 'English'));
     await tester.pump(const Duration(milliseconds: 400));
-    // The open menu is in the overlay, ahead of the page: the first match is its item, not the Zuro tab.
+    // The open menu is in the overlay, ahead of the page: the first match is its item, not the Folio tab.
     await tester.tap(find.text('Hinglish').first);
     await tester.pump(const Duration(milliseconds: 400));
     expect(LocaleSettings.currentLocale, AppLocale.en);
@@ -286,8 +286,8 @@ void main() {
   });
 
   testWidgets('a section in the address opens there', (tester) async {
-    await _pump(tester, location: '/profile?section=zuro');
-    final top = tester.getTopLeft(find.text(AppLocale.en.strings.teacherProfile.zuro.introTitle)).dy;
+    await _pump(tester, location: '/profile?section=folio');
+    final top = tester.getTopLeft(find.text(AppLocale.en.strings.teacherProfile.folio.introTitle)).dy;
     expect(top, inInclusiveRange(0, 700));
     await _drain(tester);
   });

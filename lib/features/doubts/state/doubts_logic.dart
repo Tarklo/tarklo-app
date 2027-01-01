@@ -31,7 +31,7 @@ String whereLabel(DoubtWhere? where) {
 }
 
 /// The first line of the marigold block, written from the server's counts and groups. It is a
-/// plain count, not Zuro's read: Zuro's summary needs the Zuro service.
+/// plain count, not Folio's read: Folio's summary needs the Folio service.
 String summaryHeadline({required int open, required List<DoubtGroup> groups}) {
   final s = t.doubts.summary;
   if (open == 0) return s.caughtUp;
@@ -59,9 +59,9 @@ Doubt withStatus(Doubt d, DoubtStatus status, {DateTime? at}) => Doubt(
   text: d.text,
   language: d.language,
   textEnglish: d.textEnglish,
-  piloNote: d.piloNote,
+  doodleNote: d.doodleNote,
   shareChat: d.shareChat,
-  piloChatId: d.piloChatId,
+  doodleChatId: d.doodleChatId,
   messages: d.messages,
   createdAt: d.createdAt,
   lastMessageAt: at ?? d.lastMessageAt,

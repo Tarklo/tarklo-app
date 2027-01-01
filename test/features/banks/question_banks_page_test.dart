@@ -8,7 +8,7 @@ import 'package:tarklo/ui/ui.dart';
 
 import 'fake_server.dart';
 
-/// Pumps a few frames so requests answer and entrances run (Zuro's loop never settles).
+/// Pumps a few frames so requests answer and entrances run (Folio's loop never settles).
 Future<void> frames(WidgetTester tester, [int n = 12]) async {
   for (var i = 0; i < n; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -43,8 +43,8 @@ Future<GoRouter> pumpPage(WidgetTester tester, Size size, FakeServer server, {St
         builder: (_, _) => const Scaffold(body: Text('Papers')),
       ),
       GoRoute(
-        path: '/zuro',
-        builder: (_, _) => const Scaffold(body: Text('Zuro')),
+        path: '/folio',
+        builder: (_, _) => const Scaffold(body: Text('Folio')),
       ),
     ],
   );
@@ -224,7 +224,7 @@ void main() {
     expect(find.text('No banks match that search.'), findsOneWidget);
   });
 
-  testWidgets('card actions on a tablet: Zuro waits, Edit loads the question, Delete offers Undo', (tester) async {
+  testWidgets('card actions on a tablet: Folio waits, Edit loads the question, Delete offers Undo', (tester) async {
     final fake = server();
     await pumpPage(tester, const Size(1024, 900), fake);
     final card = find.ancestor(of: find.text('Ammeter'), matching: find.byType(QuestionCard));
@@ -232,7 +232,7 @@ void main() {
     await tapOn(tester, find.descendant(of: card, matching: find.bySemanticsLabel('Make variants')));
     await frames(tester, 20);
     expect(find.text('Make variants'), findsWidgets);
-    expect(find.byType(ZuroNotConnected), findsOneWidget);
+    expect(find.byType(FolioNotConnected), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Close').last);
     await frames(tester, 6);
 
