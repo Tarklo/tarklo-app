@@ -117,7 +117,7 @@ class _ReviewStepViewState extends State<ReviewStepView> {
             Container(
               margin: const EdgeInsets.only(bottom: 14),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(color: tk.cobaltSoft, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: tk.actionSoft, borderRadius: BorderRadius.circular(14)),
               child: Row(
                 children: [
                   Icon(LucideIcons.triangleAlert, size: 18, color: tk.ink),

@@ -114,7 +114,7 @@ class _NumericalAnswerState extends State<NumericalAnswer> {
                     decoration: BoxDecoration(
                       color: s.hovered ? tk.paperSunk : tk.paperRaised,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: isOpen ? tk.cobalt : tk.ruleStrong, width: 1.5),
+                      border: Border.all(color: isOpen ? tk.actionInk : tk.ruleStrong, width: 1.5),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,

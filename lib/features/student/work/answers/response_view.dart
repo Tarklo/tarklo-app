@@ -53,7 +53,7 @@ class ResponseView extends StatelessWidget {
                 else
                   TextSpan(
                     text: ' ${(r.blanks[p.blankId] ?? '').trim().isEmpty ? '____' : r.blanks[p.blankId]!.trim()} ', // i18n-ignore: the student's own answer
-                    style: TkType.mono(fontSize: 14.5, color: tk.cobalt).copyWith(backgroundColor: tk.cobaltSoft),
+                    style: TkType.mono(fontSize: 14.5, color: tk.actionInk).copyWith(backgroundColor: tk.actionSoft),
                   ),
             ],
           ),

@@ -92,7 +92,7 @@ class _ClassCard extends StatelessWidget {
                         if (beforeCount.isNotEmpty) TextSpan(text: beforeCount),
                         TextSpan(
                           text: '$toDo',
-                          style: TkType.mono(fontSize: 12.5, color: tk.cobalt),
+                          style: TkType.mono(fontSize: 12.5, color: tk.actionInk),
                         ),
                         if (afterCount.isNotEmpty) TextSpan(text: afterCount),
                       ] else

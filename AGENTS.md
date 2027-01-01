@@ -33,6 +33,11 @@ make i18n-scan paths="lib/features/reports"   # finds text that is not translate
   `DoodleNotConnected` from `lib/ui/tk_ai.dart`.
 - **Design comes from `tarklo-design`.** Read its `AGENTS.md` before changing UI. Use
   `context.tk.<token>` for colours, never a hex value, so the Evening theme works.
+- **One action colour per side:** cobalt for teachers, marigold for students. Shared and student widgets
+  use `context.tk.action`, `actionInk` (text, icons, borders), `actionSoft` and `onAction`, not `cobalt`.
+- **A score is never the action colour.** Score bars and rings are mint when good, marigold when middling
+  and coral when weak: use `scoreColor` in `features/student/progress/progress_logic.dart`. Marigold there
+  reads as a warning.
 - **The AIs are Folio (teacher) and Doodle (student).** Folio's surfaces use the `folio` tokens, Doodle's
   the marigold ones; the AI spark is marigold for both. Mascot motion follows tarklo-design's
   `mascots/motion.html`: `lib/ui/tk_rig_motion.dart`.

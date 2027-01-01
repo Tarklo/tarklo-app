@@ -77,7 +77,7 @@ class _Homework extends StatelessWidget {
     void go({int? assignment, required HomeworkTab tab, int? klass}) => context.go(homeworkLocation(assignmentId: assignment, tab: tab, classId: klass));
 
     return RefreshIndicator(
-      color: tk.cobalt,
+      color: tk.actionInk,
       onRefresh: () => context.read<HomeworkCubit>().load(),
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

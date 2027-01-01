@@ -2,6 +2,7 @@
 // activity grid, where marks are lost, and the goal line. Progress is always against the
 // student's own past: nothing here compares them with anyone else.
 
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 import 'package:tarklo/api/api.dart';
@@ -12,6 +13,13 @@ import 'package:tarklo/ui/ui.dart';
 const weakBelow = 66.0;
 
 bool isWeakChapter(double? percent) => percent != null && percent < weakBelow;
+
+/// A score at or above this percent is a good one.
+const goodFrom = 80.0;
+
+/// The fill for a score bar or ring: mint when good, marigold when middling, coral when weak.
+/// Student screens never paint a score in the action colour, which is marigold there too.
+Color scoreColor(TarkloColors tk, double percent) => percent >= goodFrom ? tk.mint : (percent >= weakBelow ? tk.marigold : tk.coral);
 
 /// The filter label for a class: its subject, or its name when it has none. When two classes
 /// share a subject, the class name follows ("Physics · 10 B").

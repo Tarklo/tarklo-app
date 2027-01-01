@@ -183,7 +183,7 @@ class ProgressLink extends StatelessWidget {
       semanticLabel: label,
       focusRadius: TkSize.radiusXs,
       builder: (context, s) {
-        final c = s.hovered ? tk.cobaltStrong : tk.cobalt;
+        final c = s.hovered ? tk.actionInkStrong : tk.actionInk;
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Row(

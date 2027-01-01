@@ -24,7 +24,7 @@ class TkLoading extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.cobalt)),
+            SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.actionInk)),
             if (label != null) ...[const SizedBox(height: 12), Text(label!, style: TkType.sans(fontSize: 14, color: tk.inkMuted))],
           ],
         ),
@@ -211,7 +211,7 @@ class TkMeter extends StatelessWidget {
             builder: (context, v, _) => FractionallySizedBox(
               alignment: Alignment.centerLeft,
               widthFactor: v.clamp(0, 1),
-              child: ColoredBox(color: color ?? tk.cobalt),
+              child: ColoredBox(color: color ?? tk.action),
             ),
           ),
         ),

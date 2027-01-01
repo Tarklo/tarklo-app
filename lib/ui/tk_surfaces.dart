@@ -49,7 +49,7 @@ class TkCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: color ?? tk.paperRaised,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: selected ? tk.cobalt : (borderColor ?? (hovered ? tk.ruleStrong.withValues(alpha: .5) : tk.rule)), width: selected ? 2 : 1),
+        border: Border.all(color: selected ? tk.actionInk : (borderColor ?? (hovered ? tk.ruleStrong.withValues(alpha: .5) : tk.rule)), width: selected ? 2 : 1),
         boxShadow: hovered ? TkShadow.raise(context) : null,
       ),
       child: child,
@@ -195,7 +195,7 @@ class TkRuledPaper extends StatelessWidget {
           border: Border.all(color: tk.rule),
         ),
         child: CustomPaint(
-          painter: _RulePainter(line: tk.cobaltSoft, margin: showMargin ? tk.coral.withValues(alpha: .6) : null, marginX: marginX, gap: lineGap),
+          painter: _RulePainter(line: tk.actionSoft, margin: showMargin ? tk.coral.withValues(alpha: .6) : null, marginX: marginX, gap: lineGap),
           child: child,
         ),
       ),

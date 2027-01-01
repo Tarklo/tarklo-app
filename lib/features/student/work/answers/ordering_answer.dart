@@ -62,9 +62,9 @@ class _OrderingAnswerState extends State<OrderingAnswer> {
             curve: TkMotion.easeOut,
             padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
             decoration: BoxDecoration(
-              color: _moved == order[p] ? tk.cobaltSoft : tk.paperRaised,
+              color: _moved == order[p] ? tk.actionSoft : tk.paperRaised,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: _moved == order[p] ? tk.cobalt : tk.ruleStrong, width: 1.5),
+              border: Border.all(color: _moved == order[p] ? tk.actionInk : tk.ruleStrong, width: 1.5),
             ),
             child: Row(
               children: [

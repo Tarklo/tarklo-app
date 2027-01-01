@@ -110,9 +110,9 @@ class _OptionTile extends StatelessWidget {
           curve: TkMotion.easeOut,
           padding: EdgeInsets.symmetric(horizontal: 14, vertical: compact ? 10 : 12),
           decoration: BoxDecoration(
-            color: selected ? tk.cobaltSoft : tk.paperRaised,
+            color: selected ? tk.actionSoft : tk.paperRaised,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: selected ? tk.cobalt : (s.hovered ? tk.inkMuted : tk.ruleStrong), width: 1.5),
+            border: Border.all(color: selected ? tk.actionInk : (s.hovered ? tk.inkMuted : tk.ruleStrong), width: 1.5),
           ),
           child: Row(
             children: [
@@ -122,16 +122,16 @@ class _OptionTile extends StatelessWidget {
                 height: 30,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: selected ? tk.cobalt : tk.cobalt.clear,
+                  color: selected ? tk.action : tk.action.clear,
                   shape: multi ? BoxShape.rectangle : BoxShape.circle,
                   borderRadius: multi ? BorderRadius.circular(8) : null,
-                  border: Border.all(color: selected ? tk.cobalt : tk.ruleStrong, width: 1.5),
+                  border: Border.all(color: selected ? tk.actionInk : tk.ruleStrong, width: 1.5),
                 ),
                 child: multi && selected
-                    ? Icon(LucideIcons.check, size: 16, color: tk.onCobalt)
+                    ? Icon(LucideIcons.check, size: 16, color: tk.onAction)
                     : Text(
                         letter,
-                        style: TkType.mono(fontSize: 13, fontWeight: FontWeight.w600, color: selected ? tk.onCobalt : tk.ink),
+                        style: TkType.mono(fontSize: 13, fontWeight: FontWeight.w600, color: selected ? tk.onAction : tk.ink),
                       ),
               ),
               const SizedBox(width: 12),

@@ -393,19 +393,19 @@ class _CodeChip extends StatelessWidget {
     final tk = context.tk;
     return Container(
       padding: EdgeInsets.fromLTRB(big ? 14 : 8, big ? 6 : 1, 2, big ? 6 : 1),
-      decoration: BoxDecoration(color: tk.cobaltSoft, borderRadius: BorderRadius.circular(TkSize.radiusSm)),
+      decoration: BoxDecoration(color: tk.actionSoft, borderRadius: BorderRadius.circular(TkSize.radiusSm)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           SelectableText(
             code,
-            style: TkType.mono(fontSize: big ? 26 : 13, fontWeight: FontWeight.w600, color: tk.cobalt).copyWith(letterSpacing: big ? 4 : 1.5),
+            style: TkType.mono(fontSize: big ? 26 : 13, fontWeight: FontWeight.w600, color: tk.actionInk).copyWith(letterSpacing: big ? 4 : 1.5),
           ),
           const SizedBox(width: 4),
           TkIconButton(
             icon: LucideIcons.copy,
             label: context.t.student.profile.family.code.copy,
-            color: tk.cobalt,
+            color: tk.actionInk,
             size: big ? 34 : 26,
             onPressed: () {
               Clipboard.setData(ClipboardData(text: code));

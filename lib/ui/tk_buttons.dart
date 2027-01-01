@@ -72,10 +72,10 @@ class TkButton extends StatelessWidget {
         List<BoxShadow> shadow = const [];
         switch (variant) {
           case TkButtonVariant.primary:
-            bg = s.hovered ? tk.cobaltStrong : tk.cobalt;
-            fg = tk.onCobalt;
+            bg = s.hovered ? tk.actionStrong : tk.action;
+            fg = tk.onAction;
             border = Colors.transparent;
-            if (s.hovered) shadow = [BoxShadow(color: tk.cobalt.withValues(alpha: .25), blurRadius: 16, offset: const Offset(0, 6))];
+            if (s.hovered) shadow = [BoxShadow(color: tk.action.withValues(alpha: .25), blurRadius: 16, offset: const Offset(0, 6))];
           case TkButtonVariant.outline:
             bg = s.hovered ? tk.paperSunk : tk.paperRaised;
             fg = tk.ink;
@@ -282,8 +282,8 @@ class TkLink extends StatelessWidget {
               style: TkType.sans(
                 fontSize: fontSize,
                 fontWeight: FontWeight.w600,
-                color: s.hovered ? tk.cobaltStrong : tk.cobalt,
-              ).copyWith(decoration: s.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.cobaltStrong),
+                color: s.hovered ? tk.actionInkStrong : tk.actionInk,
+              ).copyWith(decoration: s.hovered ? TextDecoration.underline : TextDecoration.none, decorationColor: tk.actionInkStrong),
             ),
           ),
           if (icon != null) ...[
@@ -291,7 +291,7 @@ class TkLink extends StatelessWidget {
             AnimatedSlide(
               offset: Offset(s.hovered ? .2 : 0, 0),
               duration: TkMotion.of(context, TkMotion.hover),
-              child: Icon(icon, size: 16, color: s.hovered ? tk.cobaltStrong : tk.cobalt),
+              child: Icon(icon, size: 16, color: s.hovered ? tk.actionInkStrong : tk.actionInk),
             ),
           ],
         ],

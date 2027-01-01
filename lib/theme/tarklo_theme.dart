@@ -53,6 +53,7 @@ class TarkloColors extends ThemeExtension<TarkloColors> {
     required this.onMint,
     required this.danger,
     required this.dangerSoft,
+    this.student = false,
   });
 
   final Color paper, paperRaised, paperSunk, rule, ruleStrong, ink, inkMuted;
@@ -63,7 +64,28 @@ class TarkloColors extends ThemeExtension<TarkloColors> {
   final Color mint, mintInk, mintSoft, onMint;
   final Color danger, dangerSoft;
 
-  Color get focus => cobalt;
+  /// True on the student's screens, where marigold is the action colour in place of cobalt.
+  final bool student;
+
+  /// The one action colour, as a fill: buttons, selected pills, switches.
+  Color get action => student ? marigold : cobalt;
+
+  /// A hovered action fill.
+  Color get actionStrong => student ? Color.lerp(marigold, marigoldInk, .14)! : cobaltStrong;
+
+  /// A quiet tint for selected or hovered things.
+  Color get actionSoft => student ? marigoldSoft : cobaltSoft;
+
+  /// Text and icons on an [action] fill.
+  Color get onAction => student ? onMarigold : onCobalt;
+
+  /// Text, icons, borders and thin marks on paper (bright marigold is too pale for these).
+  Color get actionInk => student ? marigoldInk : cobalt;
+
+  /// Hovered link text.
+  Color get actionInkStrong => student ? marigoldInk : cobaltStrong;
+
+  Color get focus => actionInk;
 
   /// Day theme.
   static const day = TarkloColors(
@@ -136,7 +158,40 @@ class TarkloColors extends ThemeExtension<TarkloColors> {
   );
 
   @override
-  TarkloColors copyWith() => this;
+  TarkloColors copyWith({bool? student}) => TarkloColors(
+    paper: paper,
+    paperRaised: paperRaised,
+    paperSunk: paperSunk,
+    rule: rule,
+    ruleStrong: ruleStrong,
+    ink: ink,
+    inkMuted: inkMuted,
+    cobalt: cobalt,
+    cobaltStrong: cobaltStrong,
+    cobaltSoft: cobaltSoft,
+    onCobalt: onCobalt,
+    coral: coral,
+    coralInk: coralInk,
+    coralSoft: coralSoft,
+    onCoral: onCoral,
+    marigold: marigold,
+    marigoldSoft: marigoldSoft,
+    marigoldInk: marigoldInk,
+    onMarigold: onMarigold,
+    onMarigoldMuted: onMarigoldMuted,
+    folio: folio,
+    folioSoft: folioSoft,
+    folioInk: folioInk,
+    onFolio: onFolio,
+    onFolioMuted: onFolioMuted,
+    mint: mint,
+    mintInk: mintInk,
+    mintSoft: mintSoft,
+    onMint: onMint,
+    danger: danger,
+    dangerSoft: dangerSoft,
+    student: student ?? this.student,
+  );
 
   @override
   TarkloColors lerp(ThemeExtension<TarkloColors>? other, double t) {
@@ -174,6 +229,7 @@ class TarkloColors extends ThemeExtension<TarkloColors> {
       onMint: l(onMint, other.onMint),
       danger: l(danger, other.danger),
       dangerSoft: l(dangerSoft, other.dangerSoft),
+      student: t < .5 ? student : other.student,
     );
   }
 }
@@ -275,13 +331,15 @@ extension TarkloContext on BuildContext {
 abstract final class TarkloTheme {
   static ThemeData get day => _build(TarkloColors.day, Brightness.light);
   static ThemeData get evening => _build(TarkloColors.evening, Brightness.dark);
+  static ThemeData get studentDay => _build(TarkloColors.day.copyWith(student: true), Brightness.light);
+  static ThemeData get studentEvening => _build(TarkloColors.evening.copyWith(student: true), Brightness.dark);
 
   static ThemeData _build(TarkloColors c, Brightness b) {
     final scheme = ColorScheme(
       brightness: b,
-      primary: c.cobalt,
-      onPrimary: c.onCobalt,
-      primaryContainer: c.cobaltSoft,
+      primary: c.action,
+      onPrimary: c.onAction,
+      primaryContainer: c.actionSoft,
       onPrimaryContainer: c.ink,
       secondary: c.marigold,
       onSecondary: c.onMarigold,
@@ -342,7 +400,7 @@ abstract final class TarkloTheme {
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(r), side: side);
     final buttonText = GoogleFonts.lexend(fontSize: 15, fontWeight: FontWeight.w500);
     const buttonPad = EdgeInsets.symmetric(horizontal: 20, vertical: 12);
-    final focusSide = BorderSide(color: c.cobalt, width: 2);
+    final focusSide = BorderSide(color: c.actionInk, width: 2);
 
     OutlineInputBorder field(Color color, [double w = 1]) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(TkSize.radiusSm),
@@ -383,8 +441,8 @@ abstract final class TarkloTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: c.cobalt,
-          foregroundColor: c.onCobalt,
+          backgroundColor: c.action,
+          foregroundColor: c.onAction,
           shape: pill,
           padding: buttonPad,
           textStyle: buttonText,
@@ -392,8 +450,8 @@ abstract final class TarkloTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: c.cobalt,
-          foregroundColor: c.onCobalt,
+          backgroundColor: c.action,
+          foregroundColor: c.onAction,
           elevation: 0,
           shape: pill,
           padding: buttonPad,
@@ -411,12 +469,12 @@ abstract final class TarkloTheme {
         ),
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: c.cobalt, shape: pill, textStyle: buttonText),
+        style: TextButton.styleFrom(foregroundColor: c.actionInk, shape: pill, textStyle: buttonText),
       ),
       iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(foregroundColor: c.ink)),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: c.cobalt,
-        foregroundColor: c.onCobalt,
+        backgroundColor: c.action,
+        foregroundColor: c.onAction,
         elevation: 2,
         shape: rr(TkSize.radiusLg),
       ),
@@ -426,7 +484,7 @@ abstract final class TarkloTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: field(c.rule),
         enabledBorder: field(c.rule),
-        focusedBorder: field(c.cobalt, 2),
+        focusedBorder: field(c.actionInk, 2),
         errorBorder: field(c.danger),
         focusedErrorBorder: field(c.danger, 2),
         labelStyle: GoogleFonts.lexend(color: c.inkMuted, fontWeight: FontWeight.w500),
@@ -436,11 +494,11 @@ abstract final class TarkloTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: c.paperRaised,
-        selectedColor: c.cobaltSoft,
+        selectedColor: c.actionSoft,
         side: BorderSide(color: c.rule),
         shape: pill,
         labelStyle: GoogleFonts.lexend(fontSize: 13, fontWeight: FontWeight.w500, color: c.ink),
-        checkmarkColor: c.cobalt,
+        checkmarkColor: c.actionInk,
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: c.paperRaised,
@@ -479,37 +537,37 @@ abstract final class TarkloTheme {
         textStyle: GoogleFonts.lexend(color: c.paper, fontSize: 12),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: c.cobalt,
+        color: c.actionInk,
         linearTrackColor: c.paperSunk,
         circularTrackColor: c.paperSunk,
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: c.cobalt,
+        labelColor: c.actionInk,
         unselectedLabelColor: c.inkMuted,
-        indicatorColor: c.cobalt,
+        indicatorColor: c.actionInk,
         dividerColor: c.rule,
         labelStyle: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w600),
         unselectedLabelStyle: GoogleFonts.lexend(fontSize: 14, fontWeight: FontWeight.w500),
       ),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: c.paperRaised,
-        indicatorColor: c.cobalt,
+        indicatorColor: c.actionInk,
         selectedIconTheme: IconThemeData(color: c.onCobalt),
         unselectedIconTheme: IconThemeData(color: c.inkMuted),
-        selectedLabelTextStyle: GoogleFonts.lexend(color: c.cobalt, fontWeight: FontWeight.w600, fontSize: 13),
+        selectedLabelTextStyle: GoogleFonts.lexend(color: c.actionInk, fontWeight: FontWeight.w600, fontSize: 13),
         unselectedLabelTextStyle: GoogleFonts.lexend(color: c.inkMuted, fontWeight: FontWeight.w500, fontSize: 13),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: c.paperRaised,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: c.cobaltSoft,
+        indicatorColor: c.actionSoft,
         labelTextStyle: WidgetStatePropertyAll(GoogleFonts.lexend(fontSize: 12, fontWeight: FontWeight.w500, color: c.ink)),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: c.inkMuted,
         textColor: c.ink,
-        selectedColor: c.cobalt,
-        selectedTileColor: c.cobaltSoft,
+        selectedColor: c.actionInk,
+        selectedTileColor: c.actionSoft,
         shape: rr(TkSize.radiusSm),
       ),
       checkboxTheme: CheckboxThemeData(
@@ -518,12 +576,12 @@ abstract final class TarkloTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.onCobalt : c.ruleStrong),
-        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.cobalt : c.paperSunk),
+        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.actionInk : c.paperSunk),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           selectedBackgroundColor: c.cobaltSoft,
-          selectedForegroundColor: c.cobalt,
+          selectedForegroundColor: c.actionInk,
           side: BorderSide(color: c.rule),
           textStyle: GoogleFonts.lexend(fontWeight: FontWeight.w500),
         ),

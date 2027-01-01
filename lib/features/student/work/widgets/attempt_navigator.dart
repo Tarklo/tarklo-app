@@ -131,7 +131,7 @@ class NavTile extends StatelessWidget {
           height: 42,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: answered ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
+            color: answered ? tk.actionSoft : (s.hovered ? tk.paperSunk : tk.paperRaised),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: current ? tk.ink : (answered ? tk.ruleStrong.clear : tk.ruleStrong), width: current ? 2.5 : 1.5),
           ),
@@ -140,7 +140,7 @@ class NavTile extends StatelessWidget {
             children: [
               Text(
                 '$number',
-                style: TkType.mono(fontSize: 15, fontWeight: FontWeight.w600, color: answered ? tk.cobalt : tk.ink),
+                style: TkType.mono(fontSize: 15, fontWeight: FontWeight.w600, color: answered ? tk.actionInk : tk.ink),
               ),
               if (flagged) Positioned(top: 3, right: 4, child: Icon(LucideIcons.flag, size: 11, color: tk.ink)),
             ],
@@ -181,7 +181,7 @@ class _Legend extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        row(box(fill: tk.cobaltSoft), l.legendAnswered),
+        row(box(fill: tk.actionSoft), l.legendAnswered),
         row(box(border: tk.ruleStrong), l.legendNotAnswered),
         row(Icon(LucideIcons.flag, size: 12, color: tk.ink), l.legendFlagged),
       ],

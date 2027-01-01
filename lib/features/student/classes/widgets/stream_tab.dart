@@ -286,11 +286,11 @@ class _Chip extends StatelessWidget {
         curve: TkMotion.easeOut,
         transform: Matrix4.translationValues(0, s.hovered ? -2 : 0, 0),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(color: s.hovered ? tk.cobaltSoft : tk.paperSunk, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
+        decoration: BoxDecoration(color: s.hovered ? tk.actionSoft : tk.paperSunk, borderRadius: BorderRadius.circular(TkSize.radiusMd)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: s.hovered ? tk.cobalt : tk.inkMuted),
+            Icon(icon, size: 16, color: s.hovered ? tk.actionInk : tk.inkMuted),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -388,7 +388,7 @@ class _SideRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Text(label, style: TkType.sans(fontSize: 13.5, color: hovered ? tk.cobalt : tk.ink)),
+            child: Text(label, style: TkType.sans(fontSize: 13.5, color: hovered ? tk.actionInk : tk.ink)),
           ),
           const SizedBox(width: 8),
           Text(value, style: TkType.mono(fontSize: 12.5, color: tk.inkMuted)),

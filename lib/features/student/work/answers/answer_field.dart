@@ -79,8 +79,8 @@ class _AnswerFieldState extends State<AnswerField> {
         decoration: BoxDecoration(
           color: widget.readOnly ? tk.paperSunk : tk.paperRaised,
           borderRadius: BorderRadius.circular(widget.radius),
-          border: Border.all(color: _focused ? tk.cobalt : tk.ruleStrong, width: 1.5),
-          boxShadow: _focused ? [BoxShadow(color: tk.cobaltSoft, spreadRadius: 3)] : null,
+          border: Border.all(color: _focused ? tk.actionInk : tk.ruleStrong, width: 1.5),
+          boxShadow: _focused ? [BoxShadow(color: tk.actionSoft, spreadRadius: 3)] : null,
         ),
         child: TextField(
           controller: widget.controller,
@@ -93,7 +93,7 @@ class _AnswerFieldState extends State<AnswerField> {
           keyboardType: widget.keyboardType ?? (multi ? TextInputType.multiline : null),
           inputFormatters: widget.inputFormatters,
           style: style,
-          cursorColor: tk.cobalt,
+          cursorColor: tk.actionInk,
           decoration: InputDecoration(
             isDense: true,
             filled: false,

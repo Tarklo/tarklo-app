@@ -271,12 +271,12 @@ class _StudentBubble extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
-            color: tk.cobalt,
+            color: tk.action,
             borderRadius: const BorderRadius.only(topLeft: Radius.circular(18), topRight: Radius.circular(18), bottomLeft: Radius.circular(18), bottomRight: Radius.circular(6)),
           ),
           child: Text(
             text,
-            style: TkType.sans(fontSize: 14, color: tk.onCobalt).copyWith(height: 20 / 14),
+            style: TkType.sans(fontSize: 14, color: tk.onAction).copyWith(height: 20 / 14),
           ),
         ),
       ),
@@ -393,9 +393,9 @@ class _QuickReply extends StatelessWidget {
         decoration: BoxDecoration(
           color: tk.paperRaised,
           borderRadius: BorderRadius.circular(TkSize.radiusPill),
-          border: Border.all(color: teacher ? tk.coral : (s.hovered ? tk.cobalt : tk.ruleStrong)),
+          border: Border.all(color: teacher ? tk.coral : (s.hovered ? tk.actionInk : tk.ruleStrong)),
         ),
-        child: Text(label, style: TkType.sans(fontSize: 13, color: teacher ? tk.coralInk : (s.hovered ? tk.cobalt : tk.ink))),
+        child: Text(label, style: TkType.sans(fontSize: 13, color: teacher ? tk.coralInk : (s.hovered ? tk.actionInk : tk.ink))),
       ),
     );
   }

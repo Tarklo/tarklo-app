@@ -129,7 +129,7 @@ class _CodeBoxesState extends State<CodeBoxes> {
 
   Widget _box(TarkloColors tk, int i) {
     final focused = _f[i].hasFocus;
-    final border = widget.error ? tk.danger : (focused ? tk.cobalt : tk.ruleStrong);
+    final border = widget.error ? tk.danger : (focused ? tk.actionInk : tk.ruleStrong);
     return Semantics(
       label: context.t.student.classes.join.codeLetter(n: i + 1),
       textField: true,
@@ -142,7 +142,7 @@ class _CodeBoxesState extends State<CodeBoxes> {
           color: widget.enabled ? tk.paperRaised : tk.paperSunk,
           borderRadius: BorderRadius.circular(TkSize.radiusMd),
           border: Border.all(color: border, width: 1.5),
-          boxShadow: focused && !widget.error ? [BoxShadow(color: tk.cobaltSoft, spreadRadius: 3)] : null,
+          boxShadow: focused && !widget.error ? [BoxShadow(color: tk.actionSoft, spreadRadius: 3)] : null,
         ),
         child: TextField(
           controller: _c[i],
@@ -157,7 +157,7 @@ class _CodeBoxesState extends State<CodeBoxes> {
           inputFormatters: [_UpperAlnum()],
           onChanged: (v) => _changed(i, v),
           onSubmitted: (_) => widget.onSubmit?.call(),
-          cursorColor: tk.cobalt,
+          cursorColor: tk.actionInk,
           style: TkType.mono(fontSize: widget.height >= 46 ? 20 : 17, fontWeight: FontWeight.w600, color: tk.ink),
           decoration: const InputDecoration.collapsed(hintText: ''),
         ),

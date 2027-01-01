@@ -138,9 +138,9 @@ class _BlankBoxState extends State<_BlankBox> {
         height: 38,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: on ? tk.cobaltSoft : tk.paperSunk,
+          color: on ? tk.actionSoft : tk.paperSunk,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
-          border: Border(bottom: BorderSide(color: on ? tk.cobalt : tk.inkMuted, width: 2)),
+          border: Border(bottom: BorderSide(color: on ? tk.actionInk : tk.inkMuted, width: 2)),
         ),
         child: TextField(
           controller: widget.controller,
@@ -149,7 +149,7 @@ class _BlankBoxState extends State<_BlankBox> {
           textAlign: TextAlign.center,
           onChanged: (_) => widget.onChanged(),
           style: TkType.sans(fontSize: widget.fontSize, fontWeight: FontWeight.w500, color: tk.ink),
-          cursorColor: tk.cobalt,
+          cursorColor: tk.actionInk,
           decoration: const InputDecoration(
             isDense: true,
             filled: false,

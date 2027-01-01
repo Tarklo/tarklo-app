@@ -114,7 +114,7 @@ class _SessionRow extends StatelessWidget {
           width: 56,
           child: Text(
             tkTime(s.startsAt),
-            style: TkType.mono(fontSize: 13, fontWeight: entry.now ? FontWeight.w600 : FontWeight.w500, color: entry.now ? tk.cobalt : tk.inkMuted),
+            style: TkType.mono(fontSize: 13, fontWeight: entry.now ? FontWeight.w600 : FontWeight.w500, color: entry.now ? tk.actionInk : tk.inkMuted),
           ),
         ),
         const SizedBox(width: 8),

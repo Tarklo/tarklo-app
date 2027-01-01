@@ -64,7 +64,7 @@ class _WorkRow extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(classworkMeta(item), style: TkType.sans(fontSize: 12.5, color: tk.inkMuted)),
-        if (st.note != null) ...[const SizedBox(height: 2), Text(st.note!, style: TkType.sans(fontSize: 12.5, color: tk.cobalt))],
+        if (st.note != null) ...[const SizedBox(height: 2), Text(st.note!, style: TkType.sans(fontSize: 12.5, color: tk.actionInk))],
       ],
     );
     return TkPressable(

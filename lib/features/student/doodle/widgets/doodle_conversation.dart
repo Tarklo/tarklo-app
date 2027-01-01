@@ -248,12 +248,12 @@ class _SuggestionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: tk.paperRaised,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: s.hovered ? tk.cobalt : tk.rule, width: 1.5),
+          border: Border.all(color: s.hovered ? tk.actionInk : tk.rule, width: 1.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(suggestion.icon, size: 18, color: tk.cobalt),
+            Icon(suggestion.icon, size: 18, color: tk.actionInk),
             const SizedBox(height: 6),
             Text(
               suggestion.title,
@@ -339,7 +339,7 @@ class _StudentBubble extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
               decoration: BoxDecoration(
-                color: tk.cobalt,
+                color: tk.action,
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(18),
                   topRight: Radius.circular(18),
@@ -349,7 +349,7 @@ class _StudentBubble extends StatelessWidget {
               ),
               child: Text(
                 line.text,
-                style: TkType.sans(fontSize: 15, color: tk.onCobalt).copyWith(height: 22 / 15),
+                style: TkType.sans(fontSize: 15, color: tk.onAction).copyWith(height: 22 / 15),
               ),
             ),
           ),
@@ -464,7 +464,7 @@ class _Escalation extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(LucideIcons.messageCircleQuestion, size: 17, color: tk.cobalt),
+                  Icon(LucideIcons.messageCircleQuestion, size: 17, color: tk.actionInk),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

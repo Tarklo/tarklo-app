@@ -6,6 +6,7 @@ import 'package:tarklo/ui/ui.dart';
 import '../state/work_items.dart';
 import '../state/work_state.dart';
 import '../state/work_text.dart';
+import '../../progress/progress_logic.dart';
 import 'result_question.dart';
 import 'work_header.dart';
 
@@ -139,7 +140,7 @@ class _ScoreBox extends StatelessWidget {
             value: d.points == 0 ? 0 : score / d.points,
             size: 120,
             stroke: 12,
-            color: tk.mint,
+            color: scoreColor(tk, pct.toDouble()),
             center: Text(
               '${tkMarks(score)} / ${d.points}',
               style: TkType.mono(fontSize: 22, fontWeight: FontWeight.w600, color: tk.ink),

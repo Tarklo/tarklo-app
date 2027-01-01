@@ -123,7 +123,7 @@ class _GoalStepper extends StatelessWidget {
   }
 }
 
-/// Where the student is (cobalt) against the goal (an ink tick on the track).
+/// Where the student is (mint once there, marigold until then) against the goal (an ink tick on the track).
 class _GoalBar extends StatelessWidget {
   const _GoalBar({required this.average, required this.goal});
 
@@ -146,7 +146,7 @@ class _GoalBar extends StatelessWidget {
                 left: 0,
                 right: 0,
                 top: 4,
-                child: TkMeter(value: (average ?? 0) / 100, height: 10, color: reached ? tk.mint : tk.cobalt),
+                child: TkMeter(value: (average ?? 0) / 100, height: 10, color: reached ? tk.mint : tk.marigold),
               ),
               AnimatedPositioned(
                 duration: TkMotion.of(context, const Duration(milliseconds: 320)),

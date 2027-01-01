@@ -15,7 +15,7 @@ extension TkToneColors on TkTone {
   /// Soft ground (for pills and soft blocks).
   Color soft(TarkloColors tk) => switch (this) {
     TkTone.neutral => tk.paperSunk,
-    TkTone.cobalt => tk.cobaltSoft,
+    TkTone.cobalt => tk.actionSoft,
     TkTone.coral => tk.coralSoft,
     TkTone.marigold => tk.marigoldSoft,
     TkTone.mint => tk.mintSoft,
@@ -25,7 +25,7 @@ extension TkToneColors on TkTone {
   /// Text on the soft ground.
   Color ink(TarkloColors tk) => switch (this) {
     TkTone.neutral => tk.ink,
-    TkTone.cobalt => tk.cobalt,
+    TkTone.cobalt => tk.actionInk,
     TkTone.coral => tk.coralInk,
     TkTone.marigold => tk.marigoldInk,
     TkTone.mint => tk.mintInk,
@@ -35,7 +35,7 @@ extension TkToneColors on TkTone {
   /// Solid fill and the text that sits on it.
   (Color, Color) fill(TarkloColors tk) => switch (this) {
     TkTone.neutral => (tk.paperSunk, tk.ink),
-    TkTone.cobalt => (tk.cobalt, tk.onCobalt),
+    TkTone.cobalt => (tk.action, tk.onAction),
     TkTone.coral => (tk.coral, tk.onCoral),
     TkTone.marigold => (tk.marigold, tk.onMarigold),
     TkTone.mint => (tk.mint, tk.onMint),
@@ -161,17 +161,17 @@ class TkRemovableChip extends StatelessWidget {
       builder: (context, v, child) => Transform.scale(scale: v, child: child),
       child: Container(
         padding: EdgeInsets.fromLTRB(icon == null ? 10 : 8, 4, onRemove == null ? 10 : 6, 4),
-        decoration: BoxDecoration(color: tk.cobaltSoft, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+        decoration: BoxDecoration(color: tk.actionSoft, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[Icon(icon, size: 13, color: tk.cobalt), const SizedBox(width: 4)],
+            if (icon != null) ...[Icon(icon, size: 13, color: tk.actionInk), const SizedBox(width: 4)],
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: tk.cobalt),
+                style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: tk.actionInk),
               ),
             ),
             if (onRemove != null) ...[
@@ -183,8 +183,8 @@ class TkRemovableChip extends StatelessWidget {
                 builder: (context, s) => Container(
                   width: 18,
                   height: 18,
-                  decoration: BoxDecoration(color: s.hovered ? tk.cobalt.withValues(alpha: .15) : Colors.transparent, shape: BoxShape.circle),
-                  child: Icon(LucideIcons.x, size: 12, color: tk.cobalt),
+                  decoration: BoxDecoration(color: s.hovered ? tk.action.withValues(alpha: .15) : Colors.transparent, shape: BoxShape.circle),
+                  child: Icon(LucideIcons.x, size: 12, color: tk.actionInk),
                 ),
               ),
             ],
@@ -218,20 +218,20 @@ class TkChoiceChip extends StatelessWidget {
         transform: Matrix4.translationValues(0, s.hovered && !selected ? -2 : 0, 0),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? tk.cobaltSoft : tk.paperRaised,
+          color: selected ? tk.actionSoft : tk.paperRaised,
           borderRadius: BorderRadius.circular(TkSize.radiusPill),
-          border: Border.all(color: selected ? tk.cobalt : (s.hovered ? tk.ruleStrong : tk.rule), width: 1.5),
+          border: Border.all(color: selected ? tk.actionInk : (s.hovered ? tk.ruleStrong : tk.rule), width: 1.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[Icon(icon, size: 16, color: selected ? tk.cobalt : tk.inkMuted), const SizedBox(width: 6)],
+            if (icon != null) ...[Icon(icon, size: 16, color: selected ? tk.actionInk : tk.inkMuted), const SizedBox(width: 6)],
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TkType.sans(fontSize: 14, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected ? tk.cobalt : tk.ink),
+                style: TkType.sans(fontSize: 14, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected ? tk.actionInk : tk.ink),
               ),
             ),
             if (trailing != null) ...[const SizedBox(width: 6), trailing!],

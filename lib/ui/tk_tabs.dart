@@ -111,7 +111,7 @@ class _TkTabsState<T> extends State<TkTabs<T>> {
                   height: _indicator!.height,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: cobalt ? tk.cobalt : tk.paperRaised,
+                      color: cobalt ? tk.action : tk.paperRaised,
                       borderRadius: BorderRadius.circular(TkSize.radiusPill),
                       boxShadow: cobalt ? null : [BoxShadow(color: tk.ink.withValues(alpha: .14), blurRadius: 3, offset: const Offset(0, 1))],
                     ),
@@ -162,7 +162,7 @@ class _TabButton<T> extends StatelessWidget {
       semanticLabel: tab.label,
       pressScale: .97,
       builder: (context, s) {
-        final fg = selected ? (cobalt ? tk.onCobalt : tk.ink) : (s.hovered ? tk.ink : tk.inkMuted);
+        final fg = selected ? (cobalt ? tk.onAction : tk.ink) : (s.hovered ? tk.ink : tk.inkMuted);
         return Semantics(
           selected: selected,
           child: Container(
@@ -183,7 +183,7 @@ class _TabButton<T> extends StatelessWidget {
                   Container(
                     width: 7,
                     height: 7,
-                    decoration: BoxDecoration(color: tab.dotColor ?? (selected && cobalt ? tk.onCobalt : tk.folio), shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: selected && cobalt ? tk.onAction : (tab.dotColor ?? tk.folio), shape: BoxShape.circle),
                   ),
                 ],
                 if (tab.count != null && tab.count! > 0) ...[

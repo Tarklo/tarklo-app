@@ -248,8 +248,8 @@ class SelectField extends StatelessWidget {
           decoration: BoxDecoration(
             color: s.hovered ? tk.paperSunk : tk.paperRaised,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: isOpen ? tk.cobalt : tk.ruleStrong, width: 1.5),
-            boxShadow: isOpen ? [BoxShadow(color: tk.cobaltSoft, spreadRadius: 3)] : null,
+            border: Border.all(color: isOpen ? tk.actionInk : tk.ruleStrong, width: 1.5),
+            boxShadow: isOpen ? [BoxShadow(color: tk.actionSoft, spreadRadius: 3)] : null,
           ),
           child: Row(
             children: [

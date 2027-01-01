@@ -177,8 +177,9 @@ class _NotificationsBellState extends State<NotificationsBell> with TickerProvid
     if (overlay == null) return;
     final box = _anchorKey.currentContext?.findRenderObject();
     final top = box is RenderBox && box.attached ? box.localToGlobal(Offset.zero).dy + box.size.height + 12 : 96.0;
+    final themes = InheritedTheme.capture(from: context, to: overlay.context);
     final entry = OverlayEntry(
-      builder: (context) => _ArrivalCard(
+      builder: (_) => themes.wrap(_ArrivalCard(
         n: n,
         top: top,
         student: widget.student,
@@ -188,7 +189,7 @@ class _NotificationsBellState extends State<NotificationsBell> with TickerProvid
           _follow(n);
         },
         onDismiss: _hideCard,
-      ),
+      )),
     );
     _card = entry;
     overlay.insert(entry);
@@ -257,13 +258,13 @@ class _NotificationsBellState extends State<NotificationsBell> with TickerProvid
                           padding: const EdgeInsets.symmetric(horizontal: 5),
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: widget.student ? tk.cobalt : tk.coral,
+                            color: widget.student ? tk.action : tk.coral,
                             borderRadius: BorderRadius.circular(TkSize.radiusPill),
                             border: Border.all(color: tk.paper, width: 2),
                           ),
                           child: Text(
                             unread > 99 ? '99+' : '$unread', // i18n-ignore
-                            style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w700, color: widget.student ? tk.onCobalt : tk.onCoral).copyWith(height: 1),
+                            style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w700, color: widget.student ? tk.onAction : tk.onCoral).copyWith(height: 1),
                           ),
                         ),
                       ),

@@ -161,22 +161,22 @@ class _Picker extends StatelessWidget {
           constraints: const BoxConstraints(minWidth: 78),
           padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-            color: labels.isEmpty ? (s.hovered ? tk.paperSunk : tk.paperRaised) : tk.cobaltSoft,
+            color: labels.isEmpty ? (s.hovered ? tk.paperSunk : tk.paperRaised) : tk.actionSoft,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: isOpen || labels.isNotEmpty ? tk.cobalt : tk.ruleStrong, width: 1.5),
+            border: Border.all(color: isOpen || labels.isNotEmpty ? tk.actionInk : tk.ruleStrong, width: 1.5),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 shown,
-                style: labels.isEmpty ? TkType.sans(fontSize: 14, color: tk.inkMuted) : TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.cobalt),
+                style: labels.isEmpty ? TkType.sans(fontSize: 14, color: tk.inkMuted) : TkType.mono(fontSize: 14, fontWeight: FontWeight.w600, color: tk.actionInk),
               ),
               const SizedBox(width: 6),
               AnimatedRotation(
                 turns: isOpen ? .5 : 0,
                 duration: TkMotion.of(context, TkMotion.menuOpen),
-                child: Icon(LucideIcons.chevronDown, size: 16, color: labels.isEmpty ? tk.inkMuted : tk.cobalt),
+                child: Icon(LucideIcons.chevronDown, size: 16, color: labels.isEmpty ? tk.inkMuted : tk.actionInk),
               ),
             ],
           ),

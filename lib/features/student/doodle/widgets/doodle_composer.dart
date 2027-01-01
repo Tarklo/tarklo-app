@@ -115,8 +115,8 @@ class _DoodleComposerState extends State<DoodleComposer> {
                 decoration: BoxDecoration(
                   color: tk.paperRaised,
                   borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: _focused ? tk.cobalt : tk.ruleStrong, width: 1.5),
-                  boxShadow: _focused ? [BoxShadow(color: tk.cobaltSoft, spreadRadius: 3)] : null,
+                  border: Border.all(color: _focused ? tk.actionInk : tk.ruleStrong, width: 1.5),
+                  boxShadow: _focused ? [BoxShadow(color: tk.actionSoft, spreadRadius: 3)] : null,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -140,7 +140,7 @@ class _DoodleComposerState extends State<DoodleComposer> {
                           keyboardType: TextInputType.multiline,
                           textInputAction: TextInputAction.newline,
                           style: TkType.sans(fontSize: 15, color: tk.ink).copyWith(height: 22 / 15),
-                          cursorColor: tk.cobalt,
+                          cursorColor: tk.actionInk,
                           decoration: InputDecoration(
                             isDense: true,
                             filled: false,
@@ -229,10 +229,10 @@ class _SendButton extends StatelessWidget {
               width: 40,
               height: 40,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: s.hovered ? tk.cobaltStrong : tk.cobalt, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: s.hovered ? tk.actionStrong : tk.action, shape: BoxShape.circle),
               child: busy
-                  ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: tk.onCobalt))
-                  : Icon(LucideIcons.arrowUp, size: 20, color: tk.onCobalt),
+                  ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: tk.onAction))
+                  : Icon(LucideIcons.arrowUp, size: 20, color: tk.onAction),
             ),
           ),
         ),

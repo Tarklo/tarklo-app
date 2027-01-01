@@ -95,11 +95,11 @@ class _Mic extends StatelessWidget {
         width: 64,
         height: 64,
         decoration: BoxDecoration(
-          color: s.hovered ? tk.cobaltStrong : tk.cobalt,
+          color: s.hovered ? tk.actionStrong : tk.action,
           shape: BoxShape.circle,
-          boxShadow: s.hovered ? [BoxShadow(color: tk.cobalt.withValues(alpha: .25), blurRadius: 16, offset: const Offset(0, 6))] : null,
+          boxShadow: s.hovered ? [BoxShadow(color: tk.action.withValues(alpha: .25), blurRadius: 16, offset: const Offset(0, 6))] : null,
         ),
-        child: Icon(LucideIcons.mic, size: 26, color: tk.onCobalt),
+        child: Icon(LucideIcons.mic, size: 26, color: tk.onAction),
       ),
     );
   }

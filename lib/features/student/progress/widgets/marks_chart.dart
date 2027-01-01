@@ -362,7 +362,7 @@ class _MarksPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = tk.cobalt
+        ..color = tk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.5
         ..strokeCap = StrokeCap.round
@@ -378,7 +378,7 @@ class _MarksPainter extends CustomPainter {
         c,
         r,
         Paint()
-          ..color = tk.cobalt
+          ..color = tk.ink
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5,
       );

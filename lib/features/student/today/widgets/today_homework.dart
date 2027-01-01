@@ -7,6 +7,7 @@ import '../../../../i18n/app_locale.dart';
 import '../../../../ui/ui.dart';
 import '../state/today_copy.dart';
 import '../state/today_text.dart';
+import '../../progress/progress_logic.dart';
 import 'today_parts.dart';
 
 /// The next three pieces of homework. In-progress work shows how far along it is; the first one
@@ -67,7 +68,7 @@ class _HomeworkRow extends StatelessWidget {
           const SizedBox(height: 8),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 300),
-            child: TkMeter(value: item.questionCount == 0 ? 0 : item.answered / item.questionCount),
+            child: TkMeter(value: item.questionCount == 0 ? 0 : item.answered / item.questionCount, color: tk.mint),
           ),
         ],
       ],
@@ -130,7 +131,7 @@ class JustMarkedSection extends StatelessWidget {
       value: ratio,
       size: 76,
       stroke: 8,
-      color: tk.mintInk,
+      color: score == null ? tk.mint : scoreColor(tk, ratio * 100),
       center: Text(
         score == null ? '–' : '${tkMarks(score)}/${item.points}',
         style: TkType.mono(fontSize: 16, fontWeight: FontWeight.w600, color: tk.ink),

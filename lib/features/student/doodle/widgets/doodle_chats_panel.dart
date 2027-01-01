@@ -86,7 +86,7 @@ class _ChatRow extends StatelessWidget {
           duration: TkMotion.of(context, TkMotion.hover),
           curve: TkMotion.easeOut,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-          decoration: BoxDecoration(color: selected ? tk.cobaltSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: selected ? tk.actionSoft : (s.hovered ? tk.paperSunk : tk.paperSunk.clear), borderRadius: BorderRadius.circular(12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -94,7 +94,7 @@ class _ChatRow extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TkType.sans(fontSize: 14, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected ? tk.cobalt : tk.ink),
+                style: TkType.sans(fontSize: 14, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected ? tk.actionInk : tk.ink),
               ),
               const SizedBox(height: 2),
               Row(

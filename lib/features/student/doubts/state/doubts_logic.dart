@@ -37,7 +37,7 @@ DoubtLook doubtLook(DoubtStatus s) => switch (s) {
   DoubtStatus.open => (label: t.student.doubts.status.waiting, icon: LucideIcons.clock, tone: TkTone.neutral),
   DoubtStatus.answered => (label: t.student.doubts.status.answered, icon: LucideIcons.check, tone: TkTone.mint),
   DoubtStatus.inClass => (label: t.student.doubts.status.inClass, icon: LucideIcons.presentation, tone: TkTone.cobalt),
-  DoubtStatus.solved => (label: t.student.doubts.status.solved, icon: LucideIcons.checkCheck, tone: TkTone.cobalt),
+  DoubtStatus.solved => (label: t.student.doubts.status.solved, icon: LucideIcons.checkCheck, tone: TkTone.mint),
   DoubtStatus.withdrawn => (label: t.student.doubts.status.withdrawn, icon: LucideIcons.undo2, tone: TkTone.neutral),
 };
 

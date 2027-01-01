@@ -543,7 +543,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
         ),
       );
     }
-    final fg = item.danger ? tk.danger : (item.checked ? tk.cobalt : (item.soon ? tk.inkMuted : tk.ink));
+    final fg = item.danger ? tk.danger : (item.checked ? tk.actionInk : (item.soon ? tk.inkMuted : tk.ink));
     return TkPressable(
       onTap: item.onTap == null
           ? null
@@ -564,7 +564,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
               item.leading!,
               const SizedBox(width: 10),
             ] else if (item.icon != null) ...[
-              Icon(item.icon, size: 18, color: item.danger ? tk.danger : (item.checked ? tk.cobalt : tk.inkMuted)),
+              Icon(item.icon, size: 18, color: item.danger ? tk.danger : (item.checked ? tk.actionInk : tk.inkMuted)),
               const SizedBox(width: 10),
             ],
             Expanded(
@@ -580,7 +580,7 @@ class _TkMenuState extends State<TkMenu> with SingleTickerProviderStateMixin {
               ),
             ),
             if (item.soon) const TkSoonPill() else if (item.trailing != null) Text(item.trailing!, style: TkType.sans(fontSize: 12, color: tk.inkMuted)),
-            if (item.checked) Icon(LucideIcons.check, size: 16, color: tk.cobalt),
+            if (item.checked) Icon(LucideIcons.check, size: 16, color: tk.actionInk),
           ],
         ),
       ),

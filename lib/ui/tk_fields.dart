@@ -81,8 +81,8 @@ class _TkTextFieldState extends State<TkTextField> {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final bad = widget.error != null && widget.error!.isNotEmpty;
-    final borderColor = bad ? tk.danger : (_focused ? tk.cobalt : tk.ruleStrong);
-    final iconColor = bad ? tk.danger : (_focused ? tk.cobalt : tk.inkMuted);
+    final borderColor = bad ? tk.danger : (_focused ? tk.actionInk : tk.ruleStrong);
+    final iconColor = bad ? tk.danger : (_focused ? tk.actionInk : tk.inkMuted);
     final textStyle = widget.mono ? TkType.mono(fontSize: 15, color: tk.ink) : TkType.sans(fontSize: 15, color: tk.ink);
 
     return Column(
@@ -106,7 +106,7 @@ class _TkTextFieldState extends State<TkTextField> {
               color: widget.enabled ? tk.paperRaised : tk.paperSunk,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: borderColor, width: 1.5),
-              boxShadow: _focused && !bad ? [BoxShadow(color: tk.cobaltSoft, spreadRadius: 3)] : null,
+              boxShadow: _focused && !bad ? [BoxShadow(color: tk.actionSoft, spreadRadius: 3)] : null,
             ),
             child: Row(
               crossAxisAlignment: widget.maxLines == 1 ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -133,7 +133,7 @@ class _TkTextFieldState extends State<TkTextField> {
                     inputFormatters: widget.inputFormatters,
                     enabled: widget.enabled,
                     style: textStyle,
-                    cursorColor: tk.cobalt,
+                    cursorColor: tk.actionInk,
                     decoration: InputDecoration(
                       isDense: true,
                       filled: false,
@@ -282,7 +282,7 @@ class TkSwitch extends StatelessWidget {
       width: 44,
       height: 26,
       padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: value ? tk.cobalt : tk.ruleStrong.withValues(alpha: .45), borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+      decoration: BoxDecoration(color: value ? tk.action : tk.ruleStrong.withValues(alpha: .45), borderRadius: BorderRadius.circular(TkSize.radiusPill)),
       child: AnimatedAlign(
         duration: TkMotion.of(context, const Duration(milliseconds: 260)),
         curve: TkMotion.spring,

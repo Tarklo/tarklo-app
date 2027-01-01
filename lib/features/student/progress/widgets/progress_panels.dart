@@ -90,7 +90,7 @@ class _ChaptersPanelState extends State<ChaptersPanel> {
           ),
           const SizedBox(height: 6),
           // Bars draw in once; weak chapters take the teacher's coral pen as a fill.
-          TkMeter(value: (c.percent ?? 0) / 100, height: 8, color: weak ? tk.coral : tk.cobalt),
+          TkMeter(value: (c.percent ?? 0) / 100, height: 8, color: scoreColor(tk, c.percent ?? 0)),
           if (weak) ...[
             const SizedBox(height: 6),
             ProgressLink(
@@ -239,9 +239,9 @@ class ActivityPanel extends StatelessWidget {
 
   static Color levelColor(TarkloColors tk, int level) => switch (level) {
     0 => tk.paperSunk,
-    1 => Color.lerp(tk.paperRaised, tk.cobalt, .25)!,
-    2 => Color.lerp(tk.paperRaised, tk.cobalt, .55)!,
-    _ => tk.cobalt,
+    1 => Color.lerp(tk.paperRaised, tk.mint, .3)!,
+    2 => Color.lerp(tk.paperRaised, tk.mint, .6)!,
+    _ => tk.mint,
   };
 
   @override

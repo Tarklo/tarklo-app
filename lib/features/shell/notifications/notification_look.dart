@@ -34,7 +34,7 @@ class NoteLook {
   (Color, Color) colours(TarkloColors tk) => switch (tone) {
     NoteTone.ai => (tk.folio, tk.onFolio),
     NoteTone.needsYou => (tk.coralSoft, tk.coralInk),
-    NoteTone.workIn => (tk.cobaltSoft, tk.cobalt),
+    NoteTone.workIn => (tk.actionSoft, tk.actionInk),
     NoteTone.good => (tk.mintSoft, tk.mintInk),
     NoteTone.activity => (tk.paperSunk, tk.ink),
   };

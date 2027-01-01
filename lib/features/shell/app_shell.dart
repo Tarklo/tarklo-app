@@ -168,15 +168,15 @@ class _BottomPills extends StatelessWidget {
                       duration: TkMotion.of(context, TkMotion.slide),
                       curve: TkMotion.spring,
                       height: 48,
-                      decoration: BoxDecoration(color: on ? tk.cobalt : tk.cobalt.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+                      decoration: BoxDecoration(color: on ? tk.action : tk.action.clear, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(s.icon, size: 18, color: on ? tk.onCobalt : tk.inkMuted),
+                          Icon(s.icon, size: 18, color: on ? tk.onAction : tk.inkMuted),
                           const SizedBox(height: 2),
                           Text(
                             s.short ?? s.label,
-                            style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w500, color: on ? tk.onCobalt : tk.inkMuted),
+                            style: TkType.sans(fontSize: 11, fontWeight: FontWeight.w500, color: on ? tk.onAction : tk.inkMuted),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),

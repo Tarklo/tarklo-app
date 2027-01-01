@@ -395,12 +395,12 @@ class _TextLink extends StatelessWidget {
       builder: (context, s) => AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(color: on && s.hovered ? tk.cobaltSoft : tk.cobaltSoft.clear, borderRadius: BorderRadius.circular(8)),
+        decoration: BoxDecoration(color: on && s.hovered ? tk.actionSoft : tk.actionSoft.clear, borderRadius: BorderRadius.circular(8)),
         child: Text(
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: on ? tk.cobalt : tk.inkMuted),
+          style: TkType.sans(fontSize: 13, fontWeight: FontWeight.w500, color: on ? tk.actionInk : tk.inkMuted),
         ),
       ),
     );
@@ -439,10 +439,10 @@ class _TabChip extends StatelessWidget {
                 const SizedBox(width: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
-                  decoration: BoxDecoration(color: calm ? tk.cobaltSoft : tk.coralSoft, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
+                  decoration: BoxDecoration(color: calm ? tk.actionSoft : tk.coralSoft, borderRadius: BorderRadius.circular(TkSize.radiusPill)),
                   child: Text(
                     '$count',
-                    style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w600, color: calm ? tk.cobalt : tk.coralInk),
+                    style: TkType.mono(fontSize: 11, fontWeight: FontWeight.w600, color: calm ? tk.actionInk : tk.coralInk),
                   ),
                 ),
               ],
@@ -544,7 +544,7 @@ class _Item extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 2),
         padding: const EdgeInsets.fromLTRB(12, 12, 6, 12),
         decoration: BoxDecoration(
-          color: unread ? (s.hovered ? tk.cobaltSoft : Color.lerp(tk.paperRaised, tk.cobaltSoft, .45)) : (s.hovered ? tk.paperSunk : tk.paperSunk.clear),
+          color: unread ? (s.hovered ? tk.actionSoft : Color.lerp(tk.paperRaised, tk.actionSoft, .45)) : (s.hovered ? tk.paperSunk : tk.paperSunk.clear),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
@@ -610,7 +610,7 @@ class _Item extends StatelessWidget {
                           width: 9,
                           height: 9,
                           margin: const EdgeInsets.only(top: 6),
-                          decoration: BoxDecoration(color: tk.cobalt, shape: BoxShape.circle),
+                          decoration: BoxDecoration(color: tk.action, shape: BoxShape.circle),
                         )
                       : null,
                 ),

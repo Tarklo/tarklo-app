@@ -44,13 +44,17 @@ class StudentShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppShell(
-      sections: StudentSection.all,
-      section: StudentSection.sectionFor(location),
-      homePath: '/student',
-      actions: const [NotificationsBell(student: true), _StudentAccount(phone: false)],
-      phoneActions: const [NotificationsBell(student: true), _StudentAccount(phone: true)],
-      child: child,
+    // Marigold is the action colour on every student screen, and in the menus and sheets they open.
+    return Theme(
+      data: Theme.of(context).brightness == Brightness.dark ? TarkloTheme.studentEvening : TarkloTheme.studentDay,
+      child: AppShell(
+        sections: StudentSection.all,
+        section: StudentSection.sectionFor(location),
+        homePath: '/student',
+        actions: const [NotificationsBell(student: true), _StudentAccount(phone: false)],
+        phoneActions: const [NotificationsBell(student: true), _StudentAccount(phone: true)],
+        child: child,
+      ),
     );
   }
 }

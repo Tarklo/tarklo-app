@@ -57,7 +57,7 @@ class _Today extends StatelessWidget {
     final name = _firstName(context);
     final today = state.today;
     return RefreshIndicator(
-      color: tk.cobalt,
+      color: tk.actionInk,
       onRefresh: () => context.read<TodayCubit>().load(),
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
