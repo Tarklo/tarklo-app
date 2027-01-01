@@ -3,7 +3,6 @@
 //
 // Marigold belongs to the AIs only. Folio never appears on student screens.
 
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import '../i18n/app_locale.dart';
 import '../theme/tarklo_theme.dart';
 import 'tk_motion.dart';
+import 'tk_rig.dart';
 
 /// Tarklo's own four-point spark (not Lucide's `sparkles`). Reserved for Folio and Doodle.
 class TkSpark extends StatelessWidget {
@@ -98,9 +98,8 @@ enum MascotState {
   done,
 }
 
-/// Folio, acting out a [MascotState] with the static SVGs: a 220ms squash-and-blink hand-off
-/// on every change, then a loop that starts from the neutral pose. Reduced motion: no loops
-/// and no squash, only a 200ms cross-fade.
+/// Folio, acting out a [MascotState] on its animated rig ([TkRig]). Reduced motion: no loops and
+/// no squash, only a 200ms cross-fade.
 class FolioMascot extends StatelessWidget {
   const FolioMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
 
@@ -114,6 +113,7 @@ class FolioMascot extends StatelessWidget {
   Widget build(BuildContext context) => _Mascot(
     state: state,
     size: size,
+    who: 'folio',
     label: 'Folio', // i18n-ignore
     disc: disc ? context.tk.folioSoft : null,
     asset: (s, evening) => TkMascots.folio(switch (s) {
@@ -121,18 +121,11 @@ class FolioMascot extends StatelessWidget {
       MascotState.processing || MascotState.working => FolioMood.working,
       MascotState.done => FolioMood.done,
     }, evening: evening),
-    loop: const {
-      MascotState.ready: Duration(milliseconds: 2800),
-      MascotState.waiting: Duration(milliseconds: 3200),
-      MascotState.processing: Duration(milliseconds: 1600),
-      MascotState.working: Duration(milliseconds: 360),
-    },
   );
 }
 
-/// Doodle, the student's AI, with the same five states: bobs and waves when ready, tilts while
-/// waiting or thinking, bounces while working (at most 6s, then it slows to the thinking pace),
-/// hops once when done. Doodle stays on marigold-soft; never show `done` for a wrong answer.
+/// Doodle, the student's AI, with the same five states. Its `working` loops run at full pace for
+/// at most 6s, then at half. Never show `done` for a wrong answer.
 class DoodleMascot extends StatelessWidget {
   const DoodleMascot({super.key, this.state = MascotState.ready, this.size = 56, this.disc = false});
 
@@ -146,6 +139,7 @@ class DoodleMascot extends StatelessWidget {
   Widget build(BuildContext context) => _Mascot(
     state: state,
     size: size,
+    who: 'doodle',
     label: 'Doodle', // i18n-ignore
     disc: disc ? context.tk.marigoldSoft : null,
     workingLimit: const Duration(seconds: 6),
@@ -154,119 +148,44 @@ class DoodleMascot extends StatelessWidget {
       MascotState.processing || MascotState.working => DoodleMood.thinking,
       MascotState.done => DoodleMood.proud,
     }, evening: evening),
-    loop: const {
-      MascotState.ready: Duration(milliseconds: 2600),
-      MascotState.waiting: Duration(milliseconds: 3200),
-      MascotState.processing: Duration(milliseconds: 1600),
-      MascotState.working: Duration(milliseconds: 500),
-    },
   );
 }
 
-class _Mascot extends StatefulWidget {
-  const _Mascot({required this.state, required this.size, required this.label, required this.asset, required this.loop, this.disc, this.workingLimit});
+class _Mascot extends StatelessWidget {
+  const _Mascot({required this.who, required this.state, required this.size, required this.label, required this.asset, this.disc, this.workingLimit});
 
+  final String who;
   final MascotState state;
   final double size;
   final String label;
+
+  /// The still mood, shown until the rig has loaded.
   final String Function(MascotState state, bool evening) asset;
-  final Map<MascotState, Duration> loop;
   final Color? disc;
-
-  /// After this long in `working`, the loop slows to the `processing` pace.
   final Duration? workingLimit;
-
-  @override
-  State<_Mascot> createState() => _MascotState();
-}
-
-class _MascotState extends State<_Mascot> with TickerProviderStateMixin {
-  late final AnimationController _loop = AnimationController(vsync: this);
-  late final AnimationController _handoff = AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
-  Timer? _slowDown;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _startLoop();
-  }
-
-  @override
-  void didUpdateWidget(covariant _Mascot oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.state != widget.state) {
-      if (!TkMotion.reduced(context)) _handoff.forward(from: 0);
-      _startLoop();
-    }
-  }
-
-  void _startLoop() {
-    _slowDown?.cancel();
-    _loop.stop();
-    final d = widget.loop[widget.state];
-    if (TkMotion.reduced(context) || d == null) {
-      _loop.value = 0;
-      return;
-    }
-    _loop.duration = d;
-    _loop.repeat();
-    final limit = widget.workingLimit;
-    if (widget.state == MascotState.working && limit != null) {
-      _slowDown = Timer(limit, () {
-        if (!mounted) return;
-        _loop.duration = widget.loop[MascotState.processing] ?? d;
-        _loop.repeat();
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _slowDown?.cancel();
-    _loop.dispose();
-    _handoff.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final evening = Theme.of(context).brightness == Brightness.dark;
-    final asset = widget.asset(widget.state, evening);
-    final size = widget.size;
-    final img = AnimatedSwitcher(
-      duration: TkMotion.of(context, const Duration(milliseconds: 200)),
-      child: SvgPicture.asset(asset, key: ValueKey(asset), width: size, height: size, semanticsLabel: widget.label),
+    final mascot = Semantics(
+      image: true,
+      label: label,
+      child: TkRig(
+        who: who,
+        state: state.name,
+        size: size,
+        evening: evening,
+        workingLimit: workingLimit,
+        still: SvgPicture.asset(asset(state, evening), width: size, height: size, excludeFromSemantics: true),
+      ),
     );
-    final animated = AnimatedBuilder(
-      animation: Listenable.merge([_loop, _handoff]),
-      builder: (context, child) {
-        final t = _loop.value * 2 * math.pi;
-        final (dx, dy, rot) = switch (widget.state) {
-          MascotState.ready => (0.0, math.sin(t) * size * .04, 0.0),
-          MascotState.waiting => (0.0, 0.0, math.sin(t) * .05),
-          MascotState.processing => (0.0, math.sin(t) * size * .05, math.sin(t / 2) * .03),
-          MascotState.working => (math.sin(t) * size * .015, math.cos(t) * size * .015, .12),
-          MascotState.done => (0.0, 0.0, 0.0),
-        };
-        // Squash from the feet: 1.06 × 0.92 at the middle of the hand-off.
-        final h = math.sin(_handoff.value * math.pi);
-        return Transform.translate(
-          offset: Offset(dx, dy),
-          child: Transform.rotate(
-            angle: rot,
-            child: Transform(alignment: Alignment.bottomCenter, transform: Matrix4.diagonal3Values(1 + .06 * h, 1 - .08 * h, 1), child: child),
-          ),
-        );
-      },
-      child: img,
-    );
-    if (widget.disc == null) return animated;
+    if (disc == null) return mascot;
     return Container(
       width: size + 8,
       height: size + 8,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: widget.disc, shape: BoxShape.circle),
-      child: animated,
+      decoration: BoxDecoration(color: disc, shape: BoxShape.circle),
+      child: mascot,
     );
   }
 }

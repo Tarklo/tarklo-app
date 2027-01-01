@@ -34,7 +34,8 @@ make i18n-scan paths="lib/features/reports"   # finds text that is not translate
 - **Design comes from `tarklo-design`.** Read its `AGENTS.md` before changing UI. Use
   `context.tk.<token>` for colours, never a hex value, so the Evening theme works.
 - **The AIs are Folio (teacher) and Doodle (student).** Folio's surfaces use the `folio` tokens, Doodle's
-  the marigold ones; the AI spark is marigold for both.
+  the marigold ones; the AI spark is marigold for both. Mascot motion follows tarklo-design's
+  `mascots/motion.html`: `lib/ui/tk_rig_motion.dart`.
 - **The API contract belongs to `tarklo-server`** (`api/<domain>/`). Change it there first, then here.
 
 ## Project board
